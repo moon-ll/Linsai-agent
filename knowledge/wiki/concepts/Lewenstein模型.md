@@ -2,9 +2,9 @@
 title: "Lewenstein模型"
 type: "concepts"
 created: "2026-06-17T12:39:10Z"
-updated: "2026-10-31T11:38:23Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["高次谐波", "理论模型", "SFA", "量子", "type/concept", "topic/HHG", "status/mature", "status/growing"]
-related: ["Lewenstein", "RABBIT", "RABBITT", "三步模型", "截止定律", "高次谐波产生"]
+related: ["RABBIT", "RABBITT", "三步模型", "截止定律", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -41,7 +41,6 @@ Lewenstein 模型（1994）是三步模型的量子力学精确化。它用强�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lewenstein]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[三步模型]]

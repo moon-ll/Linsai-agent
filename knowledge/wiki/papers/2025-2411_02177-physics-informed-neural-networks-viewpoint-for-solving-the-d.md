@@ -2,7 +2,7 @@
 title: "PINN视角求解量子电动力学的Dyson-Schwinger方程"
 type: "papers"
 created: "2026-10-09T04:50:56Z"
-updated: "2026-10-31T11:44:04Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["PINN", "Dyson-Schwinger方程", "QED", "强耦合", "反问题", "方法迁移"]
 related: ["PINN（物理信息神经网络）", "反演方法", "强场物理", "强场超快", "强场超快光学", "物理信息神经网络", "阿秒瞬态吸收", "非微扰量子场论", "高次谐波产生"]
 source_raw: "2025-2411.02177-physics-informed-neural-networks-viewpoint-for-solving-the-d.md"

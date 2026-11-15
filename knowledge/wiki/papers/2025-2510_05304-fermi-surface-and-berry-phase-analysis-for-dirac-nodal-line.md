@@ -2,9 +2,9 @@
 title: "SrGa2/BaGa2 Dirac节线半金属的Fermi面与Berry相位——一篇方法论警示论文"
 type: "papers"
 created: "2026-10-11T12:03:16Z"
-updated: "2026-10-31T11:46:37Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["papers", "Dirac节线半金属", "Berry相位", "Lifshitz-Kosevich拟合", "SrGa2", "BaGa2", "拓扑量子振荡", "方法论"]
-related: ["Berry", "Berry curvature probing", "Berry 曲率", "DFT+量子振荡联合方法", "High-order harmonic generation in solids", "Landé g-factor", "Nodal line semimetal", "Strong-field ultrafast optics", "arpes", "key-transient-quantum-phase-optical-20260726", "strong-field ultrafast optics", "强场超快", "强场超快光学", "强场驱动"]
+related: ["Berry curvature probing", "Berry 曲率", "DFT+量子振荡联合方法", "High-order harmonic generation in solids", "Landé g-factor", "Nodal line semimetal", "Strong-field ultrafast optics", "arpes", "key-transient-quantum-phase-optical-20260726", "strong-field ultrafast optics", "固体HHG", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2025-2510.05304-fermi-surface-and-berry-phase-analysis-for-dirac-nodal-line.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -73,7 +73,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature probing]]
 - [[Berry 曲率]]
 - [[DFT+量子振荡联合方法]]
@@ -84,6 +83,7 @@ review_status: "pending"
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[strong-field ultrafast optics]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

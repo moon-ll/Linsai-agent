@@ -2,9 +2,9 @@
 title: "Artificial intelligence for artificial materials: moiré atom（精读笔记）"
 type: "papers"
 created: "2026-09-13T12:04:04Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["moiré", "神经网络量子态", "多体电子", "Wigner分子", "强关联", "强场超快"]
-related: ["2303.08162", "Berry", "Berry 曲率", "TDDFT", "Wigner crystallization", "general-moire-strong-field-probe-20260726", "moiré atom", "强场探测多体态", "强场超快", "强场超快光学", "强场高次谐波", "强库仑相互作用", "电荷密度波", "精确对角化", "范德华异质结", "莫尔超晶格", "费米子神经网络"]
+related: ["2303.08162", "Berry 曲率", "TDDFT", "Wigner crystallization", "general-moire-strong-field-probe-20260726", "moiré atom", "强场探测多体态", "强场超快", "强场超快光学", "强场高次谐波", "强库仑相互作用", "电荷密度波", "精确对角化", "范德华异质结", "莫尔超晶格", "费米子神经网络"]
 source_raw: "2023-2303.08162-artificial-intelligence-for-artificial-materials-moiré-atom.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -128,7 +128,6 @@ I have enough information to provide a comprehensive analysis. The paper is abou
 ## 关联概念
 
 - [[2303.08162]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[Wigner crystallization]]

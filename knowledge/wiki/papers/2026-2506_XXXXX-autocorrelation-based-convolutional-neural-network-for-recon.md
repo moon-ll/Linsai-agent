@@ -2,7 +2,7 @@
 title: "2026-2506_XXXXX-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-26T13:11:26Z"
-updated: "2026-10-24T10:59:23Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["general-attosecond-streaking-20260822", "强场超快", "相干控制", "阿秒条纹相机"]
 source_raw: "2026-2506.XXXXX-autocorrelation-based-convolutional-neural-network-for-recon.md"

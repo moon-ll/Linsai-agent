@@ -2,9 +2,9 @@
 title: "2023-2306_14480-nonlinear-optics-using-intense-optical-coherent-state-superp"
 type: "papers"
 created: "2026-08-29T08:40:45Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Han", "Lewenstein", "Long", "Stammer", "二次谐波产生", "强场驱动", "量子几何", "非线性光学"]
+related: ["二次谐波产生", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2023-2306.14480-nonlinear-optics-using-intense-optical-coherent-state-superp.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -189,10 +189,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
-- [[Lewenstein]]
-- [[Long]]
-- [[Stammer]]
 - [[二次谐波产生]]
 - [[强场驱动]]
 - [[量子几何]]

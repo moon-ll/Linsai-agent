@@ -2,7 +2,7 @@
 title: "2026-2609.07426-charge-spin-conversion-in-altermagnets-electronic-anisotropy"
 type: "papers"
 created: "2026-11-01T06:07:10Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Edelstein effect", "altermagnet", "交变磁体", "交替磁体", "反铁磁", "反铁磁体", "埃德尔斯坦效应", "奈尔矢量", "对称性分析", "电荷–自旋转换", "第一性原理", "自旋分裂器效应", "自旋劈裂", "自旋电子学", "自旋轨道矩", "自旋轨道耦合", "自旋阀", "自旋霍尔效应", "铁磁体"]
 source_raw: "2026-2609.07426-charge-spin-conversion-in-altermagnets-electronic-anisotropy.md"

@@ -2,9 +2,9 @@
 title: "2026-2604_27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon"
 type: "papers"
 created: "2026-08-29T03:47:45Z"
-updated: "2026-10-31T11:50:02Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["2604.27342", "Berry", "Berry 曲率", "MnPS3", "Wang", "general-berry-mnps3-rashba-20260816", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
+related: ["2604.27342", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2604.27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -158,10 +158,8 @@ merged_from: ["wiki/papers/2604.27342.md"]
 ## 关联概念
 
 - [[2604.27342]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
-- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场驱动]]
 - [[相干声子]]

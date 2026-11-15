@@ -2,9 +2,9 @@
 title: "2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an"
 type: "papers"
 created: "2026-11-01T22:05:26Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["二次谐波产生", "RA-SHG", "偏振控制", "非线性光学", "量子材料表征", "实验装置"]
-related: ["2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an", "2504.03999", "Automated Polarization Rotation for Multi-Axis Rotational-Anisotropy Second Harmonic Generation Experiments", "Han", "Yan", "pump-probe", "tr-shg", "wikilink", "二次谐波产生", "二次谐波产生(SHG)", "强场超快", "非线性光学"]
+related: ["2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an", "2504.03999", "Automated Polarization Rotation for Multi-Axis Rotational-Anisotropy Second Harmonic Generation Experiments", "pump-probe", "tr-shg", "wikilink", "二次谐波产生", "二次谐波产生(SHG)", "强场超快", "非线性光学"]
 source_raw: "2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,8 +146,6 @@ merged_from: ["wiki/papers/2025-2504.03999-automated-polarization-rotation-for-m
 - [[2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an]]
 - [[2504.03999]]
 - [[Automated Polarization Rotation for Multi-Axis Rotational-Anisotropy Second Harmonic Generation Experiments]]
-- [[Han]]
-- [[Yan]]
 - [[pump-probe]]
 - [[tr-shg]]
 - [[wikilink]]

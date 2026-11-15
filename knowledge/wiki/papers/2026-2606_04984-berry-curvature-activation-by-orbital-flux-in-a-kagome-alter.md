@@ -2,9 +2,9 @@
 title: "2026-2606_04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter"
 type: "papers"
 created: "2026-09-27T00:40:34Z"
-updated: "2026-10-31T11:50:39Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2606.04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,9 +143,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

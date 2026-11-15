@@ -2,7 +2,7 @@
 title: "2025-2502_09897-artificial-intelligence-in-spectroscopy-advancing-chemistry"
 type: "papers"
 created: "2026-09-26T14:26:44Z"
-updated: "2026-10-25T18:59:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["TDDFT", "量子几何"]
 source_raw: "2025-2502.09897-artificial-intelligence-in-spectroscopy-advancing-chemistry.md"

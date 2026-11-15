@@ -2,9 +2,9 @@
 title: "强场瞬态三重调控：几何—相—配对"
 type: "concepts"
 created: "2026-10-31T11:14:55Z"
-updated: "2026-10-31T11:38:36Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["强场超快光学", "高次谐波发生", "量子几何", "瞬态相变", "光致超导"]
-related: ["Berry", "HHG 量子几何张量全息", "光致 η-pairing", "强场对称性工程", "强场超快", "强场超快光学", "瞬态非平衡相变", "量子几何", "量子几何张量", "非线性光学"]
+related: ["HHG 量子几何张量全息", "光致 η-pairing", "强场对称性工程", "强场超快", "强场超快光学", "瞬态非平衡相变", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "cross_analysis_2026-06-08.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -72,7 +72,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[HHG 量子几何张量全息]]
 - [[光致 η-pairing]]
 - [[强场对称性工程]]

@@ -2,9 +2,9 @@
 title: "2026-2608_26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o"
 type: "papers"
 created: "2026-09-27T00:19:26Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2608.26099", "Berry", "Berry 曲率", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
+related: ["2608.26099", "Berry 曲率", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,7 +114,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2608.26099]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[强场驱动]]
 - [[量子几何]]

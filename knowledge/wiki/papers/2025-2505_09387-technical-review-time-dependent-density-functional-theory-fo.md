@@ -2,9 +2,9 @@
 title: "面向阿秒物理的时变密度泛函理论技术综述：从气相到固体"
 type: "papers"
 created: "2026-10-28T18:51:12Z"
-updated: "2026-10-31T11:45:10Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["时变密度泛函理论", "阿秒物理", "高次谐波", "固相强场光学", "技术综述"]
-related: ["2505.09387", "Gao", "TDDFT", "general-quantum-geometry-inversion-20260726", "偏振依赖", "宏观传播效应", "实时 TDDFT", "强场超快", "强场超快光学", "强场驱动", "时变密度泛函理论", "电流傅里叶变换", "量子几何", "量子几何反演", "高次谐波谱"]
+related: ["2505.09387", "TDDFT", "general-quantum-geometry-inversion-20260726", "偏振依赖", "宏观传播效应", "实时 TDDFT", "强场超快", "强场超快光学", "强场驱动", "时变密度泛函理论", "电流傅里叶变换", "量子几何", "量子几何反演", "高次谐波谱"]
 source_raw: "2025-2505.09387-technical-review-time-dependent-density-functional-theory-fo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -142,7 +142,6 @@ Hedong Hou（单作者，math.AP / math.CA，2025-05-14 提交，51页+2图，MS
 ## 关联概念
 
 - [[2505.09387]]
-- [[Gao]]
 - [[TDDFT]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[偏振依赖]]

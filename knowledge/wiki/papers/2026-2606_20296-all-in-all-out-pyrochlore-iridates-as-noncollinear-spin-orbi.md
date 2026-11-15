@@ -2,9 +2,9 @@
 title: "2026-2606_20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi"
 type: "papers"
 created: "2026-09-26T22:42:22Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Yan", "arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "量子度规"]
+related: ["arpes", "general-new-idea-20260822", "交变磁体", "固体高次谐波", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "量子度规"]
 source_raw: "2026-2606.20296-all-in-all-out-pyrochlore-iridates-as-noncollinear-spin-orbi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,7 +110,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Yan]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]

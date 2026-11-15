@@ -2,9 +2,9 @@
 title: "应变调控 R-堆叠滑动铁电双层 2H-VX2 的自旋-能谷耦合"
 type: "papers"
 created: "2026-09-28T04:57:20Z"
-updated: "2026-10-31T11:43:48Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["应变工程", "自旋-能谷耦合", "滑动铁电", "2H-VX2", "多铁性", "Berry曲率", "反铁磁"]
-related: ["Berry", "Berry 曲率", "MnPS3", "MnPS3-Rashba提案", "R-堆叠滑动铁电", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "滑动铁电", "相干声子", "能谷极化", "能谷电子学", "自旋-能谷锁定", "谷极化"]
+related: ["Berry 曲率", "MnPS3", "MnPS3-Rashba提案", "R-堆叠滑动铁电", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "滑动铁电", "相干声子", "能谷极化", "能谷电子学", "自旋-能谷锁定", "谷极化"]
 source_raw: "2024-s41524-024-01288-5-strain-engineering-the-spin-valley-coupling-of-the-r-stackin.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,7 +73,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[MnPS3-Rashba提案]]

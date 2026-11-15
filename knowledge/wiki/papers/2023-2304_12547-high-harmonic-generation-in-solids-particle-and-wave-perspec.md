@@ -2,9 +2,9 @@
 title: "2023-2304_12547-high-harmonic-generation-in-solids-particle-and-wave-perspec"
 type: "papers"
 created: "2026-08-29T15:41:07Z"
-updated: "2026-10-31T11:41:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["三步模型", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "阿秒科学"]
+related: ["三步模型", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "阿秒科学"]
 source_raw: "2023-2304.12547-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "abstract"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 • ---
@@ -76,6 +78,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

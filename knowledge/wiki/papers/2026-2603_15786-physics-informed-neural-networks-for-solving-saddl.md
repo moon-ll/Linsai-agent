@@ -2,9 +2,9 @@
 title: "2026-2603_15786-physics-informed-neural-networks-for-solving-saddl"
 type: "papers"
 created: "2026-09-03T04:50:36Z"
-updated: "2026-10-31T11:49:18Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2603.15786", "2605.03794", "Berry", "三步模型", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "阿秒科学"]
+related: ["2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-", "2603.15786", "2605.03794", "三步模型", "固体HHG", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "阿秒科学"]
 source_raw: "2026-2603.15786-physics-informed-neural-networks-for-solving-saddl.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -243,8 +243,8 @@ Gap: 强场半经典计算的核心瓶颈是 SFA（强场近似）/ KFR 鞍点�
 - [[2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-]]
 - [[2603.15786]]
 - [[2605.03794]]
-- [[Berry]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[物理信息神经网络（PINN）]]
 - [[量子几何]]

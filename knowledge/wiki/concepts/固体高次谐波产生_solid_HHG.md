@@ -1,0 +1,24 @@
+---
+title: "固体高次谐波产生（solid HHG）"
+type: "concepts"
+created: "2026-11-14T11:34:41Z"
+updated: "2026-11-15T15:09:18Z"
+tags: []
+related: ["Berry 曲率", "阿秒科学"]
+source_raw: ""
+growth_stage: "seedling"
+confidence: 0.5
+source_reliability: "reliable"
+sources: ""
+- title: "general-mos2-20260905"
+source_type: "archived_proposal"
+---
+
+强场飞秒激光与物质相互作用的非微扰非线性过程，涉及带间跃迁与带内电流两类贡献；谐波的偏振、相位与截止结构携带能带色散、晶体对称性与 Berry 曲率信息，是阿秒科学与固体强场物理的主载体。
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->

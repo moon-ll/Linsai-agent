@@ -2,9 +2,9 @@
 title: "Berry曲率偶极"
 type: "concepts"
 created: "2026-11-08T05:06:55Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry曲率", "量子几何"]
+related: ["Berry曲率", "量子几何"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,7 +19,6 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry曲率]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

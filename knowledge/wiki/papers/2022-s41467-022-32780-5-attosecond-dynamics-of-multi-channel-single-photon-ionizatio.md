@@ -2,9 +2,9 @@
 title: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio"
 type: "papers"
 created: "2026-09-27T00:05:24Z"
-updated: "2026-10-31T11:41:05Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Han", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "三步模型", "强场电离", "强场超快", "相干控制", "阿秒条纹相机"]
+related: ["RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "三步模型", "强场电离", "强场超快", "相干控制", "阿秒条纹相机"]
 source_raw: "2022-s41467-022-32780-5-attosecond-dynamics-of-multi-channel-single-photon-ionizatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,7 +78,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]

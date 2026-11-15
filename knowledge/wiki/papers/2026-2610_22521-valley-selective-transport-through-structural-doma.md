@@ -2,9 +2,9 @@
 title: "菱方石墨烯四分之一金属中结构畴壁的谷选择输运"
 type: "papers"
 created: "2026-10-26T10:52:18Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["强场超快光学", "能谷电子学", "结构畴壁", "磁输运"]
-related: ["Berry", "动量空间手性", "序参量场", "强场超快", "强场超快光学", "林赛工作", "磁输运判据", "能谷极化", "能谷电子学", "能谷选择输运", "谷极化"]
+related: ["动量空间手性", "序参量场", "强场超快", "强场超快光学", "林赛工作", "磁输运判据", "能谷极化", "能谷电子学", "能谷选择输运", "谷极化"]
 source_raw: "2026-2610.22521-valley-selective-transport-through-structural-doma.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -111,7 +111,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[动量空间手性]]
 - [[序参量场]]
 - [[强场超快]]

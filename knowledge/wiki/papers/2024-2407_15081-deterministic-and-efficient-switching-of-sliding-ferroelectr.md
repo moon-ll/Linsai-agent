@@ -2,9 +2,9 @@
 title: "2024-2407_15081-deterministic-and-efficient-switching-of-sliding-ferroelectr"
 type: "papers"
 created: "2026-08-29T14:03:57Z"
-updated: "2026-10-31T11:42:40Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2407.15081", "Berry", "Berry 曲率", "Han", "Lange", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "滑动铁电", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["2407.15081", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "滑动铁电", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2407.15081-deterministic-and-efficient-switching-of-sliding-ferroelectr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -164,10 +164,7 @@ Memory is full. I'll skip the memory write and proceed directly with the structu
 ## 关联概念
 
 - [[2407.15081]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
-- [[Lange]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场驱动]]

@@ -2,7 +2,7 @@
 title: "Observation of Floquet-induced gap in graphene"
 type: "papers"
 created: "2026-10-13T10:50:03Z"
-updated: "2026-10-31T11:49:30Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["Floquet物理", "石墨烯", "trARPES", "瞬态能隙", "强场超快"]
 related: ["2603.28725", "Dirac材料", "Floquet诱导能隙", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "光致反常霍尔效应", "光致拓扑相变", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "时间分辨ARPES", "瞬态量子相", "范德华异质结"]
 source_raw: "2026-2603.28725-observation-of-floquet-induced-gap-in-graphene.md"

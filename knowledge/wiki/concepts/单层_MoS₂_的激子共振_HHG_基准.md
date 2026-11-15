@@ -2,9 +2,9 @@
 title: "单层 MoS₂ 的激子共振 HHG 基准"
 type: "concepts"
 created: "2026-10-31T11:39:03Z"
-updated: "2026-10-31T11:39:03Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Peterka"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,5 +19,5 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Peterka]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

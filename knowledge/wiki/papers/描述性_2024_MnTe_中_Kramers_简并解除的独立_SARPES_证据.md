@@ -2,9 +2,9 @@
 title: "（描述性）2024：MnTe 中 Kramers 简并解除的独立 SARPES 证据"
 type: "papers"
 created: "2026-11-07T06:23:04Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Krempaský"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Lee 等；Krempaský 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Krempaský]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

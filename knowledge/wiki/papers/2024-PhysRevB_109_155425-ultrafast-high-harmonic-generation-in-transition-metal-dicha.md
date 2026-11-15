@@ -2,9 +2,9 @@
 title: "2024-PhysRevB_109_155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha"
 type: "papers"
 created: "2026-09-27T02:25:21Z"
-updated: "2026-10-31T11:43:39Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "Berry 曲率", "TDDFT", "general-mos2-20260905", "强场超快", "有限尺寸效应", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "TDDFT", "general-mos2-20260905", "固体HHG", "强场超快", "有限尺寸效应", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-PhysRevB.109.155425-ultrafast-high-harmonic-generation-in-transition-metal-dicha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,10 +85,10 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[有限尺寸效应]]
 - [[非线性光学]]

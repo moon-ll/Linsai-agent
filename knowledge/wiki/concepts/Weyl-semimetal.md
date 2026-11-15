@@ -2,9 +2,9 @@
 title: "Weyl semimetal"
 type: "concepts"
 created: "2026-10-25T20:03:41Z"
-updated: "2026-10-31T11:38:27Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["Berry", "Berry curvature", "Berry curvature dipole", "Dirac semimetal", "altermagnet", "arpes", "chiral anomaly", "nonlinear Hall effect", "反常霍尔效应", "拓扑绝缘体", "自旋劈裂", "非线性霍尔效应"]
+related: ["Berry curvature", "Berry curvature dipole", "Dirac semimetal", "altermagnet", "arpes", "chiral anomaly", "nonlinear Hall effect", "反常霍尔效应", "拓扑绝缘体", "自旋劈裂", "非线性霍尔效应"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -41,7 +41,6 @@ aliases: ["Weyl semimetal"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature]]
 - [[Berry curvature dipole]]
 - [[Dirac semimetal]]

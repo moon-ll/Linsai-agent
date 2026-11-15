@@ -2,9 +2,9 @@
 title: "2026-2601_12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f"
 type: "papers"
 created: "2026-09-26T13:29:10Z"
-updated: "2026-10-31T11:48:38Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2601.12098", "Han", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["2601.12098", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2601.12098-real-symmetric-hamiltonian-enables-near-linear-scaling-for-f.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,7 +94,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2601.12098]]
-- [[Han]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

@@ -2,7 +2,7 @@
 title: "PLAN"
 type: "concepts"
 created: "2026-10-31T05:03:58Z"
-updated: "2026-10-31T05:33:55Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
 related: ["能谷电子学", "量子几何"]
 source_raw: "PLAN.md"

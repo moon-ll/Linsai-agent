@@ -2,9 +2,9 @@
 title: "光电子分辨亮压缩真空的相位依赖方差"
 type: "papers"
 created: "2026-11-03T10:54:54Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["强场超快光学", "亮压缩真空", "光电子成像", "相位敏感测量", "强场电离"]
-related: ["2610.31811", "BSV正交分量", "BSV驱动HHG", "Gorlach", "Jiang", "Rasputnyi", "TDSE", "VMI", "Wang", "bright squeezed vacuum", "亮压缩真空", "光电子动量分布", "压缩态", "强场电离", "强场超快", "强场超快光学", "明亮压缩真空", "相干场相位参考", "非线性读出", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2610.31811", "BSV正交分量", "BSV驱动HHG", "TDSE", "VMI", "bright squeezed vacuum", "亮压缩真空", "光电子动量分布", "压缩态", "强场电离", "强场超快", "强场超快光学", "明亮压缩真空", "相干场相位参考", "非线性读出", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2610.31811-photoelectrons-resolve-the-phase-dependent-variance-of-brigh.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -158,12 +158,8 @@ BSV 场分布：Husimi 函数给出 rms 宽度 a = 0.98（噪声轴）与 b = 0.
 - [[2610.31811]]
 - [[BSV正交分量]]
 - [[BSV驱动HHG]]
-- [[Gorlach]]
-- [[Jiang]]
-- [[Rasputnyi]]
 - [[TDSE]]
 - [[VMI]]
-- [[Wang]]
 - [[bright squeezed vacuum]]
 - [[亮压缩真空]]
 - [[光电子动量分布]]

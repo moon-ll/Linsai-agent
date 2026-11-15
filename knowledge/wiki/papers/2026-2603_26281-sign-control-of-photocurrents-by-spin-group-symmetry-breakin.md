@@ -2,9 +2,9 @@
 title: "2026-2603_26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin"
 type: "papers"
 created: "2026-08-29T08:55:34Z"
-updated: "2026-10-31T11:49:28Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "交变磁体", "位移电流", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "载波包络相位", "量子几何", "非线性光学"]
+related: ["交变磁体", "位移电流", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "载波包络相位", "量子几何", "非线性光学"]
 source_raw: "2026-2603.26281-sign-control-of-photocurrents-by-spin-group-symmetry-breakin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -88,7 +88,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[交变磁体]]
 - [[位移电流]]
 - [[强场超快]]

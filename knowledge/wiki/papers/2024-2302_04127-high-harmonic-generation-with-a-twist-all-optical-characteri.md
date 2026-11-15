@@ -2,9 +2,9 @@
 title: "2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri"
 type: "papers"
 created: "2026-08-29T05:22:03Z"
-updated: "2026-10-31T11:41:36Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2302.04127", "A", "B", "Berry", "Berry 曲率", "Silva", "arpes", "general-moire-strong-field-probe-20260726", "反常速度", "层间耦合", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2302.04127", "A", "B", "Berry 曲率", "arpes", "general-moire-strong-field-probe-20260726", "反常速度", "固体HHG", "层间耦合", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2302.04127-high-harmonic-generation-with-a-twist-all-optical-characteri.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -199,12 +199,11 @@ MATBG自2018年Cao等人首次发现以来迅速成为凝聚态物理的热点�
 - [[2302.04127]]
 - [[A]]
 - [[B]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Silva]]
 - [[arpes]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[反常速度]]
+- [[固体HHG]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场超快光学]]

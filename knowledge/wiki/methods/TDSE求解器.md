@@ -2,22 +2,22 @@
 title: "TDSE求解器"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["计算方法", "TDSE", "数值模拟", "type/method", "topic/HHG", "status/mature", "status/growing"]
-related: ["1401.2878", "1609.09852", "1807.01616", "2012.10328", "2020-2012_10328-deep-learning-and-high-harmonic-generation", "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2025-2512_15370-orientation-dependent-high-harmonic-generation-in-zno", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2610.35991-theoretical-study-of-high-order-harmonic-generation-in-solid", "2304.11661", "2311.13309", "2312.14174", "2405.01351", "2407.09662", "2409.03622", "2502.08811", "2506.07445", "2506.10379", "2509.06647", "2511.12372", "2512.15370", "2512.24496", "2604.06703", "2606.22714", "2609.20559", "5-11", "Berry", "Berry曲率", "CEP稳定", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "Floquet工程", "Floquet边带", "Hamiltonian learning via inverse physics-informed neural networks", "Han", "Han & Wörner (2024)", "Lewenstein", "Lewenstein模型", "RABBIT", "RABBITT", "TDDFT", "TDSE", "Ueda", "arpes", "circular-dichroism", "rainbow-RABBITT", "strong-field-ionization", "三步模型", "亮压缩真空", "压缩真空态", "固态高次谐波", "圆二色性", "带内/带间电流分解", "强场电离", "强场驱动", "掺杂体系中固态高次谐波生成对激光场强的依赖", "物理信息神经网络（PINN）", "相位匹配", "高次谐波产生", "高次谐波光谱学"]
+related: ["1401.2878", "1609.09852", "1807.01616", "2012.10328", "2020-2012_10328-deep-learning-and-high-harmonic-generation", "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2025-2512_15370-orientation-dependent-high-harmonic-generation-in-zno", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2610.35991-theoretical-study-of-high-order-harmonic-generation-in-solid", "2304.11661", "2311.13309", "2312.14174", "2405.01351", "2407.09662", "2409.03622", "2502.08811", "2506.07445", "2506.10379", "2509.06647", "2511.12372", "2512.15370", "2512.24496", "2604.06703", "2606.22714", "2609.20559", "5-11", "Berry曲率", "CEP稳定", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "Floquet工程", "Floquet边带", "Hamiltonian learning via inverse physics-informed neural networks", "Han & Wörner (2024)", "Lewenstein模型", "RABBIT", "RABBITT", "TDDFT", "TDSE", "Ueda", "arpes", "circular-dichroism", "rainbow-RABBITT", "strong-field-ionization", "三步模型", "亮压缩真空", "压缩真空态", "固体HHG", "固态高次谐波", "圆二色性", "带内/带间电流分解", "强场电离", "强场驱动", "掺杂体系中固态高次谐波生成对激光场强的依赖", "物理信息神经网络（PINN）", "电荷密度波", "相位匹配", "高次谐波产生", "高次谐波光谱学", "高次谐波谱学：一维准晶中的迁移率边"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["TDSE-solver", "time-dependent-schrodinger", "含时薛定谔求解"]
-updated_at: "2026-11-08T14:08:00Z"
-settled_count: 37
+updated_at: "2026-11-15T10:23:15Z"
+settled_count: 39
 ---
 
 <!-- methods-settle:v1 -->
 
 ## 原理
 
-TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既可作为物理引擎为深度学习正/逆网络生成带物理标签的训练集（单活性电子TDSE批量生成脉冲参数-光电子动量谱数据对），也可作为量子计量学基准验证SFA框架下的Fisher信息结论、与SFA量子轨迹联用验证电子波包干涉并提取势垒下电离量子轨迹参数；在量子光HHG方向，经TDSE/SFA校验确立偶次谐波幅值对2ω场强的线性标度（源于微扰展开与选择律，可外推至库仑修正与固体HHG），支撑BSV双色驱动原子介质HHG中高斯纠缠谐波态涌现、多模关联与量子隐形传态优势边界的解析刻画，且量子化BSV驱动场模型给出谐波偶极辐射继承驱动场压缩与关联结构、是Wigner负性出现的根源；在含库仑（模型）势的数值模拟中作为真值已知的合成条纹谱基准，可升级为双电子全关联TDSE（He在XUV+IR场、He与H2 crRABBITT）或经含时R-matrix（RMT）内外区耦合推进至F⁻九电子体系；在RABBITT家族中充当幅相提取理论基准（cuRABBITT揭示He/Ar强共振与Xe Cooper类极小、crRABBITT变IR载频分辨全谱边带并分离直接/共振通道），并可验证RABBITT类半经典理论（至中强探针场）、扩展至随机量子光场（Husimi分布采样+系综平均）；阿秒条纹方面以单/双活性电子从头TDSE全模拟分离激光场致时间平移（tCLC与tdLC），与BSR多电子EWS延迟组合验证亚阿秒精度严格可加分解；求解域从气相原子推广至固态——动量空间多能带TDSE、晶体动量表象少带多能级TDSE、紧束缚两带链/实空间TDSE、学习TB哈密顿量上的传播、周期晶格势MgO超短脉冲模拟、准周期Aubry-André-Harper链并新扩展至连续极限非公度势的一维mobility edge体系（强场实时传播直接模拟电子波包动力学并提取谐波谱、避开布里渊区周期性假设，支撑mobility edge的高次谐波光谱学）、Kondo格子斯格明子晶体与Haldane/Kane-Mele拓扑模型、显式掺杂半导体带模型，以及沿多晶向的取向分辨TDSE模拟（ZnO中直接给出谐波谱随晶体取向与偏振角的定量变化）；并可做亚周期Floquet工程含时演化、XUV+IR条纹Ne全模拟、泵浦-探测CD映射，以及以精确解为全量子数值基准定量标定半经典模型在谱形、截止与相位上的误差幅度——最新扩展至以TDSE精确解对比谐波产额与相位，校验高精度半经典强场Herman-Kluk传播子方法的精度与适用范围。
+TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既作为深度学习正/逆网络的物理引擎批量生成带物理标签训练集（单活性电子TDSE生成脉冲参数-光电子动量谱数据对），又作为机器学习仿真器的真值与训练数据来源提供量子动力学样本供仿真器学习，并在贝叶斯参数估计中充当似然函数的物理内核、把待估参数映射为时间分辨可观测量供与数据比对，还作为量子计量学基准验证SFA框架Fisher信息结论、与SFA量子轨迹联用验证电子波包干涉并提取势垒下电离轨迹参数；在量子光HHG方向经TDSE/SFA校验确立偶次谐波幅值对2ω场强的线性标度（源于微扰展开与选择律，论证性外推至库仑修正与固体HHG），支撑BSV双色驱动下高斯纠缠谐波态与量子隐形传态优势边界的解析刻画，且量子化BSV驱动场模型表明谐波偶极辐射继承驱动场压缩与关联结构、是Wigner负性出现的根源；在含库仑（模型）势模拟中作为真值已知的合成条纹谱基准，可升级为双电子全关联TDSE（He在XUV+IR场、He与H2 crRABBITT）或经含时R-matrix内外区耦合推进至F⁻九电子体系，并可做含各向异性分波与残余势的全维从头计算——复现实验偏差、确认各向同性渐近近似的破缺源于非渐近与非各向同性贡献；在RABBITT家族中充当幅相提取理论基准（cuRABBITT揭示He/Ar强共振与Xe Cooper类极小、crRABBITT变IR载频分辨全谱边带并分离直接/共振通道），并可验证RABBITT类半经典理论（至中强探针场）及扩展至随机量子光场（Husimi分布采样+系综平均）；阿秒条纹方面以单/双活性电子从头TDSE全模拟分离激光场致时间平移（tCLC与tdLC），与BSR多电子EWS延迟组合验证亚阿秒精度严格可加分解；求解域从气相原子推广至固态——动量空间多能带/晶体动量表象少带TDSE、紧束缚两带链与实空间TDSE、学习TB哈密顿量上的传播、周期晶格势MgO超短脉冲模拟、准周期Aubry-André-Harper链并扩展至连续极限非公度势的一维mobility edge体系（强场实时传播直接模拟波包动力学并提取谐波谱、避开布里渊区周期性假设）、Kondo格子斯格明子晶体与Haldane/Kane-Mele拓扑模型、显式掺杂半导体带模型，以及沿多晶向的取向分辨模拟（ZnO中定量给出谐波谱随晶体取向与偏振角的变化）；并可做亚周期Floquet工程含时演化、XUV+IR条纹Ne全模拟、泵浦-探测CD映射，以及以精确解为全量子数值基准定量标定半经典模型在谱形、截止与相位上的误差幅度——最新扩展至以TDSE精确解对比谐波产额与相位，校验高精度半经典强场Herman-Kluk传播子方法的精度与适用范围。
 
 ## 参数表
 
@@ -36,7 +36,7 @@ TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一�
 
 ## 适用边界
 
-TDSE逐点全维数值求解成本高，作为训练标签源时精度与边界由参数空间覆盖决定，从头算能力受激光强度/波长/波形参数限制、数值结果仅对应特定参数点而无解析洞察；量子光HHG方向的高斯纠缠结论以低耗尽条件和谐波幅值对驱动场涨落的线性依赖（微扰区）为前提，随压缩参数r增大线性近似失效、谐波态转向非高斯，且单正交象限BSV模型仅捕获主导统计性质，偶次谐波线性标度向库仑修正与固体HHG的外推属论证性外推而非直接验证；'物理精确'以单活性电子近似为前提，多电子关联需双电子全关联TDSE或RMT多体TDSE（已示范F⁻九电子），成本随电子数急剧攀升；Ne条纹基准中SAE/双活性电子TDSE+BSR的2s-2p相对时延比实验小约2倍，存在shake-up伴线污染时SAE时延基准须保持警觉，其亚阿秒可加分解以XUV弱场一阶微扰与IR中等强场为前提；cuRABBITT理论基准采用单活性电子+模型势TDSE，共振/Cooper极小预言限于He/Ar/Xe及所设圆偏阈下运动学区间；crRABBITT需在多IR载频下重复计算且以谱峰足够宽未重叠为条件；固态各实现（少带多能级、紧束缚链/实空间、学习哈密顿量、掺杂模型、拓扑模型、取向分辨ZnO）均限于各自模型设定与所模拟参数区间、不含电子-电子关联与宏观传播，其中ZnO取向分辨模拟与实验的偏差（理论三重调制 vs 实验四重对称）提示结果对激光波长与峰值强度敏感、不直接外推至真实三维材料；新增的连续极限非公度势实时传播属一维模型体系，其mobility edge谐波光谱结论限于所模拟的势形与场参数窗口，虽避开布里渊区周期性假设但不覆盖电子-电子关联与宏观传播；以TDSE精确解为基准的半经典标定（含Herman-Kluk传播子的谐波产额与相位对比）所划定的精度与适用范围仅对所校验体系与参数区间成立，不外推到未覆盖的场强/体系。
+TDSE逐点全维求解成本高：作为训练标签源或机器学习仿真器真值时精度与可靠域由参数空间覆盖决定、仿真器不能外推训练样本分布之外，作为贝叶斯参数估计似然内核时须随采样链反复调用正向求解、成本随待估参数维数与链长急剧攀升，且从头算能力受激光强度/波长/波形参数限制、数值结果仅对应特定参数点而无解析洞察；量子光HHG的高斯纠缠结论以低耗尽条件和谐波幅值对驱动场涨落的线性依赖（微扰区）为前提，随压缩参数r增大线性近似失效、谐波态转向非高斯，单正交象限BSV模型仅捕获主导统计性质，偶次谐波线性标度向库仑修正与固体HHG的外推属论证性外推而非直接验证；'物理精确'以单活性电子近似为前提，多电子关联需双电子全关联TDSE或RMT多体TDSE（已示范F⁻九电子），成本随电子数急剧攀升；Ne条纹基准中SAE/双活性电子TDSE+BSR的2s-2p相对时延比实验小约2倍，存在shake-up伴线污染时须保持警觉，其亚阿秒可加分解以XUV弱场一阶微扰与IR中等强场为前提；cuRABBITT理论基准限于单活性电子+模型势TDSE及He/Ar/Xe所设圆偏阈下运动学区间，crRABBITT需在多IR载频下重复计算且以谱峰足够宽未重叠为条件；全维TDSE基准本身证实各向同性渐近近似会因非渐近、非各向同性贡献而破缺，凡依赖该近似的解析结论在相应实验比对区间不适用；固态各实现（少带多能级、紧束缚链/实空间、学习哈密顿量、掺杂模型、拓扑模型、取向分辨ZnO）均限于各自模型设定与所模拟参数区间、不含电子-电子关联与宏观传播，ZnO理论三重调制与实验四重对称的偏差提示结果对激光波长与峰值强度敏感、不直接外推至真实三维材料，连续极限非公度势实时传播属一维模型、其mobility edge谐波光谱结论限于所模拟势形与场参数窗口；以TDSE精确解为基准的半经典标定（含Herman-Kluk传播子的谐波产额与相位对比）所划定的精度与适用范围仅对所校验体系与参数区间成立，不外推到未覆盖的场强/体系。
 
 ## 代表作
 
@@ -51,10 +51,6 @@ TDSE逐点全维数值求解成本高，作为训练标签源时精度与边界�
 
 ## 证据日志
 
-- 2026-10-17｜r75｜仅简报｜[paper:2025-111.085107-circular-dichroism-of-the-dipole-transition-in-nanosized-top] 强场含时动力学模拟（TDSE 类）：把线性 CD 与强场 HHG 偏振响应定量联系，验证椭圆率-Chern 符号映射的参数稳健性。
-- 2026-10-17｜r75｜仅简报｜[paper:2025-2512.02623-high-harmonic-generation-from-two-weakly-coupled-molecules-a] 强场含时演化（TB 基矢 TDSE/密度矩阵）：在紧束缚基矢中实时演化强场驱动的布居与含时偶极，经傅里叶变换得到谐波谱，支撑峰值翻转的机制分析。
-- 2026-10-17｜r75｜仅简报｜[paper:2025-s00340-025-08509-9-influence-of-non-uniform-distribution-of-doped-atoms-in-semi] 含时薛定谔方程（TDSE）半导体带模型：在带模型中显式引入非均匀掺杂势，直接建立掺杂空间分布与谐波谱形（亚带隙增强、平台抑制、偶次谐波）的因果关联。
-- 2026-10-17｜r76｜仅简报｜[paper:2024-s00340-024-08251-8-high-order-harmonic-generation-in-a-doped-semiconductor-by-i] 含时薛定谔方程（TDSE）数值模拟（一维周期势模型半导体）：在掺杂初始条件下直接求解固态电子动力学，得到谐波谱及双平台结构随参数的演化。
 - 2026-10-17｜r76｜仅简报｜[paper:2024-2304.11661-laser-field-strength-dependence-of-solid-high-harmonic-gener] TDSE（一维周期势+掺杂模型势）：在单电子数值实验中显式包含掺杂/杂质势，直接对比掺杂与本征系统的全阶次HHG谱。
 - 2026-10-17｜r80｜仅简报｜[paper:2023-2308.15087-on-the-limitations-of-the-semi-classical-picture-in-high-har] 含时薛定谔方程（TDSE）数值基准：以全量子数值解为对照，定量标定半经典模型在谱形、截止与相位预言上的误差幅度。
 - 2026-10-18｜r82｜回原文｜[paper:2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim] 亚周期含时模拟（TDSE / 半导体布洛赫方程）：数值求解含时薛定谔方程以追踪能带在单周期内的建立与演化
@@ -81,6 +77,10 @@ TDSE逐点全维数值求解成本高，作为训练标签源时精度与边界�
 - 2026-11-07｜r117｜回原文｜[paper:2025-2512.15370-orientation-dependent-high-harmonic-generation-in-zno] 取向分辨强场 TDSE 数值模拟：沿多个晶向求解含时薛定谔方程，直接给出谐波谱随晶体取向的定量变化。
 - 2026-11-07｜r121｜仅简报｜[paper:2026-2601.17164-highly-accurate-semiclassical-strong-field-herman-kluk-propa] TDSE 精确解基准校验：以含时薛定谔方程精确解对比谐波产额与相位，标定了半经典方法的精度与适用范围。
 - 2026-11-08｜r127｜仅简报｜[paper:2025-2509.06647-high-harmonic-spectroscopy-of-mobility-edges-in-one-dimensio] 强场含时薛定谔方程实时传播（连续极限非公度势）：直接模拟强场驱动下的电子波包动力学并提取谐波谱，避开布里渊区周期性假设。
+- 2026-11-14｜r134｜仅简报｜[paper:2025-2502.11342-revisiting-the-charge-density-wave-superlattice-of-1t-tise2] 选区电子衍射（SAED）：以空间分辨方式映射CDW超晶格反射，识别出两种空间分离、层间排序不同的CDW相。
+- 2026-11-15｜r139｜仅简报｜[paper:2026-2603.15293-breakdown-of-the-isotropic-asymptotic-approximation-in-two-c] 全维含时薛定谔方程（TDSE）模拟：包含各向异性分波与残余势的全维从头计算复现实验偏差，确认破缺源于非渐近、非各向同性贡献。
+- 2026-11-15｜r139｜仅简报｜[paper:2024-2405.20931-machine-learning-emulator-for-tdse] TDSE 数值求解（强场模拟）：作为真值与训练数据来源，提供机器学习仿真器学习所需的量子动力学样本。
+- 2026-11-15｜r139｜仅简报｜[paper:2024-2403.17274-bayesian-parameter-estimation-for-quantum-dynamics] 含时量子动力学正向模型（TDSE类模拟）：作为似然函数的物理内核，把待估参数映射为时间分辨可观测量供与数据比对。
 
 <!-- /methods-settle:v1 -->
 
@@ -138,16 +138,13 @@ TDSE（含时薛定谔方程）数值求解是 HHG 理论的"ground truth"。Lew
 - [[2606.22714]]
 - [[2609.20559]]
 - [[5-11]]
-- [[Berry]]
 - [[Berry曲率]]
 - [[CEP稳定]]
 - [[Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji]]
 - [[Floquet工程]]
 - [[Floquet边带]]
 - [[Hamiltonian learning via inverse physics-informed neural networks]]
-- [[Han]]
 - [[Han & Wörner (2024)]]
-- [[Lewenstein]]
 - [[Lewenstein模型]]
 - [[RABBIT]]
 - [[RABBITT]]
@@ -161,6 +158,7 @@ TDSE（含时薛定谔方程）数值求解是 HHG 理论的"ground truth"。Lew
 - [[三步模型]]
 - [[亮压缩真空]]
 - [[压缩真空态]]
+- [[固体HHG]]
 - [[固态高次谐波]]
 - [[圆二色性]]
 - [[带内/带间电流分解]]
@@ -168,7 +166,9 @@ TDSE（含时薛定谔方程）数值求解是 HHG 理论的"ground truth"。Lew
 - [[强场驱动]]
 - [[掺杂体系中固态高次谐波生成对激光场强的依赖]]
 - [[物理信息神经网络（PINN）]]
+- [[电荷密度波]]
 - [[相位匹配]]
 - [[高次谐波产生]]
 - [[高次谐波光谱学]]
+- [[高次谐波谱学：一维准晶中的迁移率边]]
 <!-- /linsai-wikilinks -->

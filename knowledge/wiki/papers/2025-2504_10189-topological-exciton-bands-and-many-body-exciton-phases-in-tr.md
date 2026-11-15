@@ -2,9 +2,9 @@
 title: "过渡金属二硫属化物三层异质结构中的拓扑激子带与多体激子相"
 type: "papers"
 created: "2026-10-20T10:51:40Z"
-updated: "2026-10-31T11:44:56Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["拓扑激子带", "莫尔激子", "TMD三层异质结", "多体激子相", "强场超快光学"]
-related: ["2504.10189", "II型能带对齐", "Yan", "general-mos2-20260905", "圆二色性", "多体相变", "层间耦合", "强场超快", "强场超快光学", "激子动力学", "莫尔异质结", "超快光学探测"]
+related: ["2504.10189", "II型能带对齐", "general-mos2-20260905", "圆二色性", "多体相变", "层间耦合", "强场超快", "强场超快光学", "激子动力学", "莫尔异质结", "超快光学探测"]
 source_raw: "2025-2504.10189-topological-exciton-bands-and-many-body-exciton-phases-in-tr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -139,7 +139,6 @@ merged_from: ["wiki/papers/2504.10189.md"]
 
 - [[2504.10189]]
 - [[II型能带对齐]]
-- [[Yan]]
 - [[general-mos2-20260905]]
 - [[圆二色性]]
 - [[多体相变]]

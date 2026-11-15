@@ -2,14 +2,14 @@
 title: "PIMD + rt-TDDFT 模拟液态水核量子 HHG"
 type: "methods"
 created: "2026-10-22T04:55:35Z"
-updated: "2026-10-31T11:37:59Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法卡", "液相HHG", "核量子效应", "TDDFT", "系综平均"]
-related: ["2610.19967", "Han", "TDDFT", "液态水中的高次谐波生成探测核量子涨落"]
+related: ["2610.19967", "TDDFT", "固体HHG", "液态水中的高次谐波生成探测核量子涨落"]
 source_raw: "2610.19967"
 growth_stage: "growing"
 confidence: 0.9
 source_reliability: "reliable"
-sources: "- title: \\\"2610.19967\\\"\n  source_type: \\\"paper\\\"\n- title: \\\"briefing-2026-10-15.md\\\"\n  source_type: \\\"briefing\"
+sources: "- title: \\\\\\\"2610.19967\\\\\\\"\n  source_type: \\\\\\\"paper\\\\\\\"\n- title: \\\\\\\"briefing-2026-10-15.md\\\\\\\"\n  source_type: \\\\\\\"briefing\"
 ---
 
 # PIMD + rt-TDDFT 模拟液态水核量子 HHG
@@ -63,7 +63,7 @@ sources: "- title: \\\"2610.19967\\\"\n  source_type: \\\"paper\\\"\n- title: \\
 ## 关联概念
 
 - [[2610.19967]]
-- [[Han]]
 - [[TDDFT]]
+- [[固体HHG]]
 - [[液态水中的高次谐波生成探测核量子涨落]]
 <!-- /linsai-wikilinks -->

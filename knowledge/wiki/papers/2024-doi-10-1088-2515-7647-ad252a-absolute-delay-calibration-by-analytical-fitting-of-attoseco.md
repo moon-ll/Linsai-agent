@@ -2,7 +2,7 @@
 title: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco"
 type: "papers"
 created: "2026-09-26T13:48:18Z"
-updated: "2026-10-31T11:43:43Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "阿秒条纹相机"]
 source_raw: "2024-doi-10-1088-2515-7647-ad252a-absolute-delay-calibration-by-analytical-fitting-of-attoseco.md"

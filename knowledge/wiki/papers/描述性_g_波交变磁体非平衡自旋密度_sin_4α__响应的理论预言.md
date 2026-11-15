@@ -2,9 +2,9 @@
 title: "（描述性）g 波交变磁体非平衡自旋密度 sin(4α) 响应的理论预言"
 type: "papers"
 created: "2026-11-07T06:23:04Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Haag"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Haag 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Haag]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

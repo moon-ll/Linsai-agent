@@ -2,9 +2,9 @@
 title: "解析tight-binding"
 type: "methods"
 created: "2026-10-31T05:33:54Z"
-updated: "2026-10-31T11:38:14Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2610.15251", "2610.19967", "Ciappina", "Han", "TDDFT"]
+related: ["2610.15251", "2610.19967", "TDDFT"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -66,7 +66,5 @@ source_type: "briefing"
 
 - [[2610.15251]]
 - [[2610.19967]]
-- [[Ciappina]]
-- [[Han]]
 - [[TDDFT]]
 <!-- /linsai-wikilinks -->

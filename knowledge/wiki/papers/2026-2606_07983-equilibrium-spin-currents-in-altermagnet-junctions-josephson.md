@@ -2,15 +2,16 @@
 title: "2026-2606.07983-equilibrium-spin-currents-in-altermagnet-junctions-josephson"
 type: "papers"
 created: "2026-11-01T08:08:19Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "HHG", "MnPS3", "p波磁体", "wikilink", "交变磁体", "反铁磁体", "强场超快", "无耗散输运", "紧束缚模型", "约瑟夫森效应", "约瑟夫森结", "自旋劈裂", "自旋泵浦", "自旋流", "铁磁体", "高次谐波产生"]
+related: ["HHG", "MnPS3", "p波磁体", "wikilink", "交变磁体", "反铁磁体", "强场超快", "无耗散输运", "紧束缚模型", "约瑟夫森效应", "约瑟夫森结", "自旋劈裂", "自旋泵浦", "自旋流", "铁磁体", "高次谐波产生"]
 source_raw: "2026-2606.07983-equilibrium-spin-currents-in-altermagnet-junctions-josephson.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
-  # Equilibrium spin currents in altermagnet junctions: Josephson-like and anomalous transport
+
+# Equilibrium spin currents in altermagnet junctions: Josephson-like and anomalous transport
 
   ## 研究问题（Research Question）
 
@@ -59,7 +60,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[HHG]]
 - [[MnPS3]]
 - [[p波磁体]]

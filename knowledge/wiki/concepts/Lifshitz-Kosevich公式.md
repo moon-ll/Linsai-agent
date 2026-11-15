@@ -2,9 +2,9 @@
 title: "Lifshitz-Kosevich公式"
 type: "concepts"
 created: "2026-09-27T12:39:55Z"
-updated: "2026-10-31T11:38:23Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["量子振荡", "LK分析", "SdH振荡"]
-related: ["Berry", "Berry曲率", "Kubo公式", "Kubo公式线性响应输运计算", "三步模型", "交变磁体", "量子几何", "高次谐波产生"]
+related: ["Berry曲率", "Kubo公式", "Kubo公式线性响应输运计算", "三步模型", "交变磁体", "固体HHG", "量子几何", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -49,12 +49,12 @@ Lifshitz-Kosevich formula 的核心原理与直觉锚点，配合 [[高次谐波
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry曲率]]
 - [[Kubo公式]]
 - [[Kubo公式线性响应输运计算]]
 - [[三步模型]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[量子几何]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

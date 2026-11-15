@@ -2,9 +2,9 @@
 title: "2026-2610.35672-theoretical-description-of-high-harmonic-spectrosc"
 type: "papers"
 created: "2026-11-01T18:06:51Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "HHG光谱学"]
-related: ["2403.14906", "2409.04216", "2504.06130", "Berry", "Lewenstein", "Lewenstein 模型", "Theoretical description of high-harmonic spectroscopy for uniaxial nematic and isotropic liquid crystals", "含时密度泛函", "含时密度泛函理论", "强场物理", "强场近似", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波谱学"]
+related: ["2403.14906", "2409.04216", "2504.06130", "Lewenstein 模型", "Theoretical description of high-harmonic spectroscopy for uniaxial nematic and isotropic liquid crystals", "含时密度泛函", "含时密度泛函理论", "固体HHG", "强场物理", "强场近似", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波谱学"]
 source_raw: "2026-2610.35672-theoretical-description-of-high-harmonic-spectrosc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,12 +109,11 @@ Gap: 液晶 (LC) 靠可控光学各向异性是线性光学与显示技术的支
 - [[2403.14906]]
 - [[2409.04216]]
 - [[2504.06130]]
-- [[Berry]]
-- [[Lewenstein]]
 - [[Lewenstein 模型]]
 - [[Theoretical description of high-harmonic spectroscopy for uniaxial nematic and isotropic liquid crystals]]
 - [[含时密度泛函]]
 - [[含时密度泛函理论]]
+- [[固体HHG]]
 - [[强场物理]]
 - [[强场近似]]
 - [[阿秒科学]]

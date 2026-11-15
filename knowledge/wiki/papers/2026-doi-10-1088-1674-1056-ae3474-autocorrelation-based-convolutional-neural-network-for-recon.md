@@ -2,7 +2,7 @@
 title: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon"
 type: "papers"
 created: "2026-09-25T21:13:15Z"
-updated: "2026-10-25T19:05:45Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["FROG", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "强场超快", "瞬态量子相位", "阿秒条纹相机"]
 source_raw: "2026-doi-10-1088-1674-1056-ae3474-autocorrelation-based-convolutional-neural-network-for-recon.md"

@@ -2,9 +2,9 @@
 title: "Uncertainty Quantification and Propagation in Atomistic Machine Learning（原子机器学习中的不确定性量化与传播）"
 type: "papers"
 created: "2026-11-07T10:55:10Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["不确定性量化", "机器学习势函数", "分子动力学", "概率机器学习", "基准测试"]
-related: ["Long", "TDDFT", "分子动力学模拟", "强场激光与物质相互作用", "强场超快", "强场超快光学", "强场驱动", "机器学习势", "模型校准"]
+related: ["TDDFT", "分子动力学模拟", "强场激光与物质相互作用", "强场超快", "强场超快光学", "强场驱动", "机器学习势", "模型校准"]
 source_raw: "2024-2405.02461-uncertainty-quantification-and-propagation-in-atomistic-mach.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,19 +46,6 @@ review_status: "pending"
 - 原始材料：2024-2405.02461-uncertainty-quantification-and-propagation-in-atomistic-mach.md
 - 蒸馏时间：2026-11-07T10:55:10Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Long]]
-- [[TDDFT]]
-- [[分子动力学模拟]]
-- [[强场激光与物质相互作用]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[机器学习势]]
-- [[模型校准]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +62,16 @@ review_status: "pending"
 **适用边界**：摘要级来源：方法分类与基准主要针对平衡/近平衡原子模拟场景——强场驱动高度非平衡、含时外场下的 UQ 校准是否仍成立需专门检验；不确定性沿 MD 轨迹传播的误差累积规律（随模拟时长放大与否、可信时长界定）在强场场景缺实证；高保真 UQ 计算开销与大规模 long-time 模拟需求的矛盾在超快算力预算下的权衡未给；UQ 结果与实验可观测量（HHG 谱、超快衍射信号）误差条的对接是开放方法学接口。
 **代表作**：Uncertainty Quantification and Propagation in Atomistic Machine Learning, arXiv:2405.02461 (2024)
 *方法卡回补 2026-11-07*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[分子动力学模拟]]
+- [[强场激光与物质相互作用]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[机器学习势]]
+- [[模型校准]]
+<!-- /linsai-wikilinks -->

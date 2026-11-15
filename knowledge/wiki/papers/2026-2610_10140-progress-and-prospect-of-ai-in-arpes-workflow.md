@@ -2,7 +2,7 @@
 title: "2026-2610.10140-progress-and-prospect-of-ai-in-arpes-workflow"
 type: "papers"
 created: "2026-11-01T20:02:54Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["AI", "AI for Science", "ARPES", "arpes", "卷积神经网络", "可解释性", "多体相互作用", "数据去噪", "机器学习", "泛化", "深度学习", "电声耦合", "能带结构", "能带追踪", "自主实验", "自能", "角分辨光电子能谱", "谱函数", "谱峰识别", "费米面"]
 source_raw: "2026-2610.10140-progress-and-prospect-of-ai-in-arpes-workflow.md"

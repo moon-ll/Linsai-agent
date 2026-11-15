@@ -2,9 +2,9 @@
 title: "2026-2606_15279-on-the-flow-of-electrically-charged-particles-in-a"
 type: "papers"
 created: "2026-08-29T16:28:12Z"
-updated: "2026-10-31T12:58:02Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "Yan", "交变磁体", "强场驱动", "相干声子", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
+related: ["交变磁体", "固体HHG", "强场驱动", "相干声子", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.15279-on-the-flow-of-electrically-charged-particles-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,9 +110,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
-- [[Yan]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[相干声子]]
 - [[莫尔超晶格]]

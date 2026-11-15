@@ -2,9 +2,9 @@
 title: "Coupled Ferroelectricity and Phonon Chirality"
 type: "papers"
 created: "2026-11-11T05:02:40Z"
-updated: "2026-11-11T05:32:02Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["铁电材料", "声子手性", "手性声子输运", "强场超快光学"]
-related: ["Han", "Yan", "声子角动量", "强场超快", "强场超快光学", "手性高次谐波", "自旋输运", "铁电开关", "非线性光学"]
+related: ["general-chiral-hhg-20261101", "声子角动量", "强场超快", "强场超快光学", "手性高次谐波", "自旋输运", "铁电开关", "非线性光学"]
 source_raw: "2026-2603.15325-coupled-ferroelectricity-and-phonon-chirality.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -96,8 +96,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
-- [[Yan]]
+- [[general-chiral-hhg-20261101]]
 - [[声子角动量]]
 - [[强场超快]]
 - [[强场超快光学]]

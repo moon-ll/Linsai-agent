@@ -2,9 +2,9 @@
 title: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids"
 type: "papers"
 created: "2026-09-26T20:48:54Z"
-updated: "2026-10-24T04:56:49Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场驱动", "瞬态吸收光谱", "阿秒瞬态吸收"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "瞬态吸收光谱", "阿秒瞬态吸收"]
 source_raw: "2024-doi-10-1063-5-0176656-attosecond-absorption-and-reflection-spectroscopy-of-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,6 +85,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场驱动]]

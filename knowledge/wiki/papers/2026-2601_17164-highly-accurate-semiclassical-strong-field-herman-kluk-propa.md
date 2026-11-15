@@ -2,9 +2,9 @@
 title: "2026-2601_17164-highly-accurate-semiclassical-strong-field-herman-kluk-propa"
 type: "papers"
 created: "2026-11-10T11:28:21Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-11-14T11:34:38Z"
 tags: []
-related: ["TDSE", "强场超快", "强场超快光学", "高次谐波产生"]
+related: ["TDSE", "general-chiral-hhg-20261101", "强场超快", "强场超快光学", "高次谐波产生"]
 source_raw: "2026-2601.17164-highly-accurate-semiclassical-strong-field-herman-kluk-propa.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -40,14 +40,6 @@ digest_level: "abstract"
 
 3.
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDSE]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -64,3 +56,13 @@ digest_level: "abstract"
 **适用边界**：摘要级来源（digest_level=abstract）从简：不能仅凭「高精度+可并行」视为 TDSE 全面替代品；误差范围、强场近似适用边界、轨迹波包重建方式需读全文与代码确认；体系为原子 HHG（分子/固体扩展未验证）；「三.」节后正文截断——按截断前内容写卡；对 chiral-hhg 课题的机制分析支撑为潜在用途、未经验证。
 **代表作**：arXiv:2601.17164，Highly accurate semiclassical strong-field Herman-Kluk propagator method for high harmonic generation（chiral-hhg 方向轨迹级机制分析工具候选）
 *方法卡回补 2026-11-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[general-chiral-hhg-20261101]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

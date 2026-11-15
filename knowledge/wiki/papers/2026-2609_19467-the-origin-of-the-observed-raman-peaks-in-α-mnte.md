@@ -2,9 +2,9 @@
 title: "α-MnTe 中观测到的拉曼峰起源：反铁磁自旋—声子耦合与磁性声子模"
 type: "papers"
 created: "2026-11-11T11:01:28Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["α-MnTe", "拉曼光谱", "反铁磁", "自旋—声子耦合", "磁性声子", "手性磁性半导体"]
-related: ["Berry", "MnPS3", "强场超快", "强场超快光学", "强场驱动", "手性高次谐波产生", "材料微结构对称性", "相干声子", "磁性有序", "高次谐波产生"]
+related: ["MnPS3", "强场超快", "强场超快光学", "强场驱动", "手性高次谐波产生", "材料微结构对称性", "相干声子", "磁性有序", "高次谐波产生"]
 source_raw: "2026-2609.19467-the-origin-of-the-observed-raman-peaks-in-α-mnte.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -82,7 +82,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[强场超快]]
 - [[强场超快光学]]

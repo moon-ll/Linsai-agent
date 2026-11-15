@@ -2,9 +2,9 @@
 title: "2025-2502_03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s"
 type: "papers"
 created: "2026-09-25T19:51:04Z"
-updated: "2026-10-31T11:44:19Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2502.03088", "Berry", "Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场驱动", "自旋劈裂", "高次谐波产生"]
+related: ["2502.03088", "Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场驱动", "自旋劈裂", "高次谐波产生"]
 source_raw: "2025-2502.03088-altermagnetic-spin-splitting-and-symmetry-enforced-partial-s.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,7 +103,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2502.03088]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]

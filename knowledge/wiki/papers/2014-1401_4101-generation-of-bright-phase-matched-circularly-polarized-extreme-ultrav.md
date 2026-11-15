@@ -2,9 +2,9 @@
 title: "2014-1401_4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav"
 type: "papers"
 created: "2026-09-20T10:54:48Z"
-updated: "2026-11-09T00:26:11Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "相位匹配"]
+related: ["三步模型", "固体HHG", "孤立阿秒脉冲", "强场电离", "强场超快", "相位匹配"]
 source_raw: "2014-1401.4101-generation-of-bright-phase-matched-circularly-polarized-extreme-ultrav.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,6 +85,7 @@ proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review'], 'k
 ## 关联概念
 
 - [[三步模型]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场电离]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "Statistical methods for resolving poor uncertainty quantification in machine learning interatomic potentials"
 type: "papers"
 created: "2026-11-08T04:55:43Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["机器学习势", "不确定性量化", "保形预测", "OOD检测", "分子动力学模拟", "deepxiv-论文库"]
-related: ["Han", "不确定性量化", "保形预测", "分子动力学模拟", "分布外检测", "强场超快", "强场超快光学", "强场驱动", "机器学习势"]
+related: ["不确定性量化", "保形预测", "分子动力学模拟", "分布外检测", "强场超快", "强场超快光学", "强场驱动", "机器学习势"]
 source_raw: "2023-2308.15653-statistical-methods-for-resolving-poor-uncertainty-quantific.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -46,19 +46,6 @@ review_status: "pending"
 - 原始材料：2023-2308.15653-statistical-methods-for-resolving-poor-uncertainty-quantific.md
 - 蒸馏时间：2026-11-08T04:55:43Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[不确定性量化]]
-- [[保形预测]]
-- [[分子动力学模拟]]
-- [[分布外检测]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[机器学习势]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +62,16 @@ review_status: "pending"
 **适用边界**：摘要级来源（confidence 0.5）：保形预测具体形式（split/full conformal？能量+力多输出联合校准？）与验证体系/校准指标前后对比未给出；覆盖率保证依赖可交换性假设——MD 轨迹是强时间相关序列，轨迹级校准时该假设是否成立是方法迁移到动力学场景的关键疑点；修正后 UQ 是否进一步接入主动学习闭环（采样新数据）还是仅被动告警，决定流水线价值上限；强场应用定位：校准 UQ + OOD 检测可作模拟流水线「安全阀」（自动标记不可信轨迹段 → 触发主动学习或高精度回退）。
 **代表作**：Annevelink & Viswanathan, Statistical methods for resolving poor uncertainty quantification in machine learning interatomic potentials, arXiv:2308.15653 (2023)
 *方法卡回补 2026-11-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[不确定性量化]]
+- [[保形预测]]
+- [[分子动力学模拟]]
+- [[分布外检测]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[机器学习势]]
+<!-- /linsai-wikilinks -->

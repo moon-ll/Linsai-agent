@@ -2,9 +2,9 @@
 title: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by"
 type: "papers"
 created: "2026-09-26T11:43:49Z"
-updated: "2026-10-31T11:47:51Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Han", "general-mos2-20260905", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体HHG", "固体高次谐波", "强场超快", "相位匹配", "高次谐波产生"]
 source_raw: "2025-doi-10-1063-5-0266306-enhancement-of-high-harmonic-generation-from-2d-materials-by.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,8 +76,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[相位匹配]]

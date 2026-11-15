@@ -2,9 +2,9 @@
 title: "固体高次谐波（固体HHG）"
 type: "concepts"
 created: "2026-08-15T06:06:04Z"
-updated: "2026-10-25T18:56:04Z"
+updated: "2026-11-14T11:34:41Z"
 tags: []
-related: ["CEP门控", "RABBIT", "RABBITT", "固体高次谐波", "孤立阿秒脉冲", "少周期MIR脉冲实现孤立阿秒脉冲", "相位匹配", "高次谐波产生"]
+related: ["CEP门控", "RABBIT", "RABBITT", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "少周期MIR脉冲实现孤立阿秒脉冲", "相位匹配", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -27,6 +27,7 @@ updated_at: "2026-09-25T15:50:19Z"
 - [[CEP门控]]
 - [[RABBIT]]
 - [[RABBITT]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[孤立阿秒脉冲]]
 - [[少周期MIR脉冲实现孤立阿秒脉冲]]

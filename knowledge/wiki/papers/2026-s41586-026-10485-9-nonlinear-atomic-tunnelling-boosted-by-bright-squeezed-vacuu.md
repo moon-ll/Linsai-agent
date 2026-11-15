@@ -2,7 +2,7 @@
 title: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu"
 type: "papers"
 created: "2026-09-26T14:30:20Z"
-updated: "2026-10-26T04:59:14Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "强场电离", "强场超快", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41586-026-10485-9-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"

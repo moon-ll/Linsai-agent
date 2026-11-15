@@ -2,9 +2,9 @@
 title: "通过不平衡双零差检测实现对压缩光的可调谐被动压缩"
 type: "papers"
 created: "2026-10-09T18:51:09Z"
-updated: "2026-10-31T11:47:23Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["压缩光", "Q函数", "Husimi准概率分布", "双零差检测", "量子光学", "Lvovsky组"]
-related: ["2512.08540", "Lvovsky", "general-quantum-geometry-inversion-20260726", "准概率分布测量", "压缩态", "压缩真空态", "强场超快", "强场量子光学", "超快压缩源", "量子几何", "量子几何反演", "量子态层析"]
+related: ["2512.08540", "general-quantum-geometry-inversion-20260726", "准概率分布测量", "压缩态", "压缩真空态", "强场超快", "强场量子光学", "超快压缩源", "量子几何", "量子几何反演", "量子态层析"]
 source_raw: "2025-2512.08540-tunable-passive-squeezing-of-squeezed-light-through-unbalanc.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -124,7 +124,6 @@ merged_from: ["wiki/papers/2512.08540.md"]
 ## 关联概念
 
 - [[2512.08540]]
-- [[Lvovsky]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[准概率分布测量]]
 - [[压缩态]]

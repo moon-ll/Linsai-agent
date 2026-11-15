@@ -2,9 +2,9 @@
 title: "2018-1809_08109-reciprocal-space-trajectory-perspective-on-high-harmonic-gen"
 type: "papers"
 created: "2026-08-29T17:58:36Z"
-updated: "2026-10-31T11:40:14Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["1809.08109", "Berry", "Berry 曲率", "Han", "TDDFT", "TDSE", "Vampa", "Vampa 等", "三步模型", "交变磁体", "固体高次谐波", "固体高次谐波产生", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["1809.08109", "Berry 曲率", "TDDFT", "TDSE", "三步模型", "交变磁体", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2018-1809.08109-reciprocal-space-trajectory-perspective-on-high-harmonic-gen.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -157,15 +157,12 @@ TDSE、半导体 Bloch 方程（SBE）、TDDFT 都能给出好的谱，但机制
 ## 关联概念
 
 - [[1809.08109]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[TDDFT]]
 - [[TDSE]]
-- [[Vampa]]
-- [[Vampa 等]]
 - [[三步模型]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场驱动]]

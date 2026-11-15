@@ -2,9 +2,9 @@
 title: "HKDE随机波动率双指数跳跃模型的校准与期权定价"
 type: "papers"
 created: "2026-10-19T04:52:11Z"
-updated: "2026-10-31T11:44:26Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["随机波动率", "跳跃扩散", "期权定价", "HKDE模型", "Heston-Bates对比", "跨领域参考"]
-related: ["Lewenstein", "Lewenstein模型", "双指数分布", "奇异期权定价", "强场超快", "强场超快光学", "短期限校准", "跳跃过程", "隐含波动率smile"]
+related: ["Lewenstein模型", "双指数分布", "奇异期权定价", "强场超快", "强场超快光学", "短期限校准", "跳跃过程", "隐含波动率smile"]
 source_raw: "2025-2502.13824-calibration-and-option-pricing-with-stochastic-volatility-an.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -56,7 +56,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lewenstein]]
 - [[Lewenstein模型]]
 - [[双指数分布]]
 - [[奇异期权定价]]

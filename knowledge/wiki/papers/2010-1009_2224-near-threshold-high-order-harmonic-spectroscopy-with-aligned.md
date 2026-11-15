@@ -2,9 +2,9 @@
 title: "2010-1009_2224-near-threshold-high-order-harmonic-spectroscopy-with-aligned"
 type: "papers"
 created: "2026-08-29T16:38:17Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Corkum", "Han", "Long", "TDSE", "三步模型", "强场驱动", "量子几何", "高次谐波产生"]
+related: ["TDSE", "三步模型", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2010-1009.2224-near-threshold-high-order-harmonic-spectroscopy-with-aligned.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,9 +163,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Corkum]]
-- [[Han]]
-- [[Long]]
 - [[TDSE]]
 - [[三步模型]]
 - [[强场驱动]]

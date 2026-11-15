@@ -2,9 +2,9 @@
 title: "相干光的最短长度运动学与双色真空计时术提案"
 type: "papers"
 created: "2026-10-28T18:50:28Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["HHG光谱学", "广义不确定性原理", "真空色散", "双色真空计时术", "强场超快光学"]
-related: ["PLAN", "Planck尺度运动学", "Wang", "强场超快", "强场超快光学", "最小可测长度", "相干脉冲群速度", "真空计时术", "高次谐波产生"]
+related: ["PLAN", "Planck尺度运动学", "强场超快", "强场超快光学", "最小可测长度", "相干脉冲群速度", "真空计时术", "高次谐波产生"]
 source_raw: "2026-2610.26892-minimal-length-kinematics-of-coherent-light-and-a-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,7 +75,6 @@ review_status: "pending"
 
 - [[PLAN]]
 - [[Planck尺度运动学]]
-- [[Wang]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[最小可测长度]]

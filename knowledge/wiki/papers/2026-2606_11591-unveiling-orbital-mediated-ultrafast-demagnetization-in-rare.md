@@ -2,9 +2,9 @@
 title: "轨道介导的稀土—过渡金属亚铁磁体超快去磁：3d 自旋轨道耦合控制的一步与两步动力学"
 type: "papers"
 created: "2026-11-09T05:27:23Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["强场超快光学", "轨道介导去磁", "稀土亚铁磁体", "自旋轨道耦合", "序参量超快读出"]
-related: ["3d 自旋轨道耦合", "Gao", "一般序参量超快读出", "强场超快", "强场超快光学", "稀土—过渡金属亚铁磁体", "轨道介导超快去磁"]
+related: ["3d 自旋轨道耦合", "一般序参量超快读出", "强场超快", "强场超快光学", "稀土—过渡金属亚铁磁体", "轨道介导超快去磁"]
 source_raw: "2026-2606.11591-unveiling-orbital-mediated-ultrafast-demagnetization-in-rare.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -72,17 +72,6 @@ review_status: "pending"
 - 文献信息：Jianwen Gao et al., *Unveiling Orbital-mediated Ultrafast Demagnetization in Rare Earth-Transition-Metal Ferrimagnets*, arXiv:2606.11591 (2026)
 - 证据限制：当前输入仅含标题、作者、元数据及一句框架性摘要，未提供完整摘要、正文或 PDF。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[3d 自旋轨道耦合]]
-- [[Gao]]
-- [[一般序参量超快读出]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[稀土—过渡金属亚铁磁体]]
-- [[轨道介导超快去磁]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +88,14 @@ review_status: "pending"
 **适用边界**：标题+作者+一句框架性描述（无正文/完整摘要/PDF）：「轨道介导」的直接证明方式（可观测参量 vs 仅 SOC 强度-时间演化相关性推断）未知；「单步/两步」判据（统一时间尺度/频谱特征/阶跃函数拟合标准）未给；RE-Fe 两步各阶段时间尺度/幅度/物理归属无定量信息；RE-Co 与 RE-Fe 除 3d-SOC 外的结构/电子差异（磁补偿点/热容/各向异性/阻尼/相结构）贡献未分解；亚皮秒过程是否含泵浦上升时间/载流子冷却/相变影响待核；「单步」≠一个光学周期内完成（概念边界）；一般序参量读出需建立瞬态光学量与磁化/轨道极化/对称性破缺的定量关系并排除加热/泵浦剂量/相变表观动力学。
 **代表作**：Jianwen Gao et al., Unveiling Orbital-mediated Ultrafast Demagnetization in Rare Earth-Transition-Metal Ferrimagnets, arXiv:2606.11591 (2026)
 *方法卡回补 2026-11-09*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[3d 自旋轨道耦合]]
+- [[一般序参量超快读出]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[稀土—过渡金属亚铁磁体]]
+- [[轨道介导超快去磁]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2411_02311-observation-of-a-multimode-displaced-squeezed-state-in-high"
 type: "papers"
 created: "2026-08-29T06:48:38Z"
-updated: "2026-10-31T11:43:22Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Han", "Heide", "压缩态", "压缩真空态", "强场驱动", "量子几何", "高次谐波产生"]
+related: ["压缩态", "压缩真空态", "固体HHG", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2024-2411.02311-observation-of-a-multimode-displaced-squeezed-state-in-high.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,10 +117,9 @@ HHG是一种非微扰频率上转换过程，可产生从近红外到极紫外�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
-- [[Heide]]
 - [[压缩态]]
 - [[压缩真空态]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[高次谐波产生]]

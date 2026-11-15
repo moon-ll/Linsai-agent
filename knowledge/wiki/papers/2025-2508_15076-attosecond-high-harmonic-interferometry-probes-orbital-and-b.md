@@ -2,9 +2,9 @@
 title: "2025-2508_15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b"
 type: "papers"
 created: "2026-08-29T03:19:09Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2508.15076", "Berry", "Berry曲率", "Floquet工程", "Silva", "general-attosecond-streaking-20260822", "三步模型", "亚周期电子动力学", "交变磁体", "光致拓扑相变", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.15076", "Berry曲率", "Floquet工程", "general-attosecond-streaking-20260822", "三步模型", "亚周期电子动力学", "交变磁体", "光致拓扑相变", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.15076-attosecond-high-harmonic-interferometry-probes-orbital-and-b.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -270,15 +270,14 @@ B积分分离方法（通过XUV干涉术同时测量并扣除非线性相位）�
 ## 关联概念
 
 - [[2508.15076]]
-- [[Berry]]
 - [[Berry曲率]]
 - [[Floquet工程]]
-- [[Silva]]
 - [[general-attosecond-streaking-20260822]]
 - [[三步模型]]
 - [[亚周期电子动力学]]
 - [[交变磁体]]
 - [[光致拓扑相变]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

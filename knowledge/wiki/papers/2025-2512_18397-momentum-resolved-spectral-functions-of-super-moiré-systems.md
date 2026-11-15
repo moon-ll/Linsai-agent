@@ -2,9 +2,9 @@
 title: "2025-2512_18397-momentum-resolved-spectral-functions-of-super-moiré-systems"
 type: "papers"
 created: "2026-08-29T03:05:56Z"
-updated: "2026-10-31T11:47:33Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2512.18397", "Berry", "Berry 曲率", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强场超快", "强场驱动", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["2512.18397", "Berry 曲率", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强场超快", "强场驱动", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2512.18397-momentum-resolved-spectral-functions-of-super-moiré-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -216,7 +216,6 @@ Moiré 超晶格自石墨烯"魔角"发现以来，已成为研究强关联电�
 ## 关联概念
 
 - [[2512.18397]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[dmft]]

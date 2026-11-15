@@ -2,9 +2,9 @@
 title: "Positive-P representation reliability in HHG spectroscopy"
 type: "papers"
 created: "2026-11-07T11:49:51Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Gothelf"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Gothelf et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gothelf]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

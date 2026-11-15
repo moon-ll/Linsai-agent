@@ -2,9 +2,9 @@
 title: "Time-resolved transient absorption spectroscopy with quantum light"
 type: "papers"
 created: "2026-11-11T11:28:53Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-11-12T05:32:20Z"
 tags: ["量子光", "时间分辨瞬态吸收谱"]
-related: ["强场电离", "强场超快", "强场超快光学", "强场驱动", "探针光量子关联", "目标态相干性"]
+related: ["强场电离", "强场超快", "强场超快光学", "强场驱动", "探针光量子关联", "目标态相干性", "瞬态吸收光谱"]
 source_raw: "2026-2610.26041-time-resolved-transient-absorption-spectroscopy-with-quantum.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,16 +54,6 @@ review_status: "pending"
 - 原始材料：2026-2610.26041-time-resolved-transient-absorption-spectroscopy-with-quantum.md
 - 蒸馏时间：2026-11-11T11:28:53Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场电离]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[探针光量子关联]]
-- [[目标态相干性]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +70,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract）从简：量子关联经何种可观测量进入瞬态吸收谱、与经典效应（非线性吸收/局域场增强）的区分未明；超越经典极限的条件（探针态/目标态/相互作用时间/噪声/测量方式）未给出；增益形式（信噪比 vs 时间分辨率 vs 相干性辨识）未知；量子关联制备与表征及数据采集重建流程缺失；能否扩展到强场电离/轨道相干/高次谐波未证明；量子关联可能引入额外涨落/退相干/模式选择损失抵消优势；无强场样品实验、无具体体系与可观测指标。
 **代表作**：arXiv:2610.26041，Time-resolved transient absorption spectroscopy with quantum light（探针光量子关联作为超快光谱信息通道的理论框架素材）
 *方法卡回补 2026-11-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场电离]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[探针光量子关联]]
+- [[目标态相干性]]
+- [[瞬态吸收光谱]]
+<!-- /linsai-wikilinks -->

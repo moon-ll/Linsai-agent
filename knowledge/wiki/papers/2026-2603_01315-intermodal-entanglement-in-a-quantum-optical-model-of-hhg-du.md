@@ -2,9 +2,9 @@
 title: "2026-2603_01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du"
 type: "papers"
 created: "2026-09-18T10:51:50Z"
-updated: "2026-10-31T11:49:08Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2603.01315", "Berry", "Berry 曲率", "Heide", "Lange", "TDDFT", "general-quantum-geometry-inversion-20260726", "压缩态", "强场电离", "强场超快", "相位匹配", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
+related: ["2603.01315", "Berry 曲率", "TDDFT", "general-quantum-geometry-inversion-20260726", "压缩态", "固体HHG", "强场电离", "强场超快", "相位匹配", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2603.01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,13 +151,11 @@ HHG 不仅用于产生阿秒脉冲，也被视为产生具有复杂量子特性�
 ## 关联概念
 
 - [[2603.01315]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Heide]]
-- [[Lange]]
 - [[TDDFT]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[相位匹配]]

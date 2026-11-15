@@ -2,7 +2,7 @@
 title: "（描述性）Min-Latka 2025：含 SOC 磁点群 AHE 符号理论预期"
 type: "papers"
 created: "2026-11-07T06:23:05Z"
-updated: "2026-11-07T06:23:05Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: []
 source_raw: ""

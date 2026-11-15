@@ -2,9 +2,9 @@
 title: "2026-2407_19609-attosecond-transient-grating-spectroscopy-with-nea"
 type: "papers"
 created: "2026-08-29T17:36:56Z"
-updated: "2026-10-25T19:02:09Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["深度解析", "高次谐波", "阿秒科学"]
-related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体高次谐波", "强场驱动", "电荷密度波", "相干声子", "瞬态吸收光谱", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
+related: ["Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe", "固体HHG", "固体高次谐波", "强场驱动", "电荷密度波", "相干声子", "瞬态吸收光谱", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2407.19609-attosecond-transient-grating-spectroscopy-with-nea.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -212,6 +212,7 @@ merged_from: ["wiki/papers/2407.19609.md"]
 ## 关联概念
 
 - [[Attosecond transient grating spectroscopy with near-infrared grating pulses and an extreme ultraviolet diffracted probe]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场驱动]]
 - [[电荷密度波]]

@@ -2,9 +2,9 @@
 title: "纳米颗粒-反射镜谐振器中等离激元“皮补丁”的极端光场约束与增强"
 type: "papers"
 created: "2026-11-11T11:18:08Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "纳米光子学", "等离激元"]
-related: ["Han", "光场约束", "强场超快", "强场超快光学", "模式强耦合", "纳米颗粒-反射镜谐振器"]
+related: ["光场约束", "强场超快", "强场超快光学", "模式强耦合", "纳米颗粒-反射镜谐振器"]
 source_raw: "2026-2605.22780-extreme-optical-field-confinement-and-enhancement-in-a-plasm.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -93,16 +93,6 @@ review_status: "pending"
 - 作者：Jinna He、Mario Zapata-Herrera、Xabier Arrieta、Mingli Wan、Yuan Zhang、Javier Aizpurua、Ruben Esteban
 - 蒸馏时间：2026-11-11T11:18:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[光场约束]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[模式强耦合]]
-- [[纳米颗粒-反射镜谐振器]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -121,3 +111,13 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract、置信度 0.7）从简：理论方法/网格收敛/非局域响应/材料损耗处理未说明（原子尺度结论对假设敏感）；约 2000 倍增强对应频段与入射条件未知（不能直接换算激光功率/脉冲能量/安全裕度）；反交叉是否足以证明强耦合需结合耦合强度/耗散/模态组成（排除表观反交叉）；picopatch 辨识需区分原子抬升局域模式/间隙模式/镜面响应/辐射连续体；原子尺度结构可制造性与稳定性（少数金原子位置高度决定模体积与增强）为主要限制；损耗压缩理论增益（等离激元辐射+非辐射耗散、实际 Q 因子）；有限带宽超短脉冲耦合（脉冲内各频率共同驱动而非单频稳态峰值）；增强→非线性输出转化需考虑有效作用体积/极化匹配/损耗/饱和/损伤；计算性质（无实验验证）。
 **代表作**：arXiv:2605.22780（He, Zapata-Herrera, Arrieta, Wan, Zhang, Aizpurua, Esteban），Extreme Optical Field Confinement and Enhancement in a Plasmonic Picopatch within a NPoM Resonator（原子尺度局域强场平台理论素材）
 *方法卡回补 2026-11-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[光场约束]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[模式强耦合]]
+- [[纳米颗粒-反射镜谐振器]]
+<!-- /linsai-wikilinks -->

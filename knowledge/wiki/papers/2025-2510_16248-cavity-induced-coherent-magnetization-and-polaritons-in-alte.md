@@ -2,9 +2,9 @@
 title: "腔诱导相干磁化与交变磁体中的极化子"
 type: "papers"
 created: "2026-10-01T04:57:53Z"
-updated: "2026-10-31T11:46:44Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["交变磁体", "腔QED", "强耦合", "极化子", "相干磁化", "强场超快"]
-related: ["Berry", "Berry 曲率", "CrSb", "MnPS3", "d波磁有序", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "圆二色性", "强场超快", "强耦合极化子", "相干自旋控制", "腔光力学", "自旋劈裂"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "d波磁有序", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁体altermagnet", "圆二色性", "强场超快", "强耦合极化子", "相干自旋控制", "腔光力学", "自旋劈裂"]
 source_raw: "2025-2510.16248-cavity-induced-coherent-magnetization-and-polaritons-in-alte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,7 +73,6 @@ deepxiv 给了 0.82 的高分，而且被 `general-berry-mnps3-rashba-20260816` 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[MnPS3]]

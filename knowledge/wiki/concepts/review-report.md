@@ -2,9 +2,9 @@
 title: "review-report"
 type: "concepts"
 created: "2026-10-31T11:19:21Z"
-updated: "2026-10-31T11:38:53Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Luu", "Mizuno", "TDDFT", "bright squeezed vacuum", "dmft", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "拓扑绝缘体", "贝里联络", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "TDDFT", "bright squeezed vacuum", "dmft", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "拓扑绝缘体", "贝里联络", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "review-report.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,13 +98,11 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Luu]]
-- [[Mizuno]]
 - [[TDDFT]]
 - [[bright squeezed vacuum]]
 - [[dmft]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

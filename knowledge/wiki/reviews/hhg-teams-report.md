@@ -2,9 +2,9 @@
 title: "HHG 光谱学关键研究团队"
 type: "reviews"
 created: "2026-05-19T00:00:00Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:26Z"
 tags: ["高次谐波", "综述", "人物", "type/report", "topic/HHG", "status/mature"]
-related: ["Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Bright coherent ultrahigh harmonics in the keV X-ray regime", "COLTRIMS", "Corkum", "Ghimire", "Han", "Krausz", "LHuillier", "Long", "RABBIT", "RABBITT", "Roadmap on Attosecond Science", "Silva", "Tyulnev", "VMI", "Vampa", "三步模型", "截止定律", "相位匹配", "瞬态吸收光谱"]
+related: ["Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers", "Bright coherent ultrahigh harmonics in the keV X-ray regime", "COLTRIMS", "RABBIT", "RABBITT", "Roadmap on Attosecond Science", "VMI", "三步模型", "固体HHG", "截止定律", "相位匹配", "瞬态吸收光谱"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
@@ -239,20 +239,12 @@ confidence: 0.9
 - [[Bright Coherent Ultrahigh Harmonics in the keV X-Ray Regime from Mid-Infrared Femtosecond Lasers]]
 - [[Bright coherent ultrahigh harmonics in the keV X-ray regime]]
 - [[COLTRIMS]]
-- [[Corkum]]
-- [[Ghimire]]
-- [[Han]]
-- [[Krausz]]
-- [[LHuillier]]
-- [[Long]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[Roadmap on Attosecond Science]]
-- [[Silva]]
-- [[Tyulnev]]
 - [[VMI]]
-- [[Vampa]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[截止定律]]
 - [[相位匹配]]
 - [[瞬态吸收光谱]]

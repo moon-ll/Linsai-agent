@@ -2,9 +2,9 @@
 title: "2024-2409_03568-floquet-engineering-of-high-harmonic-generation-in-topologic"
 type: "papers"
 created: "2026-08-29T04:11:39Z"
-updated: "2026-10-31T11:42:57Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Han", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "高次谐波产生"]
+related: ["固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2024-2409.03568-floquet-engineering-of-high-harmonic-generation-in-topologic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -111,7 +111,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

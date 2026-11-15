@@ -2,9 +2,9 @@
 title: "c-TEPL测量"
 type: "methods"
 created: "2026-10-24T11:03:49Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Han", "c-TEPL", "量子几何", "量子几何量测量方法谱系"]
+related: ["c-TEPL", "量子几何", "量子几何量测量方法谱系"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -42,7 +42,6 @@ source_type: "briefing"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[c-TEPL]]
 - [[量子几何]]
 - [[量子几何量测量方法谱系]]

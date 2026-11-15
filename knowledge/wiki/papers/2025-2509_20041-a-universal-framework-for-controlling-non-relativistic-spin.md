@@ -2,9 +2,9 @@
 title: "2025-2509_20041-a-universal-framework-for-controlling-non-relativistic-spin"
 type: "papers"
 created: "2026-08-29T10:33:09Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2509.20041", "Berry", "Berry 曲率", "Yan", "general-new-idea-20260822", "Šmejkal", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["2509.20041", "Berry 曲率", "general-new-idea-20260822", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2509.20041-a-universal-framework-for-controlling-non-relativistic-spin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,11 +144,8 @@ merged_from: ["wiki/papers/2509.20041.md"]
 ## 关联概念
 
 - [[2509.20041]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Yan]]
 - [[general-new-idea-20260822]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,9 +2,9 @@
 title: "2025-2411_19357-optimizing-hubbard-u-parameters-for-enhanced-description-of"
 type: "papers"
 created: "2026-09-25T19:40:33Z"
-updated: "2026-10-31T11:44:05Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2607.16454", "2609.01844", "Berry", "Berry 曲率", "Berry曲率", "Han", "MnPS3", "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读", "Optimizing Hubbard U parameters for Enhanced Description of Electronic and Magnetic Properties in CrI3 Monolayers and Bilayers", "PLAN", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "pump-probe", "反常霍尔效应", "反铁磁自旋电子学", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "层间耦合", "强场超快", "强场驱动", "相干声子", "能谷极化", "自旋劈裂", "范德华异质结", "谷极化", "非线性光学"]
+related: ["2607.16454", "2609.01844", "Berry 曲率", "Berry曲率", "MnPS3", "MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读", "Optimizing Hubbard U parameters for Enhanced Description of Electronic and Magnetic Properties in CrI3 Monolayers and Bilayers", "PLAN", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "pump-probe", "反常霍尔效应", "反铁磁自旋电子学", "对称性选择的非相对论自旋劈裂：反铁磁体中相干声子驱动", "层间耦合", "强场超快", "强场驱动", "相干声子", "能谷极化", "自旋劈裂", "范德华异质结", "谷极化", "非线性光学"]
 source_raw: "2025-2411.19357-optimizing-hubbard-u-parameters-for-enhanced-description-of.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -188,10 +188,8 @@ Below is the structured note based on the paper that matches the research topic 
 
 - [[2607.16454]]
 - [[2609.01844]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
-- [[Han]]
 - [[MnPS3]]
 - [[MnPS₃|WS₂ 反演破缺范德华异质结中的能谷极化、Rashba 相互作用与弱变磁性：论文精读]]
 - [[Optimizing Hubbard U parameters for Enhanced Description of Electronic and Magnetic Properties in CrI3 Monolayers and Bilayers]]

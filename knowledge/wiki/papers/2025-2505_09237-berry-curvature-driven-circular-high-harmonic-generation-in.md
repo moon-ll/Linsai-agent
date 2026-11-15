@@ -2,9 +2,9 @@
 title: "2025-2505_09237-berry-curvature-driven-circular-high-harmonic-generation-in"
 type: "papers"
 created: "2026-08-29T05:47:59Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Haag", "MnPS3", "TDDFT", "反常速度", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "TDDFT", "反常速度", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2505.09237-berry-curvature-driven-circular-high-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,9 +124,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Haag]]
 - [[MnPS3]]
 - [[TDDFT]]
 - [[反常速度]]

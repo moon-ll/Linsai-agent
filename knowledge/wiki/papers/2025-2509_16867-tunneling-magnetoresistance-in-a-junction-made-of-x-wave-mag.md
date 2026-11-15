@@ -2,9 +2,9 @@
 title: "2025-2509_16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag"
 type: "papers"
 created: "2026-09-26T22:30:15Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2509.16867", "2603.07490", "Berry", "Han", "MnPS3", "Šmejkal", "交变磁体", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
+related: ["2509.16867", "2603.07490", "MnPS3", "交变磁体", "反常霍尔效应", "反铁磁自旋电子学", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2025-2509.16867-tunneling-magnetoresistance-in-a-junction-made-of-x-wave-mag.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,10 +184,7 @@ MTJ 是最成功的自旋电子器件，但铁磁 MTJ 受限于杂散场与相�
 
 - [[2509.16867]]
 - [[2603.07490]]
-- [[Berry]]
-- [[Han]]
 - [[MnPS3]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[反铁磁自旋电子学]]

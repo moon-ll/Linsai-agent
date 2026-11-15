@@ -2,9 +2,9 @@
 title: "阿秒电荷转移在原子分辨STM中的实现——光波STM里程碑"
 type: "papers"
 created: "2026-09-28T04:51:48Z"
-updated: "2026-10-31T11:45:40Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["papers", "光波电子学", "强场超快", "阿秒科学", "STM", "隧穿动力学", "电荷转移"]
-related: ["Attosecond charge transfer in atomic-resolution scanning tunnelling microscopy", "Han", "Heide", "STM-THz", "arpes", "三步模型", "光波电子学", "半导体Bloch方程", "多光子/场驱动动力学", "强场超快", "强场隧穿电离", "强场高次谐波", "相位匹配", "相位控制波形", "载波包络相位", "阿秒脉冲合成"]
+related: ["Attosecond charge transfer in atomic-resolution scanning tunnelling microscopy", "STM-THz", "arpes", "三步模型", "光波电子学", "半导体Bloch方程", "固体HHG", "多光子/场驱动动力学", "强场超快", "强场隧穿电离", "强场高次谐波", "相位匹配", "相位控制波形", "载波包络相位", "阿秒脉冲合成"]
 source_raw: "2025-250710206-attosecond-charge-transfer-in-atomic-resoluti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -221,13 +221,12 @@ merged_from: ["wiki/papers/2507.10206.md"]
 ## 关联概念
 
 - [[Attosecond charge transfer in atomic-resolution scanning tunnelling microscopy]]
-- [[Han]]
-- [[Heide]]
 - [[STM-THz]]
 - [[arpes]]
 - [[三步模型]]
 - [[光波电子学]]
 - [[半导体Bloch方程]]
+- [[固体HHG]]
 - [[多光子/场驱动动力学]]
 - [[强场超快]]
 - [[强场隧穿电离]]

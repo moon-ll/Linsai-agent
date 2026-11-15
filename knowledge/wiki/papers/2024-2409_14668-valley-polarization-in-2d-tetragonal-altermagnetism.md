@@ -2,9 +2,9 @@
 title: "2024-2409_14668-valley-polarization-in-2d-tetragonal-altermagnetism"
 type: "papers"
 created: "2026-08-29T10:03:19Z"
-updated: "2026-10-31T11:43:03Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何"]
+related: ["Berry 曲率", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何"]
 source_raw: "2024-2409.14668-valley-polarization-in-2d-tetragonal-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,7 +96,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[交变磁体]]
 - [[反常霍尔效应]]

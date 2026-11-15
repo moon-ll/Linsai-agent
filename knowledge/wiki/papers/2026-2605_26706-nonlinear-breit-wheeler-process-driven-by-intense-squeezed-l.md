@@ -2,9 +2,9 @@
 title: "2026-2605_26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l"
 type: "papers"
 created: "2026-08-29T10:01:40Z"
-updated: "2026-10-31T11:50:24Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "压缩态", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["压缩态", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2605.26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,7 +105,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[压缩态]]
 - [[强场驱动]]
 - [[相位匹配]]

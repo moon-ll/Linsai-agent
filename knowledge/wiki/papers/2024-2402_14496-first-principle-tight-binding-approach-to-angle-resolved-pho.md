@@ -2,9 +2,9 @@
 title: "第一性原理紧束缚方法在ARPES模拟中的应用：光-物质规范选取与干涉效应的重要性"
 type: "papers"
 created: "2026-10-14T04:51:33Z"
-updated: "2026-10-24T10:56:15Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["ARPES", "紧束缚", "第一性原理", "光-物质规范", "干涉效应", "强场超快", "能带重建"]
-related: ["MoS2能带", "arpes", "general-mos2-20260905", "光电子能谱", "周期势干涉", "强场泵浦-探测", "强场超快", "紧束缚近似", "规范选择"]
+related: ["MoS2能带", "arpes", "general-mos2-20260905", "光电子能谱", "周期势干涉", "固体HHG", "强场泵浦-探测", "强场超快", "紧束缚近似", "规范选择"]
 source_raw: "2024-2402.14496-first-principle-tight-binding-approach-to-angle-resolved-pho.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -79,6 +79,7 @@ review_status: "pending"
 - [[general-mos2-20260905]]
 - [[光电子能谱]]
 - [[周期势干涉]]
+- [[固体HHG]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
 - [[紧束缚近似]]

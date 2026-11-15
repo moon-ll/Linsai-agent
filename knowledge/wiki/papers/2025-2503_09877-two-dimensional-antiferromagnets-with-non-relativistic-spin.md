@@ -2,9 +2,9 @@
 title: "2025-2503_09877-two-dimensional-antiferromagnets-with-non-relativistic-spin"
 type: "papers"
 created: "2026-09-25T20:22:08Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2503.09877", "Berry", "Berry 曲率", "CrSb", "Han", "MnPS3", "Wang", "general-berry-mnps3-rashba-20260816", "Šmejkal", "层间耦合", "强场超快", "强场驱动", "滑动铁电", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["2503.09877", "Berry 曲率", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "滑动铁电", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2503.09877-two-dimensional-antiferromagnets-with-non-relativistic-spin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,14 +130,10 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2503.09877]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
-- [[Han]]
 - [[MnPS3]]
-- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
-- [[Šmejkal]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

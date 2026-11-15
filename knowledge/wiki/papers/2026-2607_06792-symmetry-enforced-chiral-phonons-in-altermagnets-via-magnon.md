@@ -2,9 +2,9 @@
 title: "2026-2607_06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon"
 type: "papers"
 created: "2026-09-26T14:44:32Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "Han", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场驱动", "磁振子-声子耦合", "精确对角化", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场驱动", "磁振子-声子耦合", "精确对角化", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.06792-symmetry-enforced-chiral-phonons-in-altermagnets-via-magnon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,10 +107,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
-- [[Han]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

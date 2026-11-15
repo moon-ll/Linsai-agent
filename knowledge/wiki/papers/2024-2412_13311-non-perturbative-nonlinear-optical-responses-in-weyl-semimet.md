@@ -2,9 +2,9 @@
 title: "Non-perturbative nonlinear optical responses in Weyl semimetals"
 type: "papers"
 created: "2026-10-14T04:59:20Z"
-updated: "2026-10-31T11:43:33Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["Weyl半金属", "高次谐波产生", "非微扰非线性光学", "拓扑材料", "强场超快"]
-related: ["HHG in topological semimetals", "Luu", "TDSE", "Weyl semimetal", "general-ssh-weyl-20260920", "tilt-induced symmetry breaking in HHG", "type-II Weyl semimetal", "强场超快", "强场超快光学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG in topological semimetals", "TDSE", "Weyl semimetal", "general-ssh-weyl-20260920", "tilt-induced symmetry breaking in HHG", "type-II Weyl semimetal", "强场超快", "强场超快光学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2412.13311-non-perturbative-nonlinear-optical-responses-in-weyl-semimet.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,7 +73,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[HHG in topological semimetals]]
-- [[Luu]]
 - [[TDSE]]
 - [[Weyl semimetal]]
 - [[general-ssh-weyl-20260920]]

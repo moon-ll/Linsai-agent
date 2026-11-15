@@ -2,9 +2,9 @@
 title: "2025-2505_19280-c-berryanc-a-first-principle-c-code-to-calculate-berry-curva"
 type: "papers"
 created: "2026-09-26T22:57:53Z"
-updated: "2026-10-31T11:45:17Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "Yan", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "强关联体系", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["Berry 曲率", "dmft", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "强关联体系", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2025-2505.19280-c-berryanc-a-first-principle-c-code-to-calculate-berry-curva.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,10 +140,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
-- [[Yan]]
 - [[dmft]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交变磁体]]

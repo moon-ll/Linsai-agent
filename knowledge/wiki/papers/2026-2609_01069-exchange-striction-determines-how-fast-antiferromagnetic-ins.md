@@ -2,9 +2,9 @@
 title: "Exchange striction determines how fast antiferromagnetic insulators demagnetize"
 type: "papers"
 created: "2026-09-29T18:53:41Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["papers", "ultrafast-magnetism", "antiferromagnetic-insulators", "exchange-striction", "strong-field-ultrafast", "phonon-driven-magnetism"]
-related: ["Berry", "Berry 曲率", "Han", "MnPS3", "antiferromagnetic-insulator", "coherent-phonon-control", "exchange-striction", "general-berry-mnps3-rashba-20260816", "phonon-magnon-coupling", "ultrafast-demagnetization", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "相干声子"]
+related: ["Berry 曲率", "MnPS3", "antiferromagnetic-insulator", "coherent-phonon-control", "exchange-striction", "general-berry-mnps3-rashba-20260816", "phonon-magnon-coupling", "ultrafast-demagnetization", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "相干声子"]
 source_raw: "2026-2609.01069-exchange-striction-determines-how-fast-antiferromagnetic-ins.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,9 +71,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[MnPS3]]
 - [[antiferromagnetic-insulator]]
 - [[coherent-phonon-control]]

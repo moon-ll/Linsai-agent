@@ -2,9 +2,9 @@
 title: "2024-2408_09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum"
 type: "papers"
 created: "2026-09-26T22:47:10Z"
-updated: "2026-10-31T11:42:52Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2407.06659", "2408.09543", "Berry", "Berry 曲率", "Gao", "Han", "PLAN", "Sala", "Sodemann", "Wang", "key-transient-quantum-phase-optical-20260726", "quantum metric", "具有自旋-动量锁定电子的量子度规", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
+related: ["2407.06659", "2408.09543", "Berry 曲率", "PLAN", "key-transient-quantum-phase-optical-20260726", "quantum metric", "具有自旋-动量锁定电子的量子度规", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2408.09543-nonlinear-planar-magnetotransport-as-a-probe-of-the-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -141,14 +141,8 @@ digest_level: "fulltext"
 
 - [[2407.06659]]
 - [[2408.09543]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Gao]]
-- [[Han]]
 - [[PLAN]]
-- [[Sala]]
-- [[Sodemann]]
-- [[Wang]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[quantum metric]]
 - [[具有自旋-动量锁定电子的量子度规]]

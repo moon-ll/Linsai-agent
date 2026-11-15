@@ -2,9 +2,9 @@
 title: "Black-Scholes 隐含波动率的显式解"
 type: "papers"
 created: "2026-10-19T18:51:56Z"
-updated: "2026-10-31T11:49:59Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["数值反演", "闭式解", "金融数学", "机器精度", "方法论参考"]
-related: ["Holder", "强场电离", "强场超快", "强场超快中的相位/脉冲重构", "强场超快光学", "迭代数值反演", "阿秒瞬态吸收", "高精度算法"]
+related: ["强场电离", "强场超快", "强场超快中的相位/脉冲重构", "强场超快光学", "迭代数值反演", "阿秒瞬态吸收", "高精度算法"]
 source_raw: "2026-2604.24480-an-explicit-solution-to-black-scholes-implied-volatility.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -92,7 +92,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Holder]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快中的相位/脉冲重构]]

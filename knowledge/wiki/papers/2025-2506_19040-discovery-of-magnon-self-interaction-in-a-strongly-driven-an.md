@@ -2,9 +2,9 @@
 title: "2025-2506_19040-discovery-of-magnon-self-interaction-in-a-strongly-driven-an"
 type: "papers"
 created: "2026-08-30T04:53:45Z"
-updated: "2026-10-31T11:45:33Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "强场驱动", "拓扑绝缘体", "相干控制", "量子几何", "高次谐波产生"]
+related: ["强场驱动", "拓扑绝缘体", "相干控制", "量子几何", "高次谐波产生"]
 source_raw: "2025-2506.19040-discovery-of-magnon-self-interaction-in-a-strongly-driven-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,7 +139,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[相干控制]]

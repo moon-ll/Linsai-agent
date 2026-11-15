@@ -2,9 +2,9 @@
 title: "Floquet拓扑相与辐照二维dxy波交变磁体中的反常霍尔签名"
 type: "papers"
 created: "2026-09-02T10:51:29Z"
-updated: "2026-11-11T05:32:02Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["Floquet工程", "交变磁体", "反常霍尔效应", "拓扑相变", "光驱动调控", "二维材料"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Floquet工程", "Han", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致拓扑相变", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "拓扑磁光响应", "自旋劈裂"]
+related: ["Berry 曲率", "Berry曲率", "Floquet工程", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-floquet-20261107", "交变磁体", "光致拓扑相变", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "拓扑磁光响应", "自旋劈裂"]
 source_raw: "2026-2606.26667-floquet-topological-phases-and-anomalous-hall-signatures-in.md"
 growth_stage: "seedling"
 confidence: 0.45
@@ -156,14 +156,13 @@ G(3) 位置具体为 $(k_x=\pm k_0,\ k_y=\mp\frac{\pi}{a}\pm k_0)$，$k_0=a^{-1}
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Floquet工程]]
-- [[Han]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
+- [[general-floquet-20261107]]
 - [[交变磁体]]
 - [[光致拓扑相变]]
 - [[反常霍尔效应]]

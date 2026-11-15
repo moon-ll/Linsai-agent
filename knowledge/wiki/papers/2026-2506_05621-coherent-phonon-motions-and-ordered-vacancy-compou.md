@@ -2,9 +2,9 @@
 title: "2026-2506_05621-coherent-phonon-motions-and-ordered-vacancy-compou"
 type: "papers"
 created: "2026-08-29T16:10:14Z"
-updated: "2026-10-31T11:48:20Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒瞬态吸收光谱"]
-related: ["Coherent phonon motions and ordered vacancy compound mediated quantum path interference in Cu-poor CuInxGa(1-x)Se2 (CIGS) with attosecond transient absorption", "DFT计算", "Han", "Sala", "Yan", "固体高次谐波", "强场电离", "强场驱动", "相干声子", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
+related: ["Coherent phonon motions and ordered vacancy compound mediated quantum path interference in Cu-poor CuInxGa(1-x)Se2 (CIGS) with attosecond transient absorption", "DFT计算", "固体HHG", "固体高次谐波", "强场电离", "强场驱动", "拍赫兹电子学", "相干声子", "瞬态吸收光谱", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2506.05621-coherent-phonon-motions-and-ordered-vacancy-compou.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -330,12 +330,11 @@ Gap: CIGS 是薄膜光伏主力 (纪录效率 23.6%), 其效率提升依赖的 O
 
 - [[Coherent phonon motions and ordered vacancy compound mediated quantum path interference in Cu-poor CuInxGa(1-x)Se2 (CIGS) with attosecond transient absorption]]
 - [[DFT计算]]
-- [[Han]]
-- [[Sala]]
-- [[Yan]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场电离]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[相干声子]]
 - [[瞬态吸收光谱]]
 - [[量子几何]]

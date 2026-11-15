@@ -2,9 +2,9 @@
 title: "2024-2407_10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or"
 type: "papers"
 created: "2026-08-29T11:40:55Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["CrSb", "Han", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生"]
+related: ["CrSb", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2024-2407.10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 • # 压力对六方与正交MnTe交变磁性及反常霍尔效应的调控
@@ -154,7 +156,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[CrSb]]
-- [[Han]]
 - [[arpes]]
 - [[交变磁体]]
 - [[交变磁性（Altermagnetism）]]

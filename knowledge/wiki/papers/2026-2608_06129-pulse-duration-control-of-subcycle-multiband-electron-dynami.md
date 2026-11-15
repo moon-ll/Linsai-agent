@@ -2,9 +2,9 @@
 title: "2026-2608_06129-pulse-duration-control-of-subcycle-multiband-electron-dynami"
 type: "papers"
 created: "2026-09-25T20:12:53Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2608.06129", "Berry", "Berry 曲率", "FROG", "TDDFT", "三步模型", "交变磁体", "含时密度泛函", "强场驱动", "相位匹配", "瞬态量子相位", "莫尔超晶格", "载波包络相位", "量子几何"]
+related: ["2608.06129", "Berry 曲率", "FROG", "TDDFT", "三步模型", "交变磁体", "含时密度泛函", "固体HHG", "强场驱动", "相位匹配", "瞬态量子相位", "莫尔超晶格", "载波包络相位", "量子几何"]
 source_raw: "2026-2608.06129-pulse-duration-control-of-subcycle-multiband-electron-dynami.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,13 +92,13 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2608.06129]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[FROG]]
 - [[TDDFT]]
 - [[三步模型]]
 - [[交变磁体]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[瞬态量子相位]]

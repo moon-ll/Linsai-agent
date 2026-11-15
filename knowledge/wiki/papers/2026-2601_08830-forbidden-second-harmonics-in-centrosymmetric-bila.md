@@ -2,9 +2,9 @@
 title: "2026-2601_08830-forbidden-second-harmonics-in-centrosymmetric-bila"
 type: "papers"
 created: "2026-08-29T14:32:50Z"
-updated: "2026-10-31T11:48:37Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG"]
-related: ["Berry", "Berry 曲率", "Forbidden second harmonics in centrosymmetric bilayer crystals", "Wang", "层间耦合", "强场泵浦-探测", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["Berry 曲率", "Forbidden second harmonics in centrosymmetric bilayer crystals", "固体HHG", "层间耦合", "强场泵浦-探测", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2601.08830-forbidden-second-harmonics-in-centrosymmetric-bila.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,10 +169,9 @@ Gap: SHG 是 2D 晶体表征的核心手段, 但中心对称晶体 (Bernal 双�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Forbidden second harmonics in centrosymmetric bilayer crystals]]
-- [[Wang]]
+- [[固体HHG]]
 - [[层间耦合]]
 - [[强场泵浦-探测]]
 - [[强场驱动]]

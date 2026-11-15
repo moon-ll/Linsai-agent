@@ -2,9 +2,9 @@
 title: "2020-2011_04973-light-induced-valleytronics-in-pristine-graphene"
 type: "papers"
 created: "2026-08-29T11:04:58Z"
-updated: "2026-10-31T11:40:31Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Berry曲率", "光致拓扑相变", "强场驱动", "能谷极化", "能谷电子学", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Berry曲率", "光致拓扑相变", "强场驱动", "能谷极化", "能谷电子学", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.04973-light-induced-valleytronics-in-pristine-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -164,7 +164,6 @@ H₆信号的相位清晰地标识主导谷（K或K′），该相位可通过�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[光致拓扑相变]]

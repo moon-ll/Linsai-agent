@@ -2,9 +2,9 @@
 title: "2026-2604_19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v"
 type: "papers"
 created: "2026-09-25T17:52:08Z"
-updated: "2026-10-31T11:49:52Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谷极化", "量子几何", "量子度规"]
+related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谷极化", "量子几何", "量子度规"]
 source_raw: "2026-2604.19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -102,7 +102,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers]]
 - [[arpes]]

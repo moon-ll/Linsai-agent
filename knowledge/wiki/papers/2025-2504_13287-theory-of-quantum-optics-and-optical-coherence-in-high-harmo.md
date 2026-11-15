@@ -2,9 +2,9 @@
 title: "2025-2504_13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo"
 type: "papers"
 created: "2026-08-29T03:07:59Z"
-updated: "2026-11-05T14:55:21Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2504.13287", "Lewenstein", "Stammer", "交变磁体", "压缩态", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2504.13287", "交变磁体", "压缩态", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.13287-theory-of-quantum-optics-and-optical-coherence-in-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -226,10 +226,9 @@ $$g^{(2)}(0) < 1$$
 ## 关联概念
 
 - [[2504.13287]]
-- [[Lewenstein]]
-- [[Stammer]]
 - [[交变磁体]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

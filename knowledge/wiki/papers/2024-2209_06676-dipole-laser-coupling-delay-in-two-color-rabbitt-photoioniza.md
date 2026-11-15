@@ -2,9 +2,9 @@
 title: "2024-2209_06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza"
 type: "papers"
 created: "2026-08-29T10:25:48Z"
-updated: "2026-10-31T11:41:35Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2209.06676", "Baykusheva", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场驱动", "量子几何"]
+related: ["2209.06676", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场驱动", "量子几何"]
 source_raw: "2024-2209.06676-dipole-laser-coupling-delay-in-two-color-rabbitt-photoioniza.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -152,7 +152,6 @@ RABBITT 技术自 Paul et al. 2001 用于阿秒脉冲表征以来，已发展为
 ## 关联概念
 
 - [[2209.06676]]
-- [[Baykusheva]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[general-attosecond-streaking-20260822]]

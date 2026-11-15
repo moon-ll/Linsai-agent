@@ -2,7 +2,7 @@
 title: "弱耦合双分子的高次谐波产生：简单紧束缚模型"
 type: "papers"
 created: "2026-10-24T10:53:21Z"
-updated: "2026-10-31T11:47:19Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["高次谐波产生", "强场超快光学", "紧束缚模型", "弱耦合分子", "偏振依赖"]
 related: ["HHG偏振调控", "分子内与分子间耦合", "强场超快", "强场超快光学", "谐波峰级数", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.02623-high-harmonic-generation-from-two-weakly-coupled-molecules-a.md"

@@ -2,7 +2,7 @@
 title: "2026-2604_02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2"
 type: "papers"
 created: "2026-09-25T17:51:06Z"
-updated: "2026-10-25T19:03:04Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["TDDFT", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2604.02001-moiré-mott-correlated-mosaics-in-twisted-bilayer-1t-tas2.md"

@@ -2,9 +2,9 @@
 title: "自由电子波函数的受激近场合成（PINEM 设计规则）"
 type: "papers"
 created: "2026-10-13T04:52:47Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["PINEM", "自由电子波函数合成", "阿秒电子脉冲", "近场光学", "强场超快", "电子-光耦合", "阿秒科学", "自由电子波函数工程", "电子脉冲压缩", "相干控制", "deepxiv-论文库", "深度解析"]
-related: ["Echarri", "Han", "PLAN", "Polman", "Synthesizing free-electron wave functions by stimulated near-field interactions", "光子诱导近场电子显微镜", "固体高次谐波", "固体高次谐波多带整形", "强场电离", "强场超快", "强场超快光学", "强场驱动", "时-空相干控制", "用受激近场相互作用合成自由电子波函数（PINEM 作为自由电子波函数合成工具）", "电子波函数整形", "相干控制", "自由空间色散压缩", "阿秒电子脉冲", "阿秒科学", "阿秒脉冲串", "阿秒脉冲整形", "驱动场相位工程"]
+related: ["PLAN", "Synthesizing free-electron wave functions by stimulated near-field interactions", "光子诱导近场电子显微镜", "固体HHG", "固体高次谐波", "固体高次谐波多带整形", "强场电离", "强场超快", "强场超快光学", "强场驱动", "时-空相干控制", "用受激近场相互作用合成自由电子波函数（PINEM 作为自由电子波函数合成工具）", "电子波函数整形", "相干控制", "自由空间色散压缩", "阿秒电子脉冲", "阿秒科学", "阿秒脉冲串", "阿秒脉冲整形", "驱动场相位工程"]
 source_raw: "2026-2610.08325-synthesizing-free-electron-wave-functions-by-stimu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -195,12 +195,10 @@ Experimental realization of the multi-arm geometry (nanofabricated near-field st
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Echarri]]
-- [[Han]]
 - [[PLAN]]
-- [[Polman]]
 - [[Synthesizing free-electron wave functions by stimulated near-field interactions]]
 - [[光子诱导近场电子显微镜]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波多带整形]]
 - [[强场电离]]

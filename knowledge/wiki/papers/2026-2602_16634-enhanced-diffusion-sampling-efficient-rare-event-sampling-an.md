@@ -2,9 +2,9 @@
 title: "Enhanced Diffusion Sampling: Efficient Rare Event Sampling and Free Energy Calculation with Diffusion Models"
 type: "papers"
 created: "2026-11-08T04:51:01Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["扩散模型", "稀有事件采样", "自由能计算", "增强采样", "机器学习"]
-related: ["Han", "[[增强采样]]", "[[扩散生成模型]]", "[[稀有事件]]", "[[自由能面]]", "强关联体系", "强场电离", "强场超快"]
+related: ["[[增强采样]]", "[[扩散生成模型]]", "[[稀有事件]]", "[[自由能面]]", "强关联体系", "强场电离", "强场超快"]
 source_raw: "2026-2602.16634-enhanced-diffusion-sampling-efficient-rare-event-sampling-an.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -41,18 +41,6 @@ review_status: "pending"
 - 原始材料：2026-2602.16634-enhanced-diffusion-sampling-efficient-rare-event-sampling-an.md
 - 蒸馏时间：2026-11-08T04:51:01Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[[[增强采样]]]]
-- [[[[扩散生成模型]]]]
-- [[[[稀有事件]]]]
-- [[[[自由能面]]]]
-- [[强关联体系]]
-- [[强场电离]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +57,15 @@ review_status: "pending"
 **适用边界**：一句话级摘要：三算法各自适用边界与精确重加权具体形式（加权公式与方差控制）需读全文；基准体系与稀有事件难度、与传统 umbrella/metadynamics/其它 ML 增强采样（NN-CV/boltzmann generator）的精度开销对比未给；高维强关联体系扩散模型训练稳定性、自由能误差棒是否随事件稀有度指数恶化未知；对非平衡/含时过程（超快强场体系大多非平衡）能否推广是迁移关键门槛；强场迁移视角（隧穿电离/HHG 多轨道/光致电荷转移稀有事件加速）为方法学候选推断。
 **代表作**：Enhanced Diffusion Sampling: Efficient Rare Event Sampling and Free Energy Calculation with Diffusion Models, arXiv:2602.16634 (2026)
 *方法卡回补 2026-11-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[[[增强采样]]]]
+- [[[[扩散生成模型]]]]
+- [[[[稀有事件]]]]
+- [[[[自由能面]]]]
+- [[强关联体系]]
+- [[强场电离]]
+- [[强场超快]]
+<!-- /linsai-wikilinks -->

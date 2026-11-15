@@ -2,9 +2,9 @@
 title: "Perturbative adaptive importance sampling for Bayesian LOO cross-validation"
 type: "papers"
 created: "2026-10-19T18:53:21Z"
-updated: "2026-10-31T11:41:48Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["贝叶斯推断", "PSIS-LOO", "重要抽样", "交叉验证", "模型选择", "统计推断", "论文精读"]
-related: ["2402.08151", "Han", "general-new-idea-20260822", "弱先验推断", "强场电离", "强场电离参数估计", "强场超快", "瞬态吸收光谱", "自适应重要性采样", "贝叶斯留一交叉验证", "载波包络相位", "阿秒科学", "阿秒科学统计方法"]
+related: ["2402.08151", "general-new-idea-20260822", "弱先验推断", "强场电离", "强场电离参数估计", "强场超快", "瞬态吸收光谱", "自适应重要性采样", "贝叶斯留一交叉验证", "载波包络相位", "阿秒科学", "阿秒科学统计方法"]
 source_raw: "2024-2402.08151-perturbative-adaptive-importance-sampling-for-bayesian-loo-c.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -139,7 +139,6 @@ merged_from: ["wiki/papers/2402.08151.md"]
 ## 关联概念
 
 - [[2402.08151]]
-- [[Han]]
 - [[general-new-idea-20260822]]
 - [[弱先验推断]]
 - [[强场电离]]

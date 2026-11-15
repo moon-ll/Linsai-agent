@@ -2,9 +2,9 @@
 title: "Floquet量子多参数估计与周期驱动诱导拓扑相变"
 type: "papers"
 created: "2026-08-28T10:42:27Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["Floquet工程", "量子计量学", "拓扑相变", "多参数估计", "周期驱动", "强场超快"]
-related: ["2605.04463", "Berry", "Chern数", "Floquet边带", "Floquet边态高次谐波", "Han", "Yan", "key-transient-quantum-phase-optical-20260726", "低阶谐波窗口（1-4 阶）", "光场驱动的拓扑物态", "压缩态", "多参数估计", "强场超快", "强场超快光学", "强场量子计量", "强场驱动", "强场高次谐波", "拓扑绝缘体", "瞬态拓扑相变", "瞬态量子相位", "瞬态量子相变", "精确对角化", "载波包络相位"]
+related: ["2605.04463", "Chern数", "Floquet边带", "Floquet边态高次谐波", "key-transient-quantum-phase-optical-20260726", "低阶谐波窗口（1-4 阶）", "光场驱动的拓扑物态", "压缩态", "固体HHG", "多参数估计", "强场超快", "强场超快光学", "强场量子计量", "强场驱动", "强场高次谐波", "拓扑绝缘体", "瞬态拓扑相变", "瞬态量子相位", "瞬态量子相变", "精确对角化", "载波包络相位"]
 source_raw: "2026-2605.04463-floquet-quantum-multiparameter-estimation-with-periodic-driv.md"
 growth_stage: "growing"
 confidence: 0.72
@@ -289,16 +289,14 @@ Hamiltonian（式30）：H(t) = B₀[cos(ωt)σ_x + sin(ωt)σ_y] − B₁σ_x
 ## 关联概念
 
 - [[2605.04463]]
-- [[Berry]]
 - [[Chern数]]
 - [[Floquet边带]]
 - [[Floquet边态高次谐波]]
-- [[Han]]
-- [[Yan]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[低阶谐波窗口（1-4 阶）]]
 - [[光场驱动的拓扑物态]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[多参数估计]]
 - [[强场超快]]
 - [[强场超快光学]]

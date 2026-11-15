@@ -2,9 +2,9 @@
 title: "2026-2606_23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co"
 type: "papers"
 created: "2026-09-25T18:03:02Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2606.23806", "Sala", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["2606.23806", "general-order-parameter-ultrafast-readout-20260727", "固体HHG", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,8 +113,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2606.23806]]
-- [[Sala]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[自旋劈裂]]

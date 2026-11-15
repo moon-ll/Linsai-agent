@@ -2,7 +2,7 @@
 title: "2024-2309_XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte"
 type: "papers"
 created: "2026-09-27T01:05:10Z"
-updated: "2026-10-10T10:54:21Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2024-2309.XXXXX-fast-phase-retrieval-for-broadband-attosecond-pulse-characte.md"

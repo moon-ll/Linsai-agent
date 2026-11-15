@@ -2,7 +2,7 @@
 title: "2024-2407_07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin"
 type: "papers"
 created: "2026-08-29T09:55:08Z"
-updated: "2026-10-31T11:42:35Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["PLAN", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2024-2407.07447-spin-splitting-in-altermagnetic-ruo2-enables-field-free-spin.md"

@@ -2,9 +2,9 @@
 title: "2023-2309_01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry"
 type: "papers"
 created: "2026-08-29T08:43:39Z"
-updated: "2026-10-31T11:41:19Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "Ghimire", "pump-probe", "quantum metric", "三步模型", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何"]
+related: ["pump-probe", "quantum metric", "三步模型", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,11 +209,10 @@ $$E_g(T) = E_g(0\ \text{K}) - \frac{\alpha T^2}{T + \beta}$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Ghimire]]
 - [[pump-probe]]
 - [[quantum metric]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场驱动]]

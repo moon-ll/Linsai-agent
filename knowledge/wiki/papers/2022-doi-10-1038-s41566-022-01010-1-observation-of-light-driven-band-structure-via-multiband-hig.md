@@ -2,9 +2,9 @@
 title: "Observation of light-driven band structure via multiband high-harmonic spectroscopy"
 type: "papers"
 created: "2026-10-11T04:51:46Z"
-updated: "2026-10-25T18:57:41Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["双色HHG", "光诱导能带结构", "多带高次谐波", "Floquet工程", "亚周期动力学", "Landau-Zener"]
-related: ["Floquet能带工程", "Kronig-Penney-Landau-Zener方案", "RABBIT", "arpes", "亚周期能带探测", "多带高次谐波光谱", "强场驱动", "强场驱动相干控制", "相干控制", "高次谐波产生"]
+related: ["Floquet能带工程", "Kronig-Penney-Landau-Zener方案", "RABBIT", "arpes", "亚周期能带探测", "固体HHG", "多带高次谐波光谱", "强场驱动", "强场驱动相干控制", "相干控制", "高次谐波产生"]
 source_raw: "2022-doi-10-1038-s41566-022-01010-1-observation-of-light-driven-band-structure-via-multiband-hig.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,6 +84,7 @@ review_status: "pending"
 - [[RABBIT]]
 - [[arpes]]
 - [[亚周期能带探测]]
+- [[固体HHG]]
 - [[多带高次谐波光谱]]
 - [[强场驱动]]
 - [[强场驱动相干控制]]

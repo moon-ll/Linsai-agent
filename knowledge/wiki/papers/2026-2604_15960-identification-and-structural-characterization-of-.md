@@ -2,9 +2,9 @@
 title: "2026-2604_15960-identification-and-structural-characterization-of-"
 type: "papers"
 created: "2026-08-29T18:05:13Z"
-updated: "2026-10-31T11:49:51Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
+related: ["Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2604.15960-identification-and-structural-characterization-of-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,7 +98,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[强场超快]]
 - [[强场超快光学]]

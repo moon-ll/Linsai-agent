@@ -2,7 +2,7 @@
 title: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s"
 type: "papers"
 created: "2026-09-26T13:04:37Z"
-updated: "2026-10-26T10:57:59Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["RABBIT", "RABBITT", "压缩态", "孤立阿秒脉冲", "强场超快", "相位匹配", "量子几何", "量子几何反演", "阿秒科学"]
 source_raw: "2025-doi-10-1103-hph3-kzb2-quantum-path-control-in-high-order-harmonic-generation-via-s.md"

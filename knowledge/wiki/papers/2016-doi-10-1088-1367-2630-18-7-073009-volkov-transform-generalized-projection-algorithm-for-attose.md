@@ -2,7 +2,7 @@
 title: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose"
 type: "papers"
 created: "2026-09-27T02:37:42Z"
-updated: "2026-10-31T11:40:05Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "阿秒条纹相机"]
 source_raw: "2016-doi-10-1088-1367-2630-18-7-073009-volkov-transform-generalized-projection-algorithm-for-attose.md"

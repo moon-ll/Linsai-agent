@@ -2,9 +2,9 @@
 title: "2026-2608_18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete"
 type: "papers"
 created: "2026-09-26T13:38:50Z"
-updated: "2026-10-25T19:04:55Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["TDSE", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["TDSE", "固体HHG", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.18472-unified-strong-field-dynamics-simulations-from-atoms-to-hete.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,6 +96,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[TDSE]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

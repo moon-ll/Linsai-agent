@@ -2,9 +2,9 @@
 title: "论文精读｜Colloquium：强场光-物质相互作用的量子光学"
 type: "papers"
 created: "2026-08-25T05:06:11Z"
-updated: "2026-10-31T11:46:48Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["强场物理", "量子光学", "高次谐波HHG", "亮压缩真空BSV", "非经典光", "综述精读"]
-related: ["2510.19045", "BSV驱动HHG", "Ciappina", "Corkum", "Gorlach", "Heide", "Lange", "Lewenstein", "Rasputnyi", "Stammer", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "压缩态", "强场超快", "截止定律", "相位匹配", "谐波场非经典态", "量子探测", "阿秒科学", "阿秒脉冲", "非线性光学"]
+related: ["2510.19045", "BSV驱动HHG", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "压缩态", "固体HHG", "强场超快", "截止定律", "相位匹配", "谐波场非经典态", "量子探测", "阿秒科学", "阿秒脉冲", "非线性光学"]
 source_raw: "2025-2510.19045-colloquium-quantum-optics-of-intense-light-matter-interactio.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -114,18 +114,11 @@ merged_from: ["wiki/papers/2510.19045.md"]
 
 - [[2510.19045]]
 - [[BSV驱动HHG]]
-- [[Ciappina]]
-- [[Corkum]]
-- [[Gorlach]]
-- [[Heide]]
-- [[Lange]]
-- [[Lewenstein]]
-- [[Rasputnyi]]
-- [[Stammer]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]
 - [[亮压缩真空]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[截止定律]]
 - [[相位匹配]]

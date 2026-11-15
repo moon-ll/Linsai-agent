@@ -2,9 +2,9 @@
 title: "2021-2101_10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las"
 type: "papers"
 created: "2026-08-29T16:34:38Z"
-updated: "2026-10-25T18:57:26Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Corkum", "三步模型", "层间耦合", "强场超快", "强场驱动", "自由电子激光", "载波包络相位", "量子几何"]
+related: ["三步模型", "固体HHG", "层间耦合", "强场超快", "强场驱动", "自由电子激光", "载波包络相位", "量子几何"]
 source_raw: "2021-2101.10547-high-harmonic-generation-in-the-water-window-from-mid-ir-las.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,8 +137,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Corkum]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "2024-2411.16675-fully-nonequilibrium-hall-response-from-berry-curvature"
 type: "papers"
 created: "2026-11-01T22:15:00Z"
-updated: "2026-11-05T21:10:09Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Wang", "general-ssh-weyl-20260920", "反常速度", "强场超快", "强场驱动", "时间反演对称性", "时间反演对称性破缺", "贝里曲率", "贝里曲率偶极", "霍尔效应", "非线性霍尔效应"]
+related: ["Berry curvature dipole", "Berry 曲率", "general-ssh-weyl-20260920", "反常速度", "强场超快", "强场驱动", "时间反演对称性", "时间反演对称性破缺", "贝里曲率", "贝里曲率偶极", "霍尔效应", "非线性霍尔效应"]
 source_raw: "2024-2411.16675-fully-nonequilibrium-hall-response-from-berry-curvature.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,10 +78,8 @@ proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
-- [[Wang]]
 - [[general-ssh-weyl-20260920]]
 - [[反常速度]]
 - [[强场超快]]

@@ -2,10 +2,13 @@
 title: "2019-1905.05205-disorder-effects-on-the-origin-of-high-order-harmonic-genera"
 type: "papers"
 created: "2026-11-01T16:09:56Z"
-growth_stage: "seedling"
+updated: "2026-11-15T15:09:25Z"
+tags: []
+related: ["Floquet-Keldysh-Green函数", "high-order-harmonic-generation", "固体HHG", "布洛赫电子", "高次谐波产生"]
 source_raw: "2019-1905.05205-disorder-effects-on-the-origin-of-high-order-harmonic-genera.md"
+growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
-related: ["Floquet-Keldysh-Green函数", "high-order-harmonic-generation", "布洛赫电子", "高次谐波产生"]
 ---
 
 • # Disorder Effects on the Origin of High-Order Harmonic Generation in Solids
@@ -37,14 +40,6 @@ related: ["Floquet-Keldysh-Green函数", "high-order-harmonic-generation", "布�
 
   **来源**：arXiv:1905.05205（Chen, Taucer, Yu, 2019），摘要级蒸馏（digest_level=abstract），无全文定量数据。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet-Keldysh-Green函数]]
-- [[high-order-harmonic-generation]]
-- [[布洛赫电子]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -55,3 +50,13 @@ related: ["Floquet-Keldysh-Green函数", "high-order-harmonic-generation", "布�
 **适用边界**：摘要级定性结论（无定量数值）：无序诱导 crossover 的可观测谱学指纹（阶次依赖权重变化）待实验检验；与具体无序模型（对角/非对角、关联长度）的依赖关系待推广验证。
 **代表作**：Chen, Taucer, Yu, Disorder Effects on the Origin of High-Order Harmonic Generation in Solids, arXiv:1905.05205 (2019)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet-Keldysh-Green函数]]
+- [[high-order-harmonic-generation]]
+- [[固体HHG]]
+- [[布洛赫电子]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Time-dependent Gaussian basis sets for many-body systems using Rothe's method: A mean-field study"
 type: "papers"
 created: "2026-09-29T04:54:00Z"
-updated: "2026-10-31T11:47:40Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["TDDFT", "HHG", "Gaussian-basis", "Rothe-method", "强场超快", "mean-field"]
-related: ["Berry", "Berry 曲率", "Lewenstein", "MnPS3", "Rothe离散化", "TDDFT", "TDSE", "general-berry-mnps3-rashba-20260816", "三步模型", "含时密度泛函", "基组方法", "强场电离", "强场超快", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "Rothe离散化", "TDDFT", "TDSE", "general-berry-mnps3-rashba-20260816", "三步模型", "含时密度泛函", "基组方法", "强场电离", "强场超快", "高次谐波产生"]
 source_raw: "2025-2606.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -76,9 +76,7 @@ Pedersen 等人 2025 年的这篇工作瞄上了一个我一直关心的痛点�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Lewenstein]]
 - [[MnPS3]]
 - [[Rothe离散化]]
 - [[TDDFT]]

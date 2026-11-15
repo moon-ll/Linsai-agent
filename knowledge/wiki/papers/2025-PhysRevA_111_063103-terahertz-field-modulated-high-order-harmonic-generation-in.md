@@ -2,9 +2,9 @@
 title: "2025-PhysRevA_111_063103-terahertz-field-modulated-high-order-harmonic-generation-in"
 type: "papers"
 created: "2026-09-26T11:16:28Z"
-updated: "2026-10-31T11:47:45Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["general-mos2-20260905", "固体高次谐波", "强场超快", "强场超快光学"]
+related: ["general-mos2-20260905", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学"]
 source_raw: "2025-PhysRevA.111.063103-terahertz-field-modulated-high-order-harmonic-generation-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,6 +68,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

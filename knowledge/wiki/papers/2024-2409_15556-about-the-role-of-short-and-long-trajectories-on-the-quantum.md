@@ -2,9 +2,9 @@
 title: "短长轨迹对高次谐波发射量子光态的影响——Rivera-Dean 2024 精读"
 type: "papers"
 created: "2026-08-28T11:32:54Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["高次谐波", "quantum optics", "short-long trajectories", "纠缠", "非经典光", "强场超快"]
-related: ["2024-2404_05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan", "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene", "2404.05474", "2405.15022", "2409.15556", "BSV-driven HHG", "Ciappina", "Gorlach", "Han", "Heide", "Lange", "Lewenstein", "Long", "Stammer", "TDSE", "Vampa", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "光场压缩态", "再碰撞动力学", "压缩态", "强关联体系", "相位匹配", "载波包络相位", "阿秒科学", "高次谐波量子态工程"]
+related: ["2024-2404_05474-photon-bunching-in-high-harmonic-emission-controlled-by-quan", "2024-2405_15022-evidence-of-the-quantum-optical-nature-of-high-harmonic-gene", "2404.05474", "2405.15022", "2409.15556", "BSV-driven HHG", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "光场压缩态", "再碰撞动力学", "压缩态", "强关联体系", "相位匹配", "载波包络相位", "阿秒科学", "高次谐波量子态工程"]
 source_raw: "2024-2409.15556-about-the-role-of-short-and-long-trajectories-on-the-quantum.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -136,16 +136,7 @@ HHG 的三步模型（隧穿电离—场加速—复合发光）在半经典框�
 - [[2405.15022]]
 - [[2409.15556]]
 - [[BSV-driven HHG]]
-- [[Ciappina]]
-- [[Gorlach]]
-- [[Han]]
-- [[Heide]]
-- [[Lange]]
-- [[Lewenstein]]
-- [[Long]]
-- [[Stammer]]
 - [[TDSE]]
-- [[Vampa]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[三步模型]]

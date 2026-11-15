@@ -2,9 +2,9 @@
 title: "中红外激光驱动 ZnO 晶体的非微扰固体 HHG 观测（Ghimire et al., 2011）"
 type: "papers"
 created: "2026-11-07T08:24:18Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Ghimire", "Ghimire 等人"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,6 +17,5 @@ Ghimire 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ghimire]]
-- [[Ghimire 等人]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

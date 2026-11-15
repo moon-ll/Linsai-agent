@@ -2,9 +2,9 @@
 title: "Quantum metric dipole channel identification in MnBi₂Te₄/black phosphorus heterostructure"
 type: "papers"
 created: "2026-11-07T11:49:54Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Gao"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Gao et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gao]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

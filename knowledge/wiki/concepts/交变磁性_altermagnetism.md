@@ -2,9 +2,9 @@
 title: "交变磁性（Altermagnetism）"
 type: "concepts"
 created: "2026-10-31T11:39:01Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Šmejkal", "Šmejkal 等人", "自旋劈裂"]
+related: ["自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -25,7 +25,5 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Šmejkal]]
-- [[Šmejkal 等人]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

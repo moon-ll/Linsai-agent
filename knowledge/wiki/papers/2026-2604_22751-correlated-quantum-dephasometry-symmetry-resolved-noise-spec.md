@@ -2,9 +2,9 @@
 title: "2026-2604_22751-correlated-quantum-dephasometry-symmetry-resolved-noise-spec"
 type: "papers"
 created: "2026-08-29T10:34:25Z"
-updated: "2026-10-31T11:49:57Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry曲率", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何", "阿秒科学"]
+related: ["Berry曲率", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何", "阿秒科学"]
 source_raw: "2026-2604.22751-correlated-quantum-dephasometry-symmetry-resolved-noise-spec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,7 +74,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry曲率]]
 - [[arpes]]
 - [[交变磁体]]

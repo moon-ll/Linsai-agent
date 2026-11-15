@@ -2,9 +2,9 @@
 title: "2023-2309_01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model"
 type: "papers"
 created: "2026-08-29T05:11:51Z"
-updated: "2026-10-31T11:41:19Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2309.01021", "Aversa", "Berry", "Berry 曲率", "Han", "Sipe", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2309.01021", "Berry 曲率", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -242,11 +242,7 @@ $$J(t) \approx 1.4\,\sqrt{\frac{U}{2T}\left(\frac{nqE_0\ell}{U}\right)^n \frac{1
 ## 关联概念
 
 - [[2309.01021]]
-- [[Aversa]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
-- [[Sipe]]
 - [[dmft]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[交变磁体]]

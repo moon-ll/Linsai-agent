@@ -2,9 +2,9 @@
 title: "GRAPE（梯度上升脉冲工程）"
 type: "methods"
 created: "2026-10-17T06:42:09Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["Han"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,5 +53,5 @@ GRAPE（梯度上升脉冲工程）把量子最优控制写成目标泛函（保
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

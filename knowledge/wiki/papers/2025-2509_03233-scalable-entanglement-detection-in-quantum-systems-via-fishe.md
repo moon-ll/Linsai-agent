@@ -2,9 +2,9 @@
 title: "Scalable Entanglement Detection in Quantum Systems via Fisher Linear Discriminant Analysis"
 type: "papers"
 created: "2026-10-14T18:51:41Z"
-updated: "2026-10-31T11:46:15Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["纠缠检测", "Fisher判别分析", "量子态分类", "机器学习-量子"]
-related: ["Berry", "MnPS3", "强场超快", "强场超快中的量子纠缠", "强场超快光学", "经典统计方法在量子信息中的应用", "高维量子态层析替代方案"]
+related: ["MnPS3", "强场超快", "强场超快中的量子纠缠", "强场超快光学", "经典统计方法在量子信息中的应用", "高维量子态层析替代方案"]
 source_raw: "2025-2509.03233-scalable-entanglement-detection-in-quantum-systems-via-fishe.md"
 growth_stage: "seedling"
 confidence: 0.4
@@ -68,7 +68,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[强场超快]]
 - [[强场超快中的量子纠缠]]

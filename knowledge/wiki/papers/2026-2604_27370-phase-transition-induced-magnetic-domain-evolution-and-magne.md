@@ -2,7 +2,7 @@
 title: "相变诱导的磁畴演化与磁化动力学：FePt/FeRh 双层膜用于先进热辅助磁记录"
 type: "papers"
 created: "2026-11-09T11:06:42Z"
-updated: "2026-11-09T11:28:22Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["强场超快光学", "热辅助磁记录", "FePt/FeRh", "磁畴动力学", "相变"]
 related: ["TR-MOKE", "强场超快", "强场超快光学", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "相变诱导磁畴演化", "通用序参量超快读出", "铁磁—反铁磁相变"]
 source_raw: "2026-2604.27370-phase-transition-induced-magnetic-domain-evolution-and-magne.md"

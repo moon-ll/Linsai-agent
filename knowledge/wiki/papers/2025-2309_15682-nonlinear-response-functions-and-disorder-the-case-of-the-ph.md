@@ -2,9 +2,9 @@
 title: "Nonlinear response functions and disorder: The case of the photogalvanic effect — 论文精读笔记"
 type: "papers"
 created: "2026-09-30T04:56:31Z"
-updated: "2026-10-31T11:43:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["非线性响应", "光生伏打效应", "CPGE", "Weyl半金属", "无序效应", "自洽Born近似"]
-related: ["Berry", "Berry 曲率", "Circular Photogalvanic Effect (CPGE)", "Sodemann", "Weyl semimetal", "general-ssh-weyl-20260920", "self-consistent Born approximation", "强场超快", "强场超快光学", "拓扑半金属超快动力学", "非线性光学", "非线性光电流"]
+related: ["Berry 曲率", "Circular Photogalvanic Effect (CPGE)", "Weyl semimetal", "general-ssh-weyl-20260920", "self-consistent Born approximation", "强场超快", "强场超快光学", "拓扑半金属超快动力学", "非线性光学", "非线性光电流"]
 source_raw: "2025-2309.15682-nonlinear-response-functions-and-disorder-the-case-of-the-ph.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,10 +83,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Circular Photogalvanic Effect (CPGE)]]
-- [[Sodemann]]
 - [[Weyl semimetal]]
 - [[general-ssh-weyl-20260920]]
 - [[self-consistent Born approximation]]

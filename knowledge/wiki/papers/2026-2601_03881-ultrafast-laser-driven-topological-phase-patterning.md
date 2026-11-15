@@ -2,9 +2,9 @@
 title: "Ultrafast laser-driven topological phase patterning（超快激光驱动的拓扑相图案化）"
 type: "papers"
 created: "2026-11-05T10:55:22Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["强场超快光学", "拓扑相图案化", "飞秒脉冲干涉", "超快电子显微镜"]
-related: ["Gao", "Long", "WTe2拓扑相变", "光致相变", "强场超快", "强场超快光学", "拓扑量子相光刻", "相干控制", "瞬态光栅", "超快相界传播"]
+related: ["WTe2拓扑相变", "光致相变", "强场超快", "强场超快光学", "拓扑量子相光刻", "相干控制", "瞬态光栅", "超快相界传播"]
 source_raw: "2026-2601.03881-ultrafast-laser-driven-topological-phase-patterning.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -124,8 +124,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gao]]
-- [[Long]]
 - [[WTe2拓扑相变]]
 - [[光致相变]]
 - [[强场超快]]

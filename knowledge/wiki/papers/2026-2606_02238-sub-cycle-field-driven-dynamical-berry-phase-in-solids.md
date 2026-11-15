@@ -2,9 +2,9 @@
 title: "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记"
 type: "papers"
 created: "2026-08-15T21:56:39Z"
-updated: "2026-10-31T11:50:37Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["强场超快光学", "阿秒科学", "Berry相位", "固体高次谐波", "亚周期动力学", "瞬态量子相位", "论文精读"]
-related: ["2606.02238", "Berry", "Berry 曲率", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids", "Vampa", "Weyl半金属", "key-transient-quantum-phase-optical-20260726", "光波电子学", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑超快动力学", "电子-空穴动力学", "相位匹配", "瞬态量子相位", "瞬态量子相位测量", "能谷电子学", "谷极化", "阿秒瞬态吸收", "阿秒科学"]
+related: ["2606.02238", "Berry 曲率", "Berry曲率", "Sub-cycle field-driven dynamical Berry phase in solids", "Weyl半金属", "key-transient-quantum-phase-optical-20260726", "光波电子学", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑绝缘体", "拓扑超快动力学", "电子-空穴动力学", "相位匹配", "瞬态量子相位", "瞬态量子相位测量", "能谷电子学", "谷极化", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2606.02238-sub-cycle-field-driven-dynamical-berry-phase-in-solids.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -136,11 +136,9 @@ Gap：在同时具备时间反演(TR)对称与空间反演对称的中心对称�
 ## 关联概念
 
 - [[2606.02238]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Sub-cycle field-driven dynamical Berry phase in solids]]
-- [[Vampa]]
 - [[Weyl半金属]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[光波电子学]]
@@ -149,6 +147,7 @@ Gap：在同时具备时间反演(TR)对称与空间反演对称的中心对称�
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[拓扑绝缘体]]
 - [[拓扑超快动力学]]
 - [[电子-空穴动力学]]

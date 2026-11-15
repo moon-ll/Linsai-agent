@@ -2,9 +2,9 @@
 title: "固体高次谐波产生的粒子与波动双视角（HUST综述）"
 type: "papers"
 created: "2026-10-04T04:50:12Z"
-updated: "2026-10-31T11:41:15Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["固体HHG", "综述", "重碰模型", "Huygens-Fresnel", "强场超快", "Rep. Prog. Phys."]
-related: ["Berry", "Berry 曲率", "Bragg散射", "Han", "Lewenstein", "TDDFT", "pump-probe", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场近似", "电子-空穴重碰图像", "能带间与能带内谐波", "高次谐波产生"]
+related: ["Berry 曲率", "Bragg散射", "TDDFT", "pump-probe", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场近似", "电子-空穴重碰图像", "能带间与能带内谐波", "高次谐波产生"]
 source_raw: "2023-2306.10001-high-harmonic-generation-in-solids-particle-and-wave-perspec.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,11 +71,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Bragg散射]]
-- [[Han]]
-- [[Lewenstein]]
 - [[TDDFT]]
 - [[pump-probe]]
 - [[三步模型]]

@@ -2,9 +2,9 @@
 title: "亚周期相位匹配效应对短阿秒脉冲串的影响 — 论文精读笔记"
 type: "papers"
 created: "2026-08-16T13:19:07Z"
-updated: "2026-10-31T11:48:22Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["高次谐波", "阿秒脉冲串", "相位匹配", "CEP", "激光辅助电离", "宏观传播效应", "论文精读"]
-related: ["2507.06386", "CEP稳定", "Corkum", "FROG", "Lewenstein", "RABBIT", "Sala", "TDSE", "general-attosecond-streaking-20260822", "三步模型", "孤立阿秒脉冲", "少周期驱动场", "相位匹配", "载波包络相位", "载波包络相位控制", "阿秒啁啾", "阿秒条纹测量", "阿秒脉冲串", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.06386", "CEP稳定", "FROG", "RABBIT", "TDSE", "general-attosecond-streaking-20260822", "三步模型", "孤立阿秒脉冲", "少周期驱动场", "相位匹配", "载波包络相位", "载波包络相位控制", "阿秒啁啾", "阿秒条纹测量", "阿秒脉冲串", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2507.06386-subcycle-phase-matching-effects-in-short-attosecon.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -153,11 +153,8 @@ merged_from: ["wiki/papers/2507.06386.md"]
 
 - [[2507.06386]]
 - [[CEP稳定]]
-- [[Corkum]]
 - [[FROG]]
-- [[Lewenstein]]
 - [[RABBIT]]
-- [[Sala]]
 - [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
 - [[三步模型]]

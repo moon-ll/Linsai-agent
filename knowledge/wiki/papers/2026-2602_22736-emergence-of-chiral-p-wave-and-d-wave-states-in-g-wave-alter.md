@@ -2,9 +2,9 @@
 title: "g-wave 交变磁体中手性 p 波与 d 波超导态的涌现"
 type: "papers"
 created: "2026-08-28T12:02:59Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["交变磁体", "非常规超导", "手性配对", "g-wave对称", "强场超快", "理论预言"]
-related: ["2507.02673", "2602.22736", "CrSb", "Floquet工程", "Han", "NILES", "arpes", "general-new-idea-20260822", "Šmejkal", "Šmejkal 等人", "交变磁体", "交变磁体（altermagnet）", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）", "光致超导", "圆二色性", "强场超快", "手性超导", "自旋分辨ARPES", "自旋劈裂", "非平衡Floquet工程", "高次谐波产生"]
+related: ["2507.02673", "2602.22736", "CrSb", "Floquet工程", "NILES", "arpes", "general-new-idea-20260822", "交变磁体", "交变磁体（altermagnet）", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光学近场中的阿秒物理：NILES 低能条纹与皮赫兹电子学（arXiv 2507.02673）", "光致超导", "圆二色性", "强场超快", "手性超导", "自旋分辨ARPES", "自旋劈裂", "非平衡Floquet工程", "高次谐波产生"]
 source_raw: "2026-2602.22736-emergence-of-chiral-p-wave-and-d-wave-states-in-g-wave-alter.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -144,12 +144,9 @@ merged_from: ["wiki/papers/2602.22736.md"]
 - [[2602.22736]]
 - [[CrSb]]
 - [[Floquet工程]]
-- [[Han]]
 - [[NILES]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
-- [[Šmejkal]]
-- [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[交变磁体（altermagnet）]]
 - [[交变磁性（Altermagnetism）]]

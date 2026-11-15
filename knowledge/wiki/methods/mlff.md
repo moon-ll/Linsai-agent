@@ -2,9 +2,9 @@
 title: "On-the-fly机器学习力场（MLFF）"
 type: "methods"
 created: "2026-10-18T14:01:52Z"
-updated: "2026-11-01T10:00:00Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["Lange"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,5 +61,5 @@ On-the-fly机器学习力场（MLFF）在MD轨迹运行中按需在线采样DFT�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lange]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

@@ -2,7 +2,7 @@
 title: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning"
 type: "papers"
 created: "2026-09-27T00:23:26Z"
-updated: "2026-10-31T11:40:49Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["PINN（物理信息神经网络）", "TDSE", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "量子几何", "量子几何反演"]
 source_raw: "2021-doi-10-1038-s42254-021-00314-5-physics-informed-machine-learning.md"

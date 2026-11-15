@@ -2,9 +2,9 @@
 title: "Measuring Z₂ Invariants in Dimer Models and Cross-Coupled Ladders with a Programmable Photonic Molecule"
 type: "papers"
 created: "2026-11-11T11:26:29Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["强场超快光学", "拓扑光子学", "光子分子", "拓扑不变量读取"]
-related: ["Han", "SSH模型", "合成频率维度", "强场超快", "强场超快光学", "强场驱动", "扩展SSH模型", "相干控制", "瞬态拓扑相", "级联外差技术", "绕数测量"]
+related: ["SSH模型", "合成频率维度", "强场超快", "强场超快光学", "强场驱动", "扩展SSH模型", "相干控制", "瞬态拓扑相", "级联外差技术", "绕数测量"]
 source_raw: "2025-2505.04151-measuring-z2-invariants-in-dimer-models-and-cross-coupled-la.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -95,21 +95,6 @@ review_status: "pending"
 - 蒸馏时间：2026-11-11T11:26:29Z
 - 说明：当前原始材料仅为摘要级元数据；本文未获得全文、图表、实验参数及定量误差数据，相关判断仍需结合论文全文核验。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[SSH模型]]
-- [[合成频率维度]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[扩展SSH模型]]
-- [[相干控制]]
-- [[瞬态拓扑相]]
-- [[级联外差技术]]
-- [[绕数测量]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -126,3 +111,18 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract）从简：「极低噪声」为定性表述（噪声底/动态范围/误差传播/相位稳定性/带宽/单次判定准确率缺失）；绕数依赖相位分支与方向约定（相位跳变/闭环不完整/频谱缺口/弱激发相位模糊处理待全文确认）；可编程重构引入耦合误差/漂移/拓扑参数失配（器件容差分析决定能否超越原理验证）；未报告超快时间分辨/强场驱动/非线性感测——与强场方向属方法层面潜在关联（瞬态拓扑不变量在非绝热耗散条件下是否可靠为开放问题）。
 **代表作**：arXiv:2505.04151（Sridhar, Srikanth, Miller, McComb, Dutt, 2025），Measuring Z₂ Invariants in Dimer Models and Cross-Coupled Ladders with a Programmable Photonic Molecule（拓扑不变量单次快拍读出方法参照）
 *方法卡回补 2026-11-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[SSH模型]]
+- [[合成频率维度]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[扩展SSH模型]]
+- [[相干控制]]
+- [[瞬态拓扑相]]
+- [[级联外差技术]]
+- [[绕数测量]]
+<!-- /linsai-wikilinks -->

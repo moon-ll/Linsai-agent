@@ -2,9 +2,9 @@
 title: "2025-2510_00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van"
 type: "papers"
 created: "2026-08-29T02:27:42Z"
-updated: "2026-10-31T11:46:32Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2510.00605", "A", "B", "Berry", "Berry 曲率", "MnPS3", "TDDFT", "arpes", "general-berry-mnps3-rashba-20260816", "含时密度泛函", "实时含时密度泛函理论", "层间耦合", "强场超快", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2510.00605", "A", "B", "Berry 曲率", "MnPS3", "TDDFT", "arpes", "general-berry-mnps3-rashba-20260816", "含时密度泛函", "实时含时密度泛函理论", "层间耦合", "强场超快", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2510.00605-terahertz-field-induced-giant-symmetry-modulations-in-a-van.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,7 +150,6 @@ merged_from: ["wiki/papers/2510.00605.md"]
 - [[2510.00605]]
 - [[A]]
 - [[B]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[TDDFT]]

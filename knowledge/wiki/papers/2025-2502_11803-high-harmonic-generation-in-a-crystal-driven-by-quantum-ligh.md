@@ -2,9 +2,9 @@
 title: "论文精读：High-Harmonic Generation in a Crystal Driven by Quantum Light（量子光驱动晶体中的高次谐波）"
 type: "papers"
 created: "2026-08-15T20:23:33Z"
-updated: "2026-10-31T11:44:24Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["高次谐波", "固体高次谐波", "量子光学驱动", "BSV", "ZnO", "P表示", "截止频率扩展"]
-related: ["2502.11803", "Ghimire", "Glauber-Sudarshan-P表示", "Gothelf", "Han", "Lange", "NSFC-强场超快", "TDDFT", "bright-squeezed-vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "半导体布洛赫方程", "固体高次谐波", "带内HHG", "强场超快", "量子光驱动的高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2502.11803", "Glauber-Sudarshan-P表示", "NSFC-强场超快", "TDDFT", "bright-squeezed-vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "半导体布洛赫方程", "固体HHG", "固体高次谐波", "带内HHG", "强场超快", "量子光驱动的高次谐波产生", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2502.11803-high-harmonic-generation-in-a-crystal-driven-by-quantum-ligh.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -141,11 +141,7 @@ Fock态和BSV场使用APP近似处理，其准确性在附录A中讨论。对于
 ## 关联概念
 
 - [[2502.11803]]
-- [[Ghimire]]
 - [[Glauber-Sudarshan-P表示]]
-- [[Gothelf]]
-- [[Han]]
-- [[Lange]]
 - [[NSFC-强场超快]]
 - [[TDDFT]]
 - [[bright-squeezed-vacuum]]
@@ -154,6 +150,7 @@ Fock态和BSV场使用APP近似处理，其准确性在附录A中讨论。对于
 - [[三步模型]]
 - [[亮压缩真空]]
 - [[半导体布洛赫方程]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[带内HHG]]
 - [[强场超快]]

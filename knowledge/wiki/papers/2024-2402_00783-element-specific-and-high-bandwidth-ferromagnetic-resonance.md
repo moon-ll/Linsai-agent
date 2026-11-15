@@ -2,10 +2,13 @@
 title: "2024-2402.00783-element-specific-and-high-bandwidth-ferromagnetic-resonance"
 type: "papers"
 created: "2026-11-01T14:02:07Z"
-growth_stage: "seedling"
-source_raw: "2024-2402.00783-element-specific-and-high-bandwidth-ferromagnetic-resonance.md"
-digest_level: "abstract"
+updated: "2026-11-15T15:09:19Z"
+tags: []
 related: ["EUV", "MOKE", "coherent-diffractive-imaging", "ferromagnetic-resonance", "ptychography", "铁磁共振", "高次谐波产生"]
+source_raw: "2024-2402.00783-element-specific-and-high-bandwidth-ferromagnetic-resonance.md"
+growth_stage: "seedling"
+confidence: 0.5
+digest_level: "abstract"
 ---
 
 • 我先读取原始摘要和 skill 规范。
@@ -47,17 +50,6 @@ related: ["EUV", "MOKE", "coherent-diffractive-imaging", "ferromagnetic-resonanc
   - **digest_level 应为 abstract**：任务提示说"有 `_text_cache` 全文"，但实际 `knowledge/raw/pdfs/_text_cache/` 下不存在该论文的缓存文件（`has_pdf: false` 也印证），因此按**摘要级四要素纪律**写作，摘要原文已从 arXiv 联网核实，文中数值（62 GHz、100 GHz、1.1 ps）均来自摘要原句。
   - 关联课题：`general-order-parameter-ultrafast-readout-20260727`（高阶磁态读出的实验平台，与该论文的 EUV-FMR 能力直接相关）。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[EUV]]
-- [[MOKE]]
-- [[coherent-diffractive-imaging]]
-- [[ferromagnetic-resonance]]
-- [[ptychography]]
-- [[铁磁共振]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +67,15 @@ related: ["EUV", "MOKE", "coherent-diffractive-imaging", "ferromagnetic-resonanc
 **适用边界**：摘要级（数值来自摘要原句经 arXiv 核实）；62→100 GHz 扩展路径与代价待验证；器件环境信噪比与定量自旋输运表征待系统评估；与 CDI/ptychography/全息术结合的实空间动力学成像为拓展方向。
 **代表作**：Element-specific and high-bandwidth ferromagnetic resonance spectroscopy with a coherent EUV source, arXiv:2402.00783 (2024)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[EUV]]
+- [[MOKE]]
+- [[coherent-diffractive-imaging]]
+- [[ferromagnetic-resonance]]
+- [[ptychography]]
+- [[铁磁共振]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "时间分辨磁光克尔效应（TR-MOKE）"
 type: "methods"
 created: "2026-11-08T06:44:25Z"
-updated: "2026-11-08T11:05:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["Han", "时间分辨磁光克尔"]
+related: ["时间分辨磁光克尔"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.5
@@ -45,6 +45,5 @@ TR-MOKE 以泵浦-探测方式探测样品表面反射的磁光克尔信号：�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[时间分辨磁光克尔]]
 <!-- /linsai-wikilinks -->

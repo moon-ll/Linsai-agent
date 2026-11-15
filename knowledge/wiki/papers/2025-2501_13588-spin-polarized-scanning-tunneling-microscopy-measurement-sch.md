@@ -2,9 +2,9 @@
 title: "Spin-polarized scanning tunneling microscopy measurement scheme for determining the quantum geometric tensor"
 type: "papers"
 created: "2026-10-11T12:05:05Z"
-updated: "2026-10-31T11:44:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["量子几何张量", "自旋极化STM", "Berry曲率", "量子度量", "强场光学关联", "quantum-geometric-tensor", "STM", "topological-insulator", "Berry-curvature", "quantum-metric", "spin-polarized-probe"]
-related: ["Berry", "Berry-curvature-probe", "STM-based full QGT measurement on topological insulator surface states", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "quantum metric", "quantum-geometry-inversion", "strong-field-ultrafast", "topological-surface-states", "反常霍尔效应", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "自旋纹理探测", "量子几何", "量子几何反演", "量子几何反转", "量子几何张量", "非线性光学", "非线性光学响应", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["Berry-curvature-probe", "STM-based full QGT measurement on topological insulator surface states", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "quantum metric", "quantum-geometry-inversion", "strong-field-ultrafast", "topological-surface-states", "反常霍尔效应", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "自旋纹理探测", "量子几何", "量子几何反演", "量子几何反转", "量子几何张量", "非线性光学", "非线性光学响应", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2025-2501.13588-spin-polarized-scanning-tunneling-microscopy-measurement-sch.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -119,7 +119,6 @@ merged_from: ["wiki/papers/2025-2501_13588-stm-based-full-qgt-measurement-topolo
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry-curvature-probe]]
 - [[STM-based full QGT measurement on topological insulator surface states]]
 - [[arpes]]

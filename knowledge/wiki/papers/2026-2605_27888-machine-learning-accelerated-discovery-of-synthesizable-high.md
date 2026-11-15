@@ -2,9 +2,9 @@
 title: "2026-2605_27888-machine-learning-accelerated-discovery-of-synthesizable-high"
 type: "papers"
 created: "2026-08-29T13:11:21Z"
-updated: "2026-10-31T11:50:26Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Berry曲率", "DFT计算", "arpes", "交变磁体", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学"]
+related: ["Berry 曲率", "Berry曲率", "DFT计算", "arpes", "交变磁体", "反常霍尔效应", "固体HHG", "层间耦合", "强场超快", "强场驱动", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2605.27888-machine-learning-accelerated-discovery-of-synthesizable-high.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,13 +125,13 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[DFT计算]]
 - [[arpes]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[固体HHG]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

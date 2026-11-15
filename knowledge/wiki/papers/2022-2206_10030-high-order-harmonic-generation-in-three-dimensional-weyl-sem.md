@@ -2,9 +2,9 @@
 title: "三维 Weyl 半金属中的高次谐波产生"
 type: "papers"
 created: "2026-11-05T04:54:22Z"
-updated: "2026-11-05T04:55:26Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["Weyl半金属", "高次谐波", "强场超快光学", "拓扑物态"]
-related: ["Weyl semimetal", "Weyl节点", "Yan", "偏振选择定则", "反常谐波", "强场超快", "强场超快光学", "结构-规范不变理论", "节点动量分离", "非线性光学", "高次谐波产生"]
+related: ["Weyl semimetal", "Weyl节点", "偏振选择定则", "反常谐波", "强场超快", "强场超快光学", "结构-规范不变理论", "节点动量分离", "非线性光学", "高次谐波产生"]
 source_raw: "2022-2206.10030-high-order-harmonic-generation-in-three-dimensional-weyl-sem.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,21 +87,6 @@ review_status: "pending"
 - arXiv：2206.10030
 - 蒸馏时间：2026-11-05T04:54:22Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Weyl semimetal]]
-- [[Weyl节点]]
-- [[Yan]]
-- [[偏振选择定则]]
-- [[反常谐波]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[结构-规范不变理论]]
-- [[节点动量分离]]
-- [[非线性光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -119,3 +104,18 @@ review_status: "pending"
 **适用边界**：摘要级来源（仅一句结论性摘要），谐波阶数/材料参数/理论层级（唯象/半经典/量子）与实验验证与否未核验；平方依赖的适用区间与普适系数未知；并合处信号消失不唯一指向拓扑机制（带隙闭合/临界相干性变化/模型失效亦可能）；真实材料中弛豫、无序、有限深度可能改变标度。
 **代表作**：H. K. Avetissian, V. N. Avetisyan, B. R. Avchyan, G. F. Mkrtchian, High-order harmonic generation in three-dimensional Weyl semimetals, arXiv:2206.10030 (2022)
 *方法卡回补 2026-11-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Weyl semimetal]]
+- [[Weyl节点]]
+- [[偏振选择定则]]
+- [[反常谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[结构-规范不变理论]]
+- [[节点动量分离]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

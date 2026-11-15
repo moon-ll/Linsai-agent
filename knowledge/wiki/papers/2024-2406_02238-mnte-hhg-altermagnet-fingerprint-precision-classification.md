@@ -2,9 +2,9 @@
 title: "MnTe 中高次谐波对交替磁体对称性的探测精度分类"
 type: "papers"
 created: "2026-09-30T04:56:59Z"
-updated: "2026-10-31T11:42:23Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["HHG", "altermagnet", "MnTe", "强场超快", "对称性探测", "deepxiv-论文库"]
-related: ["Berry", "Berry curvature", "MNPS3 Rashba", "MnPS3", "TDDFT", "alternagnetic symmetry", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "solid-state HHG", "交变磁体", "强场超快", "强场超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry curvature", "MNPS3 Rashba", "MnPS3", "TDDFT", "alternagnetic symmetry", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "solid-state HHG", "交变磁体", "强场超快", "强场超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.02238-mnte-hhg-altermagnet-fingerprint-precision-classification.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -80,7 +80,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature]]
 - [[MNPS3 Rashba]]
 - [[MnPS3]]

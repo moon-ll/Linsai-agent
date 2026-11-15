@@ -2,7 +2,7 @@
 title: "2024-2405_XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-09-27T02:38:27Z"
-updated: "2026-10-25T18:58:29Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2024-2405.XXXXX-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"

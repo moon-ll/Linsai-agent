@@ -2,9 +2,9 @@
 title: "近邻石墨烯中的边缘态重构及其 RKKY 探测"
 type: "papers"
 created: "2026-10-25T12:00:01Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["能谷电子学", "石墨烯", "自旋轨道耦合", "边缘态", "RKKY相互作用", "强场超快光学"]
-related: ["Han", "强场超快", "强场超快光学", "磁性杂质探测", "能谷极化", "能谷电子学", "自旋轨道耦合", "谷极化", "边缘态重构", "近邻效应"]
+related: ["强场超快", "强场超快光学", "磁性杂质探测", "能谷极化", "能谷电子学", "自旋轨道耦合", "谷极化", "边缘态重构", "近邻效应"]
 source_raw: "2026-2610.21416-edge-state-reconstruction-in-proximitized-graphene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -118,7 +118,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[磁性杂质探测]]

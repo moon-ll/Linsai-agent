@@ -2,9 +2,9 @@
 title: "SBE 框架内带间极化与截止阶次标度律（Vampa et al.）"
 type: "papers"
 created: "2026-11-07T08:24:19Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Vampa", "Vampa 等"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,6 +17,5 @@ Vampa 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Vampa]]
-- [[Vampa 等]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

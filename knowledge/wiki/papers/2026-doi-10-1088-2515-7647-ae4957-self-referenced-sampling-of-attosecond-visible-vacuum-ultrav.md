@@ -2,9 +2,9 @@
 title: "自参考采样可见–VUV阿秒电场（孤子自压缩 + TDSE 校正）"
 type: "papers"
 created: "2026-09-29T04:55:30Z"
-updated: "2026-10-25T19:05:45Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["阿秒科学", "自参考测量", "孤子自压缩", "可见-VUV", "TDSE", "电场采样", "强场超快"]
-related: ["TDSE", "TDSE retrieval", "attosecond streaking", "general-attosecond-streaking-20260822", "self-referenced sampling", "soliton self-compression", "visible-VUV supercontinuum", "强场超快"]
+related: ["TDSE", "TDSE retrieval", "attosecond streaking", "general-attosecond-streaking-20260822", "self-referenced sampling", "soliton self-compression", "visible-VUV supercontinuum", "固体HHG", "强场超快"]
 source_raw: "2026-doi-10-1088-2515-7647-ae4957-self-referenced-sampling-of-attosecond-visible-vacuum-ultrav.md"
 growth_stage: "seedling"
 confidence: 0.45
@@ -84,5 +84,6 @@ review_status: "pending"
 - [[self-referenced sampling]]
 - [[soliton self-compression]]
 - [[visible-VUV supercontinuum]]
+- [[固体HHG]]
 - [[强场超快]]
 <!-- /linsai-wikilinks -->

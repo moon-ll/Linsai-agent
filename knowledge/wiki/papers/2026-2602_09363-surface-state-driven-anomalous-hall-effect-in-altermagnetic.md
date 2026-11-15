@@ -2,7 +2,7 @@
 title: "2026-2602_09363-surface-state-driven-anomalous-hall-effect-in-altermagnetic"
 type: "papers"
 created: "2026-09-26T14:24:27Z"
-updated: "2026-10-26T10:58:09Z"
+updated: "2026-11-12T01:48:19Z"
 tags: []
 related: ["CrSb", "arpes", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2602.09363-surface-state-driven-anomalous-hall-effect-in-altermagnetic.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 • # Surface-State-Driven Anomalous Hall Effect in Altermagnetic MnTe Films

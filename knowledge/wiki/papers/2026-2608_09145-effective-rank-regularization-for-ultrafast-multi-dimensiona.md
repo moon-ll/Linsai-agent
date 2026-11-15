@@ -2,7 +2,7 @@
 title: "2026-2608_09145-effective-rank-regularization-for-ultrafast-multi-dimensiona"
 type: "papers"
 created: "2026-08-29T06:18:15Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["PLAN", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2608.09145-effective-rank-regularization-for-ultrafast-multi-dimensiona.md"

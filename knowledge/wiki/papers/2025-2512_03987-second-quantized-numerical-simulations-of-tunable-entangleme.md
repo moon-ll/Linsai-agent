@@ -2,9 +2,9 @@
 title: "2025-2512_03987-second-quantized-numerical-simulations-of-tunable-entangleme"
 type: "papers"
 created: "2026-09-26T12:13:52Z"
-updated: "2026-10-31T11:47:21Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2512.03987", "Gorlach", "Han", "Heide", "Lange", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.03987", "固体HHG", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.03987-second-quantized-numerical-simulations-of-tunable-entangleme.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -103,10 +103,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2512.03987]]
-- [[Gorlach]]
-- [[Han]]
-- [[Heide]]
-- [[Lange]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[高次谐波产生]]

@@ -2,9 +2,9 @@
 title: "2026-260802152-time-reversal-symmetry-broken-quantum-spin-ha"
 type: "papers"
 created: "2026-08-29T12:58:52Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef", "Berry", "Berry 曲率", "arpes", "反常速度", "强场超快", "强场驱动", "拓扑绝缘体", "有限尺寸效应", "能谷极化", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学"]
+related: ["2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef", "Berry 曲率", "arpes", "反常速度", "强场超快", "强场驱动", "拓扑绝缘体", "有限尺寸效应", "能谷极化", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2608.02152-time-reversal-symmetry-broken-quantum-spin-hall-ef.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -261,7 +261,6 @@ merged_from: ["wiki/papers/2026-2608_02152-time-reversal-symmetry-broken-quantum
 ## 关联概念
 
 - [[2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[反常速度]]

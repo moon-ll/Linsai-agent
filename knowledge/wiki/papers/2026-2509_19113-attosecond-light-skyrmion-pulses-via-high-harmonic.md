@@ -2,9 +2,9 @@
 title: "2026-2509_19113-attosecond-light-skyrmion-pulses-via-high-harmonic"
 type: "papers"
 created: "2026-08-29T17:45:48Z"
-updated: "2026-10-31T11:48:27Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Berry", "Edge states and quantum optical high-harmonic generation from topological insulators", "Sala", "quantum metric", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "自由电子激光", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
+related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2410.15503", "2602.16454", "Attosecond Light Skyrmion Pulses via High Harmonic Generation", "Edge states and quantum optical high-harmonic generation from topological insulators", "quantum metric", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "自由电子激光", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2026-2509.19113-attosecond-light-skyrmion-pulses-via-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -219,10 +219,9 @@ Gap: 光学 skyrmion (把场的空间域映射到偏振 Poincare 球的拓扑构
 - [[2410.15503]]
 - [[2602.16454]]
 - [[Attosecond Light Skyrmion Pulses via High Harmonic Generation]]
-- [[Berry]]
 - [[Edge states and quantum optical high-harmonic generation from topological insulators]]
-- [[Sala]]
 - [[quantum metric]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

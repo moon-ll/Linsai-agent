@@ -2,9 +2,9 @@
 title: "2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a"
 type: "papers"
 created: "2026-11-01T20:11:59Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2025-2508_13845-extraction-of-the-self-energy-and-eliashberg-function-from-arpes", "2508.13845", "ARPES", "Eliashberg-函数", "SrTiO3", "Yan", "arpes", "moire-强场探测", "wikilink", "强场超快", "最大熵法", "石墨烯", "贝叶斯反演", "贝叶斯推断", "超快"]
+related: ["2025-2508_13845-extraction-of-the-self-energy-and-eliashberg-function-from-arpes", "2508.13845", "ARPES", "Eliashberg-函数", "SrTiO3", "arpes", "moire-强场探测", "wikilink", "强场超快", "最大熵法", "石墨烯", "贝叶斯反演", "贝叶斯推断", "超快"]
 source_raw: "2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,7 +146,6 @@ ARPES 是唯一能给出**各向异性**电子-声子耦合（EPC）的实验手
 - [[ARPES]]
 - [[Eliashberg-函数]]
 - [[SrTiO3]]
-- [[Yan]]
 - [[arpes]]
 - [[moire-强场探测]]
 - [[wikilink]]

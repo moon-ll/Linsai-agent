@@ -2,9 +2,9 @@
 title: "Failed superconductivity in a Mott spin liquid material"
 type: "papers"
 created: "2026-10-05T18:52:21Z"
-updated: "2026-10-31T11:45:49Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["Mott自旋液体", "量子相变", "超导-金属转变", "有机导体", "磁电输运"]
-related: ["2507.10832", "Mott转变", "Wang", "general-bsv-driven-hhg-quantum-20260726", "κ-(BEDT-TTF)2X体系", "强场THz光谱", "强场超快", "强场超快光学", "普适电导涨落", "电荷密度波", "量子超导-金属转变"]
+related: ["2507.10832", "Mott转变", "general-bsv-driven-hhg-quantum-20260726", "κ-(BEDT-TTF)2X体系", "固体HHG", "强场THz光谱", "强场超快", "强场超快光学", "普适电导涨落", "电荷密度波", "量子超导-金属转变"]
 source_raw: "2025-2507.10832-failed-superconductivity-in-a-mott-spin-liquid-material.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -107,9 +107,9 @@ merged_from: ["wiki/papers/2507.10832.md"]
 
 - [[2507.10832]]
 - [[Mott转变]]
-- [[Wang]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[κ-(BEDT-TTF)2X体系]]
+- [[固体HHG]]
 - [[强场THz光谱]]
 - [[强场超快]]
 - [[强场超快光学]]

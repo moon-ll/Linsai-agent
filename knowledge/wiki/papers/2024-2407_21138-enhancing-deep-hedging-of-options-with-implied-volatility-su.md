@@ -2,9 +2,9 @@
 title: "Enhancing Deep Hedging of Options with Implied Volatility Surface Feedback Information"
 type: "papers"
 created: "2026-10-18T18:52:39Z"
-updated: "2026-10-31T11:42:45Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["deep强化学习", "动态对冲", "隐含波动率曲面", "反馈信息嵌入", "跨域方法迁移"]
-related: ["Han", "代理模型+反馈回路", "在线自适应控制", "强场超快", "强场超快中的实时决策类比", "数据驱动逆问题", "载波包络相位"]
+related: ["代理模型+反馈回路", "在线自适应控制", "强场超快", "强场超快中的实时决策类比", "数据驱动逆问题", "载波包络相位"]
 source_raw: "2024-2407.21138-enhancing-deep-hedging-of-options-with-implied-volatility-su.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -61,7 +61,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[代理模型+反馈回路]]
 - [[在线自适应控制]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "Continuous rainbow RABBITT investigation of resonant states in He and H2"
 type: "papers"
 created: "2026-09-29T04:54:23Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["RABBITT", "attosecond", "resonant-states", "two-photon-ionization", "rainbow-reconstruction", "broadband-XUV"]
-related: ["H2-resonances", "Han", "He-autoionizing-states", "RABBIT", "RABBITT", "attosecond-interferometry", "general-attosecond-streaking-20260822", "rainbow-RABBITT", "resonant-two-photon-ionization", "强场超快", "强场超快光学"]
+related: ["H2-resonances", "He-autoionizing-states", "RABBIT", "RABBITT", "attosecond-interferometry", "general-attosecond-streaking-20260822", "rainbow-RABBITT", "resonant-two-photon-ionization", "强场超快", "强场超快光学"]
 source_raw: "2026-doi-10-1088-1361-6455-ae68cc-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -81,7 +81,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[H2-resonances]]
-- [[Han]]
 - [[He-autoionizing-states]]
 - [[RABBIT]]
 - [[RABBITT]]

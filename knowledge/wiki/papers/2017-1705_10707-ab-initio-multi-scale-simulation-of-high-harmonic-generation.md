@@ -2,9 +2,9 @@
 title: "固体高次谐波产生的从头算多尺度模拟（Ab-initio multi-scale simulation of HHG in solids）"
 type: "papers"
 created: "2026-10-06T18:50:34Z"
-updated: "2026-10-31T11:40:07Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["HHG", "TDDFT", "多尺度模拟", "固体谐波", "从头算", "强场超快", "2017"]
-related: ["Berry", "TDDFT", "TDDFT微观响应", "介观传播效应", "固体高次谐波", "固体高次谐波产生", "多尺度耦合", "强场超快", "强场超快光学", "相位匹配", "高次谐波产生"]
+related: ["TDDFT", "TDDFT微观响应", "介观传播效应", "固体HHG", "固体高次谐波", "固体高次谐波产生", "多尺度耦合", "强场超快", "强场超快光学", "相位匹配", "高次谐波产生"]
 source_raw: "2017-1705.10707-ab-initio-multi-scale-simulation-of-high-harmonic-generation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -84,10 +84,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[TDDFT]]
 - [[TDDFT微观响应]]
 - [[介观传播效应]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[多尺度耦合]]

@@ -2,9 +2,9 @@
 title: "手性声子与交变磁体中自旋劈裂能带的耦合——CrSb 与 MnTe 的第一性原理研究"
 type: "papers"
 created: "2026-08-28T11:21:52Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["交变磁体", "手性声子", "自旋劈裂", "CrSb", "MnTe", "第一性原理", "f波对称性", "超快声子动力学"]
-related: ["2607.04802", "Berry", "CrSb", "Han", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆二色性", "圆偏振光泵浦-探测", "密度泛函微扰理论", "强场太赫兹/中红外驱动相干声子", "强场超快", "强场超快光学", "强场高次谐波", "手性声子 chiral phonon", "相干声子", "磁振子-声子耦合", "自旋-声子耦合", "自旋劈裂"]
+related: ["2607.04802", "CrSb", "arpes", "f波各向异性自旋劈裂", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁体 altermagnetism", "圆二色性", "圆偏振光泵浦-探测", "密度泛函微扰理论", "强场太赫兹/中红外驱动相干声子", "强场超快", "强场超快光学", "强场高次谐波", "手性声子 chiral phonon", "相干声子", "磁振子-声子耦合", "自旋-声子耦合", "自旋劈裂"]
 source_raw: "2026-2607.04802-chiral-phonons-coupled-to-spin-split-bands-in-altermagnetic.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -196,9 +196,7 @@ merged_from: ["wiki/papers/2607.04802.md"]
 ## 关联概念
 
 - [[2607.04802]]
-- [[Berry]]
 - [[CrSb]]
-- [[Han]]
 - [[arpes]]
 - [[f波各向异性自旋劈裂]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

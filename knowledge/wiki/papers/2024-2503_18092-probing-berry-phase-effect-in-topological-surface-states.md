@@ -2,9 +2,9 @@
 title: "Probing Berry Phase Effect in Topological Surface States — 论文精读"
 type: "papers"
 created: "2026-10-14T04:53:27Z"
-updated: "2026-10-31T11:43:36Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["强场超快", "高次谐波", "拓扑表面态", "Berry相位", "双色HHG", "Weyl/Dirac", "NSFC-强场超快"]
-related: ["Berry", "Berry 曲率", "SSH Weyl模型", "arpes", "general-ssh-weyl-20260920", "偶次谐波产生机制", "强场超快", "强场超快光学", "拓扑光物质相互作用", "拓扑绝缘体", "拓扑表面态", "电子-空穴准粒子动力学"]
+related: ["Berry 曲率", "SSH Weyl模型", "arpes", "general-ssh-weyl-20260920", "偶次谐波产生机制", "强场超快", "强场超快光学", "拓扑光物质相互作用", "拓扑绝缘体", "拓扑表面态", "电子-空穴准粒子动力学"]
 source_raw: "2024-2503.18092-probing-berry-phase-effect-in-topological-surface-states.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,7 +80,6 @@ Y. Bai 等人的这篇 PRL 把"几何相位"和"高次谐波"这两条原本有�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[SSH Weyl模型]]
 - [[arpes]]

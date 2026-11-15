@@ -2,9 +2,9 @@
 title: "半导体布洛赫方程（SBE）框架"
 type: "methods"
 created: "2026-11-07T10:57:50Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["截止阶次标度律"]
+related: ["固体HHG", "截止阶次标度律"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,5 +19,6 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[固体HHG]]
 - [[截止阶次标度律]]
 <!-- /linsai-wikilinks -->

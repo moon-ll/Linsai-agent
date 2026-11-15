@@ -2,9 +2,9 @@
 title: "Spin-split magnon bands induce pure spin current in insulating altermagnets"
 type: "papers"
 created: "2026-09-03T04:50:42Z"
-updated: "2026-10-31T11:45:45Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["交变磁体", "magnon", "spin-current", "Berry曲率", "quantum-kinetic-theory", "ultrafast-magnetism"]
-related: ["Berry", "Berry 曲率", "MnPS3", "altermagnetism", "berry-curvature-dipole", "general-berry-mnps3-rashba-20260816", "insulating-magnets", "magnon-band-topology", "pump-probe", "thermal-spin-current", "交变磁体", "反常速度", "强场超快", "强场超快光学", "自旋劈裂"]
+related: ["Berry 曲率", "MnPS3", "altermagnetism", "berry-curvature-dipole", "general-berry-mnps3-rashba-20260816", "insulating-magnets", "magnon-band-topology", "pump-probe", "thermal-spin-current", "交变磁体", "反常速度", "强场超快", "强场超快光学", "自旋劈裂"]
 source_raw: "2025-2507.04274-spin-split-magnon-bands-induce-pure-spin-current-in-insulati.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -66,7 +66,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[altermagnetism]]

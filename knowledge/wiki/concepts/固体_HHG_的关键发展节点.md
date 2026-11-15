@@ -2,9 +2,9 @@
 title: "固体 HHG 的关键发展节点"
 type: "concepts"
 created: "2026-10-31T11:39:05Z"
-updated: "2026-10-31T11:39:05Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["亚周期电子动力学"]
+related: ["亚周期电子动力学", "固体HHG"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -20,4 +20,5 @@ source_type: "archived_proposal"
 ## 关联概念
 
 - [[亚周期电子动力学]]
+- [[固体HHG]]
 <!-- /linsai-wikilinks -->

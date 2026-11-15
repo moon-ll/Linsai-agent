@@ -2,9 +2,9 @@
 title: "Programmable Hard-X-Ray Spectral Comb Generation via Laser-Compton Scattering"
 type: "papers"
 created: "2026-10-22T04:52:33Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["强场超快光学", "阿秒科学", "硬X射线光谱梳", "激光康普顿散射", "deepxiv-论文库", "深度解析", "逆康普顿散射硬 X 射线频率梳 / 加速器光物理 / 阿秒脉冲串"]
-related: ["Han", "光致相变", "强场光学相位控制", "强场超快", "强场超快光学", "波形控制", "激光康普顿散射", "电子束传输", "相干控制", "阿秒科学", "阿秒脉冲串", "频率梳光谱学"]
+related: ["光致相变", "固体HHG", "强场光学相位控制", "强场超快", "强场超快光学", "拍赫兹电子学", "波形控制", "激光康普顿散射", "电子束传输", "相干控制", "阿秒科学", "阿秒脉冲串", "频率梳光谱学"]
 source_raw: "2026-2610.17166-programmable-hard-x-ray-spectral-comb-generation-v.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -151,11 +151,12 @@ Gap: 频率梳的间距+偏置双坐标独立可编程性在光学和 EUV (HHG) 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[光致相变]]
+- [[固体HHG]]
 - [[强场光学相位控制]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[拍赫兹电子学]]
 - [[波形控制]]
 - [[激光康普顿散射]]
 - [[电子束传输]]

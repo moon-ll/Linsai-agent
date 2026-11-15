@@ -2,9 +2,9 @@
 title: "2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at"
 type: "papers"
 created: "2026-08-29T04:58:40Z"
-updated: "2026-10-31T11:42:39Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["2407.14160", "Baykusheva", "Berry", "Han", "RABBIT", "RABBITT", "强场超快", "强场驱动", "量子几何"]
+related: ["2407.14160", "RABBIT", "RABBITT", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2407.14160-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -232,9 +232,6 @@ Dahlström 等提出的普适 τ_cc 模型（τ_R ≈ τ_W + τ_cc）被广泛�
 ## 关联概念
 
 - [[2407.14160]]
-- [[Baykusheva]]
-- [[Berry]]
-- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[强场超快]]

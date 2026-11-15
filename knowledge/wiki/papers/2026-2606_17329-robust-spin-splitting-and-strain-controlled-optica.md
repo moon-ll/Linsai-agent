@@ -2,9 +2,9 @@
 title: "Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 — 论文精读"
 type: "papers"
 created: "2026-08-15T19:15:01Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["能谷电子学", "二维材料", "应变工程", "自旋轨道耦合", "第一性原理", "Berry曲率", "CrC2N4", "deepxiv-论文库", "深度解析"]
-related: ["Berry", "Berry 曲率", "Chowdhury", "GW-BSE", "Han", "PLAN", "Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 for Valleytronic and Optoelectronic Applications", "Wang", "含时密度泛函", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子", "相干声子驱动应变", "能谷电子学", "自旋劈裂", "谷动力学", "谷极化", "高次谐波产生"]
+related: ["Berry 曲率", "GW-BSE", "PLAN", "Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 for Valleytronic and Optoelectronic Applications", "含时密度泛函", "固体HHG", "强场超快", "时间分辨Kerr/Faraday旋转", "激子效应", "相干声子", "相干声子驱动应变", "能谷电子学", "自旋劈裂", "谷动力学", "谷极化", "高次谐波产生"]
 source_raw: "2026-2606.17329-robust-spin-splitting-and-strain-controlled-optica.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -142,15 +142,12 @@ Experimental synthesis and validation; magneto-optical measurement of valley res
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Chowdhury]]
 - [[GW-BSE]]
-- [[Han]]
 - [[PLAN]]
 - [[Robust Spin Splitting and Strain-Controlled Optical Response in Monolayer CrC2N4 for Valleytronic and Optoelectronic Applications]]
-- [[Wang]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[时间分辨Kerr/Faraday旋转]]
 - [[激子效应]]

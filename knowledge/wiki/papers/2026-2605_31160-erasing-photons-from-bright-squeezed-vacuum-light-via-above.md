@@ -2,9 +2,9 @@
 title: "Erasing photons from bright squeezed vacuum light via above-threshold ionization（论文精读）"
 type: "papers"
 created: "2026-08-25T04:58:13Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["BSV", "阈上电离", "强场物理", "非经典光", "光子擦除", "量子强场光学", "论文精读"]
-related: ["2605.31160", "BSV驱动HHG", "NSFC-强场超快", "Stammer", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "光子扣除态", "光子数统计", "强场电离", "强场超快", "明亮压缩真空", "明亮压缩真空（BSV）", "量子轨迹"]
+related: ["2605.31160", "BSV驱动HHG", "NSFC-强场超快", "TDSE", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "光子扣除态", "光子数统计", "固体HHG", "强场电离", "强场超快", "明亮压缩真空", "明亮压缩真空（BSV）", "量子轨迹"]
 source_raw: "2026-2605.31160-erasing-photons-from-bright-squeezed-vacuum-light-via-above.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,13 +80,13 @@ merged_from: ["wiki/papers/2605.31160.md"]
 - [[2605.31160]]
 - [[BSV驱动HHG]]
 - [[NSFC-强场超快]]
-- [[Stammer]]
 - [[TDSE]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[亮压缩真空]]
 - [[光子扣除态]]
 - [[光子数统计]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[明亮压缩真空]]

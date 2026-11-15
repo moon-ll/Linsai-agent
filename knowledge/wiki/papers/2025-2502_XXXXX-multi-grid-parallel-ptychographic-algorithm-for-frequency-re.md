@@ -2,7 +2,7 @@
 title: "2025-2502_XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re"
 type: "papers"
 created: "2026-09-26T23:22:55Z"
-updated: "2026-10-31T11:44:33Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["FROG", "general-attosecond-streaking-20260822", "强场超快", "强场超快光学"]
 source_raw: "2025-2502.XXXXX-multi-grid-parallel-ptychographic-algorithm-for-frequency-re.md"

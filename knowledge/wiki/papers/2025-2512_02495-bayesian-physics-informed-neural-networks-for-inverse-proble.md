@@ -2,9 +2,9 @@
 title: "2025-2512_02495-bayesian-physics-informed-neural-networks-for-inverse-proble"
 type: "papers"
 created: "2026-09-18T11:02:30Z"
-updated: "2026-10-31T11:47:18Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Yan", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "强场超快光谱", "物理信息神经网络（PINN）", "量子几何", "量子几何反演"]
+related: ["general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "强场超快光谱", "物理信息神经网络（PINN）", "量子几何", "量子几何反演"]
 source_raw: "2025-2512.02495-bayesian-physics-informed-neural-networks-for-inverse-proble.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,7 +80,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Yan]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场电离]]
 - [[强场超快]]

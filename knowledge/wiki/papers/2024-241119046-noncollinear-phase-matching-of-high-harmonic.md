@@ -2,9 +2,9 @@
 title: "固体高次谐波产生的非共线相位匹配"
 type: "papers"
 created: "2026-09-22T10:53:47Z"
-updated: "2026-10-31T11:43:20Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["固体HHG", "相位匹配", "非共线光学", "频率混合", "蓝宝石"]
-related: ["2411.19046", "Berry", "Berry 曲率", "FROG", "Han", "Noncollinear phase-matching of high harmonic generation in solids", "固体高次谐波", "固体高次谐波产生", "宏观相位匹配", "强场超快", "强场超快光学", "相位匹配", "非线性光学", "频率上转换", "高次谐波产生"]
+related: ["2411.19046", "Berry 曲率", "FROG", "Noncollinear phase-matching of high harmonic generation in solids", "固体HHG", "固体高次谐波", "固体高次谐波产生", "宏观相位匹配", "强场超快", "强场超快光学", "相位匹配", "非线性光学", "频率上转换", "高次谐波产生"]
 source_raw: "2024-241119046-noncollinear-phase-matching-of-high-harmonic.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -185,11 +185,10 @@ merged_from: ["wiki/papers/2411.19046.md"]
 ## 关联概念
 
 - [[2411.19046]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[FROG]]
-- [[Han]]
 - [[Noncollinear phase-matching of high harmonic generation in solids]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[宏观相位匹配]]

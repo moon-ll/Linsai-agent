@@ -2,9 +2,9 @@
 title: "2026-2607.01519-nonperturbative-nonlinear-hall-effect-in-nonequilibrium-stea"
 type: "papers"
 created: "2026-11-01T22:12:01Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "dmft", "动力学平均场理论", "强场超快", "强场驱动", "贝里曲率", "非线性霍尔效应"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "dmft", "动力学平均场理论", "强场超快", "强场驱动", "贝里曲率", "非线性霍尔效应"]
 source_raw: "2026-2607.01519-nonperturbative-nonlinear-hall-effect-in-nonequilibrium-stea.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -80,7 +80,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Berry曲率]]

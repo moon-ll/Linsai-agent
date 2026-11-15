@@ -2,9 +2,9 @@
 title: "2026-2505_08930-petahertz-bandwidth-spectral-combs-from-the-amplif"
 type: "papers"
 created: "2026-08-29T15:51:22Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
-related: ["2504.06130", "Han", "Petahertz-bandwidth spectral combs from the amplified spontaneous emission of a collisional plasma-based x-ray laser", "强场驱动", "量子几何", "阿秒科学"]
+related: ["2504.06130", "Petahertz-bandwidth spectral combs from the amplified spontaneous emission of a collisional plasma-based x-ray laser", "强场驱动", "量子几何", "阿秒科学"]
 source_raw: "2026-2505.08930-petahertz-bandwidth-spectral-combs-from-the-amplif.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -208,7 +208,6 @@ Experimental implementation at a collisional-plasma x-ray laser facility; extens
 ## 关联概念
 
 - [[2504.06130]]
-- [[Han]]
 - [[Petahertz-bandwidth spectral combs from the amplified spontaneous emission of a collisional plasma-based x-ray laser]]
 - [[强场驱动]]
 - [[量子几何]]

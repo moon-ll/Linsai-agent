@@ -2,9 +2,9 @@
 title: "2026-2606_07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io"
 type: "papers"
 created: "2026-08-29T04:57:49Z"
-updated: "2026-10-31T12:57:58Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2606.07324", "Han", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "亮压缩真空", "压缩态", "强场电离", "强场驱动", "量子几何", "量子度规", "高次谐波产生"]
+related: ["2606.07324", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "交变磁体", "亮压缩真空", "压缩态", "固体HHG", "强场电离", "强场驱动", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2606.07324-anomalous-autler-townes-splitting-in-resonant-multiphoton-io.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,12 +162,12 @@ $$Y_R^{(p)} \propto g^{(p)}\langle n \rangle^p$$
 ## 关联概念
 
 - [[2606.07324]]
-- [[Han]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[交变磁体]]
 - [[亮压缩真空]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场驱动]]
 - [[量子几何]]

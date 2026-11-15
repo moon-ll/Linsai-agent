@@ -2,9 +2,9 @@
 title: "级联微环谐振器产生宽带光学压缩"
 type: "papers"
 created: "2026-11-03T04:52:46Z"
-updated: "2026-11-03T04:55:38Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["宽带压缩真空", "级联微环谐振器", "参数化微环", "强场超快光学"]
-related: ["HHG驱动", "Wang", "宽带压缩光源", "强场超快", "强场超快光学", "强场驱动", "微环集成光子学", "量子噪声抑制", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG驱动", "宽带压缩光源", "强场超快", "强场超快光学", "强场驱动", "微环集成光子学", "量子噪声抑制", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.28493-generating-broadband-optical-squeezing-via-cascaded-micro-ri.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -66,20 +66,6 @@ review_status: "pending"
 - arXiv：2607.28493
 - 蒸馏时间：2026-11-03T04:52:46Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[HHG驱动]]
-- [[Wang]]
-- [[宽带压缩光源]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[微环集成光子学]]
-- [[量子噪声抑制]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -90,3 +76,17 @@ review_status: "pending"
 **适用边界**：方案与理论分析，无实验制备或验证证据；微环数量/腔品质因数/泵浦条件/压缩度/带宽/转换效率等关键指标未给；与 HHG 强场集成为待验证假设（谱段重叠/模式匹配/相位稳定性/损伤风险评估）；宽带定义需区分平坦压缩带宽与总输出带宽。
 **代表作**：Chung-Hsien Wang & Tian Zhong, Generating broadband optical squeezing via Cascaded Micro-Ring Resonators, arXiv:2607.28493 (2026)
 *方法卡回补 2026-11-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[HHG驱动]]
+- [[宽带压缩光源]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[微环集成光子学]]
+- [[量子噪声抑制]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

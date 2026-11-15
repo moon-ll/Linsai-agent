@@ -2,9 +2,9 @@
 title: "How quantum is quantum geometry?"
 type: "papers"
 created: "2026-09-29T10:54:22Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["quantum-geometry", "berry-curvature", "quantum-metric", "strong-field-optics", "topological-bands"]
-related: ["Berry", "Berry curvature", "Berry 曲率", "arpes", "high-harmonic generation", "key-transient-quantum-phase-optical-20260726", "pump-probe", "quantum metric", "quantum-geometric tensor", "strong-field ultrafast optics", "反常速度", "强场电离", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry curvature", "Berry 曲率", "arpes", "high-harmonic generation", "key-transient-quantum-phase-optical-20260726", "pump-probe", "quantum metric", "quantum-geometric tensor", "strong-field ultrafast optics", "反常速度", "固体HHG", "强场电离", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.26269-how-quantum-is-quantum-geometry.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -116,7 +116,6 @@ Stern 和 von Oppen 这篇试图做的事，是把这些"量子几何"现象中�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
 - [[arpes]]
@@ -127,6 +126,7 @@ Stern 和 von Oppen 这篇试图做的事，是把这些"量子几何"现象中�
 - [[quantum-geometric tensor]]
 - [[strong-field ultrafast optics]]
 - [[反常速度]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]

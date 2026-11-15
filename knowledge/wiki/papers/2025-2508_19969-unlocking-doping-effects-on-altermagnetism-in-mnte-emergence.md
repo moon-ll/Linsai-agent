@@ -2,7 +2,7 @@
 title: "Unlocking Doping Effects on Altermagnetism in MnTe: Emergence of Quasi-altermagnetism"
 type: "papers"
 created: "2026-11-10T05:14:13Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["交替磁性", "MnTe", "掺杂效应", "反常霍尔效应", "自旋劈裂", "DFT"]
 related: ["2508.19969", "altermagnetism", "反常霍尔效应", "反铁磁", "序参量读出", "强场超快", "强场超快光学", "自旋劈裂", "自旋空间群", "自旋空间群对称性分析"]
 source_raw: "2025-2508.19969-unlocking-doping-effects-on-altermagnetism-in-mnte-emergence.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-15T01:15:03Z"
+merged_from: ["wiki/papers/2508.19969.md"]
 ---
 
 # Unlocking Doping Effects on Altermagnetism in MnTe: Emergence of Quasi-altermagnetism
@@ -64,6 +66,54 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract）从简：具体掺杂元素/位点、浓度窗口、劈裂数值、反常霍尔电导数值均未给出，定量引用前须回原文核实；「可调控」的具体机制（载流子浓度 vs 对称性破缺类型）未明；准交替磁性与「残余自旋劈裂」「自旋群破缺」等概念的边界判据未展开；掺杂/缺陷对磁振子寿命、超快退磁/再磁化动力学的影响本文未覆盖。
 **代表作**：arXiv:2508.19969，Unlocking Doping Effects on Altermagnetism in MnTe: Emergence of Quasi-altermagnetism（order-parameter-ultrafast-readout 方向缺陷鲁棒性理论支撑）
 *方法卡回补 2026-11-10*
+
+
+## 合并自「2508.19969」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+**Unlocking Doping Effects on Altermagnetism in MnTe: Emergence of Quasi-altermagnetism**
+Devaraj, Bose, Das, Reja, Mandal, Narayan, Nanda（IIT Madras/IISc）；2025-08-27（v3 2026-03-27）；Phys. Rev. B 113, 104438 (2026)
+
+### 研究问题
+缺陷驱动的对称性破缺如何影响原型 g 波交错磁体 MnTe 的交错磁性？能否通过 Te 位替代掺杂诱导出“准交错磁性”（quasi-altermagnetism）新物态，并以掺杂定制反常霍尔电导（AHC）。
+
+### 研究背景
+交错磁性由连接反向自旋亚晶格的特定对称性支配，MnTe 是最广泛研究的原型之一（价带顶附近自旋劈裂近 1 eV）。真实晶体必含定制与非预期缺陷，而缺陷如何破坏交错磁对称性、能否以此拓宽材料类属，此前缺原子尺度完整图像；自旋空间群（SSG）理论近期完备化使系统分析成为可能。
+
+### 研究方法
+DFT（GGA+U，平面波截断 60 Ry）+ 对称性分析 + 模型哈密顿量三线并行；2×2×2 超胞构造 Mn(Te,Se/I/Sb) 掺杂构型（Se 同价单掺杂对应 6.25%，I 电子型、Sb 空穴型），结构优化用 5×5×3、电子性质用 16×16×10 k 网格；SOC 下经 Wannier90 构造紧束缚哈密顿量、WannierBerri 计算 AHC。
+
+### 主要发现与核心结论
+单原子替代不破坏 g 波交错磁性（与掺杂种类、位置无关），因 S6z 六次转反演与 Mz 镜像对称被保留；成对掺杂在 2×2×2 超胞内共 120 种构型，按对称性归为 5 族：3 族（约 46.66%）保持理想交错磁，2 族（C2/m No.12、P-3m1 No.164）失去连接反向自旋亚晶格的对称性而呈现准交错磁行为——仍保留动量依赖自旋劈裂与近补偿磁性。纯净 MnTe 面外磁化下 AHC 为零（面内奈尔矢量偏 a 轴 30° 时 MSG 为 Cm'c'm No.63.462、允许 z 向霍尔矢量，AHC 有限）；Mn 局域自旋矩 ±4.42 μB。Sb/I 对掺杂将费米能级移向价/导带，使 EF 处 AHC 有限（曲线量级达数百 S/cm），且掺杂种类调 AHC 大小、掺杂对位置控制活跃 AHC 张量分量，准交错磁构型还可沿两个不同磁化方向出现 AHC。
+
+### 潜在研究方向
+准交错磁概念把交错磁材料类从理想体系拓展到缺陷工程体系，为广谱材料筛选打开方向；掺杂定制 AHC 的预言待实验验证；空位、间隙等其它缺陷类型及真实掺杂浓度下的完整原子图像作者明示尚待完成。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：DFT+U + 对称性分析 + WannierBerri 的 MnTe 掺杂准交错磁性与 AHC 定制研究
+
+**原理**：DFT(GGA+U) 构造 Mn(Te,Se/I/Sb) 2×2×2 超胞掺杂（120 种成对构型按对称性归 5 族）+ 自旋空间群分析 + Wannier90/WannierBerri 计算反常霍尔电导：单原子替代不破坏 g 波交错磁性（S6z 六次转反演与 Mz 镜像保留）；2 族构型失去连接反向自旋亚晶格的对称性呈准交错磁行为（保留动量依赖自旋劈裂与近补偿磁性）——掺杂种类调 AHC 大小、掺杂对位置控制 AHC 张量分量。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| Mn 局域自旋矩 | ±4.42 μB | 主要发现与核心结论 |
+| 掺杂构型族 | 120 种成对构型归 5 族：3 族（~46.66%）保持理想交错磁、2 族准交错磁 | 主要发现与核心结论 |
+| 掺杂效应 | Se 同价单掺杂 6.25%；Sb/I 对掺杂移费米能级使 EF 处 AHC 达数百 S/cm | 研究方法/主要发现与核心结论 |
+
+**适用边界**：掺杂定制 AHC 的预言待实验验证；空位/间隙等其它缺陷类型与真实掺杂浓度的完整原子图像待完成；纯净面外磁化 AHC 为零（有限 AHC 需面内奈尔矢量偏 a 轴 30° 等构型）。
+**代表作**：Devaraj et al., Unlocking Doping Effects on Altermagnetism in MnTe: Emergence of Quasi-altermagnetism, Phys. Rev. B 113, 104438 (2026), arXiv:2508.19969
+*方法卡回补 2026-11-03*
 
 <!-- linsai-wikilinks -->
 ## 关联概念

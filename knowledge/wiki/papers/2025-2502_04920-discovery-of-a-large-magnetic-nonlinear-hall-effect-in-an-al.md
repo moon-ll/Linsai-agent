@@ -2,9 +2,9 @@
 title: "Discovery of a large magnetic nonlinear Hall effect in an altermagnet"
 type: "papers"
 created: "2026-10-25T04:53:32Z"
-updated: "2026-10-31T11:44:19Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["强场超快光学", "磁性非线性霍尔效应", "反铁磁体", "脉冲高场传感"]
-related: ["60 T脉冲高场", "Han", "Mn5Si3", "交变磁体", "强场超快", "强场超快光学", "手性次近邻跳跃", "磁性高场诊断", "非线性霍尔效应", "非线性霍尔电导"]
+related: ["60 T脉冲高场", "Mn5Si3", "交变磁体", "强场超快", "强场超快光学", "手性次近邻跳跃", "磁性高场诊断", "非线性霍尔效应", "非线性霍尔电导"]
 source_raw: "2025-2502.04920-discovery-of-a-large-magnetic-nonlinear-hall-effect-in-an-al.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -122,7 +122,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[60 T脉冲高场]]
-- [[Han]]
 - [[Mn5Si3]]
 - [[交变磁体]]
 - [[强场超快]]

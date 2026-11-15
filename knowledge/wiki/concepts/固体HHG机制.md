@@ -2,9 +2,9 @@
 title: "固体HHG机制"
 type: "concepts"
 created: "2026-10-26T12:01:42Z"
-updated: "2026-10-26T18:54:24Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["2015-1412_0141-linking-high-harmonics-from-gases-and-solids", "2025-2502_07390-subcycle-observation-of-interband-polarizati", "Bloch振荡", "三步模型", "全光能带重构", "反常速度", "气体HHG", "相位匹配", "瞬态吸收光谱", "贝里曲率", "阿秒瞬态吸收", "阿秒瞬态吸收光谱", "隧穿电离"]
+related: ["2015-1412_0141-linking-high-harmonics-from-gases-and-solids", "2025-2502_07390-subcycle-observation-of-interband-polarizati", "Bloch振荡", "三步模型", "全光能带重构", "反常速度", "固体HHG", "气体HHG", "相位匹配", "瞬态吸收光谱", "贝里曲率", "阿秒瞬态吸收", "阿秒瞬态吸收光谱", "隧穿电离"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -44,6 +44,7 @@ aliases: ["固体HHG机制"]
 - [[三步模型]]
 - [[全光能带重构]]
 - [[反常速度]]
+- [[固体HHG]]
 - [[气体HHG]]
 - [[相位匹配]]
 - [[瞬态吸收光谱]]

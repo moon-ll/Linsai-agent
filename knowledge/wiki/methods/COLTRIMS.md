@@ -2,9 +2,9 @@
 title: "COLTRIMS"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["表征方法", "动量谱", "冷靶反冲", "type/method", "topic/HHG", "status/mature", "status/growing"]
-related: ["1005.1253", "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum", "2610.16077", "Han", "VMI", "arXivID", "strong-field-ionization"]
+related: ["1005.1253", "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum", "2610.16077", "VMI", "arXivID", "strong-field-ionization"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.75
@@ -76,7 +76,6 @@ COLTRIMS（冷靶反冲动量谱）是"反应显微镜"——同时测量电离�
 - [[1005.1253]]
 - [[2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum]]
 - [[2610.16077]]
-- [[Han]]
 - [[VMI]]
 - [[arXivID]]
 - [[strong-field-ionization]]

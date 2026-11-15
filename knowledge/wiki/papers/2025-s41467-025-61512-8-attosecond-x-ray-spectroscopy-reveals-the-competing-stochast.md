@@ -2,7 +2,7 @@
 title: "2025-s41467-025-61512-8-attosecond-x-ray-spectroscopy-reveals-the-competing-stochast"
 type: "papers"
 created: "2026-09-27T00:55:51Z"
-updated: "2026-10-31T11:47:57Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-s41467-025-61512-8-attosecond-x-ray-spectroscopy-reveals-the-competing-stochast.md"

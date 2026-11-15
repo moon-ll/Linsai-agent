@@ -2,9 +2,9 @@
 title: "2025-2509_15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse"
 type: "papers"
 created: "2026-09-26T22:27:16Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Long", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
+related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
 source_raw: "2025-2509.15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-t-tise2-2-2-2-cdw-20261108"]
+proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-review']}"
 ---
 
 • # TiSe₂ 中电荷密度波长寿命动力学的时间分辨中子衍射研究
@@ -140,7 +142,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Long]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[强场超快]]
 - [[强场驱动]]

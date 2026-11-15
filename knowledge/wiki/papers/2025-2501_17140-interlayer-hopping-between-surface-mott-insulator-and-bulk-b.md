@@ -2,7 +2,7 @@
 title: "2025-2501_17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b"
 type: "papers"
 created: "2026-09-25T17:58:34Z"
-updated: "2026-10-25T18:59:46Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["arpes", "dmft", "层间耦合", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "非线性光学"]
 source_raw: "2025-2501.17140-interlayer-hopping-between-surface-mott-insulator-and-bulk-b.md"

@@ -2,9 +2,9 @@
 title: "申请书引文[2]（描述性题名，原文题名未提供）：体相 GaSe 的太赫兹频段亚周期控制"
 type: "papers"
 created: "2026-10-31T06:19:02Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Schubert"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Schubert 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Schubert]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "MPS3 (M = Mn, Ni) 单层中受限的铁磁相互作用"
 type: "papers"
 created: "2026-09-28T10:51:30Z"
-updated: "2026-10-31T11:41:05Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["MPS3", "2D磁性", "Wannier投影", "DFT", "单层极限", "强场超快", "Berry曲率"]
-related: ["Berry", "Berry 曲率", "MnPS3", "NiPS3", "TDDFT", "Wannier紧束缚", "general-berry-mnps3-rashba-20260816", "三步模型", "反常Hall效应", "含时密度泛函", "层间耦合", "强关联体系", "强场HHG", "强场超快", "强场超快光学", "强场驱动", "晶体场分裂", "自旋劈裂"]
+related: ["Berry 曲率", "MnPS3", "NiPS3", "TDDFT", "Wannier紧束缚", "general-berry-mnps3-rashba-20260816", "三步模型", "反常Hall效应", "含时密度泛函", "层间耦合", "强关联体系", "强场HHG", "强场超快", "强场超快光学", "强场驱动", "晶体场分裂", "自旋劈裂"]
 source_raw: "2022-acs.jpcc.2c00646-limited-ferromagnetic-interactions-in-monolayers-of-mps3-m-m.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -77,7 +77,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[NiPS3]]

@@ -2,9 +2,9 @@
 title: "双位点DFT+U（阳离子+阴离子Hubbard修正）"
 type: "methods"
 created: "2026-09-18T23:21:54Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "type/method"]
-related: ["2411.10790", "2411.19357", "Han", "dmft"]
+related: ["2411.10790", "2411.19357", "dmft"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,6 +58,5 @@ settled_count: 1
 
 - [[2411.10790]]
 - [[2411.19357]]
-- [[Han]]
 - [[dmft]]
 <!-- /linsai-wikilinks -->

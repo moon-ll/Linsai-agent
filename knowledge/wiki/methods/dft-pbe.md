@@ -2,9 +2,9 @@
 title: "自旋极化DFT（PBE）电子结构计算"
 type: "methods"
 created: "2026-10-03T06:43:52Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["2112.12712", "CrPX3单层水吸附的DFT研究（CrPS3与CrPSe3本征及缺陷体系）", "DFT计算", "Han", "arXivID", "arpes"]
+related: ["2112.12712", "CrPX3单层水吸附的DFT研究（CrPS3与CrPSe3本征及缺陷体系）", "DFT计算", "arXivID", "arpes"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -58,7 +58,6 @@ PBE为半局域GGA泛函，系统性低估带隙且本身不含层间范德华�
 - [[2112.12712]]
 - [[CrPX3单层水吸附的DFT研究（CrPS3与CrPSe3本征及缺陷体系）]]
 - [[DFT计算]]
-- [[Han]]
 - [[arXivID]]
 - [[arpes]]
 <!-- /linsai-wikilinks -->

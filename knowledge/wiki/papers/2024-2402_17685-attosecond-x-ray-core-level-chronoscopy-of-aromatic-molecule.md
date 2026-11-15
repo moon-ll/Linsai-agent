@@ -2,9 +2,9 @@
 title: "Attosecond X-ray Core-level Chronoscopy of Aromatic Molecules"
 type: "papers"
 created: "2026-10-19T18:52:44Z"
-updated: "2026-10-31T11:41:54Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["attosecond", "X-ray", "core-level", "photoionization-delay", "shape-resonance", "LCLS", "aromatic-molecules", "streaking-chronoscopy"]
-related: ["2402.17685", "Han", "TDDFT", "attosecond-streaking", "core-level-clock", "general-attosecond-streaking-20260822", "molecular-orbital-imaging", "shape-resonance", "strong-field-ionization", "强场电离", "强场超快", "强场超快光学", "自由电子激光"]
+related: ["2402.17685", "TDDFT", "attosecond-streaking", "core-level-clock", "general-attosecond-streaking-20260822", "molecular-orbital-imaging", "shape-resonance", "strong-field-ionization", "强场电离", "强场超快", "强场超快光学", "自由电子激光"]
 source_raw: "2024-2402.17685-attosecond-x-ray-core-level-chronoscopy-of-aromatic-molecule.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -128,7 +128,6 @@ N-1s 光电离延迟最大可达 ≈300 as（接近氮 K 边阈值），随动�
 ## 关联概念
 
 - [[2402.17685]]
-- [[Han]]
 - [[TDDFT]]
 - [[attosecond-streaking]]
 - [[core-level-clock]]

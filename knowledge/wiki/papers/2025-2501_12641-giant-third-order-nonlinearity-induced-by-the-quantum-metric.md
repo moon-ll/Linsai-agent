@@ -2,9 +2,9 @@
 title: "2025-2501_12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric"
 type: "papers"
 created: "2026-08-29T04:06:43Z"
-updated: "2026-10-31T11:44:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2501.12641", "Berry", "Berry 曲率", "Gao", "MnPS3", "Wang", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "quantum metric", "三阶非线性响应", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学", "非线性霍尔效应"]
+related: ["2501.12641", "Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "quantum metric", "三阶非线性响应", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2501.12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -186,12 +186,8 @@ merged_from: ["wiki/papers/2501.12641.md"]
 ## 关联概念
 
 - [[2501.12641]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Gao]]
 - [[MnPS3]]
-- [[Wang]]
-- [[Yan]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[quantum metric]]

@@ -2,9 +2,9 @@
 title: "High Harmonic Generation with Orbital Angular Momentum Beams: Beyond-dipole Corrections"
 type: "papers"
 created: "2026-11-01T10:53:39Z"
-updated: "2026-11-11T14:32:18Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["强场超快", "高次谐波产生", "涡旋光束", "轨道角动量", "beyond-dipole"]
-related: ["2104.10895", "Gorlach", "Lewenstein", "PLAN", "TDSE", "三步模型", "偶极近似", "强场超快", "强场超快光学", "轨道角动量", "高次谐波产生"]
+related: ["2104.10895", "PLAN", "TDSE", "三步模型", "偶极近似", "固体HHG", "强场超快", "强场超快光学", "轨道角动量", "高次谐波产生"]
 source_raw: "2025-2503.14982-high-harmonic-generation-with-orbital-angular-momentum-beams.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -159,12 +159,11 @@ All artifacts verified. Here is the complete structured note.
 ## 关联概念
 
 - [[2104.10895]]
-- [[Gorlach]]
-- [[Lewenstein]]
 - [[PLAN]]
 - [[TDSE]]
 - [[三步模型]]
 - [[偶极近似]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[轨道角动量]]

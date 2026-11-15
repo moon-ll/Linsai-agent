@@ -2,9 +2,9 @@
 title: "自旋键理论统一非相对论自旋劈裂与涌现自旋轨道织构"
 type: "papers"
 created: "2026-08-28T12:23:52Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["自旋劈裂", "交变磁体", "p波磁体", "自旋织构", "SP-ARPES", "强场超快"]
-related: ["2608.09644", "Berry", "CrSb", "HHG磁致二色性", "PLAN", "altermagnet", "arpes", "general-new-idea-20260822", "p-wave magnet", "pump-probe", "spin-bond operator", "time-resolved ARPES", "Šmejkal", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "自旋劈裂", "高次谐波产生"]
+related: ["2608.09644", "CrSb", "HHG磁致二色性", "PLAN", "altermagnet", "arpes", "general-new-idea-20260822", "p-wave magnet", "pump-probe", "spin-bond operator", "time-resolved ARPES", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "自旋劈裂", "高次谐波产生"]
 source_raw: "2026-2608.09644-a-spin-bond-theory-unifying-non-relativistic-spin-splitting.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -142,7 +142,6 @@ merged_from: ["wiki/papers/2608.09644.md"]
 ## 关联概念
 
 - [[2608.09644]]
-- [[Berry]]
 - [[CrSb]]
 - [[HHG磁致二色性]]
 - [[PLAN]]
@@ -153,7 +152,6 @@ merged_from: ["wiki/papers/2608.09644.md"]
 - [[pump-probe]]
 - [[spin-bond operator]]
 - [[time-resolved ARPES]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

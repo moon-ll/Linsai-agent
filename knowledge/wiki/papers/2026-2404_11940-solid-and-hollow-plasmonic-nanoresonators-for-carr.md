@@ -2,9 +2,9 @@
 title: "2026-2404_11940-solid-and-hollow-plasmonic-nanoresonators-for-carr"
 type: "papers"
 created: "2026-08-29T15:20:14Z"
-updated: "2026-10-31T11:48:07Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "等离激元纳米天线/CEP探测/光场发射"]
-related: ["Krausz", "Solid and hollow plasmonic nanoresonators for carrier envelope phase read-out", "Yan", "低阶谐波窗口（1-4 阶）", "固体高次谐波", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学"]
+related: ["Solid and hollow plasmonic nanoresonators for carrier envelope phase read-out", "低阶谐波窗口（1-4 阶）", "固体HHG", "固体高次谐波", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2404.11940-solid-and-hollow-plasmonic-nanoresonators-for-carr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,15 +149,15 @@ Gap: CEP 敏感的片上探测器此前以单几何 (三角形阵列) 为主, �
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Krausz]]
 - [[Solid and hollow plasmonic nanoresonators for carrier envelope phase read-out]]
-- [[Yan]]
 - [[低阶谐波窗口（1-4 阶）]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固态高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[莫尔超晶格]]
 - [[载波包络相位]]
 - [[量子几何]]

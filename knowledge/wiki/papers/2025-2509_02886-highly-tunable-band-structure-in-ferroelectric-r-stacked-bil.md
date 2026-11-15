@@ -2,9 +2,9 @@
 title: "2025-2509_02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil"
 type: "papers"
 created: "2026-09-27T00:46:56Z"
-updated: "2026-10-31T11:46:14Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "Highly tunable band structure in ferroelectric R-stacked bilayer WSe2", "Wang", "Yan", "general-mos2-20260905", "位移电流", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "量子几何", "非线性光学"]
+related: ["Berry 曲率", "Highly tunable band structure in ferroelectric R-stacked bilayer WSe2", "general-mos2-20260905", "位移电流", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2025-2509.02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -221,12 +221,8 @@ merged_from: ["wiki/papers/2509.02886.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[Highly tunable band structure in ferroelectric R-stacked bilayer WSe2]]
-- [[Wang]]
-- [[Yan]]
 - [[general-mos2-20260905]]
 - [[位移电流]]
 - [[层间耦合]]

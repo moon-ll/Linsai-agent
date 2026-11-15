@@ -2,9 +2,9 @@
 title: "通过交错磁近邻工程实现半导体中的非相对论自旋劈裂"
 type: "papers"
 created: "2026-10-27T10:53:24Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["交错磁性", "非相对论自旋劈裂", "近邻耦合", "Rashba劈裂", "强场超快光学"]
-related: ["Berry", "Berry 曲率", "交错磁近邻", "半导体自旋劈裂", "强场超快", "强场超快光学", "能隙d波磁体", "自旋劈裂", "虚隧穿", "静电调控"]
+related: ["Berry 曲率", "交错磁近邻", "半导体自旋劈裂", "强场超快", "强场超快光学", "能隙d波磁体", "自旋劈裂", "虚隧穿", "静电调控"]
 source_raw: "2026-2610.23773-engineering-nonrelativistic-spin-splitting-in-semiconductors.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,7 +83,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[交错磁近邻]]
 - [[半导体自旋劈裂]]

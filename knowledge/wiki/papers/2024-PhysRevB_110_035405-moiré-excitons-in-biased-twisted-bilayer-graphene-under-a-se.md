@@ -2,7 +2,7 @@
 title: "2024-PhysRevB_110_035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se"
 type: "papers"
 created: "2026-09-27T04:51:13Z"
-updated: "2026-10-31T11:43:40Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["半导体Bloch方程", "强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2024-PhysRevB.110.035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a-se.md"

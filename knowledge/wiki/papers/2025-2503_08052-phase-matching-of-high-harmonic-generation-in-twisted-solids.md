@@ -2,9 +2,9 @@
 title: "2025-2503_08052-phase-matching-of-high-harmonic-generation-in-twisted-solids"
 type: "papers"
 created: "2026-08-29T17:06:55Z"
-updated: "2026-10-31T11:44:41Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2503.08052", "Berry", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
+related: ["2503.08052", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2025-2503.08052-phase-matching-of-high-harmonic-generation-in-twisted-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -166,7 +166,7 @@ HHG是一种强非线性光学过程，当强光场与物质相互作用时辐�
 ## 关联概念
 
 - [[2503.08052]]
-- [[Berry]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

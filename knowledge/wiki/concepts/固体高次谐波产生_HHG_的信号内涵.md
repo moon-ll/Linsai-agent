@@ -2,9 +2,9 @@
 title: "固体高次谐波产生（HHG）的信号内涵"
 type: "concepts"
 created: "2026-10-31T11:39:06Z"
-updated: "2026-10-31T11:39:06Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry 曲率"]
+related: ["Berry 曲率", "固体HHG"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,6 +19,6 @@ HHG 是强场飞秒激光与物质作用的非微扰非线性过程。固体 HHG
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
+- [[固体HHG]]
 <!-- /linsai-wikilinks -->

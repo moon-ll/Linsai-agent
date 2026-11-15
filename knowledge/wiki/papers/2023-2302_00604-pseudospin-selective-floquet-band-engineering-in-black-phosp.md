@@ -2,9 +2,9 @@
 title: "黑磷中赝自旋选择的Floquet能带工程"
 type: "papers"
 created: "2026-10-04T12:05:09Z"
-updated: "2026-10-31T11:41:08Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["Floquet工程", "黑磷", "trARPES", "赝自旋", "光致能隙", "强场超快", "能带重整化"]
-related: ["2302.00604", "2309.11339", "Floquet能带工程", "TDDFT", "Wang", "arpes", "trARPES时间分辨", "动态能隙打开", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "赝自旋选择性耦合", "近共振泵浦"]
+related: ["2302.00604", "2309.11339", "Floquet能带工程", "TDDFT", "arpes", "trARPES时间分辨", "动态能隙打开", "固体HHG", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "赝自旋选择性耦合", "近共振泵浦"]
 source_raw: "2023-2302.00604-pseudospin-selective-floquet-band-engineering-in-black-phosp.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -189,10 +189,10 @@ Floquet 工程的本质是时变光场通过虚吸收或发射光子产生"光�
 - [[2309.11339]]
 - [[Floquet能带工程]]
 - [[TDDFT]]
-- [[Wang]]
 - [[arpes]]
 - [[trARPES时间分辨]]
 - [[动态能隙打开]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]

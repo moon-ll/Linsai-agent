@@ -2,9 +2,9 @@
 title: "CrPX3单层水吸附的DFT研究（CrPS3与CrPSe3本征及缺陷体系）"
 type: "papers"
 created: "2026-10-08T10:52:46Z"
-updated: "2026-10-31T11:40:47Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["MPX3家族", "CrPS3", "CrPSe3", "DFT", "二维磁性半导体", "水吸附", "缺陷态", "带隙基准", "强场超快关联"]
-related: ["2112.12712", "Berry", "Berry-MnPS3-Rashba", "DFT计算", "MPX3反铁磁半导体", "MnPS3", "PBE带隙基准", "arpes", "general-berry-mnps3-rashba-20260816", "二维材料表面态", "强场超快", "强场超快光学", "时间分辨ARPES", "硫族空位缺陷", "自旋劈裂", "范德华异质结", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2112.12712", "Berry-MnPS3-Rashba", "DFT计算", "MPX3反铁磁半导体", "MnPS3", "PBE带隙基准", "arpes", "general-berry-mnps3-rashba-20260816", "二维材料表面态", "强场超快", "强场超快光学", "时间分辨ARPES", "硫族空位缺陷", "自旋劈裂", "范德华异质结", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2112.12712-adsorption-of-water-on-the-pristine-and-defective-semiconduc.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -115,7 +115,6 @@ CrPX₃ 与 MnPS₃ 同属 TMPX₃ 范德华磁体家族，但 Cr 基成员（Cr
 ## 关联概念
 
 - [[2112.12712]]
-- [[Berry]]
 - [[Berry-MnPS3-Rashba]]
 - [[DFT计算]]
 - [[MPX3反铁磁半导体]]

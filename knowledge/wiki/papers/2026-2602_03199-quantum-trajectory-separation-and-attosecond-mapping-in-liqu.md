@@ -2,9 +2,9 @@
 title: "2026-2602_03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu"
 type: "papers"
 created: "2026-09-26T15:24:25Z"
-updated: "2026-11-09T12:22:39Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Corkum", "Han", "Lewenstein", "TDSE", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何", "量子几何反演", "阿秒科学", "高次谐波光谱学"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何", "量子几何反演", "阿秒科学", "高次谐波光谱学"]
 source_raw: "2026-2602.03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,9 +97,6 @@ proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Corkum]]
-- [[Han]]
-- [[Lewenstein]]
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[孤立阿秒脉冲]]

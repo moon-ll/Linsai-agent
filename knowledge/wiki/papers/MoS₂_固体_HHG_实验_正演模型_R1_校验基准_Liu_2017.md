@@ -2,7 +2,7 @@
 title: "MoS₂ 固体 HHG 实验（正演模型 R1 校验基准，Liu 2017）"
 type: "papers"
 created: "2026-10-31T06:17:33Z"
-updated: "2026-10-31T06:17:33Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: []
 source_raw: ""

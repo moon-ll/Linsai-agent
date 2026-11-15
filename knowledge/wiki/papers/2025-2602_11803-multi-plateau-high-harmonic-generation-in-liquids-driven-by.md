@@ -2,9 +2,9 @@
 title: "多平台高次谐波在液体中的产生——离位复合机制"
 type: "papers"
 created: "2026-10-10T10:53:26Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["HHG", "液体HHG", "多平台", "离位复合", "电子-空穴波包", "强场超快", "deepxiv"]
-related: ["Long", "TDDFT", "三步模型", "多平台截止", "强场电离", "强场超快", "强场超快光学", "强场驱动", "液体相位匹配", "电子波包离域化", "相位匹配", "高次谐波产生"]
+related: ["TDDFT", "三步模型", "固体HHG", "多平台截止", "强场电离", "强场超快", "强场超快光学", "强场驱动", "液体相位匹配", "电子波包离域化", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2602.11803-multi-plateau-high-harmonic-generation-in-liquids-driven-by.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -75,9 +75,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Long]]
 - [[TDDFT]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[多平台截止]]
 - [[强场电离]]
 - [[强场超快]]

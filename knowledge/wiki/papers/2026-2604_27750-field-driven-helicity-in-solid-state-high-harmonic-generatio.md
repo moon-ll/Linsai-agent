@@ -2,9 +2,9 @@
 title: "2026-2604_27750-field-driven-helicity-in-solid-state-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:13:05Z"
-updated: "2026-10-31T11:50:02Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2604.27750", "Baykusheva", "Berry", "Berry 曲率", "Ciappina", "Heide", "Silva", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子几何张量", "高次谐波产生"]
+related: ["2604.27750", "Berry 曲率", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2026-2604.27750-field-driven-helicity-in-solid-state-high-harmonic-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -271,18 +271,15 @@ merged_from: ["wiki/papers/2604.27750.md"]
 ## 关联概念
 
 - [[2604.27750]]
-- [[Baykusheva]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Ciappina]]
-- [[Heide]]
-- [[Silva]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[拓扑表面态]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

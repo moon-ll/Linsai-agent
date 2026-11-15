@@ -2,9 +2,9 @@
 title: "2026-2602_15131-band-splitting-in-altermagnet-crsb"
 type: "papers"
 created: "2026-09-25T20:33:10Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2509.21303", "2511.16086", "2601.14526", "2601.19105", "2602.15131", "Berry", "Berry 曲率", "CrSb", "PLAN", "arpes", "Šmejkal", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["2509.21303", "2511.16086", "2601.14526", "2601.19105", "2602.15131", "Berry 曲率", "CrSb", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2602.15131-band-splitting-in-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -117,12 +117,10 @@ digest_level: "fulltext"
 - [[2601.14526]]
 - [[2601.19105]]
 - [[2602.15131]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[PLAN]]
 - [[arpes]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

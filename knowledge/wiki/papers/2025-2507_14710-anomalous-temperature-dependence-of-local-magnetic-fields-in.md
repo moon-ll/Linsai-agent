@@ -2,9 +2,9 @@
 title: "2025-2507_14710-anomalous-temperature-dependence-of-local-magnetic-fields-in"
 type: "papers"
 created: "2026-09-26T12:23:14Z"
-updated: "2026-10-31T11:45:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2507.14710-anomalous-temperature-dependence-of-local-magnetic-fields-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 • # MnTe 中热驱动的 Néel 矢量再取向：µSR 揭示交变磁自旋重取向相变
@@ -97,7 +99,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[general-new-idea-20260822]]

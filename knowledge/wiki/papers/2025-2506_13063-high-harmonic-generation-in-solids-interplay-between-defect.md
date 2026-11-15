@@ -2,9 +2,9 @@
 title: "2025-2506.13063-high-harmonic-generation-in-solids-interplay-between-defect"
 type: "papers"
 created: "2026-11-01T16:13:10Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2310.17007"]
+related: ["2310.17007", "固体HHG"]
 source_raw: "2025-2506.13063-high-harmonic-generation-in-solids-interplay-between-defect.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -39,4 +39,5 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[2310.17007]]
+- [[固体HHG]]
 <!-- /linsai-wikilinks -->

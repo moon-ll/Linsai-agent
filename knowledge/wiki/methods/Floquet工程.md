@@ -2,9 +2,9 @@
 title: "Floquet工程"
 type: "methods"
 created: "2026-11-08T05:06:52Z"
-updated: "2026-11-08T05:06:52Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Baykusheva", "强关联体系", "相干控制"]
+related: ["强关联体系", "相干控制"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -20,7 +20,6 @@ Baykusheva等用于实现Hubbard激子相干控制的方法，通过周期性驱
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Baykusheva]]
 - [[强关联体系]]
 - [[相干控制]]
 <!-- /linsai-wikilinks -->

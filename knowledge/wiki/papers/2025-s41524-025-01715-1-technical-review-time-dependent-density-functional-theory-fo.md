@@ -2,9 +2,9 @@
 title: "2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo"
 type: "papers"
 created: "2026-09-25T18:08:58Z"
-updated: "2026-10-31T11:47:58Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["RABBIT", "TDDFT", "key-transient-quantum-phase-optical-20260726", "strong-field ultrafast optics", "含时密度泛函", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "非线性光学"]
+related: ["RABBIT", "TDDFT", "key-transient-quantum-phase-optical-20260726", "strong-field ultrafast optics", "含时密度泛函", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "非线性光学"]
 source_raw: "2025-s41524-025-01715-1-technical-review-time-dependent-density-functional-theory-fo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,6 +83,7 @@ digest_level: "abstract"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[strong-field ultrafast optics]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

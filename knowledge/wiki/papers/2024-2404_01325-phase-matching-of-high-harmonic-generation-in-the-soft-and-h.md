@@ -2,7 +2,7 @@
 title: "2024-2404_01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h"
 type: "papers"
 created: "2026-08-29T14:28:54Z"
-updated: "2026-10-24T10:56:21Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["三步模型", "强场驱动", "相位匹配", "量子几何", "量子度规"]
 source_raw: "2024-2404.01325-phase-matching-of-high-harmonic-generation-in-the-soft-and-h.md"

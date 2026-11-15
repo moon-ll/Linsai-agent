@@ -2,9 +2,9 @@
 title: "2025-2508_16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli"
 type: "papers"
 created: "2026-09-25T21:12:38Z"
-updated: "2026-10-31T11:46:09Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "Han", "MnPS3", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相干声子", "相干控制", "莫尔超晶格", "量子几何"]
+related: ["Berry 曲率", "Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相干声子", "相干控制", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2508.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,12 +137,9 @@ merged_from: ["wiki/papers/2508.16422.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Coherent phonon control beyond amplitude saturation in a sliding ferroelectric]]
-- [[Han]]
 - [[MnPS3]]
-- [[Yan]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[二次谐波产生]]

@@ -2,9 +2,9 @@
 title: "2025-2504_18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte"
 type: "papers"
 created: "2026-09-26T21:35:38Z"
-updated: "2026-10-31T11:45:04Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
 source_raw: "2025-2504.18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -137,7 +137,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[MnPS3]]

@@ -2,9 +2,9 @@
 title: "High-harmonic generation in solids (Navarrete, Ciappina, Thumm 2019)"
 type: "papers"
 created: "2026-10-11T10:52:50Z"
-updated: "2026-10-31T11:40:19Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["HHG", "solid-state", "multi-band", "Houston-basis", "Kronig-Penney", "MgO", "intraband-interband", "Brillouin-zone"]
-related: ["1907.11134", "Berry", "Ciappina", "Ghimire", "Lewenstein", "TDDFT", "Yan", "general-houston-kronig-penney-landau-zener-20261004", "general-quantum-geometry-inversion-20260726", "interband vs intraband HHG decomposition", "nonperturbative light-matter coupling", "quantum metric", "semiconductor Bloch equations", "strong-field approximation", "三步模型", "强场超快", "强场超快光学", "相位匹配", "阿秒科学"]
+related: ["1907.11134", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "general-quantum-geometry-inversion-20260726", "interband vs intraband HHG decomposition", "nonperturbative light-matter coupling", "quantum metric", "semiconductor Bloch equations", "strong-field approximation", "三步模型", "固体HHG", "强场超快", "强场超快光学", "相位匹配", "阿秒科学"]
 source_raw: "2019-1907.11134-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -133,12 +133,7 @@ merged_from: ["wiki/papers/1907.11134.md"]
 ## 关联概念
 
 - [[1907.11134]]
-- [[Berry]]
-- [[Ciappina]]
-- [[Ghimire]]
-- [[Lewenstein]]
 - [[TDDFT]]
-- [[Yan]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[interband vs intraband HHG decomposition]]
@@ -147,6 +142,7 @@ merged_from: ["wiki/papers/1907.11134.md"]
 - [[semiconductor Bloch equations]]
 - [[strong-field approximation]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[相位匹配]]

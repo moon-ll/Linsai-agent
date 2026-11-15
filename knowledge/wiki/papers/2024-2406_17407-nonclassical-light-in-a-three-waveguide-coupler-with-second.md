@@ -2,9 +2,9 @@
 title: "三波导二次非线性耦合器中的非经典光"
 type: "papers"
 created: "2026-11-03T10:51:33Z"
-updated: "2026-11-03T10:56:20Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["三波导耦合器", "二次非线性", "压缩态", "非经典光", "量子光学"]
-related: ["Han", "二次谐波产生", "压缩态", "强场超快", "强场超快光学", "强场驱动", "波导非线性", "量子压缩态", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["二次谐波产生", "压缩态", "强场超快", "强场超快光学", "强场驱动", "波导非线性", "量子压缩态", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.17407-nonclassical-light-in-a-three-waveguide-coupler-with-second.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,20 +68,6 @@ review_status: "pending"
 - arXiv：2406.17407
 - 蒸馏时间：2026-11-03T10:51:33Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[二次谐波产生]]
-- [[压缩态]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[波导非线性]]
-- [[量子压缩态]]
-- [[高次谐波产生]]
-- [[高次谐波产生（HHG）]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -92,3 +78,17 @@ review_status: "pending"
 **适用边界**：摘要级：最优压缩数值/参数区间/器件尺寸未给；损耗/色散/退相干/探测效率是否纳入待全文核对；解析微扰在强非线性高增益区有效性待核；属波导量子态工程，不能直接外推为强场 HHG 光源的压缩性证据。
 **代表作**：Hanapi et al., Nonclassical Light in a Three-Waveguide Coupler with Second-Order Nonlinearity, arXiv:2406.17407 (2024)
 *方法卡回补 2026-11-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[二次谐波产生]]
+- [[压缩态]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[波导非线性]]
+- [[量子压缩态]]
+- [[高次谐波产生]]
+- [[高次谐波产生（HHG）]]
+<!-- /linsai-wikilinks -->

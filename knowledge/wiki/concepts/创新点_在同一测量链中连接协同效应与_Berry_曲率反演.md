@@ -2,9 +2,9 @@
 title: "创新点：在同一测量链中连接协同效应与 Berry 曲率反演"
 type: "concepts"
 created: "2026-10-31T11:39:02Z"
-updated: "2026-10-31T11:39:02Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry 曲率"]
+related: ["Berry 曲率"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,6 +19,5 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 <!-- /linsai-wikilinks -->

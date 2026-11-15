@@ -2,9 +2,9 @@
 title: "2026-2608_07374-type-ii-mirror-chern-insulator-in-altermagnets"
 type: "papers"
 created: "2026-08-29T13:32:13Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet", "Berry", "Berry 曲率", "Chern数", "arpes", "交变磁体", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "时间反演对称性破缺", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "贝里相位", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
+related: ["2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet", "Berry 曲率", "Chern数", "arpes", "交变磁体", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "时间反演对称性破缺", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "贝里相位", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2608.07374-type-ii-mirror-chern-insulator-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -205,7 +205,6 @@ merged_from: ["wiki/papers/2026-260807374-type-ii-mirror-chern-insulator-in-alte
 ## 关联概念
 
 - [[2026-260807374-type-ii-mirror-chern-insulator-in-altermagnet]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Chern数]]
 - [[arpes]]

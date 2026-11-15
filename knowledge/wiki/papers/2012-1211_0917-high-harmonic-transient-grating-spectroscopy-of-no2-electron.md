@@ -2,9 +2,9 @@
 title: "2012-1211_0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron"
 type: "papers"
 created: "2026-08-29T15:16:30Z"
-updated: "2026-10-31T11:39:56Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Han", "pump-probe", "三步模型", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["pump-probe", "三步模型", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2012-1211.0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,7 +192,6 @@ $$I_1(t) \propto \frac{1}{4} \left| \int [rW_1(\theta,t)(d_1(\theta)-d_g) + rW_2
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[pump-probe]]
 - [[三步模型]]
 - [[强场超快]]

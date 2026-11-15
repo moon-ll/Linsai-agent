@@ -2,9 +2,9 @@
 title: "2025-2509_19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m"
 type: "papers"
 created: "2026-09-25T21:03:54Z"
-updated: "2026-11-05T14:55:20Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Gorlach", "Lange", "Lewenstein", "TDSE", "Wang", "亮压缩真空", "压缩态", "强关联体系", "强场电离", "强场驱动", "量子几何", "阿秒科学", "阿秒脉冲合成", "非线性光学", "高次谐波产生"]
+related: ["TDSE", "亮压缩真空", "压缩态", "固体HHG", "强关联体系", "强场电离", "强场驱动", "量子几何", "阿秒科学", "阿秒脉冲合成", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2509.19608-propagation-of-intense-squeezed-vacuum-light-in-non-linear-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,13 +101,10 @@ proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gorlach]]
-- [[Lange]]
-- [[Lewenstein]]
 - [[TDSE]]
-- [[Wang]]
 - [[亮压缩真空]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强关联体系]]
 - [[强场电离]]
 - [[强场驱动]]

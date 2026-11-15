@@ -2,9 +2,9 @@
 title: "2025-2503_11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio"
 type: "papers"
 created: "2026-08-29T03:35:28Z"
-updated: "2026-10-31T11:44:44Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
+related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
 source_raw: "2025-2503.11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,7 +81,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]

@@ -2,9 +2,9 @@
 title: "Magnetic reconstruction of the altermagnet alpha-MnTe(0001) surface driven by ligand holes"
 type: "papers"
 created: "2026-08-28T10:24:43Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["交变磁体", "MnTe", "surface-magnetism", "magnetic-reconstruction", "first-principles", "ligand-hole", "ultrafast-magnetism"]
-related: ["Han", "TDDFT", "altermagnetism", "arpes", "ligand-hole-mechanism", "pump-probe", "strong-field-optical-probe", "surface-magnetic-reconstruction", "ultrafast-order-parameter-readout", "强场超快", "自旋劈裂"]
+related: ["TDDFT", "altermagnetism", "arpes", "ligand-hole-mechanism", "pump-probe", "strong-field-optical-probe", "surface-magnetic-reconstruction", "ultrafast-order-parameter-readout", "强场超快", "自旋劈裂"]
 source_raw: "2026-2608.12878-magnetic-reconstruction-of-the-altermagnet-alpha-mnte0001-su.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -65,7 +65,6 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[TDDFT]]
 - [[altermagnetism]]
 - [[arpes]]

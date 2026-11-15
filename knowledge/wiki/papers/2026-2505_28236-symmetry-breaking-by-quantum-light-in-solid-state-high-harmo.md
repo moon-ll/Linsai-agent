@@ -2,9 +2,9 @@
 title: "2026-2505_28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo"
 type: "papers"
 created: "2026-09-26T12:09:16Z"
-updated: "2026-10-26T10:58:03Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["general-mos2-20260905", "压缩态", "固体高次谐波"]
+related: ["general-mos2-20260905", "压缩态", "固体HHG", "固体高次谐波"]
 source_raw: "2026-2505.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,5 +85,6 @@ digest_level: "abstract"
 
 - [[general-mos2-20260905]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 <!-- /linsai-wikilinks -->

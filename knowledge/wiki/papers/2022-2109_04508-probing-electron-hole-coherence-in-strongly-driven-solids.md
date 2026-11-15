@@ -2,9 +2,9 @@
 title: "强驱动固体中电子—空穴相干性的探测"
 type: "papers"
 created: "2026-10-23T04:52:00Z"
-updated: "2026-10-31T11:40:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "高次谐波产生", "MoS2", "电子—空穴相干", "亚周期退相干"]
-related: ["2109.04508", "Ghimire", "Heide", "Schubert", "Vampa", "arpes", "general-new-idea-20260822", "光掺杂", "固体高次谐波", "强场固体光学", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "相干退相干", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2109.04508", "arpes", "general-new-idea-20260822", "光掺杂", "固体HHG", "固体高次谐波", "强场固体光学", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "相干退相干", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2109.04508-probing-electron-hole-coherence-in-strongly-driven-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -136,13 +136,10 @@ merged_from: ["wiki/papers/2109.04508.md"]
 ## 关联概念
 
 - [[2109.04508]]
-- [[Ghimire]]
-- [[Heide]]
-- [[Schubert]]
-- [[Vampa]]
 - [[arpes]]
 - [[general-new-idea-20260822]]
 - [[光掺杂]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场固体光学]]
 - [[强场超快]]

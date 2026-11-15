@@ -2,9 +2,9 @@
 title: "TMD 双层滑动势垒与电子结构的系统关联：DFT-D2 综述性研究"
 type: "papers"
 created: "2026-09-28T04:56:58Z"
-updated: "2026-10-31T11:47:03Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["TMD双层", "层间滑动", "DFT-D2", "范德华异质结", "能带结构", "强场超快关联"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率堆垛调控", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "位移电流", "堆垛依赖电子结构", "层间滑移势垒", "层间耦合", "强场超快", "强场超快光学", "强场高次谐波", "自旋劈裂", "范德华层间耦合"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率堆垛调控", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "位移电流", "固体HHG", "堆垛依赖电子结构", "层间滑移势垒", "层间耦合", "强场超快", "强场超快光学", "强场高次谐波", "自旋劈裂", "范德华层间耦合"]
 source_raw: "2025-2511.08324-sliding-properties-of-transition-metal-dichalcogenide-bilaye.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -83,7 +83,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率堆垛调控]]
@@ -92,6 +91,7 @@ review_status: "pending"
 - [[general-berry-mnps3-rashba-20260816]]
 - [[pump-probe]]
 - [[位移电流]]
+- [[固体HHG]]
 - [[堆垛依赖电子结构]]
 - [[层间滑移势垒]]
 - [[层间耦合]]

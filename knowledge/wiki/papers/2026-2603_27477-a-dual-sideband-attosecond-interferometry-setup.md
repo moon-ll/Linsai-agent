@@ -2,9 +2,9 @@
 title: "2026-2603_27477-a-dual-sideband-attosecond-interferometry-setup"
 type: "papers"
 created: "2026-08-29T06:45:47Z"
-updated: "2026-10-31T11:49:29Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2603.27477", "CEP稳定", "COLTRIMS", "FROG", "Han", "RABBIT", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "强场驱动", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒脉冲串"]
+related: ["2603.27477", "CEP稳定", "COLTRIMS", "FROG", "RABBIT", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "强场驱动", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒脉冲串"]
 source_raw: "2026-2603.27477-a-dual-sideband-attosecond-interferometry-setup.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,7 +218,6 @@ S^{(±)}_{q-1,q+1}(τ) = a_{q-1,q+1} ± b_{q-1,q+1} × cos[3ω_NIR(τ + τ_ph) +
 - [[CEP稳定]]
 - [[COLTRIMS]]
 - [[FROG]]
-- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[VMI]]

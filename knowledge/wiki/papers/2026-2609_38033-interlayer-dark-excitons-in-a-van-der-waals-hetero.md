@@ -2,7 +2,7 @@
 title: "Interlayer dark excitons in a van der Waals hetero-structure（WSe₂/hBN/WSe₂ 同质双层中的层间暗激子）"
 type: "papers"
 created: "2026-10-08T04:53:57Z"
-updated: "2026-10-25T19:05:26Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["能谷电子学", "过渡金属硫族化合物", "层间激子", "暗激子", "谷极化", "扭转角调控", "强场超快"]
 related: ["WSe2 homobilayer", "dark exciton", "interlayer exciton", "moiré exciton", "pump-probe", "ultrafast pump-probe", "valley polarization", "强场超快", "强场驱动", "相干控制", "能谷电子学", "谷极化"]
 source_raw: "2026-2609.38033-interlayer-dark-excitons-in-a-van-der-waals-hetero.md"

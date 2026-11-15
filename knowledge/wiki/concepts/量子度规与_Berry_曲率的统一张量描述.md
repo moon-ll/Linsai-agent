@@ -2,9 +2,9 @@
 title: "量子度规与 Berry 曲率的统一张量描述"
 type: "concepts"
 created: "2026-10-31T11:39:26Z"
-updated: "2026-10-31T11:39:26Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry 曲率", "量子几何", "量子几何张量", "量子度规"]
+related: ["Berry 曲率", "量子几何", "量子几何张量", "量子度规"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,7 +19,6 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[量子几何]]
 - [[量子几何张量]]

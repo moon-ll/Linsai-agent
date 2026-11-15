@@ -2,9 +2,9 @@
 title: "Berry 偶极半金属中可调的非线性霍尔响应（原文未给出正式题名）"
 type: "papers"
 created: "2026-10-31T06:12:00Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Chowdhury", "Narayan", "Yan"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,7 +17,5 @@ Chowdhury; Narayan
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Chowdhury]]
-- [[Narayan]]
-- [[Yan]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

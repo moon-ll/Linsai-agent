@@ -2,9 +2,9 @@
 title: "2026-2609_12880-multidimensional-attosecond-clocking-near-dirac-co"
 type: "papers"
 created: "2026-09-27T04:56:57Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2026-260912880-multidimensional-attosecond-clocking-near-dir", "2609.12880", "Ciappina", "Multidimensional attosecond clocking near Dirac cones in graphite", "亚周期电子动力学", "固体高次谐波", "强关联体系", "强场超快", "拓扑绝缘体", "阿秒时钟", "高次谐波光谱学"]
+related: ["2026-260912880-multidimensional-attosecond-clocking-near-dir", "2609.12880", "Multidimensional attosecond clocking near Dirac cones in graphite", "亚周期电子动力学", "固体HHG", "固体高次谐波", "强关联体系", "强场超快", "拍赫兹电子学", "拓扑绝缘体", "阿秒时钟", "高次谐波光谱学"]
 source_raw: "2026-2609.12880-multidimensional-attosecond-clocking-near-dirac-co.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -210,12 +210,13 @@ Gap: 双色高次谐波光谱学(omega + 2omega 扫描相位)已在气体/固体
 
 - [[2026-260912880-multidimensional-attosecond-clocking-near-dir]]
 - [[2609.12880]]
-- [[Ciappina]]
 - [[Multidimensional attosecond clocking near Dirac cones in graphite]]
 - [[亚周期电子动力学]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强关联体系]]
 - [[强场超快]]
+- [[拍赫兹电子学]]
 - [[拓扑绝缘体]]
 - [[阿秒时钟]]
 - [[高次谐波光谱学]]

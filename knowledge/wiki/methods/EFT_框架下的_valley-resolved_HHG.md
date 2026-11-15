@@ -2,9 +2,9 @@
 title: "EFT 框架下的 valley-resolved HHG"
 type: "methods"
 created: "2026-10-17T10:53:38Z"
-updated: "2026-10-31T11:37:58Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法卡", "EFT", "谷分辨HHG", "有效场论", "石墨烯"]
-related: ["2610.15251", "Ciappina", "PLAN", "拓扑绝缘体", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺"]
+related: ["2610.15251", "PLAN", "拓扑绝缘体", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.85
@@ -55,7 +55,6 @@ source_type: "briefing"
 ## 关联概念
 
 - [[2610.15251]]
-- [[Ciappina]]
 - [[PLAN]]
 - [[拓扑绝缘体]]
 - [[谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺]]

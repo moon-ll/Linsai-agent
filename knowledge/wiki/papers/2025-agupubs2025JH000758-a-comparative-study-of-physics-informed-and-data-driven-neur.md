@@ -2,7 +2,7 @@
 title: "2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur"
 type: "papers"
 created: "2026-09-19T04:52:00Z"
-updated: "2026-10-31T11:47:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["强场超快", "强场超快光学"]
 source_raw: "2025-agupubs2025JH000758-a-comparative-study-of-physics-informed-and-data-driven-neur.md"

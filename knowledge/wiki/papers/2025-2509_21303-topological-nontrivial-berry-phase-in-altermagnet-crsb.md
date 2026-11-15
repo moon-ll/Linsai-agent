@@ -2,9 +2,9 @@
 title: "2025-2509_21303-topological-nontrivial-berry-phase-in-altermagnet-crsb"
 type: "papers"
 created: "2026-08-29T06:40:18Z"
-updated: "2026-10-31T11:46:30Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2509.21303", "Berry", "Berry 曲率", "CrSb", "Han", "INDEX", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "能谷极化", "自旋劈裂", "谷极化", "贝里相位", "量子几何", "量子度规", "量子输运", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2509.21303", "Berry 曲率", "CrSb", "INDEX", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "能谷极化", "自旋劈裂", "谷极化", "贝里相位", "量子几何", "量子度规", "量子输运", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.21303-topological-nontrivial-berry-phase-in-altermagnet-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -214,10 +214,8 @@ CrSb 具有六方 NiAs 型结构（空间群 P63/mmc），是典型的 g 波交�
 ## 关联概念
 
 - [[2509.21303]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
-- [[Han]]
 - [[INDEX]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

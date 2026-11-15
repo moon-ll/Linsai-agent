@@ -2,9 +2,9 @@
 title: "半导体中由预热载流子布居产生相干声子"
 type: "papers"
 created: "2026-11-11T11:06:46Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["相干声子", "预热载流子", "强场超快光学", "晶格动力学"]
-related: ["固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "相干声子", "相干声子诊断", "载流子—晶格非平衡耦合", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "相干声子", "相干声子诊断", "载流子—晶格非平衡耦合", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2610.18279-coherent-phonon-generation-from-prethermal-carrier-populatio.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -97,6 +97,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

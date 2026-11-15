@@ -2,9 +2,9 @@
 title: "coverage-analysis-20261103"
 type: "concepts"
 created: "2026-11-04T04:55:02Z"
-updated: "2026-11-04T04:55:02Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "CrSb", "交变磁体", "量子几何"]
+related: ["CrSb", "交变磁体", "量子几何"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -47,7 +47,6 @@ confidence: 0.5
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[CrSb]]
 - [[交变磁体]]
 - [[量子几何]]

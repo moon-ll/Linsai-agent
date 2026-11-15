@@ -2,9 +2,9 @@
 title: "2026-2510_19447-spin-injection-and-emission-helicity-switching-in-"
 type: "papers"
 created: "2026-08-29T17:32:47Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学"]
-related: ["Han", "Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure", "圆二色性", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure", "圆二色性", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2510.19447-spin-injection-and-emission-helicity-switching-in-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,7 +163,6 @@ Temperature and magnetic-field dependence; ultrafast dynamics of the spin-inject
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[Spin injection and emission helicity switching in a 2D perovskite/WSe2 heterostructure]]
 - [[圆二色性]]
 - [[强场驱动]]

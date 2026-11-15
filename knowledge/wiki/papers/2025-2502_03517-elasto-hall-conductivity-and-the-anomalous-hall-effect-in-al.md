@@ -2,9 +2,9 @@
 title: "2025-2502_03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al"
 type: "papers"
 created: "2026-09-26T13:59:35Z"
-updated: "2026-10-31T11:44:19Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场驱动", "电荷密度波", "相干声子", "自旋劈裂", "量子几何", "非线性霍尔效应", "高次谐波产生"]
+related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场驱动", "电荷密度波", "相干声子", "自旋劈裂", "量子几何", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2025-2502.03517-elasto-hall-conductivity-and-the-anomalous-hall-effect-in-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,7 +91,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

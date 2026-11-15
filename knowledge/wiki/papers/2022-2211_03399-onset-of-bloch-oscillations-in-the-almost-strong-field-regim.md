@@ -2,14 +2,15 @@
 title: "2022-2211.03399-onset-of-bloch-oscillations-in-the-almost-strong-field-regim"
 type: "papers"
 created: "2026-11-01T10:02:31Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["MnPS3", "bloch-oscillation", "brillouin-zone", "high-harmonic-generation", "强场超快", "非线性光学"]
+related: ["MnPS3", "bloch-oscillation", "brillouin-zone", "high-harmonic-generation", "固体HHG", "强场超快", "非线性光学"]
 source_raw: "2022-2211.03399-onset-of-bloch-oscillations-in-the-almost-strong-field-regim.md"
 growth_stage: "seedling"
 confidence: 0.5
 ---
-  # Onset of Bloch oscillations in the almost-strong-field regime
+
+# Onset of Bloch oscillations in the almost-strong-field regime
 
   ## 研究问题（Research Question）
 
@@ -37,16 +38,6 @@ confidence: 0.5
   - 从"准强场"到真正强场（γ ≪ 1、迭代级数发散）的完整 crossover 图像需进一步工作。
 
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MnPS3]]
-- [[bloch-oscillation]]
-- [[brillouin-zone]]
-- [[high-harmonic-generation]]
-- [[强场超快]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -63,3 +54,15 @@ confidence: 0.5
 **适用边界**：摘要级：具体光源/材料参数未给不虚构；可逆/不可逆布居 Bloch 运动的定量区分判据未给；onset 判据能否推广到更高阶谐波与其它材料待验证；γ ≪ 1 真强场 crossover 未覆盖。
 **代表作**：Onset of Bloch oscillations in the almost-strong-field regime, arXiv:2211.03399 (2022)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[bloch-oscillation]]
+- [[brillouin-zone]]
+- [[high-harmonic-generation]]
+- [[固体HHG]]
+- [[强场超快]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

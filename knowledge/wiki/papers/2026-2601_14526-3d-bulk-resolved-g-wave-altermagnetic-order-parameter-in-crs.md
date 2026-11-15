@@ -2,9 +2,9 @@
 title: "2026-2601_14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-08-29T02:32:46Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2601.14526", "CrSb", "Han", "Long", "PLAN", "arpes", "general-new-idea-20260822", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光致相变", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "拓扑表面态", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["2601.14526", "CrSb", "PLAN", "arpes", "general-new-idea-20260822", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光致相变", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "拓扑表面态", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2601.14526-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -124,8 +124,6 @@ merged_from: ["wiki/papers/2601.14526.md"]
 
 - [[2601.14526]]
 - [[CrSb]]
-- [[Han]]
-- [[Long]]
 - [[PLAN]]
 - [[arpes]]
 - [[general-new-idea-20260822]]

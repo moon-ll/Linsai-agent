@@ -2,9 +2,9 @@
 title: "2024-2401_09187-temperature-dependence-of-relativistic-valence-band-splittin"
 type: "papers"
 created: "2026-08-29T05:06:31Z"
-updated: "2026-10-31T11:41:43Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2401.09187-temperature-dependence-of-relativistic-valence-band-splittin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,7 +105,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[arpes]]

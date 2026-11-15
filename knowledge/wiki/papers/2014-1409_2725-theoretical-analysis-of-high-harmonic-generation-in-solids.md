@@ -2,9 +2,9 @@
 title: "固体高次谐波辐射的理论分析 (Vampa et al., PRL 2014)"
 type: "papers"
 created: "2026-10-02T18:53:19Z"
-updated: "2026-10-31T11:39:59Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["solid-HHG", "interband-current", "Keldysh-picture", "mid-IR", "Brabec-group", "PRL-2014"]
-related: ["1409.2725", "Berry", "Berry 曲率", "Corkum", "Ghimire", "Ghimire 等人", "Keldysh tunneling", "Vampa", "Vampa 等", "attosecond solid dynamics", "general-mos2-20260905", "interband vs intraband", "key-transient-quantum-phase-optical-20260726", "solid HHG", "three-step model", "三步模型", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1409.2725", "Berry 曲率", "Keldysh tunneling", "attosecond solid dynamics", "general-mos2-20260905", "interband vs intraband", "key-transient-quantum-phase-optical-20260726", "solid HHG", "three-step model", "三步模型", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1409.2725-theoretical-analysis-of-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -165,14 +165,8 @@ merged_from: ["wiki/papers/1409.2725.md"]
 ## 关联概念
 
 - [[1409.2725]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Corkum]]
-- [[Ghimire]]
-- [[Ghimire 等人]]
 - [[Keldysh tunneling]]
-- [[Vampa]]
-- [[Vampa 等]]
 - [[attosecond solid dynamics]]
 - [[general-mos2-20260905]]
 - [[interband vs intraband]]
@@ -180,6 +174,7 @@ merged_from: ["wiki/papers/1409.2725.md"]
 - [[solid HHG]]
 - [[three-step model]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

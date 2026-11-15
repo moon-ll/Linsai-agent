@@ -2,9 +2,9 @@
 title: "2026-2604_06051-disentangling-high-harmonic-generation-from-surfac"
 type: "papers"
 created: "2026-08-29T16:07:48Z"
-updated: "2026-10-31T11:49:37Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2602.16454", "2604.06051", "Berry", "Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "Edge states and quantum optical high-harmonic generation from topological insulators", "Han", "MnPS3", "PLAN", "Weyl semimetal", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "载波包络相位", "量子几何", "阿秒科学"]
+related: ["2602.16454", "2604.06051", "Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator", "Edge states and quantum optical high-harmonic generation from topological insulators", "MnPS3", "PLAN", "Weyl semimetal", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2604.06051-disentangling-high-harmonic-generation-from-surfac.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -204,13 +204,12 @@ Gap: 3D 拓扑绝缘体(TI)体绝缘但表面导电(拓扑表面态 TSS), HHG �
 
 - [[2602.16454]]
 - [[2604.06051]]
-- [[Berry]]
 - [[Disentangling High Harmonic Generation from Surface and Bulk States of a Topological Insulator]]
 - [[Edge states and quantum optical high-harmonic generation from topological insulators]]
-- [[Han]]
 - [[MnPS3]]
 - [[PLAN]]
 - [[Weyl semimetal]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

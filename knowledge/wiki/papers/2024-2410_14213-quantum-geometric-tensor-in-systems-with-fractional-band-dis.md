@@ -2,9 +2,9 @@
 title: "2024-2410.14213-quantum-geometric-tensor-in-systems-with-fractional-band-dis"
 type: "papers"
 created: "2026-11-01T10:06:44Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 单极子", "Berry 曲率", "MnPS3", "MnPS3-rashba", "quantum metric", "分数导数", "分数阶微积分", "反常霍尔效应", "强场高次谐波", "强场高次谐波产生", "量子几何", "量子几何张量", "量子几何张量分析", "量子度规", "高次谐波产生"]
+related: ["Berry 单极子", "Berry 曲率", "MnPS3", "MnPS3-rashba", "quantum metric", "分数导数", "分数阶微积分", "反常霍尔效应", "强场高次谐波", "强场高次谐波产生", "量子几何", "量子几何张量", "量子几何张量分析", "量子度规", "高次谐波产生"]
 source_raw: "2024-2410.14213-quantum-geometric-tensor-in-systems-with-fractional-band-dis.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -57,7 +57,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 单极子]]
 - [[Berry 曲率]]
 - [[MnPS3]]

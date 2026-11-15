@@ -2,9 +2,9 @@
 title: "Magic-Angle Twisted Bilayer Graphene 的精确对角化研究"
 type: "papers"
 created: "2026-10-02T05:09:25Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["MATBG", "精确对角化", "强关联", "Chern绝缘体", "魔角石墨烯", "强场超快"]
-related: ["Chern绝缘体", "Long", "pump-probe", "光致拓扑相变", "光致相变", "强场超快", "精确对角化", "自旋铁磁基态", "远程库仑关联", "魔角扭转双层石墨烯"]
+related: ["Chern绝缘体", "pump-probe", "光致拓扑相变", "光致相变", "强场超快", "精确对角化", "自旋铁磁基态", "远程库仑关联", "魔角扭转双层石墨烯"]
 source_raw: "2021-2102.02256-exact-diagonalization-for-magic-angle-twisted-bilayer-graphe.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -101,7 +101,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[Chern绝缘体]]
-- [[Long]]
 - [[pump-probe]]
 - [[光致拓扑相变]]
 - [[光致相变]]

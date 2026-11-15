@@ -2,9 +2,9 @@
 title: "基于Wannier紧束缚模型分析MoS2层间堆叠诱导的直接-间接带隙转变"
 type: "papers"
 created: "2026-10-11T12:02:40Z"
-updated: "2026-10-31T11:47:10Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["MoS2", "Wannier紧束缚", "直接-间接带隙转变", "层间耦合", "TMD", "强场超快光学", "轨道层析"]
-related: ["Berry", "Berry相位/谷极化", "PLAN", "key-transient-quantum-phase-optical-20260726", "层间耦合", "强场高次谐波", "强场高次谐波产生", "瞬态量子相位", "瞬态量子相位光学", "莫尔超晶格", "谷极化", "轨道层析成像", "过渡金属硫族化合物能带工程", "高次谐波产生"]
+related: ["Berry相位/谷极化", "PLAN", "key-transient-quantum-phase-optical-20260726", "层间耦合", "强场高次谐波", "强场高次谐波产生", "瞬态量子相位", "瞬态量子相位光学", "莫尔超晶格", "谷极化", "轨道层析成像", "过渡金属硫族化合物能带工程", "高次谐波产生"]
 source_raw: "2025-2511.15178-wannier-based-analysis-of-the-direct-indirect-bandgap-transi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,7 +67,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry相位/谷极化]]
 - [[PLAN]]
 - [[key-transient-quantum-phase-optical-20260726]]

@@ -2,9 +2,9 @@
 title: "2026-2512_03665-photonic-time-stretch-fieldoscopy-single-shot-elec"
 type: "papers"
 created: "2026-08-29T14:53:09Z"
-updated: "2026-10-31T11:48:30Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth", "pump-probe", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2512.03665-photonic-time-stretch-fieldoscopy-single-shot-elec.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -207,10 +207,12 @@ merged_from: ["wiki/papers/2512.03665.md"]
 
 - [[Photonic time stretch fieldoscopy: single-shot electric field detection at near-petahertz bandwidth]]
 - [[pump-probe]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[相位匹配]]
 - [[莫尔超晶格]]
 - [[载波包络相位]]

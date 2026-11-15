@@ -2,9 +2,9 @@
 title: "2025-2509_17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v"
 type: "papers"
 created: "2026-08-29T04:39:22Z"
-updated: "2026-10-31T11:46:27Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light", "2502.09427", "2503.22464", "2509.17746", "FROG", "Gorlach", "Rasputnyi", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "二次谐波产生", "亚周期电子动力学", "亮压缩真空", "协方差矩阵", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses", "量子几何", "阿秒科学", "非线性光学"]
+related: ["2025-2503_22464-driving-electrons-at-needle-tips-strongly-with-quantum-light", "2502.09427", "2503.22464", "2509.17746", "FROG", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "二次谐波产生", "亚周期电子动力学", "亮压缩真空", "协方差矩阵", "固体HHG", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "论文精读：Measuring and Controlling the Birth of Quantum Attosecond Pulses", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2025-2509.17746-single-shot-pulse-retrieval-of-femtosecond-bright-squeezed-v.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,8 +206,6 @@ merged_from: ["wiki/papers/2509.17746.md"]
 - [[2503.22464]]
 - [[2509.17746]]
 - [[FROG]]
-- [[Gorlach]]
-- [[Rasputnyi]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[pump-probe]]
@@ -215,6 +213,7 @@ merged_from: ["wiki/papers/2509.17746.md"]
 - [[亚周期电子动力学]]
 - [[亮压缩真空]]
 - [[协方差矩阵]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相位匹配]]

@@ -2,7 +2,7 @@
 title: "2017-PhysRevX_7_041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-09-26T22:40:46Z"
-updated: "2026-10-25T18:57:09Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲"]
 source_raw: "2017-PhysRevX.7.041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"

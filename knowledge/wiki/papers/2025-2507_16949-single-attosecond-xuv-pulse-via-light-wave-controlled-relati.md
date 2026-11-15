@@ -2,9 +2,9 @@
 title: "通过光波形控制的相对论激光–等离子体相互作用产生单个阿秒 XUV 脉冲：Thomson 背散射方案"
 type: "papers"
 created: "2026-11-05T10:50:34Z"
-updated: "2026-11-05T10:56:42Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["强场超快光学", "相对论激光等离子体", "阿秒XUV", "Thomson背散射", "电子镜"]
-related: ["Han", "Thomson背散射", "孤立阿秒XUV脉冲", "强场超快", "强场超快光学", "波形控制", "激光波形控制", "相对论电子镜", "紧凑型阿秒光源"]
+related: ["Thomson背散射", "孤立阿秒XUV脉冲", "强场超快", "强场超快光学", "波形控制", "激光波形控制", "相对论电子镜", "紧凑型阿秒光源"]
 source_raw: "2025-2507.16949-single-attosecond-xuv-pulse-via-light-wave-controlled-relati.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,19 +68,6 @@ review_status: "pending"
 - 原始材料：2025-2507.16949-single-attosecond-xuv-pulse-via-light-wave-controlled-relati.md
 - 蒸馏时间：2026-11-05T10:50:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[Thomson背散射]]
-- [[孤立阿秒XUV脉冲]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[波形控制]]
-- [[激光波形控制]]
-- [[相对论电子镜]]
-- [[紧凑型阿秒光源]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -97,3 +84,16 @@ review_status: "pending"
 **适用边界**：摘要级来源：具体波形/参数/优化算法未给出；「单个脉冲」判据（与前后卫星辐射的区分方法）未说明；对激光能量抖动、偏振漂移、等离子体不均匀性、电子镜位置抖动的敏感度未分析；亮度/每脉冲能量/带宽/转换效率/调谐范围未量化；与常规 HHG 路线的对标（可调谐性/稳定性/成本/复杂度）待正文。
 **代表作**：M. Shirozhan, F. Quéré, S. Kahaly, Single attosecond XUV pulse via light-wave controlled relativistic laser-plasma interaction: Thomson backscattering scheme, Ultrafast Science (2025), arXiv:2507.16949
 *方法卡回补 2026-11-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Thomson背散射]]
+- [[孤立阿秒XUV脉冲]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[波形控制]]
+- [[激光波形控制]]
+- [[相对论电子镜]]
+- [[紧凑型阿秒光源]]
+<!-- /linsai-wikilinks -->

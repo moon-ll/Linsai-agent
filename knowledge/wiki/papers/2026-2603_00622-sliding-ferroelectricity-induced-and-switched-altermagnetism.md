@@ -2,9 +2,9 @@
 title: "2026-2603.00622-sliding-ferroelectricity-induced-and-switched-altermagnetism"
 type: "papers"
 created: "2026-11-01T08:06:02Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "MnPS3", "altermagnetism", "heterostructure", "sliding-ferroelectricity", "交变磁体", "自旋劈裂"]
+related: ["MnPS3", "altermagnetism", "heterostructure", "sliding-ferroelectricity", "交变磁体", "自旋劈裂"]
 source_raw: "2026-2603.00622-sliding-ferroelectricity-induced-and-switched-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -60,7 +60,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[altermagnetism]]
 - [[heterostructure]]

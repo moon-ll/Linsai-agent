@@ -2,7 +2,7 @@
 title: "2025-s41377-025-02130-3-colossal-infrared-nonlinear-optical-anisotropy-in-a-2d-charg"
 type: "papers"
 created: "2026-09-26T21:56:06Z"
-updated: "2026-10-31T11:47:55Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Mott绝缘体", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "量子几何", "非线性光学"]
 source_raw: "2025-s41377-025-02130-3-colossal-infrared-nonlinear-optical-anisotropy-in-a-2d-charg.md"

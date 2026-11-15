@@ -2,9 +2,9 @@
 title: "2026-2608_26102-viscochiral-transport-chiral-selection-of-hydrodyn"
 type: "papers"
 created: "2026-08-30T08:34:15Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "Yan", "强场超快", "强场驱动", "能谷极化", "谷极化", "量子几何"]
+related: ["Berry 曲率", "强场超快", "强场驱动", "能谷极化", "谷极化", "量子几何"]
 source_raw: "2026-2608.26102-viscochiral-transport-chiral-selection-of-hydrodyn.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -160,10 +160,7 @@ $$\frac{d}{dt}\int_D \omega^2 d^2r \approx \frac{\Delta\eta_H}{\rho}\left[\omega
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
-- [[Yan]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[能谷极化]]

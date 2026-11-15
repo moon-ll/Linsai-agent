@@ -2,9 +2,9 @@
 title: "Strong-Field-Driven Non-Linear Electron Dynamics in Thiophene Oligomers"
 type: "papers"
 created: "2026-10-04T12:01:10Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["强场超快", "非平衡态动力学", "rt-TDDFT", "噻吩寡聚体", "激发态吸收", "高次谐波", "态分辨布居", "共轭体系", "强场动力学", "实时TDDFT", "噻吩寡聚物", "非线性光学", "光学限幅"]
-related: ["Cocchi", "TDDFT", "determinant-overlap 布居分析", "pump-probe", "real-time TDDFT", "π共轭体系非线性响应", "π共轭长度效应", "光学限幅", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场超快光学", "强场驱动", "强场驱动的噻吩寡聚物非线性电子动力学", "激发态吸收通道", "相干控制", "行列式重叠布居分析", "高次谐波产生", "高次谐波产生与对称性", "高次谐波对称性选择"]
+related: ["TDDFT", "determinant-overlap 布居分析", "pump-probe", "real-time TDDFT", "π共轭体系非线性响应", "π共轭长度效应", "光学限幅", "含时密度泛函", "固体HHG", "实时含时密度泛函理论", "强场超快", "强场超快光学", "强场驱动", "强场驱动的噻吩寡聚物非线性电子动力学", "激发态吸收通道", "相干控制", "行列式重叠布居分析", "高次谐波产生", "高次谐波产生与对称性", "高次谐波对称性选择"]
 source_raw: "2026-2609.29284-strong-field-driven-non-linear-electron-dynamics-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -193,7 +193,6 @@ merged_from: ["wiki/papers/2026-2609_29284-strong-field-driven-non-linear-electr
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Cocchi]]
 - [[TDDFT]]
 - [[determinant-overlap 布居分析]]
 - [[pump-probe]]
@@ -202,6 +201,7 @@ merged_from: ["wiki/papers/2026-2609_29284-strong-field-driven-non-linear-electr
 - [[π共轭长度效应]]
 - [[光学限幅]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[实时含时密度泛函理论]]
 - [[强场超快]]
 - [[强场超快光学]]

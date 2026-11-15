@@ -2,7 +2,7 @@
 title: "2024-s41567-024-02476-2-room-temperature-flexible-manipulation-of-the-quantum-metric"
 type: "papers"
 created: "2026-09-25T19:02:00Z"
-updated: "2026-10-31T11:43:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "quantum metric", "反常霍尔效应", "反铁磁自旋电子学", "固体高次谐波", "强场超快", "强场超快光学", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-s41567-024-02476-2-room-temperature-flexible-manipulation-of-the-quantum-metric.md"

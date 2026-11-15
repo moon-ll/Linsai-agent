@@ -2,7 +2,7 @@
 title: "Emergent Ultrafast Photogalvanic Effect in Strongly Driven Moiré Superlattice"
 type: "papers"
 created: "2026-11-08T10:50:57Z"
-updated: "2026-11-08T11:05:12Z"
+updated: "2026-11-15T05:32:54Z"
 tags: ["强场物理", "moiré超晶格", "光伏效应", "TDDFT", "非线性光学"]
 related: ["2406.20296", "TDDFT", "moiré强场探测", "光致电流效应", "含时密度泛函", "含时密度矩阵", "强场超快", "强场超快光学", "强场驱动", "非线性光学"]
 source_raw: "2024-2406.20296-emergent-ultrafast-photogalvanic-effect-in-strongly-driven-m.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-15T01:13:50Z"
+merged_from: ["wiki/papers/2406.20296.md"]
 ---
 
 # Emergent Ultrafast Photogalvanic Effect in Strongly Driven Moiré Superlattice
@@ -45,20 +47,6 @@ review_status: "pending"
 - 原始材料：2024-2406.20296-emergent-ultrafast-photogalvanic-effect-in-strongly-driven-m.md
 - 蒸馏时间：2026-11-08T10:50:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2406.20296]]
-- [[TDDFT]]
-- [[moiré强场探测]]
-- [[光致电流效应]]
-- [[含时密度泛函]]
-- [[含时密度矩阵]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +63,30 @@ review_status: "pending"
 **适用边界**：摘要级来源：光伏电流定量强度/场强阈值/脉宽偏振依赖、moiré 材料体系（转角石墨烯？TMD 异质结？）与对称性破缺方式均未给出；「emergent」机制归属未明（平带慢弛豫致相干输运增强 vs moiré 势直接重构带间跃迁路径——两种图像实验指纹不同）；与 HHG 的交叉验证（同一 TDDFT 框架下光伏电流与 HHG 谱电子结构信息一致性）待查；引用前需补全文深读确认模拟规模与近似层级；光致定向电流为直流/低频读出信号（比 HHG 光子信号装置要求低、无需极紫外谱仪）——可作「强场探 moiré」低成本备选探测通道。
 **代表作**：Emergent Ultrafast Photogalvanic Effect in Strongly Driven Moiré Superlattice, arXiv:2406.20296 (2024)
 *方法卡回补 2026-11-08*
+
+## 合并自「2406.20296」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-moire-strong-field-probe-20260726
+
+**验证状态：该 ID 无法解析为任何真实 arXiv 论文，不出具内容笔记。** 2026-11-03 四重验证：① export.arxiv.org API `id_list=2406.20296` 返回 totalResults=0；② arxiv.org/abs/2406.20296 返回 HTTP 404；③ `2406.20296v1` 版本变体同样 404；④ 相邻编号抽查（2406.20100、2406.20900 均 404）表明 2024-06 批次编号未分配至 20296。判定：此 ID 为此前 lit_search（direct_fallback 轮）产生的幻觉条目，arXiv 上不存在对应论文，五维笔记无从产出。处置：已在持久记忆中标记“勿引用、勿纳入去重基线”，建议从课题清单移除并以有效关键词（如 moiré exciton strong-field、twisted TMD nonlinear spectroscopy）重新检索补位。
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2406.20296]]
+- [[TDDFT]]
+- [[moiré强场探测]]
+- [[光致电流效应]]
+- [[含时密度泛函]]
+- [[含时密度矩阵]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

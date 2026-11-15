@@ -2,7 +2,7 @@
 title: "Hybrid Quantum-Classical Density Functional Theory: A Structured Framework — 论文精读笔记"
 type: "papers"
 created: "2026-10-13T18:50:18Z"
-updated: "2026-10-25T19:03:30Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["HQ-DFT", "quantum-computing", "DFT", "review", "strong-field-关联", "ultrafast-关联"]
 related: ["TDDFT", "general-mos2-20260905", "hybrid-quantum-classical-algorithm", "time-dependent-DFT", "含时密度泛函", "嵌入方法", "强场电离", "强场电离动力学", "强场超快", "阿秒电子动力学"]
 source_raw: "2026-2605.15979-hybrid-quantum-classical-density-functional-theory-a-structu.md"

@@ -2,9 +2,9 @@
 title: "2026-2604_08155-benchmarking-and-contrasting-exchange-correlation-functional"
 type: "papers"
 created: "2026-09-26T23:11:38Z"
-updated: "2026-10-31T11:49:41Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2604.08155", "Han", "Yan", "强场驱动", "量子几何"]
+related: ["2604.08155", "强场驱动", "量子几何"]
 source_raw: "2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -136,8 +136,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2604.08155]]
-- [[Han]]
-- [[Yan]]
 - [[强场驱动]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Unified theoretical description of thermal and nonthermal laser-induced ultrafast structural changes in solids"
 type: "papers"
 created: "2026-11-07T10:51:00Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["非热熔化", "双温模型", "超快结构动力学", "分子动力学", "激光固体激发", "强场超快"]
-related: ["Han", "从头算", "双温模型", "强场超快", "激光诱导相变", "超快结构动力学", "非热熔化"]
+related: ["从头算", "双温模型", "固体HHG", "强场超快", "激光诱导相变", "超快结构动力学", "非热熔化"]
 source_raw: "2024-2401.09922-unified-theoretical-description-of-thermal-and-nonthermal-la.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,17 +49,6 @@ review_status: "pending"
 - arXiv: 2401.09922（Bauerhenne & Garcia, 2024）
 - 蒸馏时间：2026-11-07T10:51:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[从头算]]
-- [[双温模型]]
-- [[强场超快]]
-- [[激光诱导相变]]
-- [[超快结构动力学]]
-- [[非热熔化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（一行概述级摘要）：推广运动方程的具体形式与近似层级未明（电子假定准热化分布 vs 允许非平衡占据——直接决定强场相干驱动 regime 的可用性）；「兼容从头算与大规模 MD」是参数传递式还是在线耦合式、跨体系参数转移性未知；仅以硅膜 Bragg 演化验证（多层膜/各向异性材料/强激发非热主导情形未验证）；能否扩展到含周期驱动/Floquet 态长时间动力学待核（决定能否服务强场课题）；列入精读队列后回填公式与参数。
 **代表作**：Bauerhenne & Garcia, Unified theoretical description of thermal and nonthermal laser-induced ultrafast structural changes in solids, arXiv:2401.09922 (2024)
 *方法卡回补 2026-11-07*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[从头算]]
+- [[双温模型]]
+- [[固体HHG]]
+- [[强场超快]]
+- [[激光诱导相变]]
+- [[超快结构动力学]]
+- [[非热熔化]]
+<!-- /linsai-wikilinks -->

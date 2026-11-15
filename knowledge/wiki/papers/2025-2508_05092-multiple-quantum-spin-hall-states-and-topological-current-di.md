@@ -2,9 +2,9 @@
 title: "Twisted Bilayer WSe₂ 中的多重量子自旋霍尔态与拓扑电流分流器"
 type: "papers"
 created: "2026-08-28T11:10:35Z"
-updated: "2026-10-31T11:46:02Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["papers", "moiré", "topology", "quantum-spin-Hall", "WSe2", "HHG-probe", "twisted-bilayer", "topological-current", "NSFC-强场超快"]
-related: ["Berry", "Berry curvature dipole", "HHG探测量子拓扑相", "dmft", "general-moire-strong-field-probe-20260726", "moiré平带", "moiré平带拓扑态", "强场超快", "强场超快光学", "强场超快驱动拓扑相变", "强场驱动", "拓扑绝缘体", "自旋泵浦", "贝里曲率HHG读出"]
+related: ["Berry curvature dipole", "HHG探测量子拓扑相", "dmft", "general-moire-strong-field-probe-20260726", "moiré平带", "moiré平带拓扑态", "强场超快", "强场超快光学", "强场超快驱动拓扑相变", "强场驱动", "拓扑绝缘体", "自旋泵浦", "贝里曲率HHG读出"]
 source_raw: "2025-2508.05092-multiple-quantum-spin-hall-states-and-topological-current-di.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -105,7 +105,6 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[HHG探测量子拓扑相]]
 - [[dmft]]

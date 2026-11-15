@@ -2,7 +2,7 @@
 title: "Rank-normalization, folding, and localization: An improved R̂ for MCMC 收敛性诊断"
 type: "papers"
 created: "2026-10-20T04:50:27Z"
-updated: "2026-10-31T11:40:36Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["MCMC", "贝叶斯推断", "收敛性诊断", "R-hat", "统计方法"]
 related: ["1903.08008", "FROG", "MCMC convergence", "general-new-idea-20260822", "rank normalization", "split-R-hat", "强场电离", "强场超快", "强场超快光学", "贝叶斯参数估计", "贝叶斯反演"]
 source_raw: "2021-1903.08008-rank-normalization-folding-and-localization-an-improved-r-ha.md"

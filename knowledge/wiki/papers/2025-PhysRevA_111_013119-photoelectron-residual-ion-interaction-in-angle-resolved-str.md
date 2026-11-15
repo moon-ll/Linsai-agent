@@ -2,9 +2,9 @@
 title: "2025-PhysRevA_111_013119-photoelectron-residual-ion-interaction-in-angle-resolved-str"
 type: "papers"
 created: "2026-09-26T23:17:49Z"
-updated: "2026-10-31T11:47:44Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "TDSE", "general-attosecond-streaking-20260822", "强场电离", "阿秒条纹相机"]
+related: ["TDSE", "general-attosecond-streaking-20260822", "强场电离", "阿秒条纹相机"]
 source_raw: "2025-PhysRevA.111.013119-photoelectron-residual-ion-interaction-in-angle-resolved-str.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -84,7 +84,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场电离]]

@@ -2,9 +2,9 @@
 title: "2024-2407_09628-accelerating-electron-dynamics-simulations-through-machine-l"
 type: "papers"
 created: "2026-08-29T05:45:19Z"
-updated: "2026-10-31T11:42:37Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators", "Berry", "Berry 曲率", "TDDFT", "强场超快", "强场超快光学", "强场驱动", "时变密度泛函理论", "贝里相位", "量子几何", "阿秒科学"]
+related: ["Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators", "Berry 曲率", "TDDFT", "强场超快", "强场超快光学", "强场驱动", "时变密度泛函理论", "贝里相位", "量子几何", "阿秒科学"]
 source_raw: "2024-2407.09628-accelerating-electron-dynamics-simulations-through-machine-l.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -90,7 +90,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Accelerating Electron Dynamics Simulations through Machine Learned Time Propagators]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[强场超快]]

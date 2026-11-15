@@ -2,9 +2,9 @@
 title: "2022-2208_10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p"
 type: "papers"
 created: "2026-08-29T10:52:06Z"
-updated: "2026-11-11T12:54:07Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Wang", "交变磁体", "固体高次谐波", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
+related: ["交变磁体", "固体HHG", "固体高次谐波", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2022-2208.10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -133,8 +133,8 @@ proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Wang]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]

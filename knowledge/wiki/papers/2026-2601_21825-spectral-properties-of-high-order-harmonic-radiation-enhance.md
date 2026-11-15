@@ -2,9 +2,9 @@
 title: "Spectral properties of high-order harmonic radiation enhanced by XUV-driven electron-hole dynamics"
 type: "papers"
 created: "2026-11-10T11:31:13Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["高次谐波", "XUV-IR组合驱动", "电子-空穴动力学", "光谱诊断", "强场超快光学"]
-related: ["Han", "偶极相位", "强场超快", "强场超快光学", "时间相干性", "电子-空穴复合", "相对延迟", "相干控制", "高次谐波产生", "高次谐波截止区"]
+related: ["general-chiral-hhg-20261101", "偶极相位", "强场超快", "强场超快光学", "时间相干性", "电子-空穴复合", "相对延迟", "相干控制", "高次谐波产生", "高次谐波截止区"]
 source_raw: "2026-2601.21825-spectral-properties-of-high-order-harmonic-radiation-enhance.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -86,20 +86,6 @@ review_status: "pending"
 - arXiv：2601.21825
 - 蒸馏时间：2026-11-10T11:31:13Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Han]]
-- [[偶极相位]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[时间相干性]]
-- [[电子-空穴复合]]
-- [[相对延迟]]
-- [[相干控制]]
-- [[高次谐波产生]]
-- [[高次谐波截止区]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -116,3 +102,18 @@ review_status: "pending"
 **适用边界**：摘要级来源（仅标题+一段概述、无完整摘要/PDF）从简：理论/模拟/实验性质未明；「截止延展」与「信号增强」是不同可观测量、摘要未提供区分二者的定量结果；啁啾效应的因果归属需控制变量（峰值强度/脉冲长度/时空重叠可能同步变化）；偶极相位敏感提高机制解释门槛（峰形变化≠单一电子-空穴路径）；需排除测量链与宏观相干效应替代解释；对手性/偏振分辨研究须先建立延迟-强度-啁啾校准关系避免把双场相位变化误判为手性效应。
 **代表作**：arXiv:2601.21825，Spectral properties of high-order harmonic radiation enhanced by XUV-driven electron-hole dynamics（chiral-hhg/双场相干控制光谱诊断框架素材）
 *方法卡回补 2026-11-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-chiral-hhg-20261101]]
+- [[偶极相位]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[时间相干性]]
+- [[电子-空穴复合]]
+- [[相对延迟]]
+- [[相干控制]]
+- [[高次谐波产生]]
+- [[高次谐波截止区]]
+<!-- /linsai-wikilinks -->

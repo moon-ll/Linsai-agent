@@ -2,9 +2,9 @@
 title: "2025-2508_14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a"
 type: "papers"
 created: "2026-09-26T14:41:32Z"
-updated: "2026-10-31T11:46:06Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2508.14212", "Berry", "Berry 曲率", "FROG", "Ghimire", "Lewenstein", "Vampa", "Wang", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "固体高次谐波产生", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["2508.14212", "Berry 曲率", "FROG", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2508.14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,15 +115,11 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2508.14212]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[FROG]]
-- [[Ghimire]]
-- [[Lewenstein]]
-- [[Vampa]]
-- [[Wang]]
 - [[bright squeezed vacuum]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场驱动]]

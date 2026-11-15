@@ -2,9 +2,9 @@
 title: "Continuous-variable quantum state tomography review"
 type: "papers"
 created: "2026-11-07T11:49:51Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Lvovsky"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Lvovsky
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lvovsky]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

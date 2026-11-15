@@ -2,9 +2,9 @@
 title: "2026-2605_30584-symmetry-resolved-second-harmonic-generation-in-quantum-and"
 type: "papers"
 created: "2026-09-27T03:27:36Z"
-updated: "2026-10-25T19:03:38Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials", "general-mos2-20260905", "二次谐波产生", "光致相变", "固体高次谐波", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "量子几何张量", "非线性光学"]
+related: ["Symmetry-Resolved Second Harmonic Generation in Quantum and Functional Materials", "general-mos2-20260905", "二次谐波产生", "光致相变", "固体HHG", "固体高次谐波", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2026-2605.30584-symmetry-resolved-second-harmonic-generation-in-quantum-and.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -149,6 +149,7 @@ merged_from: ["wiki/papers/2605.30584.md"]
 - [[general-mos2-20260905]]
 - [[二次谐波产生]]
 - [[光致相变]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

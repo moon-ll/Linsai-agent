@@ -2,7 +2,7 @@
 title: "Chiral magnetic excitations and domain textures of g-wave altermagnets"
 type: "papers"
 created: "2026-10-02T04:54:35Z"
-updated: "2026-10-26T10:57:14Z"
+updated: "2026-11-12T01:48:07Z"
 tags: ["altermagnet", "g-wave", "chiral-magnon", "CrSb", "MnTe", "domain-wall", "ultrafast-magnetics"]
 related: ["CrSb", "altermagnet分类学", "交变磁体", "序参量超快读出", "强场 THz泵浦", "强场超快", "手性磁振子", "自旋劈裂"]
 source_raw: "2025-2504.05241-chiral-magnetic-excitations-and-domain-textures-of-g-wave-al.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 # Chiral magnetic excitations and domain textures of g-wave altermagnets

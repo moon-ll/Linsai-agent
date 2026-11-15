@@ -2,9 +2,9 @@
 title: "2024-2401_09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene"
 type: "papers"
 created: "2026-09-27T00:25:14Z"
-updated: "2026-10-31T11:41:44Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2024-2401_09884-magic-distances-in-twisted-bilayer-graphene", "2401.09884", "Berry", "Berry 曲率", "PLAN", "TDDFT", "光致相变", "含时密度泛函", "层间耦合", "强场超快", "强场驱动", "量子几何", "量子度规"]
+related: ["2024-2401_09884-magic-distances-in-twisted-bilayer-graphene", "2401.09884", "Berry 曲率", "PLAN", "TDDFT", "光致相变", "含时密度泛函", "层间耦合", "强场超快", "强场驱动", "量子几何", "量子度规"]
 source_raw: "2024-2401.09884-magic-distances-for-flat-bands-in-twisted-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -180,7 +180,6 @@ merged_from: ["wiki/papers/2024-2401_09884-magic-distances-in-twisted-bilayer-gr
 
 - [[2024-2401_09884-magic-distances-in-twisted-bilayer-graphene]]
 - [[2401.09884]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[PLAN]]
 - [[TDDFT]]

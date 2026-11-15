@@ -2,9 +2,9 @@
 title: "Coherent dynamics of individual excitons in a quantum dot embedded in a nanowire nanopost"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["topic/量子点", "topic/相干控制", "topic/激子物理"]
-related: ["2510.03052", "2607.09419", "Enhancement of femtosecond photon echo signals from an inhomogeneously broadened InAs quantum dot ensemble using chirped pulses", "Han", "Rabi振荡", "general-ssh-weyl-20260920", "量子光学"]
+related: ["2510.03052", "2607.09419", "Enhancement of femtosecond photon echo signals from an inhomogeneously broadened InAs quantum dot ensemble using chirped pulses", "Rabi振荡", "general-ssh-weyl-20260920", "量子光学"]
 source_raw: "2026-2607.09419-coherent-dynamics-of-individual-excitons-in-a-quantum-dot-em.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -121,7 +121,6 @@ merged_from: ["wiki/papers/2607.09419.md"]
 - [[2510.03052]]
 - [[2607.09419]]
 - [[Enhancement of femtosecond photon echo signals from an inhomogeneously broadened InAs quantum dot ensemble using chirped pulses]]
-- [[Han]]
 - [[Rabi振荡]]
 - [[general-ssh-weyl-20260920]]
 - [[量子光学]]

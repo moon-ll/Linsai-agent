@@ -2,9 +2,9 @@
 title: "g 波 vs Rashba 纹理的可区分对称性指纹"
 type: "concepts"
 created: "2026-11-07T10:57:50Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Haag"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,5 +19,5 @@ g 波四组节点面给出谐波偏振方位角周期结构上的离散符号翻
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Haag]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2020-2011_11079-low-frequency-and-moiré-floquet-engineering-a-review"
 type: "papers"
 created: "2026-08-29T10:12:36Z"
-updated: "2026-11-11T03:30:24Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 曲率", "arpes", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "arpes", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.11079-low-frequency-and-moiré-floquet-engineering-a-review.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -173,7 +173,6 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[光致反常霍尔效应]]

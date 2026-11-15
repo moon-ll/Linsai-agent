@@ -2,9 +2,9 @@
 title: "2026-PhysRevResearch_8_013067-generation-of-isolated-white-light-attosecond-pulses-in-soli"
 type: "papers"
 created: "2026-09-26T21:19:37Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Generation of isolated white-light attosecond pulses in solids", "Han", "general-mos2-20260905", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配"]
+related: ["Generation of isolated white-light attosecond pulses in solids", "general-mos2-20260905", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配"]
 source_raw: "2026-PhysRevResearch.8.013067-generation-of-isolated-white-light-attosecond-pulses-in-soli.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -81,8 +81,8 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[Generation of isolated white-light attosecond pulses in solids]]
-- [[Han]]
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

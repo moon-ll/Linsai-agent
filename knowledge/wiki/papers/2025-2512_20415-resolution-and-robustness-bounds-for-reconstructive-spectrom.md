@@ -2,9 +2,9 @@
 title: "重构型光谱仪的分辨率与鲁棒性界限"
 type: "papers"
 created: "2026-09-30T18:50:51Z"
-updated: "2026-10-31T11:47:34Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["papers", "重构型光谱仪", "Fisher信息", "超分辨", "RMT", "计算光谱学", "噪声分析"]
-related: ["FROG", "Fisher信息度量", "Gao", "压缩感知光谱重建", "强场超快", "计算光谱学", "超分辨光谱", "阿秒瞬态吸收", "随机矩阵理论"]
+related: ["FROG", "Fisher信息度量", "压缩感知光谱重建", "强场超快", "计算光谱学", "超分辨光谱", "阿秒瞬态吸收", "随机矩阵理论"]
 source_raw: "2025-2512.20415-resolution-and-robustness-bounds-for-reconstructive-spectrom.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -70,7 +70,6 @@ review_status: "pending"
 
 - [[FROG]]
 - [[Fisher信息度量]]
-- [[Gao]]
 - [[压缩感知光谱重建]]
 - [[强场超快]]
 - [[计算光谱学]]

@@ -2,9 +2,9 @@
 title: "Step-response measurement of quantum metric"
 type: "papers"
 created: "2026-11-07T11:49:52Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Queiroz", "Verma"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,6 +17,5 @@ Verma & Queiroz
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Queiroz]]
-- [[Verma]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

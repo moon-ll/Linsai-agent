@@ -2,9 +2,9 @@
 title: "Weyl 半金属中带内圆光电流效应：半经典与量子结果的系统性差异"
 type: "papers"
 created: "2026-10-14T05:01:16Z"
-updated: "2026-10-31T11:45:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["Weyl半金属", "CPGE", "Berry曲率偶极", "侧跃", "skew散射", "强场超快", "非线性光学", "拓扑半金属"]
-related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率光学响应", "Weyl semimetal", "光场 Weyl 节点探测", "强场超快", "强场超快光学", "强场驱动", "强场驱动拓扑态", "拓扑材料THz谱学", "非线性光学", "非线性光电流"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry曲率", "Berry曲率光学响应", "Weyl semimetal", "光场 Weyl 节点探测", "强场超快", "强场超快光学", "强场驱动", "强场驱动拓扑态", "拓扑材料THz谱学", "非线性光学", "非线性光电流"]
 source_raw: "2025-2507.13796-intraband-circular-photogalvanic-effect-in-weyl-semimetals.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,7 +80,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Berry曲率]]

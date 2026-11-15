@@ -2,9 +2,9 @@
 title: "SSH模型"
 type: "concepts"
 created: "2026-10-24T04:02:32Z"
-updated: "2026-10-31T11:38:26Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["1711.05783", "HHG in solids with and without topological edge states — Bauer & Hansen (2018)", "Haldane模型", "Han", "Luu", "TDSE", "Zak相位", "体边对应关系", "动力学Bloch振荡", "反常速度", "含时密度泛函", "含时薛定谔方程", "强场驱动", "拓扑不变量", "拓扑相变", "拓扑绝缘体", "拓扑边缘态", "紧束缚模型", "贝里相位", "贝里联络", "非线性光学", "高次谐波产生"]
+related: ["1711.05783", "HHG in solids with and without topological edge states — Bauer & Hansen (2018)", "Haldane模型", "TDSE", "Zak相位", "体边对应关系", "动力学Bloch振荡", "反常速度", "含时密度泛函", "含时薛定谔方程", "固体HHG", "强场驱动", "拓扑不变量", "拓扑相变", "拓扑绝缘体", "拓扑边缘态", "紧束缚模型", "贝里相位", "贝里联络", "非线性光学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,8 +53,6 @@ SSH模型（Su–Schrieffer–Heeger 模型）是 Su、Schrieffer、Heeger 三�
 - [[1711.05783]]
 - [[HHG in solids with and without topological edge states — Bauer & Hansen (2018)]]
 - [[Haldane模型]]
-- [[Han]]
-- [[Luu]]
 - [[TDSE]]
 - [[Zak相位]]
 - [[体边对应关系]]
@@ -62,6 +60,7 @@ SSH模型（Su–Schrieffer–Heeger 模型）是 Su、Schrieffer、Heeger 三�
 - [[反常速度]]
 - [[含时密度泛函]]
 - [[含时薛定谔方程]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[拓扑不变量]]
 - [[拓扑相变]]

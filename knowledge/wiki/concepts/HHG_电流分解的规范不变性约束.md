@@ -2,9 +2,9 @@
 title: "HHG 电流分解的规范不变性约束"
 type: "concepts"
 created: "2026-11-07T10:57:50Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Ernotte"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,5 +19,5 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ernotte]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "重水中强场增强电离的电子谱测量"
 type: "papers"
 created: "2026-09-28T04:54:52Z"
-updated: "2026-10-31T11:50:25Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场电离", "增强电离", "重水D2O", "电子动量谱", "阿秒科学", "强场非平衡态动力学", "D2O", "COLTRIMS", "亚周期动力学", "隧穿电离", "分子动力学", "few-cycle脉冲"]
-related: ["COLTRIMS", "COLTRIMS/动量成像", "Han", "Keldysh隧穿", "Keldysh隧穿模型", "亚周期电子动力学", "亚周期电子发射", "分子解离动力学", "强场电离", "强场超快", "强场超快光学", "强场隧穿电离", "电子-离子关联测量", "载波包络相位", "载波包络相位控制", "重水中强场增强电离的电子谱", "高次谐波产生"]
+related: ["COLTRIMS", "COLTRIMS/动量成像", "Keldysh隧穿", "Keldysh隧穿模型", "亚周期电子动力学", "亚周期电子发射", "分子解离动力学", "固体HHG", "强场电离", "强场超快", "强场超快光学", "强场隧穿电离", "电子-离子关联测量", "载波包络相位", "载波包络相位控制", "重水中强场增强电离的电子谱", "高次谐波产生"]
 source_raw: "2026-2605.27612-electron-spectra-from-strong-field-enhanced-ioniza.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -134,12 +134,12 @@ merged_from: ["wiki/papers/2026-260527612-electron-spectra-from-strong-field-enh
 
 - [[COLTRIMS]]
 - [[COLTRIMS/动量成像]]
-- [[Han]]
 - [[Keldysh隧穿]]
 - [[Keldysh隧穿模型]]
 - [[亚周期电子动力学]]
 - [[亚周期电子发射]]
 - [[分子解离动力学]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,9 +2,9 @@
 title: "2026-2604_12602-high-intensity-attosecond-beamline-for-xuv-pump-xu"
 type: "papers"
 created: "2026-08-29T17:12:43Z"
-updated: "2026-10-31T11:49:45Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Han", "TDSE", "VMI", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDSE", "VMI", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.12602-high-intensity-attosecond-beamline-for-xuv-pump-xu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,7 +153,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[TDSE]]
 - [[VMI]]
 - [[孤立阿秒脉冲]]

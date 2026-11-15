@@ -2,7 +2,7 @@
 title: "2026-2610.26715-proximity-transient-absorption-in-van-der-waals-heterostruct"
 type: "papers"
 created: "2026-11-01T22:02:00Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Transient-absorption", "proximity-effect", "proximity-induced-carrier-transfer", "pump-probe", "spectral-features", "state- hybridization", "transient-absorption", "ultrafast-carrier-dynamics", "van-der-Waals-heterostructure", "瞬态吸收光谱", "范德华异质结", "非线性光学"]
 source_raw: "2026-2610.26715-proximity-transient-absorption-in-van-der-waals-heterostruct.md"

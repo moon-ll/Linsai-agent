@@ -2,9 +2,9 @@
 title: "瞬态多体相HHG差异化策略"
 type: "concepts"
 created: "2026-10-31T10:54:26Z"
-updated: "2026-10-31T11:39:18Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["差异化策略", "瞬态多体相", "HHG", "竞争格局", "课题候选2"]
-related: ["2409.04216", "2410.01424", "2508.00296", "HHG探测", "Ikeda", "Mott相", "Silva", "TDDFT", "Tyulnev", "differentiation_strategy_2026-06-11", "dmft", "光致超导", "双色场调控", "多体参数反演", "电荷密度波"]
+related: ["2409.04216", "2410.01424", "2508.00296", "HHG探测", "Mott相", "TDDFT", "differentiation_strategy_2026-06-11", "dmft", "光致超导", "双色场调控", "多体参数反演", "电荷密度波"]
 source_raw: "differentiation_strategy_2026-06-11.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,11 +68,8 @@ review_status: "pending"
 - [[2410.01424]]
 - [[2508.00296]]
 - [[HHG探测]]
-- [[Ikeda]]
 - [[Mott相]]
-- [[Silva]]
 - [[TDDFT]]
-- [[Tyulnev]]
 - [[differentiation_strategy_2026-06-11]]
 - [[dmft]]
 - [[光致超导]]

@@ -2,9 +2,9 @@
 title: "2026-2604_03983-circular-dichroism-in-second-and-third-harmonic-ge"
 type: "papers"
 created: "2026-09-28T18:52:00Z"
-updated: "2026-10-31T11:49:36Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2604.03983", "Berry", "Berry 曲率", "Han", "PLAN", "circular-dichroism", "pump-probe", "quantum metric", "固体高次谐波", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "相干控制", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒科学", "非线性光学"]
+related: ["2604.03983", "Berry 曲率", "PLAN", "circular-dichroism", "pump-probe", "quantum metric", "固体HHG", "固体高次谐波", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "相干控制", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2604.03983-circular-dichroism-in-second-and-third-harmonic-ge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -364,18 +364,18 @@ THG 强度约比 SHG **小一个量级**（在当前参数下），但 CD 信号
 ## 关联概念
 
 - [[2604.03983]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[PLAN]]
 - [[circular-dichroism]]
 - [[pump-probe]]
 - [[quantum metric]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[圆二色性]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[相干控制]]
 - [[能谷极化]]
 - [[能谷电子学]]

@@ -2,9 +2,9 @@
 title: "自旋群（spin group）对称性分析"
 type: "methods"
 created: "2026-11-06T23:40:18Z"
-updated: "2026-11-07T04:57:59Z"
+updated: "2026-11-15T05:32:54Z"
 tags: ["方法学", "#type/method"]
-related: ["2507.09906", "自旋劈裂"]
+related: ["2507.09906", "奇宇称交变磁的自旋群判据（The odd-parity altermagnetism: A spin group study）", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -38,5 +38,6 @@ settled_count: 1
 ## 关联概念
 
 - [[2507.09906]]
+- [[奇宇称交变磁的自旋群判据（The odd-parity altermagnetism: A spin group study）]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

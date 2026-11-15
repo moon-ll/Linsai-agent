@@ -2,9 +2,9 @@
 title: "Magnetic order and magnetic anisotropy in two-dimensional ilmenenes"
 type: "papers"
 created: "2026-09-28T18:52:45Z"
-updated: "2026-10-31T11:41:29Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["2D磁体", "反铁磁半导体", "磁各向异性", "DFT计算", "ilmenene"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快光学", "强场超快自旋动力学", "强场驱动", "超快自旋动力学"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba效应", "general-berry-mnps3-rashba-20260816", "pump-probe", "强场超快", "强场超快光学", "强场超快自旋动力学", "强场驱动", "超快自旋动力学"]
 source_raw: "2023-PMC10187031-magnetic-order-and-magnetic-anisotropy-in-two-dimensional-il.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -73,7 +73,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]

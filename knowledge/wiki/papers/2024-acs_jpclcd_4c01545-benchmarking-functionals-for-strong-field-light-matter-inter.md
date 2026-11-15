@@ -2,9 +2,9 @@
 title: "泛函选择的陷阱：绝热TDDFT强场HHG基准测试的启示"
 type: "papers"
 created: "2026-09-29T10:51:49Z"
-updated: "2026-10-31T11:43:42Z"
+updated: "2026-11-14T11:34:36Z"
 tags: ["强场光学", "高次谐波产生", "TDDFT", "XC泛函", "基准测试", "计算方法"]
-related: ["HHG光谱计算", "PLAN", "TDDFT", "adiabatic TDDFT", "key-transient-quantum-phase-optical-20260726", "交换关联泛函选择", "光与物质相互作用", "强场电子动力学", "强场电离", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG光谱计算", "PLAN", "TDDFT", "adiabatic TDDFT", "key-transient-quantum-phase-optical-20260726", "交换关联泛函选择", "光与物质相互作用", "固体HHG", "强场电子动力学", "强场电离", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-acs.jpclcd.4c01545-benchmarking-functionals-for-strong-field-light-matter-inter.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -90,6 +90,7 @@ review_status: "pending"
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[交换关联泛函选择]]
 - [[光与物质相互作用]]
+- [[固体HHG]]
 - [[强场电子动力学]]
 - [[强场电离]]
 - [[阿秒瞬态吸收]]

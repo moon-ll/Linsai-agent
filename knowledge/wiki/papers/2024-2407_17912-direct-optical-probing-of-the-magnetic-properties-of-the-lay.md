@@ -2,9 +2,9 @@
 title: "CrPS4 磁性光学直接探测（Fąs et al., 2024）"
 type: "papers"
 created: "2026-09-30T04:57:21Z"
-updated: "2026-10-31T11:42:42Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["反铁磁", "CrPS4", "层状磁体", "光学探测", "A型序", "MnPS3-对比", "Berry-曲率", "deepxiv"]
-related: ["Berry", "Berry 曲率", "Berry 曲率 Rashba", "MnPS3", "general-berry-mnps3-rashba-20260816", "光学磁探测", "圆二色性", "层状反铁磁", "强场泵浦-探测", "强场超快", "强场超快光学", "强场超快泵浦-探测", "自旋劈裂"]
+related: ["Berry 曲率", "Berry 曲率 Rashba", "MnPS3", "general-berry-mnps3-rashba-20260816", "光学磁探测", "圆二色性", "层状反铁磁", "强场泵浦-探测", "强场超快", "强场超快光学", "强场超快泵浦-探测", "自旋劈裂"]
 source_raw: "2024-2407.17912-direct-optical-probing-of-the-magnetic-properties-of-the-lay.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -74,7 +74,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry 曲率 Rashba]]
 - [[MnPS3]]

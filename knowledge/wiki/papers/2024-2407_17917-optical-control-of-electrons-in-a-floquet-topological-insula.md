@@ -2,9 +2,9 @@
 title: "论文精读：Optical control of electrons in a Floquet topological insulator"
 type: "papers"
 created: "2026-08-16T14:42:33Z"
-updated: "2026-10-31T11:42:42Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["Floquet工程", "拓扑绝缘体", "trARPES", "强场超快", "相干控制", "光修饰能带"]
-related: ["2407.17917", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率与拓扑荷", "Floquet-Bloch能带", "Heide", "Hommelhoff组", "Lange", "Optical control of electrons in a Floquet topological insulator", "TDDFT", "arpes", "key-transient-quantum-phase-optical-20260726", "光致反常霍尔效应", "反常霍尔效应", "含时密度泛函", "圆二色性", "强场驱动", "扭转电子学", "拓扑绝缘体", "拓扑表面态", "相干布居控制", "相干控制", "瞬态量子相光学操控", "谷极化"]
+related: ["2407.17917", "Berry 曲率", "Berry曲率", "Berry曲率与拓扑荷", "Floquet-Bloch能带", "Hommelhoff组", "Optical control of electrons in a Floquet topological insulator", "TDDFT", "arpes", "key-transient-quantum-phase-optical-20260726", "光致反常霍尔效应", "反常霍尔效应", "含时密度泛函", "圆二色性", "强场驱动", "扭转电子学", "拓扑绝缘体", "拓扑表面态", "相干布居控制", "相干控制", "瞬态量子相光学操控", "谷极化"]
 source_raw: "2024-2407.17917-optical-control-of-electrons-in-a-floquet-topological-insula.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -106,14 +106,11 @@ FTI 是十年前在理论上被预言可在周期扰动下产生反常霍尔物�
 ## 关联概念
 
 - [[2407.17917]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率与拓扑荷]]
 - [[Floquet-Bloch能带]]
-- [[Heide]]
 - [[Hommelhoff组]]
-- [[Lange]]
 - [[Optical control of electrons in a Floquet topological insulator]]
 - [[TDDFT]]
 - [[arpes]]

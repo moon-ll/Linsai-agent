@@ -2,9 +2,9 @@
 title: "2023-2312_14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m"
 type: "papers"
 created: "2026-09-27T03:11:59Z"
-updated: "2026-10-31T11:41:28Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["12-16 族半导体", "Evaluating the accuracy of attosecond streaking time-delay measurements", "Wang", "general-attosecond-streaking-20260822", "层间耦合", "强场超快", "强场驱动", "阿秒条纹相机"]
+related: ["12-16 族半导体", "Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "层间耦合", "强场超快", "强场驱动", "阿秒条纹相机"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -181,7 +181,6 @@ BSCCO 超导层状晶体中的耦合约瑟夫森结堆垛可产生 THz 频段电
 
 - [[12-16 族半导体]]
 - [[Evaluating the accuracy of attosecond streaking time-delay measurements]]
-- [[Wang]]
 - [[general-attosecond-streaking-20260822]]
 - [[层间耦合]]
 - [[强场超快]]

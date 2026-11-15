@@ -2,9 +2,9 @@
 title: "2025-2505.09187-wavefunction-free-approach-for-predicting-nonlinear-response"
 type: "papers"
 created: "2026-11-02T00:02:56Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "Weyl semimetal", "Weyl半金属", "强场超快", "非线性光学", "非线性光学响应"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率偶极", "Weyl semimetal", "Weyl半金属", "强场超快", "非线性光学", "非线性光学响应"]
 source_raw: "2025-2505.09187-wavefunction-free-approach-for-predicting-nonlinear-response.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -68,7 +68,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率偶极]]

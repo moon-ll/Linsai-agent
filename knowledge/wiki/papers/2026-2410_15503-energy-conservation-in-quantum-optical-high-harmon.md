@@ -2,9 +2,9 @@
 title: "2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon"
 type: "papers"
 created: "2026-08-29T17:50:50Z"
-updated: "2026-10-31T11:48:11Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2410.15503", "Berry", "Corkum", "Gorlach", "Lewenstein", "Lewenstein模型", "Rasputnyi", "Stammer", "强场驱动", "量子几何", "量子度规"]
+related: ["2410.15503", "Lewenstein模型", "固体HHG", "强场驱动", "量子几何", "量子度规"]
 source_raw: "2026-2410.15503-energy-conservation-in-quantum-optical-high-harmon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -161,13 +161,8 @@ bsv-driven-hhg-quantum 课题的理论支柱之一. (1) 课题核心是'量子�
 ## 关联概念
 
 - [[2410.15503]]
-- [[Berry]]
-- [[Corkum]]
-- [[Gorlach]]
-- [[Lewenstein]]
 - [[Lewenstein模型]]
-- [[Rasputnyi]]
-- [[Stammer]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[量子度规]]

@@ -2,9 +2,9 @@
 title: "Fundamental scaling laws of water window X-rays from free electron-driven van der Waals structures"
 type: "papers"
 created: "2026-10-10T10:51:01Z"
-updated: "2026-10-31T11:42:52Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["水窗X射线", "范德华材料", "自由电子驱动", "HHG互补", "阿秒科学"]
-related: ["general-attosecond-streaking-20260822", "强场电离", "强场超快", "强场超快光学", "阿秒科学"]
+related: ["general-attosecond-streaking-20260822", "固体HHG", "强场电离", "强场超快", "强场超快光学", "阿秒科学"]
 source_raw: "2024-2408.08509-fundamental-scaling-laws-of-water-window-x-rays-from-free-el.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -78,6 +78,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[general-attosecond-streaking-20260822]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]

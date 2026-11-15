@@ -2,9 +2,9 @@
 title: "Houston 基/加速布洛赫态图像"
 type: "methods"
 created: "2026-10-31T06:43:55Z"
-updated: "2026-10-31T11:38:02Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["2511.13114", "Berry", "Berry 曲率", "TDDFT", "反常速度", "量子几何"]
+related: ["2511.13114", "Berry 曲率", "TDDFT", "arXivID", "反常速度", "量子几何"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.6
@@ -59,9 +59,9 @@ Houston 基（加速布洛赫态）图像将固体强场动力学刻画为沿 k(
 ## 关联概念
 
 - [[2511.13114]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
+- [[arXivID]]
 - [[反常速度]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

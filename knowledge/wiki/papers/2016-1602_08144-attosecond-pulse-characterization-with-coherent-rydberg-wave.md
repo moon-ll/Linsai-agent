@@ -2,9 +2,9 @@
 title: "2016-1602_08144-attosecond-pulse-characterization-with-coherent-rydberg-wave"
 type: "papers"
 created: "2026-08-29T16:13:13Z"
-updated: "2026-10-31T11:40:03Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["1602.08144", "FROG", "Han", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场电离", "强场驱动", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1602.08144", "FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场电离", "强场驱动", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1602.08144-attosecond-pulse-characterization-with-coherent-rydberg-wave.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -196,7 +196,6 @@ merged_from: ["wiki/papers/1602.08144.md"]
 
 - [[1602.08144]]
 - [[FROG]]
-- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[孤立阿秒脉冲]]
 - [[强场电离]]

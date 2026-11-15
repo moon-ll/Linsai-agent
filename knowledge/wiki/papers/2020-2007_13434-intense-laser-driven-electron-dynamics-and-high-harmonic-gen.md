@@ -2,9 +2,9 @@
 title: "Intense-laser driven electron dynamics and high-harmonic generation in solids including topological effects"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["topic/固体高次谐波", "topic/拓扑物理", "topic/理论方法"]
-related: ["2007.13434", "2211.06244", "SSH模型", "三步模型", "固体高次谐波", "强场驱动"]
+related: ["2007.13434", "2211.06244", "SSH模型", "三步模型", "固体HHG", "固体高次谐波", "强场驱动"]
 source_raw: "2020-2007.13434-intense-laser-driven-electron-dynamics-and-high-harmonic-gen.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -69,6 +69,7 @@ digest_level: "abstract"
 - [[2211.06244]]
 - [[SSH模型]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场驱动]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t"
 type: "papers"
 created: "2026-09-26T10:56:01Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Berry曲率", "强场超快", "强场超快光学", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "强场超快", "强场超快光学", "高次谐波产生"]
 source_raw: "2026-ae6162-accurate-two-band-tight-binding-hamiltonians-for-hexagonal-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,7 +82,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[强场超快]]

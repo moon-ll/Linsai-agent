@@ -2,15 +2,17 @@
 title: "Electron-phonon-dominated charge-density-wave fluctuations in TiSe2 accessed by ultrafast nonequilibrium dynamics"
 type: "papers"
 created: "2026-11-09T04:56:14Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-11-15T05:32:54Z"
 tags: ["电荷密度波", "电子-声子相互作用", "超快非平衡动力学", "极紫外动量显微术"]
-related: ["2507.12430", "TiSe2", "序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相干振幅模式"]
+related: ["2507.12430", "TDDFT", "TiSe2", "arpes", "序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相干声子", "相干振幅模式", "非线性光学"]
 source_raw: "2025-2507.12430-electron-phonon-dominated-charge-density-wave-fluctuations-i.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+updated_at: "2026-11-15T01:14:45Z"
+merged_from: ["wiki/papers/2507.12430.md"]
 ---
 
 # Electron-phonon-dominated charge-density-wave fluctuations in TiSe2 accessed by ultrafast nonequilibrium dynamics
@@ -112,15 +114,85 @@ EUV 动量显微术是论文方法上的主要标识。相较于仅测量总体�
 **代表作**：S. Fragkos et al., Electron-phonon-dominated charge-density-wave fluctuations in TiSe2 accessed by ultrafast nonequilibrium dynamics, arXiv:2507.12430 (2025)
 *方法卡回补 2026-11-09*
 
+
+## 合并自「2507.12430」
+
+## 深度解析
+
+（来自简报深度分析）
+
+## 阅读笔记
+
+### general-order-parameter-ultrafast-readout-20260727
+
+深度阅读完成。笔记已存至 /Users/ll/notes/arxiv_2507.12430_notes.md，以下为全文结构化笔记（信息源：arXiv abs 页 + v3 全文 HTML + PDF 发表版，关键数值均经原文核实）。
+
+—————————————————————————————
+
+论文：Electron-phonon-dominated charge-density-wave fluctuations in TiSe₂ accessed by ultrafast nonequilibrium dynamics
+作者：S. Fragkos, H. Orio 等 19 人（CELIA Bordeaux / Würzburg / Zagreb / 西波希米亚大学等）
+版本：v3（2026-01-16）；已发表 Communications Physics (2026), DOI 10.1038/s42005-026-02521-x
+来源：[arXiv:2507.12430](https://arxiv.org/abs/2507.12430) | [HTML v3](https://arxiv.org/html/2507.12430v3) | [发表版 DOI](https://doi.org/10.1038/s42005-026-02521-x)
+
+## 研究问题（Research Question）
+
+核心问题：1T-TiSe₂ 在 T_CDW = 200 K 以上（尤其室温 295 K）持续存在的 CDW 涨落究竟由什么形成——激子（电子-空穴）关联，还是电声耦合？中心论点是通过超快非平衡动力学直接测量，证明室温 CDW 涨落由电声相互作用主导，而非学界长期认为的激子关联。这同时为低温 CDW 相的杂化机制中电声份额占优提供强证据。方法论目标是首次在能量-动量空间直接映射 CDW 涨落的光致熔化-恢复动力学——此前所有报道（静态 ARPES、X 射线漫散射、光学泵浦探测）都只测过平衡态特征或纯光学响应。
+
+## 研究背景（Background）
+
+1T-TiSe₂ 自 1976 年发现 2×2×2 CDW 相以来，驱动机制一直存在激子绝缘体图像（Jérome/Kohn 1967、Di Salvo 1976、Kidd 2002、Cercellier 2007、Kogar 2017 直接观测激子）与能带型 Jahn-Teller/电声图像（Hughes 1977、Rossnagel 2002、Weber 2011）之争；系列超快研究（Porer 2014、Monney 2016、Karam 2018、Hedayat 2019、Lian 2020、Otto 2021、Cheng 2022、Heinrich 2023）逐渐收敛到杂化机制（van Wezel 2010），近期低能电子漫散射（Kurtz 2024）估算低温相中激子：电声 ≈ 30:70。T_CDW 以上普遍观测到短程 CDW 涨落（X 射线漫散射 Woo 1976/Holt 2001/Guo 2025、静态 ARPES 背折带、室温 UED Otto 2021、室温相干声子 Mizukoshi 2023），但微观起源证据直接冲突：Monney 2016 tr-ARPES 看到 <100 fs 熔化并以此主张激子驱动，TDDFT（Lian 2019）却表明激子序在 T_CDW 以上即被猝灭——涨落相成为悬案。研究动机：CDW 涨落与非常规超导（Morosan 2006、Joe 2014、Hinlopen 2024）及光致隐藏相（Duan 2023、Huber 2024）相关联，且与铜氧化物赝能隙、kagome 金属中有序相前的涨落构成类比。
+
+## 研究方法（Methods）
+
+实验为 CELIA（波尔多）飞秒时间分辨 XUV 动量显微镜（tr-ARPES）：Yb 光纤激光 1030 nm/135 fs/166 kHz，倍频 515 nm 驱动 Ar 气高次谐波，SiC/Mg 多层镜 + 200 nm Sn 滤片选取 9 次谐波 21.6 eV 作探测；IR 泵浦 1.2 eV、s 偏振、0.95 mJ/cm²；飞行时间动量显微镜一次采集全布里渊区（覆盖 E_F 以上 1.2 eV 未占据态），样品 295 K，交叉相关 171 fs，延迟 −0.5~3 ps，得 4D 数据集 I(E, kx, ky, Δt)。关键技巧有三：XUV 线偏振连续旋转并对所有偏振态求和以消除光发射矩阵元效应；激光辅助光发射（LAPE）标定时间零点；背折带 ROI 选在无正常相信号重叠区域实现“无背景”追踪，电子温度由 Fermi-Dirac 拟合提取。理论为 DFT/DFPT（Quantum Espresso，PBE，ONCV 赝势，20 Å 真空 2D slab，a=3.537 Å）+ EPW Wannier 插值（Ti 3d + Se 4p 共 11 投影）计算动力学 Fan-Migdal 电声自能——不含任何电子-空穴耦合项；电子温度 100–1600 K 扫描定位 M 点声学软模失稳（T_c^DFPT = 1105 K）。补充室温 STM（缺陷密度 ~0.35±0.1%）排查静态 CDW 调制——未观察到，确认涨落是纯动力学现象。
+
+## 主要发现与核心结论（Main Results）
+
+室温背折带存活且只被部分熔化：M(L) 点 Se 4p 背折带在 295 K 清晰可辨，且在 0.95 mJ/cm² 高通量下（远超 CDW 相区破坏激子关联的临界通量 ~0.04 mJ/cm²）仍不消失——涨落相远比激子图像预期的鲁棒。时间学否定纯激子机制：熔化受分辨率限制（~170 fs），恢复 τ ≈ 700 fs；背折带强度极小值相对电子温度峰值偏移约 140 fs（100–200 fs），与 Ti 3d 激发态布居同步，而激子猝灭理应跟随电子温度极大值且是最快信号；该偏移恰为振幅模半周期，指向相干（声子驱动）抑制主导。首次在 T_CDW 以上观测相干 CDW 振幅模：恢复被 ~3.5 THz 的 A1g 振幅模周期调制，寿命异常长、衬度低（短程涨落畴+正常畴共存所致）。无激子项的理论复现全部实验特征：仅动力学电声散射（软 M 点声学声子 ↔ Se 4p/Ti 3d 强耦合）同时给出背折谱权重、Γ 点“花状”等能面、M 口袋散射热点三特征，在 T* ≈ 1600 K 消失；光激发使 M 声子硬化、屏蔽电声相互作用从而猝灭涨落——与 Otto 2021 室温 UED 的 130 fs 猝灭/700 fs 恢复及声子硬化归因定量吻合。声子谱函数在涨落区出现负频率谱权重（原子运动在正常态与 CDW 态间涨落）；静态能隙消失但动力学赝能隙持续存在，同时解释振幅模长寿命。结论：室温涨落相由电声耦合主导，激子至多是高阶修正。
+
+## 潜在研究方向（Future Directions）
+
+局限：时间分辨率 171 fs 无法分辨 <100 fs 的本征熔化时间；仅单一通量 0.95 mJ/cm²，缺系统的 fluence/温度依赖标度；理论用电子温度平衡态代理光激发、2D slab 近似、无非谐修正（T_c 高估 5 倍：1105 K vs 200 K），激子排除是唯象论证而非第一性计算。未解问题：涨落畴实空间关联长度未被直接测量（STM 未见静态调制暗示纯动力学涨落）；电子-空穴耦合作为“高阶修正”的定量份额在涨落区仍未知；非平衡电声自能（非平衡格林函数或 TDDFT+电声）的微观描述尚缺。延伸方向：连接 Cu 插层/压致超导与 CDW 涨落的关系；推广到 TiSe₂ 光致隐藏相（Duan 2023、Huber 2024）的微观理解；将“动力学电声赝能隙”框架移植到其他 TMD（2H-NbSe₂/TaSe₂）、铜氧化物赝能隙与 kagome 金属涨落；为 CDW 手性、可调非线性光学响应等应用提供机制基础。
+
+—————————————————————————————
+
+关键数据速查：T_CDW=200 K（实验 295 K）｜泵浦 1.2 eV/135 fs/0.95 mJ/cm²｜探测 21.6 eV XUV（交叉相关 171 fs）｜熔化 ~170 fs、恢复 ~700 fs｜振幅模 3.5 THz A1g｜抑制偏移 ~140 fs｜理论 T_c=1105 K、T*≈1600 K
+
+备注：该文与你 order-parameter-ultrafast-readout 课题直接相关（XUV 动量显微镜读出 CDW 序参量涨落），此前 R1 轮已收录摘要级信息，本次为全文深读升级；记忆条目已同步更新。
+
+
+## 研究方法（方法卡）
+<!-- methods-backfill:v1 -->
+**方法**：XUV 动量显微镜 4D 映射 TiSe₂ 室温 CDW 涨落熔化-恢复动力学 + DFPT/EPW 电声自能理论（无激子项复现）
+
+**原理**：21.6 eV XUV 飞秒动量显微镜一次采集全布里渊区 4D 数据集 I(E,kx,ky,Δt)：室温背折带在远超激子破坏临界通量下仅部分熔化、恢复 ~700 fs；背折带强度极小相对电子温度峰偏移 ~140 fs（恰为振幅模半周期，指向相干声子驱动抑制）；首次在 T_CDW 以上观测相干 CDW 振幅模；XUV 偏振连续旋转求和消除矩阵元效应 + 无背景 ROI 追踪；仅含动力学电声自能（Fan-Migdal，EPW Wannier 插值、不含电子-空穴耦合项）的理论复现全部实验特征——室温涨落由电声耦合主导，激子至多高阶修正。
+
+**参数表**：
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 实验参数 | 泵浦 1.2 eV/135 fs/0.95 mJ/cm²；探测 21.6 eV（9 次谐波）；交叉相关 171 fs；样品 295 K | 研究方法 |
+| 动力学时标 | 熔化 ~170 fs（分辨率限制）、恢复 τ ≈ 700 fs；抑制偏移 ~140 fs（振幅模半周期） | 主要发现与核心结论 |
+| 相干振幅模 | ~3.5 THz A1g（寿命异常长、衬度低：涨落畴+正常畴共存） | 主要发现与核心结论 |
+| 理论标定 | DFPT T_c = 1105 K（高估 5 倍 vs 实验 200 K）；失稳消失于 T* ≈ 1600 K；STM 缺陷密度 ~0.35±0.1% 无静态调制 | 研究方法/主要发现与核心结论 |
+
+**适用边界**：171 fs 分辨无法分辨 <100 fs 本征熔化时间；仅单一通量缺 fluence/温度标度；理论以电子温度平衡态代理光激发 + 2D slab 近似 + 无非谐修正（T_c 高估 5 倍），激子排除为唯象论证而非第一性计算；涨落畴实空间关联长度未直接测量；电子-空穴耦合定量份额未知。
+**代表作**：Fragkos et al., Electron-phonon-dominated charge-density-wave fluctuations in TiSe₂ accessed by ultrafast nonequilibrium dynamics, Commun. Phys. (2026), arXiv:2507.12430
+*方法卡回补 2026-11-02*
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2507.12430]]
+- [[TDDFT]]
 - [[TiSe2]]
+- [[arpes]]
 - [[序参量超快读出]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[电荷密度波]]
+- [[相干声子]]
 - [[相干振幅模式]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

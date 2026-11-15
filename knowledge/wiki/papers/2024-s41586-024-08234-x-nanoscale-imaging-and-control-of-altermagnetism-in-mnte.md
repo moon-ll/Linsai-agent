@@ -2,9 +2,9 @@
 title: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte"
 type: "papers"
 created: "2026-09-25T21:02:32Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["general-new-idea-20260822", "Šmejkal", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反铁磁自旋电子学", "固体高次谐波", "强场超快", "强场超快光学", "时间反演对称性破缺", "自旋劈裂", "超快磁光", "超快自旋动力学"]
+related: ["general-new-idea-20260822", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反铁磁自旋电子学", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "时间反演对称性破缺", "自旋劈裂", "超快磁光", "超快自旋动力学"]
 source_raw: "2024-s41586-024-08234-x-nanoscale-imaging-and-control-of-altermagnetism-in-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,10 +82,10 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-new-idea-20260822]]
-- [[Šmejkal]]
 - [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
 - [[反铁磁自旋电子学]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

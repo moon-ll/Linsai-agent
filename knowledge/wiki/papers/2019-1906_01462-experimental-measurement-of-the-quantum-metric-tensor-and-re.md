@@ -2,9 +2,9 @@
 title: "QMT的首次直接测量：超导比特实验与Euler拓扑相变"
 type: "papers"
 created: "2026-10-11T18:52:04Z"
-updated: "2026-11-09T00:25:56Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["量子度量张量", "拓扑相变", "超导量子比特", "周期驱动", "sudden quench"]
-related: ["Berry", "Berry曲率", "Euler示性数", "Floquet工程", "Floquet边带", "quantum metric", "强场光学", "强场超快", "强场超快光学", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry曲率", "Euler示性数", "Floquet工程", "Floquet边带", "quantum metric", "强场光学", "强场超快", "强场超快光学", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1906.01462-experimental-measurement-of-the-quantum-metric-tensor-and-re.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -76,7 +76,6 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry曲率]]
 - [[Euler示性数]]
 - [[Floquet工程]]

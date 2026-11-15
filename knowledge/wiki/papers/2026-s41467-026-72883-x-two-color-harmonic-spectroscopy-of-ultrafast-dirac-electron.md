@@ -2,9 +2,9 @@
 title: "双色谐波谱学探测超快狄拉克电子动力学"
 type: "papers"
 created: "2026-09-29T10:56:33Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["双色HHG", "高次谐波", "狄拉克电子", "石墨烯", "强场超快光学", "非平衡动力学", "载流子饱和"]
-related: ["Berry", "Berry 曲率", "Dirac cone bandstructure", "high-harmonic spectroscopy in solids", "non-perturbative strong-field dynamics", "pump-probe", "two-color HHG spectroscopy", "三步模型", "强关联体系", "强场超快", "强场超快光学", "拓扑表面态", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Dirac cone bandstructure", "high-harmonic spectroscopy in solids", "non-perturbative strong-field dynamics", "pump-probe", "two-color HHG spectroscopy", "三步模型", "强关联体系", "强场超快", "强场超快光学", "拓扑表面态", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41467-026-72883-x-two-color-harmonic-spectroscopy-of-ultrafast-dirac-electron.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -80,7 +80,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Dirac cone bandstructure]]
 - [[high-harmonic spectroscopy in solids]]

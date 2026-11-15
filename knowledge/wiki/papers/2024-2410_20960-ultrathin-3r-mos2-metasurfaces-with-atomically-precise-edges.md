@@ -2,9 +2,9 @@
 title: "2024-2410_20960-ultrathin-3r-mos2-metasurfaces-with-atomically-precise-edges"
 type: "papers"
 created: "2026-09-27T03:10:19Z"
-updated: "2026-10-25T18:59:05Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Ultrathin 3R-MoS2 metasurfaces with atomically precise edges for efficient nonlinear nanophotonics", "general-mos2-20260905", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒脉冲合成", "高次谐波产生"]
+related: ["Ultrathin 3R-MoS2 metasurfaces with atomically precise edges for efficient nonlinear nanophotonics", "general-mos2-20260905", "固体HHG", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒脉冲合成", "高次谐波产生"]
 source_raw: "2024-2410.20960-ultrathin-3r-mos2-metasurfaces-with-atomically-precise-edges.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,6 +167,7 @@ merged_from: ["wiki/papers/2410.20960.md"]
 
 - [[Ultrathin 3R-MoS2 metasurfaces with atomically precise edges for efficient nonlinear nanophotonics]]
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

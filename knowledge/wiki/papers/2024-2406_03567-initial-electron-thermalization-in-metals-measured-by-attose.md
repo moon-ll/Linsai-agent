@@ -2,9 +2,9 @@
 title: "2024-2406_03567-initial-electron-thermalization-in-metals-measured-by-attose"
 type: "papers"
 created: "2026-08-29T03:06:56Z"
-updated: "2026-10-31T11:42:25Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2406.03567", "Han", "PLAN", "TDDFT", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "瞬态吸收光谱", "莫尔超晶格", "阿秒瞬态吸收", "阿秒科学"]
+related: ["2406.03567", "PLAN", "TDDFT", "general-moire-strong-field-probe-20260726", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "瞬态吸收光谱", "莫尔超晶格", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2024-2406.03567-initial-electron-thermalization-in-metals-measured-by-attose.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,7 +206,6 @@ Trend: τ_Mg > τ_Pt > τ_Fe > τ_Co，测量值与计算值量级一致，趋�
 ## 关联概念
 
 - [[2406.03567]]
-- [[Han]]
 - [[PLAN]]
 - [[TDDFT]]
 - [[general-moire-strong-field-probe-20260726]]

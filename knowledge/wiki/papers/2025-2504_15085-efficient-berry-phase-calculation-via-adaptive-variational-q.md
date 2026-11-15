@@ -2,9 +2,9 @@
 title: "Efficient Berry phase calculation via adaptive variational quantum computing approach"
 type: "papers"
 created: "2026-09-11T04:52:12Z"
-updated: "2026-10-31T11:45:00Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["deepxiv-论文库", "Berry相位", "变分量子计算", "多体系统", "Fermi-Hubbard模型"]
-related: ["Berry", "Berry相位", "Han", "key-transient-quantum-phase-optical-20260726", "变分量子本征求解器", "多体拓扑", "强场超快", "强场驱动", "相干控制", "瞬态量子相位", "瞬态量子相位光学"]
+related: ["Berry相位", "key-transient-quantum-phase-optical-20260726", "变分量子本征求解器", "多体拓扑", "强场超快", "强场驱动", "相干控制", "瞬态量子相位", "瞬态量子相位光学"]
 source_raw: "2025-2504.15085-efficient-berry-phase-calculation-via-adaptive-variational-q.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -69,9 +69,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry相位]]
-- [[Han]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[变分量子本征求解器]]
 - [[多体拓扑]]

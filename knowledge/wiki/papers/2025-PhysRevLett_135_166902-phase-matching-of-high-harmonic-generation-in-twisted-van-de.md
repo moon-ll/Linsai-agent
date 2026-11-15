@@ -2,9 +2,9 @@
 title: "Twisted hBN中HHG相位匹配实现5次谐波转换效率新高"
 type: "papers"
 created: "2026-09-28T04:55:13Z"
-updated: "2026-10-25T19:01:56Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["高次谐波", "相位匹配", "扭转范德华晶体", "hBN", "moiré", "强场超快"]
-related: ["moiré强场探测", "固体HHG相位匹配", "强场超快", "强场驱动", "扭转电子学", "扭转电子学与强场耦合", "相位匹配"]
+related: ["moiré强场探测", "固体HHG", "固体HHG相位匹配", "强场超快", "强场驱动", "扭转电子学", "扭转电子学与强场耦合", "相位匹配"]
 source_raw: "2025-PhysRevLett.135.166902-phase-matching-of-high-harmonic-generation-in-twisted-van-de.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -57,6 +57,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[moiré强场探测]]
+- [[固体HHG]]
 - [[固体HHG相位匹配]]
 - [[强场超快]]
 - [[强场驱动]]

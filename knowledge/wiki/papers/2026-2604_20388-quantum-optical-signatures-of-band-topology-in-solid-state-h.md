@@ -2,9 +2,9 @@
 title: "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics — 论文精读笔记"
 type: "papers"
 created: "2026-08-15T22:22:16Z"
-updated: "2026-10-31T11:49:54Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["固体HHG", "能带拓扑", "量子光学", "高次谐波", "贝里曲率", "非经典光"]
-related: ["2604.07543", "2604.20388", "Berry", "Berry 曲率", "Berry曲率", "Floquet工程", "Lewenstein", "Mott绝缘体", "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "SSH模型", "Stammer", "TDDFT", "arpes", "key-transient-quantum-phase-optical-20260726", "三步模型", "光子关联测量", "半导体布洛赫方程", "协方差矩阵", "压缩态", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相位匹配", "瞬态量子相位", "能谷电子学", "贝里曲率与陈数", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
+related: ["2604.07543", "2604.20388", "Berry 曲率", "Berry曲率", "Floquet工程", "Mott绝缘体", "Quantum Optical Signatures of Band Topology in Solid-State High Harmonics", "SSH模型", "TDDFT", "arpes", "key-transient-quantum-phase-optical-20260726", "三步模型", "光子关联测量", "半导体布洛赫方程", "协方差矩阵", "压缩态", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑绝缘体", "相位匹配", "瞬态量子相位", "能谷电子学", "贝里曲率与陈数", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生(HHG)"]
 source_raw: "2026-2604.20388-quantum-optical-signatures-of-band-topology-in-solid-state-h.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -125,15 +125,12 @@ Gap：标准HHG理论（Lewenstein型半解析理论、ab initio计算）将物�
 
 - [[2604.07543]]
 - [[2604.20388]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Floquet工程]]
-- [[Lewenstein]]
 - [[Mott绝缘体]]
 - [[Quantum Optical Signatures of Band Topology in Solid-State High Harmonics]]
 - [[SSH模型]]
-- [[Stammer]]
 - [[TDDFT]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
@@ -142,9 +139,11 @@ Gap：标准HHG理论（Lewenstein型半解析理论、ab initio计算）将物�
 - [[半导体布洛赫方程]]
 - [[协方差矩阵]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]
 - [[瞬态量子相位]]

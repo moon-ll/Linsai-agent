@@ -2,9 +2,9 @@
 title: "2023-2309_02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho"
 type: "papers"
 created: "2026-09-27T02:52:01Z"
-updated: "2026-10-31T11:41:20Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2309.02303", "Berry", "Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy", "general-mos2-20260905", "二次谐波产生", "交变磁体", "强场超快", "强场驱动", "相干控制", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["2309.02303", "Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy", "general-mos2-20260905", "二次谐波产生", "交变磁体", "固体HHG", "强场超快", "强场驱动", "相干控制", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2023-2309.02303-probing-dark-excitons-in-monolayer-mos2-by-nonlinear-two-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -187,11 +187,11 @@ merged_from: ["wiki/papers/2309.02303.md"]
 ## 关联概念
 
 - [[2309.02303]]
-- [[Berry]]
 - [[Probing Dark Excitons in Monolayer MoS2 by NonLinear Two-Photon Spectroscopy]]
 - [[general-mos2-20260905]]
 - [[二次谐波产生]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相干控制]]

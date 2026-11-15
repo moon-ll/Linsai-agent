@@ -2,9 +2,9 @@
 title: "MoS2同质双层中静态电场反常增强激子SHG/THG：Meier组半导体Bloch方程研究"
 type: "papers"
 created: "2026-10-07T10:53:55Z"
-updated: "2026-10-31T11:47:01Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["强场超快", "二次谐波", "三次谐波", "激子动力学", "半导体Bloch方程", "MoS2", "扭转双层", "外场调控", "deepxiv"]
-related: ["2511.05112", "Berry", "Han", "PLAN", "excitonic nonlinearity", "moiré强场探针", "semiconductor Bloch equations", "static-field tuning of HHG/SHG", "transition metal dichalcogenide bilayers", "半导体Bloch方程", "强场超快", "非线性光学"]
+related: ["2511.05112", "PLAN", "excitonic nonlinearity", "moiré强场探针", "semiconductor Bloch equations", "static-field tuning of HHG/SHG", "transition metal dichalcogenide bilayers", "半导体Bloch方程", "强场超快", "非线性光学"]
 source_raw: "2025-2511.05112-unexpected-increase-of-intensity-dependent-excitonic-second.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -111,8 +111,6 @@ The findings are limited to a specific inversion-symmetric homobilayer and1s K-e
 ## 关联概念
 
 - [[2511.05112]]
-- [[Berry]]
-- [[Han]]
 - [[PLAN]]
 - [[excitonic nonlinearity]]
 - [[moiré强场探针]]

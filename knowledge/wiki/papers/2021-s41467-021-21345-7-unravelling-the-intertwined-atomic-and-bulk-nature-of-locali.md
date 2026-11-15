@@ -2,9 +2,9 @@
 title: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali"
 type: "papers"
 created: "2026-09-27T00:27:38Z"
-updated: "2026-10-31T11:40:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场超快光学"]
+related: ["key-transient-quantum-phase-optical-20260726", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学"]
 source_raw: "2021-s41467-021-21345-7-unravelling-the-intertwined-atomic-and-bulk-nature-of-locali.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -79,6 +79,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

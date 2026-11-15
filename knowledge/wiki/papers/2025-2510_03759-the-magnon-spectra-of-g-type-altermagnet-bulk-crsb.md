@@ -2,9 +2,9 @@
 title: "2025-2510_03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb"
 type: "papers"
 created: "2026-09-26T11:33:38Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2510.03759", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["2510.03759", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2025-2510.03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -98,7 +98,6 @@ digest_level: "fulltext"
 - [[CrSb]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]

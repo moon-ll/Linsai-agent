@@ -2,9 +2,9 @@
 title: "2015-1502_07183-high-harmonic-generation-from-bloch-electrons-in-solids"
 type: "papers"
 created: "2026-08-29T16:22:00Z"
-updated: "2026-10-31T11:40:02Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Ghimire", "Ghimire 等人", "TDSE", "Vampa", "Vampa 等", "固体高次谐波", "强场驱动", "莫尔超晶格", "高次谐波产生"]
+related: ["TDSE", "固体HHG", "固体高次谐波", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2015-1502.07183-high-harmonic-generation-from-bloch-electrons-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,11 +112,8 @@ HHG 现象最早于 1987 年在惰性气体中发现，已成为阿秒脉冲产�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ghimire]]
-- [[Ghimire 等人]]
 - [[TDSE]]
-- [[Vampa]]
-- [[Vampa 等]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

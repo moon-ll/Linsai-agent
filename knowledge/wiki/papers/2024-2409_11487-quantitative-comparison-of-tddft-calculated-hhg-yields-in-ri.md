@@ -2,9 +2,9 @@
 title: "2024-2409_11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri"
 type: "papers"
 created: "2026-09-26T23:31:01Z"
-updated: "2026-10-25T18:58:52Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2409.11487", "TDDFT", "三步模型", "强场电离", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何"]
+related: ["2409.11487", "TDDFT", "三步模型", "固体HHG", "强场电离", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2409.11487-quantitative-comparison-of-tddft-calculated-hhg-yields-in-ri.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -165,6 +165,7 @@ digest_level: "fulltext"
 - [[2409.11487]]
 - [[TDDFT]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场驱动]]

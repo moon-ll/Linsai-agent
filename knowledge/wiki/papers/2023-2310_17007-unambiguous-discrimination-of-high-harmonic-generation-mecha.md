@@ -2,9 +2,9 @@
 title: "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha"
 type: "papers"
 created: "2026-08-29T08:54:19Z"
-updated: "2026-10-31T11:41:24Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2310.17007", "5-11", "Berry", "Berry曲率", "Han", "Silva", "Wannier函数", "general-moire-strong-field-probe-20260726", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2310.17007", "5-11", "Berry曲率", "Wannier函数", "general-moire-strong-field-probe-20260726", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2310.17007-unambiguous-discrimination-of-high-harmonic-generation-mecha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,12 +201,10 @@ I have the full paper content. Now let me compile the structured notes covering 
 
 - [[2310.17007]]
 - [[5-11]]
-- [[Berry]]
 - [[Berry曲率]]
-- [[Han]]
-- [[Silva]]
 - [[Wannier函数]]
 - [[general-moire-strong-field-probe-20260726]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强关联体系]]

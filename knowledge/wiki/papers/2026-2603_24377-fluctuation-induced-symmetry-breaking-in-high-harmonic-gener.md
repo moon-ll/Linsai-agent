@@ -2,9 +2,9 @@
 title: "双圆量子光场HHG中的涨落致对称破缺与被禁谐波的压缩特征"
 type: "papers"
 created: "2026-08-17T09:59:25Z"
-updated: "2026-10-31T11:49:27Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["强场超快", "高次谐波", "量子光场", "双圆方案", "选择定则", "压缩光", "NSFC-强场超快"]
-related: ["2603.24377", "BSV-driven HHG", "CEP稳定", "Gorlach", "Lewenstein", "Stammer", "bicircular HHG", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "压缩态", "强场超快"]
+related: ["2603.24377", "BSV-driven HHG", "CEP稳定", "bicircular HHG", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "quantum optical HHG", "squeezed harmonic generation", "transient quantum phase", "transient quantum phase optical readout", "vacuum fluctuation induced selection rule breaking", "压缩态", "强场超快"]
 source_raw: "2026-2603.24377-fluctuation-induced-symmetry-breaking-in-high-harmonic-gener.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -129,9 +129,6 @@ merged_from: ["wiki/papers/2603.24377.md"]
 - [[2603.24377]]
 - [[BSV-driven HHG]]
 - [[CEP稳定]]
-- [[Gorlach]]
-- [[Lewenstein]]
-- [[Stammer]]
 - [[bicircular HHG]]
 - [[bright squeezed vacuum]]
 - [[general-bsv-driven-hhg-quantum-20260726]]

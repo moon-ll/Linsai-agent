@@ -2,9 +2,9 @@
 title: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge"
 type: "papers"
 created: "2026-09-25T17:56:01Z"
-updated: "2026-10-31T11:48:02Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "Lewenstein", "Tyulnev", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "电荷密度波", "贝里联络", "量子几何", "高次谐波光谱学"]
+related: ["general-quantum-geometry-inversion-20260726", "固体HHG", "固体高次谐波", "强场超快", "电荷密度波", "贝里联络", "量子几何", "高次谐波光谱学"]
 source_raw: "2025-s43246-025-00873-5-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -75,10 +75,8 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
-- [[Lewenstein]]
-- [[Tyulnev]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[电荷密度波]]

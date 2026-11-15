@@ -2,9 +2,9 @@
 title: "Dynamical many-body control of high harmonic generation in a Mott insulator"
 type: "papers"
 created: "2026-10-15T18:59:19Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["固体HHG", "强关联体系", "Mott绝缘体", "多体动力学", "时间分辨谐波谱学", "La2CuO4"]
-related: ["2610.12136", "Ghimire", "Han", "Hubbard能带", "Lange", "Mott绝缘体", "TDDFT", "Wang", "arpes", "band内-带间HHG机制", "dmft", "pump-probe", "三步模型", "光掺杂", "半导体Bloch方程", "带曲率重整化", "强场超快", "强场超快光谱", "精确对角化", "阿秒时钟", "阿秒科学", "非线性光学"]
+related: ["2610.12136", "Hubbard能带", "Mott绝缘体", "TDDFT", "arpes", "band内-带间HHG机制", "dmft", "pump-probe", "三步模型", "光掺杂", "半导体Bloch方程", "固体HHG", "带曲率重整化", "强场超快", "强场超快光谱", "拍赫兹电子学", "精确对角化", "阿秒时钟", "阿秒科学", "非线性光学"]
 source_raw: "2026-2610.12136-dynamical-many-body-control-of-high-harmonic-gener.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -150,13 +150,9 @@ Gap: HHG已扩展到多种固体, 但强关联材料中多体相互作用如何�
 ## 关联概念
 
 - [[2610.12136]]
-- [[Ghimire]]
-- [[Han]]
 - [[Hubbard能带]]
-- [[Lange]]
 - [[Mott绝缘体]]
 - [[TDDFT]]
-- [[Wang]]
 - [[arpes]]
 - [[band内-带间HHG机制]]
 - [[dmft]]
@@ -164,9 +160,11 @@ Gap: HHG已扩展到多种固体, 但强关联材料中多体相互作用如何�
 - [[三步模型]]
 - [[光掺杂]]
 - [[半导体Bloch方程]]
+- [[固体HHG]]
 - [[带曲率重整化]]
 - [[强场超快]]
 - [[强场超快光谱]]
+- [[拍赫兹电子学]]
 - [[精确对角化]]
 - [[阿秒时钟]]
 - [[阿秒科学]]

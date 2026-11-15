@@ -2,9 +2,9 @@
 title: "2026-2607_22360-magnetic-proximity-induced-non-relativistic-valley"
 type: "papers"
 created: "2026-08-29T13:49:55Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2026-260722360-magnetic-proximity-induced-non-relativistic-v", "Berry", "Berry 曲率", "arpes", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "能谷极化", "能谷电子学", "范德华异质结", "莫尔超晶格", "谷极化", "谷极化增强", "谷霍尔效应", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
+related: ["2026-260722360-magnetic-proximity-induced-non-relativistic-v", "Berry 曲率", "arpes", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "能谷极化", "能谷电子学", "范德华异质结", "莫尔超晶格", "谷极化", "谷极化增强", "谷霍尔效应", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2607.22360-magnetic-proximity-induced-non-relativistic-valley.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -176,7 +176,6 @@ merged_from: ["wiki/papers/2026-260722360-magnetic-proximity-induced-non-relativ
 ## 关联概念
 
 - [[2026-260722360-magnetic-proximity-induced-non-relativistic-v]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[层间耦合]]

@@ -2,9 +2,9 @@
 title: "2026-2603_03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal"
 type: "papers"
 created: "2026-09-27T00:29:23Z"
-updated: "2026-10-31T11:49:11Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2603.03599", "Berry", "CrSb", "MnPS3", "Provost", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "量子度规", "非线性霍尔效应"]
+related: ["2603.03599", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2603.03599-symmetry-selection-rules-for-the-intrinsic-nonlinear-thermal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,10 +118,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2603.03599]]
-- [[Berry]]
 - [[CrSb]]
 - [[MnPS3]]
-- [[Provost]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]

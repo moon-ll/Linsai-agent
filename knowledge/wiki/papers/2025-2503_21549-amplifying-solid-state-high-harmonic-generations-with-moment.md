@@ -2,9 +2,9 @@
 title: "2025-2503_21549-amplifying-solid-state-high-harmonic-generations-with-moment"
 type: "papers"
 created: "2026-08-29T04:08:00Z"
-updated: "2026-10-31T11:44:48Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w", "2503.21549", "Ghimire", "Han", "TDDFT", "TDSE", "Wang", "general-bsv-driven-hhg-quantum-20260726", "general-new-idea-20260822", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w", "2503.21549", "TDDFT", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-new-idea-20260822", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2503.21549-amplifying-solid-state-high-harmonic-generations-w.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -257,14 +257,12 @@ k-gap的概念源自时变光子学的最新进展。k-gap类似于能量间隙�
 
 - [[2026-2503_21549-amplifying-solid-state-high-harmonic-generations-w]]
 - [[2503.21549]]
-- [[Ghimire]]
-- [[Han]]
 - [[TDDFT]]
 - [[TDSE]]
-- [[Wang]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[general-new-idea-20260822]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]

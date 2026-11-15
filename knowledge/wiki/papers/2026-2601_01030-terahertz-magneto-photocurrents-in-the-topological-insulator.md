@@ -2,9 +2,9 @@
 title: "Terahertz磁光电流探测Bi2Se3拓扑表面态的自旋-电荷转换"
 type: "papers"
 created: "2026-10-13T04:50:06Z"
-updated: "2026-10-31T11:48:32Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["THz光谱", "拓扑绝缘体", "自旋-电荷转换", "拓扑表面态", "磁光电流", "强场超快"]
-related: ["Han", "THz发射光谱学", "arpes", "key-transient-quantum-phase-optical-20260726", "强场THz驱动", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑表面态淬灭", "瞬态量子相变", "瞬态量子相变光学探测", "自旋霍尔效应"]
+related: ["THz发射光谱学", "arpes", "key-transient-quantum-phase-optical-20260726", "强场THz驱动", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑表面态淬灭", "瞬态量子相变", "瞬态量子相变光学探测", "自旋霍尔效应"]
 source_raw: "2026-2601.01030-terahertz-magneto-photocurrents-in-the-topological-insulator.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -91,7 +91,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[THz发射光谱学]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]

@@ -2,9 +2,9 @@
 title: "Water-window HHG with 0.8-µm and 2.2-µm OPCPAs at 100 kHz"
 type: "papers"
 created: "2026-10-12T18:56:14Z"
-updated: "2026-10-31T11:40:42Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["HHG", "OPCPA", "水窗", "长波长驱动", "高重频", "Keller组"]
-related: ["100 kHz光源", "2109.09686", "2508.14774", "2510.04086", "Corkum", "FROG", "Krausz", "OPCPA", "Silva", "attosecond science", "general-attosecond-streaking-20260822", "三步模型", "孤立阿秒脉冲", "强场超快", "强场超快光学", "水窗高次谐波", "相位匹配", "长波长驱动HHG", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["100 kHz光源", "2109.09686", "2508.14774", "2510.04086", "FROG", "OPCPA", "attosecond science", "general-attosecond-streaking-20260822", "三步模型", "孤立阿秒脉冲", "强场超快", "强场超快光学", "水窗高次谐波", "相位匹配", "长波长驱动HHG", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2109.09686-water-window-high-harmonic-generation-with-08-µm-and-22-µm-o.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -186,11 +186,8 @@ Now I have complete information to produce the structured deep-reading notes. Le
 - [[2109.09686]]
 - [[2508.14774]]
 - [[2510.04086]]
-- [[Corkum]]
 - [[FROG]]
-- [[Krausz]]
 - [[OPCPA]]
-- [[Silva]]
 - [[attosecond science]]
 - [[general-attosecond-streaking-20260822]]
 - [[三步模型]]

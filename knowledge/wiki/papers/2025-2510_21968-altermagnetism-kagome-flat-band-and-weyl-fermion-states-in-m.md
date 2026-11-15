@@ -2,9 +2,9 @@
 title: "交错磁性、Kagome 平带与 Weyl 费米子态：磁插层过渡金属二硫族化物研究精读"
 type: "papers"
 created: "2026-10-29T18:55:00Z"
-updated: "2026-10-31T11:46:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["交错磁性", "Kagome 平带", "Weyl 费米子", "第一性原理", "过渡金属二硫族化物", "强场超快光学"]
-related: ["Berry", "Berry 曲率", "强场超快", "强场超快光学", "拓扑磁体", "磁插层材料", "超快磁动力学", "非线性光学"]
+related: ["Berry 曲率", "强场超快", "强场超快光学", "拓扑磁体", "磁插层材料", "超快磁动力学", "非线性光学"]
 source_raw: "2025-2510.21968-altermagnetism-kagome-flat-band-and-weyl-fermion-states-in-m.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -72,7 +72,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,9 +2,9 @@
 title: "自旋分辨ARPES"
 type: "concepts"
 created: "2026-10-26T10:06:47Z"
-updated: "2026-10-31T11:39:22Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["ARPES", "Berry", "Berry 曲率", "arpes", "三步模型", "手性超导", "拓扑绝缘体", "拓扑表面态", "自旋-谷锁定", "自旋劈裂", "自旋轨道耦合", "谷极化", "量子度规"]
+related: ["ARPES", "Berry 曲率", "arpes", "三步模型", "手性超导", "拓扑绝缘体", "拓扑表面态", "自旋-谷锁定", "自旋劈裂", "自旋轨道耦合", "谷极化", "量子度规"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -45,7 +45,6 @@ aliases: ["自旋分辨ARPES"]
 ## 关联概念
 
 - [[ARPES]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[三步模型]]

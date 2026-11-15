@@ -2,9 +2,9 @@
 title: "光电子谱中的相干声子光致产生与信号识别：基于第一性原理时域绝热 GW 方法"
 type: "papers"
 created: "2026-11-11T10:58:27Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["相干声子", "时间分辨光电子谱", "时域GW", "电子-声子耦合"]
-related: ["Han", "TRARPES", "arpes", "强场超快", "强场超快光学", "强场驱动", "泵浦-探测", "相干声子", "相干晶格动力学"]
+related: ["TRARPES", "arpes", "强场超快", "强场超快光学", "强场驱动", "泵浦-探测", "相干声子", "相干晶格动力学"]
 source_raw: "2026-2607.12783-photogeneration-and-signatures-of-coherent-phonons-in-time-r.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -118,7 +118,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[TRARPES]]
 - [[arpes]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "Unconventional Rashba bands and superconductivity: d-vector orientation parallel or perpendicular to g-vector"
 type: "papers"
 created: "2026-10-27T10:55:23Z"
-updated: "2026-10-31T11:41:58Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["Rashba能带", "三重态配对", "拓扑超导", "手性p波", "强场超快光学"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "MnPS3", "Rashba自旋–轨道耦合", "d–g矢量取向", "强场超快", "强场超快光学", "自旋泵浦", "非常规超导", "非平衡超导", "非线性光学"]
+related: ["Berry 曲率", "Berry曲率", "MnPS3", "Rashba自旋–轨道耦合", "d–g矢量取向", "强场超快", "强场超快光学", "自旋泵浦", "非常规超导", "非平衡超导", "非线性光学"]
 source_raw: "2024-2403.05051-unconventional-rashba-bands-and-superconductivity-d-vector-o.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -121,7 +121,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[MnPS3]]

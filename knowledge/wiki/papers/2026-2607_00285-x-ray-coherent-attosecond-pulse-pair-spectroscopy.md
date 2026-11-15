@@ -2,9 +2,9 @@
 title: "2026-2607_00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy"
 type: "papers"
 created: "2026-08-29T17:33:51Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Berry 曲率", "pump-probe", "交变磁体", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "阿秒科学"]
+related: ["Berry 曲率", "pump-probe", "交变磁体", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "阿秒科学"]
 source_raw: "2026-2607.00285-x-ray-coherent-attosecond-pulse-pair-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,7 +115,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[pump-probe]]
 - [[交变磁体]]

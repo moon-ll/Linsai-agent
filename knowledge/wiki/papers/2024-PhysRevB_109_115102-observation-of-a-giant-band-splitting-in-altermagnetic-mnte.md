@@ -2,7 +2,7 @@
 title: "2024-PhysRevB_109_115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte"
 type: "papers"
 created: "2026-09-26T10:55:04Z"
-updated: "2026-10-31T11:43:39Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["arpes", "general-new-idea-20260822", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂"]
 source_raw: "2024-PhysRevB.109.115102-observation-of-a-giant-band-splitting-in-altermagnetic-mnte.md"

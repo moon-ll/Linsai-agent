@@ -2,9 +2,9 @@
 title: "2025-2605_15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t"
 type: "papers"
 created: "2026-09-25T19:55:00Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2605.15385", "亮压缩真空", "强场驱动", "截止定律", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "量子几何"]
+related: ["2605.15385", "亮压缩真空", "固体HHG", "强场驱动", "截止定律", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "量子几何"]
 source_raw: "2025-2605.15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,6 +101,7 @@ digest_level: "fulltext"
 
 - [[2605.15385]]
 - [[亮压缩真空]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[截止定律]]
 - [[明亮压缩真空]]

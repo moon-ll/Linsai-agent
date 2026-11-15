@@ -2,9 +2,9 @@
 title: "2024-2412_13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2"
 type: "papers"
 created: "2026-09-26T13:24:23Z"
-updated: "2026-10-31T11:43:34Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2412.13329", "Tyulnev", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格"]
+related: ["2412.13329", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格"]
 source_raw: "2024-2412.13329-revealing-the-anisotropic-charge-density-wave-order-of-tise2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,7 +91,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2412.13329]]
-- [[Tyulnev]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[强关联体系]]

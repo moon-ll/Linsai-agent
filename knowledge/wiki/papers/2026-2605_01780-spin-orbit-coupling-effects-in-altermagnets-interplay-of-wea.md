@@ -2,9 +2,9 @@
 title: "2026-2605_01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea"
 type: "papers"
 created: "2026-09-25T21:34:34Z"
-updated: "2026-10-31T11:50:06Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "arpes", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2605.01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,7 +110,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[arpes]]

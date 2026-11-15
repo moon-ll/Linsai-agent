@@ -2,9 +2,9 @@
 title: "A real-time TDDFT study of femtosecond laser driven monolayer NbSe2"
 type: "papers"
 created: "2026-11-01T10:51:23Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["强场物理", "高次谐波产生", "TDDFT", "NbSe2", "电荷密度波", "单层材料"]
-related: ["Berry", "MnPS3", "TDDFT", "二维材料强场响应", "电荷密度波", "高次谐波产生"]
+related: ["MnPS3", "TDDFT", "二维材料强场响应", "固体HHG", "电荷密度波", "高次谐波产生"]
 source_raw: "2020-2008.07131-a-real-time-tddft-study-of-femtosecond-laser-driven-monolaye.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -54,16 +54,6 @@ review_status: "pending"
 - 蒸馏时间：2026-11-01T10:51:23Z
 - 备注：源材料仅含一行提要、无摘要无 PDF，confidence 下调至 0.6，建议获取全文后重蒸馏。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry]]
-- [[MnPS3]]
-- [[TDDFT]]
-- [[二维材料强场响应]]
-- [[电荷密度波]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +64,14 @@ review_status: "pending"
 **适用边界**：题录级薄弱页（源材料仅一行提要，has_pdf=false，confidence 0.6，建议全文后重蒸馏）：幂律指数/场强区间未给刻意不补；CDW 相 vs 正常相对照计算是否做过待查；微扰→非微扰 crossover 覆盖与 xc 泛函敏感性未知。
 **代表作**：Ahmed, Yoo, Prasankumar, Zhu, A real-time TDDFT study of femtosecond laser driven monolayer NbSe₂, arXiv:2008.07131 (2020)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MnPS3]]
+- [[TDDFT]]
+- [[二维材料强场响应]]
+- [[固体HHG]]
+- [[电荷密度波]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

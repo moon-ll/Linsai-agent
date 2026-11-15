@@ -2,7 +2,7 @@
 title: "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a"
 type: "papers"
 created: "2026-09-27T00:17:42Z"
-updated: "2026-10-25T19:00:55Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2508.16940", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "莫尔超晶格"]
 source_raw: "2025-2508.16940-phonon-anharmonicity-driven-charge-density-wave-transition-a.md"

@@ -2,7 +2,7 @@
 title: "2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media"
 type: "papers"
 created: "2026-09-19T04:51:21Z"
-updated: "2026-10-31T11:47:52Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-jeos20250042-control-of-high-harmonic-generation-in-mixed-gaseous-media.md"

@@ -2,9 +2,9 @@
 title: "光驱动调控混合纳米系统中的邻近增强功能"
 type: "papers"
 created: "2026-11-09T11:02:05Z"
-updated: "2026-11-09T11:28:22Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "光控磁性", "混合纳米系统", "超快磁光谱", "tr-MOKE"]
-related: ["C60/Co", "Han", "一般序参量的超快读出", "光诱导邻近耦合", "强场超快", "强场超快光学", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "相干控制", "瞬态磁各向异性", "铁磁共振"]
+related: ["C60/Co", "一般序参量的超快读出", "光诱导邻近耦合", "强场超快", "强场超快光学", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "相干控制", "瞬态磁各向异性", "铁磁共振"]
 source_raw: "2025-2504.00551-light-driven-modulation-of-proximity-enhanced-functionalitie.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -82,7 +82,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[C60/Co]]
-- [[Han]]
 - [[一般序参量的超快读出]]
 - [[光诱导邻近耦合]]
 - [[强场超快]]

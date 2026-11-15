@@ -2,9 +2,9 @@
 title: "激光驱动晶体中 interband Berry 相位的实验观测（Uzan-Narovlansky et al., Nature 626, 66, 2024）"
 type: "papers"
 created: "2026-10-14T04:55:27Z"
-updated: "2026-10-31T11:41:39Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["强场超快光学", "固态高次谐波", "Berry 相位", "几何相位", "亚周期干涉", "α-quartz", "solid-HHG"]
-related: ["2307.14090", "Berry", "Brillouin 区几何", "Silva", "Yan", "attosecond 固态光谱", "general-ssh-weyl-20260920", "interband 跃迁相位", "pump-probe", "亚周期干涉仪", "固态高次谐波", "强场固态高次谐波", "强场电离", "强场超快", "强场超快光学", "强场驱动", "非线性光学"]
+related: ["2307.14090", "Brillouin 区几何", "attosecond 固态光谱", "general-ssh-weyl-20260920", "interband 跃迁相位", "pump-probe", "亚周期干涉仪", "固态高次谐波", "强场固态高次谐波", "强场电离", "强场超快", "强场超快光学", "强场驱动", "非线性光学"]
 source_raw: "2024-2307.14090-observation-of-interband-berry-phase-in-laser-driven-crystal.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -113,10 +113,7 @@ merged_from: ["wiki/papers/2307.14090.md"]
 ## 关联概念
 
 - [[2307.14090]]
-- [[Berry]]
 - [[Brillouin 区几何]]
-- [[Silva]]
-- [[Yan]]
 - [[attosecond 固态光谱]]
 - [[general-ssh-weyl-20260920]]
 - [[interband 跃迁相位]]

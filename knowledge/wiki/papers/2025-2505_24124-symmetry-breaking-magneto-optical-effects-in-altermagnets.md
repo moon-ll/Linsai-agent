@@ -2,9 +2,9 @@
 title: "2025-2505_24124-symmetry-breaking-magneto-optical-effects-in-altermagnets"
 type: "papers"
 created: "2026-08-29T03:32:12Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2505.24124", "Berry", "Berry 曲率", "CrSb", "TDDFT", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "Šmejkal 等人", "交变磁体", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["2505.24124", "Berry 曲率", "CrSb", "TDDFT", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2505.24124-symmetry-breaking-magneto-optical-effects-in-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,14 +206,11 @@ CrSb 体材在应变前因多重广义镜像对称性（含磁镜像、滑移镜
 ## 关联概念
 
 - [[2505.24124]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[TDDFT]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
-- [[Šmejkal]]
-- [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场泵浦-探测]]

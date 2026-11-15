@@ -2,9 +2,9 @@
 title: "2024-2412_20128-multiferroic-collinear-antiferromagnet-with-hidden-altermagn"
 type: "papers"
 created: "2026-08-29T02:07:14Z"
-updated: "2026-11-10T20:37:34Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry曲率", "MnPS3", "Wannier函数", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
+related: ["Berry曲率", "MnPS3", "Wannier函数", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2024-2412.20128-multiferroic-collinear-antiferromagnet-with-hidden-altermagn.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,7 +144,6 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry曲率]]
 - [[MnPS3]]
 - [[Wannier函数]]

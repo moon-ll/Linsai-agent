@@ -2,9 +2,9 @@
 title: "2025-2508_02542-floquet-odd-parity-collinear-magnets"
 type: "papers"
 created: "2026-09-27T00:20:27Z"
-updated: "2026-11-11T04:11:10Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2507.22884", "Berry", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["2507.22884", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "光致反常霍尔效应", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2508.02542-floquet-odd-parity-collinear-magnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -116,7 +116,6 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ## 关联概念
 
 - [[2507.22884]]
-- [[Berry]]
 - [[CrSb]]
 - [[MnPS3]]
 - [[arpes]]

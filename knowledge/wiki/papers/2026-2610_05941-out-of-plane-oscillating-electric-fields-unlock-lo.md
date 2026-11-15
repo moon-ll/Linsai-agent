@@ -2,9 +2,9 @@
 title: "面外振荡电场在准二维 AgCrSe2 中解锁低温非平衡超离子态"
 type: "papers"
 created: "2026-10-12T18:56:47Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["强场非平衡态动力学", "超离子导体", "振荡电场驱动", "准二维材料", "MLMD模拟", "deepxiv-论文库", "深度解析"]
-related: ["AgCrSe2", "Floquet工程", "Han", "Out-of-Plane Oscillating Electric Fields Unlock Low-Temperature Nonequilibrium Superionicity in AgCrSe2", "PLAN", "THz驱动离子动力学", "Yan", "光致相变", "动态无序", "强场超快", "强场超快光学"]
+related: ["AgCrSe2", "Floquet工程", "Out-of-Plane Oscillating Electric Fields Unlock Low-Temperature Nonequilibrium Superionicity in AgCrSe2", "PLAN", "THz驱动离子动力学", "光致相变", "动态无序", "强场超快", "强场超快光学"]
 source_raw: "2026-2610.05941-out-of-plane-oscillating-electric-fields-unlock-lo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -141,11 +141,9 @@ Experimental verification (THz gating of superionic transitions); mapping the fi
 
 - [[AgCrSe2]]
 - [[Floquet工程]]
-- [[Han]]
 - [[Out-of-Plane Oscillating Electric Fields Unlock Low-Temperature Nonequilibrium Superionicity in AgCrSe2]]
 - [[PLAN]]
 - [[THz驱动离子动力学]]
-- [[Yan]]
 - [[光致相变]]
 - [[动态无序]]
 - [[强场超快]]

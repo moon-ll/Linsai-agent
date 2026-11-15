@@ -2,9 +2,9 @@
 title: "2025-2502_17958-stacking-strain-engineering-induced-altermagnetism-multipiez"
 type: "papers"
 created: "2026-09-26T15:06:05Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "MnPS3", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2502.17958-stacking-strain-engineering-induced-altermagnetism-multipiez.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,7 +95,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[MnPS3]]

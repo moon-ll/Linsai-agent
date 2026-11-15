@@ -2,9 +2,9 @@
 title: "2026-2607_28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i"
 type: "papers"
 created: "2026-09-27T02:13:34Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "Jiang", "arpes", "key-transient-quantum-phase-optical-20260726", "quantum metric", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何张量", "量子度规"]
+related: ["Berry 曲率", "arpes", "key-transient-quantum-phase-optical-20260726", "quantum metric", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2607.28491-drumhead-surface-states-of-rhombohedral-graphite-with-near-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,10 +113,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
-- [[Jiang]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[quantum metric]]

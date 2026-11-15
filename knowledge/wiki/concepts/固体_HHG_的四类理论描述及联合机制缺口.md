@@ -2,9 +2,9 @@
 title: "固体 HHG 的四类理论描述及联合机制缺口"
 type: "concepts"
 created: "2026-10-31T11:39:05Z"
-updated: "2026-10-31T11:39:05Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "TDDFT"]
+related: ["TDDFT"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,6 +19,5 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[TDDFT]]
 <!-- /linsai-wikilinks -->

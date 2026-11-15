@@ -2,9 +2,9 @@
 title: "无手性等离激元尖端的近场手性实现纳米尺度能谷偏振测量"
 type: "papers"
 created: "2026-10-30T04:50:25Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["能谷电子学", "光学手性", "近场光学", "能谷极化", "尖端增强光致发光"]
-related: ["Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry", "Wang", "c-TEPL", "二维材料", "圆偏振光", "局域偏振测量", "强场超快", "强场超快光学", "强场驱动", "纳米光谱学", "能谷极化", "谷极化", "高次谐波产生"]
+related: ["Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry", "c-TEPL", "二维材料", "圆偏振光", "局域偏振测量", "强场超快", "强场超快光学", "强场驱动", "纳米光谱学", "能谷极化", "谷极化", "高次谐波产生"]
 source_raw: "2026-2610.29972-chiral-near-fields-at-achiral-plasmonic-tips-enabl.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -97,7 +97,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[Chiral near-fields at achiral plasmonic tips enable nanoscale valley polarimetry]]
-- [[Wang]]
 - [[c-TEPL]]
 - [[二维材料]]
 - [[圆偏振光]]

@@ -2,9 +2,9 @@
 title: "2026-2602_10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h"
 type: "papers"
 created: "2026-09-26T11:08:16Z"
-updated: "2026-10-31T11:48:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Gorlach", "Han", "Heide", "Rasputnyi", "压缩真空态", "层间耦合", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["压缩真空态", "固体HHG", "层间耦合", "强场超快", "强场驱动", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2026-2602.10882-sub-poissonian-statistics-and-quantum-non-gaussianity-from-h.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 • # 次泊松统计与量子非高斯性：来自高次谐波产生
@@ -128,12 +130,8 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Gorlach]]
-- [[Han]]
-- [[Heide]]
-- [[Rasputnyi]]
 - [[压缩真空态]]
+- [[固体HHG]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]

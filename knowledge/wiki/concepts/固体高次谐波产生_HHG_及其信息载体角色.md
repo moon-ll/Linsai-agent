@@ -2,9 +2,9 @@
 title: "固体高次谐波产生（HHG）及其信息载体角色"
 type: "concepts"
 created: "2026-11-07T10:57:50Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry 曲率", "阿秒科学"]
+related: ["Berry 曲率", "阿秒科学"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,7 +19,6 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

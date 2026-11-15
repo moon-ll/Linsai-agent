@@ -2,7 +2,7 @@
 title: "2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs"
 type: "papers"
 created: "2026-09-25T18:41:03Z"
-updated: "2026-10-26T10:59:18Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["CrSb", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "自旋劈裂", "非线性光学"]
 source_raw: "2026-s41586-026-10902-z-3d-bulk-resolved-g-wave-altermagnetic-order-parameter-in-crs.md"

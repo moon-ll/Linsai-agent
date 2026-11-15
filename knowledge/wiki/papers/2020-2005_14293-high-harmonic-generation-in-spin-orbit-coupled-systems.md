@@ -2,9 +2,9 @@
 title: "自旋轨道耦合系统中的高次谐波产生"
 type: "papers"
 created: "2026-10-23T10:57:22Z"
-updated: "2026-10-31T11:40:29Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["强场超快光学", "高次谐波产生", "自旋轨道耦合", "Rashba-Dresselhaus", "选择定则"]
-related: ["Berry", "Berry相位", "Dresselhaus模型", "Rashba模型", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "相干控制", "磁化与偏振依赖光谱", "自旋轨道耦合", "高次谐波产生"]
+related: ["Berry相位", "Dresselhaus模型", "Rashba模型", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "相干控制", "磁化与偏振依赖光谱", "自旋轨道耦合", "高次谐波产生"]
 source_raw: "2020-2005.14293-high-harmonic-generation-in-spin-orbit-coupled-systems.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -97,7 +97,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry相位]]
 - [[Dresselhaus模型]]
 - [[Rashba模型]]

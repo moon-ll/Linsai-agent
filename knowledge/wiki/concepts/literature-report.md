@@ -2,9 +2,9 @@
 title: "literature-report"
 type: "concepts"
 created: "2026-10-31T11:17:34Z"
-updated: "2026-10-31T11:38:45Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["2403.15337", "2503.15932", "Berry", "Berry 曲率", "Berry曲率", "Rasputnyi", "bright squeezed vacuum", "亮压缩真空", "固体高次谐波", "明亮压缩真空", "量子几何", "量子几何反演", "量子度规", "非线性光学", "高次谐波产生"]
+related: ["2403.15337", "2503.15932", "Berry 曲率", "Berry曲率", "bright squeezed vacuum", "亮压缩真空", "固体HHG", "固体高次谐波", "明亮压缩真空", "量子几何", "量子几何反演", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "literature-report.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,12 +73,11 @@ digest_level: "abstract"
 
 - [[2403.15337]]
 - [[2503.15932]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
-- [[Rasputnyi]]
 - [[bright squeezed vacuum]]
 - [[亮压缩真空]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[明亮压缩真空]]
 - [[量子几何]]

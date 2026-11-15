@@ -2,9 +2,9 @@
 title: "2026-2605_03794-caustics-and-catastrophes-in-strong-field-physics-"
 type: "papers"
 created: "2026-08-29T15:46:48Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["2026-2603_15786-physics-informed-neural-networks-for-solving-saddl", "2508.14212", "2603.15786", "2605.03794", "A unified perspective of high-harmonic generation in gases and solids", "Berry", "Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science", "Corkum", "Han", "Lewenstein", "Long", "三步模型", "强场电离", "强场驱动", "波形控制", "相位匹配", "量子几何", "量子度规", "阿秒科学"]
+related: ["2026-2603_15786-physics-informed-neural-networks-for-solving-saddl", "2508.14212", "2603.15786", "2605.03794", "A unified perspective of high-harmonic generation in gases and solids", "Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science", "三步模型", "固体HHG", "强场电离", "强场驱动", "波形控制", "相位匹配", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2026-2605.03794-caustics-and-catastrophes-in-strong-field-physics-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -241,13 +241,9 @@ Gap: 强场半经典积分（HHG dipole、direct ionization）传统上用 saddl
 - [[2603.15786]]
 - [[2605.03794]]
 - [[A unified perspective of high-harmonic generation in gases and solids]]
-- [[Berry]]
 - [[Caustics and catastrophes in strong-field physics: Picard-Lefschetz theory as a universal approach to saddle-point methods in attosecond science]]
-- [[Corkum]]
-- [[Han]]
-- [[Lewenstein]]
-- [[Long]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场驱动]]
 - [[波形控制]]

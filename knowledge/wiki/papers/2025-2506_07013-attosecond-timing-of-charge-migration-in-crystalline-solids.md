@@ -2,9 +2,9 @@
 title: "2025-2506_07013-attosecond-timing-of-charge-migration-in-crystalline-solids"
 type: "papers"
 created: "2026-08-29T07:43:16Z"
-updated: "2026-10-31T11:45:24Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机"]
+related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机"]
 source_raw: "2025-2506.07013-attosecond-timing-of-charge-migration-in-crystalline-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -240,7 +240,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

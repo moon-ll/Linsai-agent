@@ -2,9 +2,9 @@
 title: "双色非共线波混频提升固态高次谐波效率"
 type: "papers"
 created: "2026-10-21T04:56:29Z"
-updated: "2026-10-31T11:43:00Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["高次谐波", "双色波混频", "非共线驱动", "固态XUV", "强场超快光学"]
-related: ["Han", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "相干XUV源", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "相干XUV源", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.11167-enhancing-the-efficiency-of-high-order-harmonics-with-two-co.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -104,7 +104,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[固态高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

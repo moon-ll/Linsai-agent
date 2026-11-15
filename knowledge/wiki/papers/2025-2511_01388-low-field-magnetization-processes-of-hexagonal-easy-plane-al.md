@@ -2,9 +2,9 @@
 title: "α-MnTe 六角易面型交变磁体的低场磁化过程"
 type: "papers"
 created: "2026-09-29T18:54:45Z"
-updated: "2026-10-31T11:46:59Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["交变磁体", "α-MnTe", "易面各向异性", "高阶交换作用", "自旋分裂", "强场超快"]
-related: ["2511.01388", "ARPES", "Berry", "Berry 曲率", "Han", "PLAN", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场超快光学", "强场非线性磁光", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "超快磁光", "超快自旋动力学"]
+related: ["2511.01388", "ARPES", "Berry 曲率", "PLAN", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场超快光学", "强场非线性磁光", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "超快磁光", "超快自旋动力学"]
 source_raw: "2025-2511.01388-low-field-magnetization-processes-of-hexagonal-easy-plane-al.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -127,9 +127,7 @@ merged_from: ["wiki/papers/2511.01388.md"]
 
 - [[2511.01388]]
 - [[ARPES]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[PLAN]]
 - [[arpes]]
 - [[general-new-idea-20260822]]

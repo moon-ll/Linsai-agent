@@ -2,9 +2,9 @@
 title: "An anisotropic functional for two-dimensional material systems"
 type: "papers"
 created: "2026-10-17T18:51:42Z"
-updated: "2026-10-31T11:44:53Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["DFT泛函", "2D材料", "准粒子带隙", "Koopmans定理", "GW", "TDDFT", "强场光学", "Moiré"]
-related: ["2D材料准粒子修正", "Han", "Moiré强场探测", "TDDFT", "TDDFT光学起点", "arpes", "各向异性屏蔽交换", "广义Koopmans定理", "强场电离", "强场超快", "强场超快光学"]
+related: ["2D材料准粒子修正", "Moiré强场探测", "TDDFT", "TDDFT光学起点", "arpes", "各向异性屏蔽交换", "广义Koopmans定理", "强场电离", "强场超快", "强场超快光学"]
 source_raw: "2025-2504.01684-an-anisotropic-functional-for-two-dimensional-material-syste.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,7 +61,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[2D材料准粒子修正]]
-- [[Han]]
 - [[Moiré强场探测]]
 - [[TDDFT]]
 - [[TDDFT光学起点]]

@@ -2,9 +2,9 @@
 title: "Formation of the solid-state high-order harmonic generation cutoff"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["topic/固体高次谐波", "topic/截止定律", "topic/理论方法"]
-related: ["2007.13434", "2211.06244", "HHG选择定则", "SSH模型", "三步模型", "固体高次谐波", "截止定律"]
+related: ["2007.13434", "2211.06244", "HHG选择定则", "SSH模型", "三步模型", "固体HHG", "固体高次谐波", "截止定律"]
 source_raw: "2022-2211.06244-formation-of-the-solid-state-high-order-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -70,6 +70,7 @@ SSH 链双带系统（结论适用一般双带体系）；时频分析定位形�
 - [[HHG选择定则]]
 - [[SSH模型]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[截止定律]]
 <!-- /linsai-wikilinks -->

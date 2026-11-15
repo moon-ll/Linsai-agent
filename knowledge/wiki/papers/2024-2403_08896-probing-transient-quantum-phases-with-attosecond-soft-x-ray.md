@@ -2,9 +2,9 @@
 title: "2024-2403_08896-probing-transient-quantum-phases-with-attosecond-soft-x-ray"
 type: "papers"
 created: "2026-09-27T18:50:07Z"
-updated: "2026-10-31T11:42:00Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["transient quantum phase", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
+related: ["transient quantum phase", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2024-2403.08896-probing-transient-quantum-phases-with-attosecond-soft-x-ray.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,6 +53,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[transient quantum phase]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

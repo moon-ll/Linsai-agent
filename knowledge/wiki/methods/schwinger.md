@@ -2,9 +2,9 @@
 title: "含量子几何修正的半经典玻尔兹曼输运（波包/Lippmann-Schwinger框架）"
 type: "methods"
 created: "2026-10-09T20:02:10Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["2506.17386", "Han", "Intrinsic Nonlinear Hall Effect 的量子几何分解：三贡献拆解与 PT 对称反铁磁中的新主导项", "PLAN", "arXivID", "反常速度", "量子几何", "量子度规"]
+related: ["2506.17386", "Intrinsic Nonlinear Hall Effect 的量子几何分解：三贡献拆解与 PT 对称反铁磁中的新主导项", "PLAN", "arXivID", "反常速度", "量子几何", "量子度规"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -54,7 +54,6 @@ settled_count: 1
 ## 关联概念
 
 - [[2506.17386]]
-- [[Han]]
 - [[Intrinsic Nonlinear Hall Effect 的量子几何分解：三贡献拆解与 PT 对称反铁磁中的新主导项]]
 - [[PLAN]]
 - [[arXivID]]

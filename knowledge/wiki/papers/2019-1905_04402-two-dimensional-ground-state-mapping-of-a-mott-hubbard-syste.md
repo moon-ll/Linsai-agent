@@ -2,9 +2,9 @@
 title: "Mott-Hubbard 体系的二维基态映射：柔性场效应器件中的实验实现"
 type: "papers"
 created: "2026-10-05T10:54:15Z"
-updated: "2026-10-31T11:40:17Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["Mott绝缘体", "强关联电子", "场效应器件", "相图", "有机导体", "Hubbard模型"]
-related: ["BSV-driven HHG", "Han", "Mott转变", "Mott转变动力学", "dmft", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "光场诱导相变", "强关联体系", "强场超快", "强场超快光学", "强场超快光谱", "阿秒瞬态吸收"]
+related: ["BSV-driven HHG", "Mott转变", "Mott转变动力学", "dmft", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "光场诱导相变", "强关联体系", "强场超快", "强场超快光学", "强场超快光谱", "阿秒瞬态吸收"]
 source_raw: "2019-1905.04402-two-dimensional-ground-state-mapping-of-a-mott-hubbard-syste.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -73,7 +73,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV-driven HHG]]
-- [[Han]]
 - [[Mott转变]]
 - [[Mott转变动力学]]
 - [[dmft]]

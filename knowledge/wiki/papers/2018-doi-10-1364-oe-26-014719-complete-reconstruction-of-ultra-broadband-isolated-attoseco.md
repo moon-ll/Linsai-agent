@@ -2,7 +2,7 @@
 title: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco"
 type: "papers"
 created: "2026-09-27T02:26:59Z"
-updated: "2026-10-25T18:57:13Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "阿秒条纹相机"]
 source_raw: "2018-doi-10-1364-oe-26-014719-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"

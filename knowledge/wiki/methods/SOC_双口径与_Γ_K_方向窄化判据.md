@@ -2,9 +2,9 @@
 title: "SOC 双口径与 Γ–K 方向窄化判据"
 type: "methods"
 created: "2026-11-07T10:57:50Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Osumi"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -20,5 +20,5 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Osumi]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

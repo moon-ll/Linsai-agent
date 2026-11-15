@@ -2,9 +2,9 @@
 title: "2026-2605_00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim"
 type: "papers"
 created: "2026-08-29T11:55:02Z"
-updated: "2026-11-11T04:10:45Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "pump-probe", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["Berry 曲率", "pump-probe", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2605.00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,7 +144,6 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[pump-probe]]
 - [[交变磁体]]

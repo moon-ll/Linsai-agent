@@ -2,7 +2,7 @@
 title: "联合共格摩尔电荷密度波的动力学（EuTe₄ 多模态超快探测）"
 type: "papers"
 created: "2026-11-08T10:59:55Z"
-updated: "2026-11-08T11:05:12Z"
+updated: "2026-11-12T18:22:25Z"
 tags: ["moiré", "CDW", "EuTe4", "tr-XRD", "UED", "tr-ARPES", "序参量动力学", "超快探测"]
 related: ["arpes", "序参量超快读数", "摩尔超晶格", "电荷密度波", "超快电子衍射"]
 source_raw: "2025-2509.16493-dynamics-of-a-jointly-commensurate-moiré-charge-density-wave.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-t-tise2-2-2-2-cdw-20261108"]
+proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-review']}"
 ---
 
 # 联合共格摩尔电荷密度波的动力学（EuTe₄ 多模态超快探测）
@@ -55,15 +57,6 @@ review_status: "pending"
 - 原始材料：2025-2509.16493-dynamics-of-a-jointly-commensurate-moiré-charge-density-wave.md
 - 蒸馏时间：2026-11-08T10:59:55Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[arpes]]
-- [[序参量超快读数]]
-- [[摩尔超晶格]]
-- [[电荷密度波]]
-- [[超快电子衍射]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +73,13 @@ review_status: "pending"
 **适用边界**：原始材料 abstract 字段为空（仅一行核心描述）：具体时间常数/温度依赖/共格周期数值均未给（须读全文后方可写入）；幅度-相位时间尺度分离的微观驱动（电子-声子耦合/维度交叉/相位滑移通道主导）未判定；tr-ARPES 电子结构重构与衍射晶格畸变在各自时间轴上是否严格同步未明（若不同步「序参量」定义需按探针分层）；「联合共格」是结论前提还是无关细节（非共格 CDW 中幅度-相位分离是否仍成立）决定普适性；相位涨落弛豫是否主导宏观退相干而非幅度衰减待核（若然，操控可行窗口应锚定相位时间尺度——颠覆性信息）；序参量恢复是均匀过程还是经畴/缺陷成核未给。
 **代表作**：Dynamics of a Jointly Commensurate Moiré Charge Density Wave（EuTe₄ 多模态超快探测）, arXiv:2509.16493 (2025)
 *方法卡回补 2026-11-08*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[序参量超快读数]]
+- [[摩尔超晶格]]
+- [[电荷密度波]]
+- [[超快电子衍射]]
+<!-- /linsai-wikilinks -->

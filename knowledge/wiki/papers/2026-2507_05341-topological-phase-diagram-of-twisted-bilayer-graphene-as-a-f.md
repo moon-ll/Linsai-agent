@@ -2,9 +2,9 @@
 title: "2026-2507_05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f"
 type: "papers"
 created: "2026-09-26T21:26:02Z"
-updated: "2026-10-31T11:48:22Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2507.05341", "Berry", "Berry 曲率", "强场驱动", "量子几何", "量子度规", "非线性光学"]
+related: ["2507.05341", "Berry 曲率", "强场驱动", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2507.05341-topological-phase-diagram-of-twisted-bilayer-graphene-as-a-f.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,7 +106,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2507.05341]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[强场驱动]]
 - [[量子几何]]

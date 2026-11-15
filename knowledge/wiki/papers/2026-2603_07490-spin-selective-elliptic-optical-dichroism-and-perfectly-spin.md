@@ -2,9 +2,9 @@
 title: "2026-2603_07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin"
 type: "papers"
 created: "2026-08-30T08:27:18Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2603.07490", "A", "Aversa", "B", "Berry", "Berry 曲率", "Gao", "MnPS3", "Sipe", "general-berry-mnps3-rashba-20260816", "quantum metric", "Šmejkal", "交变磁体", "反常霍尔效应", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["2603.07490", "A", "B", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "quantum metric", "交变磁体", "反常霍尔效应", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2603.07490-spin-selective-elliptic-optical-dichroism-and-perfectly-spin.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,16 +151,11 @@ merged_from: ["wiki/papers/2603.07490.md"]
 
 - [[2603.07490]]
 - [[A]]
-- [[Aversa]]
 - [[B]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Gao]]
 - [[MnPS3]]
-- [[Sipe]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[quantum metric]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[拓扑绝缘体]]

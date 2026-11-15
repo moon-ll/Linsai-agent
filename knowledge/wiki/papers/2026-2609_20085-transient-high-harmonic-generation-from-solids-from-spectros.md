@@ -2,9 +2,9 @@
 title: "2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros"
 type: "papers"
 created: "2026-09-25T18:12:21Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2026-2609.20085-transient-high-harmonic-generation-from-solids-fro", "2609.20085", "A", "B", "Berry", "Ghimire", "Ghimire 等人", "Han", "High Harmonic Generation", "Luu", "Rasputnyi", "Silva", "TDDFT", "TDSE", "Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission", "Tyulnev", "Uchida", "Vampa", "Wang", "ZnO", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "pump-probe", "三步模型", "再碰撞", "含时密度泛函", "啁啾脉冲放大", "固体高次谐波", "固态高次谐波", "带内电流", "带间极化", "强关联体系", "强场超快", "强场驱动", "电荷密度波", "相位匹配", "相干声子", "能带结构", "贝里曲率", "贝里相位", "贝里联络", "超快电子动力学", "载流子动力学", "退相干", "量子几何", "量子度规", "阿秒科学", "非平衡态", "非平衡物理", "非线性光学", "高次谐波", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波生成"]
+related: ["2026-2609.20085-transient-high-harmonic-generation-from-solids-fro", "2609.20085", "A", "B", "High Harmonic Generation", "TDDFT", "TDSE", "Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission", "ZnO", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "pump-probe", "三步模型", "再碰撞", "含时密度泛函", "啁啾脉冲放大", "固体HHG", "固体高次谐波", "固态高次谐波", "带内电流", "带间极化", "强关联体系", "强场超快", "强场驱动", "拍赫兹电子学", "电荷密度波", "相位匹配", "相干声子", "能带结构", "贝里曲率", "贝里相位", "贝里联络", "超快电子动力学", "载流子动力学", "退相干", "量子几何", "量子度规", "阿秒科学", "非平衡态", "非平衡物理", "非线性光学", "高次谐波", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波生成"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -263,21 +263,10 @@ I have enough rich material. Now let me write the structured research notes.
 - [[2609.20085]]
 - [[A]]
 - [[B]]
-- [[Berry]]
-- [[Ghimire]]
-- [[Ghimire 等人]]
-- [[Han]]
 - [[High Harmonic Generation]]
-- [[Luu]]
-- [[Rasputnyi]]
-- [[Silva]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission]]
-- [[Tyulnev]]
-- [[Uchida]]
-- [[Vampa]]
-- [[Wang]]
 - [[ZnO]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
@@ -287,6 +276,7 @@ I have enough rich material. Now let me write the structured research notes.
 - [[再碰撞]]
 - [[含时密度泛函]]
 - [[啁啾脉冲放大]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固态高次谐波]]
 - [[带内电流]]
@@ -294,6 +284,7 @@ I have enough rich material. Now let me write the structured research notes.
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[电荷密度波]]
 - [[相位匹配]]
 - [[相干声子]]

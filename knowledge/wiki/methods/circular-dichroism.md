@@ -2,9 +2,9 @@
 title: "circular-dichroism"
 type: "methods"
 created: "2026-09-12T06:40:34Z"
-updated: "2026-11-08T03:37:48Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "type/method"]
-related: ["1807.01616", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2026-2605.11349-doubly-topological-harmonic-generation", "2026-2610.30930-chiroptical-valleytronic-in-snse", "2402.13947", "2503.02533", "2510.16672", "2607.08829", "2610.15251", "5-11", "Achiral nanostructures：涡旋与矢量光束下的微扰谐波产生与二色性", "Berry", "Berry 曲率", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "arpes", "nonlinear-optics", "交变磁体", "圆二色性", "强场超快", "扭转范德华晶体中高次谐波生成的相位匹配", "相位匹配", "系统化映射交变磁体的磁振子：圆偏振共振非弹性 X 射线的圆二色方法", "自由电子激光", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺", "谷极化", "量子几何", "量子度规", "高次谐波产生"]
+related: ["1807.01616", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2026-2605.11349-doubly-topological-harmonic-generation", "2026-2610.30930-chiroptical-valleytronic-in-snse", "2402.13947", "2503.02533", "2510.16672", "2607.08829", "2610.15251", "5-11", "Achiral nanostructures：涡旋与矢量光束下的微扰谐波产生与二色性", "Berry 曲率", "Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators", "arpes", "nonlinear-optics", "交变磁体", "圆二色性", "强场超快", "扭转范德华晶体中高次谐波生成的相位匹配", "相位匹配", "系统化映射交变磁体的磁振子：圆偏振共振非弹性 X 射线的圆二色方法", "自由电子激光", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺", "谷极化", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.7
@@ -97,7 +97,6 @@ aliases: ["circular dichroism", "CD spectroscopy", "圆二色", "圆二色谱", 
 - [[2610.15251]]
 - [[5-11]]
 - [[Achiral nanostructures：涡旋与矢量光束下的微扰谐波产生与二色性]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Circular dichroism in high-order harmonic generation: Heralding topological phases and transitions in Chern insulators]]
 - [[arpes]]

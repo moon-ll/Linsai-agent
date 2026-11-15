@@ -2,7 +2,7 @@
 title: "2024-2406_02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr"
 type: "papers"
 created: "2026-09-26T23:57:02Z"
-updated: "2026-10-24T10:56:29Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["强场超快", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2024-2406.02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr.md"

@@ -2,9 +2,9 @@
 title: "2026-2608_25263-metastable-magnetic-domains-and-the-anomalous-b_-p"
 type: "papers"
 created: "2026-08-29T13:28:21Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "反常霍尔效应", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "谷极化", "量子几何"]
+related: ["Berry 曲率", "反常霍尔效应", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "谷极化", "量子几何"]
 source_raw: "2026-2608.25263-metastable-magnetic-domains-and-the-anomalous-b_-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,7 +101,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[反常霍尔效应]]
 - [[强场超快]]

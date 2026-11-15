@@ -2,9 +2,9 @@
 title: "Floquet Majorana 平带与 p 型磁体–超导体异质结构中的涌现 Cooper 对对称性"
 type: "papers"
 created: "2026-10-27T10:52:16Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["Floquet 物理", "Majorana 平带", "Cooper 对对称性", "强场超快光学"]
-related: ["Berry", "Berry 几何", "MnPS3", "Rashba 物理", "周期驱动与 Floquet 工程", "奇频奇宇称配对", "强场超快", "强场超快光学", "磁体–超导体异质结构", "轨道单重态"]
+related: ["Berry 几何", "MnPS3", "Rashba 物理", "周期驱动与 Floquet 工程", "奇频奇宇称配对", "强场超快", "强场超快光学", "磁体–超导体异质结构", "轨道单重态"]
 source_raw: "2026-2606.31550-floquet-majorana-flat-bands-and-emergent-cooper-pair-symmetr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -109,7 +109,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 几何]]
 - [[MnPS3]]
 - [[Rashba 物理]]

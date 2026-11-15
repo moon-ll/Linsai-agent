@@ -2,9 +2,9 @@
 title: "少周期脉冲CEP门控实验"
 type: "methods"
 created: "2026-09-05T06:01:33Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["1310.7008", "1910.03236", "2407.05937", "25 W少周期2.2 µm OPCPA驱动的水窗软X射线源（100 kHz）", "2601.09608", "CEP稳定", "CEP门控", "ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串", "Generation of attosecond soft X-ray pulses in the water window using few-cycle IR pulses", "Han", "circular-dichroism", "三步模型", "固体高次谐波", "孤立阿秒脉冲", "强场电离", "波形控制", "相位匹配", "相对论等离子体镜面", "相干声子", "谷极化", "载波包络相位", "阿秒脉冲串", "高次谐波产生"]
+related: ["1310.7008", "1910.03236", "2407.05937", "25 W少周期2.2 µm OPCPA驱动的水窗软X射线源（100 kHz）", "2601.09608", "CEP稳定", "CEP门控", "ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串", "Generation of attosecond soft X-ray pulses in the water window using few-cycle IR pulses", "circular-dichroism", "三步模型", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "强场电离", "波形控制", "相位匹配", "相对论等离子体镜面", "相干声子", "谷极化", "载波包络相位", "阿秒脉冲串", "高次谐波产生"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.7
@@ -98,9 +98,9 @@ CEP门控与延迟/幅度门控仅在少周期脉冲下有效——CEP稳定的�
 - [[CEP门控]]
 - [[ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串]]
 - [[Generation of attosecond soft X-ray pulses in the water window using few-cycle IR pulses]]
-- [[Han]]
 - [[circular-dichroism]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[孤立阿秒脉冲]]
 - [[强场电离]]

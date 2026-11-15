@@ -2,9 +2,9 @@
 title: "2025-2509_10745-a-snapshot-of-time-dependent-density-functional-theory"
 type: "papers"
 created: "2026-09-27T01:57:59Z"
-updated: "2026-10-31T11:46:20Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Han", "TDDFT", "交变磁体", "强关联体系", "强场驱动", "相干控制", "量子几何", "量子度规"]
+related: ["TDDFT", "交变磁体", "强关联体系", "强场驱动", "相干控制", "量子几何", "量子度规"]
 source_raw: "2025-2509.10745-a-snapshot-of-time-dependent-density-functional-theory.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -121,8 +121,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Han]]
 - [[TDDFT]]
 - [[交变磁体]]
 - [[强关联体系]]

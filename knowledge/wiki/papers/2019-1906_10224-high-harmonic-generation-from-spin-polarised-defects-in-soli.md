@@ -2,9 +2,9 @@
 title: "2019-1906_10224-high-harmonic-generation-from-spin-polarised-defects-in-soli"
 type: "papers"
 created: "2026-08-29T14:36:49Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["1906.10224", "Corkum", "Ghimire", "Ghimire 等人", "PLAN", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["1906.10224", "PLAN", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2019-1906.10224-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -218,12 +218,10 @@ V_B 的带隙以下谐波显著增强、而接近截止处产额大幅低于 pri
 ## 关联概念
 
 - [[1906.10224]]
-- [[Corkum]]
-- [[Ghimire]]
-- [[Ghimire 等人]]
 - [[PLAN]]
 - [[TDDFT]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

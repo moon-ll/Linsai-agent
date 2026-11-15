@@ -2,9 +2,9 @@
 title: "2026-2606_20372-attosecond-path-qubits-in-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T14:19:08Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2026-260620372-attosecond-path-qubits-in-high-harmonic-gener", "2403.15337", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Berry", "Berry 曲率", "Ciappina", "Corkum", "Long", "三步模型", "亚周期电子动力学", "协方差矩阵", "强场驱动", "相位匹配", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "阿秒科学"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2026-260620372-attosecond-path-qubits-in-high-harmonic-gener", "2403.15337", "2606.20372", "Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence", "Berry 曲率", "三步模型", "亚周期电子动力学", "协方差矩阵", "固体HHG", "强场驱动", "相位匹配", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2606.20372-attosecond-path-qubits-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -343,14 +343,11 @@ APQ 框架直接适用于林赛组的 HHG 实验平台。平台区谐波（13–
 - [[2403.15337]]
 - [[2606.20372]]
 - [[Attosecond Path Qubits in High-Harmonic Generation: Classical Dephasing and Trace-Out Decoherence]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Ciappina]]
-- [[Corkum]]
-- [[Long]]
 - [[三步模型]]
 - [[亚周期电子动力学]]
 - [[协方差矩阵]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[量子几何]]

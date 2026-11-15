@@ -2,9 +2,9 @@
 title: "2024-2411_11042-structured-squeezed-light-allows-for-high-harmonic-generatio"
 type: "papers"
 created: "2026-08-29T03:15:12Z"
-updated: "2026-10-31T11:43:25Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Ciappina", "Gorlach", "Lewenstein", "RABBIT", "RABBITT", "Rasputnyi", "Stammer", "三步模型", "压缩态", "压缩真空态", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
+related: ["RABBIT", "RABBITT", "三步模型", "压缩态", "压缩真空态", "固体HHG", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2024-2411.11042-structured-squeezed-light-allows-for-high-harmonic-generatio.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 # 结构化压缩光使圆偏振几何下HHG成为可能：打破经典选择定则
@@ -215,16 +217,12 @@ $$|r, \alpha\rangle_\mu = \hat{D}_\mu(\alpha)\hat{S}_\mu(r)|0\rangle$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ciappina]]
-- [[Gorlach]]
-- [[Lewenstein]]
 - [[RABBIT]]
 - [[RABBITT]]
-- [[Rasputnyi]]
-- [[Stammer]]
 - [[三步模型]]
 - [[压缩态]]
 - [[压缩真空态]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[载波包络相位]]

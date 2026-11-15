@@ -2,7 +2,7 @@
 title: "2024-PhysRevLett_133_206401-large-band-splitting-in-g-wave-altermagnet-crsb"
 type: "papers"
 created: "2026-09-26T12:58:10Z"
-updated: "2026-10-31T11:43:41Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光致相变", "强场超快", "强场超快光学", "自旋劈裂", "非线性光学"]
 source_raw: "2024-PhysRevLett.133.206401-large-band-splitting-in-g-wave-altermagnet-crsb.md"

@@ -2,7 +2,7 @@
 title: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop"
 type: "papers"
 created: "2026-09-26T14:36:27Z"
-updated: "2026-10-24T04:58:49Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "瞬态吸收光谱", "阿秒瞬态吸收"]
 source_raw: "2025-doi-10-1364-oe-495821-simultaneous-referencing-in-attosecond-transient-spectroscop.md"

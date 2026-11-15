@@ -2,9 +2,9 @@
 title: "2026-2606_31335-high-power-polarization-controlled-attosecond-scal"
 type: "papers"
 created: "2026-08-29T17:52:06Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["deepxiv-论文库", "深度解析", "XFEL 偏振可控阿秒软 X 射线 / Athos 光束线"]
-related: ["Berry", "Berry 曲率", "High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "波荡器", "能谷电子学", "自由电子激光", "莫尔超晶格", "谷极化", "超快磁光", "超快自旋动力学", "量子几何", "量子度规", "阿秒瞬态吸收"]
+related: ["Berry 曲率", "High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑表面态", "波荡器", "能谷电子学", "自由电子激光", "莫尔超晶格", "谷极化", "超快磁光", "超快自旋动力学", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2606.31335-high-power-polarization-controlled-attosecond-scal.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,14 +143,15 @@ Gap: 桌面 HHG 已能在软 X 射线产生线偏振阿秒脉冲, 圆偏振只�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses]]
 - [[pump-probe]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[拓扑表面态]]
 - [[波荡器]]
 - [[能谷电子学]]

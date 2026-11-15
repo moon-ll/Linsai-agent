@@ -2,9 +2,9 @@
 title: "Attosecond Transient Polarimetry (eDATAS)"
 type: "papers"
 created: "2026-08-28T11:59:43Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["阿秒科学", "瞬态吸收光谱", "偏振测量", "椭偏二色性", "XUV偏振诊断"]
-related: ["2608.20821", "Attosecond Transient Polarimetry", "Han", "Krausz", "XUV polarization metrology", "attosecond transient absorption spectroscopy", "elliptical dichroism", "helium autoionization", "圆二色性", "瞬态吸收光谱", "阿秒瞬态吸收", "阿秒科学"]
+related: ["2608.20821", "Attosecond Transient Polarimetry", "XUV polarization metrology", "attosecond transient absorption spectroscopy", "elliptical dichroism", "helium autoionization", "固体HHG", "圆二色性", "拍赫兹电子学", "瞬态吸收光谱", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2608.20821-attosecond-transient-polarimetry.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -142,13 +142,13 @@ Gap: cDATAS(circular-dichroic ATAS)与 lDATAS(linear-dichroic ATAS)各自覆盖�
 
 - [[2608.20821]]
 - [[Attosecond Transient Polarimetry]]
-- [[Han]]
-- [[Krausz]]
 - [[XUV polarization metrology]]
 - [[attosecond transient absorption spectroscopy]]
 - [[elliptical dichroism]]
 - [[helium autoionization]]
+- [[固体HHG]]
 - [[圆二色性]]
+- [[拍赫兹电子学]]
 - [[瞬态吸收光谱]]
 - [[阿秒瞬态吸收]]
 - [[阿秒科学]]

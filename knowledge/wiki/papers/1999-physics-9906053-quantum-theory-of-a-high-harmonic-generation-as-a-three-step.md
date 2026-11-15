@@ -1,18 +1,16 @@
 ---
-
 title: "1999-physics-9906053-quantum-theory-of-a-high-harmonic-generation-as-a-three-step"
 type: "papers"
 created: "2026-08-29T18:27:05Z"
-updated: "2026-08-30T04:53:51Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Corkum", "三步模型", "高次谐波产生"]
+related: ["三步模型", "固体HHG", "高次谐波产生"]
 source_raw: "1999-physics-9906053-quantum-theory-of-a-high-harmonic-generation-as-a-three-step.md"
-auto_grown: true
-review_status: "pending"
 growth_stage: "seedling"
 confidence: 0.5
+auto_grown: true
+review_status: "pending"
 digest_level: "abstract"
-
 ---
 
 • ---
@@ -61,13 +59,6 @@ digest_level: "abstract"
   - 原始材料：1999-physics-9906053-quantum-theory-of-a-high-harmonic-generation-as-a-three-step.md
   - 蒸馏时间：2026-08-29T18:26:48Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Corkum]]
-- [[三步模型]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -85,3 +76,11 @@ digest_level: "abstract"
 **适用边界**：输入摘要未给具体激光参数（强度/波长/脉冲形状）——飞秒/阿秒实验参数下的可迁移性需逐案评估；H⁻ 为单活性电子弱束缚体系，向复杂分子/固体 HHG 的推广不明；相干 ATI 通道叠加在实际实验中受聚焦体积平均/电离耗尽/空间非均匀性的影响未讨论；1999 年计算资源下该方法的数值效率在现代长波长高次谐波谱计算中的竞争力待验证。
 **代表作**：M. V. Kuchiev, V. N. Ostrovsky, Quantum theory of high harmonic generation as a three-step process（arXiv:physics/9906053，1999，历史奠基）
 *方法卡回补 2026-10-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[三步模型]]
+- [[固体HHG]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

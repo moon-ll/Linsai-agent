@@ -2,9 +2,9 @@
 title: "Quantum light HHG cutoff beyond classical three-step model"
 type: "papers"
 created: "2026-11-07T11:49:49Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Gorlach"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Gorlach et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gorlach]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

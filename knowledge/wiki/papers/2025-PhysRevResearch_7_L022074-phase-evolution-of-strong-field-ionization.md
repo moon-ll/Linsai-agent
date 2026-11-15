@@ -2,7 +2,7 @@
 title: "2025-PhysRevResearch_7_L022074-phase-evolution-of-strong-field-ionization"
 type: "papers"
 created: "2026-09-26T13:44:52Z"
-updated: "2026-10-26T04:58:07Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["TDSE", "general-attosecond-streaking-20260822", "strong-field-ionization", "强场电离", "强场超快", "瞬态吸收光谱", "阿秒条纹相机", "阿秒瞬态吸收"]
 source_raw: "2025-PhysRevResearch.7.L022074-phase-evolution-of-strong-field-ionization.md"

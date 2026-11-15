@@ -2,9 +2,9 @@
 title: "2025-s41563-025-02252-4-superconducting-magic-angle-twisted-trilayer-graphene-hosts"
 type: "papers"
 created: "2026-09-27T04:53:41Z"
-updated: "2026-10-25T19:02:02Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["强关联体系", "强场超快", "非线性光学"]
+related: ["固体HHG", "强关联体系", "强场超快", "非线性光学"]
 source_raw: "2025-s41563-025-02252-4-superconducting-magic-angle-twisted-trilayer-graphene-hosts.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,6 +85,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[固体HHG]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[非线性光学]]

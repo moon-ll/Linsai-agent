@@ -2,9 +2,9 @@
 title: "2025-2504_07682-hallmarks-of-terahertz-magnon-currents-in-an-antiferromagnet"
 type: "papers"
 created: "2026-08-29T10:07:01Z"
-updated: "2026-10-31T11:44:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "强场泵浦-探测", "强场驱动", "自旋泵浦", "莫尔超晶格", "量子几何"]
+related: ["强场泵浦-探测", "强场驱动", "自旋泵浦", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2504.07682-hallmarks-of-terahertz-magnon-currents-in-an-antiferromagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -106,7 +106,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[强场泵浦-探测]]
 - [[强场驱动]]
 - [[自旋泵浦]]

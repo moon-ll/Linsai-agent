@@ -2,9 +2,9 @@
 title: "自动微分求 PDE 残差"
 type: "methods"
 created: "2026-10-03T03:02:44Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-14T11:34:42Z"
 tags: ["方法学", "#type/method"]
-related: ["TDSE", "TDSE求解器", "固体HHG数值计算方法体系", "正演模型数值校验判据_R1_双基准", "相位匹配"]
+related: ["TDSE", "TDSE求解器", "固体HHG", "固体HHG数值计算方法体系", "正演模型数值校验判据_R1_双基准", "相位匹配"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.5
@@ -58,6 +58,7 @@ settled_count: 2
 
 - [[TDSE]]
 - [[TDSE求解器]]
+- [[固体HHG]]
 - [[固体HHG数值计算方法体系]]
 - [[正演模型数值校验判据_R1_双基准]]
 - [[相位匹配]]

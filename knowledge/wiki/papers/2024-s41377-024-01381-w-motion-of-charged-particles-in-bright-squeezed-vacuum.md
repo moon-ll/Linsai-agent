@@ -2,7 +2,7 @@
 title: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum"
 type: "papers"
 created: "2026-09-26T21:50:29Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "压缩真空态", "强场超快", "强场高次谐波", "明亮压缩真空", "明亮压缩真空（BSV）", "量子几何", "高次谐波产生"]
 source_raw: "2024-s41377-024-01381-w-motion-of-charged-particles-in-bright-squeezed-vacuum.md"

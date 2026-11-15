@@ -2,9 +2,9 @@
 title: "电场可开关的 PT 对称反铁磁体中的手性磁振子"
 type: "papers"
 created: "2026-11-10T04:58:59Z"
-updated: "2026-11-10T05:33:46Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["PT对称反铁磁", "手性磁振子", "电场开关", "磁振子自旋流", "强场超快光学"]
-related: ["Yan", "反铁磁绝缘体", "强场超快", "强场超快光学", "磁振子手性劈裂", "自旋流", "隐藏偶极矩", "非易失磁控"]
+related: ["反铁磁绝缘体", "强场超快", "强场超快光学", "磁振子手性劈裂", "自旋流", "隐藏偶极矩", "非易失磁控"]
 source_raw: "2026-2601.16052-electric-switchable-chiral-magnons-in-pt-symmetric-antiferro.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,18 +70,6 @@ review_status: "pending"
 - 论文：Jinyang Ni 等，*Electric-Switchable Chiral Magnons in PT-Symmetric Antiferromagnets*，arXiv:2601.16052，2026
 - 蒸馏时间：2026-11-10T04:58:59Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Yan]]
-- [[反铁磁绝缘体]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[磁振子手性劈裂]]
-- [[自旋流]]
-- [[隐藏偶极矩]]
-- [[非易失磁控]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -100,3 +88,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract）从简：无法判断结果来自解析模型/第一性原理/实验，误差范围不可核验；「巨手性劈裂」稳健性（电场方向/晶向/有限温度/材料变化）待检验；开关状态定义待明确（劈裂切换 vs 分支占据/传播方向/净自旋流切换）；非易失性实验标准（保持时间/写入能耗/切换速度/循环稳定性）未知；0.2 V/Å 器件可达性（介电击穿/离子迁移）是关键问题；PT 对称性角色需细致拆解（电场破坏亚晶格对称性≠全部 PT 对称被破坏）；无超快光学内容。
 **代表作**：arXiv:2601.16052（Jinyang Ni 等，2026），Electric-Switchable Chiral Magnons in PT-Symmetric Antiferromagnets（chiral-hhg/磁振子电控方向素材）
 *方法卡回补 2026-11-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[反铁磁绝缘体]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[磁振子手性劈裂]]
+- [[自旋流]]
+- [[隐藏偶极矩]]
+- [[非易失磁控]]
+<!-- /linsai-wikilinks -->

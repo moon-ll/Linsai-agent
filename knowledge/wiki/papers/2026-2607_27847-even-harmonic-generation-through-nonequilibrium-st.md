@@ -2,9 +2,9 @@
 title: "偶次谐波的新来源：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）"
 type: "papers"
 created: "2026-08-15T23:14:39Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["固体HHG", "偶次谐波", "对称性破缺", "开放量子系统", "Lindblad主方程", "非平衡稳态", "高次谐波", "SSH模型", "输运电流", "论文精读"]
-related: ["2607.27847", "Berry", "Berry 曲率", "Ghimire", "HHG选择定则", "Han", "SSH模型", "TDDFT", "Yan", "general-bsv-driven-hhg-quantum-20260726", "偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "光波电子学", "协方差矩阵", "固体高次谐波", "圆二色性", "强场驱动", "相位匹配", "耗散动力学", "超快非线性光谱", "输运电流探测", "量子输运", "非线性光学", "非线性霍尔效应", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2607.27847", "Berry 曲率", "HHG选择定则", "SSH模型", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）", "光波电子学", "协方差矩阵", "固体HHG", "固体高次谐波", "圆二色性", "强场驱动", "相位匹配", "耗散动力学", "超快非线性光谱", "输运电流探测", "量子输运", "非线性光学", "非线性霍尔效应", "驱动-耗散系统", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.27847-even-harmonic-generation-through-nonequilibrium-st.md"
 growth_stage: "mature"
 confidence: 0.7
@@ -155,18 +155,15 @@ I have all the content needed. Now I'll compile the structured notes.
 ## 关联概念
 
 - [[2607.27847]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Ghimire]]
 - [[HHG选择定则]]
-- [[Han]]
 - [[SSH模型]]
 - [[TDDFT]]
-- [[Yan]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[偶次谐波的新机制：非平衡稳态对称性破缺（Even-harmonic generation through nonequilibrium steady-state symmetry breaking）]]
 - [[光波电子学]]
 - [[协方差矩阵]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[圆二色性]]
 - [[强场驱动]]

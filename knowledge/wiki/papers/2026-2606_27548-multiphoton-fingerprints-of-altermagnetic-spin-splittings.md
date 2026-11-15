@@ -2,9 +2,9 @@
 title: "Multiphoton Fingerprints of Altermagnetic Spin Splittings"
 type: "papers"
 created: "2026-08-28T11:25:41Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["交变磁体", "multiphoton", "nonlinear-optics", "spin-splitting", "symmetry-selection", "ultrafast-probe"]
-related: ["2606.27548", "Berry", "CrSb", "Han", "MnPS3", "Rashba-spin-orbit", "TDDFT", "Yan", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "order-parameter-readout", "polarization-resolved-NLO", "pump-probe", "two-photon-absorption", "Šmejkal", "交变磁体", "反常霍尔效应", "强场超快", "自旋劈裂", "非线性光学", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["2606.27548", "CrSb", "MnPS3", "Rashba-spin-orbit", "TDDFT", "d-wave-spin-splitting", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "order-parameter-readout", "polarization-resolved-NLO", "pump-probe", "two-photon-absorption", "交变磁体", "反常霍尔效应", "强场超快", "自旋劈裂", "非线性光学", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2026-2606.27548-multiphoton-fingerprints-of-altermagnetic-spin-splittings.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -140,13 +140,10 @@ merged_from: ["wiki/papers/2606.27548.md"]
 ## 关联概念
 
 - [[2606.27548]]
-- [[Berry]]
 - [[CrSb]]
-- [[Han]]
 - [[MnPS3]]
 - [[Rashba-spin-orbit]]
 - [[TDDFT]]
-- [[Yan]]
 - [[d-wave-spin-splitting]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
@@ -154,7 +151,6 @@ merged_from: ["wiki/papers/2606.27548.md"]
 - [[polarization-resolved-NLO]]
 - [[pump-probe]]
 - [[two-photon-absorption]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]

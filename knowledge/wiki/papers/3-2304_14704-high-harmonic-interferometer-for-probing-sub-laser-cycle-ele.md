@@ -2,9 +2,9 @@
 title: "3-2304_14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele"
 type: "papers"
 created: "2026-08-29T06:01:14Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Lange", "Uchida", "亚周期电子动力学", "强场超快", "强场超快光学", "强场驱动", "载波包络相位", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "亚周期电子动力学", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "载波包络相位", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "3-2304.14704-high-harmonic-interferometer-for-probing-sub-laser-cycle-ele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -244,11 +244,9 @@ Gabor 变换重建 HH 时间轮廓，实验与模拟良好一致，揭示了 WSe
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Lange]]
-- [[Uchida]]
 - [[亚周期电子动力学]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

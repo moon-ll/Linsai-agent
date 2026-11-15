@@ -2,9 +2,9 @@
 title: "Cooper minimum of high-order harmonic spectra from MgO crystal in an ultrashort laser pulse"
 type: "papers"
 created: "2026-10-17T01:27:23Z"
-updated: "2026-10-31T11:40:21Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["HHG", "固体高次谐波", "Cooper极小", "MgO晶体", "跃迁偶极矩", "能带-动量对应"]
-related: ["Kronig-Penney能带与Landau-Zener跃迁关联", "三步模型", "固体高次谐波", "固体高次谐波中的Cooper极小", "带内/带间贡献的分离", "强关联体系", "强场超快", "强场超快光学", "跃迁偶极矩的能带动量表征"]
+related: ["Kronig-Penney能带与Landau-Zener跃迁关联", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波中的Cooper极小", "带内/带间贡献的分离", "强关联体系", "强场超快", "强场超快光学", "跃迁偶极矩的能带动量表征"]
 source_raw: "2019-1911.12092-cooper-minimum-of-high-order-harmonic-spectra-from-mgo-cryst.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -77,6 +77,7 @@ Liu 等这篇文章把我一直关心的一个核心问题往前推了一步：�
 
 - [[Kronig-Penney能带与Landau-Zener跃迁关联]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波中的Cooper极小]]
 - [[带内/带间贡献的分离]]

@@ -2,9 +2,9 @@
 title: "量子度规光学选择定则（Quantum metric-based optical selection rules）"
 type: "papers"
 created: "2026-09-02T10:50:32Z"
-updated: "2026-10-31T11:45:48Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["量子度规", "光学选择定则", "能谷对比", "贝里曲率", "强场光学", "deepxiv"]
-related: ["Berry", "Berry curvature", "Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强关联体系", "强场超快", "强场超快光学", "能谷电子学", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry curvature", "Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "high-harmonic generation", "oscillator strength", "pump-probe", "quantum metric", "valley-selective excitation", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强关联体系", "强场超快", "强场超快光学", "能谷电子学", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.09260-quantum-metric-based-optical-selection-rules.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,7 +75,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature]]
 - [[Berry 曲率]]
 - [[MnPS3]]

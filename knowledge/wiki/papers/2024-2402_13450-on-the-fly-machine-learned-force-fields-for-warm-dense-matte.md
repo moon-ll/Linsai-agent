@@ -2,9 +2,9 @@
 title: "On-the-fly Machine Learned Force Fields for Warm Dense Matter Simulations（温密物质在线机器学习力场模拟）"
 type: "papers"
 created: "2026-10-18T10:51:29Z"
-updated: "2026-10-31T11:41:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["机器学习力场", "温密物质", "分子动力学", "DFT", "贝叶斯线性回归", "强场模拟", "计算物理"]
-related: ["pump-probe", "从头算分子动力学", "强场电离", "机器学习势函数", "温密物质", "激光等离子体", "相位匹配", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["pump-probe", "从头算分子动力学", "固体HHG", "强场电离", "机器学习势函数", "温密物质", "激光等离子体", "相位匹配", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2402.13450-on-the-fly-machine-learned-force-fields-for-warm-dense-matte.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -76,6 +76,7 @@ review_status: "pending"
 
 - [[pump-probe]]
 - [[从头算分子动力学]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[机器学习势函数]]
 - [[温密物质]]

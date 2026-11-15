@@ -2,9 +2,9 @@
 title: "2023-2307_14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-08-29T18:04:31Z"
-updated: "2026-10-31T11:41:17Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2307.14693", "High-harmonic spectroscopy of strongly bound excitons in solids", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2307.14693", "High-harmonic spectroscopy of strongly bound excitons in solids", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2307.14693-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -139,6 +139,7 @@ merged_from: ["wiki/papers/2307.14693.md"]
 - [[High-harmonic spectroscopy of strongly bound excitons in solids]]
 - [[TDDFT]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

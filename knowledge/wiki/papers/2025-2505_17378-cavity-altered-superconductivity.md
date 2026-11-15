@@ -2,9 +2,9 @@
 title: "Cavity-altered superconductivity"
 type: "papers"
 created: "2026-10-05T10:51:37Z"
-updated: "2026-10-31T11:45:17Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["腔量子电动力学", "强光-物质耦合", "超导", "hBN-双曲声子极化激元", "分子超导体", "超快光学", "近场光学"]
-related: ["BSV-HHG", "BSV-driven HHG", "Han", "pump-probe", "光-物质强耦合", "声子极化激元", "强场超快", "强场超快光学", "强场驱动", "振动强耦合", "相干控制", "超流密度"]
+related: ["BSV-HHG", "BSV-driven HHG", "pump-probe", "光-物质强耦合", "声子极化激元", "强场超快", "强场超快光学", "强场驱动", "振动强耦合", "相干控制", "超流密度"]
 source_raw: "2025-2505.17378-cavity-altered-superconductivity.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,7 +75,6 @@ review_status: "pending"
 
 - [[BSV-HHG]]
 - [[BSV-driven HHG]]
-- [[Han]]
 - [[pump-probe]]
 - [[光-物质强耦合]]
 - [[声子极化激元]]

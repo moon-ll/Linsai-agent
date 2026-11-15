@@ -2,9 +2,9 @@
 title: "带间-带内双通道 HHG 发射机制"
 type: "concepts"
 created: "2026-10-31T11:39:09Z"
-updated: "2026-10-31T11:39:09Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["自旋劈裂"]
+related: ["固体HHG", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -19,5 +19,6 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[固体HHG]]
 - [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

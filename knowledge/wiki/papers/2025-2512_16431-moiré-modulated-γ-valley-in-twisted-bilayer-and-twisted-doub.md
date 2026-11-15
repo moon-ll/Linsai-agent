@@ -2,9 +2,9 @@
 title: "2025-2512_16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub"
 type: "papers"
 created: "2026-09-27T02:31:53Z"
-updated: "2026-10-31T11:47:30Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2512.16431", "Berry", "Berry 曲率", "Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "反常霍尔效应", "圆二色性", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何"]
+related: ["2512.16431", "Berry 曲率", "Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "反常霍尔效应", "圆二色性", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2512.16431-moiré-modulated-γ-valley-in-twisted-bilayer-and-twisted-doub.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -131,7 +131,6 @@ merged_from: ["wiki/papers/2512.16431.md"]
 ## 关联概念
 
 - [[2512.16431]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Moiré-modulated Γ valley in twisted bilayer and twisted double-bilayer MoTe2]]
 - [[arpes]]

@@ -2,9 +2,9 @@
 title: "rescore-r0"
 type: "concepts"
 created: "2026-10-31T11:25:26Z"
-updated: "2026-10-31T11:38:52Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Berry曲率", "PLAN", "Tyulnev", "dmft", "压缩真空态", "固体高次谐波", "电荷密度波", "贝里联络", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "PLAN", "dmft", "压缩真空态", "固体HHG", "固体高次谐波", "电荷密度波", "贝里联络", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "rescore-r0.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -73,13 +73,12 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[PLAN]]
-- [[Tyulnev]]
 - [[dmft]]
 - [[压缩真空态]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[电荷密度波]]
 - [[贝里联络]]

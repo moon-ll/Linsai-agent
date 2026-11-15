@@ -2,9 +2,9 @@
 title: "2026-2503_14531-robust-strong-field-theory-model-for-ultrafast-ele"
 type: "papers"
 created: "2026-08-29T16:39:13Z"
-updated: "2026-10-31T11:48:16Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["2408.03105", "2504.06130", "2507.02673", "Berry", "Berry 曲率", "NILES", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "TDSE", "三步模型", "光波电子学", "强场驱动", "有限尺寸效应", "波形控制", "莫尔超晶格", "载波包络相位", "载波包络相位控制", "量子几何", "量子度规", "隧穿时间"]
+related: ["2408.03105", "2504.06130", "2507.02673", "Berry 曲率", "NILES", "Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions", "TDSE", "三步模型", "光波电子学", "固体HHG", "强场驱动", "有限尺寸效应", "波形控制", "莫尔超晶格", "载波包络相位", "载波包络相位控制", "量子几何", "量子度规", "隧穿时间"]
 source_raw: "2026-2503.14531-robust-strong-field-theory-model-for-ultrafast-ele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -142,13 +142,13 @@ Gap: MIM (金属-绝缘体-金属) 隧穿纳米结在超快科学聚光灯下—
 - [[2408.03105]]
 - [[2504.06130]]
 - [[2507.02673]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[NILES]]
 - [[Robust strong-field theory model for ultrafast electron transport through metal-insulator-metal tunneling nanojunctions]]
 - [[TDSE]]
 - [[三步模型]]
 - [[光波电子学]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[有限尺寸效应]]
 - [[波形控制]]

@@ -2,9 +2,9 @@
 title: "2024-2406_18729-orbital-magnetic-field-driven-metal-insulator-transition-in"
 type: "papers"
 created: "2026-09-26T21:38:38Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["BSV-driven HHG", "Berry", "Wang", "dmft", "强关联体系", "强场驱动", "精确对角化", "非线性光学"]
+related: ["BSV-driven HHG", "dmft", "强关联体系", "强场驱动", "精确对角化", "非线性光学"]
 source_raw: "2024-2406.18729-orbital-magnetic-field-driven-metal-insulator-transition-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,8 +100,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[BSV-driven HHG]]
-- [[Berry]]
-- [[Wang]]
 - [[dmft]]
 - [[强关联体系]]
 - [[强场驱动]]

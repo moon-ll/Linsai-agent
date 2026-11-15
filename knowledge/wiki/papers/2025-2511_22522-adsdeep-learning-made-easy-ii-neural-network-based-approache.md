@@ -2,9 +2,9 @@
 title: "AdS/Deep-Learning made easy II：基于神经网络的全息与反问题方法"
 type: "papers"
 created: "2026-10-09T04:52:19Z"
-updated: "2026-10-31T11:47:14Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["深度学习", "物理信息神经网络", "神经ODE", "全息", "反问题", "QCD状态方程", "强场物理"]
-related: ["Lewenstein", "TDSE", "general-quantum-geometry-inversion-20260726", "强场反问题", "强场电离", "强场超快", "强场超快光学", "有效势重建", "物理信息机器学习", "神经网络反演", "阿秒瞬态吸收", "阿秒重建", "高次谐波产生"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "强场反问题", "强场电离", "强场超快", "强场超快光学", "有效势重建", "物理信息机器学习", "神经网络反演", "阿秒瞬态吸收", "阿秒重建", "高次谐波产生"]
 source_raw: "2025-2511.22522-adsdeep-learning-made-easy-ii-neural-network-based-approache.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -100,7 +100,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lewenstein]]
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场反问题]]

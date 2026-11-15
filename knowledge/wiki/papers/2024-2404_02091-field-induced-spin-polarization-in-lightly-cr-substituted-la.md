@@ -2,9 +2,9 @@
 title: "2024-2404_02091-field-induced-spin-polarization-in-lightly-cr-substituted-la"
 type: "papers"
 created: "2026-08-29T02:18:55Z"
-updated: "2026-10-31T11:42:05Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2404.02091", "Berry", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["2404.02091", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2404.02091-field-induced-spin-polarization-in-lightly-cr-substituted-la.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -105,7 +105,6 @@ Cr 溶解度极低（≤9%）的物理原因（尺寸失配/电荷不平衡/相�
 ## 关联概念
 
 - [[2404.02091]]
-- [[Berry]]
 - [[CrSb]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

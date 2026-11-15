@@ -2,9 +2,9 @@
 title: "2026-2606_31358-ultrafast-magnetization-induced-by-linearly-polari"
 type: "papers"
 created: "2026-08-29T17:20:55Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
-related: ["Berry", "Berry 曲率", "MnPS3", "TDDFT", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体", "光波电子学", "光致相变", "圆二色性", "层间耦合", "强关联体系", "强场驱动", "超快磁光", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
+related: ["Berry 曲率", "MnPS3", "TDDFT", "Ultrafast magnetization induced by linearly polarized pulses is widespread in nonmagnetic semiconductors", "交变磁体", "光波电子学", "光致相变", "固体HHG", "圆二色性", "层间耦合", "强关联体系", "强场驱动", "超快磁光", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.31358-ultrafast-magnetization-induced-by-linearly-polari.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -155,7 +155,6 @@ Gap: 线偏振飞秒脉冲在非磁性半导体中诱导超快磁化此前被认
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[TDDFT]]
@@ -163,6 +162,7 @@ Gap: 线偏振飞秒脉冲在非磁性半导体中诱导超快磁化此前被认
 - [[交变磁体]]
 - [[光波电子学]]
 - [[光致相变]]
+- [[固体HHG]]
 - [[圆二色性]]
 - [[层间耦合]]
 - [[强关联体系]]

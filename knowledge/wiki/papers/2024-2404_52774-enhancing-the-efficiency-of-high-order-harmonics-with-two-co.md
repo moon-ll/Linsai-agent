@@ -2,9 +2,9 @@
 title: "双色非共线波混频在熔融石英中增强高次谐波效率"
 type: "papers"
 created: "2026-10-12T18:57:17Z"
-updated: "2026-10-31T11:42:13Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["高次谐波", "固体HHG", "双色场", "非共线波混频", "熔融石英", "XUV相干源"]
-related: ["Ghimire", "Ghimire 等人", "Han", "Lange", "Vampa", "三步模型", "双色场增强", "固体高次谐波", "强场超快", "强场超快光学", "相位匹配", "紧凑型相干源", "非共线几何", "高次谐波产生"]
+related: ["三步模型", "双色场增强", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "相位匹配", "紧凑型相干源", "非共线几何", "高次谐波产生"]
 source_raw: "2024-2404.52774-enhancing-the-efficiency-of-high-order-harmonics-with-two-co.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -109,13 +109,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ghimire]]
-- [[Ghimire 等人]]
-- [[Han]]
-- [[Lange]]
-- [[Vampa]]
 - [[三步模型]]
 - [[双色场增强]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

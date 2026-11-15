@@ -2,9 +2,9 @@
 title: "Colossal Terahertz Magnetoresistance from Magnetic Polarons in EuZn2P2：论文精读"
 type: "papers"
 created: "2026-10-30T10:50:19Z"
-updated: "2026-10-31T11:49:24Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["磁极化子", "太赫兹磁阻", "太赫兹光谱", "强场超快光学"]
-related: ["Berry", "Berry效应", "MnPS3", "Rashba效应", "太赫兹光谱探针", "强场超快", "强场超快光学", "强场超快光谱", "磁极化子磁输运"]
+related: ["Berry效应", "MnPS3", "Rashba效应", "太赫兹光谱探针", "强场超快", "强场超快光学", "强场超快光谱", "磁极化子磁输运"]
 source_raw: "2026-2603.21423-colossal-terahertz-magnetoresistance-from-magnetic-polarons.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -95,7 +95,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry效应]]
 - [[MnPS3]]
 - [[Rashba效应]]

@@ -2,9 +2,9 @@
 title: "2026-2607_15009-ridge-spin-layer-coupling-and-emergent-ridgetronic"
 type: "papers"
 created: "2026-08-29T16:14:16Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Šmejkal", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
+related: ["Berry 曲率", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
 source_raw: "2026-2607.15009-ridge-spin-layer-coupling-and-emergent-ridgetronic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,9 +129,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,7 +2,7 @@
 title: "High-power attosecond X-ray free-electron lasers: physics and design strategy"
 type: "papers"
 created: "2026-10-16T04:54:00Z"
-updated: "2026-10-31T11:49:51Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["attosecond-science", "X-ray-FEL", "free-electron-laser", "strong-field", "ultrafast", "high-power-X-ray", "Shanghai-APSin", "DESY", "European-XFEL"]
 related: ["X-ray-source-design", "attosecond-pulse-generation", "attosecond-streaking", "pump-probe", "strong-field-ultrafast", "strong-field-ultrafast-optics", "强场超快", "强场超快光学", "自由电子激光"]
 source_raw: "2026-2604.18447-high-power-attosecond-x-ray-free-electron-lasers-physics-and.md"

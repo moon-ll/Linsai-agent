@@ -2,9 +2,9 @@
 title: "Altermagnetism in the layered intercalated transition metal dichalcogenide CoNb4Se8"
 type: "papers"
 created: "2026-11-01T04:54:23Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["topic/交错磁体", "topic/二维磁性", "topic/自旋电子学"]
-related: ["2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2408.08835", "2411.18761", "2503.16670", "Berry", "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）", "CrSb", "Ghimire", "Han", "MnPS3", "arpes", "Šmejkal", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "谷极化", "谷极化增强", "量子几何"]
+related: ["2024-2411_18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be", "2408.08835", "2411.18761", "2503.16670", "CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）", "CrSb", "MnPS3", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "电荷密度波", "自旋劈裂", "谷极化", "谷极化增强", "量子几何"]
 source_raw: "2024-2408.08835-altermagnetism-in-the-layered-intercalated-transition-metal.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -210,14 +210,10 @@ Memory is at capacity with routine lit_search/lit_read logs. The notes file is w
 - [[2408.08835]]
 - [[2411.18761]]
 - [[2503.16670]]
-- [[Berry]]
 - [[CoNb4Se8 层状交变磁性化合物的电子结构（ARPES+DFT）]]
 - [[CrSb]]
-- [[Ghimire]]
-- [[Han]]
 - [[MnPS3]]
 - [[arpes]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]

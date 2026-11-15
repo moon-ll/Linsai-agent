@@ -2,9 +2,9 @@
 title: "2023-2309_02647-extension-of-all-optical-reconstruction-method-for-isolated"
 type: "papers"
 created: "2026-09-27T03:21:26Z"
-updated: "2026-10-31T11:41:20Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["FROG", "Wang", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态量子相位", "载波包络相位", "量子几何", "阿秒科学", "阿秒脉冲串"]
+related: ["FROG", "key-transient-quantum-phase-optical-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "瞬态量子相位", "载波包络相位", "量子几何", "阿秒科学", "阿秒脉冲串"]
 source_raw: "2023-2309.02647-extension-of-all-optical-reconstruction-method-for-isolated.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,7 +129,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[FROG]]
-- [[Wang]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

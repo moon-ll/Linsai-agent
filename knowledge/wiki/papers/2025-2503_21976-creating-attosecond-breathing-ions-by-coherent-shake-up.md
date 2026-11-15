@@ -2,9 +2,9 @@
 title: "2025-2503_21976-creating-attosecond-breathing-ions-by-coherent-shake-up"
 type: "papers"
 created: "2026-09-26T21:18:15Z"
-updated: "2026-10-24T10:57:36Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2503.21976", "COLTRIMS", "Krausz", "强场超快", "强场驱动", "量子几何", "阿秒瞬态吸收"]
+related: ["2503.21976", "COLTRIMS", "强场超快", "强场驱动", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2025-2503.21976-creating-attosecond-breathing-ions-by-coherent-shake-up.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -119,7 +119,6 @@ digest_level: "fulltext"
 
 - [[2503.21976]]
 - [[COLTRIMS]]
-- [[Krausz]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[量子几何]]

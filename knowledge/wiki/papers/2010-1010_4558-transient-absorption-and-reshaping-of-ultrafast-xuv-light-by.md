@@ -2,7 +2,7 @@
 title: "2010-1010_4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by"
 type: "papers"
 created: "2026-08-29T15:33:10Z"
-updated: "2026-10-31T11:39:52Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["TDSE", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "自由电子激光", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2010-1010.4558-transient-absorption-and-reshaping-of-ultrafast-xuv-light-by.md"

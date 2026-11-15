@@ -2,9 +2,9 @@
 title: "MoS₂ 单层 A、B 激子共振附近 HHG 的直接观测（Peterka et al.）"
 type: "papers"
 created: "2026-11-07T08:24:18Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Peterka"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Peterka 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Peterka]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

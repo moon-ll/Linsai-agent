@@ -2,9 +2,9 @@
 title: "2026-2507_04115-modular-multiscale-approach-to-modelling-high-harm"
 type: "papers"
 created: "2026-08-29T17:16:14Z"
-updated: "2026-10-31T11:48:21Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["BSV-driven HHG", "FROG", "TDSE", "三步模型", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
+related: ["BSV-driven HHG", "FROG", "TDSE", "三步模型", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2507.04115-modular-multiscale-approach-to-modelling-high-harm.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,6 +112,7 @@ digest_level: "fulltext"
 - [[FROG]]
 - [[TDSE]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

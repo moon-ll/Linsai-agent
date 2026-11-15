@@ -2,7 +2,7 @@
 title: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi"
 type: "papers"
 created: "2026-09-26T23:37:22Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers", "general-attosecond-streaking-20260822", "啁啾脉冲放大", "孤立阿秒脉冲", "强场超快", "强场超快光学", "载波包络相位", "阿秒条纹相机", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-s41467-026-76827-3-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"

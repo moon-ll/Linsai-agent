@@ -2,9 +2,9 @@
 title: "2025-2406_16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac"
 type: "papers"
 created: "2026-08-29T03:37:21Z"
-updated: "2026-10-31T11:43:58Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2406.16532", "Berry", "Berry 曲率", "Han", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "谷极化", "量子几何", "量子度规", "量子输运"]
+related: ["2406.16532", "Berry 曲率", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "谷极化", "量子几何", "量子度规", "量子输运"]
 source_raw: "2025-2406.16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,9 +150,7 @@ TBG 自 2018 年被发现以来（ Cao et al., Nature 2018 ），其平带中的
 ## 关联概念
 
 - [[2406.16532]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[强关联体系]]
 - [[强场超快]]

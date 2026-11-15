@@ -2,9 +2,9 @@
 title: "Position: Bayesian Statistics Facilitates Stakeholder Participation in Evaluation of Generative AI"
 type: "papers"
 created: "2026-10-19T10:52:55Z"
-updated: "2026-10-31T11:45:01Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["bayesian-statistics", "generative-ai", "uncertainty-quantification", "stakeholder-evaluation"]
-related: ["Holder", "不确定性量化", "强场超快", "强场超快光学", "评估方法论", "贝叶斯推断", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["不确定性量化", "强场超快", "强场超快光学", "评估方法论", "贝叶斯推断", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.15211-position-bayesian-statistics-facilitates-stakeholder-partici.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -57,7 +57,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Holder]]
 - [[不确定性量化]]
 - [[强场超快]]
 - [[强场超快光学]]

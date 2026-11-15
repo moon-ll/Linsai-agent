@@ -2,7 +2,7 @@
 title: "2019-doi-10-1051-epjconf-201920501021-complete-characterisation-of-attosecond-sxr-pulses-generated"
 type: "papers"
 created: "2026-09-27T02:50:16Z"
-updated: "2026-10-31T11:40:23Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "阿秒条纹相机", "阿秒科学", "高次谐波产生"]
 source_raw: "2019-doi-10-1051-epjconf-201920501021-complete-characterisation-of-attosecond-sxr-pulses-generated.md"

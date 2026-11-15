@@ -2,9 +2,9 @@
 title: "Real-space perspective on dephasing in solid-state high harmonic generation"
 type: "papers"
 created: "2026-10-08T10:54:08Z"
-updated: "2026-10-31T11:43:09Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["solid-state-HHG", "dephasing", "real-space-method", "Wannier-Stark", "ultrafast-dynamics", "strong-field"]
-related: ["2109.07693", "2401.12929", "Berry", "Berry 曲率", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "Silva", "TDDFT", "TDSE", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "Wannier-Stark localization", "dephasing time in HHG", "quantum geometry inversion", "real-space semiclassical model", "solid-state high harmonic generation", "固态高次谐波", "层间耦合", "强场超快", "范德华异质结", "量子几何", "高次谐波产生"]
+related: ["2109.07693", "2401.12929", "Berry 曲率", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "TDDFT", "TDSE", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "Wannier-Stark localization", "dephasing time in HHG", "quantum geometry inversion", "real-space semiclassical model", "solid-state high harmonic generation", "固态高次谐波", "层间耦合", "强场超快", "范德华异质结", "量子几何", "高次谐波产生"]
 source_raw: "2024-2410.04512-real-space-perspective-on-dephasing-in-solid-state-high-harm.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,10 +67,8 @@ review_status: "pending"
 
 - [[2109.07693]]
 - [[2401.12929]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）]]
-- [[Silva]]
 - [[TDDFT]]
 - [[TDSE]]
 - [[Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids]]

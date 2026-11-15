@@ -2,9 +2,9 @@
 title: "2013-1302_4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato"
 type: "papers"
 created: "2026-08-29T15:58:58Z"
-updated: "2026-10-31T11:39:56Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Sodemann", "强场超快", "强场超快光学", "强场驱动", "量子几何", "阿秒科学"]
+related: ["固体HHG", "强场超快", "强场超快光学", "强场驱动", "量子几何", "阿秒科学"]
 source_raw: "2013-1302.4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,7 +100,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Sodemann]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers"
 type: "papers"
 created: "2026-10-11T10:51:48Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["attosecond-science", "HHG", "Yb-laser", "post-compression", "attosecond-streaking", "VMI", "isolated-attosecond-pulse"]
-related: ["Long", "VMI", "angle-resolved photoelectron spectroscopy", "attosecond streaking", "isolated attosecond pulse generation", "post-compression", "water-window / soft X-ray HHG", "孤立阿秒脉冲", "阿秒科学"]
+related: ["VMI", "angle-resolved photoelectron spectroscopy", "attosecond streaking", "isolated attosecond pulse generation", "post-compression", "water-window / soft X-ray HHG", "孤立阿秒脉冲", "阿秒科学"]
 source_raw: "2026-2410.xxxxx-bright-isolated-light-pulses-reaching-18-attoseconds-from-hi.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -73,7 +73,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Long]]
 - [[VMI]]
 - [[angle-resolved photoelectron spectroscopy]]
 - [[attosecond streaking]]

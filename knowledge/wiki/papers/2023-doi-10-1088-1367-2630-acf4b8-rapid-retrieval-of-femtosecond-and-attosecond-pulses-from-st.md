@@ -2,7 +2,7 @@
 title: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-09-27T02:37:03Z"
-updated: "2026-10-31T11:41:31Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "阿秒条纹相机"]
 source_raw: "2023-doi-10-1088-1367-2630-acf4b8-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"

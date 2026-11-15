@@ -2,9 +2,9 @@
 title: "DFT+U 第一性原理能带计算（含自旋轨道耦合）"
 type: "methods"
 created: "2026-10-16T16:46:33Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
-related: ["1406.5137", "2512.23904", "Han", "arXivID", "arpes", "竞争性反铁磁相：多铁性纤锌矿过渡金属硫族化合物", "自旋劈裂"]
+related: ["1406.5137", "2512.23904", "arXivID", "arpes", "竞争性反铁磁相：多铁性纤锌矿过渡金属硫族化合物", "自旋劈裂"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -57,7 +57,6 @@ settled_count: 1
 
 - [[1406.5137]]
 - [[2512.23904]]
-- [[Han]]
 - [[arXivID]]
 - [[arpes]]
 - [[竞争性反铁磁相：多铁性纤锌矿过渡金属硫族化合物]]

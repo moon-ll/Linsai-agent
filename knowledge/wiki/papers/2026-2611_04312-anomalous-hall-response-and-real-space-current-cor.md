@@ -2,9 +2,9 @@
 title: "菱面石墨烯反常霍尔响应与实空间电流关联（Bi & Varma 2026）"
 type: "papers"
 created: "2026-11-10T11:11:30Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["能谷电子学", "反常霍尔效应", "菱面石墨烯", "Berry曲率", "Wilson环", "量子反常霍尔绝缘体"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Haldane模型", "反常霍尔效应", "强场超快", "强场驱动", "拓扑边缘态", "能谷极化", "能谷电子学", "谷极化", "贝里相位"]
+related: ["Berry 曲率", "Berry曲率", "Haldane模型", "反常霍尔效应", "强场超快", "强场驱动", "拓扑边缘态", "能谷极化", "能谷电子学", "谷极化", "贝里相位"]
 source_raw: "2026-2611.04312-anomalous-hall-response-and-real-space-current-cor.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,22 +47,6 @@ review_status: "pending"
 - 原始材料：2026-2611.04312-anomalous-hall-response-and-real-space-current-cor.md
 - 蒸馏时间：2026-11-10T11:11:30Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry]]
-- [[Berry 曲率]]
-- [[Berry曲率]]
-- [[Haldane模型]]
-- [[反常霍尔效应]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[拓扑边缘态]]
-- [[能谷极化]]
-- [[能谷电子学]]
-- [[谷极化]]
-- [[贝里相位]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -80,3 +64,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract）从简：Wilson 环干涉图景与动量空间贝里相位表述的定量对应未给出；强场扰动（非平衡含时驱动）下 Wilson 环通道是否可定义、弛豫时间尺度未知（决定超快开关霍尔响应可行性）；局域势诱导环流的实验特征信号（扫描 SQUID/NV 磁成像空间分布）未载；门压改变「电荷密度主导顶/底层」前提的破坏阈值需查全文；Wilson 环实例构型细节摘要未给。
 **代表作**：arXiv:2611.04312（Bi & Varma, 2026），Anomalous Hall response and real-space current correlations in rhombohedral graphene（能谷电子学/拓扑输运强场调控机制文献支撑）
 *方法卡回补 2026-11-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Haldane模型]]
+- [[反常霍尔效应]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[拓扑边缘态]]
+- [[能谷极化]]
+- [[能谷电子学]]
+- [[谷极化]]
+- [[贝里相位]]
+<!-- /linsai-wikilinks -->

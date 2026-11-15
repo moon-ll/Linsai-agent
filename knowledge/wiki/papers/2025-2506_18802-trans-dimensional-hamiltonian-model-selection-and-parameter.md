@@ -2,9 +2,9 @@
 title: "Trans-dimensional Hamiltonian 模型选择与参数估计笔记"
 type: "papers"
 created: "2026-10-06T04:53:00Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["贝叶斯推断", "RJMCMC", "稀疏数据反演", "Hamiltonian重建", "模型选择"]
-related: ["2506.18802", "Long", "general-new-idea-20260822", "parallel tempering", "trans-dimensional inference", "强场电离", "强场电离动力学", "强场超快", "阿秒瞬态吸收", "高次谐波光谱反演"]
+related: ["2506.18802", "general-new-idea-20260822", "parallel tempering", "trans-dimensional inference", "强场电离", "强场电离动力学", "强场超快", "阿秒瞬态吸收", "高次谐波光谱反演"]
 source_raw: "2025-2506.18802-trans-dimensional-hamiltonian-model-selection-and-parameter.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -110,7 +110,6 @@ merged_from: ["wiki/papers/2506.18802.md"]
 ## 关联概念
 
 - [[2506.18802]]
-- [[Long]]
 - [[general-new-idea-20260822]]
 - [[parallel tempering]]
 - [[trans-dimensional inference]]

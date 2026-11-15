@@ -2,9 +2,9 @@
 title: "2026-2609_11858-sub-cycle-doublon-holon-dynamics-in-one-dimensiona"
 type: "papers"
 created: "2026-10-23T10:53:34Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2609.11858", "Berry", "Berry 曲率", "Floquet工程", "Luu", "Mott绝缘体", "dmft", "三步模型", "低阶谐波窗口（1-4 阶）", "孤立阿秒脉冲", "强场高次谐波", "精确对角化", "量子几何", "高次谐波产生"]
+related: ["2609.11858", "Berry 曲率", "Floquet工程", "Mott绝缘体", "dmft", "三步模型", "低阶谐波窗口（1-4 阶）", "固体HHG", "孤立阿秒脉冲", "强场高次谐波", "拍赫兹电子学", "精确对角化", "量子几何", "高次谐波产生"]
 source_raw: "2026-2609.11858-sub-cycle-doublon-holon-dynamics-in-one-dimensiona.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -292,16 +292,16 @@ Gap: 固体HHG谱学已扩展到强关联材料 (对相变/多体效应敏感), 
 ## 关联概念
 
 - [[2609.11858]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Floquet工程]]
-- [[Luu]]
 - [[Mott绝缘体]]
 - [[dmft]]
 - [[三步模型]]
 - [[低阶谐波窗口（1-4 阶）]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场高次谐波]]
+- [[拍赫兹电子学]]
 - [[精确对角化]]
 - [[量子几何]]
 - [[高次谐波产生]]

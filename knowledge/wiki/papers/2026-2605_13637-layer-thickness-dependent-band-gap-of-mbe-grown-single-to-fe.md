@@ -2,7 +2,7 @@
 title: "Layer thickness dependent band gap of MBE grown single- to few-layer MoS2"
 type: "papers"
 created: "2026-10-11T12:03:56Z"
-updated: "2026-10-31T11:50:11Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["papers", "MoS2", "MBE", "STM/STS", "band-gap-engineering", "2D-semiconductor", "deepxiv-论文库"]
 related: ["key-transient-quantum-phase-optical-20260726", "层间耦合", "强场超快", "强场超快光学"]
 source_raw: "2026-2605.13637-layer-thickness-dependent-band-gap-of-mbe-grown-single-to-fe.md"

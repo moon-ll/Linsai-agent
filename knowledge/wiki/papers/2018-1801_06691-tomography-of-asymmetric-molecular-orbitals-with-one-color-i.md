@@ -2,9 +2,9 @@
 title: "2018-1801_06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i"
 type: "papers"
 created: "2026-08-29T18:17:33Z"
-updated: "2026-10-25T18:57:10Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["TDSE", "三步模型", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDSE", "三步模型", "固体HHG", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2018-1801.06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,6 +82,7 @@ digest_level: "fulltext"
 
 - [[TDSE]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[载波包络相位]]

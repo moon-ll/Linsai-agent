@@ -2,9 +2,9 @@
 title: "CrPS4 中自旋翻转光激发：双轴反铁磁结构中的线性 Zeeman 劈裂"
 type: "papers"
 created: "2026-09-30T10:50:37Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["反铁磁", "范德华磁体", "自旋翻转", "光学激发", "CrPS4", "Zeeman劈裂"]
-related: ["Berry", "MnPS3", "NSFC-强场超快", "general-berry-mnps3-rashba-20260816", "光致自旋动力学", "双轴反铁磁", "圆二色性", "强场超快", "强场超快光学", "范德华磁性"]
+related: ["MnPS3", "NSFC-强场超快", "general-berry-mnps3-rashba-20260816", "光致自旋动力学", "双轴反铁磁", "圆二色性", "强场超快", "强场超快光学", "范德华磁性"]
 source_raw: "2026-2606.25470-spin-flip-optical-excitations-in-van-der-waals-antiferromagn.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -79,7 +79,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[NSFC-强场超快]]
 - [[general-berry-mnps3-rashba-20260816]]

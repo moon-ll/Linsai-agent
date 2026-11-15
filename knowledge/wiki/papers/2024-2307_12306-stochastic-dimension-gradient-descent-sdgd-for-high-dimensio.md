@@ -2,7 +2,7 @@
 title: "2024-2307_12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio"
 type: "papers"
 created: "2026-09-19T04:52:39Z"
-updated: "2026-10-31T11:41:38Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动"]
 source_raw: "2024-2307.12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio.md"

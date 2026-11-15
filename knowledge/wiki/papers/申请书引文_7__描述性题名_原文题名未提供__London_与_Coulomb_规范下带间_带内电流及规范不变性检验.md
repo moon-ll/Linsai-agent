@@ -2,9 +2,9 @@
 title: "申请书引文[7]（描述性题名，原文题名未提供）：London 与 Coulomb 规范下带间/带内电流及规范不变性检验"
 type: "papers"
 created: "2026-10-31T06:19:03Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Ernotte"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Ernotte 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ernotte]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

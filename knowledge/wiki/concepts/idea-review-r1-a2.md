@@ -2,9 +2,9 @@
 title: "idea-review-r1-a2"
 type: "concepts"
 created: "2026-10-31T11:28:55Z"
-updated: "2026-10-31T11:38:43Z"
+updated: "2026-11-15T15:09:18Z"
 tags: []
-related: ["Aversa", "Berry", "Berry 曲率", "Berry曲率", "Ikeda", "PLAN", "Rasputnyi", "Sipe", "Tyulnev", "dmft", "亮压缩真空", "固体高次谐波", "强场驱动", "拓扑绝缘体", "拓扑表面态", "电荷密度波", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
+related: ["Berry 曲率", "Berry曲率", "PLAN", "dmft", "亮压缩真空", "固体高次谐波", "强场驱动", "拓扑绝缘体", "拓扑表面态", "电荷密度波", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "idea-review-r1-a2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,15 +76,9 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Aversa]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
-- [[Ikeda]]
 - [[PLAN]]
-- [[Rasputnyi]]
-- [[Sipe]]
-- [[Tyulnev]]
 - [[dmft]]
 - [[亮压缩真空]]
 - [[固体高次谐波]]

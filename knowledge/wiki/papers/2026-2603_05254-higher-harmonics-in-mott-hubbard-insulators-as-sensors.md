@@ -2,9 +2,9 @@
 title: "2026-2603_05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors"
 type: "papers"
 created: "2026-09-25T21:00:12Z"
-updated: "2026-10-31T11:49:11Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2603.05254", "Berry", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强关联体系", "强场驱动", "自旋劈裂", "量子几何", "量子几何反演", "非线性光学"]
+related: ["2603.05254", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强关联体系", "强场驱动", "自旋劈裂", "量子几何", "量子几何反演", "非线性光学"]
 source_raw: "2026-2603.05254-higher-harmonics-in-mott-hubbard-insulators-as-sensors.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -100,7 +100,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2603.05254]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强关联体系]]

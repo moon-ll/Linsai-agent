@@ -2,9 +2,9 @@
 title: "2026-2604_03482-learning-high-dimensional-quantum-entanglement-through-physi"
 type: "papers"
 created: "2026-08-29T07:52:05Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Han", "Rasputnyi", "TDSE", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDSE", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.03482-learning-high-dimensional-quantum-entanglement-through-physi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,8 +129,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
-- [[Rasputnyi]]
 - [[TDSE]]
 - [[亮压缩真空]]
 - [[压缩态]]

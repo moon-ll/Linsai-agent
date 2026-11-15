@@ -2,9 +2,9 @@
 title: "静水压增强莫尔 WSe₂ 的关联磁性与 Chern 绝缘体"
 type: "papers"
 created: "2026-10-25T12:07:20Z"
-updated: "2026-10-31T11:48:58Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "莫尔WSe₂", "静水压", "关联磁性", "拓扑相变"]
-related: ["Chern绝缘体", "Floquet工程", "Han", "Mott绝缘体", "Stoner铁磁", "双门金刚石压腔", "强场超快", "强场超快光学", "磁光光谱"]
+related: ["Chern绝缘体", "Floquet工程", "Mott绝缘体", "Stoner铁磁", "双门金刚石压腔", "强场超快", "强场超快光学", "磁光光谱"]
 source_raw: "2026-2602.15465-hydrostatic-pressure-enhanced-correlated-magnetism-and-chern.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -65,7 +65,6 @@ review_status: "pending"
 
 - [[Chern绝缘体]]
 - [[Floquet工程]]
-- [[Han]]
 - [[Mott绝缘体]]
 - [[Stoner铁磁]]
 - [[双门金刚石压腔]]

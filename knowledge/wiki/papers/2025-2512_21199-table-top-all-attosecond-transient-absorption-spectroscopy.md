@@ -2,9 +2,9 @@
 title: "2025-2512_21199-table-top-all-attosecond-transient-absorption-spectroscopy"
 type: "papers"
 created: "2026-09-26T12:33:12Z"
-updated: "2026-10-31T11:47:35Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Wang", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "相位匹配", "瞬态量子相位", "阿秒瞬态吸收"]
+related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "相位匹配", "瞬态量子相位", "阿秒瞬态吸收"]
 source_raw: "2025-2512.21199-table-top-all-attosecond-transient-absorption-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -87,7 +87,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Wang]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[强场超快]]
 - [[强场超快光学]]

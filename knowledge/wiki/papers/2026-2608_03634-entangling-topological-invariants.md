@@ -2,9 +2,9 @@
 title: "纠缠拓扑不变量（Entangling Topological Invariants）"
 type: "papers"
 created: "2026-10-06T18:52:03Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["拓扑不变量", "纠缠", "Chern类", "多体物理", "量子测量"]
-related: ["Berry", "Berry 曲率", "COLTRIMS", "Floquet拓扑相", "Ikeda", "强场电离", "强场超快", "强场超快光学", "强场驱动", "拓扑光子学", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["Berry 曲率", "COLTRIMS", "Floquet拓扑相", "强场电离", "强场超快", "强场超快光学", "强场驱动", "拓扑光子学", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2026-2608.03634-entangling-topological-invariants.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -88,11 +88,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[COLTRIMS]]
 - [[Floquet拓扑相]]
-- [[Ikeda]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]

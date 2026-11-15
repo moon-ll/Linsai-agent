@@ -2,9 +2,9 @@
 title: "2025-2503_11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig"
 type: "papers"
 created: "2026-09-26T11:55:52Z"
-updated: "2026-10-31T11:44:43Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2503.11432", "Berry", "Berry 曲率", "Ghimire", "Schubert", "Vampa", "Vampa 等", "transient quantum phase", "三步模型", "固体高次谐波", "固体高次谐波产生", "强场驱动", "拓扑绝缘体", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2503.11432", "Berry 曲率", "transient quantum phase", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场驱动", "拓扑绝缘体", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,14 +140,10 @@ merged_from: ["wiki/papers/2503.11432.md"]
 ## 关联概念
 
 - [[2503.11432]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Ghimire]]
-- [[Schubert]]
-- [[Vampa]]
-- [[Vampa 等]]
 - [[transient quantum phase]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场驱动]]

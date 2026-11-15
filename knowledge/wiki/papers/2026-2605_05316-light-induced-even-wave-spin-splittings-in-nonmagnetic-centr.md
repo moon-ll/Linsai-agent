@@ -2,9 +2,9 @@
 title: "2026-2605_05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr"
 type: "papers"
 created: "2026-08-29T14:10:06Z"
-updated: "2026-10-31T11:50:11Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 曲率", "arpes", "交变磁体", "强场超快", "强场驱动", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
+related: ["Berry 曲率", "arpes", "交变磁体", "强场超快", "强场驱动", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2605.05316-light-induced-even-wave-spin-splittings-in-nonmagnetic-centr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-floquet-20261107"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ---
 
 • # Light-Induced Even-Wave Spin Splittings in Nonmagnetic Centrosymmetric Systems with Spin-Orbit Coupling
@@ -129,7 +131,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]

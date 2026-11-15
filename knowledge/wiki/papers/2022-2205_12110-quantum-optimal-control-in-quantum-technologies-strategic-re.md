@@ -2,9 +2,9 @@
 title: "量子技术中的量子最优控制：欧洲研究现状、愿景与路线图"
 type: "papers"
 created: "2026-10-23T18:52:17Z"
-updated: "2026-10-31T11:40:56Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["量子最优控制", "开放量子系统", "量子技术路线图", "强场超快光学"]
-related: ["BSV-driven HHG", "Han", "开放量子系统", "强场超快", "强场超快光学", "量子最优控制", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["BSV-driven HHG", "开放量子系统", "强场超快", "强场超快光学", "量子最优控制", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2205.12110-quantum-optimal-control-in-quantum-technologies-strategic-re.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -99,7 +99,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV-driven HHG]]
-- [[Han]]
 - [[开放量子系统]]
 - [[强场超快]]
 - [[强场超快光学]]

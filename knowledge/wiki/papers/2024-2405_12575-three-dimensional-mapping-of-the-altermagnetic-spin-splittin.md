@@ -2,7 +2,7 @@
 title: "2024-2405_12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin"
 type: "papers"
 created: "2026-09-25T21:31:34Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2405.12575", "CrSb", "PLAN", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2405.12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"

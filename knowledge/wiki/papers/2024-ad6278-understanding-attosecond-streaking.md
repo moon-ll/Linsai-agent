@@ -2,7 +2,7 @@
 title: "阿秒条纹技术的系统性理解——Coulomb-Laser-Coupling 项与延迟分解"
 type: "papers"
 created: "2026-10-18T04:51:17Z"
-updated: "2026-10-25T18:59:25Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["attosecond-streaking", "Coulomb-laser-coupling", "time-delay", "strong-field-ionization", "review"]
 related: ["Coulomb-laser-coupling (CLC)", "TDDFT", "streaking delay decomposition", "强场超快", "强场超快光学", "电离时间延迟", "阿秒条纹", "隧穿时间"]
 source_raw: "2024-ad6278-understanding-attosecond-streaking.md"

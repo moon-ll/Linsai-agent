@@ -2,9 +2,9 @@
 title: "2025-2501_03061-large-scale-finite-temperature-real-time-time-dependent-dens"
 type: "papers"
 created: "2026-08-29T07:33:05Z"
-updated: "2026-10-31T11:44:06Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2501.03061", "Berry", "Berry 曲率", "Han", "TDDFT", "general-moire-strong-field-probe-20260726", "含时密度泛函", "固体高次谐波", "实时含时密度泛函理论", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["2501.03061", "Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "含时密度泛函", "固体高次谐波", "实时含时密度泛函理论", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -114,9 +114,7 @@ arXiv ID 2501.03061 的检索结果与课题 "general-moire-strong-field-probe-2
 ## 关联概念
 
 - [[2501.03061]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[TDDFT]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[含时密度泛函]]

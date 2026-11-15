@@ -2,9 +2,9 @@
 title: "2024-2407_05937-generation-and-characterization-of-isolated-attosecond-pulse"
 type: "papers"
 created: "2026-09-27T03:22:39Z"
-updated: "2026-10-31T11:42:34Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2312.14174", "2403.13650", "2410.10189", "2503.09459", "Generation and characterization of isolated attosecond pulses at the carbon K-edge", "Han", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "阿秒科学"]
+related: ["2312.14174", "2403.13650", "2410.10189", "2503.09459", "Generation and characterization of isolated attosecond pulses at the carbon K-edge", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "阿秒科学"]
 source_raw: "2024-2407.05937-generation-and-characterization-of-isolated-attosecond-pulse.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,7 +94,6 @@ merged_from: ["wiki/papers/2407.05937.md"]
 - [[2410.10189]]
 - [[2503.09459]]
 - [[Generation and characterization of isolated attosecond pulses at the carbon K-edge]]
-- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

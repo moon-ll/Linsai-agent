@@ -2,9 +2,9 @@
 title: "CrSb 中自旋-晶格耦合介导的关联增强型交替代磁性"
 type: "papers"
 created: "2026-09-27T10:53:01Z"
-updated: "2026-11-05T18:10:40Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["交替代磁性", "CrSb", "自旋-晶格耦合", "强关联电子", "超快磁性", "DeepXiv"]
-related: ["CrSb", "Han", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交替代磁性", "广义序参量超快读出", "强场超快", "强场超快光学", "相干声子", "自旋-晶格耦合", "自旋劈裂"]
+related: ["CrSb", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "交替代磁性", "广义序参量超快读出", "强场超快", "强场超快光学", "相干声子", "自旋-晶格耦合", "自旋劈裂"]
 source_raw: "2026-2609.11346-correlation-enhanced-altermagnetism-mediated-by-spin-lattice.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -86,7 +86,6 @@ proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['a
 ## 关联概念
 
 - [[CrSb]]
-- [[Han]]
 - [[arpes]]
 - [[dmft]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

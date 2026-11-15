@@ -2,9 +2,9 @@
 title: "2026-2610_21712-size-dependent-high-order-harmonic-generation-from"
 type: "papers"
 created: "2026-10-25T12:06:09Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["deepxiv-论文库", "深度解析", "分子 HHG / 碳链尺寸效应 / 多中心再碰撞 / TDDFT"]
-related: ["Size-Dependent High-Order Harmonic Generation from Linear Carbon-Chain Molecules in Linearly Polarized Laser Fields", "TDDFT", "三步模型", "强场超快", "强场超快光学", "量子几何", "高次谐波产生"]
+related: ["Size-Dependent High-Order Harmonic Generation from Linear Carbon-Chain Molecules in Linearly Polarized Laser Fields", "TDDFT", "三步模型", "固体HHG", "强场超快", "强场超快光学", "量子几何", "高次谐波产生"]
 source_raw: "2026-2610.21712-size-dependent-high-order-harmonic-generation-from.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,6 +206,7 @@ Gap: 扩展分子(一维链状体系)中分子尺寸对谐波强度与截止行�
 - [[Size-Dependent High-Order Harmonic Generation from Linear Carbon-Chain Molecules in Linearly Polarized Laser Fields]]
 - [[TDDFT]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[量子几何]]

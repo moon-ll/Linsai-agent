@@ -2,7 +2,7 @@
 title: "固体高次谐波截止能拓展至50 eV：MgO中的新纪录"
 type: "papers"
 created: "2026-10-14T04:54:07Z"
-updated: "2026-10-31T11:43:56Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["固体高次谐波", "HHG截止能", "MgO", "宽禁带材料", "强场超快"]
 related: ["MgO", "general-ssh-weyl-20260920", "固体HHG", "固体高次谐波", "宽禁带半导体", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "高次谐波截止能扩展"]
 source_raw: "2025-2310.04692-extension-of-high-harmonic-generation-cutoff-in-solids-to-50.md"

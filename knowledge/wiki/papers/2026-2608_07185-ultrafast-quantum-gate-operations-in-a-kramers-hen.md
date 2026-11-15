@@ -2,7 +2,7 @@
 title: "2026-2608_07185-ultrafast-quantum-gate-operations-in-a-kramers-hen"
 type: "papers"
 created: "2026-09-04T10:52:56Z"
-updated: "2026-10-27T18:56:17Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["论文精读", "强场物理", "KH参考系", "量子比特", "超快量子门", "修饰态", "TDSE", "阿秒操控"]
 related: ["Kramers-Henneberger stabilization", "TDSE", "三步模型", "强场电离", "强场超快", "激光修饰态", "相干控制", "脉冲整形与最优控制", "论文精读：Kramers-Henneberger 原子量子比特中的超快量子门操作", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.07185-ultrafast-quantum-gate-operations-in-a-kramers-hen.md"

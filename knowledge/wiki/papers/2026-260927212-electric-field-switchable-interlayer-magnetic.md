@@ -2,9 +2,9 @@
 title: "电场可切换层间磁序与反常能谷霍尔效应：Janus VSSe 双层不同界面的第一性原理研究"
 type: "papers"
 created: "2026-10-04T12:03:39Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["Janus材料", "能谷电子学", "层间磁序", "电场调控", "VSSe", "第一性原理", "电控磁", "反常能谷霍尔效应", "deepxiv-论文库", "深度解析"]
-related: ["Berry", "Berry 曲率", "CrSb", "Electric-field switchable interlayer magnetic order and anomalous valley Hall effect in Janus VSSe bilayers with different interfaces", "Han", "PLAN", "arpes", "vdW磁体", "光致反常霍尔效应", "光致相变", "反常霍尔效应", "反演对称破缺", "强场超快", "强场超快光学", "强场超快磁光调控", "电场可切换层间磁序与反常能谷霍尔效应——Janus VSSe 双层体系（不同界面）", "能谷极化", "能谷电子学", "自旋劈裂", "谷极化", "谷霍尔效应", "超快磁光", "超快自旋动力学", "静态 DFT 材料设计", "非线性光学", "高次谐波产生", "高次谐波产生HHG"]
+related: ["Berry 曲率", "CrSb", "Electric-field switchable interlayer magnetic order and anomalous valley Hall effect in Janus VSSe bilayers with different interfaces", "PLAN", "arpes", "vdW磁体", "光致反常霍尔效应", "光致相变", "反常霍尔效应", "反演对称破缺", "强场超快", "强场超快光学", "强场超快磁光调控", "电场可切换层间磁序与反常能谷霍尔效应——Janus VSSe 双层体系（不同界面）", "能谷极化", "能谷电子学", "自旋劈裂", "谷极化", "谷霍尔效应", "超快磁光", "超快自旋动力学", "静态 DFT 材料设计", "非线性光学", "高次谐波产生", "高次谐波产生HHG"]
 source_raw: "2026-2609.27212-electric-field-switchable-interlayer-magnetic-orde.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -191,11 +191,9 @@ Experimental synthesis of the three interface configurations (Janus bilayer stac
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[Electric-field switchable interlayer magnetic order and anomalous valley Hall effect in Janus VSSe bilayers with different interfaces]]
-- [[Han]]
 - [[PLAN]]
 - [[arpes]]
 - [[vdW磁体]]

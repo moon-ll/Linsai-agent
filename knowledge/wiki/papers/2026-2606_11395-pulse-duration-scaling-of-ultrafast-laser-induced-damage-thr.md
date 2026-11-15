@@ -2,9 +2,9 @@
 title: "2026-2606_11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr"
 type: "papers"
 created: "2026-08-29T11:29:59Z"
-updated: "2026-10-31T12:58:00Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Chowdhury", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -91,7 +91,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Chowdhury]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

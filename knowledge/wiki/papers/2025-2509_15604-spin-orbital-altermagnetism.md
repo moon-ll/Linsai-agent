@@ -2,9 +2,9 @@
 title: "2025-2509_15604-spin-orbital-altermagnetism"
 type: "papers"
 created: "2026-09-26T12:57:34Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2410.23513", "2503.10797", "Berry", "Berry 曲率", "CrSb", "Han", "MnPS3", "Spin-Orbital Altermagnetism", "Wang", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "Šmejkal", "Šmejkal 等人", "交变磁体", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2410.23513", "2503.10797", "Berry 曲率", "CrSb", "MnPS3", "Spin-Orbital Altermagnetism", "arpes", "general-berry-mnps3-rashba-20260816", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "电荷密度波", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.15604-spin-orbital-altermagnetism.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,19 +209,13 @@ $$\mathcal{H}_{MF}(\bm{k}) = \mathcal{H}_0(\bm{k})s_0 + \Delta_1\tau_0\sigma_z s
 
 - [[2410.23513]]
 - [[2503.10797]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
-- [[Han]]
 - [[MnPS3]]
 - [[Spin-Orbital Altermagnetism]]
-- [[Wang]]
-- [[Yan]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[general-new-idea-20260822]]
-- [[Šmejkal]]
-- [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强关联体系]]

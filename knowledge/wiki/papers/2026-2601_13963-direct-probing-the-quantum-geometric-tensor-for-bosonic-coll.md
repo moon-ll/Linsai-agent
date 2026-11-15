@@ -2,9 +2,9 @@
 title: "2026-2601_13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll"
 type: "papers"
 created: "2026-09-26T14:37:47Z"
-updated: "2026-10-31T11:48:40Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2601.10677", "Berry", "Berry 曲率", "PLAN", "Provost", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场驱动", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性霍尔效应"]
+related: ["2601.10677", "Berry 曲率", "PLAN", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场驱动", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性霍尔效应"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,10 +96,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2601.10677]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[PLAN]]
-- [[Provost]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[交变磁体]]

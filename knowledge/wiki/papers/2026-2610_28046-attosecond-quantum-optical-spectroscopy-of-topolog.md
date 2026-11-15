@@ -2,11 +2,12 @@
 title: "2026-2610.28046-attosecond-quantum-optical-spectroscopy-of-topolog"
 type: "papers"
 created: "2026-11-01T14:08:54Z"
-updated: "2026-11-01T14:25:00Z"
+updated: "2026-11-15T11:22:32Z"
 tags: ["固体HHG"]
-related: ["2610.28046"]
+related: ["2610.28046", "Attosecond Quantum Optical Spectroscopy of Topological Materials"]
 source_raw: "2026-2610.28046-attosecond-quantum-optical-spectroscopy-of-topolog.md"
 growth_stage: "seedling"
+confidence: 0.5
 digest_level: "abstract"
 merged_into: "wiki/papers/2610.28046.md"
 merged_at: "2026-11-01T14:25:00Z"
@@ -23,4 +24,5 @@ updated_at: "2026-11-01T14:25:00Z"
 ## 关联概念
 
 - [[2610.28046]]
+- [[Attosecond Quantum Optical Spectroscopy of Topological Materials]]
 <!-- /linsai-wikilinks -->

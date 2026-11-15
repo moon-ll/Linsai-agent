@@ -2,9 +2,9 @@
 title: "2026-2603_22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t"
 type: "papers"
 created: "2026-09-26T23:45:14Z"
-updated: "2026-10-31T11:49:25Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Gao", "TDDFT", "general-quantum-geometry-inversion-20260726", "低阶谐波窗口（1-4 阶）", "光致相变", "含时密度泛函", "强场驱动", "相干声子", "自由电子激光", "谷极化", "量子几何", "高次谐波产生"]
+related: ["TDDFT", "general-quantum-geometry-inversion-20260726", "低阶谐波窗口（1-4 阶）", "光致相变", "含时密度泛函", "强场驱动", "相干声子", "自由电子激光", "谷极化", "量子几何", "高次谐波产生"]
 source_raw: "2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-t-tise2-2-2-2-cdw-20261108"]
+proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-review']}"
 ---
 
 • # Chemical and optical control of chiral-domain dynamics in 1T-TaS2（化学与光学调控 1T-TaS₂ 手性畴动力学）
@@ -148,7 +150,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gao]]
 - [[TDDFT]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[低阶谐波窗口（1-4 阶）]]

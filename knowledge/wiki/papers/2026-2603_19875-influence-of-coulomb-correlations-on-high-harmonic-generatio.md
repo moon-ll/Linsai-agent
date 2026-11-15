@@ -2,9 +2,9 @@
 title: "库仑关联对单层TMDC高次谐波生成的影响"
 type: "papers"
 created: "2026-10-23T04:53:37Z"
-updated: "2026-10-31T11:49:23Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "高次谐波生成", "库仑关联", "TMDC"]
-related: ["2603.19875", "Berry", "Wannier函数", "Weyl半金属", "dressed harmonics", "共振驱动", "单层MoS2", "反常速度", "强场超快", "强场超快光学", "拓扑绝缘体", "第一性原理密度泛函理论", "非线性光学"]
+related: ["2603.19875", "Wannier函数", "Weyl半金属", "dressed harmonics", "共振驱动", "单层MoS2", "反常速度", "强场超快", "强场超快光学", "拓扑绝缘体", "第一性原理密度泛函理论", "非线性光学"]
 source_raw: "2026-2603.19875-influence-of-coulomb-correlations-on-high-harmonic-generatio.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -134,7 +134,6 @@ d过渡金属中，原子中心近似能捕获现代理论给出的绝大部分�
 ## 关联概念
 
 - [[2603.19875]]
-- [[Berry]]
 - [[Wannier函数]]
 - [[Weyl半金属]]
 - [[dressed harmonics]]

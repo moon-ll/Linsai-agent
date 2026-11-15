@@ -2,9 +2,9 @@
 title: "Probing topological edge states in a molecular synthetic dimension"
 type: "papers"
 created: "2026-10-01T18:52:04Z"
-updated: "2026-10-31T11:49:33Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["拓扑-合成维度", "SSH模型", "分子转动态", "边缘态", "强场超快", "相干测量"]
-related: ["Berry", "SSH模型", "Weyl半金属", "general-ssh-weyl-20260920", "分子相干控制", "合成维度", "强场超快", "强场超快光学", "强场驱动", "拓扑相变", "拓扑边缘态", "相干控制", "阿秒瞬态吸收"]
+related: ["SSH模型", "Weyl半金属", "general-ssh-weyl-20260920", "分子相干控制", "合成维度", "强场超快", "强场超快光学", "强场驱动", "拓扑相变", "拓扑边缘态", "相干控制", "阿秒瞬态吸收"]
 source_raw: "2026-2604.00745-probing-topological-edge-states-in-a-molecular-synthetic-dim.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,7 +68,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[SSH模型]]
 - [[Weyl半金属]]
 - [[general-ssh-weyl-20260920]]

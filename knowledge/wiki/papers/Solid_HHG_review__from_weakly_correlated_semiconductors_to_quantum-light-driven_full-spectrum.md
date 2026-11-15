@@ -2,9 +2,9 @@
 title: "Solid HHG review: from weakly correlated semiconductors to quantum-light-driven full-spectrum"
 type: "papers"
 created: "2026-11-07T11:49:55Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Ciappina"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Ciappina
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ciappina]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

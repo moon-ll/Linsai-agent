@@ -2,9 +2,9 @@
 title: "2024-2411_16607-review-of-the-foundations-of-time-dependent-density-function"
 type: "papers"
 created: "2026-09-26T14:42:46Z"
-updated: "2026-10-31T11:43:26Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Heide", "TDDFT", "交变磁体", "强场电离", "强场超快", "强场驱动", "量子几何", "高次谐波产生"]
+related: ["TDDFT", "交变磁体", "强场电离", "强场超快", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2024-2411.16607-review-of-the-foundations-of-time-dependent-density-function.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,7 +93,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Heide]]
 - [[TDDFT]]
 - [[交变磁体]]
 - [[强场电离]]

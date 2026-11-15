@@ -2,9 +2,9 @@
 title: "2019-1910_13791-on-the-quantum-optical-nature-of-high-harmonic-generation"
 type: "papers"
 created: "2026-08-29T17:22:27Z"
-updated: "2026-10-31T11:40:21Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Corkum", "Gorlach", "Krausz", "Lewenstein", "TDSE", "三步模型", "压缩态", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒科学"]
+related: ["TDSE", "三步模型", "压缩态", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2019-1910.13791-on-the-quantum-optical-nature-of-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -13,6 +13,8 @@ review_status: "pending"
 has_fulltext: true
 aliases: ["10.1038/s41467-019-13925-5", "Natureof"]
 digest_level: "fulltext"
+used_by_proposals: ["general-houston-kronig-penney-landau-zener-20261004"]
+proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review']}"
 ---
 
 # On the Quantum-Optical Nature of High Harmonic Generation
@@ -206,13 +208,10 @@ dε/dω = (1/8π²ε₀c³) [c₁(x)·ω⁴|⟨d(ω)⟩|² + c₂(x)/(qa)² · �
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Corkum]]
-- [[Gorlach]]
-- [[Krausz]]
-- [[Lewenstein]]
 - [[TDSE]]
 - [[三步模型]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "2023-2306_16212-compact-realization-of-all-attosecond-pump-probe-spectroscop"
 type: "papers"
 created: "2026-08-29T16:54:06Z"
-updated: "2026-10-31T11:41:16Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "Han", "VMI", "pump-probe", "quantum metric", "啁啾脉冲放大", "强场驱动", "量子几何"]
+related: ["VMI", "pump-probe", "quantum metric", "啁啾脉冲放大", "强场驱动", "量子几何"]
 source_raw: "2023-2306.16212-compact-realization-of-all-attosecond-pump-probe-spectroscop.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -204,8 +204,6 @@ $$N_{event} = c \times 2\pi n_0 N_{pump}\sigma_{pump} N_{probe}\sigma_{probe} / 
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Han]]
 - [[VMI]]
 - [[pump-probe]]
 - [[quantum metric]]

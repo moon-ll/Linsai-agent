@@ -2,9 +2,9 @@
 title: "2026-2512_06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an"
 type: "papers"
 created: "2026-09-26T14:19:39Z"
-updated: "2026-11-10T19:37:43Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "MnPS3", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子度规"]
+related: ["Berry 曲率", "CrSb", "MnPS3", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -104,7 +104,6 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[MnPS3]]

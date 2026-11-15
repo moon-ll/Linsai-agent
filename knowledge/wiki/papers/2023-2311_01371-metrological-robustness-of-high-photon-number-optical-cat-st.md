@@ -2,9 +2,9 @@
 title: "高光子数光学猫态的计量鲁棒性"
 type: "papers"
 created: "2026-10-15T18:53:49Z"
-updated: "2026-10-31T11:41:25Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["cat-states", "quantum-metrology", "QFI", "high-harmonic-generation", "homodyne-detection", "noise-robustness"]
-related: ["HHG-cat态", "Lewenstein", "Stammer", "光学猫态", "强场电离", "强场超快", "强场超快光学", "相干控制", "量子Fisher信息", "量子计量学", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG-cat态", "光学猫态", "强场电离", "强场超快", "强场超快光学", "相干控制", "量子Fisher信息", "量子计量学", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.01371-metrological-robustness-of-high-photon-number-optical-cat-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,8 +70,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[HHG-cat态]]
-- [[Lewenstein]]
-- [[Stammer]]
 - [[光学猫态]]
 - [[强场电离]]
 - [[强场超快]]

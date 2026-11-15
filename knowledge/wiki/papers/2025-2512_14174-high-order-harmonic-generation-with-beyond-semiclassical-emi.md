@@ -2,9 +2,9 @@
 title: "2025-2512_14174-high-order-harmonic-generation-with-beyond-semiclassical-emi"
 type: "papers"
 created: "2026-09-26T11:17:40Z"
-updated: "2026-10-31T11:47:27Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2503.15932", "2512.14174", "Lange", "TDSE", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2503.15932", "2512.14174", "TDSE", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.14174-high-order-harmonic-generation-with-beyond-semiclassical-emi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,7 +151,6 @@ merged_from: ["wiki/papers/2512.14174.md"]
 
 - [[2503.15932]]
 - [[2512.14174]]
-- [[Lange]]
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场驱动]]

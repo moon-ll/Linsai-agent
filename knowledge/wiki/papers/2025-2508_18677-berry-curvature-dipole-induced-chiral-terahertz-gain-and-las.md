@@ -2,9 +2,9 @@
 title: "2025-2508_18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las"
 type: "papers"
 created: "2026-09-27T03:48:06Z"
-updated: "2026-10-31T11:46:11Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2508.18677", "Berry", "Berry 曲率", "Gao", "二次谐波产生", "位移电流", "圆二色性", "强场驱动", "自由电子激光", "量子几何", "量子度规", "非线性霍尔效应"]
+related: ["2508.18677", "Berry 曲率", "二次谐波产生", "位移电流", "圆二色性", "强场驱动", "自由电子激光", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2508.18677-berry-curvature-dipole-induced-chiral-terahertz-gain-and-las.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,9 +143,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2508.18677]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Gao]]
 - [[二次谐波产生]]
 - [[位移电流]]
 - [[圆二色性]]

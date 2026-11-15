@@ -2,9 +2,9 @@
 title: "可调莫尔材料用于探测贝里物理与拓扑（精读笔记）"
 type: "papers"
 created: "2026-10-05T18:50:56Z"
-updated: "2026-10-31T11:42:16Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["moiré", "Berry curvature", "twisted TMD", "topology", "review", "first-principles", "k-point sampling"]
-related: ["2405.08959", "Berry", "Berry 曲率", "Han", "TDDFT", "general-mos2-20260905", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "扭转过渡金属硫族化合物", "拓扑光学", "拓扑边缘态", "第一性原理计算", "莫尔超晶格", "贝里曲率工程", "贝里相位", "量子几何", "量子度规", "量子输运", "非线性光学"]
+related: ["2405.08959", "Berry 曲率", "TDDFT", "general-mos2-20260905", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "扭转过渡金属硫族化合物", "拓扑光学", "拓扑边缘态", "第一性原理计算", "莫尔超晶格", "贝里曲率工程", "贝里相位", "量子几何", "量子度规", "量子输运", "非线性光学"]
 source_raw: "2024-2405.08959-tunable-moiré-materials-for-probing-berry-physics-and-topolo.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -101,9 +101,7 @@ moiré 体系可主动"工程化"动量空间 Berry 曲率分布，包括 Chern 
 ## 关联概念
 
 - [[2405.08959]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[TDDFT]]
 - [[general-mos2-20260905]]
 - [[层间耦合]]

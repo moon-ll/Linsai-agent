@@ -2,7 +2,7 @@
 title: "PINN求解一维量子阱问题的论文精读"
 type: "papers"
 created: "2026-10-09T04:50:24Z"
-updated: "2026-10-24T04:57:21Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["PINN", "量子阱", "本征问题", "逆问题方法论", "deepxiv-论文库"]
 related: ["一维薛定谔方程", "势能反演", "强场电离", "物理信息神经网络", "阿秒瞬态吸收"]
 source_raw: "2025-2504.05367-physics-informed-neural-networks-for-one-dimensional-quantum.md"

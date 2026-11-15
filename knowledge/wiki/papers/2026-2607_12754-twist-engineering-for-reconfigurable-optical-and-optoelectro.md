@@ -2,9 +2,9 @@
 title: "2026-2607_12754-twist-engineering-for-reconfigurable-optical-and-optoelectro"
 type: "papers"
 created: "2026-09-25T21:10:58Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Jiang", "Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "Wang", "Yan", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "量子几何", "非线性光学"]
+related: ["Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "量子几何", "非线性光学"]
 source_raw: "2026-2607.12754-twist-engineering-for-reconfigurable-optical-and-optoelectro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -170,10 +170,7 @@ merged_from: ["wiki/papers/2607.12754.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Jiang]]
 - [[Twist Engineering for Reconfigurable Optical and Optoelectronic Devices]]
-- [[Wang]]
-- [[Yan]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[层间耦合]]
 - [[强场超快]]

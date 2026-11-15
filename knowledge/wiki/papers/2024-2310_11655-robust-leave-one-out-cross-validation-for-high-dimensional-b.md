@@ -2,9 +2,9 @@
 title: "Robust Leave-One-Out Cross-Validation for High-Dimensional Bayesian Models"
 type: "papers"
 created: "2026-10-19T04:50:28Z"
-updated: "2026-10-31T11:41:41Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["papers", "高维贝叶斯", "LOO-CV", "稳健统计", "DeepXiv"]
-related: ["Silva", "强场反演数据后处理", "强场电离", "强场超快", "强影响观测", "混合估计器", "留一交叉验证", "贝叶斯反演", "阿秒科学", "高维贝叶斯反演"]
+related: ["强场反演数据后处理", "强场电离", "强场超快", "强影响观测", "混合估计器", "留一交叉验证", "贝叶斯反演", "阿秒科学", "高维贝叶斯反演"]
 source_raw: "2024-2310.11655-robust-leave-one-out-cross-validation-for-high-dimensional-b.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -81,7 +81,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Silva]]
 - [[强场反演数据后处理]]
 - [[强场电离]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics（精读笔记）"
 type: "papers"
 created: "2026-10-13T04:53:19Z"
-updated: "2026-10-27T12:48:17Z"
+updated: "2026-11-14T11:34:39Z"
 tags: ["光波电子学", "紧凑电路模型", "纳米天线", "拍赫兹电子学", "强场超快"]
-related: ["Compact Circuit Models for Nanoantenna-Based Lightwave Electronics", "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics — 纳米天线光波电子学的紧凑电路模型", "FDTD/PIC的器件网络扩展", "LTspice器件级建模", "TDDFT", "petahertz switching", "光波电子学", "强场电离", "强场超快", "电荷转移动力学", "相位匹配", "纳米天线增强固体HHG"]
+related: ["Compact Circuit Models for Nanoantenna-Based Lightwave Electronics", "Compact Circuit Models for Nanoantenna-Based Lightwave Electronics — 纳米天线光波电子学的紧凑电路模型", "FDTD/PIC的器件网络扩展", "LTspice器件级建模", "TDDFT", "petahertz switching", "光波电子学", "固体HHG", "强场电离", "强场超快", "电荷转移动力学", "相位匹配", "纳米天线增强固体HHG"]
 source_raw: "2026-2610.07408-compact-circuit-models-for-nanoantenna-based-light.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -32,6 +32,7 @@ updated_at: "2026-10-27T12:48:17Z"
 - [[TDDFT]]
 - [[petahertz switching]]
 - [[光波电子学]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[电荷转移动力学]]

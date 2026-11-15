@@ -2,9 +2,9 @@
 title: "2024-2411_12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum"
 type: "papers"
 created: "2026-09-26T21:15:51Z"
-updated: "2026-11-09T18:27:14Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["强场超快", "强场驱动", "相位匹配", "谷极化", "贝里联络", "量子几何", "阿秒科学", "非线性光学"]
+related: ["arXiv: | Nonlinear optics in 2D materials: From classical to quantum | Liuxin Gu, You Zhou | 2025 | Applied Physics Reviews | 引用:38 | 来源：openalex | Nonlinear optics has long been a cornerstone of modern photonics, enabling a wide array of technologies, from frequency conversion to the generation o", "强场超快", "强场驱动", "相位匹配", "谷极化", "贝里联络", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -13,6 +13,8 @@ review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
 used_by_proposals: ["general-tmd-bic-mie-anapole-20261107"]
+updated_at: "2026-11-15T01:14:09Z"
+merged_from: ["wiki/papers/2411.12905.md"]
 ---
 
 • # 二维材料中的非线性光学：从经典到量子
@@ -120,9 +122,26 @@ used_by_proposals: ["general-tmd-bic-mie-anapole-20261107"]
 **代表作**：本文（arXiv:2411.12905）
 *方法卡回补 2026-09-27*
 
+
+## 合并自「arXiv: | Nonlinear optics in 2D materials: From classical to quantum | Liuxin Gu, You Zhou | 2025 | Applied Physics Reviews | 引用:38 | 来源：openalex | Nonlinear optics has long been a cornerstone of modern photonics, enabling a wide array of technologies, from frequency conversion to the generation o」
+
+# arXiv: | Nonlinear optics in 2D materials: From classical to quantum | Liuxin Gu, You Zhou | 2025 | Applied Physics Reviews | 引用:38 | 来源：openalex | Nonlinear optics has long been a cornerstone of modern photonics, enabling a wide array of technologies, from frequency conversion to the generation o
+
+## 阅读笔记
+
+
+### general-tmd-bic-mie-anapole-20261107
+
+| 阅读日期 | 核心结论 | 与课题关联 | 已引用位置 |
+|---|---|---|---|
+| 2026-11-09 |  |  |  |
+
+**来源**: lit-gap-1794248504.md
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arXiv: | Nonlinear optics in 2D materials: From classical to quantum | Liuxin Gu, You Zhou | 2025 | Applied Physics Reviews | 引用:38 | 来源：openalex | Nonlinear optics has long been a cornerstone of modern photonics, enabling a wide array of technologies, from frequency conversion to the generation o]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相位匹配]]

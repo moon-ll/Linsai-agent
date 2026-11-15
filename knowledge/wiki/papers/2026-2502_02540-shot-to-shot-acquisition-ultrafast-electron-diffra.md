@@ -2,9 +2,9 @@
 title: "2026-2502_02540-shot-to-shot-acquisition-ultrafast-electron-diffra"
 type: "papers"
 created: "2026-08-29T15:38:20Z"
-updated: "2026-10-31T11:48:14Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场电离", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学"]
+related: ["Berry 曲率", "Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场电离", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-t-tise2-2-2-2-cdw-20261108"]
+proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-review']}"
 ---
 
 • # Shot-to-shot acquisition ultrafast electron diffraction
@@ -106,7 +108,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Shot-to-shot acquisition ultrafast electron diffraction]]
 - [[arpes]]

@@ -2,9 +2,9 @@
 title: "Hidden facts in Landau-Zener transitions revealed by the Riccati Equation"
 type: "papers"
 created: "2026-11-01T10:50:39Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["landau-zener", "riccati方程", "非绝热跃迁", "马尔可夫近似", "量子动力学"]
-related: ["Berry", "Landau-Zener 跃迁", "MnPS3", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "非绝热动力学", "马尔可夫近似"]
+related: ["Landau-Zener 跃迁", "MnPS3", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "非绝热动力学", "马尔可夫近似"]
 source_raw: "2025-2502.04033-hidden-facts-in-landau-zener-transitions-revealed-by-the-ric.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -52,19 +52,6 @@ review_status: "pending"
 - 原始材料：2025-2502.04033-hidden-facts-in-landau-zener-transitions-revealed-by-the-ric.md
 - 蒸馏时间：2026-11-01T10:50:39Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry]]
-- [[Landau-Zener 跃迁]]
-- [[MnPS3]]
-- [[固体高次谐波]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[非绝热动力学]]
-- [[马尔可夫近似]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -75,3 +62,17 @@ review_status: "pending"
 **适用边界**：摘要级：失效判据的显式形式（无量纲参数、扫速/耦合区间）未给，需读原文；渐近表达式的适用参数区域（快速非绝热区与数值的定量吻合度）待核；多能级/非线性扫掠/含退相干推广是否保持'失效边界可显式写出'待核；has_pdf=false，建议 deep_read 后补全。
 **代表作**：Ivakhnenko et al., Hidden facts in Landau-Zener transitions revealed by the Riccati Equation, arXiv:2502.04033 (2025)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Landau-Zener 跃迁]]
+- [[MnPS3]]
+- [[固体HHG]]
+- [[固体高次谐波]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[非绝热动力学]]
+- [[马尔可夫近似]]
+<!-- /linsai-wikilinks -->

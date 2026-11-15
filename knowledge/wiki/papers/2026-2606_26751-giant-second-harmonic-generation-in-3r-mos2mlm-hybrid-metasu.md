@@ -2,9 +2,9 @@
 title: "2026-2606_26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu"
 type: "papers"
 created: "2026-09-26T13:42:31Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "Han", "general-mos2-20260905", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "量子几何"]
+related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,7 +178,6 @@ I have all I need. Now let me write the structured note.
 
 - [[2503.20161]]
 - [[Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities]]
-- [[Han]]
 - [[general-mos2-20260905]]
 - [[层间耦合]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "2025-2508_00469-quantum-geometry-phenomena-in-condensed-matter-systems"
 type: "papers"
 created: "2026-08-29T09:58:57Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2508.00469", "Berry", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "Chern数", "Gao", "Provost", "Wang", "Wannier函数", "Yan", "arpes", "general-quantum-geometry-inversion-20260726", "quantum metric", "二次谐波产生", "位移电流", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学", "非线性霍尔效应", "高次谐波光谱学"]
+related: ["2508.00469", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "Chern数", "Wannier函数", "arpes", "general-quantum-geometry-inversion-20260726", "quantum metric", "二次谐波产生", "位移电流", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学", "非线性霍尔效应", "高次谐波光谱学"]
 source_raw: "2025-2508.00469-quantum-geometry-phenomena-in-condensed-matter-systems.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -251,16 +251,11 @@ merged_from: ["wiki/papers/2508.00469.md"]
 ## 关联概念
 
 - [[2508.00469]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率偶极]]
 - [[Chern数]]
-- [[Gao]]
-- [[Provost]]
-- [[Wang]]
 - [[Wannier函数]]
-- [[Yan]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[quantum metric]]

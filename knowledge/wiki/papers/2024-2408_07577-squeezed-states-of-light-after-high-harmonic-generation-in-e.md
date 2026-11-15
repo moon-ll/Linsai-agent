@@ -2,9 +2,9 @@
 title: "激发态原子HHG后压缩态光的产生"
 type: "papers"
 created: "2026-08-28T10:40:50Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["高次谐波", "量子光学", "压缩态", "激发态原子", "强场物理", "量子HHG"]
-related: ["2408.07577", "Berry", "Berry 曲率", "Ciappina", "FROG", "Lewenstein", "Stammer", "TDSE", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "协方差矩阵", "压缩态", "双模压缩", "平衡零拍探测", "强场超快", "强场近似", "量子几何", "量子几何反转", "量子度规", "阿秒科学", "阿秒量子光学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2408.07577", "Berry 曲率", "FROG", "TDSE", "general-quantum-geometry-inversion-20260726", "共振增强HHG", "协方差矩阵", "压缩态", "双模压缩", "固体HHG", "平衡零拍探测", "强场超快", "强场近似", "量子几何", "量子几何反转", "量子度规", "阿秒科学", "阿秒量子光学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2408.07577-squeezed-states-of-light-after-high-harmonic-generation-in-e.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -208,18 +208,15 @@ merged_from: ["wiki/papers/2408.07577.md"]
 ## 关联概念
 
 - [[2408.07577]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Ciappina]]
 - [[FROG]]
-- [[Lewenstein]]
-- [[Stammer]]
 - [[TDSE]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[共振增强HHG]]
 - [[协方差矩阵]]
 - [[压缩态]]
 - [[双模压缩]]
+- [[固体HHG]]
 - [[平衡零拍探测]]
 - [[强场超快]]
 - [[强场近似]]

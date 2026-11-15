@@ -2,9 +2,9 @@
 title: "2017-1706_08449-dynamical-birefringence-electron-hole-recollisions-as-probes"
 type: "papers"
 created: "2026-08-29T10:28:45Z"
-updated: "2026-10-31T11:40:07Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "三步模型", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规"]
+related: ["Berry 曲率", "三步模型", "反常霍尔效应", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2017-1706.08449-dynamical-birefringence-electron-hole-recollisions-as-probes.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,10 +109,10 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[三步模型]]
 - [[反常霍尔效应]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

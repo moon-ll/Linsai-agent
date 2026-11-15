@@ -2,7 +2,7 @@
 title: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper"
 type: "papers"
 created: "2026-09-26T23:10:36Z"
-updated: "2026-10-31T11:43:45Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学"]
 source_raw: "2024-doi-10-5281-zenodo-20816498-improving-absorption-spectroscopy-measurements-in-xfel-exper.md"

@@ -2,9 +2,9 @@
 title: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic"
 type: "papers"
 created: "2026-09-25T20:30:42Z"
-updated: "2026-10-31T11:47:58Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "相干控制", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "相干控制", "高次谐波产生"]
 source_raw: "2025-s41467-025-65725-9-quantum-interference-and-occupation-control-in-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,7 +86,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[general-mos2-20260905]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]

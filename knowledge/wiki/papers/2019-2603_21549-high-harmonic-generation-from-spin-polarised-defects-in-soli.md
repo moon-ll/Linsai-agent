@@ -2,9 +2,9 @@
 title: "高谐波产生自旋极化缺陷成像（Chacón et al., 2019）"
 type: "papers"
 created: "2026-10-12T04:51:45Z"
-updated: "2026-10-31T11:40:22Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["高谐波产生", "自旋极化缺陷", "h-BN", "TDDFT", "缺陷成像", "强场超快"]
-related: ["TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "六方氮化硼(h-BN)", "密度泛函理论含时演化(TDDFT)", "强场超快", "强场超快光学", "强场驱动", "缺陷工程", "自旋极化", "高次谐波产生", "高次谐波产生（HHG）", "高谐波产生(HHG)"]
+related: ["TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "六方氮化硼(h-BN)", "固体HHG", "密度泛函理论含时演化(TDDFT)", "强场超快", "强场超快光学", "强场驱动", "缺陷工程", "自旋极化", "高次谐波产生", "高次谐波产生（HHG）", "高谐波产生(HHG)"]
 source_raw: "2019-2603.21549-high-harmonic-generation-from-spin-polarised-defects-in-soli.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -85,6 +85,7 @@ review_status: "pending"
 - [[TDDFT]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[六方氮化硼(h-BN)]]
+- [[固体HHG]]
 - [[密度泛函理论含时演化(TDDFT)]]
 - [[强场超快]]
 - [[强场超快光学]]

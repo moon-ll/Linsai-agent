@@ -2,9 +2,9 @@
 title: "论文精读：Probing Berry phase effect in topological surface states (arXiv:2404.06086)"
 type: "papers"
 created: "2026-08-15T22:21:17Z"
-updated: "2026-10-31T11:42:07Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["拓扑表面态", "Berry相位", "强场超快光学", "全光读取", "固体HHG", "论文精读"]
-related: ["Berry", "Probing Berry phase effect in topological surface states", "arpes", "key-transient-quantum-phase-optical-20260726", "半导体布洛赫方程", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "瞬态量子相位", "瞬态量子相位光学", "贝里曲率", "量子几何", "高次谐波产生"]
+related: ["Probing Berry phase effect in topological surface states", "arpes", "key-transient-quantum-phase-optical-20260726", "半导体布洛赫方程", "固体HHG", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑表面态", "瞬态量子相位", "瞬态量子相位光学", "贝里曲率", "量子几何", "高次谐波产生"]
 source_raw: "2024-2404.06086-probing-berry-phase-effect-in-topological-surface-states.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,11 +67,11 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Probing Berry phase effect in topological surface states]]
 - [[arpes]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[半导体布洛赫方程]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]

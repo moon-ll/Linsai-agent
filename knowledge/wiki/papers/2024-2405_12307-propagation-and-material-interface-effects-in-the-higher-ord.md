@@ -2,9 +2,9 @@
 title: "传播与材料界面效应对固态样品高次谐波辐射的影响"
 type: "papers"
 created: "2026-10-12T04:51:04Z"
-updated: "2026-10-31T11:42:18Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["高次谐波", "固体HHG", "传播效应", "Fresnel反射", "强场超快", "Kolesik"]
-related: ["Fresnel反射", "Kronig-Penney势", "Landau-Zener跃迁", "Lewenstein", "general-houston-kronig-penney-landau-zener-20261004", "传播相位", "固体高次谐波", "固体高次谐波光谱学", "强场超快", "时空分辨数值模拟", "载波包络相位", "高次谐波光谱学"]
+related: ["Fresnel反射", "Kronig-Penney势", "Landau-Zener跃迁", "general-houston-kronig-penney-landau-zener-20261004", "传播相位", "固体HHG", "固体高次谐波", "固体高次谐波光谱学", "强场超快", "时空分辨数值模拟", "载波包络相位", "高次谐波光谱学"]
 source_raw: "2024-2405.12307-propagation-and-material-interface-effects-in-the-higher-ord.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -105,9 +105,9 @@ review_status: "pending"
 - [[Fresnel反射]]
 - [[Kronig-Penney势]]
 - [[Landau-Zener跃迁]]
-- [[Lewenstein]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[传播相位]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波光谱学]]
 - [[强场超快]]

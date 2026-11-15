@@ -2,9 +2,9 @@
 title: "London 规范与 Coulomb 规范下带间/带内电流密度差值的规范不变性检验（Ernotte et al.）"
 type: "papers"
 created: "2026-11-07T08:24:20Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Ernotte"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Ernotte 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ernotte]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

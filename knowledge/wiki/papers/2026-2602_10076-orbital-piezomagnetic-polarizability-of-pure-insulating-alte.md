@@ -2,9 +2,9 @@
 title: "2026-2602_10076-orbital-piezomagnetic-polarizability-of-pure-insulating-alte"
 type: "papers"
 created: "2026-09-26T11:40:19Z"
-updated: "2026-10-31T11:48:50Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
+related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2602.10076-orbital-piezomagnetic-polarizability-of-pure-insulating-alte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -115,7 +115,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]

@@ -2,9 +2,9 @@
 title: "钨针尖双色光电发射中的量子干涉可见度谱学"
 type: "papers"
 created: "2026-10-15T18:58:08Z"
-updated: "2026-10-31T11:40:48Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["双色光电发射", "量子干涉可见度", "钨针尖", "强场超快", "纳米尖端场发射", "Hommelhoff组"]
-related: ["BSV驱动的HHG量子调控", "Han", "general-bsv-driven-hhg-quantum-20260726", "ω-2ω相位探测", "双色场光电发射干涉", "可见度谱学", "强场超快", "纳米尖端强场物理"]
+related: ["BSV驱动的HHG量子调控", "general-bsv-driven-hhg-quantum-20260726", "ω-2ω相位探测", "双色场光电发射干涉", "可见度谱学", "强场超快", "纳米尖端强场物理"]
 source_raw: "2021-2205.11161-quantum-interference-visibility-spectroscopy-in-two-color-ph.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,7 +74,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[BSV驱动的HHG量子调控]]
-- [[Han]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[ω-2ω相位探测]]
 - [[双色场光电发射干涉]]

@@ -2,9 +2,9 @@
 title: "2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation"
 type: "papers"
 created: "2026-09-26T12:38:41Z"
-updated: "2026-10-31T11:45:44Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2507.03791", "Berry", "Han", "TDSE", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "强场驱动", "强场高次谐波", "拓扑绝缘体", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2507.03791", "TDSE", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "强场驱动", "强场高次谐波", "拓扑绝缘体", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -151,8 +151,6 @@ merged_from: ["wiki/papers/2507.03791.md"]
 ## 关联概念
 
 - [[2507.03791]]
-- [[Berry]]
-- [[Han]]
 - [[TDSE]]
 - [[arpes]]
 - [[floquet-engineering]]

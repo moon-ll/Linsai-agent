@@ -2,7 +2,7 @@
 title: "Kekulé调制α-T3模型的能带结构与光学响应"
 type: "papers"
 created: "2026-09-29T18:50:34Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["α-T3晶格", "Kekulé调制", "能带工程", "光学响应", "范霍夫奇点", "谷间跃迁", "紧束缚模型"]
 related: ["Floquet工程", "TDDFT", "TDSE", "key-transient-quantum-phase-optical-20260726", "六角晶格", "强场超快", "强场超快光学", "瞬时量子相变", "谷电子学", "非线性光学", "非线性光学响应"]
 source_raw: "2024-2411.05988-band-structure-and-optical-response-of-kekulé-modulated-α-t3.md"

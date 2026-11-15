@@ -2,7 +2,7 @@
 title: "1965-PhysRev_138_B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri"
 type: "papers"
 created: "2026-09-26T13:39:37Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Floquet工程", "TDSE", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "强场超快光学", "瞬态量子相位", "阿秒科学"]
 source_raw: "1965-PhysRev.138.B979-solution-of-the-schrödinger-equation-with-a-hamiltonian-peri.md"

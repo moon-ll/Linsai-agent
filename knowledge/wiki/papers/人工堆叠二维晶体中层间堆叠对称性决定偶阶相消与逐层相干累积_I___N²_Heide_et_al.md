@@ -2,9 +2,9 @@
 title: "人工堆叠二维晶体中层间堆叠对称性决定偶阶相消与逐层相干累积 I ∝ N²（Heide et al.）"
 type: "papers"
 created: "2026-11-07T08:24:19Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Heide"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Heide 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Heide]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

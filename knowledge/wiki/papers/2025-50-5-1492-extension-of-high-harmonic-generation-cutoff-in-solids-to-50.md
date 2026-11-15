@@ -2,9 +2,9 @@
 title: "固体高次谐波截止频率在MgO中拓展至50 eV"
 type: "papers"
 created: "2026-10-17T01:28:33Z"
-updated: "2026-10-31T11:47:43Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["固体HHG", "MgO", "截止频率拓展", "宽禁带绝缘体", "深紫外相干源"]
-related: ["Houston直接跃迁模型", "Kronig-Penney能带", "Landau-Zener隧穿", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "固体高次谐波", "固体高次谐波产生", "宽带隙绝缘体HHG", "强场超快", "强场超快光学", "相位匹配", "相位匹配与再吸收", "高次谐波产生"]
+related: ["Houston直接跃迁模型", "Kronig-Penney能带", "Landau-Zener隧穿", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "宽带隙绝缘体HHG", "强场超快", "强场超快光学", "相位匹配", "相位匹配与再吸收", "高次谐波产生"]
 source_raw: "2025-50-5-1492-extension-of-high-harmonic-generation-cutoff-in-solids-to-50.md"
 growth_stage: "growing"
 confidence: 0.45
@@ -90,6 +90,7 @@ review_status: "pending"
 - [[Landau-Zener隧穿]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[宽带隙绝缘体HHG]]

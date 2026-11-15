@@ -2,9 +2,9 @@
 title: "2025-2510_15207-solid-state-high-order-harmonic-generation-emerging-frontier"
 type: "papers"
 created: "2026-08-29T02:31:31Z"
-updated: "2026-10-31T11:46:43Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2510.15207", "Berry", "Berry 曲率", "Berry曲率", "Ciappina", "Gothelf", "Han", "Heide", "Jiang", "Lange", "Mott绝缘体", "Rasputnyi", "TDDFT", "Uchida", "arpes", "bright squeezed vacuum", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相位匹配", "相干控制", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
+related: ["2510.15207", "Berry 曲率", "Berry曲率", "Mott绝缘体", "TDDFT", "arpes", "bright squeezed vacuum", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑绝缘体", "拓扑表面态", "相位匹配", "相干控制", "莫尔超晶格", "谷极化", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2025-2510.15207-solid-state-high-order-harmonic-generation-emerging-frontier.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -319,27 +319,20 @@ Gap：固体 HHG 在 2010 年代以「证明原理」为主（ZnO、MgO 等体�
 ## 关联概念
 
 - [[2510.15207]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
-- [[Ciappina]]
-- [[Gothelf]]
-- [[Han]]
-- [[Heide]]
-- [[Jiang]]
-- [[Lange]]
 - [[Mott绝缘体]]
-- [[Rasputnyi]]
 - [[TDDFT]]
-- [[Uchida]]
 - [[arpes]]
 - [[bright squeezed vacuum]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]
 - [[相位匹配]]

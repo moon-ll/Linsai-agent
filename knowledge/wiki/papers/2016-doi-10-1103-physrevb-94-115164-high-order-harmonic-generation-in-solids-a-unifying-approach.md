@@ -2,9 +2,9 @@
 title: "High-order harmonic generation in solids: A unifying approach — 精读笔记"
 type: "papers"
 created: "2026-10-11T04:50:46Z"
-updated: "2026-10-31T11:40:06Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["HHG", "固体高次谐波", "半导体Bloch方程", "多带动力学", "Vampa组", "NSFC-强场超快"]
-related: ["Corkum", "Ghimire", "Kronig-Penney模型", "Vampa", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch方程", "多带耦合", "太赫兹驱动HHG", "带间-带内干涉"]
+related: ["Kronig-Penney模型", "general-houston-kronig-penney-landau-zener-20261004", "三步模型", "半导体Bloch方程", "固体HHG", "多带耦合", "太赫兹驱动HHG", "带间-带内干涉"]
 source_raw: "2016-doi-10-1103-physrevb-94-115164-high-order-harmonic-generation-in-solids-a-unifying-approach.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -75,13 +75,11 @@ Vampa 这篇 PRB 2016 一直在我桌上躺了几年，今天重新翻出来细�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Corkum]]
-- [[Ghimire]]
 - [[Kronig-Penney模型]]
-- [[Vampa]]
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[三步模型]]
 - [[半导体Bloch方程]]
+- [[固体HHG]]
 - [[多带耦合]]
 - [[太赫兹驱动HHG]]
 - [[带间-带内干涉]]

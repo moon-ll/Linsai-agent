@@ -2,9 +2,9 @@
 title: "2026-2605.11349-doubly-topological-harmonic-generation"
 type: "papers"
 created: "2026-11-02T00:05:55Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["deepxiv-论文库", "拓扑光子学", "非线性光学", "强场超快"]
-related: ["Doubly topological harmonic generation", "Wang", "general-ssh-weyl-20260920", "光子拓扑绝缘体", "拓扑光子学", "拓扑绝缘体", "相位匹配", "等离激元", "自旋-动量锁定", "非线性光学", "非线性超快光学"]
+related: ["Doubly topological harmonic generation", "general-ssh-weyl-20260920", "光子拓扑绝缘体", "固体HHG", "拓扑光子学", "拓扑绝缘体", "相位匹配", "等离激元", "自旋-动量锁定", "非线性光学", "非线性超快光学"]
 source_raw: "2026-2605.11349-doubly-topological-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,9 +93,9 @@ merged_from: ["wiki/papers/2026-2605.11349-doubly-topological-harmonic-generatio
 ## 关联概念
 
 - [[Doubly topological harmonic generation]]
-- [[Wang]]
 - [[general-ssh-weyl-20260920]]
 - [[光子拓扑绝缘体]]
+- [[固体HHG]]
 - [[拓扑光子学]]
 - [[拓扑绝缘体]]
 - [[相位匹配]]

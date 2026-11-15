@@ -2,7 +2,7 @@
 title: "2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold"
 type: "papers"
 created: "2026-09-27T00:12:05Z"
-updated: "2026-10-24T11:02:07Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["强场超快", "强场高次谐波", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-doi-10-1103-84vm-tvzm-physics-informed-time-series-analysis-with-kolmogorov-arnold.md"

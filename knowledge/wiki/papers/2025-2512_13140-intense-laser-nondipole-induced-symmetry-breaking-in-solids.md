@@ -2,9 +2,9 @@
 title: "2025-2512_13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids"
 type: "papers"
 created: "2026-08-29T05:38:56Z"
-updated: "2026-10-31T11:47:26Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2512.13140", "Berry", "Ghimire", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场驱动", "时间反演对称性破缺", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2512.13140", "general-order-parameter-ultrafast-readout-20260727", "固体HHG", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场驱动", "时间反演对称性破缺", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -158,9 +158,8 @@ merged_from: ["wiki/papers/2512.13140.md"]
 ## 关联概念
 
 - [[2512.13140]]
-- [[Berry]]
-- [[Ghimire]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[圆二色性]]

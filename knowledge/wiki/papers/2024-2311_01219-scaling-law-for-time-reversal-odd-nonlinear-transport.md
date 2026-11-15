@@ -2,9 +2,9 @@
 title: "Scaling Law for Time-Reversal-Odd Nonlinear Transport"
 type: "papers"
 created: "2026-10-03T10:52:23Z"
-updated: "2026-10-31T11:41:42Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["time-reversal-odd", "nonlinear-transport", "scaling-law", "berry-curvature-dipole", "quantum-metric", "side-jump", "skew-scattering", "scattering-time", "quantum-geometry"]
-related: ["Berry", "Berry curvature dipole", "Berry 曲率", "Berry 曲率偶极", "Sodemann", "Wang", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "强场超快探测", "量子几何", "量子几何反演", "量子几何张量", "非平庸输运", "非线性霍尔效应"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry 曲率偶极", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "强场超快探测", "量子几何", "量子几何反演", "量子几何张量", "非平庸输运", "非线性霍尔效应"]
 source_raw: "2024-2311.01219-scaling-law-for-time-reversal-odd-nonlinear-transport.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -68,12 +68,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[Berry 曲率偶极]]
-- [[Sodemann]]
-- [[Wang]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场超快]]
 - [[强场超快光学]]

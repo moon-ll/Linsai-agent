@@ -2,7 +2,7 @@
 title: "2025-2509_12253-physics-informed-neural-networks-vs-physics-models-for-non-i"
 type: "papers"
 created: "2026-09-18T11:03:09Z"
-updated: "2026-10-31T11:46:22Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["TDSE", "强场超快", "强场超快光学", "物理信息神经网络（PINN）"]
 source_raw: "2025-2509.12253-physics-informed-neural-networks-vs-physics-models-for-non-i.md"

@@ -2,7 +2,7 @@
 title: "2026-2606_24971-empirical-bayes-unfolding-of-γ-ray-spectra"
 type: "papers"
 created: "2026-09-27T02:04:31Z"
-updated: "2026-10-25T19:03:59Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["强场超快", "时间分辨磁光克尔"]
 source_raw: "2026-2606.24971-empirical-bayes-unfolding-of-γ-ray-spectra.md"

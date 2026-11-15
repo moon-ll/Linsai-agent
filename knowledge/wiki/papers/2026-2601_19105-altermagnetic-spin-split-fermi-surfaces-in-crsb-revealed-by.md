@@ -2,9 +2,9 @@
 title: "2026-2601_19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by"
 type: "papers"
 created: "2026-08-29T04:28:44Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2601.19105", "Berry", "Berry 曲率", "CrSb", "DFT计算", "Lifshitz-Kosevich公式", "Long", "Long 等人", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2601.19105", "Berry 曲率", "CrSb", "DFT计算", "Lifshitz-Kosevich公式", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2601.19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -166,13 +166,10 @@ merged_from: ["wiki/papers/2601.19105.md"]
 ## 关联概念
 
 - [[2601.19105]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[DFT计算]]
 - [[Lifshitz-Kosevich公式]]
-- [[Long]]
-- [[Long 等人]]
 - [[PLAN]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]

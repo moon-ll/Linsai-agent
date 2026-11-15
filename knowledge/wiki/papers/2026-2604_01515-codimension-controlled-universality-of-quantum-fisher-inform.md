@@ -2,9 +2,9 @@
 title: "Codimension-controlled universality of quantum Fisher information at topological band-touching transitions"
 type: "papers"
 created: "2026-10-16T10:51:58Z"
-updated: "2026-10-31T11:49:34Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["量子Fisher信息", "拓扑相变", "能带接触", "普适类", "余维", "强场超快", "瞬态拓扑"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Chern绝缘体", "SSH模型", "Weyl半金属", "key-transient-quantum-phase-optical-20260726", "压缩态", "圆二色性", "圆偏HHG", "强场超快", "强场超快光学", "强场驱动", "瞬态拓扑相变", "量子计量学"]
+related: ["Berry 曲率", "Berry曲率", "Chern绝缘体", "SSH模型", "Weyl半金属", "key-transient-quantum-phase-optical-20260726", "压缩态", "圆二色性", "圆偏HHG", "强场超快", "强场超快光学", "强场驱动", "瞬态拓扑相变", "量子计量学"]
 source_raw: "2026-2604.01515-codimension-controlled-universality-of-quantum-fisher-inform.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -68,7 +68,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Chern绝缘体]]

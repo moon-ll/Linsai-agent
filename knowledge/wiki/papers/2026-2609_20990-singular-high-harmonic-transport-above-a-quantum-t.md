@@ -2,9 +2,9 @@
 title: "量子阈值以上的奇异高次谐波输运：固体 HHG 与 THz 频率倍增机制"
 type: "papers"
 created: "2026-11-03T04:50:44Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["固体HHG", "Landau-Zener隧穿", "高次谐波产生", "THz频率倍增", "deepxiv-论文库", "深度解析", "固体高次谐波+非微扰强场输运"]
-related: ["2609.20990", "Gao", "Singular high-harmonic transport above a quantum threshold", "Yan", "固体高次谐波", "固态频率倍增", "固态高次谐波", "强场超快", "强场超快光学", "相干声子", "量子输运", "非线性电流-电压关系", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2609.20990", "Singular high-harmonic transport above a quantum threshold", "固体HHG", "固体高次谐波", "固态频率倍增", "固态高次谐波", "强场超快", "强场超快光学", "拍赫兹电子学", "相干声子", "量子输运", "非线性电流-电压关系", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.20990-singular-high-harmonic-transport-above-a-quantum-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -197,14 +197,14 @@ Gap: 强场绝缘体输运的非微扰电流 (Kitamura-Nagaosa-Morimoto 2020 用
 ## 关联概念
 
 - [[2609.20990]]
-- [[Gao]]
 - [[Singular high-harmonic transport above a quantum threshold]]
-- [[Yan]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固态频率倍增]]
 - [[固态高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[拍赫兹电子学]]
 - [[相干声子]]
 - [[量子输运]]
 - [[非线性电流-电压关系]]

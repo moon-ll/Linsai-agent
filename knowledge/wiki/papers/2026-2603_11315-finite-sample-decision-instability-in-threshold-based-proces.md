@@ -2,9 +2,9 @@
 title: "阈值型过程能力审批中的有限样本决策不稳定性"
 type: "papers"
 created: "2026-11-05T04:50:34Z"
-updated: "2026-11-05T04:55:26Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["有限样本推断", "阈值判定", "过程能力", "重采样稳定性", "强场超快光学"]
-related: ["Cpk", "Jiang", "Monte Carlo", "Yan", "强场超快", "强场超快光学", "第一类错误", "第二类错误", "重采样"]
+related: ["Cpk", "Monte Carlo", "强场超快", "强场超快光学", "第一类错误", "第二类错误", "重采样"]
 source_raw: "2026-2603.11315-finite-sample-decision-instability-in-threshold-based-proces.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -122,19 +122,6 @@ review_status: "pending"
 - arXiv：2603.11315
 - 蒸馏时间：2026-11-05T04:50:34Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Cpk]]
-- [[Jiang]]
-- [[Monte Carlo]]
-- [[Yan]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[第一类错误]]
-- [[第二类错误]]
-- [[重采样]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -152,3 +139,15 @@ review_status: "pending"
 **适用边界**：摘要级来源：0.5 极限的适用条件（估计量抽样分布/边界处理/检验假设）未说明；「严重不稳定」缺可核验量化指标（翻转率/置信区间/风险曲线未给出）；Monte Carlo 参数与 880 组数据的行业/规模/独立性待读全文；制造域结论向强场光学的迁移仅为方法论类比（阈值判据的统计审查工具），非直接证据。
 **代表作**：Fei Jiang & Lei Yang, Finite-Sample Decision Instability in Threshold-Based Process Capability Approval, arXiv:2603.11315 (2026)
 *方法卡回补 2026-11-05*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Cpk]]
+- [[Monte Carlo]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[第一类错误]]
+- [[第二类错误]]
+- [[重采样]]
+<!-- /linsai-wikilinks -->

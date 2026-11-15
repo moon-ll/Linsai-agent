@@ -2,9 +2,9 @@
 title: "全光重构晶体能带结构（Vampa et al., PRL 2015）"
 type: "papers"
 created: "2026-10-02T18:52:24Z"
-updated: "2026-10-31T11:40:02Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["强场物理", "能带重构", "固体高次谐波", "ZnO", "价带劈裂", "强场隧穿", "全光探测"]
-related: ["Brabec-Corkum 组工作线", "Corkum", "MOS2 强场能带重构", "Vampa", "arpes", "general-mos2-20260905", "三步模型", "固体高次谐波", "固体高次谐波产生", "固体高次谐波产生（HHG）", "强场超快", "晶体动量分辨探测", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Brabec-Corkum 组工作线", "MOS2 强场能带重构", "arpes", "general-mos2-20260905", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "固体高次谐波产生（HHG）", "强场超快", "晶体动量分辨探测", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2015-1505.06275-all-optical-reconstruction-of-crystal-band-structure.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -72,12 +72,11 @@ review_status: "pending"
 ## 关联概念
 
 - [[Brabec-Corkum 组工作线]]
-- [[Corkum]]
 - [[MOS2 强场能带重构]]
-- [[Vampa]]
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[固体高次谐波产生（HHG）]]

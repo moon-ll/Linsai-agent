@@ -2,9 +2,9 @@
 title: "Photon-statistics time delay in quantum attosecond photoelectron interferometry"
 type: "papers"
 created: "2026-09-29T04:54:44Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["RABBIT", "量子光", "阿秒计量", "光子统计", "光电子干涉", "强场超快"]
-related: ["Han", "RABBIT", "RABBIT干涉计量", "attosecond-streaking", "general-attosecond-streaking-20260822", "quantum-light photoionization", "强场超快", "高阶光子关联"]
+related: ["RABBIT", "RABBIT干涉计量", "attosecond-streaking", "general-attosecond-streaking-20260822", "quantum-light photoionization", "强场超快", "高阶光子关联"]
 source_raw: "2026-doi-10-1103-qygr-6xcg-photon-statistics-time-delay-in-quantum-attosecond-photoelec.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -69,7 +69,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[RABBIT]]
 - [[RABBIT干涉计量]]
 - [[attosecond-streaking]]

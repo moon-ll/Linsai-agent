@@ -2,9 +2,9 @@
 title: "Floquet能带工程"
 type: "concepts"
 created: "2026-10-25T14:01:51Z"
-updated: "2026-10-31T11:38:20Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["Berry", "Berry 曲率", "Floquet理论", "Haldane模型", "光致拓扑相变", "圆偏振光调控", "拓扑绝缘体", "时间反演对称性破缺", "谷极化", "谷电子学", "赝自旋", "非平衡Green函数", "高频率展开"]
+related: ["Berry 曲率", "Floquet理论", "Haldane模型", "光致拓扑相变", "圆偏振光调控", "拓扑绝缘体", "时间反演对称性破缺", "谷极化", "谷电子学", "赝自旋", "非平衡Green函数", "高频率展开"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -51,7 +51,6 @@ Floquet能带工程（Floquet Band Engineering）指利用周期性外场（最�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Floquet理论]]
 - [[Haldane模型]]

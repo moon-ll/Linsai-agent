@@ -2,9 +2,9 @@
 title: "2026-2605_31083-attosecond-compression-of-relativistic-electron-pu"
 type: "papers"
 created: "2026-08-29T18:02:21Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "Han", "Long", "pump-probe", "亚周期电子动力学", "强场驱动", "波荡器", "电荷密度波", "自由电子激光", "量子几何", "阿秒科学", "阿秒脉冲串", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "pump-probe", "亚周期电子动力学", "固体HHG", "强场驱动", "拍赫兹电子学", "波荡器", "电荷密度波", "自由电子激光", "量子几何", "阿秒科学", "阿秒脉冲串", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31083-attosecond-compression-of-relativistic-electron-pu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -150,11 +150,11 @@ Gap: attosecond MeV-UED requires simultaneously sub-femtosecond electron pulses 
 ## 关联概念
 
 - [[Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance]]
-- [[Han]]
-- [[Long]]
 - [[pump-probe]]
 - [[亚周期电子动力学]]
+- [[固体HHG]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[波荡器]]
 - [[电荷密度波]]
 - [[自由电子激光]]

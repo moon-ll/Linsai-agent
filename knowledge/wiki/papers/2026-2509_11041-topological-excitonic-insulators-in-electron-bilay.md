@@ -2,9 +2,9 @@
 title: "2026-2509_11041-topological-excitonic-insulators-in-electron-bilay"
 type: "papers"
 created: "2026-08-29T16:29:08Z"
-updated: "2026-10-31T11:48:26Z"
+updated: "2026-11-14T11:34:38Z"
 tags: []
-related: ["反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "量子度规", "阿秒瞬态吸收"]
+related: ["反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自洽 Hartree-Fock 平均场", "莫尔超晶格", "贝里相位", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2509.11041-topological-excitonic-insulators-in-electron-bilay.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -96,6 +96,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[自洽 Hartree-Fock 平均场]]
 - [[莫尔超晶格]]
 - [[贝里相位]]
 - [[量子几何]]

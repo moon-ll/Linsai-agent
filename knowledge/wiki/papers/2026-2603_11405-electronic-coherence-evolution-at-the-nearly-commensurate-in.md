@@ -2,15 +2,17 @@
 title: "Electronic Coherence Evolution at the Nearly Commensurate-Incommensurate CDW Boundary of 1T-TaS2"
 type: "papers"
 created: "2026-10-12T18:51:05Z"
-updated: "2026-10-31T11:49:16Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["CDW", "1T-TaS2", "ARPES", "强关联", "相变", "近公度-非公度"]
-related: ["Berry", "arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "动量分辨电子结构", "强场超快", "强场超快光学", "强场超快光谱", "电荷密度波", "电荷密度波动力学", "量子几何", "量子几何反常"]
+related: ["arpes", "general-quantum-geometry-inversion-20260726", "pump-probe", "动量分辨电子结构", "强场超快", "强场超快光学", "强场超快光谱", "电荷密度波", "电荷密度波动力学", "量子几何", "量子几何反常"]
 source_raw: "2026-2603.11405-electronic-coherence-evolution-at-the-nearly-commensurate-in.md"
 growth_stage: "seedling"
 confidence: 0.4
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-t-tise2-2-2-2-cdw-20261108"]
+proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-review']}"
 ---
 
 # Electronic Coherence Evolution at the Nearly Commensurate-Incommensurate CDW Boundary of 1T-TaS2
@@ -50,7 +52,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[pump-probe]]

@@ -2,9 +2,9 @@
 title: "2024-2402_12899-high-harmonic-generation-in-semi-dirac-and-weyl-semimetals-w"
 type: "papers"
 created: "2026-09-26T14:05:38Z"
-updated: "2026-10-31T11:41:50Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2402.12899", "Berry", "Berry 曲率", "Berry曲率", "Ghimire", "High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes", "Luu", "Silva", "Weyl semimetal", "general-ssh-weyl-20260920", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
+related: ["2402.12899", "Berry 曲率", "Berry曲率", "High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes", "Weyl semimetal", "general-ssh-weyl-20260920", "交变磁体", "固体HHG", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2024-2402.12899-high-harmonic-generation-in-semi-dirac-and-weyl-semimetals-w.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,16 +169,13 @@ merged_from: ["wiki/papers/2402.12899.md"]
 ## 关联概念
 
 - [[2402.12899]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
-- [[Ghimire]]
 - [[High-harmonic generation in semi-Dirac and Weyl semimetals with broken time-reversal symmetry: Exploring merging of Weyl nodes]]
-- [[Luu]]
-- [[Silva]]
 - [[Weyl semimetal]]
 - [[general-ssh-weyl-20260920]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[自旋劈裂]]

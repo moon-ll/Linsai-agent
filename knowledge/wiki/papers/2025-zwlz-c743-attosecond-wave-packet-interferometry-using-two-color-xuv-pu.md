@@ -2,7 +2,7 @@
 title: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu"
 type: "papers"
 created: "2026-09-26T21:55:30Z"
-updated: "2026-10-25T19:02:05Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["RABBIT", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光谱", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2025-zwlz-c743-attosecond-wave-packet-interferometry-using-two-color-xuv-pu.md"

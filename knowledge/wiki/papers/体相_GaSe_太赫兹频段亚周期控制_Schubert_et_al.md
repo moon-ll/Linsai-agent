@@ -2,9 +2,9 @@
 title: "体相 GaSe 太赫兹频段亚周期控制（Schubert et al.）"
 type: "papers"
 created: "2026-11-07T08:24:18Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Schubert"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Schubert 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Schubert]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

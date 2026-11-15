@@ -2,9 +2,9 @@
 title: "2023-2309_05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st"
 type: "papers"
 created: "2026-08-29T04:01:14Z"
-updated: "2026-10-25T18:57:51Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2309.05419", "FROG", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场驱动", "相位匹配", "瞬态吸收光谱", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2309.05419", "FROG", "RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "固体HHG", "孤立阿秒脉冲", "强场驱动", "相位匹配", "瞬态吸收光谱", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.05419-rapid-retrieval-of-femtosecond-and-attosecond-pulses-from-st.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -162,6 +162,7 @@ merged_from: ["wiki/papers/2309.05419.md"]
 - [[RABBITT]]
 - [[TDSE]]
 - [[general-attosecond-streaking-20260822]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场驱动]]
 - [[相位匹配]]

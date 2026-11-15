@@ -2,9 +2,9 @@
 title: "Time-domain field correlation measurements enable tomography of highly multimode quantum states of light"
 type: "papers"
 created: "2026-10-09T18:51:35Z"
-updated: "2026-10-31T11:45:29Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["电光采样", "量子态层析", "多模高斯态", "压缩态", "中红外-THz", "时域关联", "亚周期分辨"]
-related: ["2506.10483", "Berry", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "协方差矩阵", "压缩态", "多模压缩态", "强场电光采样", "强场超快", "强场超快光学", "强场驱动", "时域量子光学", "电光采样", "相位匹配", "量子几何", "量子几何反演", "高斯态层析"]
+related: ["2506.10483", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "协方差矩阵", "压缩态", "多模压缩态", "强场电光采样", "强场超快", "强场超快光学", "强场驱动", "时域量子光学", "电光采样", "相位匹配", "量子几何", "量子几何反演", "高斯态层析"]
 source_raw: "2025-2506.10483-time-domain-field-correlation-measurements-enable-tomography.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -126,7 +126,6 @@ merged_from: ["wiki/papers/2506.10483.md"]
 ## 关联概念
 
 - [[2506.10483]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[协方差矩阵]]

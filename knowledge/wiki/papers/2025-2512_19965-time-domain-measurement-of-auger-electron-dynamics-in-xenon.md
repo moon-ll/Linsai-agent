@@ -2,9 +2,9 @@
 title: "2025-2512_19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon"
 type: "papers"
 created: "2026-08-29T11:22:58Z"
-updated: "2026-10-31T11:47:33Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2512.19965", "CEP稳定", "FROG", "Gao", "VMI", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "相干控制", "自由电子激光", "阿秒科学"]
+related: ["2512.19965", "CEP稳定", "FROG", "VMI", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "相干控制", "自由电子激光", "阿秒科学"]
 source_raw: "2025-2512.19965-time-domain-measurement-of-auger-electron-dynamics-in-xenon.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -191,7 +191,6 @@ I have enough information to write a comprehensive structured note. Let me organ
 - [[2512.19965]]
 - [[CEP稳定]]
 - [[FROG]]
-- [[Gao]]
 - [[VMI]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]

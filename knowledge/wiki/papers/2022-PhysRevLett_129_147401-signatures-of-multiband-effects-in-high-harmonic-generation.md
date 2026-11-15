@@ -2,9 +2,9 @@
 title: "2022-PhysRevLett_129_147401-signatures-of-multiband-effects-in-high-harmonic-generation"
 type: "papers"
 created: "2026-09-27T00:55:05Z"
-updated: "2026-10-10T10:54:20Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["general-mos2-20260905", "固体高次谐波", "强场超快", "高次谐波产生"]
+related: ["general-mos2-20260905", "固体HHG", "固体高次谐波", "强场超快", "高次谐波产生"]
 source_raw: "2022-PhysRevLett.129.147401-signatures-of-multiband-effects-in-high-harmonic-generation.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -85,6 +85,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[高次谐波产生]]

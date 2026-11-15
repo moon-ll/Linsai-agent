@@ -2,9 +2,9 @@
 title: "Order-Dependent Modification of HHG by Quantum Dissipation and Lamb Shift —— Lindblad 主方程下环境对谐波阶数分辨的重构"
 type: "papers"
 created: "2026-10-04T10:52:53Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["固体HHG", "开放量子系统", "Lindblad主方程", "Lamb移位", "量子耗散", "阶数依赖效应", "阿秒光谱学", "Lindblad方程", "Lamb位移", "attosecond光谱", "环境耦合", "deepxiv-论文库", "深度解析"]
-related: ["Berry", "Berry 曲率", "Han", "Order-Dependent Modification of HHG by Quantum Dissipation and Lamb Shift", "Order-Dependent Modification of High-Harmonic Generation by Quantum Dissipation and Lamb Shift", "TDDFT", "Wang", "pump-probe", "固体高次谐波", "多体环境耦合", "强场超快", "强场超快光学", "相干控制", "量子耗散与退相干", "量子输运", "高次谐波产生"]
+related: ["Berry 曲率", "Order-Dependent Modification of HHG by Quantum Dissipation and Lamb Shift", "Order-Dependent Modification of High-Harmonic Generation by Quantum Dissipation and Lamb Shift", "TDDFT", "pump-probe", "固体HHG", "固体高次谐波", "多体环境耦合", "强场超快", "强场超快光学", "相干控制", "量子耗散与退相干", "量子输运", "高次谐波产生"]
 source_raw: "2026-2609.27742-order-dependent-modification-of-high-harmonic-gene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -268,14 +268,12 @@ Extension beyond the two-level model to multiband crystals with realistic spectr
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[Order-Dependent Modification of HHG by Quantum Dissipation and Lamb Shift]]
 - [[Order-Dependent Modification of High-Harmonic Generation by Quantum Dissipation and Lamb Shift]]
 - [[TDDFT]]
-- [[Wang]]
 - [[pump-probe]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[多体环境耦合]]
 - [[强场超快]]

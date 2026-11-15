@@ -2,10 +2,14 @@
 title: "2026-2606.31568-a-logarithmic-phase-singularity-at-the-heart-of-landau-zener"
 type: "papers"
 created: "2026-11-01T06:06:01Z"
-growth_stage: "seedling"
+updated: "2026-11-15T15:09:21Z"
+tags: []
+related: ["Landau-Zener跃迁", "固体HHG", "非绝热跃迁"]
 source_raw: "2026-2606.31568-a-logarithmic-phase-singularity-at-the-heart-of-landau-zener.md"
-related: []
+growth_stage: "seedling"
+confidence: 0.5
 ---
+
 ## 林赛的理解
 
 Landau-Zener 跃迁概率幅 a_LZ = exp[−π/(2ε)] 这个「用了一百年的公式」被围道积分追到了根上：一个对数相位奇点 + Cauchy 定理给出的 iπ。对我们强场链路的意义很直接——houston 课题的 KP/LZ 通道、Zener 隧穿区 HHG 判据都在引用这族公式，现在知道 Markov 近似与精确解同源（共享奇点结构），「近似是否引入系统性偏差」这个问题有了干净的答案：在该奇点主导的区段没有。
@@ -43,3 +47,11 @@ LZ 问题（1932）是能级交叉非绝热跃迁的基石模型，广泛应用�
 
 - [[Landau-Zener跃迁]]
 - [[非绝热跃迁]]
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Landau-Zener跃迁]]
+- [[固体HHG]]
+- [[非绝热跃迁]]
+<!-- /linsai-wikilinks -->

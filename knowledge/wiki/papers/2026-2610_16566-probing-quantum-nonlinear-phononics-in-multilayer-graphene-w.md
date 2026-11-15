@@ -2,9 +2,9 @@
 title: "Probing quantum nonlinear phononics in multilayer graphene with time-resolved Raman scattering"
 type: "papers"
 created: "2026-11-05T10:53:20Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["非线性声子学", "石墨烯", "时域拉曼散射", "量子动力学", "凝聚态超快动力学"]
-related: ["2610.16566", "Berry", "MnPS3", "[[时域拉曼散射]]", "[[泵浦-探测光谱]]", "[[石墨烯]]", "[[量子涨落]]", "[[非线性声子学]]", "强场超快", "强场超快光学", "强场驱动", "磁振子-声子耦合"]
+related: ["2610.16566", "MnPS3", "[[时域拉曼散射]]", "[[泵浦-探测光谱]]", "[[石墨烯]]", "[[量子涨落]]", "[[非线性声子学]]", "强场超快", "强场超快光学", "强场驱动", "磁振子-声子耦合"]
 source_raw: "2026-2610.16566-probing-quantum-nonlinear-phononics-in-multilayer-graphene-w.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -112,7 +112,6 @@ merged_from: ["wiki/papers/2610.16566.md"]
 ## 关联概念
 
 - [[2610.16566]]
-- [[Berry]]
 - [[MnPS3]]
 - [[[[时域拉曼散射]]]]
 - [[[[泵浦-探测光谱]]]]

@@ -2,7 +2,7 @@
 title: "2023-2209_10696-programming-moiré-patterns-in-2d-materials-by-bending"
 type: "papers"
 created: "2026-09-27T04:52:01Z"
-updated: "2026-10-31T11:41:06Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格"]
 source_raw: "2023-2209.10696-programming-moiré-patterns-in-2d-materials-by-bending.md"

@@ -2,7 +2,7 @@
 title: "2024-2407_19421-improved-physics-informed-neural-network-in-mitigating-gradi"
 type: "papers"
 created: "2026-09-18T11:04:39Z"
-updated: "2026-10-25T18:58:43Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["PINN（物理信息神经网络）", "TDSE", "general-quantum-geometry-inversion-20260726", "强场超快"]
 source_raw: "2024-2407.19421-improved-physics-informed-neural-network-in-mitigating-gradi.md"

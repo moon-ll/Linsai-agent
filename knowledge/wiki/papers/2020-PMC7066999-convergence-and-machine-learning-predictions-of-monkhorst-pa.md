@@ -2,9 +2,9 @@
 title: "Convergence and machine learning predictions of Monkhorst-Pack k-points and plane-wave cut-off in high-throughput DFT calculations"
 type: "papers"
 created: "2026-09-28T10:52:16Z"
-updated: "2026-10-31T11:40:34Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["DFT", "高吞吐量计算", "机器学习", "k-point收敛", "截断能", "磁性材料", "MnPS3", "Berry曲率"]
-related: ["Berry", "Berry 曲率", "MnPS3", "MnPS3 Rashba自旋电子学", "Monkhorst-Pack k-points", "PLAN", "general-berry-mnps3-rashba-20260816", "pump-probe", "平面波截断能", "强场超快", "磁性材料收敛性", "自旋劈裂", "高吞吐量DFT"]
+related: ["Berry 曲率", "MnPS3", "MnPS3 Rashba自旋电子学", "Monkhorst-Pack k-points", "PLAN", "general-berry-mnps3-rashba-20260816", "pump-probe", "平面波截断能", "强场超快", "磁性材料收敛性", "自旋劈裂", "高吞吐量DFT"]
 source_raw: "2020-PMC7066999-convergence-and-machine-learning-predictions-of-monkhorst-pa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,7 +61,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[MnPS3 Rashba自旋电子学]]

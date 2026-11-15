@@ -2,9 +2,9 @@
 title: "稀有气体固态中跨越原子极限的多平台 VUV—EUV 谐波（Ndabashimiye et al.）"
 type: "papers"
 created: "2026-11-07T08:24:18Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Ndabashimiye"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Ndabashimiye 等人
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ndabashimiye]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

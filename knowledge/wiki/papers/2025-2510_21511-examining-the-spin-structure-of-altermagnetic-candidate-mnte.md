@@ -2,9 +2,9 @@
 title: "2025-2510_21511-examining-the-spin-structure-of-altermagnetic-candidate-mnte"
 type: "papers"
 created: "2026-09-25T17:45:59Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2510.21511", "arpes", "Šmejkal", "Šmejkal 等人", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2510.21511", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.21511-examining-the-spin-structure-of-altermagnetic-candidate-mnte.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -89,8 +89,6 @@ digest_level: "fulltext"
 
 - [[2510.21511]]
 - [[arpes]]
-- [[Šmejkal]]
-- [[Šmejkal 等人]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

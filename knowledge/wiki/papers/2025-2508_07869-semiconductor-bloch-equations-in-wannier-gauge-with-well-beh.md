@@ -2,9 +2,9 @@
 title: "2025-2508_07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh"
 type: "papers"
 created: "2026-09-26T13:03:54Z"
-updated: "2026-10-31T11:46:03Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2508.07869", "Berry", "Silva", "TDDFT", "general-mos2-20260905", "general-quantum-geometry-inversion-20260726", "含时密度泛函", "固体高次谐波", "实时含时密度泛函理论", "量子几何", "量子几何反演"]
+related: ["2508.07869", "TDDFT", "general-mos2-20260905", "general-quantum-geometry-inversion-20260726", "含时密度泛函", "固体HHG", "固体高次谐波", "实时含时密度泛函理论", "量子几何", "量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,12 +132,11 @@ SBE 配合去相干算符已是固体高次谐波谱的主流框架；Wannier（
 ## 关联概念
 
 - [[2508.07869]]
-- [[Berry]]
-- [[Silva]]
 - [[TDDFT]]
 - [[general-mos2-20260905]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[实时含时密度泛函理论]]
 - [[量子几何]]

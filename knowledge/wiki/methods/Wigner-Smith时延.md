@@ -2,9 +2,9 @@
 title: "Wigner-Smith（Eisenbud-Wigner-Smith）时延"
 type: "methods"
 created: "2026-09-18T16:44:34Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "type/method"]
-related: ["1407.6613", "2312.14174", "2403.13650", "Han", "RABBIT", "RABBITT", "TDDFT", "TDSE"]
+related: ["1407.6613", "2312.14174", "2403.13650", "RABBIT", "RABBITT", "TDDFT", "TDSE"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -57,7 +57,6 @@ Wigner-Smith 时延 τ_W = ℏ ∂δ/∂E 定义为散射相位对能量的导�
 - [[1407.6613]]
 - [[2312.14174]]
 - [[2403.13650]]
-- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDDFT]]

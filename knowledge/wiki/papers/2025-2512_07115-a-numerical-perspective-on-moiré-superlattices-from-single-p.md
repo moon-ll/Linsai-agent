@@ -2,9 +2,9 @@
 title: "2025-2512_07115-a-numerical-perspective-on-moiré-superlattices-from-single-p"
 type: "papers"
 created: "2026-09-26T20:52:38Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2512.07115", "Han", "dmft", "强场超快", "强场驱动", "精确对角化", "莫尔超晶格", "赝磁场", "量子几何", "量子度规"]
+related: ["2512.07115", "dmft", "强场超快", "强场驱动", "精确对角化", "莫尔超晶格", "赝磁场", "量子几何", "量子度规"]
 source_raw: "2025-2512.07115-a-numerical-perspective-on-moiré-superlattices-from-single-p.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -148,7 +148,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2512.07115]]
-- [[Han]]
 - [[dmft]]
 - [[强场超快]]
 - [[强场驱动]]

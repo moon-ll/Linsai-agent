@@ -2,9 +2,9 @@
 title: "1D Hubbard model HHG deviating from odd-harmonic rule in Mott insulators"
 type: "papers"
 created: "2026-11-07T11:49:53Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Silva"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Silva et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Silva]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

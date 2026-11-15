@@ -2,7 +2,7 @@
 title: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom"
 type: "papers"
 created: "2026-09-18T04:51:37Z"
-updated: "2026-10-31T11:42:32Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["光波电子学", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相干声子"]
 source_raw: "2024-240703189-origin-of-anomalous-magnetotransport-in-kagom.md"

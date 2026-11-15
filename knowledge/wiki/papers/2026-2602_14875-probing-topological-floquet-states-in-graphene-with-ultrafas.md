@@ -2,7 +2,7 @@
 title: "2026-2602_14875-probing-topological-floquet-states-in-graphene-with-ultrafas"
 type: "papers"
 created: "2026-09-26T04:56:41Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation", "2507.03791", "2602.14875", "Floquet工程", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "强场超快光学", "拓扑绝缘体", "拓扑边缘态"]
 source_raw: "2026-2602.14875-probing-topological-floquet-states-in-graphene-with-ultrafas.md"

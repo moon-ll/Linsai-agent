@@ -2,9 +2,9 @@
 title: "2025-2511_22209-symmetry-breaking-phenomena-in-mnps3tmdc-heterostructures-no"
 type: "papers"
 created: "2026-08-29T02:36:16Z"
-updated: "2026-10-31T11:47:13Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2511.22209", "5-11", "Berry", "Berry 曲率", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "固体高次谐波", "层间耦合", "强场超快", "强场驱动", "能谷电子学", "自旋劈裂", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "非线性光学"]
+related: ["2511.22209", "5-11", "Berry 曲率", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "pump-probe", "固体高次谐波", "层间耦合", "强场超快", "强场驱动", "能谷电子学", "自旋劈裂", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2511.22209-symmetry-breaking-phenomena-in-mnps3tmdc-heterostructures-no.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -221,7 +221,6 @@ merged_from: ["wiki/papers/2511.22209.md"]
 
 - [[2511.22209]]
 - [[5-11]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[MnPS3]]

@@ -2,9 +2,9 @@
 title: "Polarization-resolved core exciton dynamics in LiF using attosecond transient absorption spectroscopy"
 type: "papers"
 created: "2026-09-29T18:50:57Z"
-updated: "2026-10-31T11:47:42Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["阿秒瞬态吸收", "core-exciton", "LiF", "偏振分辨", "椭偏二向色性", "强场超快", "固体靶"]
-related: ["Berry", "attosecond transient absorption spectroscopy", "core exciton dynamics", "elliptical dichroism", "key-transient-quantum-phase-optical-20260726", "solid-state strong-field spectroscopy", "transient quantum phase", "强场超快", "强场驱动", "强场高次谐波", "瞬态量子相位", "瞬态量子相位光学", "阿秒瞬态吸收", "高次谐波产生"]
+related: ["attosecond transient absorption spectroscopy", "core exciton dynamics", "elliptical dichroism", "key-transient-quantum-phase-optical-20260726", "solid-state strong-field spectroscopy", "transient quantum phase", "强场超快", "强场驱动", "强场高次谐波", "瞬态量子相位", "瞬态量子相位光学", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2025-2608.05488-polarization-resolved-core-exciton-dynamics-in-lif-using-att.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -92,7 +92,6 @@ LiF 作为宽禁带绝缘体，core exciton 的束缚能较高、寿命相对较
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[attosecond transient absorption spectroscopy]]
 - [[core exciton dynamics]]
 - [[elliptical dichroism]]

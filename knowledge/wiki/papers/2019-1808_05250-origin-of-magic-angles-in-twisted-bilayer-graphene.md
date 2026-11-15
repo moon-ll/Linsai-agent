@@ -2,9 +2,9 @@
 title: "Origin of Magic Angles in Twisted Bilayer Graphene"
 type: "papers"
 created: "2026-10-02T10:52:21Z"
-updated: "2026-10-31T11:40:15Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["扭转双层石墨烯", "魔角", "平带", "连续模型", "强场超快"]
-related: ["Berry", "Berry 曲率", "Dirac锥", "arpes", "general-mos2-20260905", "pump-probe", "平带电子学", "强场超快", "强场超快光学", "强场驱动", "魔角超晶格"]
+related: ["Berry 曲率", "Dirac锥", "arpes", "general-mos2-20260905", "pump-probe", "平带电子学", "强场超快", "强场超快光学", "强场驱动", "魔角超晶格"]
 source_raw: "2019-1808.05250-origin-of-magic-angles-in-twisted-bilayer-graphene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -71,7 +71,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Dirac锥]]
 - [[arpes]]

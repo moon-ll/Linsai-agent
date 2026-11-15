@@ -2,9 +2,9 @@
 title: "Landau–Zener 隧穿与 Andreev 态的量子干涉"
 type: "papers"
 created: "2026-10-27T18:51:30Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["Andreev态", "Landau-Zener隧穿", "量子干涉", "开放量子系统", "强场超快"]
-related: ["Berry", "Berry相位", "MnPS3", "Rashba体系", "强场超快", "强场超快光学", "强场驱动", "相干控制", "耗散与退相干", "非幺正时间演化", "非绝热量子动力学"]
+related: ["Berry相位", "MnPS3", "Rashba体系", "强场超快", "强场超快光学", "强场驱动", "相干控制", "耗散与退相干", "非幺正时间演化", "非绝热量子动力学"]
 source_raw: "2026-2607.09859-landau-zener-tunneling-and-quantum-interference-of-andreev-s.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -115,7 +115,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry相位]]
 - [[MnPS3]]
 - [[Rashba体系]]

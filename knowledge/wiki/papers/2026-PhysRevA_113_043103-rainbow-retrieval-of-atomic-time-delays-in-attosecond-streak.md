@@ -2,9 +2,9 @@
 title: "2026-PhysRevA_113_043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak"
 type: "papers"
 created: "2026-09-26T14:03:29Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "Rainbow retrieval of atomic time delays in attosecond streaking", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
+related: ["Rainbow retrieval of atomic time delays in attosecond streaking", "general-attosecond-streaking-20260822", "强场超快", "阿秒条纹相机"]
 source_raw: "2026-PhysRevA.113.043103-rainbow-retrieval-of-atomic-time-delays-in-attosecond-streak.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,7 +78,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[Rainbow retrieval of atomic time delays in attosecond streaking]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]

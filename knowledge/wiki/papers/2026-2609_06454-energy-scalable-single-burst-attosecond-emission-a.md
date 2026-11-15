@@ -2,9 +2,9 @@
 title: "Energy-scalable single-burst attosecond emission at kiloelectronvolt photon energies"
 type: "papers"
 created: "2026-09-16T10:50:54Z"
-updated: "2026-10-25T19:05:10Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["阿秒科学", "高次谐波", "软X射线", "CEP控制", "L-edge吸收谱", "相位匹配", "deepxiv-论文库", "深度解析", "keV 单脉冲阿秒发射 / 中红外 DC-OPA + 米级松聚焦 + 低压 He 相位匹配"]
-related: ["2608.20306", "2609.06119", "CEP稳定", "FROG", "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals", "Krausz", "TDSE", "pump-probe", "三步模型", "中红外驱动", "孤立阿秒脉冲", "强关联体系", "强场超快", "强场超快光学", "相位匹配", "自由电子激光", "过渡金属L-edge", "高次谐波产生"]
+related: ["2608.20306", "2609.06119", "CEP稳定", "FROG", "Helicity-engineered nonlinear optical responses in photo-excited topological semimetals", "TDSE", "pump-probe", "三步模型", "中红外驱动", "固体HHG", "孤立阿秒脉冲", "强关联体系", "强场超快", "强场超快光学", "拍赫兹电子学", "相位匹配", "自由电子激光", "过渡金属L-edge", "高次谐波产生"]
 source_raw: "2026-2609.06454-energy-scalable-single-burst-attosecond-emission-a.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -137,15 +137,16 @@ Gap: keV 高次谐波（HHG）作为'通往阿秒软 X 射线光谱学'的唯一
 - [[CEP稳定]]
 - [[FROG]]
 - [[Helicity-engineered nonlinear optical responses in photo-excited topological semimetals]]
-- [[Krausz]]
 - [[TDSE]]
 - [[pump-probe]]
 - [[三步模型]]
 - [[中红外驱动]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[拍赫兹电子学]]
 - [[相位匹配]]
 - [[自由电子激光]]
 - [[过渡金属L-edge]]

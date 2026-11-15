@@ -2,9 +2,9 @@
 title: "2024-2412_19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets"
 type: "papers"
 created: "2026-08-30T04:51:13Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["18", "19", "2412.19158", "Berry", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "Šmejkal", "交变磁体", "自旋劈裂", "阿秒瞬态吸收"]
+related: ["18", "19", "2412.19158", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "自旋劈裂", "阿秒瞬态吸收"]
 source_raw: "2024-2412.19158-nonlinear-piezomagnetic-effects-in-g-wave-altermagnets.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,11 +209,9 @@ Fig. 4 显示 p4mm 在 `sin 2θ = 0`、p4gm 在 `sin 4θ = 0` 处磁化为零，
 - [[18]]
 - [[19]]
 - [[2412.19158]]
-- [[Berry]]
 - [[CrSb]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[自旋劈裂]]
 - [[阿秒瞬态吸收]]

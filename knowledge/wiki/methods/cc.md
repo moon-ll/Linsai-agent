@@ -2,7 +2,7 @@
 title: "渐近库仑相/连续态-连续态（cc）延迟解析近似"
 type: "methods"
 created: "2026-10-24T10:45:59Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
 related: ["2024-2407_14160-angular-momentum-dependence-in-multiphoton-ionization-and-at", "2407.14160", "2610.15251", "arXivID"]
 source_raw: ""

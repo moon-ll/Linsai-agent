@@ -2,7 +2,7 @@
 title: "TDSE"
 type: "concepts"
 created: "2026-10-25T16:10:35Z"
-updated: "2026-11-08T01:12:32Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
 related: ["2406.1962", "2509.18483", "PINN", "TDDFT", "TDSE求解器", "共振X射线散射", "含时密度泛函", "薛定谔方程", "费米黄金规则"]
 source_raw: ""

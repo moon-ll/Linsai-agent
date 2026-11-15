@@ -2,7 +2,7 @@
 title: "Tracking the ultrafast motion of an antiferromagnetic order parameter"
 type: "papers"
 created: "2026-10-02T05:01:08Z"
-updated: "2026-10-24T04:55:21Z"
+updated: "2026-11-12T03:11:06Z"
 tags: ["SHG", "反铁磁", "序参量", "超快磁学", "时间分辨", "谐波读出"]
 related: ["general-order-parameter-ultrafast-readout-20260727", "二次谐波产生", "反铁磁自旋动力学", "序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "时间分辨二次谐波", "高次谐波产生"]
 source_raw: "2019-1903.08604-tracking-the-ultrafast-motion-of-an-antiferromagnetic-order.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 # Tracking the ultrafast motion of an antiferromagnetic order parameter

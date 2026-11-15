@@ -2,7 +2,7 @@
 title: "2026-2603.13229-magnetotransport-in-the-presence-of-real-and-momentum-space"
 type: "papers"
 created: "2026-11-01T22:09:29Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["general-ssh-weyl-20260920"]
 source_raw: "2026-2603.13229-magnetotransport-in-the-presence-of-real-and-momentum-space.md"

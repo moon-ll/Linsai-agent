@@ -2,7 +2,7 @@
 title: "DFT计算"
 type: "methods"
 created: "2026-10-24T11:03:47Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法卡", "DFT", "第一性原理", "电子结构"]
 related: ["2507.03996", "TDDFT", "arXivID", "强关联体系", "强场超快", "解析tight-binding", "超快自旋动力学"]
 source_raw: ""

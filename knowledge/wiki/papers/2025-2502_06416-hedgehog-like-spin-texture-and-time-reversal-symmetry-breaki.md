@@ -2,9 +2,9 @@
 title: "Sb 掺杂 MnBi₂Te₄ 中的刺猬状自旋纹理与时间反演对称性破缺"
 type: "papers"
 created: "2026-10-28T04:51:50Z"
-updated: "2026-10-31T11:44:21Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["强场超快光学", "自旋纹理", "拓扑磁体", "时间反演对称性破缺", "ARPES"]
-related: [" Floquet 态", "Han", "arpes", "圆二色光电子能谱", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "泵浦-探测磁动力学", "自旋轨道耦合", "非共线交错磁序"]
+related: ["Floquet 态", "arpes", "圆二色光电子能谱", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "泵浦-探测磁动力学", "自旋轨道耦合", "非共线交错磁序"]
 source_raw: "2025-2502.06416-hedgehog-like-spin-texture-and-time-reversal-symmetry-breaki.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -146,8 +146,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[ Floquet 态]]
-- [[Han]]
+- [[Floquet 态]]
 - [[arpes]]
 - [[圆二色光电子能谱]]
 - [[强场泵浦-探测]]

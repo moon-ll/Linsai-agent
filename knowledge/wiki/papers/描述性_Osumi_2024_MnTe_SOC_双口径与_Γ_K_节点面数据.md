@@ -2,9 +2,9 @@
 title: "（描述性）Osumi 2024：MnTe SOC 双口径与 Γ–K 节点面数据"
 type: "papers"
 created: "2026-11-07T06:23:05Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Osumi"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Osumi
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Osumi]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

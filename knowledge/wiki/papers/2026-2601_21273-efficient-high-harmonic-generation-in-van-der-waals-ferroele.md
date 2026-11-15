@@ -2,9 +2,9 @@
 title: "2026-2601_21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele"
 type: "papers"
 created: "2026-08-29T09:53:45Z"
-updated: "2026-10-31T11:48:45Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2601.21273", "Ghimire", "Han", "TDDFT", "Wang", "arpes", "general-bsv-driven-hhg-quantum-20260726", "二次谐波产生", "强关联体系", "强场驱动", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2601.21273", "TDDFT", "arpes", "general-bsv-driven-hhg-quantum-20260726", "二次谐波产生", "固体HHG", "强关联体系", "强场驱动", "相位匹配", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.21273-efficient-high-harmonic-generation-in-van-der-waals-ferroele.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,13 +146,11 @@ merged_from: ["wiki/papers/2601.21273.md"]
 ## 关联概念
 
 - [[2601.21273]]
-- [[Ghimire]]
-- [[Han]]
 - [[TDDFT]]
-- [[Wang]]
 - [[arpes]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[二次谐波产生]]
+- [[固体HHG]]
 - [[强关联体系]]
 - [[强场驱动]]
 - [[相位匹配]]

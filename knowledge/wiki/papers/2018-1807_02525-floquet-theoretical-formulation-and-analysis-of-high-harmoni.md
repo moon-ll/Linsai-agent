@@ -2,9 +2,9 @@
 title: "2018-1807.02525-floquet-theoretical-formulation-and-analysis-of-high-harmoni"
 type: "papers"
 created: "2026-11-01T16:06:44Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["floquet-theory", "landau-zener-tunneling", "wikilink", "zno", "固体高次谐波", "固体高次谐波产生", "布洛赫振荡", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["floquet-theory", "landau-zener-tunneling", "wikilink", "zno", "固体HHG", "固体高次谐波", "固体高次谐波产生", "布洛赫振荡", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2018-1807.02525-floquet-theoretical-formulation-and-analysis-of-high-harmoni.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -62,6 +62,7 @@ confidence: 0.5
 - [[landau-zener-tunneling]]
 - [[wikilink]]
 - [[zno]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[布洛赫振荡]]

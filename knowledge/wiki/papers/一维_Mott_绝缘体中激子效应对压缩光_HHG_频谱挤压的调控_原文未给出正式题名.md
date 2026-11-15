@@ -2,9 +2,9 @@
 title: "一维 Mott 绝缘体中激子效应对压缩光 HHG 频谱挤压的调控（原文未给出正式题名）"
 type: "papers"
 created: "2026-10-31T06:12:01Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Lange"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Lange 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lange]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

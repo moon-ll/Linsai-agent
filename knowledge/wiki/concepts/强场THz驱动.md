@@ -2,7 +2,7 @@
 title: "强场THz驱动"
 type: "concepts"
 created: "2026-10-25T22:05:07Z"
-updated: "2026-10-26T04:56:00Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["concept", "backfill"]
 related: ["位移电流", "太赫兹发射谱", "层间剪切模", "层间滑移动力学", "滑移铁电", "相干声子", "非线性声子学"]
 source_raw: ""

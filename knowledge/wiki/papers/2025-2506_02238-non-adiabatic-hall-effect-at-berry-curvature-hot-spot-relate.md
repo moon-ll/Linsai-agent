@@ -2,9 +2,9 @@
 title: "2025-2506_02238-non-adiabatic-hall-effect-at-berry-curvature-hot-spot-relate"
 type: "papers"
 created: "2026-09-26T15:01:48Z"
-updated: "2026-10-31T11:45:22Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2506.02238", "Berry", "Lange", "PLAN", "Wang", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
+related: ["2506.02238", "PLAN", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2506.02238-non-adiabatic-hall-effect-at-berry-curvature-hot-spot-relate.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -93,10 +93,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2506.02238]]
-- [[Berry]]
-- [[Lange]]
 - [[PLAN]]
-- [[Wang]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

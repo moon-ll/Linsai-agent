@@ -2,9 +2,9 @@
 title: "Wigner time delay in the $4d$ giant-resonance region of iodoalkanes"
 type: "papers"
 created: "2026-10-23T10:53:49Z"
-updated: "2026-11-03T12:42:48Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["阿秒科学", "碘4d巨共振", "EWS延迟", "TDDFT", "强场超快光学", "deepxiv-论文库", "深度解析", "阿秒光发射时延 / Eisenbud-Wigner-Smith 相位 / B-spline TDDFT 分子光致电离 / 巨共振"]
-related: ["2610.19402", "Han", "RABBIT", "RABBITT", "TDDFT", "Wigner time delay in the 4d giant-resonance region of iodoalkanes", "光电子谱", "分子电离", "各向异性", "强场超快", "强场超快光学", "条纹测量", "阿秒科学"]
+related: ["2610.19402", "RABBIT", "RABBITT", "TDDFT", "Wigner time delay in the 4d giant-resonance region of iodoalkanes", "光电子谱", "分子电离", "各向异性", "固体HHG", "强场超快", "强场超快光学", "拍赫兹电子学", "条纹测量", "阿秒科学"]
 source_raw: "2026-2610.19402-wigner-time-delay-in-the-4d-giant-resonance-region.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -178,7 +178,6 @@ Gap: Schröder et al. (PRA 112, L051104, 2025) 的 attosecond streaking 实验�
 ## 关联概念
 
 - [[2610.19402]]
-- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDDFT]]
@@ -186,8 +185,10 @@ Gap: Schröder et al. (PRA 112, L051104, 2025) 的 attosecond streaking 实验�
 - [[光电子谱]]
 - [[分子电离]]
 - [[各向异性]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[拍赫兹电子学]]
 - [[条纹测量]]
 - [[阿秒科学]]
 <!-- /linsai-wikilinks -->

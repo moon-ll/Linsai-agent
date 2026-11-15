@@ -2,9 +2,9 @@
 title: "2026-ultrafastscience_0145-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul"
 type: "papers"
 created: "2026-09-25T18:50:01Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2510.17949", "Han", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
+related: ["2510.17949", "general-attosecond-streaking-20260822", "阿秒条纹相机"]
 source_raw: "2026-ultrafastscience.0145-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,7 +86,6 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[2510.17949]]
-- [[Han]]
 - [[general-attosecond-streaking-20260822]]
 - [[阿秒条纹相机]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids"
 type: "papers"
 created: "2026-10-12T18:58:02Z"
-updated: "2026-10-31T11:41:44Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["HHG", "electron-phonon scattering", "dephasing", "semiconductor Bloch equations", "TDDFT", "monolayer vs bulk", "all-optical phonon probe", "strong-field ultrafast"]
-related: ["2109.07693", "2401.12929", "Berry", "Berry 曲率", "Corkum", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "Kronig-Penney band structure", "Landau-Zener interband tunneling", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "high-harmonic generation in solids", "interband coherence dephasing", "momentum-resolved scattering", "含时密度泛函", "强场超快", "范德华异质结", "非线性光学", "高次谐波产生"]
+related: ["2109.07693", "2401.12929", "Berry 曲率", "Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）", "Kronig-Penney band structure", "Landau-Zener interband tunneling", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "high-harmonic generation in solids", "interband coherence dephasing", "momentum-resolved scattering", "含时密度泛函", "固体HHG", "强场超快", "范德华异质结", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2401.12929-unveiling-the-role-of-electron-phonon-scattering-in-dephasin.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -130,9 +130,7 @@ merged_from: ["wiki/papers/2401.12929.md"]
 
 - [[2109.07693]]
 - [[2401.12929]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Corkum]]
 - [[Floss et al. 2021: Si与金刚石在近/中红外驱动下的高次谐波产生（TDDFT研究）]]
 - [[Kronig-Penney band structure]]
 - [[Landau-Zener interband tunneling]]
@@ -142,6 +140,7 @@ merged_from: ["wiki/papers/2401.12929.md"]
 - [[interband coherence dephasing]]
 - [[momentum-resolved scattering]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[范德华异质结]]
 - [[非线性光学]]

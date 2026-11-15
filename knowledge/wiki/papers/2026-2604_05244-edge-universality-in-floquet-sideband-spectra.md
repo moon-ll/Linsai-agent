@@ -2,9 +2,9 @@
 title: "Floquet 边带谱的边缘普适性（Lesovik et al., 2026）"
 type: "papers"
 created: "2026-10-06T10:51:56Z"
-updated: "2026-10-24T11:00:00Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["Floquet", "边带谱", "普适性", "Tien-Gordon", "Airy核", "强场超快", "非平衡动力学"]
-related: ["Airy核", "Floquet边带", "Tien-Goton相位调制", "arpes", "强场超快", "强场驱动", "相干控制", "瞬态量子相变", "瞬态量子相变光学", "随机矩阵边缘普适性", "非平衡相变"]
+related: ["Airy核", "Floquet边带", "Tien-Goton相位调制", "arpes", "固体HHG", "强场超快", "强场驱动", "相干控制", "瞬态量子相变", "瞬态量子相变光学", "随机矩阵边缘普适性", "非平衡相变"]
 source_raw: "2026-2604.05244-edge-universality-in-floquet-sideband-spectra.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -79,6 +79,7 @@ review_status: "pending"
 - [[Floquet边带]]
 - [[Tien-Goton相位调制]]
 - [[arpes]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相干控制]]

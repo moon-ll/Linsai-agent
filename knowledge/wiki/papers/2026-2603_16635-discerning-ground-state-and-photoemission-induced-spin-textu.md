@@ -2,9 +2,9 @@
 title: "2026-2603_16635-discerning-ground-state-and-photoemission-induced-spin-textu"
 type: "papers"
 created: "2026-09-27T02:24:30Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2603.16635", "Berry", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "Šmejkal", "交变磁体", "反常霍尔效应", "强场超快", "波荡器", "自旋劈裂"]
+related: ["2603.16635", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "波荡器", "自旋劈裂"]
 source_raw: "2026-2603.16635-discerning-ground-state-and-photoemission-induced-spin-textu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -163,11 +163,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2603.16635]]
-- [[Berry]]
 - [[MnPS3]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]

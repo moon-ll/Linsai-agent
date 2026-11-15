@@ -2,9 +2,9 @@
 title: "2026-2603_12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al"
 type: "papers"
 created: "2026-08-29T11:46:20Z"
-updated: "2026-10-31T11:49:17Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2603.12259", "Berry", "Berry 曲率", "Yan", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何", "非线性光学"]
+related: ["2603.12259", "Berry 曲率", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何", "非线性光学"]
 source_raw: "2026-2603.12259-emergent-anomalous-hall-effect-from-surface-states-in-the-al.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,9 +134,7 @@ MnTe 是原型交变磁体，近年多篇薄膜输运工作报道了不一致的
 ## 关联概念
 
 - [[2603.12259]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Yan]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]

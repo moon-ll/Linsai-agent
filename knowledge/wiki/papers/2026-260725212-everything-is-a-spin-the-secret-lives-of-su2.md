@@ -2,9 +2,9 @@
 title: "2026-260725212-everything-is-a-spin-the-secret-lives-of-su2"
 type: "papers"
 created: "2026-08-29T13:20:41Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["0", "0,k₋²", "2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2", "Berry", "Berry 曲率", "arpes", "k₋²", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "谷极化", "超快自旋动力学", "量子几何", "量子几何张量", "量子度规"]
+related: ["0", "0,k₋²", "2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2", "Berry 曲率", "arpes", "k₋²", "固体HHG", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "拓扑绝缘体", "能谷电子学", "莫尔超晶格", "谷极化", "超快自旋动力学", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2607.25212-everything-is-a-spin-the-secret-lives-of-su-2.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -247,10 +247,10 @@ merged_from: ["wiki/papers/2026-2607_25212-everything-is-a-spin-the-secret-lives
 - [[0]]
 - [[0,k₋²]]
 - [[2026-2607_25212-everything-is-a-spin-the-secret-lives-of-su-2]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[k₋²]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场超快探测]]

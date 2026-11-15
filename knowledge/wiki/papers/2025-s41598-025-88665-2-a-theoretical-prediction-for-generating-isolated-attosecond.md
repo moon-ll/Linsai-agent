@@ -2,9 +2,9 @@
 title: "2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond"
 type: "papers"
 created: "2026-08-29T18:26:40Z"
-updated: "2026-10-31T11:48:02Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Han", "孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配", "载波包络相位", "阿秒条纹相机", "高次谐波产生"]
+related: ["孤立阿秒脉冲", "强场超快", "强场超快光学", "相位匹配", "载波包络相位", "阿秒条纹相机", "高次谐波产生"]
 source_raw: "2025-s41598-025-88665-2-a-theoretical-prediction-for-generating-isolated-attosecond.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -69,7 +69,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[强场超快光学]]

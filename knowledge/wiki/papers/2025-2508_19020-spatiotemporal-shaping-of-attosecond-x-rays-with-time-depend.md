@@ -2,9 +2,9 @@
 title: "2025-2508_19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend"
 type: "papers"
 created: "2026-08-29T08:19:51Z"
-updated: "2026-10-31T11:46:12Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2508.19020", "Berry", "Berry 曲率", "Yan", "general-attosecond-streaking-20260822", "光致相变", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "波荡器", "相干控制", "自由电子激光", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.19020", "Berry 曲率", "general-attosecond-streaking-20260822", "光致相变", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "波荡器", "相干控制", "自由电子激光", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -233,9 +233,7 @@ X射线自由电子激光器（XFEL）作为新一代加速器光源，可在Å�
 ## 关联概念
 
 - [[2508.19020]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Yan]]
 - [[general-attosecond-streaking-20260822]]
 - [[光致相变]]
 - [[层间耦合]]

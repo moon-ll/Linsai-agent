@@ -2,9 +2,9 @@
 title: "拓扑表面态的高次谐波产生"
 type: "papers"
 created: "2026-10-18T12:04:26Z"
-updated: "2026-10-31T11:40:30Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["高次谐波产生", "拓扑表面态", "强场超快光学", "全光探测拓扑相变"]
-related: ["BiSbTeSe2 (BSTS)", "Ghimire", "arpes", "偶次谐波", "固体HHG光谱学", "强场超快", "强场超快光学", "拓扑相变探测", "拓扑绝缘体", "拓扑表面态", "高次谐波产生"]
+related: ["BiSbTeSe2 (BSTS)", "arpes", "偶次谐波", "固体HHG", "固体HHG光谱学", "强场超快", "强场超快光学", "拓扑相变探测", "拓扑绝缘体", "拓扑表面态", "高次谐波产生"]
 source_raw: "2020-2009.10378-high-harmonic-generation-from-topological-surface-states.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,9 +74,9 @@ review_status: "pending"
 ## 关联概念
 
 - [[BiSbTeSe2 (BSTS)]]
-- [[Ghimire]]
 - [[arpes]]
 - [[偶次谐波]]
+- [[固体HHG]]
 - [[固体HHG光谱学]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,9 +2,9 @@
 title: "高次谐波产生 HHG"
 type: "concepts"
 created: "2026-10-24T18:10:48Z"
-updated: "2026-10-31T11:39:33Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "三步模型", "强场物理", "强场驱动", "拓扑物态", "拓扑能带理论", "相位匹配", "超快激光", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波谱学"]
+related: ["Berry 曲率", "Berry曲率", "三步模型", "强场物理", "强场驱动", "拓扑物态", "拓扑能带理论", "相位匹配", "超快激光", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波谱学"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -57,7 +57,6 @@ HHG 属于 [[非线性光学]] 与 [[强场物理]] 的交叉概念，是 [[超�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[三步模型]]

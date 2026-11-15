@@ -2,9 +2,9 @@
 title: "2026-2608_20022-mutually-phase-stable-tunable-attosecond-soft-x-ra"
 type: "papers"
 created: "2026-08-29T12:32:09Z"
-updated: "2026-11-10T00:42:31Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Corkum", "FROG", "Krausz", "RABBIT", "RABBITT", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相干控制", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学"]
+related: ["FROG", "RABBIT", "RABBITT", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相干控制", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2026-2608.20022-mutually-phase-stable-tunable-attosecond-soft-x-ra.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,8 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
-used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
-proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726", "general-attosecond-streaking-20260822"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 • # Mutually phase-stable tunable attosecond soft X-ray pulse pairs from a free-electron laser
@@ -140,12 +140,10 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Corkum]]
 - [[FROG]]
-- [[Krausz]]
 - [[RABBIT]]
 - [[RABBITT]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[强场超快光学]]

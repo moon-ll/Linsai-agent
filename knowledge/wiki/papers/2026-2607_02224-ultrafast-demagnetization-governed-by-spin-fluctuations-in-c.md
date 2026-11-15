@@ -2,9 +2,9 @@
 title: "自旋涨落支配 CaRuO₃/SrTiO₃ 超晶格中的超快退磁"
 type: "papers"
 created: "2026-11-09T10:52:32Z"
-updated: "2026-11-09T11:28:22Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["超快退磁", "自旋涨落", "强场超快光学", "钙钌酸锶/钛酸锶超晶格"]
-related: ["Gao", "Han", "序参量超快读出", "强场超快", "强场超快光学", "泵浦通量依赖", "磁场依赖退磁", "自旋涨落主导动力学", "铁磁临界慢化"]
+related: ["序参量超快读出", "强场超快", "强场超快光学", "泵浦通量依赖", "磁场依赖退磁", "自旋涨落主导动力学", "铁磁临界慢化"]
 source_raw: "2026-2607.02224-ultrafast-demagnetization-governed-by-spin-fluctuations-in-c.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -94,8 +94,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gao]]
-- [[Han]]
 - [[序参量超快读出]]
 - [[强场超快]]
 - [[强场超快光学]]

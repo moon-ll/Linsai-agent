@@ -2,9 +2,9 @@
 title: "2025-2510_25214-moiré-enabled-optical-vortex-with-tunable-topological-charge"
 type: "papers"
 created: "2026-09-26T14:58:07Z"
-updated: "2026-10-31T11:46:54Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Han", "Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "层间耦合", "强场电离", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
+related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "层间耦合", "强场电离", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2510.25214-moiré-enabled-optical-vortex-with-tunable-topological-charge.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -167,8 +167,6 @@ merged_from: ["wiki/papers/2510.25214.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Han]]
 - [[Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals]]
 - [[general-moire-strong-field-probe-20260726]]
 - [[层间耦合]]

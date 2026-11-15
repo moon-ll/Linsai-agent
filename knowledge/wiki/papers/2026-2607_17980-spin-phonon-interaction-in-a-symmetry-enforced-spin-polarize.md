@@ -2,9 +2,9 @@
 title: "2026-2607_17980-spin-phonon-interaction-in-a-symmetry-enforced-spin-polarize"
 type: "papers"
 created: "2026-10-29T18:54:44Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "MnPS3", "交变磁体", "强场超快", "强场超快光学", "拉曼光谱", "相干声子", "自旋-声子耦合", "自旋劈裂", "非线性光学"]
+related: ["MnPS3", "交变磁体", "强场超快", "强场超快光学", "拉曼光谱", "相干声子", "自旋-声子耦合", "自旋劈裂", "非线性光学"]
 source_raw: "2026-2607.17980-spin-phonon-interaction-in-a-symmetry-enforced-spin-polarize.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -77,7 +77,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[交变磁体]]
 - [[强场超快]]

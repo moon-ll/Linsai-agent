@@ -2,7 +2,7 @@
 title: "2025-s41467-024-55247-1-heterodyne-analysis-of-high-order-partial-waves-in-attosecon"
 type: "papers"
 created: "2026-09-25T21:22:46Z"
-updated: "2026-10-25T19:02:01Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["RABBIT", "RABBITT", "TDSE", "general-attosecond-streaking-20260822", "强场电离", "阿秒条纹相机"]
 source_raw: "2025-s41467-024-55247-1-heterodyne-analysis-of-high-order-partial-waves-in-attosecon.md"

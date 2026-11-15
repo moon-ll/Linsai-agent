@@ -2,7 +2,7 @@
 title: "谐波产生过程中共振介质的大规模纠缠明亮光态生成"
 type: "papers"
 created: "2026-10-21T18:53:37Z"
-updated: "2026-10-24T04:55:55Z"
+updated: "2026-11-13T03:36:31Z"
 tags: ["量子光学", "谐波产生", "纠缠光场", "共振介质"]
 related: ["强场超快", "强场超快光学", "强场驱动", "纠缠验证", "量子态工程", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2401.02817-generation-of-massively-entangled-bright-states-of-light-dur.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-houston-kronig-penney-landau-zener-20261004"]
+proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review']}"
 ---
 
 # 谐波产生过程中共振介质的大规模纠缠明亮光态生成

@@ -2,7 +2,7 @@
 title: "2025-2506.10336-field-free-perpendicular-magnetization-switching-by-altermag"
 type: "papers"
 created: "2026-11-01T08:10:24Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["altermagnet", "anomalous-spin-hall-effect", "boltzmann-transport-equation", "density-functional-theory", "field-free-switching", "perpendicular-magnetic-anisotropy", "spin-hall-effect", "spin-splitting", "symmetry-analysis", "交变磁体", "共线自旋流", "自旋劈裂"]
 source_raw: "2025-2506.10336-field-free-perpendicular-magnetization-switching-by-altermag.md"
@@ -10,7 +10,8 @@ growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
-  # Field-free perpendicular magnetization switching by altermagnet with collinear spin current
+
+# Field-free perpendicular magnetization switching by altermagnet with collinear spin current
 
   ## 研究问题（Research Question）
 
@@ -36,22 +37,6 @@ digest_level: "abstract"
   - 自旋劈裂角对晶向的高度依赖意味着器件取向工程不可回避，最优晶向的选取需结合具体材料生长条件。
   - 与现有 PPA 存储架构的集成路径、室温稳定性及耐久性问题未在摘要层面涉及。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[altermagnet]]
-- [[anomalous-spin-hall-effect]]
-- [[boltzmann-transport-equation]]
-- [[density-functional-theory]]
-- [[field-free-switching]]
-- [[perpendicular-magnetic-anisotropy]]
-- [[spin-hall-effect]]
-- [[spin-splitting]]
-- [[symmetry-analysis]]
-- [[交变磁体]]
-- [[共线自旋流]]
-- [[自旋劈裂]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +54,20 @@ digest_level: "abstract"
 **适用边界**：理论预言层面，真实薄膜/器件中能否观测到同量级自旋劈裂角待实验验证；效率对晶向高度依赖，器件取向工程不可回避；与 PPA 存储架构集成、室温稳定性与耐久性未涉及；摘要级。
 **代表作**：Field-free perpendicular magnetization switching by altermagnet with collinear spin current, arXiv:2506.10336 (2025)
 *方法卡回补 2026-11-01*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[altermagnet]]
+- [[anomalous-spin-hall-effect]]
+- [[boltzmann-transport-equation]]
+- [[density-functional-theory]]
+- [[field-free-switching]]
+- [[perpendicular-magnetic-anisotropy]]
+- [[spin-hall-effect]]
+- [[spin-splitting]]
+- [[symmetry-analysis]]
+- [[交变磁体]]
+- [[共线自旋流]]
+- [[自旋劈裂]]
+<!-- /linsai-wikilinks -->

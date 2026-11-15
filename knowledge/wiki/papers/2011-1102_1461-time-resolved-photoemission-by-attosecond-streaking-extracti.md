@@ -2,9 +2,9 @@
 title: "2011-1102_1461-time-resolved-photoemission-by-attosecond-streaking-extracti"
 type: "papers"
 created: "2026-08-29T16:17:09Z"
-updated: "2026-11-10T00:42:47Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Han", "TDSE", "pump-probe", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["TDSE", "pump-probe", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2011-1102.1461-time-resolved-photoemission-by-attosecond-streaking-extracti.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,8 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
-used_by_proposals: ["key-transient-quantum-phase-optical-20260726"]
-proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
+used_by_proposals: ["key-transient-quantum-phase-optical-20260726", "general-attosecond-streaking-20260822"]
+proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
 ---
 
 # 阿秒条纹技术提取光发射时间信息：Eisenbud-Wigner-Smith时间延迟矩阵的直接观测
@@ -144,7 +144,6 @@ $$\mathbf{p}_f(\tau)\approx\mathbf{p}_0-\alpha\cdot\mathbf{A}_{IR}(\tau+t_S)$$
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[TDSE]]
 - [[pump-probe]]
 - [[强场驱动]]

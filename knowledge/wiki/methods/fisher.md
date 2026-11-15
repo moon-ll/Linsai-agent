@@ -2,7 +2,7 @@
 title: "量子Fisher信息（QFI）分析"
 type: "methods"
 created: "2026-10-09T20:02:26Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "#type/method"]
 related: ["arXivID", "arpes", "强场电离"]
 source_raw: ""

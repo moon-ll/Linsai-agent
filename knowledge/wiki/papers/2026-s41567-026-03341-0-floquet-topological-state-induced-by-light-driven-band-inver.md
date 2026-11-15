@@ -2,7 +2,7 @@
 title: "2026-s41567-026-03341-0-floquet-topological-state-induced-by-light-driven-band-inver"
 type: "papers"
 created: "2026-09-26T04:57:10Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Floquet工程", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体"]
 source_raw: "2026-s41567-026-03341-0-floquet-topological-state-induced-by-light-driven-band-inver.md"

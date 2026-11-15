@@ -2,9 +2,9 @@
 title: "2024-2411_17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe"
 type: "papers"
 created: "2026-08-29T03:22:14Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2411.17493", "Berry", "Berry 曲率", "CrSb", "Han", "MnPS3", "Ubiquitous van der Waals altermagnetism with sliding/moire ferroelectricity", "arpes", "general-berry-mnps3-rashba-20260816", "Šmejkal", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学", "高次谐波产生"]
+related: ["2411.17493", "Berry 曲率", "CrSb", "MnPS3", "Ubiquitous van der Waals altermagnetism with sliding/moire ferroelectricity", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2411.17493-ubiquitous-van-der-waals-altermagnetism-with-slidingmoire-fe.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -143,15 +143,12 @@ Semantic Scholar 持续限流（非关键信息，跳过）。全文 13 页已�
 ## 关联概念
 
 - [[2411.17493]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
-- [[Han]]
 - [[MnPS3]]
 - [[Ubiquitous van der Waals altermagnetism with sliding/moire ferroelectricity]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]

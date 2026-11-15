@@ -2,9 +2,9 @@
 title: "High-order harmonic generation in gapped bilayer graphene — Avetissian et al. 2019"
 type: "papers"
 created: "2026-10-04T10:50:48Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["HHG", "bilayer-graphene", "2D-materials", "strong-field-theory", "THz", "far-infrared", "Avetissian-group"]
-related: ["Liouville-von-Neumann-equation", "Long", "TDDFT", "THz-HHG", "gapped-bilayer-graphene", "general-mos2-20260905", "high-harmonic-generation-in-2D-materials", "强场驱动", "截止定律", "莫尔超晶格", "非线性光学"]
+related: ["Liouville-von-Neumann-equation", "TDDFT", "THz-HHG", "gapped-bilayer-graphene", "general-mos2-20260905", "high-harmonic-generation-in-2D-materials", "固体HHG", "强场驱动", "截止定律", "莫尔超晶格", "非线性光学"]
 source_raw: "2019-1905.08016-high-order-harmonic-generation-in-gapped-bilayer-graphene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -69,12 +69,12 @@ Avetissian 组是老牌强场理论团队，他们这套 Liouville–von Neumann
 ## 关联概念
 
 - [[Liouville-von-Neumann-equation]]
-- [[Long]]
 - [[TDDFT]]
 - [[THz-HHG]]
 - [[gapped-bilayer-graphene]]
 - [[general-mos2-20260905]]
 - [[high-harmonic-generation-in-2D-materials]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[截止定律]]
 - [[莫尔超晶格]]

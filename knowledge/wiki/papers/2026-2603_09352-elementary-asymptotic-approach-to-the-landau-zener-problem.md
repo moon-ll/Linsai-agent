@@ -2,14 +2,15 @@
 title: "2026-2603.09352-elementary-asymptotic-approach-to-the-landau-zener-problem"
 type: "papers"
 created: "2026-11-01T06:02:49Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Landau-Zener 跃迁", "MnPS3", "wikilink", "贝里相位", "非绝热跃迁"]
+related: ["Landau-Stückelberg 干涉", "Landau-Zener 跃迁", "MnPS3", "landau-zener-transition", "wikilink", "贝里相位", "非绝热跃迁"]
 source_raw: "2026-2603.09352-elementary-asymptotic-approach-to-the-landau-zener-problem.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
+
 # Elementary asymptotic approach to the Landau-Zener problem
 
 > Ivakhnenko et al., 2026（arXiv:2603.09352）。蒸馏级别：摘要级（digest_level=abstract），raw 仅含一行中文摘要，本文未给出具体数值，以下不做任何数值转述。
@@ -49,11 +50,11 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Landau-Stückelberg 干涉]]
 - [[Landau-Zener 跃迁]]
 - [[MnPS3]]
 - [[landau-zener-transition]]
+- [[wikilink]]
 - [[贝里相位]]
 - [[非绝热跃迁]]
 <!-- /linsai-wikilinks -->

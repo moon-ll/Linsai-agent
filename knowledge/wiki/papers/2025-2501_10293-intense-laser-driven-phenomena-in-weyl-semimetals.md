@@ -2,9 +2,9 @@
 title: "2025-2501_10293-intense-laser-driven-phenomena-in-weyl-semimetals"
 type: "papers"
 created: "2026-09-25T21:15:05Z"
-updated: "2026-10-31T11:44:10Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Ghimire", "Ghimire 等人", "Intense Laser-Driven Phenomena In Weyl Semimetals", "Lewenstein", "Luu", "Silva", "Weyl semimetal", "Weyl半金属", "arpes", "general-ssh-weyl-20260920", "光波电子学", "光致拓扑相变", "反常速度", "反常霍尔效应", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "谷极化", "赝磁场", "量子几何", "非线性光学", "非线性霍尔效应"]
+related: ["Berry 曲率", "Intense Laser-Driven Phenomena In Weyl Semimetals", "Weyl semimetal", "Weyl半金属", "arpes", "general-ssh-weyl-20260920", "光波电子学", "光致拓扑相变", "反常速度", "反常霍尔效应", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "拍赫兹电子学", "拓扑绝缘体", "拓扑边缘态", "谷极化", "赝磁场", "量子几何", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2501.10293-intense-laser-driven-phenomena-in-weyl-semimetals.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -192,14 +192,8 @@ merged_from: ["wiki/papers/2501.10293.md"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Ghimire]]
-- [[Ghimire 等人]]
 - [[Intense Laser-Driven Phenomena In Weyl Semimetals]]
-- [[Lewenstein]]
-- [[Luu]]
-- [[Silva]]
 - [[Weyl semimetal]]
 - [[Weyl半金属]]
 - [[arpes]]
@@ -208,9 +202,11 @@ merged_from: ["wiki/papers/2501.10293.md"]
 - [[光致拓扑相变]]
 - [[反常速度]]
 - [[反常霍尔效应]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[拓扑绝缘体]]
 - [[拓扑边缘态]]
 - [[谷极化]]

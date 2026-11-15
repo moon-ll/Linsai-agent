@@ -2,9 +2,9 @@
 title: "Nonclassical light generation and control from laser-driven semiconductor intraband excitations"
 type: "papers"
 created: "2026-10-16T10:52:49Z"
-updated: "2026-10-25T18:57:58Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["半导体HHG", "量子光学", "Bloch电流", "非经典光", "强场超快", "模式纠缠"]
-related: ["BSV驱动HHG量子描述", "general-bsv-driven-hhg-quantum-20260726", "半导体高次谐波产生", "强场量子光学", "非线性光学", "非经典光场", "高次谐波产生"]
+related: ["BSV驱动HHG量子描述", "general-bsv-driven-hhg-quantum-20260726", "半导体高次谐波产生", "固体HHG", "强场量子光学", "非线性光学", "非经典光场", "高次谐波产生"]
 source_raw: "2024-2211.06177-nonclassical-light-generation-and-control-from-laser-driven.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -69,6 +69,7 @@ review_status: "pending"
 - [[BSV驱动HHG量子描述]]
 - [[general-bsv-driven-hhg-quantum-20260726]]
 - [[半导体高次谐波产生]]
+- [[固体HHG]]
 - [[强场量子光学]]
 - [[非线性光学]]
 - [[非经典光场]]

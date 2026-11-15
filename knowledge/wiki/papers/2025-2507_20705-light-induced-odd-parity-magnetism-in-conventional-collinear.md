@@ -2,9 +2,9 @@
 title: "2025-2507_20705-light-induced-odd-parity-magnetism-in-conventional-collinear"
 type: "papers"
 created: "2026-09-27T00:59:48Z"
-updated: "2026-11-11T04:11:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2507.22884", "Berry", "Han", "MnPS3", "Wang", "Yan", "arpes", "general-berry-mnps3-rashba-20260816", "强场驱动", "自旋劈裂", "贝里联络", "量子几何"]
+related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场驱动", "自旋劈裂", "贝里联络", "量子几何"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,11 +112,7 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 ## 关联概念
 
 - [[2507.22884]]
-- [[Berry]]
-- [[Han]]
 - [[MnPS3]]
-- [[Wang]]
-- [[Yan]]
 - [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[强场驱动]]

@@ -2,9 +2,9 @@
 title: "2026-2509_24775-attosecond-electron-bunch-generation-by-an-intense"
 type: "papers"
 created: "2026-08-29T17:31:51Z"
-updated: "2026-10-31T11:48:27Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["deepxiv-论文库", "深度解析", "激光等离子体高次谐波 (ROM) / 薄膜靶阿秒电子团簇 / PIC 模拟"]
-related: ["2606.22714", "2609.20085", "Attosecond electron bunch generation by an intense high-order harmonic pulse interacting with a thin target", "Han", "Yan", "亮压缩真空", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒科学"]
+related: ["2606.22714", "2609.20085", "Attosecond electron bunch generation by an intense high-order harmonic pulse interacting with a thin target", "亮压缩真空", "固体HHG", "强场驱动", "拍赫兹电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒科学"]
 source_raw: "2026-2509.24775-attosecond-electron-bunch-generation-by-an-intense.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,10 +178,10 @@ Gap: 现有的阿秒电子团簇方案几乎都用飞秒激光直接打纳米薄
 - [[2606.22714]]
 - [[2609.20085]]
 - [[Attosecond electron bunch generation by an intense high-order harmonic pulse interacting with a thin target]]
-- [[Han]]
-- [[Yan]]
 - [[亮压缩真空]]
+- [[固体HHG]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[莫尔超晶格]]
 - [[谷极化]]
 - [[量子几何]]

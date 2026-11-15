@@ -2,9 +2,9 @@
 title: "2026-2605_22152-electron-modulation-and-ultrafast-near-field-imagi"
 type: "papers"
 created: "2026-08-29T17:03:36Z"
-updated: "2026-10-31T11:50:19Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Berry", "Berry 曲率", "二次谐波产生", "强场驱动", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量"]
+related: ["Berry 曲率", "二次谐波产生", "固体HHG", "强场驱动", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量"]
 source_raw: "2026-2605.22152-electron-modulation-and-ultrafast-near-field-imagi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,9 +107,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[二次谐波产生]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[相位匹配]]
 - [[莫尔超晶格]]

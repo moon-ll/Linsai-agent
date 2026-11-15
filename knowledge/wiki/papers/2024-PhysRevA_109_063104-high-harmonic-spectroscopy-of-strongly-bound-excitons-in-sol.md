@@ -2,9 +2,9 @@
 title: "2024-PhysRevA_109_063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol"
 type: "papers"
 created: "2026-09-26T13:26:25Z"
-updated: "2026-10-24T04:56:47Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "general-mos2-20260905", "固体高次谐波", "强场超快", "强场驱动"]
+related: ["High-harmonic spectroscopy of strongly bound excitons in solids", "general-mos2-20260905", "固体HHG", "固体高次谐波", "强场超快", "强场驱动"]
 source_raw: "2024-PhysRevA.109.063104-high-harmonic-spectroscopy-of-strongly-bound-excitons-in-sol.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -74,6 +74,7 @@ digest_level: "abstract"
 
 - [[High-harmonic spectroscopy of strongly bound excitons in solids]]
 - [[general-mos2-20260905]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场超快]]
 - [[强场驱动]]

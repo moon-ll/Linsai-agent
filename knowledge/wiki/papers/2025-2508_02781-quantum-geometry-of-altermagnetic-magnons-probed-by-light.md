@@ -2,9 +2,9 @@
 title: "2025-2508_02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light"
 type: "papers"
 created: "2026-08-29T05:53:29Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["2508.02781", "Berry", "Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2508.02781", "Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -145,11 +145,9 @@ merged_from: ["wiki/papers/2508.02781.md"]
 ## 关联概念
 
 - [[2508.02781]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[强场超快]]
 - [[强场超快光学]]

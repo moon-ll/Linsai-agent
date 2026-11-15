@@ -2,9 +2,9 @@
 title: "Nonrelativistic Functional Properties in Collinear Antiferromagnets Based on Multipole Representation Theory"
 type: "papers"
 created: "2026-10-01T18:53:17Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["反铁磁", "多极表示理论", "自旋点群", "非相对论响应", "MnPS3", "无SOC功能响应"]
-related: ["Berry", "Berry连接反铁磁", "MnPS3", "general-berry-mnps3-rashba-20260816", "Šmejkal", "共线反铁磁体", "多极矩", "强场超快", "强场超快光场调控反铁磁序", "自旋点群对称性", "非相对论反常输运"]
+related: ["Berry连接反铁磁", "MnPS3", "general-berry-mnps3-rashba-20260816", "共线反铁磁体", "多极矩", "强场超快", "强场超快光场调控反铁磁序", "自旋点群对称性", "非相对论反常输运"]
 source_raw: "2025-2512.03657-nonrelativistic-functional-properties-in-collinear-antiferro.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -76,11 +76,9 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry连接反铁磁]]
 - [[MnPS3]]
 - [[general-berry-mnps3-rashba-20260816]]
-- [[Šmejkal]]
 - [[共线反铁磁体]]
 - [[多极矩]]
 - [[强场超快]]

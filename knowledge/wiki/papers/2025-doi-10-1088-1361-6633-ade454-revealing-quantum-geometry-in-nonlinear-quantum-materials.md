@@ -2,9 +2,9 @@
 title: "2025-doi-10-1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials"
 type: "papers"
 created: "2026-09-25T19:21:10Z"
-updated: "2026-10-31T11:47:51Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Holder", "Jiang", "Yan", "general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "范德华异质结", "贝里联络", "量子几何", "量子度规", "非线性光学"]
+related: ["general-quantum-geometry-inversion-20260726", "固体高次谐波", "强场超快", "范德华异质结", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-doi-10-1088-1361-6633-ade454-revealing-quantum-geometry-in-nonlinear-quantum-materials.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,9 +76,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Holder]]
-- [[Jiang]]
-- [[Yan]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[固体高次谐波]]
 - [[强场超快]]

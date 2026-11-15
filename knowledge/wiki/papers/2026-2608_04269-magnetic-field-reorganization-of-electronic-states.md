@@ -2,9 +2,9 @@
 title: "2026-2608_04269-magnetic-field-reorganization-of-electronic-states"
 type: "papers"
 created: "2026-08-29T13:23:05Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2026-260804269-magnetic-field-reorganization-of-electronic-s", "Berry", "Berry 曲率", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "贝里相位", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["2026-260804269-magnetic-field-reorganization-of-electronic-s", "Berry 曲率", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "贝里相位", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2608.04269-magnetic-field-reorganization-of-electronic-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -209,7 +209,6 @@ merged_from: ["wiki/papers/2026-260804269-magnetic-field-reorganization-of-elect
 ## 关联概念
 
 - [[2026-260804269-magnetic-field-reorganization-of-electronic-s]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[反常霍尔效应]]
 - [[强场泵浦-探测]]

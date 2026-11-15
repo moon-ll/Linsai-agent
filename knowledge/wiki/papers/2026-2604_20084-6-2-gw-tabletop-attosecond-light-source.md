@@ -2,9 +2,9 @@
 title: "2026-2604_20084-6-2-gw-tabletop-attosecond-light-source"
 type: "papers"
 created: "2026-08-29T15:13:14Z"
-updated: "2026-10-31T11:49:53Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "桌面高功率阿秒光源 / 孤立阿秒脉冲(IAP) / 两色波场合成"]
-related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2604.20084", "2607.16477", "6.2-GW tabletop attosecond light source", "Berry", "Berry 曲率", "FROG", "Gao", "Yan", "pump-probe", "二次谐波产生", "孤立阿秒脉冲", "强场驱动", "波形控制", "相位匹配", "相干控制", "自由电子激光", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-2607_16477-measuring-the-dipole-phase-of-bloch-trajectory-har", "2604.20084", "2607.16477", "6.2-GW tabletop attosecond light source", "Berry 曲率", "FROG", "pump-probe", "二次谐波产生", "固体HHG", "孤立阿秒脉冲", "强场驱动", "拍赫兹电子学", "波形控制", "相位匹配", "相干控制", "自由电子激光", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.20084-6-2-gw-tabletop-attosecond-light-source.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -178,15 +178,14 @@ Gap: 自 2001 年首次实现阿秒脉冲以来,孤立阿秒脉冲(IAP)的脉宽
 - [[2604.20084]]
 - [[2607.16477]]
 - [[6.2-GW tabletop attosecond light source]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[FROG]]
-- [[Gao]]
-- [[Yan]]
 - [[pump-probe]]
 - [[二次谐波产生]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[波形控制]]
 - [[相位匹配]]
 - [[相干控制]]

@@ -2,9 +2,9 @@
 title: "2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d"
 type: "papers"
 created: "2026-11-01T06:09:36Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["2602.04854", "Berry", "Berry 曲率", "Berry曲率", "CrSb", "Dirac 节点", "HHG", "Han", "MnPS3", "wikilinks", "交变磁体", "反铁磁体", "拓扑边缘态", "自旋劈裂", "铁磁体"]
+related: ["2602.04854", "Berry 曲率", "Berry曲率", "CrSb", "Dirac 节点", "HHG", "MnPS3", "wikilinks", "交变磁体", "反铁磁体", "拓扑边缘态", "自旋劈裂", "铁磁体"]
 source_raw: "2026-2602.04854-real-and-momentum-space-analysis-of-topological-phases-in-2d.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -101,13 +101,11 @@ d 波交变磁体的拓扑「工具箱」这篇给全了：动量空间（Berry 
 ## 关联概念
 
 - [[2602.04854]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[CrSb]]
 - [[Dirac 节点]]
 - [[HHG]]
-- [[Han]]
 - [[MnPS3]]
 - [[wikilinks]]
 - [[交变磁体]]

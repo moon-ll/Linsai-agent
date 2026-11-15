@@ -2,9 +2,9 @@
 title: "Bi₂Te₃ 中温度依赖带重整对谷间散射的调节（原文未给出正式题名）"
 type: "papers"
 created: "2026-10-31T06:12:02Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Jabed"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Jabed 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Jabed]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

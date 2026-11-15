@@ -2,9 +2,9 @@
 title: "弛豫驱动的莫尔过渡金属硫族化合物异质双层中的平坦带与拓扑"
 type: "papers"
 created: "2026-10-25T12:08:39Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["莫尔异质结构", "强场超快光学", "拓扑电子学", "晶格弛豫"]
-related: ["2608.08917", "Berry", "Han", "Yan", "分数Chern绝缘体", "反常霍尔效应", "平坦带", "强场超快", "强场超快光学", "强场高次谐波", "赝磁场", "量子几何", "量子反常霍尔态", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2608.08917", "分数Chern绝缘体", "反常霍尔效应", "平坦带", "强场超快", "强场超快光学", "强场高次谐波", "赝磁场", "量子几何", "量子反常霍尔态", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.08917-relaxation-driven-flat-bands-and-topology-in-moiré-transitio.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -147,9 +147,6 @@ I have comprehensive content from the paper. Now let me compile the structured r
 ## 关联概念
 
 - [[2608.08917]]
-- [[Berry]]
-- [[Han]]
-- [[Yan]]
 - [[分数Chern绝缘体]]
 - [[反常霍尔效应]]
 - [[平坦带]]

@@ -2,7 +2,7 @@
 title: "2026-2607_06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra"
 type: "papers"
 created: "2026-09-26T10:56:58Z"
-updated: "2026-10-25T19:04:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["强关联体系", "强场超快", "强场超快探测"]
 source_raw: "2026-2607.06711-moiré-phonon-condensation-in-magic-angle-twisted-bilayer-gra.md"

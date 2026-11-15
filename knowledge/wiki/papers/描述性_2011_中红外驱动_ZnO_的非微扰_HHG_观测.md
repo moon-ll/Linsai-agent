@@ -2,9 +2,9 @@
 title: "（描述性）2011：中红外驱动 ZnO 的非微扰 HHG 观测"
 type: "papers"
 created: "2026-11-07T06:23:03Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Ghimire"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Ghimire 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Ghimire]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

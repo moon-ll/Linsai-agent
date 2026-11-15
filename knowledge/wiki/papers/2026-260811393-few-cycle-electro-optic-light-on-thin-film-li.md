@@ -2,9 +2,9 @@
 title: "2026-260811393-few-cycle-electro-optic-light-on-thin-film-li"
 type: "papers"
 created: "2026-08-29T12:45:18Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium", "Berry", "Berry 曲率", "Few-cycle electro-optic light on thin-film lithium niobate", "交变磁体", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
+related: ["2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium", "Berry 曲率", "Few-cycle electro-optic light on thin-film lithium niobate", "交变磁体", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2608.11393-few-cycle-electro-optic-light-on-thin-film-lithium.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -26,7 +26,6 @@ updated_at: "2026-10-27T12:48:03Z"
 ## 关联概念
 
 - [[2026-2608_11393-few-cycle-electro-optic-light-on-thin-film-lithium]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Few-cycle electro-optic light on thin-film lithium niobate]]
 - [[交变磁体]]

@@ -2,9 +2,9 @@
 title: "2023-2303.10129-covariant-derivatives-of-berry-type-quantities-application-t"
 type: "papers"
 created: "2026-11-01T10:04:41Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "Berry 曲率", "MnPS3", "anomalous-hall-effect", "berry-curvature", "berry-dipole", "gauge-covariance", "general-berry-mnps3-rashba-20260816", "method-manual", "non-abelian", "nonlinear-transport", "orbital-magnetic-moment", "wannier-interpolation", "wannier90", "wannierberri"]
+related: ["Berry 曲率", "MnPS3", "anomalous-hall-effect", "berry-curvature", "berry-dipole", "gauge-covariance", "general-berry-mnps3-rashba-20260816", "method-manual", "non-abelian", "nonlinear-transport", "orbital-magnetic-moment", "wannier-interpolation", "wannier90", "wannierberri"]
 source_raw: "2023-2303.10129-covariant-derivatives-of-berry-type-quantities-application-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -49,7 +49,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[anomalous-hall-effect]]

@@ -2,9 +2,9 @@
 title: "Chiral High-Harmonic Generation via Subcycle Symmetry Engineering — 论文精读"
 type: "papers"
 created: "2026-09-29T10:55:27Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["高次谐波", "手性HHG", "亚周期对称性", "双色场", "Berry相位", "量子几何", "Bi2Se3", "强场超快"]
-related: ["Berry", "Han", "Wang", "key-transient-quantum-phase-optical-20260726", "亚周期对称性破缺", "带间Berry相位", "强场超快", "强场超快光学", "拓扑绝缘体", "拓扑表面态", "椭圆度全光控制", "相位锁定双色场", "瞬态量子相位", "跃迁偶极相位", "量子几何", "量子几何HHG"]
+related: ["key-transient-quantum-phase-optical-20260726", "亚周期对称性破缺", "带间Berry相位", "强场超快", "强场超快光学", "拓扑绝缘体", "拓扑表面态", "椭圆度全光控制", "相位锁定双色场", "瞬态量子相位", "跃迁偶极相位", "量子几何", "量子几何HHG"]
 source_raw: "2026-PhysRevLett.137.116905-chiral-high-harmonic-generation-via-subcycle-symmetry-engine.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,9 +87,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Han]]
-- [[Wang]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[亚周期对称性破缺]]
 - [[带间Berry相位]]

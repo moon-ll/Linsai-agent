@@ -2,9 +2,9 @@
 title: "Altermagnets中的体光伏效应"
 type: "papers"
 created: "2026-09-02T10:50:58Z"
-updated: "2026-10-31T11:44:05Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["交变磁体", "体光伏效应", "非线性光学", "Néel矢量", "Rashba", "d波对称"]
-related: ["Berry", "Berry curvature", "Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "位移电流", "强场超快", "强场超快光学", "相干声子", "自旋劈裂", "非线性光学"]
+related: ["Berry curvature", "Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "general-berry-mnps3-rashba-20260816", "二次谐波产生", "交变磁体", "位移电流", "强场超快", "强场超快光学", "相干声子", "自旋劈裂", "非线性光学"]
 source_raw: "2025-2412.16477-bulk-photovoltaic-effects-in-altermagnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -69,7 +69,6 @@ Ezawa这篇文章把我一直关注的两个线索巧妙地缝在了一起：**B
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature]]
 - [[Berry曲率]]
 - [[MnPS3]]

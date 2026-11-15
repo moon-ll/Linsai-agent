@@ -2,9 +2,9 @@
 title: "2020-2003_10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-"
 type: "papers"
 created: "2026-08-29T16:52:40Z"
-updated: "2026-10-31T11:40:26Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG光谱学"]
-related: ["FROG", "Ghimire", "Ghimire 等人", "Silva", "Tracking ultrafast solid-state dynamics using high harmonic spectroscopy", "Vampa", "Wang", "pump-probe", "交变磁体", "光致相变", "啁啾脉冲放大", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相干声子", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["FROG", "Tracking ultrafast solid-state dynamics using high harmonic spectroscopy", "pump-probe", "交变磁体", "光致相变", "啁啾脉冲放大", "固体HHG", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相干声子", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2003.10430-tracking-ultrafast-solid-state-dynamics-using-high-harmonic-.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -318,16 +318,12 @@ Gap: 固体 HHG 此前基本是静态测量 (能带结构探针), 时间分辨�
 ## 关联概念
 
 - [[FROG]]
-- [[Ghimire]]
-- [[Ghimire 等人]]
-- [[Silva]]
 - [[Tracking ultrafast solid-state dynamics using high harmonic spectroscopy]]
-- [[Vampa]]
-- [[Wang]]
 - [[pump-probe]]
 - [[交变磁体]]
 - [[光致相变]]
 - [[啁啾脉冲放大]]
+- [[固体HHG]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]

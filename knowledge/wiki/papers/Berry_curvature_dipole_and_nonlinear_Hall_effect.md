@@ -2,9 +2,9 @@
 title: "Berry curvature dipole and nonlinear Hall effect"
 type: "papers"
 created: "2026-11-07T11:49:49Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Sodemann"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Sodemann & Fu
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Sodemann]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

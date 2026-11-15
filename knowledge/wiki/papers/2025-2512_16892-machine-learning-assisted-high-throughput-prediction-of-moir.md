@@ -2,7 +2,7 @@
 title: "2025-2512_16892-machine-learning-assisted-high-throughput-prediction-of-moir"
 type: "papers"
 created: "2026-08-29T06:52:26Z"
-updated: "2026-10-31T11:47:31Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2512.16892", "PLAN", "arpes", "general-moire-strong-field-probe-20260726", "层间耦合", "强关联体系", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2512.16892-machine-learning-assisted-high-throughput-prediction-of-moir.md"

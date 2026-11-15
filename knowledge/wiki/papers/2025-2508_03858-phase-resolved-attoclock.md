@@ -2,9 +2,9 @@
 title: "2025-2508_03858-phase-resolved-attoclock"
 type: "papers"
 created: "2026-09-26T22:36:08Z"
-updated: "2026-10-31T11:46:00Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["2508.03858", "Han", "INDEX", "PLAN", "Phase-Resolved Attoclock", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
+related: ["2508.03858", "INDEX", "PLAN", "Phase-Resolved Attoclock", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2508.03858-phase-resolved-attoclock.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -86,7 +86,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2508.03858]]
-- [[Han]]
 - [[INDEX]]
 - [[PLAN]]
 - [[Phase-Resolved Attoclock]]

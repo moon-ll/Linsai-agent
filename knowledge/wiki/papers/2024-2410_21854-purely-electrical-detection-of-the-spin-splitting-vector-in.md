@@ -2,9 +2,9 @@
 title: "2024-2410_21854-purely-electrical-detection-of-the-spin-splitting-vector-in"
 type: "papers"
 created: "2026-08-30T04:50:37Z"
-updated: "2026-10-31T11:43:19Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2410.21854", "Berry", "Berry curvature dipole", "MnPS3", "quantum metric", "交变磁体", "反常霍尔效应", "强场电离", "自旋劈裂", "量子几何"]
+related: ["2410.21854", "Berry curvature dipole", "MnPS3", "quantum metric", "交变磁体", "反常霍尔效应", "强场电离", "自旋劈裂", "量子几何"]
 source_raw: "2024-2410.21854-purely-electrical-detection-of-the-spin-splitting-vector-in.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -250,7 +250,6 @@ p 波磁体（动量依赖能带、零净磁化，时间反演对称性保持）
 ## 关联概念
 
 - [[2410.21854]]
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[MnPS3]]
 - [[quantum metric]]

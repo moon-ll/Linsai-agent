@@ -2,9 +2,9 @@
 title: "All-optical switching of nonlinear structured light in crystal-engineered van der Waals materials"
 type: "papers"
 created: "2026-11-01T10:53:00Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["二次谐波", "非线性结构光", "范德华材料", "MoS2", "几何相位", "涡旋光束", "全光开关"]
-related: ["2608.13548", "Berry", "MoS2", "几何相位", "涡旋光束", "相位匹配", "范德华材料", "超快光学", "非线性光学"]
+related: ["2608.13548", "MoS2", "几何相位", "涡旋光束", "相位匹配", "范德华材料", "超快光学", "非线性光学"]
 source_raw: "2026-2608.13548-all-optical-switching-of-nonlinear-structured-light-in-cryst.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -164,7 +164,6 @@ I have all the necessary information to construct a comprehensive structured rep
 ## 关联概念
 
 - [[2608.13548]]
-- [[Berry]]
 - [[MoS2]]
 - [[几何相位]]
 - [[涡旋光束]]

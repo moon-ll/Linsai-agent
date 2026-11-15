@@ -2,9 +2,9 @@
 title: "2025-2503_02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi"
 type: "papers"
 created: "2026-08-29T05:09:27Z"
-updated: "2026-11-09T21:21:32Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 曲率", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "arpes", "交变磁体", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.02469-theory-of-photocurrent-and-high-harmonic-generation-with-chi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -110,10 +110,10 @@ proposals_citations: "{'general-ssh-weyl-20260920': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[交变磁体]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

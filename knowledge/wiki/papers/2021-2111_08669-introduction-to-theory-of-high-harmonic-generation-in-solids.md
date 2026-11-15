@@ -2,15 +2,17 @@
 title: "论文精读：Introduction to theory of high-harmonic generation in solids: tutorial（固体 HHG 理论入门教程）"
 type: "papers"
 created: "2026-08-15T17:44:59Z"
-updated: "2026-10-31T11:40:45Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["固体HHG", "强场物理", "Berry相位", "规范选择", "半经典再碰撞模型", "TDDFT", "教程精读"]
-related: ["Berry", "Berry 曲率", "TDDFT", "三步模型", "加速度定理", "反常电流", "反常速度", "含时密度泛函", "固体高次谐波", "固体高次谐波产生", "布洛赫振荡", "相位匹配", "结构规范", "阿秒光源", "高次谐波产生"]
+related: ["Berry 曲率", "TDDFT", "三步模型", "加速度定理", "反常电流", "反常速度", "含时密度泛函", "固体HHG", "固体高次谐波", "固体高次谐波产生", "布洛赫振荡", "相位匹配", "结构规范", "阿秒光源", "高次谐波产生"]
 source_raw: "2021-2111.08669-introduction-to-theory-of-high-harmonic-generation-in-solids.md"
 growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+used_by_proposals: ["general-bsv-driven-hhg-quantum-20260726"]
+proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-review']}"
 ---
 
 # 论文精读：Introduction to theory of high-harmonic generation in solids: tutorial（Yue & Gaarde, JOSA B 2021）
@@ -65,7 +67,6 @@ has_fulltext: true
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[三步模型]]
@@ -73,6 +74,7 @@ has_fulltext: true
 - [[反常电流]]
 - [[反常速度]]
 - [[含时密度泛函]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[布洛赫振荡]]

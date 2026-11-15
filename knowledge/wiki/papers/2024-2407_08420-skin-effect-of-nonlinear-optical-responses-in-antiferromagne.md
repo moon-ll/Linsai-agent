@@ -2,9 +2,9 @@
 title: "反铁磁体中非线性光学响应的皮肤效应"
 type: "papers"
 created: "2026-10-03T18:51:13Z"
-updated: "2026-10-31T11:42:36Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["非线性光学", "反铁磁体", "皮肤效应", "SHG", "BPVE", "CrI3"]
-related: ["2407.08420", "CrSb", "Han", "二次谐波产生", "体光伏效应", "反铁磁自旋电子学", "反铁磁非线性光学", "强场超快", "强场超快探测", "强场驱动", "表面vs体相贡献", "量子度规", "非线性光学"]
+related: ["2407.08420", "CrSb", "二次谐波产生", "体光伏效应", "反铁磁自旋电子学", "反铁磁非线性光学", "强场超快", "强场超快探测", "强场驱动", "表面vs体相贡献", "量子度规", "非线性光学"]
 source_raw: "2024-2407.08420-skin-effect-of-nonlinear-optical-responses-in-antiferromagne.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -102,7 +102,6 @@ merged_from: ["wiki/papers/2407.08420.md"]
 
 - [[2407.08420]]
 - [[CrSb]]
-- [[Han]]
 - [[二次谐波产生]]
 - [[体光伏效应]]
 - [[反铁磁自旋电子学]]

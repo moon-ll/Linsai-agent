@@ -2,9 +2,9 @@
 title: "2025-2505_19894-laser-dressed-partial-density-of-states"
 type: "papers"
 created: "2026-09-26T22:06:00Z"
-updated: "2026-10-24T04:57:32Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2505.19894", "arpes", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "高次谐波产生"]
+related: ["2505.19894", "arpes", "交变磁体", "固体HHG", "强场超快", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2505.19894-laser-dressed-partial-density-of-states.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -129,17 +129,6 @@ digest_level: "fulltext"
 **代表作**：本文（arXiv:2505.19894）；计算平台：Exciting Code
 *方法卡回补 2026-09-28*
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[2505.19894]]
-- [[arpes]]
-- [[交变磁体]]
-- [[强场超快]]
-- [[强场驱动]]
-- [[莫尔超晶格]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -159,3 +148,16 @@ digest_level: "fulltext"
 **适用边界**：scissors 修正为刚性平移近似（GW 验证限导带 DOS 平移不变性）；MT 球内局域成分限定 PDOS 分辨（间隙区不贡献）；演示体系限 ZnO 与低于带隙驱动（Zener 型） regime。
 **代表作**：本文（arXiv:2505.19894）；计算平台：Exciting Code
 *方法卡回补 2026-09-27*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[2505.19894]]
+- [[arpes]]
+- [[交变磁体]]
+- [[固体HHG]]
+- [[强场超快]]
+- [[强场驱动]]
+- [[莫尔超晶格]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

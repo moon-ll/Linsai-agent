@@ -2,9 +2,9 @@
 title: "光波驱动石墨烯中 Landau–Zener–Majorana 跃迁的亚周期成像"
 type: "papers"
 created: "2026-10-27T18:52:25Z"
-updated: "2026-10-31T11:48:53Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "石墨烯", "Landau-Zener隧穿", "光波驱动", "相干动量控制"]
-related: ["Berry", "Berry相位", "Landau-Zener-Majorana跃迁", "MnPS3", "Rashba效应", "布里渊区边缘态", "强场超快", "强场超快光学", "非绝热强场动力学"]
+related: ["Berry相位", "Landau-Zener-Majorana跃迁", "MnPS3", "Rashba效应", "布里渊区边缘态", "强场超快", "强场超快光学", "非绝热强场动力学"]
 source_raw: "2026-2602.12844-subcycle-videography-of-lightwave-driven-landau-zener-majora.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -92,7 +92,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry相位]]
 - [[Landau-Zener-Majorana跃迁]]
 - [[MnPS3]]

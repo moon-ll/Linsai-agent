@@ -2,7 +2,7 @@
 title: "第一性原理DFT计算（非共线磁性+SOC）"
 type: "methods"
 created: "2026-09-19T07:00:47Z"
-updated: "2026-10-26T10:59:50Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["方法学", "type/method"]
 related: ["2025-2501_16741-quantum-geometric-origin-of-strain-tunable-giant-second-harm", "2501.16741", "CrSb", "DFT计算", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: ""

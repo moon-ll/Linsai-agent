@@ -2,9 +2,9 @@
 title: "Berry curvature 与谷极化拓扑超导中的配对机制"
 type: "papers"
 created: "2026-09-27T12:00:31Z"
-updated: "2026-10-31T11:44:38Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["berry-curvature", "topological-superconductivity", "valley-polarization", "pairing-mechanism", "deepxiv-论文库", "强场-超快"]
-related: ["Berry", "Berry 曲率", "Han", "general-mos2-20260905", "二阶光学响应", "强场超快", "强场超快光学", "拓扑超导", "谷极化", "谷电子学", "贝里曲率张量", "非平衡超快调控"]
+related: ["Berry 曲率", "general-mos2-20260905", "二阶光学响应", "强场超快", "强场超快光学", "拓扑超导", "谷极化", "谷电子学", "贝里曲率张量", "非平衡超快调控"]
 source_raw: "2025-2503.05697-berry-curvature.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -75,9 +75,7 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[general-mos2-20260905]]
 - [[二阶光学响应]]
 - [[强场超快]]

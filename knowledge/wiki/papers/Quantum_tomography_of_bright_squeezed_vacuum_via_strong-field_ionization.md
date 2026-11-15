@@ -2,9 +2,9 @@
 title: "Quantum tomography of bright squeezed vacuum via strong-field ionization"
 type: "papers"
 created: "2026-10-17T06:05:50Z"
-updated: "2026-10-17T10:54:17Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["刘运全"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ sources: ["{"title": "briefing-2026-10-14.md", "source_type": "briefing"}"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[刘运全]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

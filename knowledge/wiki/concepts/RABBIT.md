@@ -2,13 +2,15 @@
 title: "RABBIT"
 type: "concepts"
 created: "2026-10-25T10:02:54Z"
-updated: "2026-10-31T11:38:25Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["2402.12764", "2507.11497", "Sala", "Wigner 时间延迟", "光电离时间延迟", "形状共振", "连续态–连续态延迟", "阿秒条纹相机", "阿秒脉冲串", "阿角分辨光电子能谱", "高次谐波产生"]
+related: ["2402.12764", "2507.11497", "VMI", "VMI 双色 RABBIT 光电子谱", "Wigner 时间延迟", "光电离时间延迟", "形状共振", "连续态–连续态延迟", "阿秒条纹相机", "阿秒脉冲串", "阿角分辨光电子能谱", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
 aliases: ["RABBIT"]
+source_reliability: "reliable"
+sources: ["{"title": "briefing-2026-11-10.md", "source_type": "briefing"}"]
 ---
 
 # RABBIT
@@ -46,12 +48,19 @@ S₂ₙ(τ) = A + B·cos(2ωτ + φ₂ₙ)
 4. 本语料样本：arXiv:2507.11497（iodoalkanes photoemission chronoscopy）、arXiv:2402.12764（attosecond delays in X-ray molecular ionization）。
 5. 延伸链接：[[阿秒条纹相机]]、[[Wigner 时间延迟]]、[[连续态–连续态延迟]]、[[阿秒脉冲串]]。
 
+
+
+---
+
+2026-11-10 简报关联概念；文中提到「VMI 双色 RABBIT 光电子谱（67 as 步进）」，出自 2611.10970 工作。
+
 <!-- linsai-wikilinks -->
 ## 关联概念
 
 - [[2402.12764]]
 - [[2507.11497]]
-- [[Sala]]
+- [[VMI]]
+- [[VMI 双色 RABBIT 光电子谱]]
 - [[Wigner 时间延迟]]
 - [[光电离时间延迟]]
 - [[形状共振]]

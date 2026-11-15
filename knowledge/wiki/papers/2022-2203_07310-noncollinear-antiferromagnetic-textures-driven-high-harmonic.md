@@ -2,7 +2,7 @@
 title: "2022-2203.07310-noncollinear-antiferromagnetic-textures-driven-high-harmonic"
 type: "papers"
 created: "2026-11-01T14:04:23Z"
-updated: "2026-11-03T12:42:24Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["general-order-parameter-ultrafast-readout-20260727", "s-d交换耦合", "反铁磁", "强场超快", "自旋-轨道耦合", "高次谐波产生"]
 source_raw: "2022-2203.07310-noncollinear-antiferromagnetic-textures-driven-high-harmonic.md"

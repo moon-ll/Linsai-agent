@@ -2,9 +2,9 @@
 title: "Wannier-Bloch 轨迹方法"
 type: "methods"
 created: "2026-10-31T11:38:00Z"
-updated: "2026-11-07T08:24:14Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Han", "TDSE", "sbe-bloch-equations", "反常速度", "固体HHG数值计算方法体系", "带内_带间电流分解"]
+related: ["Berry 曲率", "TDSE", "sbe-bloch-equations", "反常速度", "固体HHG", "固体HHG数值计算方法体系", "带内_带间电流分解"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -49,12 +49,11 @@ Wannier–Bloch 轨迹方法：在倾斜/强场晶格中以 Wannier–Bloch 态�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[TDSE]]
 - [[sbe-bloch-equations]]
 - [[反常速度]]
+- [[固体HHG]]
 - [[固体HHG数值计算方法体系]]
 - [[带内_带间电流分解]]
 <!-- /linsai-wikilinks -->

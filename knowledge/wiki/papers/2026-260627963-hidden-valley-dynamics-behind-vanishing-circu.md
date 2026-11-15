@@ -2,9 +2,9 @@
 title: "Hidden valley dynamics behind vanishing circular polarization in moiré excitons — 论文精读"
 type: "papers"
 created: "2026-09-28T04:50:32Z"
-updated: "2026-10-31T11:50:33Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["能谷电子学", "莫尔激子", "圆偏振", "时间分辨PL", "双通道模型", "强场超快", "papers", "valley-tronics", "moiré-excitons", "TMD-heterostructure", "time-resolved-PL", "strong-field-ultrafast", "HHG-interpretation"]
-related: ["2026-260627963-hidden-valley-dynamics-behind-vanishing-circu", "Han", "Hidden valley dynamics behind vanishing circular polarization in moiré excitons", "TMD异质结", "圆二色性", "多通道谷发射补偿假象", "层间激子动力学", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "时间分辨helicity-resolved测量", "能谷电子学", "莫尔超晶格", "谷HHG圆二色信号解读", "谷极化", "谷极化假阴性", "谷高次谐波产生", "速率方程双通道模型", "门电场可调moiré超晶格", "门电场可调莫尔超晶格", "高次谐波产生"]
+related: ["2026-260627963-hidden-valley-dynamics-behind-vanishing-circu", "Hidden valley dynamics behind vanishing circular polarization in moiré excitons", "TMD异质结", "圆二色性", "多通道谷发射补偿假象", "层间激子动力学", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "时间分辨helicity-resolved测量", "能谷电子学", "莫尔超晶格", "谷HHG圆二色信号解读", "谷极化", "谷极化假阴性", "谷高次谐波产生", "速率方程双通道模型", "门电场可调moiré超晶格", "门电场可调莫尔超晶格", "高次谐波产生"]
 source_raw: "2026-260627963-hidden-valley-dynamics-behind-vanishing-circu.md"
 growth_stage: "growing"
 confidence: 0.75
@@ -257,7 +257,6 @@ Gap: 能谷读出的标准手段是测稳态光致发光的圆偏振度(DCP, Pv)
 ## 关联概念
 
 - [[2026-260627963-hidden-valley-dynamics-behind-vanishing-circu]]
-- [[Han]]
 - [[Hidden valley dynamics behind vanishing circular polarization in moiré excitons]]
 - [[TMD异质结]]
 - [[圆二色性]]

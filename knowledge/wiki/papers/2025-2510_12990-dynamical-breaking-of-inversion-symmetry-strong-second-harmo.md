@@ -2,9 +2,9 @@
 title: "Dynamical breaking of inversion symmetry, strong second harmonic generation, and ferroelectricity with nonlinear phonons"
 type: "papers"
 created: "2026-10-06T10:50:58Z"
-updated: "2026-10-31T11:46:42Z"
+updated: "2026-11-15T15:09:19Z"
 tags: ["非线性声子", "反演对称性破缺", "瞬态铁电性", "光学参量不稳定性", "强场超快"]
-related: ["2510.12990", "Dynamical breaking of inversion symmetry", "Han", "Lange", "PLAN", "and ferroelectricity with nonlinear phonons", "key-transient-quantum-phase-optical-20260726", "strong second harmonic generation", "二次谐波产生", "光致相变", "光致瞬态对称性破缺", "参量声子驱动", "强场超快", "强场超快光学", "电荷密度波", "相干声子", "瞬态量子相变", "非线性光学"]
+related: ["2510.12990", "Dynamical breaking of inversion symmetry", "PLAN", "and ferroelectricity with nonlinear phonons", "key-transient-quantum-phase-optical-20260726", "strong second harmonic generation", "二次谐波产生", "光致相变", "光致瞬态对称性破缺", "参量声子驱动", "强场超快", "强场超快光学", "电荷密度波", "相干声子", "瞬态量子相变", "非线性光学"]
 source_raw: "2025-2510.12990-dynamical-breaking-of-inversion-symmetry-strong-second-harmo.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -167,8 +167,6 @@ I have all the content needed. Now let me compile the structured research notes.
 
 - [[2510.12990]]
 - [[Dynamical breaking of inversion symmetry]]
-- [[Han]]
-- [[Lange]]
 - [[PLAN]]
 - [[and ferroelectricity with nonlinear phonons]]
 - [[key-transient-quantum-phase-optical-20260726]]

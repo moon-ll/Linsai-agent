@@ -2,9 +2,9 @@
 title: "Optical activity and circular dichroism from Berry curvature derivatives in chiral crystals"
 type: "papers"
 created: "2026-11-10T11:22:20Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["贝里曲率", "量子几何", "光学活性", "圆二色性", "手性晶体", "强场超快光学"]
-related: ["Berry", "circular-dichroism", "偏振角动量", "回转张量", "圆二色性", "布里渊区光学共振", "强场超快", "强场超快光学", "强场驱动", "手性高次谐波", "时间反演对称性", "量子几何", "非线性光学"]
+related: ["circular-dichroism", "偏振角动量", "回转张量", "圆二色性", "布里渊区光学共振", "强场超快", "强场超快光学", "强场驱动", "手性高次谐波", "时间反演对称性", "量子几何", "非线性光学"]
 source_raw: "2025-2501.03684-optical-activity-and-circular-dichroism-from-berry-curvature.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,23 +79,6 @@ review_status: "pending"
 - 原始材料：2025-2501.03684-optical-activity-and-circular-dichroism-from-berry-curvature.md
 - 蒸馏时间：2026-11-10T11:22:20Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry]]
-- [[circular-dichroism]]
-- [[偏振角动量]]
-- [[回转张量]]
-- [[圆二色性]]
-- [[布里渊区光学共振]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[手性高次谐波]]
-- [[时间反演对称性]]
-- [[量子几何]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -113,3 +96,20 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract）从简：无正文公式/完整推导/实验数据；对称性允许导数分量非零≠实验可观测（材料质量/耗散/取向分布/背景影响可见性）；旋光性与 CD 的张量结构是否由同一组导数分量统一描述待核；「光轴方向非零导数」针对的晶类与传播条件需明确；角动量守恒是必要性解释还是充分机制归属待查；能否推广到强场 Floquet 态/动态贝里几何/HHG 发射无证据；用于强场实验须区分平衡态光学活性/泵浦瞬态手性/强场发射偏振避免因果误判。
 **代表作**：arXiv:2501.03684，Optical activity and circular dichroism from Berry curvature derivatives in chiral crystals（chiral-hhg 平衡态量子几何基线素材）
 *方法卡回补 2026-11-10*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[circular-dichroism]]
+- [[偏振角动量]]
+- [[回转张量]]
+- [[圆二色性]]
+- [[布里渊区光学共振]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[手性高次谐波]]
+- [[时间反演对称性]]
+- [[量子几何]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

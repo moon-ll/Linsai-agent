@@ -2,9 +2,9 @@
 title: "Floquet engineering of Hubbard excitons for coherent control"
 type: "papers"
 created: "2026-11-07T11:49:53Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Baykusheva"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Baykusheva et al.
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Baykusheva]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

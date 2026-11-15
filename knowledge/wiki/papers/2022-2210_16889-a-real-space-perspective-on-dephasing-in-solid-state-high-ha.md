@@ -2,9 +2,9 @@
 title: "2022-2210_16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha"
 type: "papers"
 created: "2026-08-29T11:42:05Z"
-updated: "2026-10-31T11:41:01Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Real-space perspective on dephasing in solid-state high harmonic generation", "三步模型", "交变磁体", "反常速度", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Real-space perspective on dephasing in solid-state high harmonic generation", "三步模型", "交变磁体", "反常速度", "固体HHG", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2210.16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -140,12 +140,12 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Real-space perspective on dephasing in solid-state high harmonic generation]]
 - [[三步模型]]
 - [[交变磁体]]
 - [[反常速度]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[层间耦合]]

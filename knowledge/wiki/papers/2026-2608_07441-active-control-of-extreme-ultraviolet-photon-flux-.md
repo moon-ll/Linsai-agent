@@ -2,9 +2,9 @@
 title: "Active Control of Extreme Ultraviolet Photon Flux and Resolution with a Plane Ruled Reflection Grating Spectrometer that Measures Diverging High-Harmonics"
 type: "papers"
 created: "2026-09-04T04:51:30Z"
-updated: "2026-11-04T21:50:28Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["固体HHG", "XUV光谱", "高次谐波产生", "论文精读", "高次谐波", "XUV光谱学", "平面光栅谱仪", "transient-absorption"]
-related: ["Fe/Ti M边吸收", "PLAN", "SNR-分辨率权衡", "Si3N4膜窗样品", "XUV transient absorption", "XUV吸收光谱", "信噪比-分辨率权衡", "发散高次谐波", "固体高次谐波", "平面刻划反射光栅", "强场超快", "精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波发散角调控"]
+related: ["Fe/Ti M边吸收", "PLAN", "SNR-分辨率权衡", "Si3N4膜窗样品", "XUV transient absorption", "XUV吸收光谱", "信噪比-分辨率权衡", "发散高次谐波", "固体HHG", "固体高次谐波", "平面刻划反射光栅", "强场超快", "精读笔记：电动虹膜主动调控发散高次谐波的XUV光子通量与谱分辨率——平面刻线反射光栅谱仪", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波发散角调控"]
 source_raw: "2026-2608.07441-active-control-of-extreme-ultraviolet-photon-flux-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -158,6 +158,7 @@ proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 - [[XUV吸收光谱]]
 - [[信噪比-分辨率权衡]]
 - [[发散高次谐波]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[平面刻划反射光栅]]
 - [[强场超快]]

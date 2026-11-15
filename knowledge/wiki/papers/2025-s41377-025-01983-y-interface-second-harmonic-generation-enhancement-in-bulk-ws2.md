@@ -2,9 +2,9 @@
 title: "界面二次谐波增强：WS₂/MoS₂ 异质双层范德华纳米天线"
 type: "papers"
 created: "2026-10-25T18:50:59Z"
-updated: "2026-10-31T11:47:55Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["WS₂/MoS₂异质结构", "二次谐波产生", "纳米天线", "激子共振", "anapole态"]
-related: ["Han", "二次谐波产生", "强场超快", "强场超快光学", "界面非线性光学", "范德华异质结", "非线性光学", "非线性光学探针"]
+related: ["二次谐波产生", "强场超快", "强场超快光学", "界面非线性光学", "范德华异质结", "非线性光学", "非线性光学探针"]
 source_raw: "2025-s41377-025-01983-y-interface-second-harmonic-generation-enhancement-in-bulk-ws2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -105,7 +105,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[二次谐波产生]]
 - [[强场超快]]
 - [[强场超快光学]]

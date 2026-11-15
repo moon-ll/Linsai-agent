@@ -2,9 +2,9 @@
 title: "2026-2607_08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant"
 type: "papers"
 created: "2026-09-26T11:21:11Z"
-updated: "2026-10-31T12:59:27Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Berry", "Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规"]
+related: ["Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规"]
 source_raw: "2026-2607.08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,7 +113,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[arpes]]
 - [[general-quantum-geometry-inversion-20260726]]

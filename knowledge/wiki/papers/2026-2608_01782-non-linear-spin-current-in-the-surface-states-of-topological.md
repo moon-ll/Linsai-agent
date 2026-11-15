@@ -2,9 +2,9 @@
 title: "2026-2608_01782-non-linear-spin-current-in-the-surface-states-of-topological"
 type: "papers"
 created: "2026-09-26T22:18:41Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2608.01782", "Berry", "Berry curvature dipole", "Berry 曲率", "Han", "Narayan", "Yan", "quantum metric", "交变磁体", "低阶谐波窗口（1-4 阶）", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "量子几何", "量子度规", "非线性光学"]
+related: ["2608.01782", "Berry curvature dipole", "Berry 曲率", "quantum metric", "交变磁体", "低阶谐波窗口（1-4 阶）", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.01782-non-linear-spin-current-in-the-surface-states-of-topological.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -130,12 +130,8 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2608.01782]]
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
-- [[Han]]
-- [[Narayan]]
-- [[Yan]]
 - [[quantum metric]]
 - [[交变磁体]]
 - [[低阶谐波窗口（1-4 阶）]]

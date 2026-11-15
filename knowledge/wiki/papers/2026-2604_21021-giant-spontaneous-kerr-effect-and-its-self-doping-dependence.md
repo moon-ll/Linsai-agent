@@ -2,9 +2,9 @@
 title: "2026-2604_21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence"
 type: "papers"
 created: "2026-09-27T02:11:40Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["2604.21021", "Berry", "Berry 曲率", "Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "Yan", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
+related: ["2604.21021", "Berry 曲率", "Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2604.21021-giant-spontaneous-kerr-effect-and-its-self-doping-dependence.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -158,10 +158,8 @@ merged_from: ["wiki/papers/2604.21021.md"]
 ## 关联概念
 
 - [[2604.21021]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Giant spontaneous Kerr effect and its self-doping dependence in altermagnetic MnTe]]
-- [[Yan]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]

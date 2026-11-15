@@ -2,9 +2,9 @@
 title: "2025-2504_14758-unveiling-fine-structure-and-energy-driven-transition-of-pho"
 type: "papers"
 created: "2026-08-29T06:10:59Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2504.14758", "Berry", "Han", "arpes", "general-attosecond-streaking-20260822", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "固体高次谐波", "圆二色性", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生"]
+related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "固体HHG", "固体高次谐波", "圆二色性", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2025-2504.14758-unveiling-fine-structure-and-energy-driven-transition-of-pho.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -251,12 +251,11 @@ Kikuchi 衍射首先由 Kikuchi（1928）在电子显微镜中发现，长期用
 ## 关联概念
 
 - [[2504.14758]]
-- [[Berry]]
-- [[Han]]
 - [[arpes]]
 - [[general-attosecond-streaking-20260822]]
 - [[交变磁性（Altermagnetism）]]
 - [[交变磁性（altermagnetism）]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[圆二色性]]
 - [[强场电离]]

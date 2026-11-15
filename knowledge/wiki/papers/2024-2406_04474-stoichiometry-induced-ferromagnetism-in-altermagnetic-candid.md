@@ -2,9 +2,9 @@
 title: "2024-2406_04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid"
 type: "papers"
 created: "2026-09-27T02:54:59Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["CrSb", "Krempaský", "Osumi", "Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "Šmejkal", "反常霍尔效应", "强场超快", "自旋劈裂"]
+related: ["CrSb", "Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe", "arpes", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "强场超快", "自旋劈裂"]
 source_raw: "2024-2406.04474-stoichiometry-induced-ferromagnetism-in-altermagnetic-candid.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -146,12 +146,9 @@ MBE 生长 MnTe/InP(111) 薄膜具有本征的弱铁磁矩，且本体呈金属�
 ## 关联概念
 
 - [[CrSb]]
-- [[Krempaský]]
-- [[Osumi]]
 - [[Stoichiometry-Induced Ferromagnetism in Altermagnetic Candidate MnTe]]
 - [[arpes]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
-- [[Šmejkal]]
 - [[反常霍尔效应]]
 - [[强场超快]]
 - [[自旋劈裂]]

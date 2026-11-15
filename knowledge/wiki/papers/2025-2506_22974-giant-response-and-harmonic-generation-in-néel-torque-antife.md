@@ -2,9 +2,9 @@
 title: "Néel 自旋轨道矩驱动的反铁磁共振巨响应与谐波产生"
 type: "papers"
 created: "2026-08-28T12:16:59Z"
-updated: "2026-10-31T11:45:38Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["反铁磁自旋动力学", "Néel自旋轨道矩", "高次谐波", "非线性磁学", "超快磁光", "THz自旋电子学"]
-related: ["2506.22974", "5-11", "Berry", "Berry 曲率", "Han", "Néel-torque NSOT", "general-new-idea-20260822", "交变磁体", "反铁磁共振AFMR", "层间耦合", "强场THz驱动", "强场THz驱动磁动力学", "强场驱动", "相干控制", "磁高次谐波产生", "自旋劈裂", "自旋泵浦", "超快自旋泵浦", "非线性光学", "高次谐波产生"]
+related: ["2506.22974", "5-11", "Berry 曲率", "Néel-torque NSOT", "general-new-idea-20260822", "交变磁体", "反铁磁共振AFMR", "层间耦合", "强场THz驱动", "强场THz驱动磁动力学", "强场驱动", "相干控制", "磁高次谐波产生", "自旋劈裂", "自旋泵浦", "超快自旋泵浦", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2506.22974-giant-response-and-harmonic-generation-in-néel-torque-antife.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -137,9 +137,7 @@ merged_from: ["wiki/papers/2506.22974.md"]
 
 - [[2506.22974]]
 - [[5-11]]
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Han]]
 - [[Néel-torque NSOT]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]

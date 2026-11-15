@@ -2,7 +2,7 @@
 title: "2026-2607.19242-time-resolved-arpes-in-pumped-excitonic-systems-floquet-phys"
 type: "papers"
 created: "2026-11-01T14:09:58Z"
-updated: "2026-11-03T12:42:43Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["1T-TiSe₂", "Floquet 复制带", "Floquet 工程", "Floquet 物理", "Floquet-Bloch 态", "Ta₂NiSe₅", "arpes", "trARPES", "时间分辨 ARPES", "时间分辨光电子能谱", "泵浦探针", "激子凝聚", "激子序", "激子绝缘体", "激子融化"]
 source_raw: "2026-2607.19242-time-resolved-arpes-in-pumped-excitonic-systems-floquet-phys.md"

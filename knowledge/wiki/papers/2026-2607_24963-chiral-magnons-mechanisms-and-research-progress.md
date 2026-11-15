@@ -2,9 +2,9 @@
 title: "Chiral Magnons: Mechanisms and Research Progress — 论文精读笔记"
 type: "papers"
 created: "2026-10-02T04:56:50Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["手性磁振子", "综述", "强场超快", "DMI", "交变磁性", "非厄米动力学", "非互易磁振子"]
-related: ["CrSb", "Floquet工程", "Han", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性的超快探测", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光驱动磁振子", "强场超快", "强场超快光学", "强场驱动", "磁振子手性的光学调控", "通用序参量超快读出"]
+related: ["CrSb", "Floquet工程", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性的超快探测", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光驱动磁振子", "强场超快", "强场超快光学", "强场驱动", "磁振子手性的光学调控", "通用序参量超快读出"]
 source_raw: "2026-2607.24963-chiral-magnons-mechanisms-and-research-progress.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -111,7 +111,6 @@ review_status: "pending"
 
 - [[CrSb]]
 - [[Floquet工程]]
-- [[Han]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[交变磁体]]
 - [[交变磁性的超快探测]]

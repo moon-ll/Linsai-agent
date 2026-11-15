@@ -2,9 +2,9 @@
 title: "2024-2412_04934-rational-control-of-magnonic-and-electronic-band-splittings"
 type: "papers"
 created: "2026-09-26T22:48:10Z"
-updated: "2026-10-31T11:43:30Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["Berry", "MnPS3", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "超快磁光", "量子几何"]
+related: ["MnPS3", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "超快磁光", "量子几何"]
 source_raw: "2024-2412.04934-rational-control-of-magnonic-and-electronic-band-splittings.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -94,7 +94,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[交变磁体]]
 - [[强场超快]]

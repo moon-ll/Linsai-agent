@@ -2,9 +2,9 @@
 title: "2025-2409_14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility"
 type: "papers"
 created: "2026-09-26T22:31:53Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Berry 曲率", "CrSb", "arpes", "Šmejkal", "反常霍尔效应", "强场驱动", "自旋劈裂", "超快磁光", "量子几何"]
+related: ["Berry 曲率", "CrSb", "arpes", "反常霍尔效应", "强场驱动", "自旋劈裂", "超快磁光", "量子几何"]
 source_raw: "2025-2409.14855-nonlinear-field-dependence-of-hall-effect-and-high-mobility.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,11 +127,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[arpes]]
-- [[Šmejkal]]
 - [[反常霍尔效应]]
 - [[强场驱动]]
 - [[自旋劈裂]]

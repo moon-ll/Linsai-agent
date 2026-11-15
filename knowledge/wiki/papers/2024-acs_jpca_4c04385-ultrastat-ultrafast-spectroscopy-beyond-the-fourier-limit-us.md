@@ -2,7 +2,7 @@
 title: "2024-acs_jpca_4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us"
 type: "papers"
 created: "2026-09-27T00:34:31Z"
-updated: "2026-10-31T11:43:42Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "瞬态量子相位"]
 source_raw: "2024-acs.jpca.4c04385-ultrastat-ultrafast-spectroscopy-beyond-the-fourier-limit-us.md"

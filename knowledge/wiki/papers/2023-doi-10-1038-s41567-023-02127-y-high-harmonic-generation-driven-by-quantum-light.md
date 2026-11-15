@@ -2,9 +2,9 @@
 title: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light"
 type: "papers"
 created: "2026-09-26T15:08:24Z"
-updated: "2026-10-31T11:41:30Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["Gorlach", "general-quantum-geometry-inversion-20260726", "压缩态", "强场超快", "强场超快光学", "量子几何", "非线性光学", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "压缩态", "强场超快", "强场超快光学", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2023-doi-10-1038-s41567-023-02127-y-high-harmonic-generation-driven-by-quantum-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -76,7 +76,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Gorlach]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[压缩态]]
 - [[强场超快]]

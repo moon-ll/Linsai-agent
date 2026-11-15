@@ -2,9 +2,9 @@
 title: "2026-2610.30930-chiroptical-valleytronic-in-snse"
 type: "papers"
 created: "2026-11-01T14:05:42Z"
-updated: "2026-11-08T05:06:55Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 量子几何张量 / 圆二色 tr-ARPES"]
-related: ["Berry", "Berry 曲率", "C2v", "Chiroptical Valleytronic in SnSe", "IV族硫族化物", "Pmn21", "SnSe", "TDDFT", "arpes", "hidden valley", "k·p模型", "反演对称破缺", "圆二色性", "圆二色谱", "圆偏振光", "密度泛函理论", "层间耦合", "应变", "强场超快", "时间反演对称", "第一性原理计算", "紧束缚模型", "能谷电子学", "谷极化", "谷电子学", "谷自由度", "谷霍尔效应", "贝里曲率", "过渡金属硫族化物", "量子几何", "量子几何张量", "静电场"]
+related: ["Berry 曲率", "C2v", "Chiroptical Valleytronic in SnSe", "IV族硫族化物", "Pmn21", "SnSe", "TDDFT", "arpes", "hidden valley", "k·p模型", "反演对称破缺", "固体HHG", "圆二色性", "圆二色谱", "圆偏振光", "密度泛函理论", "层间耦合", "应变", "强场超快", "拍赫兹电子学", "时间反演对称", "第一性原理计算", "紧束缚模型", "能谷电子学", "谷极化", "谷电子学", "谷自由度", "谷霍尔效应", "贝里曲率", "过渡金属硫族化物", "量子几何", "量子几何张量", "静电场"]
 source_raw: "2026-2610.30930-chiroptical-valleytronic-in-snse.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,7 +132,6 @@ Gap: 能谷选择性圆二色激发此前被认为是六方晶格 (TMDC, D3h 三
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[C2v]]
 - [[Chiroptical Valleytronic in SnSe]]
@@ -144,6 +143,7 @@ Gap: 能谷选择性圆二色激发此前被认为是六方晶格 (TMDC, D3h 三
 - [[hidden valley]]
 - [[k·p模型]]
 - [[反演对称破缺]]
+- [[固体HHG]]
 - [[圆二色性]]
 - [[圆二色谱]]
 - [[圆偏振光]]
@@ -151,6 +151,7 @@ Gap: 能谷选择性圆二色激发此前被认为是六方晶格 (TMDC, D3h 三
 - [[层间耦合]]
 - [[应变]]
 - [[强场超快]]
+- [[拍赫兹电子学]]
 - [[时间反演对称]]
 - [[第一性原理计算]]
 - [[紧束缚模型]]

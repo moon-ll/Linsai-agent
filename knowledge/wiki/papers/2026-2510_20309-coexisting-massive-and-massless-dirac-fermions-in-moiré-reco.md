@@ -2,9 +2,9 @@
 title: "Coexisting Massive and Massless Dirac Fermions in Moiré-Reconstructed Bilayer Graphene"
 type: "papers"
 created: "2026-10-25T18:52:05Z"
-updated: "2026-10-31T11:48:30Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["莫尔石墨烯", "Dirac费米子", "拓扑重构", "强场超快光学"]
-related: ["2510.20309", "Berry", "Berry相", "INDEX", "arpes", "光场与电子态耦合", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "相干控制", "莫尔势", "费米速度"]
+related: ["2510.20309", "Berry相", "INDEX", "arpes", "光场与电子态耦合", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "相干控制", "莫尔势", "费米速度"]
 source_raw: "2026-2510.20309-coexisting-massive-and-massless-dirac-fermions-in-moiré-reco.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -148,7 +148,6 @@ merged_from: ["wiki/papers/2510.20309.md"]
 ## 关联概念
 
 - [[2510.20309]]
-- [[Berry]]
 - [[Berry相]]
 - [[INDEX]]
 - [[arpes]]

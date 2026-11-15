@@ -2,9 +2,9 @@
 title: "Odd-Parity Magnons：圆偏振光驱动反铁磁体中的奇宇称磁振子研究"
 type: "papers"
 created: "2026-10-16T10:51:02Z"
-updated: "2026-10-31T11:45:21Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["odd-parity-magnons", "反铁磁体", "MnPS3", "圆偏振光", "时间反演对称性破缺", "磁振子分裂", "f-wave", "强场超快", "deepxiv-论文库"]
-related: ["Berry", "Berry 曲率", "MnPS3", "Rashba 效应", "pump-probe", "反铁磁自旋电子学", "圆偏振泵浦-探测", "强场超快", "强场超快光学", "强场高次谐波", "拓扑绝缘体", "时间反演对称性", "时间反演对称性破缺", "磁振子能带拓扑", "赝磁场"]
+related: ["Berry 曲率", "MnPS3", "Rashba 效应", "pump-probe", "反铁磁自旋电子学", "圆偏振泵浦-探测", "强场超快", "强场超快光学", "强场高次谐波", "拓扑绝缘体", "时间反演对称性", "时间反演对称性破缺", "磁振子能带拓扑", "赝磁场"]
 source_raw: "2025-2505.31411-odd-parity-magnons.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -125,7 +125,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[Rashba 效应]]

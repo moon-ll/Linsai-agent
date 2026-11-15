@@ -2,7 +2,7 @@
 title: "2024-s41467-024-53083-x-moiré-engineered-light-matter-interactions-in-mos2wse2-heter"
 type: "papers"
 created: "2026-09-26T21:22:52Z"
-updated: "2026-10-31T11:43:48Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["强场超快", "强场超快光学"]
 source_raw: "2024-s41467-024-53083-x-moiré-engineered-light-matter-interactions-in-mos2wse2-heter.md"

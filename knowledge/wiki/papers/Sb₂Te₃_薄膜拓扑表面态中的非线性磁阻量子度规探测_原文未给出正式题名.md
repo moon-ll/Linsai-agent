@@ -2,9 +2,9 @@
 title: "Sb₂Te₃ 薄膜拓扑表面态中的非线性磁阻量子度规探测（原文未给出正式题名）"
 type: "papers"
 created: "2026-10-31T06:12:00Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Sala"]
+related: []
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -17,5 +17,5 @@ Sala 等
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Sala]]
+_暂无关联概念_
 <!-- /linsai-wikilinks -->

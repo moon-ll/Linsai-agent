@@ -2,9 +2,9 @@
 title: "Duffing振子"
 type: "concepts"
 created: "2026-10-25T20:00:54Z"
-updated: "2026-10-31T11:38:20Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["Han", "倍周期分岔", "混沌", "纳米机械谐振器", "非线性动力学", "高次谐波产生"]
+related: ["倍周期分岔", "混沌", "纳米机械谐振器", "非线性动力学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -53,7 +53,6 @@ Duffing 振子的核心物理可概括为四条标志性效应：
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[倍周期分岔]]
 - [[混沌]]
 - [[纳米机械谐振器]]

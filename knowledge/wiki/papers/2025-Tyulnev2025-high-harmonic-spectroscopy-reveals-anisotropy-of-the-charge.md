@@ -2,9 +2,9 @@
 title: "高次谐波光谱揭示 TiSe₂ 电荷密度波相变的各向异性"
 type: "papers"
 created: "2026-10-26T18:52:58Z"
-updated: "2026-10-31T11:47:48Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["强场超快光学", "高次谐波光谱", "电荷密度波", "各向异性", "TiSe2"]
-related: ["Tyulnev", "偏振分辨高次谐波", "强场超快", "强场超快光学", "强场高次谐波", "激子机制", "电子-声子机制", "电荷密度波", "电荷密度波相变", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["偏振分辨高次谐波", "强场超快", "强场超快光学", "强场高次谐波", "激子机制", "电子-声子机制", "电荷密度波", "电荷密度波相变", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-Tyulnev2025-high-harmonic-spectroscopy-reveals-anisotropy-of-the-charge.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -96,7 +96,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Tyulnev]]
 - [[偏振分辨高次谐波]]
 - [[强场超快]]
 - [[强场超快光学]]

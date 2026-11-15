@@ -2,9 +2,9 @@
 title: "高次谐波产生(HHG)"
 type: "concepts"
 created: "2026-10-26T12:03:04Z"
-updated: "2026-10-31T11:39:32Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["concept", "backfill"]
-related: ["Berry", "Corkum", "Floquet理论", "Su-Schrieffer-Heeger模型", "三步模型", "压缩态", "孤立阿秒脉冲", "强场物理", "截止定律", "拓扑不变量", "能带拓扑", "贝里曲率", "量子光学", "阿秒科学", "阿秒脉冲合成", "非线性光学", "高次谐波产生"]
+related: ["Floquet理论", "Su-Schrieffer-Heeger模型", "三步模型", "压缩态", "固体HHG", "孤立阿秒脉冲", "强场物理", "截止定律", "拓扑不变量", "能带拓扑", "贝里曲率", "量子光学", "阿秒科学", "阿秒脉冲合成", "非线性光学", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -43,12 +43,11 @@ aliases: ["高次谐波产生(HHG)"]
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Corkum]]
 - [[Floquet理论]]
 - [[Su-Schrieffer-Heeger模型]]
 - [[三步模型]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[孤立阿秒脉冲]]
 - [[强场物理]]
 - [[截止定律]]

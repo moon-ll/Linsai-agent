@@ -2,9 +2,9 @@
 title: "2025-2506_08190-quantum-noise-in-a-squeezed-light-enhanced-multiparameter-qu"
 type: "papers"
 created: "2026-09-25T20:47:31Z"
-updated: "2026-10-31T11:45:27Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Lange", "压缩态", "多参数估计", "强场超快", "强场驱动", "量子几何"]
+related: ["压缩态", "多参数估计", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2506.08190-quantum-noise-in-a-squeezed-light-enhanced-multiparameter-qu.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -112,7 +112,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lange]]
 - [[压缩态]]
 - [[多参数估计]]
 - [[强场超快]]

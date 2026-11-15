@@ -2,15 +2,17 @@
 title: "通过周期性破缺增强高次谐波：从背散射到杂质态"
 type: "papers"
 created: "2026-10-13T04:53:57Z"
-updated: "2026-10-31T11:40:53Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["papers", "HHG", "TDDFT", "周期性破缺", "杂质态", "强场超快", "deepxiv-论文库"]
-related: ["Han", "TDDFT", "TDDFT 模拟", "key-transient-quantum-phase-optical-20260726", "三步模型", "含时密度泛函", "周期性破缺增强机制", "强场超快", "强场超快光学", "强场驱动", "杂质态隧穿", "瞬时量子相位光学", "背散射机制", "高次谐波产生", "高次谐波产生 HHG"]
+related: ["TDDFT", "TDDFT 模拟", "key-transient-quantum-phase-optical-20260726", "三步模型", "含时密度泛函", "周期性破缺增强机制", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "杂质态隧穿", "瞬时量子相位光学", "背散射机制", "高次谐波产生", "高次谐波产生 HHG"]
 source_raw: "2022-2204.05290-enhanced-high-order-harmonics-through-periodicity-breaks-fro.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-houston-kronig-penney-landau-zener-20261004"]
+proposals_citations: "{'general-houston-kronig-penney-landau-zener-20261004': ['adversarial-review']}"
 ---
 
 # 通过周期性破缺增强高次谐波：从背散射到杂质态
@@ -100,13 +102,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[TDDFT]]
 - [[TDDFT 模拟]]
 - [[key-transient-quantum-phase-optical-20260726]]
 - [[三步模型]]
 - [[含时密度泛函]]
 - [[周期性破缺增强机制]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

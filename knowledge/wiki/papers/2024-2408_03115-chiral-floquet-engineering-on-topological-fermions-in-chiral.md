@@ -2,9 +2,9 @@
 title: "Chiral Floquet Engineering on Topological Fermions in Chiral Crystals"
 type: "papers"
 created: "2026-11-06T04:51:19Z"
-updated: "2026-11-06T04:55:00Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["Floquet工程", "拓扑费米子", "手性晶体", "强场超快光学", "太赫兹探测"]
-related: ["Berry", "THz Kerr/Faraday探测", "Weyl点动力学", "floquet-engineering", "反常霍尔效应", "圆偏振光泵浦", "强场超快", "强场超快光学", "瞬态反常霍尔效应"]
+related: ["THz Kerr/Faraday探测", "Weyl点动力学", "floquet-engineering", "反常霍尔效应", "圆偏振光泵浦", "强场超快", "强场超快光学", "瞬态反常霍尔效应"]
 source_raw: "2024-2408.03115-chiral-floquet-engineering-on-topological-fermions-in-chiral.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -93,19 +93,6 @@ review_status: "pending"
 - 原始材料：2024-2408.03115-chiral-floquet-engineering-on-topological-fermions-in-chiral.md
 - 蒸馏时间：2026-11-06T04:51:19Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry]]
-- [[THz Kerr/Faraday探测]]
-- [[Weyl点动力学]]
-- [[floquet-engineering]]
-- [[反常霍尔效应]]
-- [[圆偏振光泵浦]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态反常霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -122,3 +109,16 @@ review_status: "pending"
 **适用边界**：摘要级来源：有效哈密顿量/跃迁通道/Floquet 阶数/适用场强范围未给出（驱动机制——单光子吸收 vs resonant multiphoton transition——未知）；Weyl 点位移 ≠ 自动拓扑相变（需核查 Floquet 能隙、拓扑不变量变化与霍尔信号的定量对应）；瞬态反常霍尔信号的唯一性需线偏/圆偏对照、不同手性样品、不同泵浦频率验证（区分光生载流子/升温/杂质散射/磁畴）；Weyl 位移-驱动频率-fluence-霍尔幅度-弛豫时间的标度关系缺失；从单次强场响应到稳定 Floquet 拓扑相仍需讨论 Floquet 区定义/加热耗散/相干性要求。
 **代表作**：Chiral Floquet Engineering on Topological Fermions in Chiral Crystals, arXiv:2408.03115 (2024)
 *方法卡回补 2026-11-06*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[THz Kerr/Faraday探测]]
+- [[Weyl点动力学]]
+- [[floquet-engineering]]
+- [[反常霍尔效应]]
+- [[圆偏振光泵浦]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态反常霍尔效应]]
+<!-- /linsai-wikilinks -->

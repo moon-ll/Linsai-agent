@@ -2,9 +2,9 @@
 title: "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter"
 type: "papers"
 created: "2026-09-25T20:38:38Z"
-updated: "2026-10-31T11:47:12Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
-related: ["Attosecond-resolved quantum fluctuations of light and matter", "Berry", "Rasputnyi", "交变磁体", "压缩态", "强场驱动", "量子几何", "阿秒科学", "隧穿时间"]
+related: ["Attosecond-resolved quantum fluctuations of light and matter", "交变磁体", "压缩态", "固体HHG", "强场驱动", "量子几何", "阿秒科学", "隧穿时间"]
 source_raw: "2025-2511.18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -109,10 +109,9 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[Attosecond-resolved quantum fluctuations of light and matter]]
-- [[Berry]]
-- [[Rasputnyi]]
 - [[交变磁体]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[阿秒科学]]

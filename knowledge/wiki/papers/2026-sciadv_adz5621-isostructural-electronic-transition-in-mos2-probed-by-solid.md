@@ -2,7 +2,7 @@
 title: "2026-sciadv_adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid"
 type: "papers"
 created: "2026-09-25T20:51:37Z"
-updated: "2026-10-25T19:05:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["general-mos2-20260905", "固态高次谐波", "强场超快", "相位匹配", "非线性光学", "高次谐波光谱学"]
 source_raw: "2026-sciadv.adz5621-isostructural-electronic-transition-in-mos2-probed-by-solid.md"

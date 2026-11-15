@@ -2,9 +2,9 @@
 title: "Floquet 工程调控扭转 MoTe₂ 同质双层的圆偏振光诱导谷拓扑相变"
 type: "papers"
 created: "2026-10-15T18:57:12Z"
-updated: "2026-10-31T11:48:35Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["Floquet工程", "扭转MoTe2", "谷拓扑", "圆偏振光", "强场超快", "moiré强场探测"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Floquet能带工程", "floquet-engineering", "圆偏振光驱动的Berry曲率", "强场moiré探测", "强场超快", "强场驱动", "扭转双层 TMDC", "谷极化", "谷极化与拓扑相变"]
+related: ["Berry 曲率", "Berry曲率", "Floquet能带工程", "floquet-engineering", "圆偏振光驱动的Berry曲率", "强场moiré探测", "强场超快", "强场驱动", "扭转双层 TMDC", "谷极化", "谷极化与拓扑相变"]
 source_raw: "2026-2601.03104-floquet-engineering-of-twisted-mote2-homobilayer-with-circul.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -73,7 +73,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Floquet能带工程]]

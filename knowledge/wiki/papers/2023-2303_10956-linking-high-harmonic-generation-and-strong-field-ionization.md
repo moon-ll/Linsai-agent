@@ -2,9 +2,9 @@
 title: "Linking High-Harmonic Generation and Strong-Field Ionization in Bulk Crystals"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:23Z"
 tags: ["topic/固体高次谐波", "topic/强场超快", "topic/强场电离"]
-related: ["2303.10956", "三步模型", "半导体Bloch方程", "固体高次谐波", "非线性光学"]
+related: ["2303.10956", "三步模型", "半导体Bloch方程", "固体HHG", "固体高次谐波", "非线性光学"]
 source_raw: "2023-2303.10956-linking-high-harmonic-generation-and-strong-field-ionization.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -68,6 +68,7 @@ digest_level: "abstract"
 - [[2303.10956]]
 - [[三步模型]]
 - [[半导体Bloch方程]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

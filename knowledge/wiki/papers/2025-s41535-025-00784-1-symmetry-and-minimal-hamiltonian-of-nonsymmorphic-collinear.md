@@ -2,7 +2,7 @@
 title: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear"
 type: "papers"
 created: "2026-09-25T21:02:03Z"
-updated: "2026-10-26T10:58:01Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["arpes", "圆二色性", "强场超快", "自旋劈裂"]
 source_raw: "2025-s41535-025-00784-1-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"

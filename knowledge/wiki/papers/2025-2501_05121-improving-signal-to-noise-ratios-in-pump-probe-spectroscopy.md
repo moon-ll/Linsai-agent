@@ -2,9 +2,9 @@
 title: "2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy"
 type: "papers"
 created: "2026-11-01T20:14:31Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2501.05121", "Han", "pump-probe"]
+related: ["2501.05121", "pump-probe"]
 source_raw: "2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -24,7 +24,7 @@ merged_from: ["wiki/papers/2501.05121.md"]
   - **五要素齐全**（研究问题/背景/方法/主要发现/开放方向均已按 v7.0.5 标准标题撰写，各节有实质内容，全文级质量）
   - **方法卡在位**（`<!-- methods-backfill:v1 -->` 区块完整：原理/参数表含原值数值/适用边界/代表作）
   - **数值忠实**：如过剩噪声占 14%、钽膜 SNR 提升 20 倍、非晶碳损伤幂律 β=0.67/0.79 等均原样保留
-  - **关联边**：`[[pump-probe]]`、`[[Han]]`，相关 proposal 挂账 `general-moire-strong-field-probe-20260726`
+  - **关联边**：`[[pump-probe]]`、`Han`，相关 proposal 挂账 `general-moire-strong-field-probe-20260726`
   - 页面经 deep-read 链路产出（`read_at: 2026-10-29`），原始溯源链完整
 
   按 ZCode 消费纪律（已蒸馏论文排除、不重复消耗），本任务零写入直接关闭。
@@ -84,6 +84,5 @@ merged_from: ["wiki/papers/2501.05121.md"]
 ## 关联概念
 
 - [[2501.05121]]
-- [[Han]]
 - [[pump-probe]]
 <!-- /linsai-wikilinks -->

@@ -2,7 +2,7 @@
 title: "2024-2409_03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up"
 type: "papers"
 created: "2026-09-26T11:00:13Z"
-updated: "2026-10-25T18:58:50Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2409.03622", "TDSE", "general-attosecond-streaking-20260822", "强场驱动"]
 source_raw: "2024-2409.03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up.md"

@@ -2,9 +2,9 @@
 title: "自旋群对称性判据与非传统磁性"
 type: "papers"
 created: "2026-10-01T04:56:12Z"
-updated: "2026-10-31T11:49:13Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["自旋空间群", "非传统磁性", "对称性分类", "OPM", "EPM", "Berry相关候选材料"]
-related: ["Berry", "Berry 曲率", "Berry曲率", "Berry曲率与反常霍尔效应", "Gao", "MnPS3", "MnPS3 / 反铁磁Rashba体系", "Wang", "general-berry-mnps3-rashba-20260816", "偶/奇字称磁性 (even/odd parity magnetism)", "反常霍尔效应", "强场超快", "强场超快光学", "自旋空间群 (spin space group)"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率与反常霍尔效应", "MnPS3", "MnPS3 / 反铁磁Rashba体系", "general-berry-mnps3-rashba-20260816", "偶/奇字称磁性 (even/odd parity magnetism)", "反常霍尔效应", "强场超快", "强场超快光学", "自旋空间群 (spin space group)"]
 source_raw: "2026-2603.07643-spin-group-symmetry-criteria-for-unconventional-magnetism.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -80,14 +80,11 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Berry曲率]]
 - [[Berry曲率与反常霍尔效应]]
-- [[Gao]]
 - [[MnPS3]]
 - [[MnPS3 / 反铁磁Rashba体系]]
-- [[Wang]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[偶/奇字称磁性 (even/odd parity magnetism)]]
 - [[反常霍尔效应]]

@@ -2,7 +2,7 @@
 title: "含 SOC 磁点群 AHE 符号理论预期（验证层判据来源，Min-Latka 2025）"
 type: "papers"
 created: "2026-10-31T06:17:34Z"
-updated: "2026-10-31T06:17:34Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: []
 source_raw: ""

@@ -2,9 +2,9 @@
 title: "2025-2505_17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted"
 type: "papers"
 created: "2026-08-29T04:03:03Z"
-updated: "2026-10-31T11:45:16Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Han", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
+related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2025-2505.17335-observation-of-a-mott-quantum-spin-hall-insulator-in-twisted.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -92,7 +92,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[莫尔超晶格]]

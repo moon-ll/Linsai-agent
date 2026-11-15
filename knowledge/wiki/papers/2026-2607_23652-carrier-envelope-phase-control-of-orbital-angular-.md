@@ -2,9 +2,9 @@
 title: "CEP调控固体高次谐波的轨道角动量"
 type: "papers"
 created: "2026-09-10T10:50:43Z"
-updated: "2026-10-31T13:01:34Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["固体HHG", "CEP控制", "OAM", "轨道角动量", "少周期脉冲", "波形合成"]
-related: ["2026-260723652-carrier-envelope-phase-control-of-orbital-ang", "2607.23652", "Berry", "Berry 曲率", "CEP稳定", "Gao", "attosecond光源", "general-order-parameter-ultrafast-readout-20260727", "亚周期电子动力学", "压缩态", "固体高次谐波", "强场电离", "强场超快", "强场驱动", "波形控制", "结构化光场", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2026-260723652-carrier-envelope-phase-control-of-orbital-ang", "2607.23652", "Berry 曲率", "CEP稳定", "attosecond光源", "general-order-parameter-ultrafast-readout-20260727", "亚周期电子动力学", "压缩态", "固体HHG", "固体高次谐波", "强场电离", "强场超快", "强场驱动", "波形控制", "结构化光场", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.23652-carrier-envelope-phase-control-of-orbital-angular-.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -319,14 +319,13 @@ CEP作为sub-cycle电子动力学的探针，可以用来研究强场下的量�
 
 - [[2026-260723652-carrier-envelope-phase-control-of-orbital-ang]]
 - [[2607.23652]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[CEP稳定]]
-- [[Gao]]
 - [[attosecond光源]]
 - [[general-order-parameter-ultrafast-readout-20260727]]
 - [[亚周期电子动力学]]
 - [[压缩态]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[强场电离]]
 - [[强场超快]]

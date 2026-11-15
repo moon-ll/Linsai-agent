@@ -2,7 +2,7 @@
 title: "2026-2608_29653-generation-of-isolated-collimated-polarized-γ-ray-"
 type: "papers"
 created: "2026-09-04T10:52:18Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["强场超快", "强场超快光学", "阿秒科学"]
 source_raw: "2026-2608.29653-generation-of-isolated-collimated-polarized-γ-ray-.md"

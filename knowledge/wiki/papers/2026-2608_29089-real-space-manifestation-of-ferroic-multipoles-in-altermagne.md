@@ -2,9 +2,9 @@
 title: "2026-2608_29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne"
 type: "papers"
 created: "2026-09-26T11:47:59Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["CrSb", "Han", "general-new-idea-20260822", "交变磁体", "低阶谐波窗口（1-4 阶）", "强场超快", "强场超快光学", "自旋劈裂", "量子几何"]
+related: ["CrSb", "general-new-idea-20260822", "交变磁体", "低阶谐波窗口（1-4 阶）", "强场超快", "强场超快光学", "自旋劈裂", "量子几何"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 • # Real-space manifestation of ferroic multipoles in altermagnetic MnF2
@@ -92,7 +94,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[CrSb]]
-- [[Han]]
 - [[general-new-idea-20260822]]
 - [[交变磁体]]
 - [[低阶谐波窗口（1-4 阶）]]

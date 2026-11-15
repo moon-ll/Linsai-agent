@@ -2,7 +2,7 @@
 title: "2026-2602_02692-straintronics-and-twistronics-in-bilayer-graphene"
 type: "papers"
 created: "2026-09-26T10:54:18Z"
-updated: "2026-10-31T11:48:46Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["层间耦合", "强场超快", "强场超快光学", "强场超快探测", "强场驱动", "扭转电子学", "谷极化", "量子几何", "量子几何张量"]
 source_raw: "2026-2602.02692-straintronics-and-twistronics-in-bilayer-graphene.md"

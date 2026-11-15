@@ -2,7 +2,7 @@
 title: "2024-2505_01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s"
 type: "papers"
 created: "2026-09-26T15:15:12Z"
-updated: "2026-10-24T10:57:06Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["强场驱动", "量子几何"]
 source_raw: "2024-2505.01571-high-harmonic-generation-spectroscopy-for-all-optical-band-s.md"

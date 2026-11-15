@@ -2,9 +2,9 @@
 title: "2026-2605_03958-fisher-informational-time-a-causal-geometric-framework-for-e"
 type: "papers"
 created: "2026-09-20T04:53:31Z"
-updated: "2026-11-07T10:57:51Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2505.05323", "2605.03958", "Berry", "Berry曲率", "Han", "Long", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场高次谐波", "量子几何", "量子几何反演", "高次谐波产生"]
+related: ["2505.05323", "2605.03958", "Berry曲率", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场高次谐波", "量子几何", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2605.03958-fisher-informational-time-a-causal-geometric-framework-for-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -190,10 +190,7 @@ No prior context. Let me write the structured research note now based on the pap
 
 - [[2505.05323]]
 - [[2605.03958]]
-- [[Berry]]
 - [[Berry曲率]]
-- [[Han]]
-- [[Long]]
 - [[bright squeezed vacuum]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[强场电离]]

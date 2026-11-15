@@ -2,9 +2,9 @@
 title: "Compensated Ferrimagnets with Colossal Spin Splitting in Organic Compounds"
 type: "papers"
 created: "2026-10-25T10:54:51Z"
-updated: "2026-10-31T11:42:09Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["强场超快光学", "自旋劈裂", "补偿亚铁磁体", "有机材料", "分子二聚体"]
-related: ["Berry", "MnPS3", "分子二聚体", "强场超快", "强场超快光学", "自旋劈裂", "自旋选择性带劈裂", "零净磁化态", "非线性光学"]
+related: ["MnPS3", "分子二聚体", "强场超快", "强场超快光学", "自旋劈裂", "自旋选择性带劈裂", "零净磁化态", "非线性光学"]
 source_raw: "2024-2404.12345-compensated-ferrimagnets-with-colossal-spin-splitting-in-org.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -112,7 +112,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[MnPS3]]
 - [[分子二聚体]]
 - [[强场超快]]

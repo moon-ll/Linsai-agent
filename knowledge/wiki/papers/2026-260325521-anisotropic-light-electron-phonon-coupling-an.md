@@ -2,9 +2,9 @@
 title: "Anisotropic light-electron-phonon coupling and ultrafast carrier separation in ferroelectric BaTiO3"
 type: "papers"
 created: "2026-09-22T10:52:18Z"
-updated: "2026-10-31T11:49:07Z"
+updated: "2026-11-15T15:09:22Z"
 tags: ["超快电子衍射", "铁电材料", "电声耦合", "偏振分辨", "BaTiO3", "载流子动力学", "固体HHG-方法论", "深度解析", "高次谐波", "强场非平衡态动力学"]
-related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "偏振分辨超快探针", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "电子-声子耦合", "能谷极化", "能谷电子学", "谷极化", "超快电子电场计量", "铁电极化调控", "非线性光学", "高次谐波产生"]
+related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "偏振分辨超快探针", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "电子-声子耦合", "能谷极化", "能谷电子学", "谷极化", "超快电子电场计量", "铁电极化调控", "非线性光学", "高次谐波产生"]
 source_raw: "2026-260325521-anisotropic-light-electron-phonon-coupling-an.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -210,11 +210,13 @@ merged_from: ["wiki/papers/2603.25521.md"]
 - [[2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum]]
 - [[2403.15337]]
 - [[偏振分辨超快探针]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[拍赫兹电子学]]
 - [[电子-声子耦合]]
 - [[能谷极化]]
 - [[能谷电子学]]

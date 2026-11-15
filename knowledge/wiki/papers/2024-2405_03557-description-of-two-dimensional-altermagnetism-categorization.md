@@ -2,9 +2,9 @@
 title: "2024-2405_03557-description-of-two-dimensional-altermagnetism-categorization"
 type: "papers"
 created: "2026-09-26T13:34:42Z"
-updated: "2026-10-31T11:42:15Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2405.03557", "Berry", "Berry 曲率", "MnPS3", "PLAN", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["2405.03557", "Berry 曲率", "MnPS3", "PLAN", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2405.03557-description-of-two-dimensional-altermagnetism-categorization.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,7 +97,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2405.03557]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[MnPS3]]
 - [[PLAN]]

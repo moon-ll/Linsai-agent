@@ -2,9 +2,9 @@
 title: "2025-2510_20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi"
 type: "papers"
 created: "2026-09-26T23:05:52Z"
-updated: "2026-11-10T21:55:45Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Sodemann", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
+related: ["Berry 曲率", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2510.20746-berry-curvature-dipole-induced-non-linear-hall-effect-in-oxi.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -127,9 +127,7 @@ proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
-- [[Sodemann]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[量子几何]]

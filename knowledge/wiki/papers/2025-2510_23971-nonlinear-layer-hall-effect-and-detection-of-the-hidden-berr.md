@@ -2,17 +2,17 @@
 title: "Nonlinear Layer Hall Effect and Detection of the Hidden Berry Curvature Dipole in PT-Symmetric Antiferromagnetic Insulators"
 type: "papers"
 created: "2026-10-15T04:51:58Z"
-updated: "2026-11-10T21:55:46Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["非线性霍尔效应", "贝里曲率偶极", "量子度规偶极", "层反铁磁体", "MnBi2Te4", "量子几何", "PT对称"]
-related: ["Berry", "Berry curvature dipole", "Berry 曲率", "PT-symmetry", "antiferromagnetic-insulator", "berry-curvature-dipole", "general-quantum-geometry-inversion-20260726", "nonlinear-hall-effect", "quantum metric", "quantum-geometry-inversion", "quantum-metric-dipole", "二次谐波产生", "光致相变", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "载波包络相位", "量子几何", "量子度规", "非线性光学"]
+related: ["Berry curvature dipole", "Berry 曲率", "PT-symmetry", "antiferromagnetic-insulator", "berry-curvature-dipole", "general-quantum-geometry-inversion-20260726", "nonlinear-hall-effect", "quantum metric", "quantum-geometry-inversion", "quantum-metric-dipole", "二次谐波产生", "光致相变", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "载波包络相位", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2510.23971-nonlinear-layer-hall-effect-and-detection-of-the-hidden-berr.md"
 growth_stage: "growing"
 confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
-used_by_proposals: ["general-berry-berry-20261107"]
-proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
+used_by_proposals: ["general-berry-berry-20261107", "general-order-parameter-ultrafast-readout-20260727"]
+proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review'], 'general-order-parameter-ultrafast-readout-20260727': ['adversarial-review']}"
 ---
 
 # Nonlinear Layer Hall Effect and Detection of the Hidden Berry Curvature Dipole in PT-Symmetric Antiferromagnetic Insulators
@@ -94,7 +94,6 @@ proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry curvature dipole]]
 - [[Berry 曲率]]
 - [[PT-symmetry]]

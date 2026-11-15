@@ -2,9 +2,9 @@
 title: "2025-2511_01690-unconventional-relativistic-spin-polarization-of-electronic"
 type: "papers"
 created: "2026-09-25T19:22:02Z"
-updated: "2026-10-31T11:46:59Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["2511.01690", "Berry", "Berry 曲率", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何", "量子度规"]
+related: ["2511.01690", "Berry 曲率", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何", "量子度规"]
 source_raw: "2025-2511.01690-unconventional-relativistic-spin-polarization-of-electronic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -97,7 +97,6 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[2511.01690]]
-- [[Berry]]
 - [[Berry 曲率]]
 - [[PLAN]]
 - [[arpes]]

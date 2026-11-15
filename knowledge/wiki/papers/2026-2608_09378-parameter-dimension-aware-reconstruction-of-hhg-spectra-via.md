@@ -2,7 +2,7 @@
 title: "2026-2608_09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via"
 type: "papers"
 created: "2026-08-29T10:57:57Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝叶斯反演", "量子几何", "非线性光学"]
 source_raw: "2026-2608.09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via.md"

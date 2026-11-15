@@ -2,9 +2,9 @@
 title: "机器学习时间传播子加速 TDDFT 模拟（Shah & Cangi 2025）精读笔记"
 type: "papers"
 created: "2026-08-15T22:03:24Z"
-updated: "2026-10-25T19:00:55Z"
+updated: "2026-11-15T15:09:24Z"
 tags: ["RT-TDDFT", "机器学习传播子", "强场超快", "电子动力学", "Kohn-Sham", "计算加速"]
-related: ["Kohn-Sham时间演化", "RT-TDDFT", "TDDFT", "key-transient-quantum-phase-optical-20260726", "强场电离", "强场超快", "瞬态量子相变", "神经算子", "高次谐波"]
+related: ["Kohn-Sham时间演化", "RT-TDDFT", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体HHG", "强场电离", "强场超快", "瞬态量子相变", "神经算子", "高次谐波"]
 source_raw: "2025-2508.16554-machine-learning-time-propagators-for-time-dependent-density.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,6 +53,7 @@ has_fulltext: true
 - [[RT-TDDFT]]
 - [[TDDFT]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[瞬态量子相变]]

@@ -2,9 +2,9 @@
 title: "Single-photon and multi-photon Fano lines for helium and neon using tRecX-haCC"
 type: "papers"
 created: "2026-10-18T04:52:10Z"
-updated: "2026-10-31T11:42:28Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["Fano共振", "双激发态", "多光子过程", "tRecX-haCC", "强场超快", "阿秒科学"]
-related: ["Fano线型q参数", "Han", "RABBIT", "RABBITT", "TDSE", "tRecX数值方法", "双激发态", "多光子电离", "强场电离", "强场超快", "阿秒条纹", "阿秒瞬态吸收"]
+related: ["Fano线型q参数", "RABBIT", "RABBITT", "TDSE", "tRecX数值方法", "双激发态", "多光子电离", "强场电离", "强场超快", "阿秒条纹", "阿秒瞬态吸收"]
 source_raw: "2024-2406.09306-single-photon-and-multi-photon-fano-lines-for-helium-and-neo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -69,7 +69,6 @@ review_status: "pending"
 ## 关联概念
 
 - [[Fano线型q参数]]
-- [[Han]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[TDSE]]

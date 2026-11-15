@@ -2,7 +2,7 @@
 title: "2026-2610.17984-direct-view-of-exciton-and-carrier-dynamics-in-twisted-bilay"
 type: "papers"
 created: "2026-11-01T18:10:43Z"
-updated: "2026-11-02T04:50:31Z"
+updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Fano-resonance", "arpes", "general-moire-strong-field-probe-20260726", "trARPES", "twisted-bilayer-graphene", "van-Hove-singularity", "层间耦合"]
 source_raw: "2026-2610.17984-direct-view-of-exciton-and-carrier-dynamics-in-twisted-bilay.md"

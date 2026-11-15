@@ -2,9 +2,9 @@
 title: "2026-2606_12353-gate-tunable-spin-valley-transport-via-carrier-vel"
 type: "papers"
 created: "2026-08-29T16:57:07Z"
-updated: "2026-10-31T12:58:00Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Berry", "Berry 曲率", "Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "谷霍尔效应", "贝里联络", "量子几何", "量子度规"]
+related: ["Berry 曲率", "Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "谷霍尔效应", "贝里联络", "量子几何", "量子度规"]
 source_raw: "2026-2606.12353-gate-tunable-spin-valley-transport-via-carrier-vel.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -118,7 +118,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[Gate-tunable spin-valley transport via carrier velocity in monolayer WSe$_2$]]
 - [[强场超快]]

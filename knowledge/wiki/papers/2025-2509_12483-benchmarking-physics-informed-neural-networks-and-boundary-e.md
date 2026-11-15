@@ -2,9 +2,9 @@
 title: "2025-2509_12483-benchmarking-physics-informed-neural-networks-and-boundary-e"
 type: "papers"
 created: "2026-09-27T01:02:47Z"
-updated: "2026-10-31T11:46:23Z"
+updated: "2026-11-15T15:09:20Z"
 tags: []
-related: ["Han", "强场超快", "强场驱动", "相位匹配", "量子几何"]
+related: ["强场超快", "强场驱动", "相位匹配", "量子几何"]
 source_raw: "2025-2509.12483-benchmarking-physics-informed-neural-networks-and-boundary-e.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -107,7 +107,6 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Han]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相位匹配]]

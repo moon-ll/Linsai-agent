@@ -2,9 +2,9 @@
 title: "2022-2203_04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene"
 type: "papers"
 created: "2026-08-29T08:02:22Z"
-updated: "2026-11-08T05:06:53Z"
+updated: "2026-11-15T15:09:20Z"
 tags: ["literature", "deep-read"]
-related: ["Lewenstein", "Paper: 2203.04354", "Stammer", "后选择测量", "强场超快", "强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Paper: 2203.04354", "后选择测量", "固体HHG", "强场超快", "强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2203.04354-theory-of-entanglement-and-measurement-in-high-harmonic-gene.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -201,10 +201,9 @@ HHG 中相干性从驱动激光经电子中介转移到起初处于真空的谐�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Lewenstein]]
 - [[Paper: 2203.04354]]
-- [[Stammer]]
 - [[后选择测量]]
+- [[固体HHG]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相位匹配]]

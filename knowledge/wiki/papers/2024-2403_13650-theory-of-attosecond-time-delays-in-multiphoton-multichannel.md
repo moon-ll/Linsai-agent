@@ -2,9 +2,9 @@
 title: "2024-2403_13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel"
 type: "papers"
 created: "2026-09-27T02:29:44Z"
-updated: "2026-10-31T11:42:02Z"
+updated: "2026-11-15T15:09:23Z"
 tags: []
-related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "A", "B", "Han", "PLAN", "Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "Wang", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
+related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "A", "B", "PLAN", "Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -206,10 +206,8 @@ merged_from: ["wiki/papers/2403.13650.md"]
 - [[2503.09459]]
 - [[A]]
 - [[B]]
-- [[Han]]
 - [[PLAN]]
 - [[Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization]]
-- [[Wang]]
 - [[general-attosecond-streaking-20260822]]
 - [[强场超快]]
 - [[强场驱动]]

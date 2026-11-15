@@ -2,15 +2,16 @@
 title: "2025-2502.17647-spin-relaxation-and-transport-behavior-in-d-wave-altermagnet"
 type: "papers"
 created: "2026-11-01T06:11:46Z"
-updated: "2026-11-01T10:54:42Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
-related: ["Berry", "D'yakonov-Perel-机制", "Elliott-Yafet-机制", "MnPS3", "d-wave-交变磁体", "d波-交变磁体", "交变磁体", "反铁磁体", "平均场理论", "有限尺寸效应", "自旋Bloch方程", "自旋劈裂", "自旋弛豫", "自旋弛豫机制", "自旋电子学", "自旋翻转散射", "自旋输运", "铁磁体"]
+related: ["D'yakonov-Perel-机制", "Elliott-Yafet-机制", "MnPS3", "d-wave-交变磁体", "d波-交变磁体", "交变磁体", "反铁磁体", "平均场理论", "有限尺寸效应", "自旋Bloch方程", "自旋劈裂", "自旋弛豫", "自旋弛豫机制", "自旋电子学", "自旋翻转散射", "自旋输运", "铁磁体"]
 source_raw: "2025-2502.17647-spin-relaxation-and-transport-behavior-in-d-wave-altermagnet.md"
 growth_stage: "seedling"
 confidence: 0.5
 digest_level: "abstract"
 ---
-  ---
+
+---
 
   # Spin relaxation and transport behavior in d-wave altermagnetic systems
 
@@ -52,7 +53,6 @@ digest_level: "abstract"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[D'yakonov-Perel-机制]]
 - [[Elliott-Yafet-机制]]
 - [[MnPS3]]

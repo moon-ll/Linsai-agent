@@ -2,9 +2,9 @@
 title: "2025-2509_09909-tbpt6al3-a-rare-earth-based-g-wave-altermagnet-with-a-honeyc"
 type: "papers"
 created: "2026-09-26T20:48:21Z"
-updated: "2026-11-07T10:57:50Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
-related: ["Berry", "CrSb", "MnPS3", "arpes", "Šmejkal", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
+related: ["CrSb", "MnPS3", "arpes", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2025-2509.09909-tbpt6al3-a-rare-earth-based-g-wave-altermagnet-with-a-honeyc.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -144,11 +144,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[CrSb]]
 - [[MnPS3]]
 - [[arpes]]
-- [[Šmejkal]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
 - [[强场超快]]

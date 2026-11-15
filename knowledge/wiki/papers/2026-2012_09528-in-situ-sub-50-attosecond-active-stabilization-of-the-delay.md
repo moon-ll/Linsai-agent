@@ -2,9 +2,9 @@
 title: "2026-2012_09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay"
 type: "papers"
 created: "2026-08-29T04:38:05Z"
-updated: "2026-10-31T11:48:03Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2012.09528", "CEP稳定", "FROG", "Han", "RABBIT", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "二次谐波产生", "固体高次谐波", "孤立阿秒脉冲", "强场驱动", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2012.09528", "CEP稳定", "FROG", "RABBIT", "general-attosecond-streaking-20260822", "pump-probe", "三步模型", "二次谐波产生", "固体高次谐波", "孤立阿秒脉冲", "强场驱动", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2012.09528-in-situ-sub-50-attosecond-active-stabilization-of-the-delay.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -274,7 +274,6 @@ IR 和 XUV 同时聚焦到 TOF-MBES 的灵敏区域。在激光修饰的电离�
 - [[2012.09528]]
 - [[CEP稳定]]
 - [[FROG]]
-- [[Han]]
 - [[RABBIT]]
 - [[general-attosecond-streaking-20260822]]
 - [[pump-probe]]

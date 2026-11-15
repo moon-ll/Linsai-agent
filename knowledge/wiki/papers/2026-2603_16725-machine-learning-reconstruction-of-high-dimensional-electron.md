@@ -2,9 +2,9 @@
 title: "Machine Learning Reconstruction of High-Dimensional Electronic Structure from Angle-Resolved Photoemission Spectroscopy"
 type: "papers"
 created: "2026-10-13T18:51:50Z"
-updated: "2026-10-31T11:49:20Z"
+updated: "2026-11-15T15:09:25Z"
 tags: ["ARPES", "machine-learning", "electronic-structure", "strong-field-connection", "nickelates", "manganites"]
-related: ["Berry", "arpes", "general-mos2-20260905", "pump-probe", "强关联体系", "强场电离", "强场超快", "强场超快光学", "强场超快泵浦-探测", "深度学习重建", "瞬态吸收光谱", "角度分辨光电子能谱", "费米面拓扑", "高维电子参数提取"]
+related: ["arpes", "general-mos2-20260905", "pump-probe", "强关联体系", "强场电离", "强场超快", "强场超快光学", "强场超快泵浦-探测", "深度学习重建", "瞬态吸收光谱", "角度分辨光电子能谱", "费米面拓扑", "高维电子参数提取"]
 source_raw: "2026-2603.16725-machine-learning-reconstruction-of-high-dimensional-electron.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -80,7 +80,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[arpes]]
 - [[general-mos2-20260905]]
 - [[pump-probe]]

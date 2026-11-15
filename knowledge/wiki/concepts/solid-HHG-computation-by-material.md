@@ -2,9 +2,9 @@
 title: "固体高次谐波产生（HHG）：实时TDDFT计算框架与机制分类"
 type: "concepts"
 created: "2026-08-15T17:42:03Z"
-updated: "2026-10-31T11:38:56Z"
+updated: "2026-11-15T15:09:18Z"
 tags: ["固体HHG", "实时TDDFT", "强场物理", "带内/带间机制", "贝里曲率", "偏振分辨光谱"]
-related: ["Berry", "Berry 曲率", "DFT计算", "Haldane模型", "Octopus", "TDDFT", "mBJ泛函", "三步模型", "半导体布洛赫方程", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "DFT计算", "Haldane模型", "Octopus", "TDDFT", "mBJ泛函", "三步模型", "半导体布洛赫方程", "固体HHG", "固体高次谐波", "固体高次谐波产生", "相位匹配", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "solid-HHG-computation-by-material.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -35,7 +35,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Berry 曲率]]
 - [[DFT计算]]
 - [[Haldane模型]]
@@ -44,6 +43,7 @@ review_status: "pending"
 - [[mBJ泛函]]
 - [[三步模型]]
 - [[半导体布洛赫方程]]
+- [[固体HHG]]
 - [[固体高次谐波]]
 - [[固体高次谐波产生]]
 - [[相位匹配]]

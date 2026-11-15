@@ -2,9 +2,9 @@
 title: "2026-2604_17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light"
 type: "papers"
 created: "2026-08-29T10:27:30Z"
-updated: "2026-10-31T05:35:19Z"
+updated: "2026-11-15T15:09:22Z"
 tags: []
-related: ["2604.17088", "PLAN", "层间耦合", "强场泵浦-探测", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["2604.17088", "PLAN", "固体HHG", "层间耦合", "强场泵浦-探测", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2604.17088-subwavelength-coherent-scaling-of-high-order-nonlinear-light.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -233,6 +233,7 @@ merged_from: ["wiki/papers/2604.17088.md"]
 
 - [[2604.17088]]
 - [[PLAN]]
+- [[固体HHG]]
 - [[层间耦合]]
 - [[强场泵浦-探测]]
 - [[强场驱动]]

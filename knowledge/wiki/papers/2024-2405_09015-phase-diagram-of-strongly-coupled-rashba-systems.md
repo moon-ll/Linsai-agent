@@ -2,9 +2,9 @@
 title: "强耦合 Rashba 系统的相图：CeRh2As2 式场致宇称切换"
 type: "papers"
 created: "2026-10-27T18:50:04Z"
-updated: "2026-10-31T11:42:17Z"
+updated: "2026-11-15T15:09:21Z"
 tags: ["Rashba系统", "强耦合", "宇称切换", "CeRh2As2", "t-J模型"]
-related: ["Berry", "Floquet相变", "光致相变", "双层量子系统", "奇宇称态", "层间耦合", "强场超快", "强场超快光学", "自旋轨道耦合", "非线性光学"]
+related: ["Floquet相变", "光致相变", "双层量子系统", "奇宇称态", "层间耦合", "强场超快", "强场超快光学", "自旋轨道耦合", "非线性光学"]
 source_raw: "2024-2405.09015-phase-diagram-of-strongly-coupled-rashba-systems.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -117,7 +117,6 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
 - [[Floquet相变]]
 - [[光致相变]]
 - [[双层量子系统]]

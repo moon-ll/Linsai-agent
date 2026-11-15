@@ -2,7 +2,7 @@
 title: "2025-2509_14991-ultrafast-controlling-net-magnetization-in-g-wave-altermagne"
 type: "papers"
 created: "2026-09-27T04:57:45Z"
-updated: "2026-10-31T11:46:25Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2509.14991", "CrSb", "TDDFT", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光-磁耦合", "含时密度泛函", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂"]
 source_raw: "2025-2509.14991-ultrafast-controlling-net-magnetization-in-g-wave-altermagne.md"

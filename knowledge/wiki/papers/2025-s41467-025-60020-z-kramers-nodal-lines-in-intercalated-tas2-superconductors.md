@@ -2,7 +2,7 @@
 title: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors"
 type: "papers"
 created: "2026-09-27T02:26:07Z"
-updated: "2026-10-26T10:58:00Z"
+updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "自旋分辨ARPES", "量子几何"]
 source_raw: "2025-s41467-025-60020-z-kramers-nodal-lines-in-intercalated-tas2-superconductors.md"

@@ -2,7 +2,7 @@
 title: "2024-2406_XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc"
 type: "papers"
 created: "2026-09-27T02:09:37Z"
-updated: "2026-10-31T11:42:31Z"
+updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "阿秒条纹相机", "阿秒脉冲串"]
 source_raw: "2024-2406.XXXXX-non-collinear-attosecond-streaking-without-the-time-delay-sc.md"

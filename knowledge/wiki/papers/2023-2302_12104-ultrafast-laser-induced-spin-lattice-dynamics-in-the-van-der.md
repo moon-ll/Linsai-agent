@@ -2,9 +2,9 @@
 title: "2023-2302_12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der"
 type: "papers"
 created: "2026-09-26T22:40:07Z"
-updated: "2026-10-31T11:41:08Z"
+updated: "2026-11-15T15:09:24Z"
 tags: []
-related: ["Berry", "Han", "MnPS3", "Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反铁磁自旋电子学", "层间耦合", "强场驱动", "相干声子", "量子几何"]
+related: ["MnPS3", "Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反铁磁自旋电子学", "层间耦合", "强场驱动", "相干声子", "量子几何"]
 source_raw: "2023-2302.12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -184,8 +184,6 @@ CoPS3 的 MLD 高达 30%，几乎是 FePS3 同类最大值的 10 倍，归因于
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-- [[Berry]]
-- [[Han]]
 - [[MnPS3]]
 - [[Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3]]
 - [[dmft]]
