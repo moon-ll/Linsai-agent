@@ -1,18 +1,3 @@
----
-title: "固体高次谐波产生（HHG）及其信息载体角色"
-type: "concepts"
-created: "2026-11-07T10:57:50Z"
-updated: "2026-11-15T15:09:18Z"
-tags: []
-related: ["Berry 曲率", "阿秒科学"]
-source_raw: ""
-growth_stage: "seedling"
-confidence: 0.5
-source_reliability: "reliable"
-sources: ""
-- title: "general-mos2-20260905"
-source_type: "archived_proposal"
----
 
 强场飞秒激光与物质相互作用的非微扰非线性过程，是阿秒科学与固体强场物理的主载体；涉及带间跃迁与带内电流两类贡献，谐波的偏振、相位与截止结构携带能带色散、晶体对称性与 Berry 曲率的信息。
 
@@ -21,4 +6,27 @@ source_type: "archived_proposal"
 
 - [[Berry 曲率]]
 - [[阿秒科学]]
+<!-- /linsai-wikilinks -->
+
+## 合并自「固体高次谐波产生_solid_HHG」
+
+强场飞秒激光与物质相互作用的非微扰非线性过程，涉及带间跃迁与带内电流两类贡献；谐波的偏振、相位与截止结构携带能带色散、晶体对称性与 Berry 曲率信息，是阿秒科学与固体强场物理的主载体。
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[阿秒科学]]
+<!-- /linsai-wikilinks -->
+
+
+## 合并自「固体高次谐波产生_HHG_的信号内涵」
+
+HHG 是强场飞秒激光与物质作用的非微扰非线性过程。固体 HHG 同时包含带间跃迁和带内电流贡献，其谐波偏振、相位和截止结构可携带能带色散、晶体对称性及 Berry 曲率信息。
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[固体HHG]]
 <!-- /linsai-wikilinks -->

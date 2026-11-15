@@ -1,24 +1,15 @@
 ---
-title: "固体高次谐波产生（HHG）的信号内涵"
+title: "固体高次谐波产生_HHG_的信号内涵"
 type: "concepts"
-created: "2026-10-31T11:39:06Z"
-updated: "2026-11-15T15:09:18Z"
+created: "2026-11-15T16:06:13Z"
+updated: "2026-11-15T16:06:13Z"
 tags: []
-related: ["Berry 曲率", "固体HHG"]
-source_raw: ""
-growth_stage: "seedling"
-confidence: 0.5
-source_reliability: "reliable"
-sources: ""
-- title: "general-mos2-20260905"
-source_type: "archived_proposal"
+merged_into: "固体高次谐波产生_HHG_及其信息载体角色"
+merged_at: "2026-11-15T16:06:13Z"
 ---
 
-HHG 是强场飞秒激光与物质作用的非微扰非线性过程。固体 HHG 同时包含带间跃迁和带内电流贡献，其谐波偏振、相位和截止结构可携带能带色散、晶体对称性及 Berry 曲率信息。
+# 固体高次谐波产生_HHG_的信号内涵（已合并）
 
-<!-- linsai-wikilinks -->
-## 关联概念
+本页已合并至 **固体高次谐波产生_HHG_及其信息载体角色**（`固体高次谐波产生_HHG_及其信息载体角色`）。
 
-- [[Berry 曲率]]
-- [[固体HHG]]
-<!-- /linsai-wikilinks -->
+请前往主页面查看完整内容。

@@ -1,30 +1,15 @@
 ---
-title: "量子度规 g_ab(k)"
+title: "量子度规_g_ab_k"
 type: "concepts"
-created: "2026-11-08T05:06:56Z"
-updated: "2026-11-15T15:09:18Z"
+created: "2026-11-15T16:06:13Z"
+updated: "2026-11-15T16:06:13Z"
 tags: []
-related: ["量子几何", "量子几何张量"]
-source_raw: ""
-growth_stage: "seedling"
-confidence: 0.5
-source_reliability: "reliable"
-sources: ["{"title": "general-quantum-geometry-inversion-20260726", "source_type": "archived_proposal"}"]
-- title: "general-quantum-geometry-inversion-20260726"
-source_type: "archived_proposal"
+merged_into: "量子度规"
+merged_at: "2026-11-15T16:06:13Z"
 ---
 
-由Provost与Vallée于1980年以量子态流形的黎曼度规定义，是量子几何张量的组成部分，可通过非线性输运等手段测量。
+# 量子度规_g_ab_k（已合并）
 
+本页已合并至 **量子度规**（`量子度规`）。
 
-
----
-
-Provost与Vallée于1980年以量子态流形的黎曼度规定义；2015–2019年间经度规偶极机制确立为非线性输运中可测的内禀几何贡献。
-
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[量子几何]]
-- [[量子几何张量]]
-<!-- /linsai-wikilinks -->
+请前往主页面查看完整内容。

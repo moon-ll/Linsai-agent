@@ -1,11 +1,15 @@
 ---
-title: "MoS₂/WSe₂ 异质结的 II 型能带对齐"
+title: "MoS₂_WSe₂_异质结的_II_型能带对齐"
 type: "concepts"
-source_reliability: "reliable"
-sources:
-  - title: "general-mos2-20260905"
-    source_type: archived_proposal
-updated: "2026-10-31T06:19:00Z"
+created: "2026-11-15T16:06:13Z"
+updated: "2026-11-15T16:06:13Z"
+tags: []
+merged_into: "MoS₂_WSe₂_异质双层_II_型能带对齐"
+merged_at: "2026-11-15T16:06:13Z"
 ---
 
-MoS₂ 与 WSe₂ 构成 II 型能带对齐，价带顶和导带低位于不同层。XPS 给出的价带和导带偏移分别为 0.83 eV 和 0.76 eV；可见—中红外双脉冲条件可打开层间激子和电荷转移态通道。
+# MoS₂_WSe₂_异质结的_II_型能带对齐（已合并）
+
+本页已合并至 **MoS₂_WSe₂_异质双层_II_型能带对齐**（`MoS₂_WSe₂_异质双层_II_型能带对齐`）。
+
+请前往主页面查看完整内容。
