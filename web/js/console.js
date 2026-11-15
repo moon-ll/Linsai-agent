@@ -146,6 +146,7 @@
     activate: '激活',
     negative_feedback: '负反馈',
     strategy: '策略',
+    parked: '平台冻结',
   };
 
   function formatQueueWait(hours) {

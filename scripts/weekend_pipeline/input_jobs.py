@@ -33,6 +33,30 @@ try:
 except Exception:
     _log = None
 
+# v7.3.83: 周深读配额（用户裁决 2026-11-15 token 治理②）——deep_digest
+# 原无总量上限，实测周末 3 天深读 ~130 篇烧 1.39M tokens（占窗口 67%）。
+# 每周封顶 50 篇：超出部分来源保持"未处理"自然滚动（processed_sources
+# 保留 28 天，下周继续消化），空产物落盘不变式（v6.9.7）保证阶段可完成。
+DEEP_DIGEST_WEEKLY_QUOTA = 50
+
+
+def _iso_week_key(ts: str) -> str:
+    """UTC ISO 时间戳 → "YYYY-Www" 周键（配额按自然周滚动）。"""
+    from datetime import datetime
+    d = datetime.strptime(ts[:10], "%Y-%m-%d")
+    iso = d.isocalendar()
+    return f"{iso[0]}-W{iso[1]:02d}"
+
+
+def _digest_quota_state(state: Dict[str, Any]) -> Dict[str, Any]:
+    """读/滚动周深读配额计数器（state 持久化，随 job 执行落盘）。"""
+    week = _iso_week_key(now_utc())
+    dd = state.get("deep_digest_quota")
+    if not isinstance(dd, dict) or dd.get("week") != week:
+        dd = {"week": week, "digested": 0}
+        state["deep_digest_quota"] = dd
+    return dd
+
 
 def _ensure_input_dir() -> None:
     WEEKEND_INPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -288,10 +312,26 @@ def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
                                   paper_limit=DIGEST_BATCH_LIMIT, capture_limit=10,
                                   persist_scope=not dry_run)
     papers = new_paper_sources(sources, state)
-    batch = papers[:DIGEST_BATCH_LIMIT]
     date_str = now_utc()[:10]
     round_path = WEEKEND_INPUT_DIR / f"summaries-{date_str}-r{round_num}.json"
     legacy_path = WEEKEND_INPUT_DIR / f"summaries-{date_str}.json"
+
+    # v7.3.83: 周配额三闸——① 配额尽：空产物落盘（阶段可完成）+ 来源
+    # 保持未处理滚动下周；② 尾轮截断：batch 只补到配额余额，不 overshoot；
+    # ③ 计数：成功深读篇数入 state（deep_digest_quota）。
+    quota = _digest_quota_state(state)
+    quota_left = max(0, DEEP_DIGEST_WEEKLY_QUOTA - int(quota.get("digested") or 0))
+    batch = papers[:min(DIGEST_BATCH_LIMIT, quota_left)]
+
+    if papers and quota_left <= 0 and not dry_run:
+        _ensure_input_dir()
+        save_json(round_path, {"summaries": [], "round": round_num,
+                               "generated_at": now_utc()})
+        _record_round_artifact(state, round_num, round_path)
+        return {"success": True, "digested": 0, "remaining_sources": len(papers),
+                "round": round_num,
+                "message": f"本周深读配额已用尽（{DEEP_DIGEST_WEEKLY_QUOTA} 篇），"
+                           f"{len(papers)} 篇来源滚动下周"}
 
     if not papers:
         if not dry_run:
@@ -365,8 +405,12 @@ def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
             # 首轮兼容旧名（外部工具/人工查阅；链内下游已按 state 路径读）
             save_json(legacy_path, {"summaries": digests})
         _record_round_artifact(state, round_num, round_path)
+        # v7.3.83: 周配额计数入 state（持久化随 save_pipeline_state）
+        quota["digested"] = int(quota.get("digested") or 0) + len(digests)
         return {"success": True, "digested": len(digests),
-                "remaining_sources": remaining, "round": round_num}
+                "remaining_sources": remaining, "round": round_num,
+                "quota_digested": quota["digested"],
+                "quota_left": max(0, DEEP_DIGEST_WEEKLY_QUOTA - quota["digested"])}
     return {
         "success": False,
         "error": f"LLM 故障：{failed_llm} 篇新料全部深读失败（未标记已处理，等待重试）",

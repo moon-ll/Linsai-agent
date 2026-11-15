@@ -172,6 +172,24 @@ def collect_human_queue(
                     }
                 )
 
+        elif status == "optimizing" and ps.get("scheduler_frozen") and "转人工" in str(ps.get("scheduler_frozen_reason") or ""):
+            # v7.3.83: 平台 park 转人工——高位平台且手册门未过线自动冻结的
+            # 课题（completion._park_if_gate_blocked 置位），等人裁决采纳/
+            # 解冻。与 executor 写冲突冻结（reason 无"转人工"）区分，
+            # 后者走链路自愈不进队列。
+            frozen_reason = str(ps.get("scheduler_frozen_reason") or "")
+            items.append(
+                {
+                    "type": "parked",
+                    "proposal_id": pid,
+                    "title": ps.get("title", pid),
+                    "waiting_hours": _hours_since(ps.get("updated_at"), now),
+                    "suggested_action": "打开审核会话采纳归档，或手册过线后解冻继续轮转",
+                    "reason": frozen_reason[:120],
+                    "last_score": ps.get("last_score", 0),
+                }
+            )
+
         elif status == "optimizing" and ps.get("panel_review_requested"):
             # v6.10.14 第六类：平台期课题转评审团——0.70-0.85 主平台带
             # 连续 4 轮无边际提升，自动循环止损暂停，等评审团深度修改

@@ -238,6 +238,18 @@ class CompletionMixin:
         CONVERGENCE_SCORE = 0.85
         CONVERGENCE_ROUNDS = 3
         CONVERGENCE_DELTA = 0.02
+
+        # v7.3.83: 平台 park（用户裁决 2026-11-15 token 治理④）——平台/
+        # 收敛此前只挂 quality_warning，轮转照跑（bsv 实证 15 轮 0.80 原地，
+        # 高轮次零收益空转）。高位平台且方法手册门未过线（晋级无路）时
+        # 自动冻结轮转转人工；手册已过线不冻（正常晋级路径仍通）。
+        def _park_if_gate_blocked() -> None:
+            if section_passes.get("method_manual"):
+                return
+            prop_state["scheduler_frozen"] = True
+            prop_state["scheduler_frozen_reason"] = (
+                "平台转人工：高位平台且方法手册门未过线，轮转暂停——"
+                "人工裁决（审核会话采纳 / 手册过线后解冻）")
         if len(score_history) >= CONVERGENCE_ROUNDS + 1:
             recent = score_history[-(CONVERGENCE_ROUNDS + 1):]
             # v6.9.62: 残缺维度轮（dims_partial，criter 维度解析不完整产生的
@@ -269,6 +281,7 @@ class CompletionMixin:
                                 f"{CONVERGENCE_DELTA:.0%}（当前{last_score:.2f}），"
                                 f"贴近天花板的高位平台，建议人工评估是否晋级验收"
                             )
+                            _park_if_gate_blocked()
                             self._set_proposal_state(proposal_id, prop_state)
                         except Exception:
                             pass  # 状态写入失败不阻断后续判定
@@ -293,6 +306,7 @@ class CompletionMixin:
                                 f"（当前{last_score:.2f}），贴近程序化天花板（AI检测/锚点绑定），"
                                 f"自动提升空间有限，建议人工评估是否晋级验收"
                             )
+                            _park_if_gate_blocked()
                             # v6.9.59 修复：_get_proposal_state 每次从磁盘新读
                             # （无缓存），not-done 返回路径若不显式落盘，警告只
                             # 改了内存副本即丢失——单测 mock 返回同一 dict 引用

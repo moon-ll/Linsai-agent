@@ -181,6 +181,10 @@ TASK_PROVIDER_PREFS: Dict[str, Tuple[str, ...]] = {
     # v6.9.73: minimax 优先——glm 对蒸馏长 prompt 实测 104s 且返回失败
     # （08-28 18:18 实证），minimax 1.8s 稳定；glm 降为备选
     "kb_distill": ("minimax", "glm"),
+    # v7.3.83: 低价值源轻量蒸馏（简报 tier 2 / 剪藏笔记 tier 3）——降档
+    # 口径与 kb_distill 一致（kb_distill._is_lite_source 判定），仅输出
+    # 预算减半（见 TASK_MAX_TOKENS）。链序随 kb_distill。
+    "kb_distill_lite": ("minimax", "glm"),
 }
 
 # v6.9.75: 任务级输出预算——推理模型（reasoning tokens 计入 completion
@@ -191,6 +195,7 @@ TASK_PROVIDER_PREFS: Dict[str, Tuple[str, ...]] = {
 # 尾部截断的两种表现），v6.9.75 只修了 kb_distill_deep 漏了本标签。
 TASK_MAX_TOKENS = {
     "kb_distill_deep": 16384,
+    "kb_distill_lite": 2048,
     "weekend_input": 16384,
     "weekend_output": 16384,
 }
@@ -229,6 +234,16 @@ THINK_ONLY_PRONE_MIN_CHARS = 40000
 # 思考留出正文空间；上限 32768 防预算失控。
 THINK_ONLY_RETRY_MAX_TOKENS = 16384
 THINK_ONLY_RETRY_MAX_CAP = 32768
+
+# v7.3.83: 机械任务请求级关思考（用户裁决 2026-11-15 token 治理①）。
+# GLM 系（bigmodel）支持请求级 thinking 参数；kb_distill（五要素蒸馏）与
+# weekend_input（深读摘要/知识卡）为结构化抽取/格式化任务，关思考后思考
+# token 直接不产生（输出预算全给正文），同时根除这两类任务上的 think-only
+# 空烧（本周账本：think-only 57 次烧 622k tokens 零产出）。判断类任务
+# （governance 评分 / panel 评审 / hermes 优化轮）不动。端点不认该参数时
+# 以 HTTP 400 拒绝，_call_api 剥离后重发一次（宁可少省不可断链）。
+THINKING_DISABLE_PROVIDERS = ("glm", "glm-fallback")
+TASKS_DISABLE_THINKING = ("kb_distill", "kb_distill_lite", "weekend_input")
 
 
 def _record_llm_call(
@@ -431,7 +446,7 @@ class LLMProvider:
         return f"LLMProvider({self.name}/{self.type})"
 
     def call(self, system_prompt: str, messages: List[Dict[str, str]], timeout: int = 60,
-             max_tokens: Optional[int] = None):
+             max_tokens: Optional[int] = None, prefer: Optional[str] = None):
         """调用 LLM 获取回复。
 
         返回: (response_text, usage_dict)
@@ -463,7 +478,8 @@ class LLMProvider:
             # v6.9.79: 传递 max_tokens——旧版 call() 收下该参数却不传，
             # _call_api 内引用未定义名，API 类型 provider（minimax 等）
             # 每次调用必抛 NameError，只能靠 CLI 降级链兜底
-            raw, usage = self._call_api(system_prompt, messages, timeout, max_tokens)
+            raw, usage = self._call_api(system_prompt, messages, timeout, max_tokens,
+                                        prefer=prefer)
         else:
             raise ValueError(f"Unknown provider type: {self.type}")
         # v7.2.54: 剥离 think 标签后为空 → 显式失败（可降级）。
@@ -547,12 +563,16 @@ class LLMProvider:
     # ---- API 调用 ----
 
     def _call_api(self, system_prompt: str, messages: List[Dict[str, str]], timeout: int,
-                  max_tokens: Optional[int] = None) -> str:
+                  max_tokens: Optional[int] = None, prefer: Optional[str] = None,
+                  _strip_no_think: bool = False) -> str:
         """调用 OpenAI 兼容 API。
 
         v6.9.79: 签名补 max_tokens 参数——原实现 L398 引用该名但签名
         未声明（call() 也未传递），API 类型 provider 必抛
         NameError("name 'max_tokens' is not defined")。
+        v7.3.83: 签名补 prefer——机械任务（TASKS_DISABLE_THINKING）对
+        GLM 系注入请求级 thinking:disabled；_strip_no_think 供 400 回退
+        时剥离参数重发（内部用，不进对外签名语义）。
         """
         base_url = self.config.get("base_url", "").rstrip("/")
         api_key = self.config.get("api_key", "")
@@ -569,6 +589,15 @@ class LLMProvider:
             "temperature": 0.7,
             "max_tokens": max_tokens or 4096,
         }
+
+        # v7.3.83: 机械任务关思考——GLM 系请求级 thinking 参数。
+        no_think = (
+            not _strip_no_think
+            and prefer in TASKS_DISABLE_THINKING
+            and self.name in THINKING_DISABLE_PROVIDERS
+        )
+        if no_think:
+            payload["thinking"] = {"type": "disabled"}
 
 
         headers = {
@@ -612,6 +641,14 @@ class LLMProvider:
                 return text, usage
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8")
+            # v7.3.83: thinking 参数不被端点/模型接受（HTTP 400 拒绝整个
+            # 请求）→ 剥离该参数重发一次，宁可少省不可断链（仅回退一次，
+            # _strip_no_think 防递归）。
+            if no_think and e.code == 400:
+                if _log:
+                    _log.warning(f"[{self.name}] thinking 参数被拒 (400)，剥离后重发")
+                return self._call_api(system_prompt, messages, timeout, max_tokens,
+                                      prefer=prefer, _strip_no_think=True)
             # v7.3.66: 429 专用异常——路由层据此跳过同 provider 重试
             if e.code == 429:
                 raise RateLimitError(f"API HTTP {e.code}: {body}", code=e.code)
@@ -729,6 +766,7 @@ class LLMRouter:
                         result, usage = provider.call(
                             system_prompt, messages, timeout,
                             max_tokens=TASK_MAX_TOKENS.get(prefer or ""),
+                            prefer=prefer,
                         )
                         provider.failure_count = 0
                         self._last_used = provider.name
@@ -830,9 +868,10 @@ class LLMRouter:
                     # "疑似截断"，输出 800-1600 字符即断）。
                     # v7.3.81: max_tokens 改经 effective_max_tokens——
                     # think-only 升预算重试时就地抬高。
+                    # v7.3.83: 透传 prefer——机械任务对 GLM 系关思考。
                     result, usage = provider.call(
                         system_prompt, messages, timeout,
-                        max_tokens=effective_max_tokens)
+                        max_tokens=effective_max_tokens, prefer=prefer)
                     provider.failure_count = 0
                     self._last_used = provider.name
                     if _log:

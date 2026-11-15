@@ -353,6 +353,19 @@ def _deep_wiki_rel(raw_path: Path) -> str:
     return f"wiki/papers/{safe_name}.md"
 
 
+def _is_lite_source(raw_path: Path) -> bool:
+    """v7.3.83: 低价值源判定（用户裁决 2026-11-15 token 治理③）。
+
+    简报（weekend collect 的 tier 2）与网页剪藏/手写笔记（tier 3）不做
+    五要素精读、输出预算减半（prefer=kb_distill_lite → max_tokens 2048）。
+    判定规则：路径含 notes/webclips 段，或文件名带 research_briefing_ /
+    daily_memory_ 前缀（简报双命名，与同步口径一致）。
+    """
+    if any(seg in ("notes", "webclips") for seg in raw_path.parts):
+        return True
+    return raw_path.name.startswith(("research_briefing_", "daily_memory_"))
+
+
 def distill_one(raw_path: Path, dry_run: bool = False) -> Dict[str, Any]:
     """蒸馏单篇 raw → wiki。
 
@@ -375,6 +388,11 @@ def distill_one(raw_path: Path, dry_run: bool = False) -> Dict[str, Any]:
                 fulltext = None
 
     digest_level = "fulltext" if fulltext else "abstract"
+    # v7.3.83: 低价值源强制摘要级（简报/剪藏/笔记不做五要素精读）
+    lite = _is_lite_source(raw_path)
+    if lite and digest_level == "fulltext":
+        fulltext = None
+        digest_level = "abstract"
     if fulltext:
         prompt = _build_deep_distill_prompt(raw_text_full, fulltext)
         wiki_rel = _deep_wiki_rel(raw_path)
@@ -398,24 +416,28 @@ def distill_one(raw_path: Path, dry_run: bool = False) -> Dict[str, Any]:
 
     if dry_run:
         return {"success": True, "raw": raw_rel, "wiki": wiki_rel,
-                "skipped": True, "digest_level": digest_level}
+                "skipped": True, "digest_level": digest_level,
+                **({"lite": True} if lite else {})}
+
+    # v7.3.83: 低价值源走 kb_distill_lite（max_tokens 2048，其余口径同
+    # kb_distill）；fulltext 走 kb_distill_deep（16384）。
+    prefer_tag = ("kb_distill_deep" if digest_level == "fulltext"
+                  else "kb_distill_lite" if lite else "kb_distill")
 
     from llm_gateway import llm_complete
     # v6.9.15: prefer="kb_distill" → GLM 主模型直连（默认 MiniMax 主链
     # 429 限额期单篇重试+降级最长 369s，350 篇积压不可行）。
     # v6.9.74: glm 对蒸馏长 prompt 104s 失败，改 minimax 优先。
     ok, text, meta = llm_complete(
-        system, prompt, timeout=timeout,
-        prefer="kb_distill_deep" if digest_level == "fulltext" else "kb_distill",
+        system, prompt, timeout=timeout, prefer=prefer_tag,
     )
     # v6.9.75: 空输出重试一次——minimax 推理模型偶发 reasoning tokens
     # 吃满 completion 配额导致正文为空（实测 3/5 概率对长 prompt 触发），
     # 重试一次通常即正常。
     if (not ok or not text or not text.strip()):
         ok, text, meta = llm_complete(
-        system, prompt, timeout=timeout,
-        prefer="kb_distill_deep" if digest_level == "fulltext" else "kb_distill",
-    )
+            system, prompt, timeout=timeout, prefer=prefer_tag,
+        )
     if not ok or not text or not text.strip():
         return {"success": False, "raw": raw_rel,
                 "error": f"LLM 失败: {str(meta.get('error', ''))[:60]}"}
@@ -445,7 +467,7 @@ def distill_one(raw_path: Path, dry_run: bool = False) -> Dict[str, Any]:
         if _log:
             _log.warning("[kb_distill] 方法卡清单追加失败 %s: %s", wiki_stem, exc)
     return {"success": True, "raw": raw_rel, "wiki": wiki_rel,
-            "digest_level": digest_level}
+            "digest_level": digest_level, **({"lite": True} if lite else {})}
 
 
 def auto_batch_size(pending_count: int) -> int:

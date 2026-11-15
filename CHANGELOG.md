@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.83 - 2026-11-15 token 治理四件套：GLM 机械任务关思考 + deep_digest 周配额 + 低价值源蒸馏降档 + 平台课题 park
+
+> 背景：用户裁决 2026-11-15「找 token 大头并优化」。一周账本诊断（4.84M）：think-only 空烧 622k（13%，零产出）、weekend_input 深读 1.39M（周末 3 天 ~130 篇无上限）、kb_distill 820k（日均 23-30 篇 × 3.4k out）、hermes 优化轮 557k（账面低估，agent loop 内部调用不逐条入账）。四项对策经用户多选确认全部落地。
+
+- **① GLM 机械任务请求级关思考**（`llm_router.py`）：新常量 `THINKING_DISABLE_PROVIDERS`（glm/glm-fallback）与 `TASKS_DISABLE_THINKING`（kb_distill/kb_distill_lite/weekend_input）；`call`/`_call_api` 签名补 `prefer` 透传（模式 A/B 两个调用点同步），机械任务对 GLM 系注入 `thinking: {"type": "disabled"}`——思考 token 直接不产生（输出预算全给正文），同时根除该两类任务的 think-only；端点不认参数时 HTTP 400 剥离重发一次（`_strip_no_think` 防递归，宁可少省不可断链）。判断类任务（governance/panel/hermes）不动。测试 `test_llm_router_no_think` 8 断言（注入/不注入/非 GLM 不注入/400 回退/透传链路）。
+- **② deep_digest 周配额 50 篇**（`weekend_pipeline/input_jobs.py`）：新常量 `DEEP_DIGEST_WEEKLY_QUOTA=50` + `_iso_week_key`/`_digest_quota_state`（state 键 `deep_digest_quota`，随 `save_pipeline_state` 落盘）。三闸：配额尽时空产物落盘（v6.9.7 不变式，阶段可完成）+ 来源保持未处理滚动下周（processed_sources 保留 28 天）；尾轮 batch 截到配额余额不 overshoot；成功篇数入计数器并回显 `quota_digested/quota_left`。dry-run 零落盘语义不变。
+- **③ 低价值源蒸馏降档**（`kb_distill.py` + `llm_router.py`）：`_is_lite_source`（路径含 notes/webclips 段或文件名带 research_briefing_/daily_memory_ 前缀，简报双命名与同步口径一致）→ 强制摘要级（不做五要素精读）+ 新 prefer 标签 `kb_distill_lite`（TASK_MAX_TOKENS 2048，其余口径同 kb_distill；TASK_PROVIDER_PREFS 链序同 kb_distill；关思考随 ①）。返回 dict 带 `lite: true` 可观测。注：当前队列 tier 2/3 存量近零（简报已蒸馏完），节省随周末 collect 简报流入逐步兑现。
+- **④ 平台课题 park**（`proposal_lifecycle/completion.py` + `human_queue.py` + `web/js/console.js`）：`_park_if_gate_blocked` 收敛/次优平台两分支共用——高位平台且 `section_passes.method_manual` 未过线（键缺失=未过线，与既有门检查语义一致）→ `scheduler_frozen=True` + reason 标注"转人工"（micro_scheduler `_sync_queue` 既有冻结过滤即生效，手册过线不冻、正常晋级路径仍通）；human_queue 新增 `parked` 类型队列项（与 executor 写冲突冻结按 reason 区分，后者走链路自愈不进队列）；前端 QUEUE_TYPE_LABELS 补"平台冻结"。测试 `test_park_manual_gate` 9 断言（冻结/不冻/收敛冻结/队列产出/写冲突隔离）。
+- **预期收益**（账本口径/周）：① 300-600k（think-only 残留 ~100k + GLM 输出思考份额）＋ ② 300-400k（深读 130→50 篇/周）＋ ③ 随简报流入兑现 ＋ ④ hermes 真实消耗 15-30%（含账面盲区部分）。合计对账本口径约 15-25%。
+- **回归**：全量 `--module` **3885/3885 通过**（含新增 test_llm_router_no_think 8 断言 / test_park_manual_gate 9 断言）；kimi 停用（v7.3.82）后候选链 minimax→minimax-fallback→glm→glm-fallback→claude，minimax 配额预计 11-16 恢复。
+
 ## v7.3.82 - 2026-11-15 kimi 全链停用开关（用户裁决：不再消耗 Kimi 套餐 token）+ 一周 token 大户诊断
 
 > 背景：用户裁决 2026-11-15「把 kimi 去掉，不要再走 kimi 的 token」。账本近 7 天 kimi CLI 185 次调用 0.39M tokens、51 次失败，且 kimi CLI priority=1 全局排最前——每次默认链调用都先试 kimi（失败/超时再降级），墙钟与 token 双浪费。panel 链 v7.3.80 已摘 kimi（`TASK_PROVIDER_EXCLUDE`），本次补全局兜底。
