@@ -1,5 +1,16 @@
 # 变更记录
 
+## v7.3.82 - 2026-11-15 kimi 全链停用开关（用户裁决：不再消耗 Kimi 套餐 token）+ 一周 token 大户诊断
+
+> 背景：用户裁决 2026-11-15「把 kimi 去掉，不要再走 kimi 的 token」。账本近 7 天 kimi CLI 185 次调用 0.39M tokens、51 次失败，且 kimi CLI priority=1 全局排最前——每次默认链调用都先试 kimi（失败/超时再降级），墙钟与 token 双浪费。panel 链 v7.3.80 已摘 kimi（`TASK_PROVIDER_EXCLUDE`），本次补全局兜底。
+
+- **provider 级停用开关**（`llm_router.py` `_build_config` 第 7 步）：`.env` 设 `LLM_DISABLED_PROVIDERS`（逗号分隔 provider 名）后，命中 provider 统一不进候选链——一处过滤覆盖两个注入点：kimi CLI 检测（`_detect_cli_providers`）与 kimi-coding API 注入（兜底读 `~/.hermes/.env` 的 `KIMI_API_KEY`）；任务级偏好（`TASK_PROVIDER_PREFS`）无候选可提升自然失效。恢复：删除 `.env` 该行即可（配置驱动，零代码回滚）。
+- **`.env` 落地** `LLM_DISABLED_PROVIDERS=kimi,kimi-coding`（本地文件不入 git）。当前候选链：`minimax → minimax-fallback → glm → glm-fallback → claude`。
+- **hermes 侧确认（只读）**：`~/.hermes/.env` 无 kimi key，hermes agent loop 不经 kimi，无需改动。
+- **验证**：注入 `KIMI_API_KEY` 反证 kimi-coding 注入被过滤（候选链不变）；router 相关测试 53/53 通过（chain_order 12 / 429_no_retry 10 / max_tokens 4 / nul_sanitize 7 / think_only 20）。
+- **一周 token 大户诊断**（账本 `memory/usage/`，11-13~15 调整后窗口 2.08M tokens）：① weekend_input 1.39M（67%）——deep_digest 3 天 ~14 轮 × 10 篇全文深读，最大户；② kb_distill 0.39M——成功 82 次 out 281k，失败 93 次中 82 次为 429 空转（minimax 配额尽，每轮先撞再降级）；③ hermes 课题优化轮为工作日主力（本周 204 次 16.3h）；④ panel 收敛至 5 次（v7.3.80 后）。429 失败在计费前被拒（账本 0 token），token 浪费占窗口仅 6%，真实成本在墙钟（超时 149 次/周 + 降级链逐个试错时延）。minimax 配额预计 11-16 恢复，恢复后 429 空转自然消失。
+- **存量观察（不在本次处理）**：bsv 课题本周 15 轮卡 0.80 原地、vortex-oam 0.81→0.58，高位平台/回落课题的轮次收益待人工验收时一并处置（等人队列 2 项：vortex-oam 验收、tdse-tddft 立项确认）。
+
 ## v7.3.81 - 2026-11-12 token 浪费对策第二批：think-only 就地升预算重试 + literature_service 超时按 p99 锚定
 
 > 背景：v7.3.80 token 分析的剩余两项对策（② think-only 就地重试、③ researcher 超时阈值匹配）。落地前账本回溯获得关键修正证据：全库 214 次 llm_router think-only 失败的 completion_tokens **全部恰为 4096**——机制是推理模型思考 token 计入 max_tokens 预算、默认 4096 被思考打满致正文为空，属**预算型**而非 prompt 过长型，故「截短 prompt 重试」不对证，正确杠杆是**升预算**。

@@ -11,6 +11,10 @@
     3. memory/llm-config.json
     4. 自动检测本地 CLI
 
+provider 停用（v7.3.82）: .env 设 LLM_DISABLED_PROVIDERS（逗号分隔
+    provider 名，如 "kimi,kimi-coding"），命中的 provider 统一不进候选链
+    （CLI 检测与 HTTP API 注入一并过滤）。恢复即删该行。
+
 用法:
     from llm_router import router
     response = router.call_llm(system_prompt, messages)
@@ -384,6 +388,26 @@ def _build_config() -> Dict[str, Any]:
     for p in cli_detected:
         if p["name"] not in existing_names:
             config["providers"].append(p)
+
+    # 7. v7.3.82: provider 级停用开关（用户裁决 2026-11-15：kimi 摘出全链，
+    #    不再消耗 Kimi 套餐 token）。LLM_DISABLED_PROVIDERS 逗号分隔 provider
+    #    名，命中的统一不进候选链——kimi CLI（priority=1 全局排最前）与
+    #    kimi-coding API 注入（兜底读 ~/.hermes/.env）都在本处一并过滤；
+    #    任务级偏好（TASK_PROVIDER_PREFS）无候选可提升自然失效。
+    #    恢复：删除 .env 中该行即可。
+    disabled_names = {
+        n.strip()
+        for n in (env_vars.get("LLM_DISABLED_PROVIDERS") or "").split(",")
+        if n.strip()
+    }
+    if disabled_names:
+        dropped = [p.get("name") for p in config["providers"]
+                   if p.get("name") in disabled_names]
+        if dropped and _log:
+            _log.info("[llm_router] 停用 provider: %s", ",".join(dropped))
+        config["providers"] = [
+            p for p in config["providers"] if p.get("name") not in disabled_names
+        ]
 
     return config
 
