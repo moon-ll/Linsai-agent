@@ -1,5 +1,17 @@
 # 变更记录
 
+## v7.3.85 - 2026-11-15 人名页噪音事件治理：83 张空壳人名页隔离 + 5840 条假边剥离 + 生产端三处止血
+
+> 背景：2026-11-15 晚巡检（用户「你看看你有什么可以做的」）发现进行中的知识库质量事件，全部尚在未提交区：① 周末输出端（knowledge_output / weekend_pipeline.output_jobs）从归档课题/简报萃取 people 实体时无人名噪音过滤，11-14/15 产出 83 张人名页经查 83/83 为噪音（裸姓氏 Ding/Han/Liu、组指代「Ghimire 等人」「Kivshar（研究组）」、affiliation 填「未在文中提及」的空壳）；② kb_linker 标题提及匹配把 people 页标题当概念词表且纯拉丁标题走大小写不敏感子串匹配（"Han" 命中 "Hamilton"），全库泵出约 2000 条假 related 边（Ding×705 / Liu×238 / Lee×110 / Yang×104），波及 2862 页；③ briefing stub 重复家族 固体HHG / 固体 HHG（标题空格变体）并存。同型前科：v7.2.75（162 页正文提及造出 1478 条假边）、v7.2.16（人名启发式剔除）。
+
+- **生产端止血三处**：
+  - `kb_linker._load_all_titles`：people 页与 `merged_into` 重定向 stub 不入标题词表（后者与图谱重建 v6.10.52「跳过 stub」口径一致，避免向已合并页补边——修复过程中实测 stub 标题残留在词表会建议 748 条指向 redirect 的边）；
+  - `kb_linker.extract_title_mentions`：纯拉丁标题改「子串预筛 + 词边界正则确认」两段式（缓存编译），"Handel/Hamilton 内的 Han" 不再误伤，中文邻接（"TDSE求解器"）不受影响；
+  - `knowledge_output._is_noise_person` / `weekend_pipeline.output_jobs._is_noise_person`（同型双份）：人名噪音过滤——裸姓氏（纯拉丁单 token）/组指代（X 等人/X 等/X 研究组/X（来源仅以…出现）/含 (?)）/占位正文（未在文中提及类）不建页；**不设正文长度门槛**（合法短单位如「清华大学」不误杀，由 v6.9.79 守卫测试夹具「有效学者/a」回归验证——首版 len<8 条款曾误杀该夹具，12/18 红转绿）。
+- **存量治理**：新脚本 `kb_people_noise_purge.py`（--dry-run 默认/--apply/--self-check，幂等）——① 全 wiki 剥离 people 假边（frontmatter related 移除 5840 条 + 规范化改名 716 条 + 正文自由链接改写 6564 处，防 `_inject_wikilinks` 把正文链接合并回 related 的回填通道）；② 83 张人名页隔离至 `knowledge/trash/people-noise-20261115/`（附 manifest.json 可恢复，未直接删除）；③ 固体 HHG → 固体HHG 归并（变体转 merged_into stub、related 并入主页、aliases.json 注册变体）；④ cmd_reindex + cmd_rebuild_graph 全量重建（两遍式端点校验悬空丢弃 9053 条，图谱 3622 节点/23954 边）。已知坑复用：save_wiki_page 前须 import knowledge_base 完成 _ensure_dirs 注入（kb_merger.py 同款注释）。
+- **遗留登记**：303 张未跟踪概念页中混有公式片段/句子碎片命名噪音页（深读摘要产物，v7.2.16 `_is_noise_concept` 同类），需逐页质量判定，本轮不动、留待概念修订清单批次处理。
+- **验证**：kb_linker 词表/词边界行为断言 5 组全过；人名过滤器 9 用例全过（两份实现一致）；治理脚本幂等复查零副作用；全量 `--module` 回归 3885/3885；残留 grep [[Ding]]/[[Han]]/[[Liu]] 清零。
+
 ## v7.3.84 - 2026-11-15 kb_distill 翻链 glm-first（用户裁决：MiniMax 额度掉得快，蒸馏挪出 M3）
 
 > 背景：近三周账本 MiniMax 系消耗 4.7M——hermes 优化轮 2.18M（46%，park 已止血）+ 直调 1.23M（26%，全天散布 worker 辅助，不可一刀切）+ kb_distill 0.92M（20%，**链路可动**）。经用户确认蒸馏翻链。

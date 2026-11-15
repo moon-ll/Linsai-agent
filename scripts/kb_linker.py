@@ -32,13 +32,23 @@ _WIKILINK_RE = re.compile(r"\[\[([^\]\|]+)(?:\|[^\]]+)?\]\]")
 
 
 def _load_all_titles() -> Dict[str, str]:
-    """加载所有 wiki 页面标题 → 路径的映射。"""
+    """加载所有 wiki 页面标题 → 路径的映射。
+
+    v7.3.85: people 页（人名）不入词表——姓氏标题在正文子串匹配下全库
+    命中（"Han" 命中 "Hamilton"、"Ding" 命中任意引文），11-14/15 一轮
+    产出约 2000 条假边（Ding×705 / Liu×238 / Lee×110 / Yang×104），
+    本过滤为止血修复；人名归属类链接不应由标题提及匹配自动生成。
+    merged_into 重定向 stub 同样不入词表（与图谱重建 v6.10.52「跳过
+    stub」口径一致，避免向已合并页补边）。
+    """
     import sys
     sys.path.insert(0, str(SCRIPTS_DIR))
     from knowledge_base import list_wiki_pages
 
     titles = {}
     for p in list_wiki_pages():
+        if p.get("type") == "people" or p.get("merged_into"):
+            continue
         title = p.get("title", "")
         if title:
             titles[title] = p.get("path", "")
@@ -55,17 +65,37 @@ def extract_wikilinks(body: str) -> Set[str]:
     return links
 
 
+_ASCII_TITLE_RE = re.compile(r"^[A-Za-z0-9 .\-']+$")
+_ascii_re_cache: Dict[str, "re.Pattern[str]"] = {}
+
+
+def _ascii_boundary_re(title: str) -> "re.Pattern[str]":
+    """纯拉丁标题的词边界正则（缓存），避免子串假阳性命中。"""
+    pat = _ascii_re_cache.get(title)
+    if pat is None:
+        pat = re.compile(r"(?<![A-Za-z])" + re.escape(title) + r"(?![A-Za-z])", re.IGNORECASE)
+        _ascii_re_cache[title] = pat
+    return pat
+
+
 def extract_title_mentions(body: str, all_titles: Dict[str, str], self_title: str = "") -> Set[str]:
     """从正文中提取对现有 wiki 页面标题的提及。
 
     匹配规则：标题在正文中以完整词组出现（不区分大小写）。
+    v7.3.85: 纯拉丁标题改为「子串预筛 + 词边界正则确认」两段式，
+    避免 "Han" 命中 "Hamilton"、"Liu" 命中引文内片段等假阳性。
     """
     mentions = set()
     body_lower = body.lower()
     for title in all_titles:
         if title == self_title or len(title) < 3:
             continue
-        if title.lower() in body_lower:
+        if title.lower() not in body_lower:
+            continue
+        if _ASCII_TITLE_RE.match(title):
+            if _ascii_boundary_re(title).search(body):
+                mentions.add(title)
+        else:
             mentions.add(title)
     return mentions
 

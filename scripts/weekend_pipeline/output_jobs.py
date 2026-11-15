@@ -81,6 +81,35 @@ def _item_title(item: Any, key: str = "title") -> str:
     return str(item.get(key) or "").strip()
 
 
+# v7.3.85: 人名页噪音过滤（与 knowledge_output.py 同型）——
+# 11-14/15 周末输出端产出 83 张人名页全部为噪音：裸姓氏（引文列表泵出）、
+# 「Ghimire 等人」「Kivshar（研究组）」等组指代、affiliation 填「未在文中提及」
+# 的空壳。只挡已观测垃圾形态（裸姓氏/组指代/占位正文），不设正文长度门槛
+# （合法短单位如「清华大学」不误杀，v6.9.79 守卫测试夹具回归验证）。
+_PERSON_NOISE_BODY_RE = re.compile(
+    r"未在文中提及|未提及|未明确|无法确认|不确定|未知|无\s*$|没有\s*$|unknown|not\s*mentioned|^\s*n/?a\s*$",
+    re.IGNORECASE,
+)
+
+
+def _is_noise_person(name: str, body: str) -> bool:
+    """判定 LLM 萃取的 people 条目是否为噪音（裸姓氏/组指代/空壳）。"""
+    n = (name or "").strip()
+    if not n:
+        return True
+    # 1) 裸姓氏：纯拉丁单 token（无空格无分隔点）——引文列表泵出的姓氏，无法消歧
+    if re.fullmatch(r"[A-Za-z][A-Za-z\-]*", n):
+        return True
+    # 2) 组指代/元噪音：X 等人 / X 等 / X 研究组 / X（来源仅以…出现）/ 含 (?)
+    if re.search(r"等人|等\s*$|研究组|（[^）]*出现|\(\?\)", n):
+        return True
+    # 3) 空壳 body：空或「未在文中提及」类占位
+    b = (body or "").strip()
+    if not b or _PERSON_NOISE_BODY_RE.search(b):
+        return True
+    return False
+
+
 def _extract_frontmatter(text: str) -> tuple:
     m = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", text, re.DOTALL)
     if not m:
@@ -287,7 +316,12 @@ def _extract_archived_proposal(proposal_id: str, dry_run: bool = False) -> Dict[
         if not name:
             skipped_invalid += 1
             continue
-        results["people"].append(_write_wiki_page("person", name, p.get("affiliation", ""), [source_meta], RELIABILITY_RELIABLE))
+        # v7.3.85: 人名噪音过滤（裸姓氏/组指代/空壳不建页）
+        affiliation = p.get("affiliation", "")
+        if _is_noise_person(name, affiliation):
+            skipped_invalid += 1
+            continue
+        results["people"].append(_write_wiki_page("person", name, affiliation, [source_meta], RELIABILITY_RELIABLE))
     for p in extracted.get("papers", []):
         title = _item_title(p)
         if not title:
@@ -447,7 +481,12 @@ def _extract_daily_knowledge(dry_run: bool = False) -> Dict[str, Any]:
             skipped_invalid += 1
             continue
         src = _source_meta_from_path(p.get("source_path", ""))
-        results["people"].append(_write_wiki_page("person", name, p.get("affiliation", ""), [src], RELIABILITY_RELIABLE))
+        # v7.3.85: 人名噪音过滤（裸姓氏/组指代/空壳不建页）
+        affiliation = p.get("affiliation", "")
+        if _is_noise_person(name, affiliation):
+            skipped_invalid += 1
+            continue
+        results["people"].append(_write_wiki_page("person", name, affiliation, [src], RELIABILITY_RELIABLE))
     for p in extracted.get("papers", []):
         title = _item_title(p)
         if not title:
