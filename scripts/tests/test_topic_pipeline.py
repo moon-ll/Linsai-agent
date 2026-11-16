@@ -361,3 +361,35 @@ class TestDaily(TopicPipelineBase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDailyKickoffGapPickup(TopicPipelineBase):
+    """v8.0.0 补：kickoff 缺口课题纳入每日续研队列（迁移课题自动补齐路径）。"""
+
+    def test_kickoff_gap_topic_picked_when_no_questions(self):
+        tid_res = self._register()
+        tid = tid_res["topic_id"]
+        runner = self._mock_runner(tid)
+        deep_research.deep_dive(tid, runner=runner)
+        assemble.assemble_report(tid)
+        # 人为制造缺口：删掉 method pack → check 记录缺口
+        pack = Path(tstate.topic_dir(tid)) / "03_scheme" / "kb-methods-pack.md"
+        pack.unlink()
+        acceptance.check_topic(tid)
+        data = tstate.load_state()
+        self.assertTrue(data["topics"][tid].get("check_gaps"))
+        self.assertEqual(data["topics"][tid]["stage"], "kickoff")
+        # 队列应取到该 kickoff 缺口课题（questions 为空）
+        q = daily.queue_head(2)
+        self.assertEqual([x["topic_id"] for x in q], [tid])
+
+    def test_kickoff_without_gap_not_picked(self):
+        # 无缺口的 kickoff（材料齐全但不晋级——例如 G2 差一条且 related 缺失被人工补上）
+        tid_res = self._register()
+        tid = tid_res["topic_id"]
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.set_stage(d, tid, "kickoff", "测试")
+            tstate.upsert_topic(d, tid, {"deep_dive_gaps": [], "check_gaps": []})
+            tstate.save_state(d)
+        self.assertEqual(daily.queue_head(3), [])

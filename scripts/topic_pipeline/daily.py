@@ -29,9 +29,20 @@ def queue_head(limit: int) -> List[Dict[str, Any]]:
     """问题候选队列（questions 阶段，先到先研，needs_human 跳过）。"""
     data = state.load_state()
     out: List[Dict[str, Any]] = []
+    # 1) questions 队列（先到先研）
     for tid in state.list_by_stage(data, "questions"):
         rec = state.get_topic(data, tid) or {}
         if rec.get("needs_human"):
+            continue
+        out.append({"topic_id": tid, "title": rec.get("title", ""), "created_at": rec.get("created_at", "")})
+        if len(out) >= limit:
+            return out
+    # 2) kickoff 缺口续研（含 v7 迁移课题——check 记录的缺口由深研补齐流程消化）
+    for tid in state.list_by_stage(data, "kickoff"):
+        rec = state.get_topic(data, tid) or {}
+        if rec.get("needs_human"):
+            continue
+        if not (rec.get("deep_dive_gaps") or rec.get("check_gaps") or []):
             continue
         out.append({"topic_id": tid, "title": rec.get("title", ""), "created_at": rec.get("created_at", "")})
         if len(out) >= limit:
