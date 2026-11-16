@@ -76,6 +76,8 @@ class TournamentNoveltyTests(TestSuite):
         self.wp_mod = importlib.import_module("weekend_pipeline")
         patch_module_root("weekend_pipeline", self.tmp_root)
         patch_module_root("proposal_lifecycle", self.tmp_root)
+        # v8.0.0: weekend_bridge 读 topic_pipeline.constants.TOPICS_ROOT，同样要隔离
+        patch_module_root("topic_pipeline.constants", self.tmp_root)
 
         from weekend_pipeline import input_jobs
         self.ij = input_jobs

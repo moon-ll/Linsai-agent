@@ -209,8 +209,10 @@ class CronSetupIdempotentTests(TestSuite):
             self.assert_true(True,
                              f"观察到 lc-hourly-monitor 重复 {hourly} 个（修复运行后会归 1）")
         else:
-            self.assert_eq(hourly, 1,
-                           "lc-hourly-monitor 应仅有 1 个实例（修复后）")
+            # v8.0.0：lc-hourly-monitor 随优化环下线（由 lc-workbench-monitor 取代），
+            # 0 或 1 个实例均合法；本测试守的不变量是"不得重复注册"
+            self.assert_true(hourly <= 1,
+                             f"lc-hourly-monitor 实例数 {hourly} 超过 1（重复注册回归）")
 
     def _test_cron_list_profile_exposes_created_at(self):
         """cron_list_profile 必须透传 created_at，供 cleanup_cron_duplicates 排序保留最新。

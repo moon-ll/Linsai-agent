@@ -815,10 +815,20 @@ def _load_all_stage_proposals() -> List[Dict[str, Any]]:
     v6.9.12: 取代旧 direction_select 只读 KB 静态页（3000 字截断、
     status 靠中文行解析）的弱数据源。直接读 research_proposals/
     目录 + 各课题 00 号 brief，覆盖全部生命周期阶段且实时。
+    v8.0.0（2026-11-16）：改读 research_topics 新域（weekend_bridge 统一
+    两域视图），迁移完成后 legacy 域自然为空对照。
     """
-    from proposal_lifecycle import ProposalLifecycle
+    from topic_pipeline.weekend_bridge import all_topics_and_legacy
 
     proposals: List[Dict[str, Any]] = []
+    try:
+        proposals = all_topics_and_legacy()
+        if proposals:
+            return proposals
+    except Exception as e:
+        if _log:
+            _log.warning(f"读取 v8 topics 清单失败，回退 legacy: {e}")
+    from proposal_lifecycle import ProposalLifecycle
     try:
         lc = ProposalLifecycle()
         for status in ("drafts", "optimizing", "pending_review", "archived"):
@@ -1540,6 +1550,17 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
     leader_map = _group_merge_routes(merge_routes, cluster_index)
 
     lc = ProposalLifecycle()
+    # v8.0.0: topics 模式下 new/merge 落地到 research_topics（legacy 仅回滚用）
+    use_topics = False
+    try:
+        from topic_pipeline.weekend_bridge import (
+            enrich_from_idea_v8,
+            register_from_idea_v8,
+            weekend_register_mode,
+        )
+        use_topics = weekend_register_mode() == "topics"
+    except Exception:
+        use_topics = False
     actions = []
     for r in routes:
         cid = r.get("cluster_id", "")
@@ -1649,9 +1670,16 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
                 # v6.10.34: new 落地前六模块补全——注册进人工立项队列的课题
                 # 带技术路线/验证方案/与参考工作的区别，dossier 新章节有内容
                 idea = _enrich_idea_six_modules(idea, enriched)
-                result = lc.register_from_idea(idea, project_type="general")
+                if use_topics:
+                    # v8.0.0: 注册为问题候选（research_topics/questions/，A2 新颖性硬门）
+                    result = register_from_idea_v8(idea)
+                else:
+                    result = lc.register_from_idea(idea, project_type="general")
         elif action == "merge" and target_id:
-            result = lc.enrich_from_idea(target_id, idea)
+            if use_topics:
+                result = enrich_from_idea_v8(target_id, idea)
+            else:
+                result = lc.enrich_from_idea(target_id, idea)
             result = dict(result) if isinstance(result, dict) else {"success": False}
             result["supplementary_written"] = _write_supplementary_sources(target_id, cluster, summary_index)
         elif action == "expansion" and target_id:
@@ -1691,6 +1719,14 @@ def _write_supplementary_sources(
     """
     from proposal_lifecycle import ProposalLifecycle
 
+    # v8.0.0: 课题在 topics 域 → 挂载到 01_background/（新旧域统一按目标所在地）
+    try:
+        from topic_pipeline import state as _tp_state
+        from topic_pipeline.weekend_bridge import write_supplementary_sources_v8
+        if _tp_state.topic_dir(proposal_id):
+            return write_supplementary_sources_v8(proposal_id, cluster, summary_index)
+    except Exception:
+        pass
     try:
         lc = ProposalLifecycle()
         prop_dir = lc._find_proposal_dir(proposal_id)

@@ -62,6 +62,8 @@ class InputClusteringTests(TestSuite):
         self.wp_mod = importlib.import_module("weekend_pipeline")
         patch_module_root("weekend_pipeline", self.tmp_root)
         patch_module_root("proposal_lifecycle", self.tmp_root)
+        # v8.0.0: weekend_bridge 读 topic_pipeline.constants.TOPICS_ROOT，同样要隔离
+        patch_module_root("topic_pipeline.constants", self.tmp_root)
 
     def teardown(self):
         if self.tmp_root and self.tmp_root.exists():

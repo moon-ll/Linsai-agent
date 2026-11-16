@@ -24,11 +24,13 @@ from . import registration, state
 from .card import append_card_event, render_card
 from .constants import PROJECT_ROOT, TOPICS_ROOT
 
-_CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "workbench.json"
+def _config_path():
+    """配置路径（动态取 PROJECT_ROOT，测试 root patch 可隔离）。"""
+    return PROJECT_ROOT / "memory" / "config" / "workbench.json"
 
 
 def _cfg() -> Dict[str, Any]:
-    return load_json(_CONFIG_PATH, default={}) or {}
+    return load_json(_config_path(), default={}) or {}
 
 
 def weekend_register_mode() -> str:
@@ -140,11 +142,22 @@ def all_topics_and_legacy() -> List[Dict[str, Any]]:
             for p in lc.list_by_status(status):
                 if any(x["proposal_id"] == p["proposal_id"] for x in out):
                     continue
+                # text 口径与 v7 _load_all_stage_proposals 一致：brief 全文（2000 字截断）
+                # 只有标题会让 Jaccard 预筛相似度失真（merge/expansion 误判 defer）
+                brief_text = ""
+                prop_dir = lc._find_proposal_dir(p["proposal_id"])
+                if prop_dir:
+                    for f in sorted(Path(prop_dir).glob("00_*.md")):
+                        try:
+                            brief_text = f.read_text(encoding="utf-8")[:2000]
+                        except Exception:
+                            brief_text = ""
+                        break
                 out.append({
                     "proposal_id": p["proposal_id"],
                     "title": p.get("title", p["proposal_id"]),
                     "status": status,
-                    "text": p.get("title", ""),
+                    "text": brief_text or p.get("title", ""),
                 })
     except Exception:
         pass
