@@ -1,0 +1,363 @@
+# -*- coding: utf-8 -*-
+"""topic_pipeline（v8 课题启动包管线）回归测试。
+
+覆盖：注册与新颖性硬门、单遍深研（含 mock hermes runner）、B4 组装、
+验收自检 A1-A4/G1-G2、阶段流转（questions→kickoff→ready→active→archive）、
+否决台账、v7 迁移、周末链桥接、每日调度。
+
+零 LLM / 零 hermes：runner 用 mock 写产物；数据域重定向到临时目录。
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SCRIPTS))
+
+from topic_pipeline import (  # noqa: E402
+    acceptance,
+    assemble,
+    constants,
+    daily,
+    deep_research,
+    migration,
+    registration,
+    similarity,
+    state as tstate,
+    weekend_bridge,
+)
+
+
+class TopicPipelineBase(unittest.TestCase):
+    """公共基座：临时数据域 + 迁移 LEGACY_ROOT 打桩。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name) / "research_topics"
+        self.root.mkdir(parents=True)
+        self._orig_root = constants.TOPICS_ROOT
+        self._orig_legacy = migration.LEGACY_ROOT
+        constants.TOPICS_ROOT = self.root
+        migration.LEGACY_ROOT = Path(self._tmp.name) / "legacy_proposals"
+        migration.LEGACY_ROOT.mkdir(parents=True)
+        for s in ("drafts", "optimizing", "pending_review", "archived"):
+            (migration.LEGACY_ROOT / s).mkdir()
+        self.addCleanup(self._teardown)
+
+    def _teardown(self):
+        constants.TOPICS_ROOT = self._orig_root
+        migration.LEGACY_ROOT = self._orig_legacy
+        self._tmp.cleanup()
+
+    # ------------------------------------------------ mock hermes runner
+    def _mock_runner(self, topic_id: str, content_scale: int = 1):
+        """写产物型 runner：按 profile 写深研产物，满足验收口径。
+
+        tdir 在调用时解析（模拟真实 hermes 从 prompt 读目录——目录可能在
+        questions→kickoff 晋级时被搬移）。
+        """
+
+        def runner(profile: str, prompt: str, timeout: int = 900):
+            tdir = Path(tstate.topic_dir(topic_id))
+            bg = tdir / "01_background"
+            pr = tdir / "02_problem"
+            sc = tdir / "03_scheme"
+            ref = tdir / "04_references"
+            if profile == "researcher":
+                bg.mkdir(parents=True, exist_ok=True)
+                (bg / "literature-map.md").write_text(
+                    "## 领域地图\n固体 HHG 走向 [[固体HHG]] 与 [[贝里曲率]] 应用。\n"
+                    + "".join(f"### 文献 N{i} (20{25 + i % 2})\n要点 [[知识页{i}]] 数值 1.2 eV。\n\n"
+                              for i in range(8)) * content_scale,
+                    encoding="utf-8")
+                for i in range(8):
+                    (bg / f"note-{i}.md").write_text(
+                        f"笔记 {i}：arXiv:26{i:02d}.12345（2026 年）关键结论。[[知识页{i}]]\n" * 3,
+                        encoding="utf-8")
+            elif profile == "analyst":
+                pr.mkdir(parents=True, exist_ok=True)
+                (pr / "problem.md").write_text(
+                    "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献。\n\n"
+                    "## 新颖性对照（差异点）\n\n1. 与既有工作差异一\n2. 差异二\n3. 差异三\n\n"
+                    "## 可检验判据\n\n- [V] 谐波圆二色性符号翻转\n- [P] 判据阈值 0.1\n- [D] 待标定\n",
+                    encoding="utf-8")
+            elif profile == "writer":
+                sc.mkdir(parents=True, exist_ok=True)
+                ref.mkdir(parents=True, exist_ok=True)
+                (sc / "scheme.md").write_text(
+                    "".join(
+                        f"## S{i} 步骤{i}\n方法：{m}。\n输入：样本。\n输出：数据。\n"
+                        f"判据：信噪比 > 3。\n工作量：{i} 周。\n\n"
+                        for i, m in enumerate(["样品表征", "光路搭建", "谐波采集", "数据分析"], 1))
+                    + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n",
+                    encoding="utf-8")
+                (ref / "references.bib").write_text(
+                    "@article{refA2026,\n  title={Demo A},\n  year={2026},\n  source: [[知识页0]]\n}\n"
+                    "@article{refB2026,\n  title={Demo B},\n  year={2026},\n  source: raw/papers/demo-b.md\n}\n",
+                    encoding="utf-8")
+            return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
+
+        return runner
+
+    def _register(self, title="贝里曲率偶极谐波探测", slug="berry-dipole-probe", problem=None, **kw):
+        return registration.register_question(
+            title=title, problem=problem or "非中心对称固体中偶极贡献能否分离", source="test",
+            slug=slug, knowledge_card="测试知识卡", related=[], **kw)
+
+
+class TestRegistration(TopicPipelineBase):
+    def test_register_basic_and_board(self):
+        res = self._register()
+        self.assertTrue(res["registered"])
+        tid = res["topic_id"]
+        self.assertTrue((self.root / "questions" / tid / "topic-card.md").exists())
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "questions")
+        self.assertIn("related", data["topics"][tid])  # G2 显式 related 字段
+
+    def test_novelty_gate_blocks_duplicate(self):
+        r1 = self._register()
+        self.assertTrue(r1["registered"])
+        # 同题重复注册（无 force）应被 0.50 硬门拦截
+        r2 = registration.register_question(
+            title="贝里曲率偶极谐波探测", problem="非中心对称固体中偶极贡献能否分离",
+            source="test", slug="berry-dipole-probe-dup")
+        self.assertFalse(r2["registered"])
+        self.assertIn("新颖性不过", r2["reason"])
+
+    def test_id_collision_appends_seq(self):
+        r1 = self._register()
+        # 同 slug 不同问题（相似度低于 0.50 门），触发 ID 序号顺延
+        r2 = registration.register_question(
+            title="层间滑移费米子的红外响应", problem="滑移费米子能否产生可调红外偶极响应",
+            source="test", slug="berry-dipole-probe")
+        self.assertTrue(r2["registered"], r2.get("reason"))
+        self.assertNotEqual(r1["topic_id"], r2["topic_id"])
+        self.assertTrue(r2["topic_id"].endswith("-02"))
+
+    def test_similarity_reasonable(self):
+        self.assertGreater(similarity.jaccard_similarity("固体高次谐波调控", ["固体高次谐波产生机制"]), 0.2)
+        self.assertLess(similarity.jaccard_similarity("拓扑声学", ["量子计算纠错"]), 0.2)
+
+
+class TestDeepDiveAndAcceptance(TopicPipelineBase):
+    def _tid(self):
+        res = self._register()
+        assert res["registered"]
+        return res["topic_id"]
+
+    def test_full_pipeline_questions_to_ready(self):
+        tid = self._tid()
+        runner = self._mock_runner(tid)
+        dive = deep_research.deep_dive(tid, runner=runner)
+        self.assertTrue(dive["success"], dive)
+        # questions → kickoff 晋级
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "kickoff")
+        asm = assemble.assemble_report(tid)
+        self.assertTrue(asm["success"])
+        self.assertFalse(asm["over_limit"])
+        chk = acceptance.check_topic(tid)
+        v = chk["verdict"]
+        self.assertTrue(v["passed"], "缺口: " + "; ".join(v["gaps"]))
+        # 自检全过 → ready
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "ready")
+
+    def test_gap_on_runner_failure_and_repair(self):
+        tid = self._tid()
+        calls = {"n": 0}
+
+        def failing_runner(profile, prompt, timeout=900):
+            calls["n"] += 1
+            return {"success": False, "output": "", "error": "API 错误特征命中: 余额不足", "elapsed_s": 0.1}
+
+        dive = deep_research.deep_dive(tid, runner=failing_runner)
+        self.assertFalse(dive["success"])
+        self.assertEqual(dive["gaps"], ["background"])
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["gap_repair_counts"]["background"], 1)
+        # 补齐模式：成功 runner 只跑缺的步
+        dive2 = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertTrue(dive2["success"])
+        skipped = [s for s in dive2["steps_run"] if s.get("skipped")]
+        self.assertEqual(len(skipped), 0)  # background 失败无产物，不跳过
+        # 但 background 之后 problem/scheme 尚未跑，dive2 应续跑完
+        self.assertEqual([s["step"] for s in dive2["steps_run"]],
+                         ["background", "problem", "scheme"])
+
+    def test_acceptance_fails_without_artifacts(self):
+        tid = self._tid()
+        chk = acceptance.check_topic(tid)
+        self.assertFalse(chk["verdict"]["passed"])
+        codes = {r["code"] for r in chk["verdict"]["results"] if not r["passed"]}
+        self.assertIn("A1", codes)
+        self.assertIn("G2", codes)
+
+    def test_human_nodes_activate_reject_archive(self):
+        tid = self._tid()
+        runner = self._mock_runner(tid)
+        deep_research.deep_dive(tid, runner=runner)
+        assemble.assemble_report(tid)
+        acceptance.check_topic(tid)
+        # activate ready → active
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "ready")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.set_stage(d, tid, "active", "测试启动")
+            tstate.save_state(d)
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "active")
+        # reject questions 候选
+        r2 = self._register(title="另一个问题候选", slug="another-q", problem="完全不同的另一个问题")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.reject_topic(d, r2["topic_id"], "测试否决")
+            tstate.save_state(d)
+        data = tstate.load_state()
+        self.assertNotIn(r2["topic_id"], data["topics"])
+        self.assertEqual(data["rejected"][r2["topic_id"]]["reason"], "测试否决")
+
+
+class TestAssembleG1(TopicPipelineBase):
+    def test_over_limit_shrinks_to_cap(self):
+        tid_res = self._register()
+        tid = tid_res["topic_id"]
+        runner = self._mock_runner(tid, content_scale=40)  # 制造超长产物
+        deep_research.deep_dive(tid, runner=runner)
+        asm = assemble.assemble_report(tid)
+        self.assertTrue(asm["success"])
+        self.assertFalse(asm["over_limit"], f"报告 {asm['report_chars']} 超限未收缩")
+        self.assertLessEqual(asm["report_chars"], constants.G1_REPORT_MAX_CHARS)
+
+
+class TestMigration(TopicPipelineBase):
+    def _mk_legacy(self, pid: str, stage: str, with_sections: bool = True):
+        d = migration.LEGACY_ROOT / stage / pid
+        d.mkdir(parents=True)
+        (d / "00_research_idea.md").write_text(
+            "# 研究设想\n\n## 核心科学问题\n\n莫尔平带载流子的轨道磁矩能否测量？\n\n"
+            "## 研究背景\n\n背景内容。\n", encoding="utf-8")
+        (d / "00_proposal-brief.md").write_text(
+            f"# 课题卡\n\n- 课题名称: {pid}\n- 当前状态: v7 {stage}\n", encoding="utf-8")
+        lit = d / "02_literature"
+        lit.mkdir()
+        (lit / "reading-notes.md").write_text("## 阅读笔记\n文献一 (2026-01) [[固体HHG]]。\n" * 3,
+                                              encoding="utf-8")
+        if with_sections:
+            sec = d / "04_proposal" / "sections"
+            sec.mkdir(parents=True)
+            (sec / "rationale.md").write_text("# 立项依据\n\n依据内容。\n", encoding="utf-8")
+            (sec / "scheme.md").write_text("# 研究方案\n\n步骤内容。\n", encoding="utf-8")
+            (sec / "references.md").write_text("# 参考文献\n\n[1] Demo 2026。\n", encoding="utf-8")
+        return d
+
+    def test_migrate_all_stages(self):
+        self._mk_legacy("general-moire-orbital-20260726", "optimizing")
+        self._mk_legacy("general-bsv-hhg-20260726", "pending_review")
+        self._mk_legacy("general-quantum-geometry-20260726", "archived", with_sections=False)
+        report = migration.migrate_v7(dry_run=False)
+        self.assertEqual(report["count"], 3)
+        by_stage = {r["topic_id"]: r["stage_v8"] for r in report["results"]}
+        self.assertEqual(by_stage["general-moire-orbital-20260726"], "kickoff")
+        self.assertEqual(by_stage["general-bsv-hhg-20260726"], "ready")
+        self.assertEqual(by_stage["general-quantum-geometry-20260726"], "archive")
+        # 新域文件齐备
+        tdir = self.root / "kickoff" / "general-moire-orbital-20260726"
+        for rel in ("topic-card.md", "topic-report.md", "02_problem/problem.md",
+                    "02_problem/idea-source.md", "03_scheme/scheme.md",
+                    "04_references/references-source.md", "01_background/reading-notes.md"):
+            self.assertTrue((tdir / rel).exists(), f"缺 {rel}")
+        # 状态登记 + migrated_from
+        data = tstate.load_state()
+        rec = data["topics"]["general-moire-orbital-20260726"]
+        self.assertEqual(rec["migrated_from"], "research_proposals/optimizing/general-moire-orbital-20260726")
+        self.assertIn("related", rec)
+        # 迁移报告落审计目录
+        audit = self.root / "_audit" / "v8-migration-report.json"
+        self.assertTrue(audit.exists())
+        # legacy 保留原位 + README 标注
+        self.assertTrue((migration.LEGACY_ROOT / "optimizing" / "general-moire-orbital-20260726").exists())
+        self.assertTrue((migration.LEGACY_ROOT / "README-v7-LEGACY.md").exists())
+
+    def test_migrate_dry_run_no_writes(self):
+        self._mk_legacy("general-dry-run-20260726", "optimizing")
+        report = migration.migrate_v7(dry_run=True)
+        self.assertEqual(report["count"], 1)
+        self.assertFalse((self.root / "kickoff" / "general-dry-run-20260726").exists())
+        self.assertFalse((self.root / "_topics.json").exists())
+
+
+class TestWeekendBridge(TopicPipelineBase):
+    def test_register_from_idea(self):
+        idea = {
+            "title": "转角 TMD 平带的轨道磁性",
+            "background": "知识簇综合：多篇文献指向平带磁性。",
+            "gap": "轨道磁矩响应的测量空白",
+            "keywords": ["moire", "orbital magnetism"],
+            "cluster_id": "cl_20260816_a21e61",
+            "sources": [{"title": "Paper A", "source_type": "weekend_cluster"}],
+        }
+        res = weekend_bridge.register_from_idea_v8(idea)
+        self.assertTrue(res["registered"])
+        self.assertEqual(res["proposal_id"], res["topic_id"])
+        card = (self.root / "questions" / res["topic_id"] / "topic-card.md").read_text(encoding="utf-8")
+        self.assertIn("weekend_cluster:cl_20260816_a21e61", card)
+        self.assertIn("知识簇综合", card)
+
+    def test_enrich_and_supplementary(self):
+        res = self._register(title="已有课题", slug="existing-topic")
+        tid = res["topic_id"]
+        # 登记 related 字段（G2 口径）
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"related": []})
+            tstate.save_state(d)
+        idea = {"title": "融入", "background": "簇知识", "gap": "g", "cluster_id": "cl_x",
+                "sources": [{"title": "P1"}]}
+        er = weekend_bridge.enrich_from_idea_v8(tid, idea)
+        self.assertTrue(er["success"])
+        bg = tstate.topic_dir(tid) / "01_background"
+        self.assertTrue(list(bg.glob("knowledge-card-*.md")))
+        ok = weekend_bridge.write_supplementary_sources_v8(
+            tid, {"member_summaries": [{"source_id": "s1", "title": "P1", "summary": "摘要"}]},
+            {"s1": {"title": "P1", "summary": "摘要", "path": "p.md"}})
+        self.assertTrue(ok)
+        self.assertTrue(list(bg.glob("supplementary-sources-*.json")))
+        # 不存在的课题 → False
+        self.assertFalse(weekend_bridge.write_supplementary_sources_v8("nope", {}, {}))
+
+
+class TestDaily(TopicPipelineBase):
+    def test_daily_processes_queue(self):
+        r = self._register()
+        tid = r["topic_id"]
+        runner = self._mock_runner(tid)
+        # daily 模块用全局 runner 注入
+        res = daily.run_daily(runner=runner)
+        self.assertTrue(res["success"], res)
+        self.assertEqual(res["processed"], 1)
+        data = tstate.load_state()
+        self.assertIn(data["topics"][tid]["stage"], ("kickoff", "ready"))
+
+    def test_daily_empty_queue(self):
+        res = daily.run_daily()
+        self.assertTrue(res["success"])
+        self.assertIn("队列为空", res["skipped"])
+
+    def test_daily_quota_respected(self):
+        problems = ["轨道磁矩响应的测量方案", "声子散射谱的中子测量", "双层转角体系的输运计算"]
+        for i, prob in enumerate(problems):
+            self._register(title=f"候选问题之{prob[:6]}", slug=f"quota-cand-{chr(97 + i)}", problem=prob)
+        runner = self._mock_runner("general-quota-cand-a-20261116")
+        res = daily.run_daily(runner=runner)
+        self.assertEqual(res["quota"], constants.DEFAULT_DAILY_QUOTA)
+        self.assertEqual(res["processed"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
