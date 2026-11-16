@@ -257,10 +257,14 @@ class WebApiSuite(TestSuite):
 
     # ---- 断言辅助 ----
 
-    def assert_status(self, code: int, expected: int, name: str) -> bool:
-        """断言 HTTP 状态码。"""
-        passed = code == expected
-        msg = "" if passed else f"期望 {expected}，实际 {code}"
+    def assert_status(self, code: int, expected, name: str) -> bool:
+        """断言 HTTP 状态码（v8.0.0 起接受 int 或 [int, ...] 多值列表）。"""
+        if isinstance(expected, (list, tuple)):
+            passed = code in expected
+            msg = "" if passed else f"期望 {expected} 之一，实际 {code}"
+        else:
+            passed = code == expected
+            msg = "" if passed else f"期望 {expected}，实际 {code}"
         self.results.append(self._result(name, passed, msg))
         return passed
 
@@ -516,12 +520,13 @@ class WebApiSuite(TestSuite):
             code, data = c.get("/api/orchestrator/dashboard")
             self.assert_status(code, 200, "GET /api/orchestrator/dashboard")
 
-            # 管线
+            # 管线（v8.0.0：优化环引擎已归档 archive/v7-optimization/，pipeline 路由
+            # 对缺失模块按设计降级 501；路由存活性与降级语义仍须验证）
             code, data = c.get("/api/pipeline/stages")
-            self.assert_status(code, 200, "GET /api/pipeline/stages")
+            self.assert_status(code, [200, 501], "GET /api/pipeline/stages")
 
             code, data = c.get(f"/api/pipeline/{test_pid}/state")
-            self.assert_status(code, 200, f"GET /api/pipeline/{test_pid}/state")
+            self.assert_status(code, [200, 501], f"GET /api/pipeline/{test_pid}/state")
         finally:
             # 归档并删除临时课题，避免污染
             try:
