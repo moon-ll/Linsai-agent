@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
-copilot_engine.py — 核心引擎：LLM调用 + CLI界面
+copilot_engine.py — 工作台协作助手：1v1 会话引擎（LLM调用 + CLI界面）
 
 用途：
-    作为 LinSai-CoPilot 的主入口，负责检测本地 LLM CLI、调用 LLM、
-    与用户进行交互式对话，并提供命令行参数解析。
+    作为林赛研究工作台的会话入口（v8.0.0 定位改写）：工作台协作助手，
+    响应式 1v1 对话——正式研究推进、跨课题整合讨论、文档/代码协作。
+    主动自动化仅剩文献链与每日深研 worker（lc-topic-daily），本引擎的
+    主动心跳默认关闭（memory/config/workbench.json 的
+    proactive_heartbeat=true 可恢复，legacy 行为）。
 
 用法示例：
     >>> python3 scripts/copilot_engine.py --start "固体HHG实验方案"
@@ -525,9 +528,20 @@ def parse_args(argv=None) -> argparse.Namespace:
 # 主入口
 # ---------------------------------------------------------------------------
 def _run_heartbeat() -> list[str]:
-    """启动时运行心跳扫描，返回需要显示的提醒消息列表。"""
+    """启动时运行心跳扫描，返回需要显示的提醒消息列表。
+
+    v8.0.0 工作台定位：主动心跳默认关闭（响应式 1v1 协作）；
+    memory/config/workbench.json 设 proactive_heartbeat=true 可恢复 legacy 行为。
+    """
     try:
         if pe is None:
+            return []
+        try:
+            from common import load_json
+            cfg = load_json(_PROJECT_ROOT / "memory" / "config" / "workbench.json", default={}) or {}
+            if not cfg.get("proactive_heartbeat", False):
+                return []
+        except Exception:
             return []
         signals = pe.heartbeat()
         if not signals:

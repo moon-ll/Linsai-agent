@@ -243,7 +243,7 @@ function dashOpenProposal(proposalId) {
 
 // 导航切换（仪表盘/控制台/知识库/全链路/设置/审核）
 function switchToView(view) {
-  const views = ['dashboard', 'console', 'kb', 'lifecycle', 'settings', 'review'];
+  const views = ['workbench', 'dashboard', 'console', 'kb', 'lifecycle', 'settings', 'review'];
   views.forEach(v => {
     const el = document.getElementById(v + '-page');
     if (el) el.style.display = v === view ? 'flex' : 'none';
@@ -262,6 +262,7 @@ function switchToView(view) {
     }
   });
   // 切到仪表盘时刷新数据
+  if (view === 'workbench' && typeof renderWorkbench === 'function') renderWorkbench();
   if (view === 'dashboard') renderDashboard();
   if (view === 'lifecycle') renderLifecycleDashboard();
 }

@@ -53,6 +53,7 @@ from web_routes_upload import UploadRoutesMixin, _UPLOAD_ROUTES
 from web_routes_pipeline import PipelineRoutesMixin
 from web_routes_orchestrator import OrchestratorRoutesMixin
 from web_routes_settings import SettingsRoutesMixin, _SETTINGS_ROUTES
+from web_routes_topics import TopicsRoutesMixin, _TOPICS_ROUTES
 
 
 # ---------------------------------------------------------------------------
@@ -68,6 +69,7 @@ _ALL_ROUTE_TABLES = [
     _HERMES_ROUTES,
     _UPLOAD_ROUTES,
     _SETTINGS_ROUTES,
+    _TOPICS_ROUTES,
 ]
 
 
@@ -86,6 +88,7 @@ class RequestHandler(
     PipelineRoutesMixin,
     OrchestratorRoutesMixin,
     SettingsRoutesMixin,
+    TopicsRoutesMixin,
     BaseRequestHandler,
     BaseHTTPRequestHandler,
 ):
