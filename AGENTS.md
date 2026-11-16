@@ -177,8 +177,8 @@ python3 -m py_compile scripts/*.py
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
 **当前基线（v8.0.0，2026-11-17）**：
-- `--module`：**3576/3576 全量通过**（v8.0.0 迁移后：339 个 v7 优化环断言随模块归档移出回归，
-  新增 test_topic_pipeline 16 用例；周末链桥接、cron 幂等测试已适配 v8）。
+- `--module`：**3578/3578 全量通过**（v8.0.0 迁移后：339 个 v7 优化环断言随模块归档移出回归，
+  新增 test_topic_pipeline 18 用例；周末链桥接、cron 幂等测试已适配 v8）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
   验收自检/迁移/周末桥接/每日调度，零 LLM 零 hermes）。
