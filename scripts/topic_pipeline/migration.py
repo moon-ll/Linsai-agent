@@ -29,8 +29,8 @@ from .card import render_card
 from . import constants as _C
 from .constants import AUDIT_DIRNAME, STAGES
 
-# v7 数据域（保留原位，只读）
-LEGACY_ROOT = Path(__file__).parent.parent / "research_proposals"
+# v7 数据域（保留原位，只读；PROJECT_ROOT 三层上溯，勿少算）
+LEGACY_ROOT = Path(__file__).parent.parent.parent / "research_proposals"
 LEGACY_STAGES = ("drafts", "optimizing", "pending_review", "archived")
 STAGE_MAP = {
     "drafts": "questions",
@@ -66,15 +66,34 @@ def _read_or(path: Path, limit: int = 2400) -> str:
     return head + f"\n\n……（节选自 `{path.name}`，全文见课题目录）"
 
 
+def _clean_md(text: str) -> str:
+    """去掉 markdown 标记（标题井号/加粗/引用/行内码），供回退提取。"""
+    return re.sub(r"[#*>`\[\]]", "", text or "").strip()
+
+
 def _extract_problem(idea_text: str, brief_text: str) -> str:
-    """从 00_research_idea.md 抽「核心科学问题」节；回退 brief 核心问题。"""
+    """从 00_research_idea.md 抽问题陈述。
+
+    优先级：核心科学问题节 → brief 核心问题行 → 研究背景/动机节首个 ≥80 字
+    段落 → 正文首个 ≥80 字段落。全失败给占位（待深研补齐）。
+    """
     m = re.search(r"#{1,3}[^\n]*核心科学问题[^\n]*\n(.*?)(?=\n#{1,3}|\Z)", idea_text, re.S)
     if m and m.group(1).strip():
-        return m.group(1).strip()[:1200]
+        return _clean_md(m.group(1))[:1200]
     m = re.search(r"核心问题[^\n]*[:：]\s*(.+)", brief_text)
-    if m:
+    if m and m.group(1).strip():
         return m.group(1).strip()
-    return idea_text.strip()[:600] if idea_text.strip() else "（迁移占位：待深研补齐问题陈述）"
+    m = re.search(r"#{1,3}[^\n]*(?:研究背景|背景与动机|背景调研)[^\n]*\n(.*?)(?=\n#{1,3}|\Z)", idea_text, re.S)
+    if m:
+        for para in m.group(1).split("\n\n"):
+            cleaned = _clean_md(para)
+            if len(cleaned) >= 80:
+                return cleaned[:800]
+    for para in (idea_text or "").split("\n\n"):
+        cleaned = _clean_md(para)
+        if len(cleaned) >= 80:
+            return cleaned[:600]
+    return "（迁移占位：待深研补齐问题陈述）"
 
 
 def _copy_tree_subset(src: Path, dst: Path, patterns: tuple = ("*.md", "*.json", "*.bib")) -> int:
