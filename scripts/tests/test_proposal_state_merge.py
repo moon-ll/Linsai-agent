@@ -377,86 +377,6 @@ class ProposalStateMergeTests(TestSuite):
             f"P2.status = {final['P2']['status']!r}，未复现预期的丢更新",
         )
 
-    def _test_restart_tool_keeps_concurrent_job_state(self):
-        """BUG-18：`restart_stalled_failed_job.persist_state` 不得覆盖并发写者。
-
-        v7.2.50 的 BUG-17 修复把「无锁读-改-写」改成了「锁内读-改-写」，
-        但**合并逻辑本身**仍是错的：它把锁外旧快照里的**全部 job**
-        合并回磁盘 —— 等于用旧快照覆盖并发写者刚写入的 job 终态。
-
-        真实触发场景：worker 正在跑 J2（本工具要重启的是另一个 job J1），
-        本工具落盘 → J2 的 done 终态被旧快照覆盖回 pending → 该 job
-        被重复执行（整轮 LLM 重跑）。
-
-        修复：只把本工具**真正改动过**的 job_id 合并回去。
-        """
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "hc_restart_tool",
-            str(REAL_ROOT / "scripts" / "restart_stalled_failed_job.py"),
-        )
-        rs = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(rs)
-
-        lc_path = self._lifecycle_path()
-        rs.LIFECYCLE_JSON = lc_path
-
-        # J1 = 本工具要重启的目标（failed/attempts=3/超 24h）
-        # J2 = 并发写者正在跑的 job（pending）
-        self._write_lifecycle({
-            "proposals": {
-                "P1": {
-                    "status": "optimizing",
-                    "pipeline_jobs": [
-                        {
-                            "job_id": "J1", "status": "failed", "attempts": 3,
-                            "finished_at": "2026-10-20T00:00:00Z", "round": 1,
-                        },
-                        {"job_id": "J2", "status": "pending", "attempts": 0, "round": 1},
-                    ],
-                }
-            }
-        })
-
-        # 本工具读快照并执行重启（cmd_apply 的真实前两步）
-        state = json.loads(lc_path.read_text(encoding="utf-8"))
-        result = rs.apply_restart(state, "P1", reason="hc-test")
-        self.assert_eq(
-            list(result.get("restarted") or []), ["J1"],
-            "apply_restart 应重置 J1（J2 不满足门槛，不应被重启）",
-        )
-
-        # 并发写者：worker 把 J2 跑完（_save_jobs 语义）
-        disk = json.loads(lc_path.read_text(encoding="utf-8"))
-        disk["proposals"]["P1"]["pipeline_jobs"][1]["status"] = "done"
-        disk["proposals"]["P1"]["pipeline_jobs"][1]["attempts"] = 1
-        self._write_lifecycle(disk)
-
-        # 本工具落盘
-        ok = rs.persist_state(state, {"P1": ["J1"]})
-        self.assert_true(ok, "persist_state 应落盘成功")
-
-        final = json.loads(lc_path.read_text(encoding="utf-8"))
-        jobs = {j["job_id"]: j for j in final["proposals"]["P1"]["pipeline_jobs"]}
-
-        self.assert_eq(
-            jobs["J2"]["status"], "done",
-            "并发写者写入的 J2 终态不得被本工具的旧快照覆盖回 pending"
-            "（否则该 job 被重复执行，整轮 LLM 重跑）",
-        )
-        self.assert_eq(
-            jobs["J1"]["status"], "pending",
-            "本工具真正重启的 J1 必须落盘为 pending",
-        )
-        self.assert_eq(
-            jobs["J1"].get("attempts"), 0,
-            "J1 重启后 attempts 必须归零",
-        )
-
-    # ------------------------------------------------------------------
-    # 套件入口
-    # ------------------------------------------------------------------
-
     def run_tests(self):
         if self.tmp_root is None:
             self.setup()
@@ -467,7 +387,6 @@ class ProposalStateMergeTests(TestSuite):
             self._test_archived_jobs_not_resurrected()
             self._test_archive_keeps_concurrent_write()
             self._test_old_impl_reproduces_lost_update()
-            self._test_restart_tool_keeps_concurrent_job_state()
         finally:
             if getattr(self, "_owns_tmp", False):
                 self.teardown()

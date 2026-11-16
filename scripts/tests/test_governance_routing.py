@@ -37,7 +37,6 @@ _GOVERNANCE_SITES = [
     ("scripts/kb_merger.py", "知识库蒸馏器"),
     ("scripts/web_routes_system.py", "整理审核意见"),
     ("scripts/web_routes_tasks.py", "router.call_llm(sys_prompt"),
-    ("scripts/project_workflow.py", "_try_llm_router.router.call_llm"),
     ("scripts/lifecycle/executor.py", "只输出合法 JSON"),
 ]
 

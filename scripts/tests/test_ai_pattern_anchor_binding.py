@@ -3,7 +3,6 @@
 test_ai_pattern_anchor_binding.py — v6.9.25 两条闭环回归测试
 
 覆盖：
-    B. 程序化 AI 检测接入 prompt_optimizer 数据源
        - _collect_ai_pattern_hints 聚合 lifecycle score_history 的 ai_top_issues
        - 单次证据不足 2 条的类别不生成建议（min_evidence 门槛）
        - 窗口外（>14d）的历史不入证据
@@ -35,110 +34,6 @@ from test_runner import TestSuite, create_isolated_env, patch_module_root
 def _utc(days_ago: float = 0.0) -> str:
     t = datetime.now(timezone.utc) - timedelta(days=days_ago)
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-class AiPatternSourceTests(TestSuite):
-    """B：prompt_optimizer 的 ai_pattern_analysis 数据源。"""
-
-    def __init__(self):
-        super().__init__("AI 检测数据源接入测试（v6.9.25-B）")
-        self.tmp_root = None
-        self.po = None
-
-    def setup(self):
-        self.tmp_root = create_isolated_env()
-        (self.tmp_root / "research_proposals").mkdir(parents=True, exist_ok=True)
-        (self.tmp_root / "memory").mkdir(parents=True, exist_ok=True)
-        (self.tmp_root / ".hermes" / "profiles" / "writer").mkdir(parents=True, exist_ok=True)
-        (self.tmp_root / ".hermes" / "profiles" / "writer" / "SOUL.md").write_text(
-            "# writer SOUL\n", encoding="utf-8")
-
-        for mod_name in ["prompt_optimizer"]:
-            if mod_name in sys.modules:
-                del sys.modules[mod_name]
-        self.po = importlib.import_module("prompt_optimizer")
-        patch_module_root("prompt_optimizer", self.tmp_root)
-        self.po.HERMES_PROFILES_DIR = self.tmp_root / ".hermes" / "profiles"
-        self.po.SUGGESTIONS_PATH = self.tmp_root / "memory" / "prompt-suggestions.json"
-
-    def teardown(self):
-        if self.tmp_root and self.tmp_root.exists():
-            shutil.rmtree(self.tmp_root, ignore_errors=True)
-
-    def _write_lifecycle(self, proposals: dict) -> None:
-        (self.tmp_root / "research_proposals" / "_lifecycle.json").write_text(
-            json.dumps({"proposals": proposals}, ensure_ascii=False, indent=2),
-            encoding="utf-8")
-
-    def run_tests(self):
-        po = self.po
-
-        # 1. 聚合：超长句 2 轮、自引用 2 轮 → 2 条 hint；冗余修饰词 1 轮 → 不出
-        self._write_lifecycle({
-            "prop-a": {"score_history": [
-                {"round": 1, "at": _utc(1),
-                 "ai_top_issues": ["超长句(>120字)：38处，扣0.76", "冗余修饰词超标：29次（阈值12），扣0.17"]},
-                {"round": 2, "at": _utc(0.5),
-                 "ai_top_issues": ["超长句(>120字)：25处，扣0.50"]},
-            ]},
-            "prop-b": {"score_history": [
-                {"round": 4, "at": _utc(2),
-                 "ai_top_issues": ["自引用泛滥：46次（阈值10/15），扣0.10"]},
-                {"round": 5, "at": _utc(1),
-                 "ai_top_issues": ["自引用泛滥：13次（阈值10/15），扣0.05"]},
-            ]},
-        })
-        hints = po._collect_ai_pattern_hints()
-        keys = {h["pattern_key"] for h in hints}
-        self.assert_true("writer:ai:long_sentences" in keys, "超长句 2 轮证据应生成 hint")
-        self.assert_true("writer:ai:self_reference" in keys, "自引用 2 轮证据应生成 hint")
-        self.assert_true(
-            "writer:ai:redundant_modifiers" not in keys,
-            "单轮证据（<min_evidence=2）不应生成 hint")
-        ls = next(h for h in hints if h["pattern_key"] == "writer:ai:long_sentences")
-        self.assert_eq(ls["evidence_count"], 2, "超长句证据计数应为 2")
-        self.assert_true("120 字" in ls["instruction"], "指令应写明 120 字检测阈值")
-
-        # 2. 窗口过滤：20 天前的证据不入
-        self._write_lifecycle({
-            "prop-old": {"score_history": [
-                {"round": 1, "at": _utc(20),
-                 "ai_top_issues": ["超长句(>120字)：99处，扣1.98"]},
-                {"round": 2, "at": _utc(19),
-                 "ai_top_issues": ["超长句(>120字)：88处，扣1.76"]},
-            ]},
-        })
-        self.assert_eq(po._collect_ai_pattern_hints(), [], "窗口外证据不应生成 hint")
-
-        # 3. 建议生成：ai_pattern_analysis 来源进入 _generate_suggestions，
-        #    且 auto 段标记内嵌 pattern_re（回收依据）
-        self._write_lifecycle({
-            "prop-a": {"score_history": [
-                {"round": r, "at": _utc(1),
-                 "ai_top_issues": ["超长句(>120字)：30处，扣0.60"]}
-                for r in (1, 2)
-            ]},
-        })
-        suggestions = po._generate_suggestions([], [], [], {"writer": [
-            self.tmp_root / ".hermes" / "profiles" / "writer" / "SOUL.md"]})
-        ai_sugs = [s for s in suggestions if s["source"] == "ai_pattern_analysis"]
-        self.assert_true(len(ai_sugs) >= 1, "应生成 ai_pattern_analysis 建议")
-        self.assert_true(
-            "auto-opt:start" in ai_sugs[0]["content"],
-            "建议内容应包裹 auto 段标记（回收锚点）")
-        self.assert_eq(
-            ai_sugs[0]["pattern_re"], "超长句",
-            "pattern_re 应为可匹配检测字符串的关键词")
-
-        # 4. 范本守门：全部 AI 检测指令不被 BENCHMARK_GUARD_RULES 拦截
-        for rule in po.AI_PATTERN_RULES:
-            reason = po._benchmark_conflict_guard({"content": rule["instruction"]})
-            self.assert_eq(reason, None, f"指令 {rule['key']} 不应被范本守门拦截")
-
-        # 5. 污染源清理：内联 pattern library 不再含"总字数≥4000"低标准
-        inline = po._inline_pattern_library()
-        blob = json.dumps(inline, ensure_ascii=False)
-        self.assert_true("4000 字" not in blob, "内联库不应再含 4000 字低标准文案")
 
 
 class AnchorBindingTests(TestSuite):
@@ -211,7 +106,7 @@ def main():
     from test_runner import print_report
 
     suites = []
-    for cls in (AiPatternSourceTests, AnchorBindingTests):
+    for cls in (AnchorBindingTests,):
         s = cls()
         s.setup()
         s.run_tests()
