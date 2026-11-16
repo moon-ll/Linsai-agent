@@ -178,14 +178,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         if rec.get("stage") not in ("ready", "questions", "kickoff"):
             print("✗ 仅 ready（或人工裁量 questions/kickoff）可启动，当前:", rec.get("stage"))
             return 1
-        with state.state_lock():
-            data = state.load_state()
-            state.set_stage(data, args.activate, "active", "人工立项启动（工作台）")
-            state.save_state(data)
-        tdir = state.topic_dir(args.activate)
+        # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
+        moved = state.transition(args.activate, "active", "人工立项启动（工作台）")
+        tdir = moved.get("dir") or state.topic_dir(args.activate)
         if tdir:
             from .card import append_card_event
-            append_card_event(Path(tdir) / "topic-card.md", f"{state._now()} ready → active（人工立项启动）")
+            append_card_event(Path(tdir) / "topic-card.md", f"{state._now()} → active（人工立项启动）")
         print("✓ 已启动（active）:", args.activate, "——正式研究开始，建议同步 task_manager 建任务")
         return 0
     if args.reject:
@@ -193,18 +191,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             data = state.load_state()
             state.reject_topic(data, args.reject, args.reject_reason or "（未填写理由）")
             state.save_state(data)
-        tdir = TOPICS_ROOT / "questions" / args.reject
-        if tdir.exists():
-            dest = TOPICS_ROOT / "_rejected-questions"
-            dest.mkdir(parents=True, exist_ok=True)
-            tdir.rename(dest / args.reject)
+        # v8.0.1：任意阶段目录 → _rejected-questions/（不再假设 questions）
+        state.move_to_rejected(args.reject)
         print("✓ 已否决:", args.reject, "理由:", args.reject_reason or "（未填写）")
         return 0
     if args.archive:
-        with state.state_lock():
-            data = state.load_state()
-            state.set_stage(data, args.archive, "archive", "收尾归档（人工）")
-            state.save_state(data)
+        # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
+        state.transition(args.archive, "archive", "收尾归档（人工）")
         print("✓ 已归档:", args.archive)
         return 0
 

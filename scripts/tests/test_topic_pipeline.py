@@ -393,3 +393,70 @@ class TestDailyKickoffGapPickup(TopicPipelineBase):
             tstate.upsert_topic(d, tid, {"deep_dive_gaps": [], "check_gaps": []})
             tstate.save_state(d)
         self.assertEqual(daily.queue_head(3), [])
+
+
+class TestTransitionInvariant(TopicPipelineBase):
+    """v8.0.1 补：「阶段即目录」不变量——所有流转必须物理搬移目录。"""
+
+    def _to_ready(self):
+        tid_res = self._register()
+        tid = tid_res["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"], chk["verdict"]["gaps"])
+        return tid
+
+    def test_check_promotion_moves_dir_to_ready(self):
+        tid = self._to_ready()
+        self.assertTrue((self.root / "ready" / tid).exists(),
+                        "自检晋级后目录应物理搬到 ready/")
+        self.assertFalse((self.root / "kickoff" / tid).exists())
+
+    def test_activate_moves_dir_to_active(self):
+        tid = self._to_ready()
+        moved = tstate.transition(tid, "active", "测试启动")
+        self.assertEqual(moved["from"], "ready")
+        self.assertTrue((self.root / "active" / tid).exists())
+        self.assertFalse((self.root / "ready" / tid).exists())
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "active")
+
+    def test_archive_moves_dir(self):
+        tid = self._to_ready()
+        tstate.transition(tid, "active", "测试")
+        tstate.transition(tid, "archive", "测试归档")
+        self.assertTrue((self.root / "archive" / tid).exists())
+        self.assertFalse((self.root / "active" / tid).exists())
+
+    def test_reject_moves_any_stage_dir_to_ledger(self):
+        tid = self._to_ready()
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.reject_topic(d, tid, "测试否决")
+            tstate.save_state(d)
+        moved = tstate.move_to_rejected(tid)
+        self.assertTrue(moved and Path(moved).exists())
+        self.assertTrue((self.root / "_rejected-questions" / tid).exists())
+        self.assertFalse((self.root / "ready" / tid).exists())
+
+    def test_transition_rejects_unknown_topic_and_stage(self):
+        with self.assertRaises(KeyError):
+            tstate.transition("general-nope-20260101", "active")
+        with self.assertRaises(ValueError):
+            tstate.transition(self._register()["topic_id"], "bogus-stage")
+
+    def test_migration_backfills_novelty(self):
+        self._mk_legacy_two() if hasattr(self, "_mk_legacy_two") else None
+        d1 = migration.LEGACY_ROOT / "optimizing" / "general-mo-a-20260101"
+        d1.mkdir(parents=True)
+        (d1 / "00_research_idea.md").write_text("# 设想\n\n## 核心科学问题\n\n莫尔平带轨道磁矩测量。\n", encoding="utf-8")
+        d2 = migration.LEGACY_ROOT / "optimizing" / "general-mo-b-20260101"
+        d2.mkdir(parents=True)
+        (d2 / "00_research_idea.md").write_text("# 设想\n\n## 核心科学问题\n\n声子谱中子散射测量方案。\n", encoding="utf-8")
+        report = migration.migrate_v7(dry_run=False)
+        data = tstate.load_state()
+        for tid in ("general-mo-a-20260101", "general-mo-b-20260101"):
+            nov = data["topics"][tid].get("novelty") or {}
+            self.assertIn("max_score", nov, f"{tid} 缺新颖性回填")
+            self.assertLess(nov["max_score"], 1.0, "相似度对照须排除自身")

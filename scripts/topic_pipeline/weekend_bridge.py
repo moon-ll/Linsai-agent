@@ -22,11 +22,11 @@ from common import load_json, save_json
 
 from . import registration, state
 from .card import append_card_event, render_card
-from .constants import PROJECT_ROOT, TOPICS_ROOT
+from . import constants as _C
 
 def _config_path():
-    """配置路径（动态取 PROJECT_ROOT，测试 root patch 可隔离）。"""
-    return PROJECT_ROOT / "memory" / "config" / "workbench.json"
+    """配置路径（动态取 constants.PROJECT_ROOT，测试 root patch 可隔离）。"""
+    return _C.PROJECT_ROOT / "memory" / "config" / "workbench.json"
 
 
 def _cfg() -> Dict[str, Any]:

@@ -255,12 +255,14 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
         json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if verdict["passed"] and rec.get("stage") in ("kickoff",):
+        # v8.0.1：transition 统一入口（状态 + 目录搬移一致；check 文件已落盘随目录走）
+        moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
         with state.state_lock():
             data = state.load_state()
-            state.set_stage(data, topic_id, "ready", "验收自检全过，启动包就绪")
             state.upsert_topic(data, topic_id, {"deep_dive_gaps": [], "needs_human": False})
             state.save_state(data)
-        append_card_event(tdir / "topic-card.md",
+        new_tdir = Path(moved["dir"]) if moved.get("dir") else tdir
+        append_card_event(new_tdir / "topic-card.md",
                           f"{state._now()} 验收自检全过 → ready（启动包就绪，待人工启动）")
     elif failed:
         counters = rec.get("gap_repair_counts", {}) or {}

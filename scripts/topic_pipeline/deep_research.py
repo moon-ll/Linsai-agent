@@ -25,16 +25,18 @@ from .constants import (
 from .hermes_runner import run_hermes
 
 # skill 注入节前缀（fail-open：skill 缺失时注入块为空，prompt 仍完整可用）
+# v8.0.1 校正：前缀须含 SKILL.md 节标题的中文序号（extract_section 匹配 "## <prefix>"）。
+# 2026-11-17 全量验证发现旧前缀全部未命中（fail-open 掩盖，注入块静默为空）。
 _SKILL_INJECTIONS = {
     "background": [
-        ("literature-reading", ["结构化阅读", "数值忠实"]),
+        ("literature-reading", ["一、五维笔记", "四、通用纪律"]),
     ],
     "problem": [
-        ("research-proposal", ["核心科学问题", "操作性"]),
+        ("research-proposal", ["〇、产出定位", "一、操作性五问"]),
     ],
     "scheme": [
-        ("research-proposal", ["方案六要素", "研究方法"]),
-        ("method-manual", ["外部方法吸收", "参数溯源"]),
+        ("research-proposal", ["二、方案六要素模板", "五、质量递进链"]),
+        ("method-manual", ["二、判据口径表", "三、参数溯源"]),
     ],
 }
 
@@ -143,15 +145,11 @@ def deep_dive(
     tdir = Path(rec_dir)
     fields = _load_card_fields(tdir)
 
-    # questions → kickoff 晋级（首次深研时；阶段即目录，物理搬移）
+    # questions → kickoff 晋级（首次深研时；阶段即目录，transition 统一入口）
     data, rec = _read_state_rec(topic_id)
     if rec.get("stage") == "questions" and not dry_run:
-        with state.state_lock():
-            data = state.load_state()
-            state.set_stage(data, topic_id, "kickoff", "进入深研")
-            state.save_state(data)
-        moved = state.move_topic_dir(topic_id, "kickoff")
-        tdir = Path(moved) if moved else tdir
+        moved = state.transition(topic_id, "kickoff", "进入深研")
+        tdir = Path(moved["dir"]) if moved.get("dir") else tdir
         append_card_event(tdir / "topic-card.md", f"{state._now()} questions → kickoff（进入单遍深研）")
 
     run_log: List[Dict[str, Any]] = []

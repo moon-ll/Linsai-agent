@@ -263,6 +263,26 @@ def migrate_v7(dry_run: bool = False, only: Optional[str] = None) -> Dict[str, A
                     "related": [],
                     "migrated_from": f"research_proposals/{res.get('stage_v7', '')}/{res['topic_id']}",
                 })
+            # v8.0.1：A2 新颖性证据回填（迁移课题此前默认 0.0 绕过硬门证据；
+            # 对其余课题 + 否决台账做确定性 2-gram Jaccard 对照，排除自身）
+            from . import similarity as _sim
+            for tid, rec in data.get("topics", {}).items():
+                if not isinstance(rec, dict) or rec.get("novelty") or not rec.get("title"):
+                    continue
+                others = [f"{r.get('title', '')} {r.get('problem', '')}"
+                          for t2, r in data.get("topics", {}).items()
+                          if t2 != tid and isinstance(r, dict)]
+                others += [r.get("title", "") for r in data.get("rejected", {}).values()]
+                text = f"{rec.get('title', '')} {rec.get('problem', '')}"
+                best, competitor = 0.0, ""
+                for o in others:
+                    if not o.strip():
+                        continue
+                    s = _sim.jaccard_similarity(text, [o])
+                    if s > best:
+                        best, competitor = s, o[:60]
+                rec["novelty"] = {"max_score": best, "competitor": competitor,
+                                  "backfilled": True}
             state.save_state(data)
 
     report = {

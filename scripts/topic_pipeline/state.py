@@ -78,6 +78,48 @@ def set_flag(data: Dict[str, Any], topic_id: str, key: str, value: Any) -> Dict[
     return upsert_topic(data, topic_id, {key: value})
 
 
+def transition(topic_id: str, to_stage: str, note: str = "") -> Dict[str, Any]:
+    """阶段流转唯一入口（v8.0.1）：状态 set_stage + 目录物理搬移。
+
+    「阶段即目录」不变量：任何阶段变更必须同时改 _topics.json 与物理目录，
+    否则 topic_dir 信任状态记录会指向不存在的目录（2026-11-17 全量验证发现的
+    破缺点：acceptance 晋级 ready、CLI/Web activate、CLI archive 等 4 处只改状态）。
+
+    Returns:
+        {topic_id, from, to, dir}；课题不存在抛 KeyError。
+    """
+    if to_stage not in STAGES:
+        raise ValueError(f"非法阶段: {to_stage}（合法值 {STAGES}）")
+    with state_lock():
+        data = load_state()
+        rec = get_topic(data, topic_id)
+        if not rec:
+            raise KeyError(f"课题不存在: {topic_id}")
+        from_stage = rec.get("stage", "")
+        set_stage(data, topic_id, to_stage, note)
+        save_state(data)
+    moved = move_topic_dir(topic_id, to_stage)
+    return {"topic_id": topic_id, "from": from_stage, "to": to_stage, "dir": moved}
+
+
+def move_to_rejected(topic_id: str) -> Optional["Path"]:  # noqa: F821
+    """否决流转的目录搬移：任意阶段 → _rejected-questions/（状态由 reject_topic 清）。"""
+    from pathlib import Path
+    import shutil as _shutil
+
+    src = topic_dir(topic_id)
+    if src is None:
+        return None
+    dst = _C.TOPICS_ROOT / REJECTED_DIRNAME / topic_id
+    if Path(src).resolve() == dst.resolve():
+        return dst
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        return dst
+    _shutil.move(str(src), str(dst))
+    return dst
+
+
 def reject_topic(data: Dict[str, Any], topic_id: str, reason: str) -> Dict[str, Any]:
     """问题候选否决：移入台账（保留否决理由，防重复立项）。"""
     rec = get_topic(data, topic_id) or {}

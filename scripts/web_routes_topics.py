@@ -144,13 +144,11 @@ class TopicsRoutesMixin:
                                  "error": f"当前阶段 {rec.get('stage')} 不可启动（仅 ready 或人工裁量）"},
                                 status=400)
                 return
-            with tstate.state_lock():
-                d = tstate.load_state()
-                tstate.set_stage(d, tid, "active", "人工立项启动（工作台）")
-                tstate.save_state(d)
-            tdir = tstate.topic_dir(tid)
+            # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
+            moved = tstate.transition(tid, "active", "人工立项启动（工作台）")
+            tdir = moved.get("dir") or tstate.topic_dir(tid)
             if tdir:
-                append_card_event(Path(tdir) / "topic-card.md", f"ready → active（人工立项启动，工作台）")
+                append_card_event(Path(tdir) / "topic-card.md", f"→ active（人工立项启动，工作台）")
             self._send_json({"success": True, "id": tid, "stage": "active"})
         except Exception as e:  # noqa: BLE001
             self._send_json({"success": False, "error": str(e)}, status=500)
@@ -172,11 +170,8 @@ class TopicsRoutesMixin:
                     return
                 tstate.reject_topic(d, tid, str(reason)[:300])
                 tstate.save_state(d)
-            tdir = web_base._PROJECT_ROOT / "research_topics" / "questions" / tid
-            if tdir.exists():
-                dest = web_base._PROJECT_ROOT / "research_topics" / "_rejected-questions" / tid
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                tdir.rename(dest)
+            # v8.0.1：任意阶段目录 → _rejected-questions/（不再假设 questions）
+            tstate.move_to_rejected(tid)
             self._send_json({"success": True, "id": tid, "rejected": True})
         except Exception as e:  # noqa: BLE001
             self._send_json({"success": False, "error": str(e)}, status=500)
@@ -193,15 +188,11 @@ class TopicsRoutesMixin:
             if not rec:
                 self._send_json({"success": False, "error": f"课题不存在: {tid}"}, status=404)
                 return
-            with tstate.state_lock():
-                d = tstate.load_state()
-                tstate.set_stage(d, tid, "archive", "收尾归档（人工，工作台）")
-                state_before = rec.get("stage", "")
-                tstate.save_state(d)
-            moved = tstate.move_topic_dir(tid, "archive")
-            if moved:
-                append_card_event(Path(moved) / "topic-card.md",
-                                  f"{state_before} → archive（收尾归档，工作台）")
+            # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
+            moved = tstate.transition(tid, "archive", "收尾归档（人工，工作台）")
+            if moved.get("dir"):
+                append_card_event(Path(moved["dir"]) / "topic-card.md",
+                                  f"{moved.get('from', '')} → archive（收尾归档，工作台）")
             self._send_json({"success": True, "id": tid, "stage": "archive"})
         except Exception as e:  # noqa: BLE001
             self._send_json({"success": False, "error": str(e)}, status=500)

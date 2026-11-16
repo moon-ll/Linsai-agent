@@ -1,5 +1,15 @@
 # 变更记录
 
+## v8.0.1 - 2026-11-17 全量验证+完善：阶段即目录不变量修复 + skill 注入校正 + web 路由单测
+
+> 背景（用户指令「全量验证+完善」）：对 v8.0.0 迁移做逐项核对，发现 2 个真缺陷与 1 个证据缺口，全部修复并补测试。
+
+- **「阶段即目录」不变量修复（P0）**：全量排查发现 6 个流转点中 4 个只改 _topics.json 不搬目录（acceptance 晋级 ready、CLI/Web activate、CLI archive、reject 非 questions 阶段）——状态信任的 topic_dir 会指向不存在目录。新增 `state.transition()`（状态+目录搬移唯一入口）与 `state.move_to_rejected()`，替换全部 8 处流转调用；新增 TestTransitionInvariant 6 用例锁定不变量。
+- **skill 注入全未命中修复（P0）**：deep_research._SKILL_INJECTIONS 旧前缀未含节标题中文序号（如「一、操作性五问」），8 个前缀 0 命中，fail-open 掩盖为空注入块。按 SKILL.md 真实节标题校正（literature-reading 五维笔记+通用纪律 / research-proposal 产出定位+操作性五问+方案六要素+质量递进链 / method-manual 判据口径表+参数溯源），复核 8/8 命中（注入 526-1336 字符/步）。
+- **迁移新颖性证据回填**：迁移课题此前 novelty 默认 0.0 绕过 A2 硬门证据；migrate_v7 增加回填（对全阶段其余课题+否决台账做确定性 2-gram Jaccard，排除自身），重放实测 21/21 有证据、最高相似度 0.192（无撞车风险）；迁移重放验证幂等（21 全 skip、台账不重复）。
+- **web 路由单测新增**：test_web_routes_topics 10 用例（看板/详情/自检/启动/否决/归档 + 目录搬移断言 + 参数校验 400/404；隔离数据域 + stub handler，不经 HTTP 子进程）；test_topic_pipeline 增至 24 用例。
+- **weekend_bridge 配置路径动态化**：_config_path 改经 constants.PROJECT_ROOT 动态读取（测试 root patch 完整隔离）。
+- **验证**：四维度全绿——module 3594/3594、web-ci 3707/3707（/api/topics 8 端点被虚拟用户测试自动发现纳入）、scenario/persona 54/54、test_version_monotonic OK；验收参数 7 项与设计文档逐一对账一致；cron wrapper 脚本存在且可执行；深研 dry-run 三步预期正确。
 ## v8.0.0 - 2026-11-17 架构迁移：全流程自动化 → 课题启动包工作台（用户裁决 2026-11-16）
 
 > 背景（用户裁决三条根因）：① 直接生成完整项目书内容庞杂，自动化多轮优化难收敛；② 多轮评审优化 token 消耗过大；③ 上下文限制下自动化不擅长多方信息、跨时间尺度的整合——应由人主导。v8 将全自动化产出定位为**课题启动包（proposal）**：文献阅读发掘科学问题 → 单遍深度研究探索方案 → 整合参考文献与课题报告；课题报告聚焦一个具体问题（区分于项目书）、可相互关联；协作引擎简化为研究工作台。设计纲领：docs/WORKBENCH-ARCHITECTURE.md。
