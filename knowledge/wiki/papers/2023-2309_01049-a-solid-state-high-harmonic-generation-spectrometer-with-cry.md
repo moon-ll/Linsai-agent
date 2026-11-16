@@ -2,7 +2,7 @@
 title: "2023-2309_01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry"
 type: "papers"
 created: "2026-08-29T08:43:39Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-11-15T21:22:40Z"
 tags: []
 related: ["pump-probe", "quantum metric", "三步模型", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 # 低温固体高次谐波光谱仪：支撑强场超快测量新工具

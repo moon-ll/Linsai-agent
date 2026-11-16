@@ -2,7 +2,7 @@
 title: "2025-2510_23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap"
 type: "papers"
 created: "2026-08-29T07:39:53Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-11-15T20:22:13Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "圆二色性", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2510.23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 • # Metallic Electro-Optic Effect in Twisted Double-Bilayer Graphene

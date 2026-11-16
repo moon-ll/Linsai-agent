@@ -2,7 +2,7 @@
 title: "2023-2305_03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi"
 type: "papers"
 created: "2026-08-29T11:51:19Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-11-15T21:22:39Z"
 tags: []
 related: ["Berry 曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体HHG", "强场电离", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2305.03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 • # Efficient high harmonic generation in nonlinear photonic moiré superlattice

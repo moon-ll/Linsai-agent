@@ -2,7 +2,7 @@
 title: "联合共格摩尔电荷密度波的动力学（EuTe₄ 多模态超快探测）"
 type: "papers"
 created: "2026-11-08T10:59:55Z"
-updated: "2026-11-12T18:22:25Z"
+updated: "2026-11-15T17:47:49Z"
 tags: ["moiré", "CDW", "EuTe4", "tr-XRD", "UED", "tr-ARPES", "序参量动力学", "超快探测"]
 related: ["arpes", "序参量超快读数", "摩尔超晶格", "电荷密度波", "超快电子衍射"]
 source_raw: "2025-2509.16493-dynamics-of-a-jointly-commensurate-moiré-charge-density-wave.md"

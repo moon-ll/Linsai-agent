@@ -2,7 +2,7 @@
 title: "压缩光驱动的阈上电离微观分析"
 type: "papers"
 created: "2026-08-21T04:50:52Z"
-updated: "2026-10-25T19:00:48Z"
+updated: "2026-11-15T21:22:44Z"
 tags: ["ATI", "压缩光", "强场电离", "光子统计", "量子光场强场物理"]
 related: ["BSV驱动HHG", "亮压缩真空", "强场电离", "明亮压缩真空", "量子光场调控电离", "阈上电离", "非经典光场与强场物理"]
 source_raw: "2025-2508.01621-microscopic-analysis-of-above-threshold-ionization-driven-by.md"
@@ -11,6 +11,8 @@ confidence: 0.65
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+used_by_proposals: ["general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 # 压缩光驱动的阈上电离微观分析

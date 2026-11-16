@@ -2,7 +2,7 @@
 title: "2020-2011_11079-low-frequency-and-moiré-floquet-engineering-a-review"
 type: "papers"
 created: "2026-08-29T10:12:36Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-11-15T20:22:14Z"
 tags: []
 related: ["Berry 曲率", "arpes", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.11079-low-frequency-and-moiré-floquet-engineering-a-review.md"
@@ -12,8 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
-used_by_proposals: ["general-floquet-20261107"]
-proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
+used_by_proposals: ["general-floquet-20261107", "general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-floquet-20261107': ['adversarial-review'], 'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 • # Low-frequency and Moiré Floquet engineering: a review

@@ -2,7 +2,7 @@
 title: "2019-1910_04711-floquet-engineered-topological-flat-bands-in-irradiated-twis"
 type: "papers"
 created: "2026-08-29T11:08:19Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-11-15T20:22:21Z"
 tags: []
 related: ["Berry 曲率", "圆二色性", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2019-1910.04711-floquet-engineered-topological-flat-bands-in-irradiated-twis.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 • # Floquet-Engineered Topological Flat Bands in Irradiated Twisted Bilayer Graphene

@@ -2,7 +2,7 @@
 title: "Low-frequency and Moiré Floquet engineering: a review — 精读笔记"
 type: "papers"
 created: "2026-10-04T12:05:51Z"
-updated: "2026-10-31T11:41:34Z"
+updated: "2026-11-15T20:22:19Z"
 tags: ["Floquet工程", "moiré", "扭转石墨烯", "TMD", "拓扑相变", "低频驱动", "强场超快"]
 related: ["Floquet理论", "arpes", "floquet-engineering", "moiré超晶格", "光驱动拓扑相变", "强场probe", "强场超快", "强场超快光学"]
 source_raw: "2024-1906.12135-low-frequency-and-moiré-floquet-engineering-a-review.md"
@@ -11,6 +11,8 @@ confidence: 0.5
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-moire-strong-field-probe-20260726"]
+proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversarial-review']}"
 ---
 
 # Low-frequency and Moiré Floquet engineering: a review — 精读笔记
