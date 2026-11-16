@@ -2,6 +2,11 @@
 
 本目录存放 LinSai-CoPilot 的所有 Python 工具脚本。
 
+> **v8.0.0 注记（2026-11-17）**：本文件的历史清单为 v7 时期快照（行数/清单已过时，
+> 以目录为准）。v8 核心新增：`topic_pipeline/` 包（课题启动包管线，见
+> `docs/WORKBENCH-ARCHITECTURE.md`）、`web_routes_topics.py`、`workbench_monitor.py`；
+> v7 优化环专属脚本已归档至 `archive/v7-optimization/`（归档不删除）。
+
 ## 开发规范
 
 - **仅使用 Python 标准库**，禁止引入第三方依赖

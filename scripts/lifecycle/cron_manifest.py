@@ -7,6 +7,11 @@
 "调度表达式漂移"（同名 cron 存在但跑错了时间）。本模块把期望拓扑
 声明为单一真相源：
 
+  v8.0.0 注记（2026-11-16）：本清单为 v7 优化环 cron 拓扑，已随优化环停用退役；
+  v8 实际调度清单见 topic_pipeline/cron.py 的 V8_CRON_JOBS 与
+  workbench_monitor.V8_CRON_EXPECTED。不要用 --setup-cron-v2 重装本清单
+  （会复活已停用的优化环 job）。
+
   - framework.py 安装时对照清单创建（幂等 helper 已在 v6.8.53 落地）；
   - lifecycle_monitor._check_cron_status 用 validate_cron_topology() 对账，
     检出缺失/重复/调度漂移三类问题并触发自动修复。

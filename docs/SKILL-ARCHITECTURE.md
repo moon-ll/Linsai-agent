@@ -1,7 +1,15 @@
-# Skill 架构（v7.0.0 落地 / v7.0.4 as-built 刷新）
+# Skill 架构（v7.0.0 落地 / v7.0.4 as-built 刷新 / v8.0.0 消费方更新）
 
 > 2026-09-25 用户裁决：项目从"prompt 驱动"迁移为"skill 驱动"运转。核心目标：产出高质量课题。
 > 人工处理（用户指令/评审团）只作兜底，能力沉淀进 skill 让自动链路自主达到质量。
+>
+> **v8.0.0 消费方变更（2026-11-16）**：v7 优化环退役后，skill 消费方收敛为——
+> ① v8 深研链 `topic_pipeline.deep_research`（B1 注入 literature-reading 节、
+> B2/B3 注入 research-proposal 节、B3 注入 method-manual 参数溯源节，经 skill_loader fail-open）；
+> ② 知识库链（kb_distill / method-manual 纪律）继续；
+> ③ `nsfc-writing` / `quality-review` 标注 legacy（仅供人工项目书场景，hermes agent
+> 会话仍可经 trusted 目录加载）。本文件其余章节描述的 v7 消费方（optimize/executor/
+> hermes_pipeline/idea_generator/panel_review）已随优化环归档，历史参考。
 
 ## 一、现状诊断（侦察结论）
 

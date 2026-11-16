@@ -1,5 +1,17 @@
 # 变更记录
 
+## v8.0.0 - 2026-11-17 架构迁移：全流程自动化 → 课题启动包工作台（用户裁决 2026-11-16）
+
+> 背景（用户裁决三条根因）：① 直接生成完整项目书内容庞杂，自动化多轮优化难收敛；② 多轮评审优化 token 消耗过大；③ 上下文限制下自动化不擅长多方信息、跨时间尺度的整合——应由人主导。v8 将全自动化产出定位为**课题启动包（proposal）**：文献阅读发掘科学问题 → 单遍深度研究探索方案 → 整合参考文献与课题报告；课题报告聚焦一个具体问题（区分于项目书）、可相互关联；协作引擎简化为研究工作台。设计纲领：docs/WORKBENCH-ARCHITECTURE.md。
+
+- **任务0 设计**：docs/WORKBENCH-ARCHITECTURE.md（工作流程 A 文献链/B 深研链/C 验收自检 + 两个人工节点；验收标准 A1-A4+G1-G2；迁移方案；cron 清单；代码处置清单）。
+- **任务1 新管线**：新增 `scripts/topic_pipeline/` 包 14 模块 + CLI shim `topic_pipeline.py`——registration（问题候选注册，A2 新颖性硬门：中文 2-gram Jaccard <0.50 对全阶段课题+否决台账）、deep_research（单遍深研 B1 背景/researcher → B2 问题/analyst → B3 方案/writer，skill_loader 注入纪律节，产物校验，缺口补 2 次不过 → needs_human）、assemble（B4 零 LLM 组装 + G1 ≤8000 字自适应收缩 + KB 方法素材包挂载）、acceptance（六项自检 kickoff-check.json 落盘）、migration（v7 复制式迁移）、daily（每日 worker，配额 memory/config/workbench.json）、cron（幂等安装）、weekend_bridge（周末链桥接）、hermes_runner（继承 v6.8.46 API 错误防线 + step_usage 计量）、workbench_monitor（轻量健康检查）。阶段即目录：questions→kickoff 物理搬移；状态由目录+课题卡承载，_topics.json 仅轻量索引。新增 test_topic_pipeline 16 用例（零 LLM 零 hermes）。
+- **任务2 迁移**：21 个 v7 存量课题全部迁入 research_topics/（15 optimizing→kickoff、1 pending_review→ready、5 archived→archive、否决台账 6 条）；复制式迁移（复制不删除），旧域 research_proposals/ 原位保留 + README-v7-LEGACY.md 标注；迁移报告 research_topics/_audit/v8-migration-report.json；问题陈述四级回退提取；验收自检全量跑，v7 材料缺口如实记录由深研补齐。
+- **任务3 清理**：v7 优化环专属代码 28 个归档 scripts/archive/v7-optimization/（自成长元环/旧交互式管线/v3.5 课题管理/一次性运维工具/周末输出端）+ 测试 8 个归档 scripts/tests/archive/；混合套件精修（test_core/test_mechanism_hardening/test_ai_pattern_anchor_binding/test_proposal_state_merge/test_governance_routing）；归档前静态校验无保留代码引用。
+- **止血**：v7 优化环 14 个 cron 停用（micro-scheduler/side-worker 每 5 分钟、orchestrate/repair/panel-review/prompt-optimize/self-optimize/retrospective/monitor/daily-sync/周末输出链×4），审计 research_topics/_audit/v8-cron-teardown.json；保留文献/KB/备份链 23 个。
+- **任务4 运转**：新增 lc-topic-daily（工作日 09:30 深研 worker）+ lc-workbench-monitor（6h 轻量监控）经 topic_pipeline --setup-cron 幂等安装（实测 23 活跃）；cron_manifest.py 加退役注记（勿再 --setup-cron-v2）；AGENTS.md/README/docs/ARCHITECTURE/docs/PROJECT-STRUCTURE/docs/SKILL-ARCHITECTURE 全部重写为 v8；VERSION 8.0.0。
+- **任务5 工作台**：README/AGENTS 定位「林赛协作引擎」→「林赛研究工作台」；Web 新增 /api/topics/* 路由与课题工作台看板页（questions/kickoff/ready/active 四列 + 启动/否决/归档法定节点按钮）；copilot_engine 定位改写为工作台协作助手；周末输入链 compose 的 new/merge 路由默认落到 topics 域（weekend_register 模式可回滚 legacy_proposals），topic_match 数据源统一两域视图。
+- **验证**：全量 module 回归 3576/3576 绿（339 个 v7 优化环断言随模块归档移出，新增 16 用例）；py_compile 全量通过；test_version_monotonic 守门；v7→v8 迁移幂等重放验证。
 ## v7.3.86 - 2026-11-16 MiniMax 池系统性 token 治理：双烧通道删除 + weekend_output 补注册 + 机械/判断类六处 glm-first + think-only 重试观测字段
 
 > 背景：11-16 凌晨 MiniMax 额度恢复后 5 小时烧 142k token（11-14/15 两天配额尽零消耗后的积压集中释放），账本归因三条结构性根因：① 双烧通道占当日可见消耗 38%——literature_service 在 hermes researcher 超时（480s，内部已烧多轮）后把同一份 ~29k 字符检索 prompt 无标签全文直灌 M3（无联网能力，两起共 61.4k token、router 重发 32.4k 仅产出 171 字符，10-29 以来累计 40 对）；② v7.3.82 停 kimi 后 14 处无 prefer 标签直调全部先打 M3（此前烧 kimi 池）——"之前没这么严重"的结构性原因；③ M3 思考不可关（仅 GLM 支持 thinking:disabled），直调单次 2.27k→3.23k→4.57k token/次，v7.3.81 think-only 升预算重试 11-16 首次真实生效 2 对（4096 白烧 + 重试侧 7.7k/10.7k）。用户裁决（2026-11-16 方案批准）：deep_read 方案B 直接删；weekend_output 不关思考；机械/判断类名单照单。
