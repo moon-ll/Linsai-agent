@@ -2,9 +2,9 @@
 title: "非中心对称结构畸变在交错磁 MnTe 中的光学特征"
 type: "papers"
 created: "2026-11-09T04:53:34Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["强场超快光学", "交错磁性", "MnTe", "结构畸变", "偏振光谱", "第一性原理"]
-related: ["偏振响应", "对称性破缺", "强场超快", "强场超快光学", "磁点群", "结构-磁序耦合", "超快结构动力学"]
+related: ["偏振响应", "对称性破缺", "强场超快", "强场超快光学", "泵浦探测", "磁点群", "结构-磁序耦合", "超快结构动力学"]
 source_raw: "2025-2503.17742-optical-signatures-of-noncentrosymmetric-structural-distorti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -111,6 +111,7 @@ review_status: "pending"
 - [[对称性破缺]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[磁点群]]
 - [[结构-磁序耦合]]
 - [[超快结构动力学]]

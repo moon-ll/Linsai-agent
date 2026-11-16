@@ -165,7 +165,8 @@ class TaskRoutesMixin:
             import llm_router as lr
             router = lr.LLMRouter()
             messages = [{"role": "user", "content": user_msg}]
-            resp, usage, provider = router.call_llm(sys_prompt, messages)
+            # v7.3.86: 任务拆解为结构化判断任务，prefer=governance 走 glm-first
+            resp, usage, provider = router.call_llm(sys_prompt, messages, prefer="governance")
             # 解析 JSON
             import json as _json
             # 清理可能的 markdown 代码块包裹

@@ -2,9 +2,9 @@
 title: "2026-2608_03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o"
 type: "papers"
 created: "2026-08-29T02:25:44Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["CrSb", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
+related: ["CrSb", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2608.03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[自旋劈裂]]
 - [[自旋泵浦]]
 - [[莫尔超晶格]]

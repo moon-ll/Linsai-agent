@@ -2,9 +2,9 @@
 title: "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro"
 type: "papers"
 created: "2026-11-01T16:14:25Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-11-16T05:30:15Z"
 tags: []
-related: ["2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros", "2609.20085", "High Harmonic Generation", "ZnO", "pump-probe", "再碰撞", "固体HHG", "固体高次谐波", "带内电流", "带间极化", "强场超快", "强场驱动", "能带结构", "贝里曲率", "贝里相位", "超快电子动力学", "载流子动力学", "退相干", "阿秒科学", "非平衡态", "非平衡物理", "高次谐波", "高次谐波生成"]
+related: ["2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros", "2609.20085", "High Harmonic Generation", "ZnO", "pump-probe", "再碰撞", "固体HHG", "固体高次谐波", "带内电流", "带间极化", "强场超快", "强场驱动", "泵浦探测", "能带结构", "贝里曲率", "贝里相位", "超快电子动力学", "载流子动力学", "退相干", "阿秒科学", "非平衡态", "非平衡物理", "高次谐波", "高次谐波生成"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -61,6 +61,7 @@ updated_at: "2026-11-08T01:04:57Z"
 - [[带间极化]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[能带结构]]
 - [[贝里曲率]]
 - [[贝里相位]]

@@ -2,9 +2,9 @@
 title: "2025-2508_16940-phonon-anharmonicity-driven-charge-density-wave-transition-a"
 type: "papers"
 created: "2026-09-27T00:17:42Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2508.16940", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "莫尔超晶格"]
+related: ["2508.16940", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "泵浦探测", "莫尔超晶格"]
 source_raw: "2025-2508.16940-phonon-anharmonicity-driven-charge-density-wave-transition-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -179,5 +179,6 @@ merged_from: ["wiki/papers/2508.16940.md"]
 - [[强场超快]]
 - [[强场超快探测]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2024-2406_05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g"
 type: "papers"
 created: "2026-08-29T09:33:23Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "arpes", "二次谐波产生", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["Berry 曲率", "Berry曲率", "arpes", "二次谐波产生", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "泵浦探测", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -153,6 +153,7 @@ digest_level: "fulltext"
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[时间分辨ARPES]]
+- [[泵浦探测]]
 - [[电荷密度波]]
 - [[莫尔超晶格]]
 - [[量子几何]]

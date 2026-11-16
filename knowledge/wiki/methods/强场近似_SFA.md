@@ -2,9 +2,9 @@
 title: "强场近似（SFA，含 Lewenstein 模型）"
 type: "methods"
 created: "2026-11-15T16:10:50Z"
-updated: "2026-11-15T16:10:52Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["方法学", "#type/method"]
-related: ["Lewenstein模型", "TDSE", "三步模型", "固体HHG机制", "高次谐波产生"]
+related: ["Lewenstein模型", "TDSE", "三步模型", "固体HHG", "固体HHG机制", "截止定律", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.7
@@ -49,6 +49,8 @@ SFA 忽略库仑长程作用：截止偏低估（库仑修正 +~1.3U_p 量级观
 - [[Lewenstein模型]]
 - [[TDSE]]
 - [[三步模型]]
+- [[固体HHG]]
 - [[固体HHG机制]]
+- [[截止定律]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

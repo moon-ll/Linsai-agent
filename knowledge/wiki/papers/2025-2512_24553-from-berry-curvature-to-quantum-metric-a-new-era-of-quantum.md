@@ -2,9 +2,9 @@
 title: "2025-2512_24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum"
 type: "papers"
 created: "2026-09-25T20:29:48Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2412.17809", "2512.24553", "Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "quantum metric", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "非线性光学"]
+related: ["2412.17809", "2512.24553", "Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "quantum metric", "强场超快", "强场驱动", "泵浦探测", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2512.24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -169,6 +169,7 @@ merged_from: ["wiki/papers/2512.24553.md"]
 - [[quantum metric]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子几何反演]]

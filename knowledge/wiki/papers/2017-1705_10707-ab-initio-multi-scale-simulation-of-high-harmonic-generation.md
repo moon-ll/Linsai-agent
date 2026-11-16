@@ -2,7 +2,7 @@
 title: "固体高次谐波产生的从头算多尺度模拟（Ab-initio multi-scale simulation of HHG in solids）"
 type: "papers"
 created: "2026-10-06T18:50:34Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T02:01:40Z"
 tags: ["HHG", "TDDFT", "多尺度模拟", "固体谐波", "从头算", "强场超快", "2017"]
 related: ["TDDFT", "TDDFT微观响应", "介观传播效应", "固体HHG", "固体高次谐波", "固体高次谐波产生", "多尺度耦合", "强场超快", "强场超快光学", "相位匹配", "高次谐波产生"]
 source_raw: "2017-1705.10707-ab-initio-multi-scale-simulation-of-high-harmonic-generation.md"
@@ -11,6 +11,8 @@ confidence: 0.7
 digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
+used_by_proposals: ["general-chiral-hhg-20261101"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 ---
 
 # 固体高次谐波产生的从头算多尺度模拟

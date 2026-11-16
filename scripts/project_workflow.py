@@ -199,7 +199,9 @@ def ai_plan_units(project_id: str, max_units: int = 5) -> dict:
 
     messages = [{"role": "user", "content": user_prompt}]
     try:
-        response, _usage, _provider = _try_llm_router.router.call_llm(system_prompt, messages)
+        # v7.3.86: 课题拆单元为结构化判断任务，prefer=governance 走 glm-first
+        response, _usage, _provider = _try_llm_router.router.call_llm(
+            system_prompt, messages, prefer="governance")
     except Exception as e:
         raise ValueError(f"LLM 调用失败: {e}")
 

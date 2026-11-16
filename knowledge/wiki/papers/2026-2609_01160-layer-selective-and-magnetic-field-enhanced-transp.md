@@ -2,9 +2,9 @@
 title: "2026-2609_01160-layer-selective-and-magnetic-field-enhanced-transp"
 type: "papers"
 created: "2026-09-04T10:54:31Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-11-16T05:30:15Z"
 tags: []
-related: ["强场超快", "能谷电子学", "量子输运"]
+related: ["强场超快", "泵浦探测", "能谷电子学", "量子输运"]
 source_raw: "2026-2609.01160-layer-selective-and-magnetic-field-enhanced-transp.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,6 +78,7 @@ digest_level: "abstract"
 ## 关联概念
 
 - [[强场超快]]
+- [[泵浦探测]]
 - [[能谷电子学]]
 - [[量子输运]]
 <!-- /linsai-wikilinks -->

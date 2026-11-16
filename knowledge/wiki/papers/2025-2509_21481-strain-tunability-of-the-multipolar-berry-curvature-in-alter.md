@@ -2,9 +2,9 @@
 title: "2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter"
 type: "papers"
 created: "2026-09-26T23:17:04Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["Berry curvature dipole", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "谷极化", "量子几何", "非线性光学", "非线性霍尔效应"]
+related: ["Berry curvature dipole", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "泵浦探测", "相干声子", "自旋劈裂", "谷极化", "量子几何", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2509.21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -132,6 +132,7 @@ digest_level: "fulltext"
 - [[圆二色性]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[相干声子]]
 - [[自旋劈裂]]
 - [[谷极化]]

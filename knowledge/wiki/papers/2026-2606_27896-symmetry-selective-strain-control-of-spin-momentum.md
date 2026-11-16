@@ -2,9 +2,9 @@
 title: "2026-2606_27896-symmetry-selective-strain-control-of-spin-momentum"
 type: "papers"
 created: "2026-08-29T14:27:12Z"
-updated: "2026-10-31T12:59:12Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["交变磁体", "强场超快", "强场超快光学", "强场驱动", "相干声子", "能谷电子学", "自旋劈裂", "自由电子激光", "莫尔超晶格", "谷极化", "超快磁光", "超快自旋动力学", "量子几何", "量子几何张量", "阿秒科学"]
+related: ["交变磁体", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "相干声子", "能谷电子学", "自旋劈裂", "自由电子激光", "莫尔超晶格", "谷极化", "超快磁光", "超快自旋动力学", "量子几何", "量子几何张量", "阿秒科学"]
 source_raw: "2026-2606.27896-symmetry-selective-strain-control-of-spin-momentum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -159,6 +159,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[相干声子]]
 - [[能谷电子学]]
 - [[自旋劈裂]]

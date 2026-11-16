@@ -1,5 +1,15 @@
 # 变更记录
 
+## v7.3.86 - 2026-11-16 MiniMax 池系统性 token 治理：双烧通道删除 + weekend_output 补注册 + 机械/判断类六处 glm-first + think-only 重试观测字段
+
+> 背景：11-16 凌晨 MiniMax 额度恢复后 5 小时烧 142k token（11-14/15 两天配额尽零消耗后的积压集中释放），账本归因三条结构性根因：① 双烧通道占当日可见消耗 38%——literature_service 在 hermes researcher 超时（480s，内部已烧多轮）后把同一份 ~29k 字符检索 prompt 无标签全文直灌 M3（无联网能力，两起共 61.4k token、router 重发 32.4k 仅产出 171 字符，10-29 以来累计 40 对）；② v7.3.82 停 kimi 后 14 处无 prefer 标签直调全部先打 M3（此前烧 kimi 池）——"之前没这么严重"的结构性原因；③ M3 思考不可关（仅 GLM 支持 thinking:disabled），直调单次 2.27k→3.23k→4.57k token/次，v7.3.81 think-only 升预算重试 11-16 首次真实生效 2 对（4096 白烧 + 重试侧 7.7k/10.7k）。用户裁决（2026-11-16 方案批准）：deep_read 方案B 直接删；weekend_output 不关思考；机械/判断类名单照单。
+
+- **P0 双烧通道删除**（`literature_service.py`）：`_dispatch_researcher` / `_dispatch_deep_read` 两处方案B（hermes 失败后同 prompt 经 llm_gateway 直调）整体删除——失败/超时直接返回空列表 / 占位符，上游已验证安全（executor lit_search 空结果按"无新论文"成功放行仅异常才重试；deep_read 占位符被 `_fallback_read` 视为有效 content，不污染 KB）。
+- **P1a weekend_output 补注册**（`llm_router.py` TASK_PROVIDER_PREFS）：`("glm", "glm-fallback")`——TASK_MAX_TOKENS 早有 16384 预算、偏好漏注册的纯遗漏；不并入 TASKS_DISABLE_THINKING（长文生成类不关思考）。
+- **P1b 六处机械/判断类补 prefer="governance"**（glm-first）：chat_archive 关键词提取 / kb_merger 双页融合 / web_routes_system 审核判定 / web_routes_tasks 与 project_workflow 任务拆解 / executor gap_identify gaps JSON。保留 M3 不动（执行/生成类既有分工）：copilot_engine、idea_generator、executor update_vision、proposal_writer 族；learning_engine 待观测（共享 wrapper，下轮账本看分布）。
+- **P2 think-only 升预算重试观测字段**：`step_usage.record_call` / `llm_router._record_llm_call` 增加性 note 字段，升预算重试行记 `note="think_only_retry:<预算>"`——不改行为，24-48h 后按 completion 分布再裁决是否下调 8192（当前仅 2 对样本，证据不足不硬调）。
+- **验证**：新增 `test_literature_no_dual_burn.py`（hermes 失败→空列表/占位符且 llm_complete 零调用×2 + 成功路径不受影响×2）4/4；新增 `test_governance_routing.py`（weekend_output 注册/不关思考 + 六处标签静态守卫 + note 链路）10/10；既有 `test_llm_router_no_think.py` 回归 8/8；九个改动文件 py_compile 通过。部署后 24-48h 账本对照：双烧对数→0、无标签 minimax 直调降幅 ≥80%、直调单次均值（基线 4.57k）持平或降。
+
 ## v7.3.85 - 2026-11-15 人名页噪音事件治理：83 张空壳人名页隔离 + 5840 条假边剥离 + 生产端三处止血
 
 > 背景：2026-11-15 晚巡检（用户「你看看你有什么可以做的」）发现进行中的知识库质量事件，全部尚在未提交区：① 周末输出端（knowledge_output / weekend_pipeline.output_jobs）从归档课题/简报萃取 people 实体时无人名噪音过滤，11-14/15 产出 83 张人名页经查 83/83 为噪音（裸姓氏 Ding/Han/Liu、组指代「Ghimire 等人」「Kivshar（研究组）」、affiliation 填「未在文中提及」的空壳）；② kb_linker 标题提及匹配把 people 页标题当概念词表且纯拉丁标题走大小写不敏感子串匹配（"Han" 命中 "Hamilton"），全库泵出约 2000 条假 related 边（Ding×705 / Liu×238 / Lee×110 / Yang×104），波及 2862 页；③ briefing stub 重复家族 固体HHG / 固体 HHG（标题空格变体）并存。同型前科：v7.2.75（162 页正文提及造出 1478 条假边）、v7.2.16（人名启发式剔除）。

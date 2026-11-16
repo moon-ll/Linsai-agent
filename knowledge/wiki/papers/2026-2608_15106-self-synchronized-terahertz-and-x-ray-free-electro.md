@@ -2,9 +2,9 @@
 title: "2026-2608_15106-self-synchronized-terahertz-and-x-ray-free-electro"
 type: "papers"
 created: "2026-08-29T13:42:14Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["deepxiv-论文库", "深度解析", "强场非平衡态动力学"]
-related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "固体HHG", "强场驱动", "波荡器", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒脉冲串"]
+related: ["2026-2608_18905-remarkable-enhancement-of-high-harmonic-generation", "2606.02238", "2608.18905", "Self-Synchronized Terahertz and X-Ray Free-Electron Lasers from a Single Pre-Bunched Electron Beam", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "固体HHG", "强场驱动", "波荡器", "泵浦探测", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒脉冲串"]
 source_raw: "2026-2608.15106-self-synchronized-terahertz-and-x-ray-free-electro.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -172,6 +172,7 @@ Gap: THz + X 射线 FEL 泵浦-探测实验需要严格的时间同步, 但现�
 - [[固体HHG]]
 - [[强场驱动]]
 - [[波荡器]]
+- [[泵浦探测]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]
 - [[量子几何]]

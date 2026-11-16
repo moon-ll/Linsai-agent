@@ -2,7 +2,7 @@
 title: "2020-2003_02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat"
 type: "papers"
 created: "2026-08-29T11:10:01Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T02:01:42Z"
 tags: []
 related: ["Berry 曲率", "TDDFT", "交变磁体", "反常速度", "含时密度泛函", "固体HHG", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2020-2003.02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat.md"
@@ -12,6 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
+used_by_proposals: ["general-chiral-hhg-20261101"]
+proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 ---
 
 • # Structure- and laser-gauges for the semiconductor Bloch equations in high-harmonic generation in solids

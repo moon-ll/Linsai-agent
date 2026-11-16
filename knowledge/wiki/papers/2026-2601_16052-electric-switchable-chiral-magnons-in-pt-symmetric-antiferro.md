@@ -2,9 +2,9 @@
 title: "电场可开关的 PT 对称反铁磁体中的手性磁振子"
 type: "papers"
 created: "2026-11-10T04:58:59Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["PT对称反铁磁", "手性磁振子", "电场开关", "磁振子自旋流", "强场超快光学"]
-related: ["反铁磁绝缘体", "强场超快", "强场超快光学", "磁振子手性劈裂", "自旋流", "隐藏偶极矩", "非易失磁控"]
+related: ["反铁磁绝缘体", "强场超快", "强场超快光学", "泵浦探测", "磁振子手性劈裂", "自旋流", "隐藏偶极矩", "非易失磁控"]
 source_raw: "2026-2601.16052-electric-switchable-chiral-magnons-in-pt-symmetric-antiferro.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -95,6 +95,7 @@ review_status: "pending"
 - [[反铁磁绝缘体]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[磁振子手性劈裂]]
 - [[自旋流]]
 - [[隐藏偶极矩]]

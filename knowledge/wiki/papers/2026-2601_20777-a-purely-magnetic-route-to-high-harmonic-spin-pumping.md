@@ -2,9 +2,9 @@
 title: "A Purely Magnetic Route to High-Harmonic Spin Pumping"
 type: "papers"
 created: "2026-08-28T10:32:40Z"
-updated: "2026-10-25T19:02:36Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["papers", "高次谐波", "spin-pumping", "ultrafast-magnetism", "strong-field-optics", "nonlinear-spin-response"]
-related: ["2601.20777", "arpes", "general-order-parameter-ultrafast-readout-20260727", "一般序参量超快读出", "交变磁体", "强场超快", "强场驱动", "强场驱动磁化动力学", "自旋泵浦", "超快磁光", "量子输运", "高次谐波产生"]
+related: ["2601.20777", "arpes", "general-order-parameter-ultrafast-readout-20260727", "一般序参量超快读出", "交变磁体", "强场超快", "强场驱动", "强场驱动磁化动力学", "泵浦探测", "自旋泵浦", "超快磁光", "量子输运", "高次谐波产生"]
 source_raw: "2026-2601.20777-a-purely-magnetic-route-to-high-harmonic-spin-pumping.md"
 growth_stage: "growing"
 confidence: 0.65
@@ -210,6 +210,7 @@ Ly 等人提出的"purely magnetic route"如果真能做到，意思是：**让�
 - [[强场超快]]
 - [[强场驱动]]
 - [[强场驱动磁化动力学]]
+- [[泵浦探测]]
 - [[自旋泵浦]]
 - [[超快磁光]]
 - [[量子输运]]

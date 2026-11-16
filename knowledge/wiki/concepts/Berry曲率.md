@@ -2,9 +2,9 @@
 title: "Berry曲率"
 type: "concepts"
 created: "2026-11-15T16:08:23Z"
-updated: "2026-11-15T16:08:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["type/concept", "topic/HHG", "topic/强场超快"]
-related: ["Berry曲率偶极", "固体HHG", "能谷电子学", "贝里联络", "量子几何张量", "量子度规"]
+related: ["Berry 曲率", "Berry曲率偶极", "反常速度", "反常霍尔效应", "固体HHG", "能谷电子学", "贝里联络", "量子几何", "量子几何张量", "量子度规"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -28,10 +28,14 @@ Berry 曲率 Ω_n,ab(k) 是能带 n 在动量空间 k 点的规范不变二阶�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Berry曲率偶极]]
+- [[反常速度]]
+- [[反常霍尔效应]]
 - [[固体HHG]]
 - [[能谷电子学]]
 - [[贝里联络]]
+- [[量子几何]]
 - [[量子几何张量]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

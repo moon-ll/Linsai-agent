@@ -2,9 +2,9 @@
 title: "BSE 贝特-萨尔皮特方程"
 type: "methods"
 created: "2026-11-15T16:30:33Z"
-updated: "2026-11-15T16:30:34Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["方法学", "#type/method"]
-related: ["Bethe-Salpeter方程", "GW近似", "MoS₂_单层_A_B_激子共振", "固体HHG"]
+related: ["Bethe-Salpeter方程", "GW近似", "MoS₂_单层_A_B_激子共振", "TDDFT", "固体HHG", "强场驱动"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.7
@@ -47,5 +47,7 @@ BSE 是线性响应/激子谱方法：不给含时动力学（强场驱动下的
 - [[Bethe-Salpeter方程]]
 - [[GW近似]]
 - [[MoS₂_单层_A_B_激子共振]]
+- [[TDDFT]]
 - [[固体HHG]]
+- [[强场驱动]]
 <!-- /linsai-wikilinks -->

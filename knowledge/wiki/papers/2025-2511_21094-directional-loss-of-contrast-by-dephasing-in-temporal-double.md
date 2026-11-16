@@ -2,9 +2,9 @@
 title: "2025-2511_21094-directional-loss-of-contrast-by-dephasing-in-temporal-double"
 type: "papers"
 created: "2026-08-29T11:16:30Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["Berry 曲率", "FROG", "TDSE", "交变磁体", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快探测", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒条纹相机", "阿秒脉冲合成"]
+related: ["Berry 曲率", "FROG", "TDSE", "交变磁体", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快探测", "强场驱动", "泵浦探测", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒条纹相机", "阿秒脉冲合成"]
 source_raw: "2025-2511.21094-directional-loss-of-contrast-by-dephasing-in-temporal-double.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,6 +134,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场超快探测]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[莫尔超晶格]]
 - [[载波包络相位]]
 - [[量子几何]]

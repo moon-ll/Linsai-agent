@@ -116,6 +116,7 @@ def record_call(
     output_chars: int = 0,
     usage: Optional[Dict[str, Any]] = None,
     error: str = "",
+    note: str = "",
 ) -> bool:
     """追加一条调用记录。
 
@@ -124,6 +125,8 @@ def record_call(
         name: 调用对象（provider 名 或 hermes profile 名）
         usage: API 返回的 {prompt_tokens, completion_tokens}（可缺失）
         error: 失败原因摘要（success=false 时）
+        note: v7.3.86 观测标注（如 think_only_retry:16384）——加性字段，
+            聚合按固定键遍历不受影响，供预算调优回溯取证
     """
     if _in_test_context():
         return False
@@ -139,6 +142,7 @@ def record_call(
         "prompt_chars": int(prompt_chars or 0),
         "output_chars": int(output_chars or 0),
         "error": (error or "")[:200],
+        "note": (note or "")[:120],
     }
     pt = ct = None
     if isinstance(usage, dict):

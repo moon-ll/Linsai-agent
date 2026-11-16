@@ -184,9 +184,11 @@ def extract_keywords(session_id: str, force: bool = False) -> List[str]:
             f"对话摘要:\n{summary}\n\n关键词:"
         )
 
+        # v7.3.86: 关键词提取为机械任务，prefer=governance 走 glm-first
         resp = lr.call_llm(
             "你是一个严谨的信息整理助手，只输出关键词列表。",
             [{"role": "user", "content": prompt}],
+            prefer="governance",
         )
 
         # 解析 LLM 返回的关键词

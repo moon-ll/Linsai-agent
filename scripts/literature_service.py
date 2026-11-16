@@ -884,12 +884,19 @@ class LiteratureService:
     def _dispatch_researcher(self, prompt: str, source: str) -> List[Dict[str, Any]]:
         """委托 hermes researcher 联网检索并解析返回结果。
 
-        优先通过 hermes CLI oneshot 模式（与简报一致），
-        不可用时降级为 LLM 网关直调。
+        通过 hermes CLI oneshot 模式派发（与简报工作流一致）；失败/超时
+        直接返回空列表——调用方 search() 空结果按"无新论文"成功放行
+        （executor lit_search 仅异常才 success:False 触发重试），无重试风暴。
+
+        v7.3.86: 删除旧方案B降级直调（hermes 失败后同 prompt 全文经
+        llm_gateway 直调，落全局 minimax 链）——降级端无联网能力，检索
+        prompt 只能凭参数化知识硬答：11-16 账本实证两起双烧共 61.4k
+        token（hermes 480s 超时空烧 29.1k + router 全文重发 32.4k 仅
+        产出 171 字符），占当日 MiniMax 池可见消耗 38%，近乎纯烧。
         """
         results: List[Dict[str, Any]] = []
 
-        # 方案 A：通过 hermes CLI oneshot 模式（与简报工作流一致）
+        # hermes agent loop（多步 web_search）
         # v7.3.81: 超时 300→480——researcher 全库成功分布 p99=441s、
         # max=633s，300 只盖到 p90=232s（账本 74 次超时恰卡在 300s 档，
         # 属可自然完成的近失杀）；对齐 executor v7.3.45 梯度化思路按
@@ -904,20 +911,12 @@ class LiteratureService:
                     return results
         except Exception as e:
             if _log:
-                _log.warning(f"[LiteratureService] hermes agent 调用失败，降级 LLM: {e}")
+                _log.warning(f"[LiteratureService] hermes agent 调用失败: {e}")
 
-        # 方案 B（降级）：直接通过 LLM 网关（无联网能力，仅能基于已有知识回答）
-        try:
-            from llm_gateway import llm_complete, is_llm_available
-            if not is_llm_available():
-                return results
-            ok, text, _ = llm_complete("researcher", prompt, timeout=300)
-            if ok and text:
-                results = self._parse_researcher_output(text)
-        except Exception as e:
-            if _log:
-                _log.warning(f"[LiteratureService] LLM 网关降级也失败: {e}")
-
+        if _log:
+            _log.warning(
+                "[LiteratureService] researcher 派发未成功（超时/失败），"
+                "本轮返回空结果（v7.3.86 起不再降级直调）")
         return results
 
     def _parse_researcher_output(self, text: str) -> List[Dict[str, Any]]:
@@ -1490,20 +1489,17 @@ class LiteratureService:
             from hermes_memory import _run_hermes_agent
             # v7.3.81: 超时 300→480（同 _dispatch_researcher：深读五维
             # 长结构化输出 + 联网检索，300s 档为近失杀，按成功 p99=441s
-            # 锚定；降级 LLM 直调仍 300 不变——单次调用与 agent loop 不同量级）
+            # 锚定）。
+            # v7.3.86: 删除降级 LLM 直调——无联网能力下近年小众 arXiv 论文
+            # 只能凭参数化知识硬答，幻觉笔记会污染知识库（v7.3.85 刚清完
+            # 噪音）；失败/超时统一走下方占位符，executor._fallback_read
+            # 视其为有效 content，不触发重试风暴。
             agent_result = _run_hermes_agent("researcher", prompt, timeout=480)
             if agent_result.get("success"):
                 return agent_result.get("output", f"# Paper: {arxiv_id}\n\n> 阅读完成，但未返回内容\n")
         except Exception as e:
             if _log:
-                _log.warning(f"[LiteratureService] deep_read hermes 调用失败，降级 LLM: {e}")
-            try:
-                from llm_gateway import llm_complete
-                ok, text, _ = llm_complete("researcher", prompt, timeout=300)
-                if ok and text:
-                    return text
-            except Exception:
-                pass
+                _log.warning(f"[LiteratureService] deep_read hermes 调用失败: {e}")
 
         return f"# Paper: {arxiv_id}\n\n> 深度阅读未执行\n"
 

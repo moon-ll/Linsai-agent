@@ -2,9 +2,9 @@
 title: "2026-2606_16942-adiabatic-realization-of-anomalous-floquet-topological-syste"
 type: "papers"
 created: "2026-08-29T05:07:53Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "Chern数", "Floquet工程", "key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量"]
+related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "Chern数", "Floquet工程", "key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "陈数（Chern Number）"]
 source_raw: "2026-2606.16942-adiabatic-realization-of-anomalous-floquet-topological-syste.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -269,4 +269,5 @@ Thouless提出的拓扑电荷泵（1D绝热循环驱动产生量子化输运）�
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子几何张量]]
+- [[陈数（Chern Number）]]
 <!-- /linsai-wikilinks -->

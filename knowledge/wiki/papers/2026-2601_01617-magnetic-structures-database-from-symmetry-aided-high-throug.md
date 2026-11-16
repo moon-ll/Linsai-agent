@@ -2,9 +2,9 @@
 title: "Magnetic Structures Database from Symmetry-aided High-Throughput Calculations（对称性辅助高通量计算磁性结构数据库）"
 type: "papers"
 created: "2026-11-12T10:53:29Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["磁性数据库", "高通量计算", "交变磁", "自旋群", "反铁磁", "deepxiv-论文库"]
-related: ["MnPS3", "交变磁性", "强场超快", "强场超快光学", "相干声子", "自旋群分类", "超快自旋动力学", "非线性光学", "非线性光学探测", "高通量材料筛选"]
+related: ["MnPS3", "交变磁性", "强场超快", "强场超快光学", "泵浦探测", "相干声子", "自旋群分类", "超快自旋动力学", "非线性光学", "非线性光学探测", "高通量材料筛选"]
 source_raw: "2026-2601.01617-magnetic-structures-database-from-symmetry-aided-high-throug.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,6 +81,7 @@ review_status: "pending"
 - [[交变磁性]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[相干声子]]
 - [[自旋群分类]]
 - [[超快自旋动力学]]

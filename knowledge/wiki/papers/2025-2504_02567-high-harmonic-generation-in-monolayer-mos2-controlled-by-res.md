@@ -2,9 +2,9 @@
 title: "2025-2504_02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res"
 type: "papers"
 created: "2026-08-29T09:36:25Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2504.02567", "Berry 曲率", "CEP稳定", "High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "半导体Bloch方程", "固体HHG", "强场驱动", "拓扑表面态", "相干声子", "谷极化", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["2504.02567", "Berry 曲率", "CEP稳定", "High harmonic generation in monolayer MoS2 controlled by resonant and near-resonant pulses on ultrashort time scales", "arpes", "pump-probe", "半导体Bloch方程", "固体HHG", "强场驱动", "拓扑表面态", "泵浦探测", "相干声子", "谷极化", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.02567-high-harmonic-generation-in-monolayer-mos2-controlled-by-res.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -185,6 +185,7 @@ Gap: 此前固体HHG调制工作（ZnO、MoS₂）多聚焦于近红外驱动+�
 - [[固体HHG]]
 - [[强场驱动]]
 - [[拓扑表面态]]
+- [[泵浦探测]]
 - [[相干声子]]
 - [[谷极化]]
 - [[量子几何]]

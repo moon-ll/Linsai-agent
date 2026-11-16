@@ -2,9 +2,9 @@
 title: "Unlocking Doping Effects on Altermagnetism in MnTe: Emergence of Quasi-altermagnetism"
 type: "papers"
 created: "2026-11-10T05:14:13Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["交替磁性", "MnTe", "掺杂效应", "反常霍尔效应", "自旋劈裂", "DFT"]
-related: ["2508.19969", "altermagnetism", "反常霍尔效应", "反铁磁", "序参量读出", "强场超快", "强场超快光学", "自旋劈裂", "自旋空间群", "自旋空间群对称性分析"]
+related: ["2508.19969", "altermagnetism", "反常霍尔效应", "反铁磁", "序参量读出", "强场超快", "强场超快光学", "泵浦探测", "自旋劈裂", "自旋空间群", "自旋空间群对称性分析"]
 source_raw: "2025-2508.19969-unlocking-doping-effects-on-altermagnetism-in-mnte-emergence.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -125,6 +125,7 @@ DFT（GGA+U，平面波截断 60 Ry）+ 对称性分析 + 模型哈密顿量三�
 - [[序参量读出]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[自旋劈裂]]
 - [[自旋空间群]]
 - [[自旋空间群对称性分析]]

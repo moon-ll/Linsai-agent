@@ -705,6 +705,7 @@ def _run_gap_identify_step(self, proposal_id: str, job: Dict[str, Any]) -> Dict[
                 "你是一位严谨的学术研究助手，只输出合法 JSON。",
                 [{"role": "user", "content": fallback_prompt}],
                 timeout=120,
+                prefer="governance",  # v7.3.86: gaps JSON 为结构化判断任务，glm-first
             )
             raw = call_result[0] if isinstance(call_result, tuple) else call_result
             cand = (raw or "").strip()

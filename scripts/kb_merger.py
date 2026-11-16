@@ -224,10 +224,12 @@ def merge_pair(primary_path: str, other_path: str, dry_run: bool = False,
     if use_llm and not dry_run:
         try:
             from llm_gateway import llm_complete
+            # v7.3.86: 双页融合为蒸馏/格式化任务，prefer=governance 走 glm-first
             ok, text, _meta = llm_complete(
                 "你是知识库蒸馏器，只输出 Markdown 正文。",
                 _build_merge_prompt(pri_title, pri.get("body", ""), oth.get("body", "")),
                 timeout=LLM_TIMEOUT,
+                prefer="governance",
             )
         except Exception:
             ok = False

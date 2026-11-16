@@ -2,9 +2,9 @@
 title: "交变磁性（Altermagnetism）"
 type: "concepts"
 created: "2026-10-31T11:39:01Z"
-updated: "2026-11-15T16:29:00Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["type/concept", "topic/交变磁体", "topic/自旋电子学"]
-related: ["Berry曲率偶极", "g_波_vs_Rashba_纹理的可区分对称性指纹", "g_波交变磁序与四组节点面几何", "g_波自旋劈裂与节点面几何", "固体HHG", "能谷电子学", "自旋劈裂"]
+related: ["Berry曲率", "Berry曲率偶极", "arpes", "g_波_vs_Rashba_纹理的可区分对称性指纹", "g_波交变磁序与四组节点面几何", "g_波自旋劈裂与节点面几何", "交变磁体", "固体HHG", "能谷电子学", "自旋劈裂"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -31,10 +31,13 @@ source_type: "archived_proposal"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry曲率]]
 - [[Berry曲率偶极]]
+- [[arpes]]
 - [[g_波_vs_Rashba_纹理的可区分对称性指纹]]
 - [[g_波交变磁序与四组节点面几何]]
 - [[g_波自旋劈裂与节点面几何]]
+- [[交变磁体]]
 - [[固体HHG]]
 - [[能谷电子学]]
 - [[自旋劈裂]]

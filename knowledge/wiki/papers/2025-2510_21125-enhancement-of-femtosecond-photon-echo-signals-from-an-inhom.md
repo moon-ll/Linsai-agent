@@ -2,9 +2,9 @@
 title: "Enhancement of femtosecond photon echo signals from an inhomogeneously broadened InAs quantum dot ensemble using chirped pulses"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["topic/量子点", "topic/相干控制", "topic/量子光学"]
-related: ["2510.21125", "Coherent dynamics of individual excitons in a quantum dot embedded in a nanowire nanopost", "Rabi振荡", "general-ssh-weyl-20260920", "相干控制", "量子光学"]
+related: ["2510.21125", "Coherent dynamics of individual excitons in a quantum dot embedded in a nanowire nanopost", "Rabi振荡", "general-ssh-weyl-20260920", "泵浦探测", "相干控制", "量子光学"]
 source_raw: "2025-2510.21125-enhancement-of-femtosecond-photon-echo-signals-from-an-inhom.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -133,6 +133,7 @@ THz 量级非均匀展宽的 InAs 量子点系综中，如何用啁啾控制脉�
 - [[Coherent dynamics of individual excitons in a quantum dot embedded in a nanowire nanopost]]
 - [[Rabi振荡]]
 - [[general-ssh-weyl-20260920]]
+- [[泵浦探测]]
 - [[相干控制]]
 - [[量子光学]]
 <!-- /linsai-wikilinks -->

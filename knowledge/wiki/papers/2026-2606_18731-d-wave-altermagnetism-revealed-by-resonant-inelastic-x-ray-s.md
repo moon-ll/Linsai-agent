@@ -2,9 +2,9 @@
 title: "d-wave altermagnetism revealed by resonant inelastic X-ray scattering"
 type: "papers"
 created: "2026-10-17T18:50:43Z"
-updated: "2026-11-08T05:06:54Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["altermagnetism", "RIXS", "circular-dichroism", "magnetic-excitations", "d-wave-symmetry", "deepxiv-论文库"]
-related: ["2410.14542", "2503.10797", "2606.18731", "La2O3Mn2Se2：一种关联绝缘层状d波型交磁体", "arpes", "general-new-idea-20260822", "pump-probe", "光学二次谐波", "反铁磁", "圆二色性", "强场超快", "强场超快光学", "相干控制", "磁化动力学", "磁圆二色性", "精确对角化", "自旋劈裂", "自由电子激光"]
+related: ["2410.14542", "2503.10797", "2606.18731", "La2O3Mn2Se2：一种关联绝缘层状d波型交磁体", "arpes", "general-new-idea-20260822", "pump-probe", "光学二次谐波", "反铁磁", "圆二色性", "强场超快", "强场超快光学", "泵浦探测", "相干控制", "磁化动力学", "磁圆二色性", "精确对角化", "自旋劈裂", "自由电子激光"]
 source_raw: "2026-2606.18731-d-wave-altermagnetism-revealed-by-resonant-inelastic-x-ray-s.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -122,6 +122,7 @@ RIXS 圆二色性作为手性 magnon 探针近年备受关注（MnTe 实验先�
 - [[圆二色性]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[相干控制]]
 - [[磁化动力学]]
 - [[磁圆二色性]]

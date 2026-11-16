@@ -2,9 +2,9 @@
 title: "Berry曲率偶极"
 type: "concepts"
 created: "2026-11-08T05:06:55Z"
-updated: "2026-11-15T16:08:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["type/concept", "topic/HHG", "topic/强场超快"]
-related: ["Berry曲率", "固体HHG", "能谷电子学", "量子几何", "量子度规"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry曲率", "反常霍尔效应", "固体HHG", "能谷电子学", "量子几何", "量子度规"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -31,7 +31,10 @@ BCD 与[[Berry曲率]]动量分布、[[量子度规]]偶极共同构成反演破
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry curvature dipole]]
+- [[Berry 曲率]]
 - [[Berry曲率]]
+- [[反常霍尔效应]]
 - [[固体HHG]]
 - [[能谷电子学]]
 - [[量子几何]]

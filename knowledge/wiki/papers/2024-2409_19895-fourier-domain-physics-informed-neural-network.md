@@ -2,9 +2,9 @@
 title: "2024-2409_19895-fourier-domain-physics-informed-neural-network"
 type: "papers"
 created: "2026-08-29T05:28:07Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["Berry 曲率", "FROG", "Fourier Domain Physics Informed Neural Network", "RABBIT", "RABBITT", "强场泵浦-探测", "强场超快", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "阿秒条纹相机", "非线性光学"]
+related: ["Berry 曲率", "FROG", "Fourier Domain Physics Informed Neural Network", "RABBIT", "RABBITT", "强场泵浦-探测", "强场超快", "强场驱动", "泵浦探测", "物理信息神经网络（PINN）", "量子几何", "阿秒条纹相机", "非线性光学"]
 source_raw: "2024-2409.19895-fourier-domain-physics-informed-neural-network.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -122,6 +122,7 @@ digest_level: "fulltext"
 - [[强场泵浦-探测]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[物理信息神经网络（PINN）]]
 - [[量子几何]]
 - [[阿秒条纹相机]]

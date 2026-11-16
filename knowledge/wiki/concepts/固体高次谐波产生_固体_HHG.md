@@ -2,9 +2,9 @@
 title: "固体高次谐波产生（固体 HHG）"
 type: "concepts"
 created: "2026-10-31T11:39:06Z"
-updated: "2026-11-15T16:29:13Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["三步模型", "固体HHG", "强关联体系", "强场超快", "强场超快探测"]
+related: ["三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快探测", "高次谐波产生"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -26,7 +26,10 @@ quality_gate_skip: true
 
 - [[三步模型]]
 - [[固体HHG]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[强关联体系]]
 - [[强场超快]]
 - [[强场超快探测]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

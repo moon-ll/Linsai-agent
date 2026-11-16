@@ -2,9 +2,9 @@
 title: "2025-2503_15882-optical-control-of-the-moiré-twist-angle"
 type: "papers"
 created: "2026-09-26T10:56:32Z"
-updated: "2026-11-15T20:22:02Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["pump-probe", "强场超快", "强场超快光学"]
+related: ["pump-probe", "强场超快", "强场超快光学", "泵浦探测"]
 source_raw: "2025-2503.15882-optical-control-of-the-moiré-twist-angle.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -82,4 +82,5 @@ proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversaria
 - [[pump-probe]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 <!-- /linsai-wikilinks -->

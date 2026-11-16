@@ -2,7 +2,7 @@
 title: "2026-2604_15085-roadmap-on-attosecond-science"
 type: "papers"
 created: "2026-08-29T15:09:00Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-11-16T15:15:57Z"
 tags: []
 related: ["2604.15085", "Roadmap on Attosecond Science", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "量子度规", "阿秒延迟测量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
@@ -12,8 +12,8 @@ auto_grown: true
 review_status: "pending"
 has_fulltext: true
 digest_level: "fulltext"
-used_by_proposals: ["general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726"]
-proposals_citations: "{'general-attosecond-streaking-20260822': ['adversarial-review'], 'key-transient-quantum-phase-optical-20260726': ['adversarial-review']}"
+used_by_proposals: ["general-attosecond-streaking-20260822", "key-transient-quantum-phase-optical-20260726", "general-tdse-tddft-20261115"]
+proposals_citations: "{'general-attosecond-streaking-20260822': ['adversarial-review'], 'key-transient-quantum-phase-optical-20260726': ['adversarial-review'], 'general-tdse-tddft-20261115': ['adversarial-review']}"
 ---
 
 # 2026 阿秒科学路线图：全面综述与前瞻

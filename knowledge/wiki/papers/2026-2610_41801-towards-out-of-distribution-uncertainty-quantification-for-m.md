@@ -2,9 +2,9 @@
 title: "Towards Out-of-Distribution Uncertainty Quantification for Machine-Learned Interatomic Potentials via Pre-Training"
 type: "papers"
 created: "2026-11-13T11:10:50Z"
-updated: "2026-11-13T11:35:42Z"
+updated: "2026-11-16T05:30:15Z"
 tags: ["机器学习势", "不确定性量化", "分布外检测", "预训练模型", "论文精读"]
-related: ["MLIP 强场分子动力学", "OOD 外推风险", "TDDFT", "主动学习采样", "强场超快", "强场超快光学", "瞬态量子相模拟"]
+related: ["MLIP 强场分子动力学", "OOD 外推风险", "TDDFT", "主动学习采样", "强场超快", "强场超快光学", "泵浦探测", "瞬态量子相模拟"]
 source_raw: "2026-2610.41801-towards-out-of-distribution-uncertainty-quantification-for-m.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,17 +49,6 @@ review_status: "pending"
 - 蒸馏时间：2026-11-13T11:10:50Z
 - 备注：原始材料仅含元数据与一句话摘要，笔记中关于论文内容的部分为标题级推断，均已标注；数值与实验细节留待原文核补。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[MLIP 强场分子动力学]]
-- [[OOD 外推风险]]
-- [[TDDFT]]
-- [[主动学习采样]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态量子相模拟]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -76,3 +65,16 @@ review_status: "pending"
 **适用边界**：预读级（摘要空、无 PDF）——本笔记基于元数据级信息、无任何数值结果或实验细节、引用前先核对原文；强场非平衡构型（高激发态/电离/大振幅振动）对预训练表示来说本身是否也是 OOD（若是则该路在强场场景失效或需强场数据微调）待验证；OOD 分数校准概率含义与阈值设定、与系综势/深度集成/贝叶斯 NN/GP 方差等既有方案的边际收益与开销比较待核；预训练 UQ 旁路对每步 MD 的拖慢（飞秒轨迹动辄上百万步）为决定性因素；验证体系是否含含时强场/激发态场景决定结论可迁移性。
 **代表作**：arXiv:2610.41801（Schmid et al.，2026），Towards OOD Uncertainty Quantification for MLIPs via Pre-Training（强场瞬态模拟 MLIP 安全带素材；元数据级预读待全文）
 *方法卡回补 2026-11-13*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[MLIP 强场分子动力学]]
+- [[OOD 外推风险]]
+- [[TDDFT]]
+- [[主动学习采样]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[泵浦探测]]
+- [[瞬态量子相模拟]]
+<!-- /linsai-wikilinks -->

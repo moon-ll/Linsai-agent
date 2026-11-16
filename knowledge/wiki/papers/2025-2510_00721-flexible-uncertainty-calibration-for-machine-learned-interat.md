@@ -2,9 +2,9 @@
 title: "论文精读：Flexible Uncertainty Calibration for Machine-Learned Interatomic Potentials"
 type: "papers"
 created: "2026-11-14T10:50:47Z"
-updated: "2026-11-14T11:34:37Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["论文精读", "机器学习势", "不确定性量化", "校准", "arXiv:2510.00721"]
-related: ["TDDFT", "不确定性量化", "主动学习", "强场电离", "强场超快", "强场超快动力学模拟", "机器学习原子间势"]
+related: ["TDDFT", "不确定性量化", "主动学习", "强场电离", "强场超快", "强场超快动力学模拟", "机器学习原子间势", "泵浦探测"]
 source_raw: "2025-2510.00721-flexible-uncertainty-calibration-for-machine-learned-interat.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -72,4 +72,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快动力学模拟]]
 - [[机器学习原子间势]]
+- [[泵浦探测]]
 <!-- /linsai-wikilinks -->

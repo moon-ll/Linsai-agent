@@ -2,9 +2,9 @@
 title: "2025-2509_11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles"
 type: "papers"
 created: "2026-09-26T11:03:37Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2509.11879", "MnPS3", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "谷极化", "量子几何"]
+related: ["2509.11879", "MnPS3", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "泵浦探测", "相干声子", "自旋劈裂", "谷极化", "量子几何"]
 source_raw: "2025-2509.11879-signatures-of-chiral-phonons-in-mnps3-from-first-principles.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -125,6 +125,7 @@ digest_level: "fulltext"
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[相干声子]]
 - [[自旋劈裂]]
 - [[谷极化]]

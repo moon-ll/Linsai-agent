@@ -2,9 +2,9 @@
 title: "c-TEPL"
 type: "concepts"
 created: "2026-11-15T16:29:00Z"
-updated: "2026-11-15T16:29:00Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["type/concept", "topic/表征技术", "topic/能谷电子学"]
-related: ["MoS₂_单层_A_B_激子共振", "纳米尺度谷偏振测量", "能谷电子学"]
+related: ["MoS₂_单层_A_B_激子共振", "纳米尺度谷偏振测量", "能谷电子学", "谷极化"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -34,4 +34,5 @@ c-TEPL（circular tip-enhanced photoluminescence）把针尖增强近场与圆�
 - [[MoS₂_单层_A_B_激子共振]]
 - [[纳米尺度谷偏振测量]]
 - [[能谷电子学]]
+- [[谷极化]]
 <!-- /linsai-wikilinks -->

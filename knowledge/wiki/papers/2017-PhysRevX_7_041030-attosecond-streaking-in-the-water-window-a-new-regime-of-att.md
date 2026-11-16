@@ -2,9 +2,9 @@
 title: "2017-PhysRevX_7_041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att"
 type: "papers"
 created: "2026-09-26T22:40:46Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲"]
+related: ["FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "泵浦探测"]
 source_raw: "2017-PhysRevX.7.041030-attosecond-streaking-in-the-water-window-a-new-regime-of-att.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -83,4 +83,5 @@ digest_level: "abstract"
 - [[FROG]]
 - [[general-attosecond-streaking-20260822]]
 - [[孤立阿秒脉冲]]
+- [[泵浦探测]]
 <!-- /linsai-wikilinks -->

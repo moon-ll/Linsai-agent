@@ -2,9 +2,9 @@
 title: "Ultrafast dynamics of coherent exciton-polaritons in van der Waals metasurfaces"
 type: "papers"
 created: "2026-11-01T05:40:00Z"
-updated: "2026-11-11T14:05:14Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["topic/激子物理", "topic/极化激元", "topic/二维材料"]
-related: ["2510.03052", "moiré平带", "激子物理", "量子几何"]
+related: ["2510.03052", "moiré平带", "泵浦探测", "激子物理", "量子几何"]
 source_raw: "2025-2510.03052-ultrafast-dynamics-of-coherent-exciton-polaritons-in-van-der.md"
 growth_stage: "seedling"
 confidence: 0.6
@@ -176,6 +176,7 @@ WS₂ 薄膜自混合超表面（BIC 准连续域束缚态）把激子-极化激
 
 - [[2510.03052]]
 - [[moiré平带]]
+- [[泵浦探测]]
 - [[激子物理]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

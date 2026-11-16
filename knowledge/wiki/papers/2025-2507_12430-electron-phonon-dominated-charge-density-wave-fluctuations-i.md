@@ -2,9 +2,9 @@
 title: "Electron-phonon-dominated charge-density-wave fluctuations in TiSe2 accessed by ultrafast nonequilibrium dynamics"
 type: "papers"
 created: "2026-11-09T04:56:14Z"
-updated: "2026-11-15T05:32:54Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["电荷密度波", "电子-声子相互作用", "超快非平衡动力学", "极紫外动量显微术"]
-related: ["2507.12430", "TDDFT", "TiSe2", "arpes", "序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相干声子", "相干振幅模式", "非线性光学"]
+related: ["2507.12430", "TDDFT", "TiSe2", "arpes", "序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "电荷密度波", "相干声子", "相干振幅模式", "非线性光学"]
 source_raw: "2025-2507.12430-electron-phonon-dominated-charge-density-wave-fluctuations-i.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -191,6 +191,7 @@ EUV 动量显微术是论文方法上的主要标识。相较于仅测量总体�
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[电荷密度波]]
 - [[相干声子]]
 - [[相干振幅模式]]

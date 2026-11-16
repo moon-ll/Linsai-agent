@@ -2,9 +2,9 @@
 title: "通过瞬态三次谐波生成追踪超导序动力学"
 type: "papers"
 created: "2026-09-12T10:52:24Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["papers", "THz三次谐波", "非平衡超导", "二维光谱", "La2-xSrxCuO4", "HHG光谱学", "deepxiv-论文库", "深度解析"]
-related: ["Higgs模", "THz泵浦探测", "Tracing the dynamics of superconducting order via transient third harmonic generation", "arpes", "pump-probe", "二维相干光谱", "光致超导", "固体HHG", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相位匹配"]
+related: ["Higgs模", "THz泵浦探测", "Tracing the dynamics of superconducting order via transient third harmonic generation", "arpes", "pump-probe", "二维相干光谱", "光致超导", "固体HHG", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "电荷密度波", "相位匹配"]
 source_raw: "2023-230303288-tracing-the-dynamics-of-superconducting-order.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -148,6 +148,7 @@ Gap: 光泵浦非平衡超导 (light-induced superconductivity) 迫切需要超�
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[电荷密度波]]
 - [[相位匹配]]
 <!-- /linsai-wikilinks -->

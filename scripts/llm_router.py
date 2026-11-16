@@ -187,6 +187,12 @@ TASK_PROVIDER_PREFS: Dict[str, Tuple[str, ...]] = {
     # 口径与 kb_distill 一致（kb_distill._is_lite_source 判定），仅输出
     # 预算减半（见 TASK_MAX_TOKENS）。链序随 kb_distill。
     "kb_distill_lite": ("glm", "minimax"),
+    # v7.3.86: weekend_output 补注册 glm-first——TASK_MAX_TOKENS 早已给该
+    # 标签配了 16384 输出预算，但偏好漏注册，周末输出端任务一直落全局
+    # minimax 链（v7.3.82 停 kimi 后 M3 回到链首，整链烧 MiniMax 池）。
+    # 不并入 TASKS_DISABLE_THINKING：长文生成类，关思考伤质量（关思考
+    # 只留给结构化抽取/格式化类，见上）。
+    "weekend_output": ("glm", "glm-fallback"),
 }
 
 # v6.9.75: 任务级输出预算——推理模型（reasoning tokens 计入 completion
@@ -260,6 +266,7 @@ def _record_llm_call(
     output_chars: int = 0,
     usage: Optional[Dict[str, Any]] = None,
     error: str = "",
+    note: str = "",
 ) -> None:
     """v6.10.52: 调用计量——把每次路由结果（含 provider 级失败）写入
     step_usage 账本。延迟导入避免循环依赖；记账失败静默（不影响主链路）。
@@ -269,7 +276,7 @@ def _record_llm_call(
         step_usage.record_call(
             "llm_router", name, provider=provider, model=model, prefer=prefer,
             elapsed_s=elapsed_s, success=success, prompt_chars=prompt_chars,
-            output_chars=output_chars, usage=usage, error=error)
+            output_chars=output_chars, usage=usage, error=error, note=note)
     except Exception:
         pass
 
@@ -958,7 +965,8 @@ class LLMRouter:
                             _record_llm_call(
                                 provider.name, prefer=prefer or "",
                                 success=False, usage=e.usage,
-                                error=f"think-only: {e}（升预算重试）")
+                                error=f"think-only: {e}（升预算重试）",
+                                note=f"think_only_retry:{effective_max_tokens}")
                             continue
                         last_error = (
                             f"✗ {provider.name}: think-only（升预算重试仍空，"

@@ -2,9 +2,9 @@
 title: "固体HHG"
 type: "concepts"
 created: "2026-11-14T11:34:41Z"
-updated: "2026-11-15T16:08:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["type/concept", "topic/HHG", "topic/强场超快"]
-related: ["Berry曲率", "solid-HHG-by-material-system", "三步模型", "固体HHG机制", "拍赫兹电子学", "相位匹配", "能谷电子学", "量子度规", "高次谐波产生"]
+related: ["Berry曲率", "solid-HHG-by-material-system", "三步模型", "固体HHG机制", "固体高次谐波", "固体高次谐波产生", "拍赫兹电子学", "相位匹配", "能谷电子学", "贝里联络", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -40,9 +40,13 @@ aliases: ["sHHG", "solid state HHG", "solid-state HHG", "solid-state-HHG", "固�
 - [[solid-HHG-by-material-system]]
 - [[三步模型]]
 - [[固体HHG机制]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[拍赫兹电子学]]
 - [[相位匹配]]
 - [[能谷电子学]]
+- [[贝里联络]]
+- [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "2026-2608_13686-strong-field-herman-kluk-propagator-method-for-high-harmonic"
 type: "papers"
 created: "2026-08-29T13:14:47Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2608.13686", "TDSE", "general-new-idea-20260822", "三步模型", "强场超快", "强场超快光谱", "强场驱动", "相位匹配", "量子几何", "高次谐波光谱学"]
+related: ["2608.13686", "TDSE", "general-new-idea-20260822", "三步模型", "强场超快", "强场超快光谱", "强场驱动", "泵浦探测", "相位匹配", "量子几何", "高次谐波光谱学"]
 source_raw: "2026-2608.13686-strong-field-herman-kluk-propagator-method-for-high-harmonic.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -211,6 +211,7 @@ merged_from: ["wiki/papers/2608.13686.md"]
 - [[强场超快]]
 - [[强场超快光谱]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[相位匹配]]
 - [[量子几何]]
 - [[高次谐波光谱学]]

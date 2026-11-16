@@ -2,9 +2,9 @@
 title: "2026-2608_09455-cost-effective-real-time-tddft-for-twisted-heterostructures"
 type: "papers"
 created: "2026-08-29T11:24:03Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["强场超快", "强场超快光学", "强场驱动", "相位匹配", "相干控制", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生"]
+related: ["强场超快", "强场超快光学", "强场驱动", "泵浦探测", "相位匹配", "相干控制", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.09455-cost-effective-real-time-tddft-for-twisted-heterostructures.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -78,6 +78,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[相位匹配]]
 - [[相干控制]]
 - [[莫尔超晶格]]

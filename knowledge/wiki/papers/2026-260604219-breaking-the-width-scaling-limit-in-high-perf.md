@@ -2,9 +2,9 @@
 title: "2026-260604219-breaking-the-width-scaling-limit-in-high-perf"
 type: "papers"
 created: "2026-08-29T14:15:52Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2026-2606_04219-breaking-the-width-scaling-limit-in-high-performan", "固体HHG", "强场超快", "强场驱动", "拓扑边缘态", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子输运", "阿秒科学", "非线性光学"]
+related: ["2026-2606_04219-breaking-the-width-scaling-limit-in-high-performan", "固体HHG", "强场超快", "强场驱动", "拓扑边缘态", "泵浦探测", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子输运", "阿秒科学", "非线性光学"]
 source_raw: "2026-2606.04219-breaking-the-width-scaling-limit-in-high-performan.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -175,6 +175,7 @@ merged_from: ["wiki/papers/2026-2606_04219-breaking-the-width-scaling-limit-in-h
 - [[强场超快]]
 - [[强场驱动]]
 - [[拓扑边缘态]]
+- [[泵浦探测]]
 - [[能谷极化]]
 - [[能谷电子学]]
 - [[莫尔超晶格]]

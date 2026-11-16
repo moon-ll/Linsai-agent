@@ -2,9 +2,9 @@
 title: "磁场调控应变单层半导体中费米极化子精细结构与偏振——Iakovlev 2026 精读笔记"
 type: "papers"
 created: "2026-08-16T14:49:59Z"
-updated: "2026-10-27T18:56:13Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["费米极化子", "能谷电子学", "二维半导体", "塞曼分裂", "赝磁场", "偏振调控", "dichroism", "理论论文", "圆二色性"]
-related: ["Floquet工程", "Green函数方法", "Stokes参数", "Stokes参量", "trion", "单层TMD", "圆二色性", "应变工程", "强场超快", "激子精细结构", "磁场调控应变单层半导体中费米极化子精细结构与偏振（arXiv:2608.03853 精读）", "能谷极化", "能谷电子学", "谷极化", "费米极化子", "赝磁场", "赝自旋"]
+related: ["Floquet工程", "Green函数方法", "Stokes参数", "Stokes参量", "trion", "单层TMD", "圆二色性", "应变工程", "强场超快", "泵浦探测", "激子精细结构", "磁场调控应变单层半导体中费米极化子精细结构与偏振（arXiv:2608.03853 精读）", "能谷极化", "能谷电子学", "谷极化", "费米极化子", "赝磁场", "赝自旋"]
 source_raw: "2026-2608.03853-magnetic-field-control-of-fermi-polaron-fine-struc.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -151,6 +151,7 @@ merged_from: ["wiki/papers/2026-260803853-magnetic-field-control-of-fermi-polaro
 - [[圆二色性]]
 - [[应变工程]]
 - [[强场超快]]
+- [[泵浦探测]]
 - [[激子精细结构]]
 - [[磁场调控应变单层半导体中费米极化子精细结构与偏振（arXiv:2608.03853 精读）]]
 - [[能谷极化]]

@@ -2,9 +2,9 @@
 title: "2026-2606_02152-stacking-engineered-switchable-altermagnetism-in-t"
 type: "papers"
 created: "2026-08-29T17:14:57Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "时间分辨磁光克尔", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "超快自旋动力学", "量子几何", "量子度规"]
+related: ["Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "时间分辨磁光克尔", "泵浦探测", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2606.02152-stacking-engineered-switchable-altermagnetism-in-t.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -113,6 +113,7 @@ digest_level: "fulltext"
 - [[强场驱动]]
 - [[拓扑绝缘体]]
 - [[时间分辨磁光克尔]]
+- [[泵浦探测]]
 - [[能谷极化]]
 - [[能谷电子学]]
 - [[自旋劈裂]]

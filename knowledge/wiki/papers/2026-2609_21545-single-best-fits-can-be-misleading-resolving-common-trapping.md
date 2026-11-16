@@ -2,9 +2,9 @@
 title: "Single Best Fits Can Be Misleading: Resolving Common Trapping Signatures across FA–Cs Perovskites（精读笔记）"
 type: "papers"
 created: "2026-11-13T04:54:39Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-11-16T05:30:15Z"
 tags: ["time-resolved-PL", "Shockley-Read-Hall", "贝叶斯后验推断", "钙钛矿", "载流子陷阱", "论文精读", "deepxiv-论文库", "literature", "deep-read"]
-related: ["FA1-xCsxPbI3", "NSFC-强场超快", "Paper: 2609.21545", "general-houston-kronig-penney-landau-zener-20261004", "多判据份额分解", "强场超快", "缺陷密度作为可调参数"]
+related: ["FA1-xCsxPbI3", "NSFC-强场超快", "Paper: 2609.21545", "general-houston-kronig-penney-landau-zener-20261004", "多判据份额分解", "强场超快", "泵浦探测", "缺陷密度作为可调参数"]
 source_raw: "2026-2609.21545-single-best-fits-can-be-misleading-resolving-common-trapping.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -127,5 +127,6 @@ Tε 与堆垛层错的关联仅来自 trPL 的间接推断，无法做微观指�
 - [[general-houston-kronig-penney-landau-zener-20261004]]
 - [[多判据份额分解]]
 - [[强场超快]]
+- [[泵浦探测]]
 - [[缺陷密度作为可调参数]]
 <!-- /linsai-wikilinks -->

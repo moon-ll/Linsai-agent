@@ -2,9 +2,9 @@
 title: "2026-2608_00170-shape-of-wigner-crystals-and-hole-self-doping-in-a"
 type: "papers"
 created: "2026-08-29T12:43:40Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["2026-260800170-shape-of-wigner-crystals-and-hole-self-doping", "Berry 曲率", "pump-probe", "反常霍尔效应", "强场超快", "强场超快探测", "强场驱动", "电荷密度波", "能谷极化", "能谷电子学", "谷极化", "量子几何", "量子度规", "非线性光学"]
+related: ["2026-260800170-shape-of-wigner-crystals-and-hole-self-doping", "Berry 曲率", "pump-probe", "反常霍尔效应", "强场超快", "强场超快探测", "强场驱动", "泵浦探测", "电荷密度波", "能谷极化", "能谷电子学", "谷极化", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.00170-shape-of-wigner-crystals-and-hole-self-doping-in-a.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -213,6 +213,7 @@ merged_from: ["wiki/papers/2026-260800170-shape-of-wigner-crystals-and-hole-self
 - [[强场超快]]
 - [[强场超快探测]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[电荷密度波]]
 - [[能谷极化]]
 - [[能谷电子学]]

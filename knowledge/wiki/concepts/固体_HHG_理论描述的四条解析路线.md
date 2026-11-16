@@ -1,23 +1,23 @@
+---
+title: "固体_HHG_理论描述的四条解析路线"
+type: "concepts"
+created: "2026-11-16T05:30:14Z"
+updated: "2026-11-16T05:30:14Z"
+tags: []
+related: ["TDDFT", "Wannier-Bloch 轨迹方法", "亚周期电子动力学", "含时密度泛函", "固体HHG"]
+source_raw: ""
+growth_stage: "seedling"
+confidence: 0.5
+aliases: ["固体_HHG_的关键发展节点", "固体_HHG_的四类理论描述及联合机制缺口"]
+---
 
 ①半导体布洛赫方程（SBE）：联系能带、电流与再碰撞相位，奠定带间极化与截止阶次解析基础；②含时密度泛函（TDDFT）：从头算含时电流，不依赖经验参数，但成本随莫尔原胞原子数急剧上升、仅适用大扭转角构型；③Wannier-Bloch 轨迹方法：引入 Berry 连接与跃迁矩阵元动量依赖，适合 5—15 阶逐阶分析；④Berry 连接的规范处理：Ernotte 等指出带间/带内电流在 London 与 Coulomb 规范下的差值可作规范不变性检验，总电流作为可测量与规范无关。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-- [[Wannier-Bloch 轨迹方法]]
-- [[含时密度泛函]]
-<!-- /linsai-wikilinks -->
 
 ## 合并自「固体_HHG_的四类理论描述及联合机制缺口」
 
 现有解析路线包括半导体布洛赫方程、TDDFT、Wannier-Bloch 轨迹和 Berry 连接规范处理。它们能够描述理想晶体中的谐波发射，但扭转角、激子预激发和层间传播共同作用下的可检验映射尚未由任一路线单独给出，申请书拟将多体修正作为 H_int 协同耦合项的参数输入。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDDFT]]
-<!-- /linsai-wikilinks -->
 
 
 ## 合并自「固体_HHG_的关键发展节点」
@@ -27,6 +27,9 @@
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
+- [[Wannier-Bloch 轨迹方法]]
 - [[亚周期电子动力学]]
+- [[含时密度泛函]]
 - [[固体HHG]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "扭转双层石墨烯中的可调二次谐波生成"
 type: "papers"
 created: "2026-10-20T18:51:09Z"
-updated: "2026-10-31T11:40:40Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["强场超快光学", "二次谐波生成", "莫尔材料", "范霍夫奇点"]
-related: ["反演对称性破缺", "强场超快", "强场超快光学", "扭转双层石墨烯", "超快光学探测", "非线性光学"]
+related: ["反演对称性破缺", "强场超快", "强场超快光学", "扭转双层石墨烯", "泵浦探测", "超快光学探测", "非线性光学"]
 source_raw: "2021-2107.09940-tunable-second-harmonic-generation-in-twisted-bilayer-graphe.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -113,6 +113,7 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[扭转双层石墨烯]]
+- [[泵浦探测]]
 - [[超快光学探测]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

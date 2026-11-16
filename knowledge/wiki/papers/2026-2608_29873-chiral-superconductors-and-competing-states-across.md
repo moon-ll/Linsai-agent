@@ -2,9 +2,9 @@
 title: "2026-2608_29873-chiral-superconductors-and-competing-states-across"
 type: "papers"
 created: "2026-09-05T04:51:29Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-11-16T05:30:15Z"
 tags: []
-related: ["强场超快", "强场超快光学", "能谷极化", "能谷电子学", "谷极化", "量子几何"]
+related: ["强场超快", "强场超快光学", "泵浦探测", "能谷极化", "能谷电子学", "谷极化", "量子几何"]
 source_raw: "2026-2608.29873-chiral-superconductors-and-competing-states-across.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -95,6 +95,7 @@ digest_level: "abstract"
 
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[能谷极化]]
 - [[能谷电子学]]
 - [[谷极化]]

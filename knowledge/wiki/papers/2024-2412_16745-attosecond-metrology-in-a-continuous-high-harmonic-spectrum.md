@@ -2,9 +2,9 @@
 title: "2024-2412_16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum"
 type: "papers"
 created: "2026-08-29T02:54:27Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-11-16T05:30:14Z"
 tags: []
-related: ["PLAN", "RABBIT", "RABBITT", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "瞬态量子相位", "莫尔超晶格", "量子几何"]
+related: ["PLAN", "RABBIT", "RABBITT", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "泵浦探测", "瞬态量子相位", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2412.16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -183,6 +183,7 @@ digest_level: "fulltext"
 - [[强场超快光学]]
 - [[强场超快光谱]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[瞬态量子相位]]
 - [[莫尔超晶格]]
 - [[量子几何]]

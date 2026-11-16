@@ -952,8 +952,10 @@ class SystemRoutesMixin:
             )
 
             user_prompt = f"请根据以下对话整理审核意见：\n\n{conversation}"
+            # v7.3.86: 审核判定为判断类任务，prefer=governance 走 glm-first
             llm_text, _usage, _provider = lr.call_llm(
-                system_prompt, [{"role": "user", "content": user_prompt}], timeout=120
+                system_prompt, [{"role": "user", "content": user_prompt}],
+                timeout=120, prefer="governance"
             )
 
             # 提取 JSON

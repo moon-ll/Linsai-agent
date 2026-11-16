@@ -2,9 +2,9 @@
 title: "亚周期Mott熔化"
 type: "concepts"
 created: "2026-11-08T05:06:56Z"
-updated: "2026-11-15T16:29:00Z"
+updated: "2026-11-16T05:30:14Z"
 tags: ["type/concept", "topic/强关联", "topic/HHG"]
-related: ["Mott绝缘体", "固体HHG", "强场驱动", "高次谐波产生"]
+related: ["Mott绝缘体", "TDDFT", "dmft", "光致相变", "固体HHG", "强场驱动", "高次谐波产生"]
 source_raw: ""
 growth_stage: "growing"
 confidence: 0.7
@@ -32,6 +32,9 @@ source_type: "archived_proposal"
 ## 关联概念
 
 - [[Mott绝缘体]]
+- [[TDDFT]]
+- [[dmft]]
+- [[光致相变]]
 - [[固体HHG]]
 - [[强场驱动]]
 - [[高次谐波产生]]

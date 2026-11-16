@@ -2,9 +2,9 @@
 title: "Dose-Insensitive Defect Engineering, Carrier Kinetics, and Reproducible Chromaticity Tuning in Ion-Implanted InGaN/GaN Quantum Wells"
 type: "papers"
 created: "2026-11-13T05:02:36Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-11-16T05:30:15Z"
 tags: ["deepxiv-论文库", "InGaN/GaN量子阱", "离子注入缺陷工程", "载流子动力学", "速率方程建模", "色度调控", "NSFC-强场超快", "literature", "deep-read"]
-related: ["Houston-Kronig-Penney模型", "Landau-Zener隧穿", "PLAN", "Paper: 2609.22648", "general-houston-kronig-penney-landau-zener-20261004", "强场超快", "强场载流子动力学", "时间分辨光谱", "深能级缺陷饱和", "激子恢复"]
+related: ["Houston-Kronig-Penney模型", "Landau-Zener隧穿", "PLAN", "Paper: 2609.22648", "general-houston-kronig-penney-landau-zener-20261004", "强场超快", "强场载流子动力学", "时间分辨光谱", "泵浦探测", "深能级缺陷饱和", "激子恢复"]
 source_raw: "2026-2609.22648-dose-insensitive-defect-engineering-carrier-kinetics-and-rep.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -147,6 +147,7 @@ InGaN/GaN MQW 的直接带隙可覆盖整个可见光，是 LED/激光二极管�
 - [[强场超快]]
 - [[强场载流子动力学]]
 - [[时间分辨光谱]]
+- [[泵浦探测]]
 - [[深能级缺陷饱和]]
 - [[激子恢复]]
 <!-- /linsai-wikilinks -->
