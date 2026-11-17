@@ -1,5 +1,13 @@
 # 变更记录
 
+## v8.0.2 - 2026-11-17 首跑复盘：深研按步差异化超时 + 运行结果落盘 + B1 时间预算纪律
+
+> 背景：v8 cron 首日按计划运转（lc-topic-daily 09:45 ok / lc-workbench-monitor 18:00 ok / 监控全正常），但 B1 背景调研 hermes researcher 900s 超时零产物（attosecond 课题，缺口按设计记账 background=1，无失控重试）。账本证实 token 效果：日调用 37 条（v7 末日峰值 365/297）。
+
+- **按步差异化超时**：STEP_TIMEOUTS = {background: 1800, problem: 1200, scheme: 1500}（900s 对检索型 B1 偏紧，实测超时）。
+- **运行结果落盘**：deep_research 每次 run_log（每步 success/elapsed/error）追加写课题根 deep-dive-runs.json（保留 10 次），此前仅内存汇总、无法诊断。
+- **B1 时间预算纪律**：prompt 注入「限时 30 分钟，先写后补」——检索骨架尽早落盘 literature-map.md 与 references.bib，防超时零产物。
+- **验证**：test_topic_pipeline 24 + test_web_routes_topics 10 全绿；module 3594/3594。
 ## v8.0.2 - 2026-11-17 ZCode 每日治理：v8 治理工装重建 + 时间敏感测试修复
 
 - 新增 scripts/workbench_governance.py：承接已归档 self_optimizer 的治理

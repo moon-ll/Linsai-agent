@@ -2,9 +2,9 @@
 title: "太赫兹场驱动的非线性霍尔效应及二维碲烯中的其他二阶输运现象"
 type: "papers"
 created: "2026-11-16T11:19:41Z"
-updated: "2026-11-16T11:28:08Z"
+updated: "2026-11-17T05:28:12Z"
 tags: ["非线性霍尔效应", "太赫兹", "二维材料", "碲烯", "二阶输运", "Berry曲率偶极"]
-related: ["Berry曲率", "Berry曲率偶极", "LPGE", "side jump", "skew scattering", "强场THz驱动", "强场超快", "非线性光学", "非线性光学响应", "非线性霍尔效应"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率偶极", "LPGE", "side jump", "skew scattering", "强场THz驱动", "强场超快", "非线性光学", "非线性光学响应", "非线性霍尔效应"]
 source_raw: "2026-2607.09256-terahertz-field-driven-nonlinear-hall-effect-and-other-secon.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -41,20 +41,6 @@ review_status: "pending"
 - 原始材料：2026-2607.09256-terahertz-field-driven-nonlinear-hall-effect-and-other-secon.md
 - 蒸馏时间：2026-11-16T11:19:41Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry曲率]]
-- [[Berry曲率偶极]]
-- [[LPGE]]
-- [[side jump]]
-- [[skew scattering]]
-- [[强场THz驱动]]
-- [[强场超快]]
-- [[非线性光学]]
-- [[非线性光学响应]]
-- [[非线性霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -71,3 +57,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）——电流幅值/迁移率/栅压范围等具体数值待全文；skew scattering/side jump/Berry 曲率偶极各自相对贡献的定量分离方案（频率依赖能否作判据）待发展；THz 场强是否已进入非微扰区、强场极限下二阶标度是否仍成立待测；LPGE-NLHE 等价关系推广到其他低对称二维材料或超快测量几何未验证。
 **代表作**：arXiv:2607.09256（2026），Terahertz-field-driven nonlinear Hall effect and other second-order transport in tellurene（THz 驱动三贡献分解+LPGE 等价统一图像素材；berry-berry 提案引用）
 *方法卡回补 2026-11-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[Berry曲率偶极]]
+- [[LPGE]]
+- [[side jump]]
+- [[skew scattering]]
+- [[强场THz驱动]]
+- [[强场超快]]
+- [[非线性光学]]
+- [[非线性光学响应]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

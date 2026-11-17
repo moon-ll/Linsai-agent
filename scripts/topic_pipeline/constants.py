@@ -59,5 +59,11 @@ STEP_ARTIFACTS = {
     "scheme": ["03_scheme/scheme.md", "04_references/references.bib"],
 }
 
-# hermes 单步超时（秒）
+# hermes 单步超时（秒）——v8.0.2 按步差异化：首跑实测 B1（检索+领域地图+bib）
+# 900s 超时零产物（2026-11-17 09:45 attosecond 课题），检索型任务给足预算
 STEP_TIMEOUT_S = 900
+STEP_TIMEOUTS = {
+    "background": 1800,
+    "problem": 1200,
+    "scheme": 1500,
+}

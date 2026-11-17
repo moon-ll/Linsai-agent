@@ -20,7 +20,7 @@ from .constants import (
     PROJECT_ROOT,
     STEP_ARTIFACTS,
     STEP_PROFILE_MAP,
-    STEP_TIMEOUT_S,
+    STEP_TIMEOUTS,
 )
 from .hermes_runner import run_hermes
 
@@ -80,6 +80,8 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
             "④ 检索到的文献条目同步写入 04_references/references.bib，"
             "每条末行注明 `source: <KB页名|raw/papers路径|检索池>`（A4 溯源要求）。\n"
             "可用工具：多源学术检索与本地知识库检索。完成后写文件，不重复粘贴全文。\n"
+            "【时间预算】本步限时 30 分钟：先完成检索骨架并尽早把 literature-map.md 与 references.bib "
+            "落盘（先写后补），避免超时零产物。\n"
             + _skill_block("background")
         )
     if step == "problem":
@@ -105,6 +107,20 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
             + _skill_block("scheme")
         )
     raise ValueError(f"未知深研步骤: {step}")
+
+
+def _append_run_log(tdir: Path, entry: Dict[str, Any]) -> None:
+    """深研运行历史落盘（保留最近 10 次），供诊断与 token 复盘。"""
+    import json as _json
+    path = tdir / "deep-dive-runs.json"
+    try:
+        history = _json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    except Exception:
+        history = []
+    if not isinstance(history, list):
+        history = []
+    history.append(entry)
+    path.write_text(_json.dumps(history[-10:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def _verify_artifacts(tdir: Path, step: str) -> Dict[str, Any]:
@@ -167,7 +183,7 @@ def deep_dive(
             continue
         profile = STEP_PROFILE_MAP[step]
         prompt = _prompt(step, tdir, fields)
-        res = runner(profile, prompt, timeout=STEP_TIMEOUT_S)
+        res = runner(profile, prompt, timeout=STEP_TIMEOUTS.get(step, 900))
         verify = _verify_artifacts(tdir, step)
         run_log.append({
             "step": step, "profile": profile, "success": res.get("success"),
@@ -177,6 +193,10 @@ def deep_dive(
         if not (res.get("success") and verify["ok"]):
             gaps.append(step)
             break  # 单遍纪律：一步失败即停，缺口留待下次补齐
+
+    # v8.0.2：运行结果落盘（每步 success/elapsed/error 可追溯，此前仅内存+汇总行）
+    if not dry_run and run_log:
+        _append_run_log(tdir, {"topic_id": topic_id, "steps": run_log, "gaps": gaps})
 
     # 记录缺口与修复计数
     if not dry_run:
