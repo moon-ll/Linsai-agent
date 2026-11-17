@@ -98,6 +98,9 @@ class StallQueueWindowTests(TestSuite):
         )
 
     def teardown(self):
+        # v8.0.2：恢复被 _pin_chain_age 替换的模块级缓存，防跨套件污染
+        if self.lm is not None and hasattr(self.lm, "_chain_activity_cache"):
+            self.lm._chain_activity_cache = {}
         if self._focus_path and self._backup is not None:
             try:
                 self._focus_path.write_text(self._backup, encoding="utf-8")
@@ -157,6 +160,10 @@ class StallQueueWindowTests(TestSuite):
         self.assert_eq(total, 6, "queue_total 应以 queue_full 完整名单为准")
 
         # 2. 分类为 queue_tail（非真停滞）
+        # v8.0.2：固定全链活动龄——此用例此前隐式依赖真实看板的新鲜度，
+        # v7 优化环停用后看板活动龄 >24h 阈值，分类翻转为 rotation_stall
+        # （2026-11-17 实证）。分类逻辑测试不应受环境状态影响。
+        self._pin_chain_age(1.0)
         jobs = self._make_jobs()
         kind, detail = self.lm._classify_stall_kind(pid, jobs, pending_count=20)
         self.assert_eq(kind, "queue_tail",
