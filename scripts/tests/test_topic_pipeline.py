@@ -351,9 +351,14 @@ class TestDaily(TopicPipelineBase):
 
     def test_daily_quota_respected(self):
         problems = ["轨道磁矩响应的测量方案", "声子散射谱的中子测量", "双层转角体系的输运计算"]
+        first_tid = None
         for i, prob in enumerate(problems):
-            self._register(title=f"候选问题之{prob[:6]}", slug=f"quota-cand-{chr(97 + i)}", problem=prob)
-        runner = self._mock_runner("general-quota-cand-a-20261116")
+            res = self._register(title=f"候选问题之{prob[:6]}", slug=f"quota-cand-{chr(97 + i)}", problem=prob)
+            if i == 0:
+                first_tid = res["topic_id"]
+        # v8.0.2 修复：原硬编码 ...20261116 日期后缀，跨日即 TypeError
+        # （topic_dir 返回 None）——时间敏感用例改用注册返回的真实 tid
+        runner = self._mock_runner(first_tid)
         res = daily.run_daily(runner=runner)
         self.assertEqual(res["quota"], constants.DEFAULT_DAILY_QUOTA)
         self.assertEqual(res["processed"], 1)

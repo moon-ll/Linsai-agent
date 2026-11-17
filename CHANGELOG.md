@@ -1,5 +1,17 @@
 # 变更记录
 
+## v8.0.2 - 2026-11-17 ZCode 每日治理：v8 治理工装重建 + 时间敏感测试修复
+
+- 新增 scripts/workbench_governance.py：承接已归档 self_optimizer 的治理
+  闭环（基准门→活指标→worklist→台账→日报），数据源适配 v8——基准门=
+  test_topic_pipeline+版本单调+workbench_monitor；活指标=topics 分布/
+  step_usage 调用健康/BUG 速率；7 天关闭抑制沿用。自检含幂等+抑制断言。
+- 修复 test_topic_pipeline 时间敏感缺陷：test_daily_quota_respected 硬编码
+  ...20261116 日期后缀，跨日即 TypeError（topic_dir 返回 None）——改用
+  注册返回的真实 tid；16/16 全绿。
+- 首跑实录：基准门 ✓；topics 21（kickoff 15/ready 1/archive 5/rejected 6）；
+  调用失败率 44.2%（配额限流持续，待人工扩容）；BUG 0/7 天。
+
 ## v8.0.1 - 2026-11-17 全量验证+完善：阶段即目录不变量修复 + skill 注入校正 + web 路由单测
 
 > 背景（用户指令「全量验证+完善」）：对 v8.0.0 迁移做逐项核对，发现 2 个真缺陷与 1 个证据缺口，全部修复并补测试。
