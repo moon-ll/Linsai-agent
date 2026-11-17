@@ -1,8 +1,8 @@
 # 变更记录
 
-## v8.0.2 - 2026-11-17 首跑复盘：深研按步差异化超时 + 运行结果落盘 + B1 时间预算纪律
+## v8.0.3 - 2026-11-17 首跑复盘：深研按步差异化超时 + 运行结果落盘 + B1 时间预算纪律 + 停滞测试去环境依赖
 
-> 背景：v8 cron 首日按计划运转（lc-topic-daily 09:45 ok / lc-workbench-monitor 18:00 ok / 监控全正常），但 B1 背景调研 hermes researcher 900s 超时零产物（attosecond 课题，缺口按设计记账 background=1，无失控重试）。账本证实 token 效果：日调用 37 条（v7 末日峰值 365/297）。
+> 背景：v8 cron 首日按计划运转（lc-topic-daily 09:45 ok / lc-workbench-monitor 18:00 ok / 监控全正常），但 B1 背景调研 hermes researcher 900s 超时零产物（attosecond 课题，缺口按设计记账 background=1，无失控重试）。账本证实 token 效果：日调用 37 条（v7 末日峰值 365/297）。本条原领 v8.0.2，与并行 ZCode 治理任务撞号，按领取协议重编号 v8.0.3（后到者重编号，不改他人条目）。
 
 - **按步差异化超时**：STEP_TIMEOUTS = {background: 1800, problem: 1200, scheme: 1500}（900s 对检索型 B1 偏紧，实测超时）。
 - **运行结果落盘**：deep_research 每次 run_log（每步 success/elapsed/error）追加写课题根 deep-dive-runs.json（保留 10 次），此前仅内存汇总、无法诊断。
