@@ -196,7 +196,7 @@ def deep_dive(
 
     # v8.0.2：运行结果落盘（每步 success/elapsed/error 可追溯，此前仅内存+汇总行）
     if not dry_run and run_log:
-        _append_run_log(tdir, {"topic_id": topic_id, "steps": run_log, "gaps": gaps})
+        _append_run_log(tdir, {"at": state._now(), "topic_id": topic_id, "steps": run_log, "gaps": gaps})
 
     # 记录缺口与修复计数
     if not dry_run:

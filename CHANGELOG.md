@@ -1,5 +1,16 @@
 # 变更记录
 
+## v8.0.4 - 2026-11-17 自主推进：仪表盘工作台化重写 + 告警源 v8 化 + 深研状态跨进程可见
+
+> 背景（用户指令「找找有什么可以推进的工作，并安排完成」）：全面侦查后确定三项——仪表盘与现实脱节（v7 漏斗/已删 cron 的周末面板/过时告警）、治理工装未首跑、docs 索引陈旧。另发现备份 11-14/16 两天缺口（记录为观察项，最新 11-17 备份完好）。
+
+- **仪表盘工作台化重写**（web/js/dashboard.js）：六阶段 v7 漏斗/聚焦卡片/周末任务面板（输出端反思 cron 已删）→ v8 数据源（/api/topics 五阶段统计 + needs_human + /api/topics/daily/status + 告警）；统计卡改为 候选/深研中/待你启动/进行中/文献/告警；行动区改为 等人裁决 → 待审阅启动包 → 告警 → 文献 → 待办；五阶段横向条替代漏斗；缓存版本参数 8.0.3。浏览器截图验证渲染正确。
+- **console/alerts 端点 v8 语义**：legacy pending_review/optimizing 停滞/周末任务失败告警段删除（域已冻结，kickoff 等待是正常态非故障）；新增 topics 域 needs_human 真告警 + legacy 负反馈存量保留。实测告警 3→0（v7 残留清零）。
+- **daily/status 跨进程可见**：cron worker 在独立进程跑，web 进程内存态恒空——兜底扫描课题 deep-dive-runs.json（v8.0.3 落盘）取最近一次深研结果（last_run_at/last_topic/summary）；_append_run_log 补时间戳。明日起 cron 深研结果在工作台可见。
+- **监控告警缓存清理**：memory/monitor-alert-cache.json 的 7 条 v7 残留告警清空（备份 tmp/v8-cleanup-audit/）。
+- **治理工装首跑**：workbench_governance --run 产出首份日报（基准门绿、BUG 速率 0、call_health 7 天窗口 43.7% 失败率为 v7 燃烧期+配额尽日历史累计，随窗口自然稀释）。
+- **docs/README.md 清单 v8 化**（补 WORKBENCH-ARCHITECTURE/SKILL-ARCHITECTURE，标注 DATA-FLOW-MAP 为 v7 快照）。
+- **验证**：web-ci 3707/3707（alerts 契约兼容）+ module 3594/3594；浏览器截图视觉验证。
 ## v8.0.3 - 2026-11-17 首跑复盘：深研按步差异化超时 + 运行结果落盘 + B1 时间预算纪律 + 停滞测试去环境依赖
 
 > 背景：v8 cron 首日按计划运转（lc-topic-daily 09:45 ok / lc-workbench-monitor 18:00 ok / 监控全正常），但 B1 背景调研 hermes researcher 900s 超时零产物（attosecond 课题，缺口按设计记账 background=1，无失控重试）。账本证实 token 效果：日调用 37 条（v7 末日峰值 365/297）。本条原领 v8.0.2，与并行 ZCode 治理任务撞号，按领取协议重编号 v8.0.3（后到者重编号，不改他人条目）。

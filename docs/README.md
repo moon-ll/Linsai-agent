@@ -12,9 +12,12 @@
 
 | 文件 | 说明 |
 |------|------|
-| `ARCHITECTURE.md` | 完整架构说明（AGENTS.md 指向的权威架构文档） |
-| `PROJECT-STRUCTURE.md` | 目录结构（顶层 + 数据域，脚本细节见 scripts/README.md） |
-| `DATA-FLOW-MAP.md` | 数据流动路径图谱（只维护结构流向，不维护数量） |
+| `WORKBENCH-ARCHITECTURE.md` | ★ v8 设计纲领（课题启动包生产链/验收标准/迁移/清理，AGENTS.md 引用） |
+| `ARCHITECTURE.md` | v8 架构说明（AGENTS.md 指向的权威架构文档，已重写为工作台架构） |
+| `PROJECT-STRUCTURE.md` | 目录结构（v8：research_topics 新域 + legacy 归档） |
+| `SKILL-ARCHITECTURE.md` | skill 层说明（v8 消费方：深研链 3 skill 在用） |
+| `DATA-FLOW-MAP.md` | 数据流动路径图谱（v7 时代快照，文献链部分仍有效） |
+| `score-distribution-20260828.html` | 历史评分分布（v7 优化环产物，存档） |
 | `prompts/` | LLM prompt 模板（质量审查/维护审查/概念合并/论文精读） |
 | `archive/` | 历史文档归档（已实现/已废弃的旧版计划与报告） |
 

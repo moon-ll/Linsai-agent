@@ -123,7 +123,33 @@ class TopicsRoutesMixin:
             self._send_json({"success": False, "error": str(e)}, status=500)
 
     def _topics_daily_status(self, parsed, body=None):
-        self._send_json({"success": True, **_daily_status})
+        result = dict(_daily_status)
+        # v8.0.3 兜底：cron worker 在独立进程运行，本进程内存态为空时
+        # 扫描课题 deep-dive-runs.json 取最近一次深研结果（跨进程可见）
+        if not result.get("running") and not result.get("result"):
+            import json as _json
+            from pathlib import Path as _P
+            latest = None
+            root = _P(web_base._PROJECT_ROOT) / "research_topics"
+            for p in root.glob("*/deep-dive-runs.json"):
+                try:
+                    runs = _json.loads(p.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                for r in runs if isinstance(runs, list) else []:
+                    at = str(r.get("at", ""))
+                    if latest is None or at > str(latest.get("at", "")):
+                        latest = r
+            if latest:
+                gaps = latest.get("gaps") or []
+                steps = latest.get("steps") or []
+                ok_steps = sum(1 for s in steps if s.get("success") or s.get("skipped"))
+                result["last_run_at"] = latest.get("at", "")
+                result["last_topic"] = latest.get("topic_id", "")
+                result["summary"] = (
+                    f"{latest.get('topic_id', '')} 完成 {ok_steps}/{len(steps)} 步"
+                    + (f"，缺口: {','.join(gaps)}（下次补齐）" if gaps else "，无缺口"))
+        self._send_json({"success": True, **result})
 
     # --- POST ---
 

@@ -1604,12 +1604,36 @@ class SystemRoutesMixin:
             self._send_json({"error": str(e)}, 500)
 
     def _sys_console_alerts(self, parsed, body=None):
-        """GET /api/console/alerts — 告警与待处理 inbox。"""
+        """GET /api/console/alerts — 告警与待处理 inbox（v8.0.3 工作台导向聚合）。
+
+        v8 语义：真告警 = topics 域 needs_human + legacy 负反馈存量；
+        legacy pending_review/optimizing 停滞已随优化环退役不再产生
+        （kickoff 等待深研是正常态，pending_review 课题已迁移 ready）。
+        """
         alerts = []
         try:
-            from proposal_lifecycle import ProposalLifecycle
-            lc = ProposalLifecycle()
-            state = lc._load_state()
+            # v8 课题工作台：needs_human 待人裁决
+            try:
+                from topic_pipeline import state as _tstate
+                _topics_state = _tstate.load_state()
+                for tid, trec in _topics_state.get("topics", {}).items():
+                    if isinstance(trec, dict) and trec.get("needs_human"):
+                        alerts.append({
+                            "type": "needs_human",
+                            "level": "warning",
+                            "topic_id": tid,
+                            "message": f"课题多次补齐未果，等待人工裁决：{trec.get('title', tid)}",
+                            "action": "review_topic",
+                        })
+            except Exception:
+                pass
+            # legacy 域只报负反馈存量（不再新增）
+            try:
+                from proposal_lifecycle import ProposalLifecycle as _PLC
+                _lc = _PLC()
+                state = _lc._load_state()
+            except Exception:
+                state = {}
             for pid, pdata in state.get("proposals", {}).items():
                 # 负反馈告警
                 if pdata.get("negative_feedback_alert"):
@@ -1621,33 +1645,6 @@ class SystemRoutesMixin:
                         "reasons": pdata.get("negative_feedback_reasons", []),
                         "action": "clear_alert",
                     })
-                # pending_review 待人工审查
-                if pdata.get("status") == "pending_review":
-                    alerts.append({
-                        "type": "pending_review",
-                        "level": "warning",
-                        "proposal_id": pid,
-                        "message": "课题已达标，等待人工校验",
-                        "action": "review",
-                    })
-                # optimizing 中长时间未更新
-                updated_at = pdata.get("updated_at", "")
-                if pdata.get("status") == "optimizing" and updated_at:
-                    try:
-                        from datetime import datetime, timezone
-                        t = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
-                        hours = (datetime.now(timezone.utc) - t).total_seconds() / 3600
-                        if hours > 48:
-                            alerts.append({
-                                "type": "stuck",
-                                "level": "warning",
-                                "proposal_id": pid,
-                                "message": f"已 {int(hours)} 小时无更新，可能卡住",
-                                "action": "repair",
-                            })
-                    except Exception:
-                        pass
-
             # 输入端新设想
             try:
                 incoming_dir = web_base._PROJECT_ROOT / "research_proposals" / "_incoming"
@@ -1665,23 +1662,6 @@ class SystemRoutesMixin:
                             })
                     except Exception:
                         continue
-            except Exception:
-                pass
-
-            # 周末任务失败
-            try:
-                from lifecycle_cron_framework import _load_weekend_jobs
-                weekend = _load_weekend_jobs()
-                for name, job in weekend.get("jobs", {}).items():
-                    if job.get("status") == "failed":
-                        alerts.append({
-                            "type": "weekend_failed",
-                            "level": "error",
-                            "proposal_id": None,
-                            "message": f"周末任务 {name} 失败",
-                            "action": "retry_weekend",
-                            "task_name": name,
-                        })
             except Exception:
                 pass
 
