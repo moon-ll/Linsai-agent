@@ -1,5 +1,20 @@
 # 变更记录
 
+## v8.0.11 - 2026-11-19 交付批次背景笔记回填：批次四包六项全过晋级 ready（worklist 任务 7）
+
+- **17 篇三段式背景笔记**（出处/核心结论/与本课题的关联）：moire +4、key-transient +4、
+  bsv +5、order-parameter +4。诚实性约束——出处全部取自各包 references.bib 实条目
+  （真实 DOI/年份）；核心结论仅转述方案底稿 scheme-source.md 对该文献的已核验描述
+  （Molinero 2024 Optica 10⁵ 核时基准、Duncan 2025 Nature 0.6°/0.5 THz 扭转动力学、
+  Rasputnyi 2024 Nat. Phys. BSV-HHG 首例、Murakami 2025 PRL 多体警示、Tyulnev 2025
+  TiSe₂ 偏振指纹等），笔记头部明示「未经全文复核处以底稿原文为准」，不联网臆造。
+- **验收结果**：批次四包 A1 补齐（note_files 8–9、近 24 月 7–8）→ 六项自检全过 →
+  **自动晋级 ready/**：ready 1→5（attosecond + moire + key-transient + bsv +
+  order-parameter），kickoff 15→11。交付批次（规则 A 前 5）全部达到可启动状态，
+  待人工节点 2（一键启动 → active）。
+- **审计同步**：delivery-batch-ruleA.json 增补批次状态与更新说明。
+- **验证**：逐包 --check 实跑输出全 ✓；目录物理搬移核验（kickoff/ready 计数）。
+
 ## v8.0.10 - 2026-11-19 交付批次（规则A前5）确定 + 四包 scheme 步骤化（worklist 任务 6）
 
 - **规则A交付名单留档**（research_topics/_audit/delivery-batch-ruleA.json）：排序判据
