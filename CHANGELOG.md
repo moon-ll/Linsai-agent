@@ -1,5 +1,30 @@
 # 变更记录
 
+## v8.0.10 - 2026-11-19 交付批次（规则A前5）确定 + 四包 scheme 步骤化（worklist 任务 6）
+
+- **规则A交付名单留档**（research_topics/_audit/delivery-batch-ruleA.json）：排序判据
+  全用可查数据——①已 pass 项数（attosecond 6/6 居首；其余 A2/A4/G1/G2=4）②机械缺口
+  （bib/wikilink 已于 v8.0.8/9 清零，全员 0）③critical（tdse-tddft 编号悬空、keldysh
+  资料全缺排后）④created_at 实测全员同为迁移时间戳，以课题 ID 内嵌立项日期作历史
+  沉淀代理；末位同分以 A1 笔记数降序收口。**批次**：attosecond（已过线）+ moire +
+  key-transient + bsv + order-parameter；其余 11 个显式降级并写明理由，分数变化后
+  按同一规则重排不问人。
+- **四包 scheme.md 迁移稿 → S1..S4 步骤化**（每步 方法/输入/操作/输出/判据/预计
+  工作量/失败处理 + 里程碑 + 首月路线 + 风险备选，知识库关联块原样保留）：
+  - moire（三层降阶模型/三类观测反演/Floquet 调控/读出-改写闭环，I_c 标度律、
+    靶标 A/B 双判据、强度三档余量核算全量保留）；
+  - key-transient（频率分区判据三档场强/三通道时序协同/L0-L3 分层反演误差预算/
+    手册三段验证节点，|ΔC|≤0.20 双要素循环全量保留）；
+  - bsv（PDC 两档光源/四类对照体系+SBE-Q/Mach-Zehnder QEF 反演/Fisher 增益层，
+    五步内推、六类误差降级三层标签全量保留）；
+  - order-parameter（SOC 三档正演/TiSe₂ 对照复现/磁场反转差分/贝叶斯 No-Go 归因，
+    κ 三档、三判据、四难点路径全量保留）。
+- **红线执行**：全部数值取自 scheme-source.md 底稿（四包关键值逐一同形/排版等价
+  核对，LaTeX 字形与全角破折号差异不计）；底稿原样保留；不引入新数值，无依据量
+  沿用底稿「待标定/设计取值」表述并注明来源。
+- **验证**：四包 --check dry-run 各剩 1 项缺口（A1 笔记，归任务 7）；A3 steps=4
+  全过、G2 全过、G1 未超限。
+
 ## v8.0.9 - 2026-11-19 报告 wikilink 补齐 16 包全达标（G2 1/16→16/16）（worklist 任务 5）
 
 > 背景：v7 迁移启动包 topic-report.md wikilink 全 0，G2（≥5）16/16 挂。
