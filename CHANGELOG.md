@@ -7151,3 +7151,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（引擎五类体系验证 / Weyl 三因素反演 / ZnO 激子-HHG 耦合 / 双基线对照标定+统一框架），判据数值逐一取自 scheme-source.md（R_HOTI≥10、S_edge≥0.2 自定标 99 分位×1.5、X+Y+Z≥95%、σ_dec≤5pp、R²≥0.9、ΔI_rev≥0.5×I_threshold、δ_CD≥0.3 双基线偏差<10% 等），含首月路线与判据归属
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=10/recent=6、steps=4/all_steps_criteria=True、报告 3403 字符 ≤8000
+
+## v8.0.15 - 2026-11-19 任务10：houston 启动包补全晋级 ready（ready 7→8）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（Houston 绝热解析框架 2512.24496、周内/周间分解 2404.06237、场强阈值反转 2304.11661、LZ 幅度-相位双路线 2404.08466、Bloch 轨迹偶极相位整体式干涉仪 2607.16477、缀饰带极值分岔 2610.05895）+ 索引；1808.09288 KB 页为重定向空页经查弃用；笔记 3→10、近 24 月 3→10
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（TDDFT+Houston-SBE 双层引擎 / UPPE 传播+三层耦合迭代 / 六种全光学探测 / 消融交叉验证+参数边界），判据数值取自 scheme-source.md（Pearson>0.8、规范不变偏差≤20%、δ 中位数<0.2 且 δ<0.3 占比>70%、节拍偏差<0.1 光周期=267–1067 as、γ_K 分区 3/10 与 MgO 全域 1.62–29 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=10/recent=10、steps=4、报告 3983 字符 ≤8000
