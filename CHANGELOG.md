@@ -7169,3 +7169,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（声子泵浦+位移定标 / 三维相图 / 三判据通道甄别份额分解 / 扣除后反演交叉校验），判据数值取自 scheme-source.md（Q₀≤15%、SNR≥5:1、抖动≤4.5 fs、Φ≥60°、χ²_geom<3.84、s̄+w≤1、扣除后偏差≤30% 等）
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=11/recent=9、steps=4、报告 3904 字符 ≤8000
+
+## v8.0.18 - 2026-11-19 任务13：berry-berry 启动包补全晋级 ready（ready 10→11）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（光激活 NLHE Floquet 解锁 BCD 2609.15460、电场调控 TaIrTe₄ 168 倍+符号反转 2502.05960、KTaO₃ 2DEG skew scattering 对照 2312.05578、HHG 测 Berry 曲率奠基 1804.07565、BCD 多 Weyl 机制+材料警示 2402.18588）+ 索引（三分支-判据对应表）；笔记 3→9、近 24 月 2→6
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（统一非平衡量子输运框架 / 第一性原理参数化 / 实验判据+器件验证 / 可行性收口），判据数值取自 scheme-source.md（一致性≤30%、标度容差 20%、门压容差 15%、k_BC 局部加密 10⁻³ Å⁻¹、脉冲宽度 100 fs 落 37–300 fs 之间、交叉轴向构型比值 2.28/2.81、D_B 与 D_xx 不可混用等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=6、steps=4、报告 4129 字符 ≤8000
