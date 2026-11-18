@@ -7181,3 +7181,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（两通道分解判据 / 统一判据表 23×3=69 行 / 材料平台定量计算与实验判据 / 可行性收口），判据数值取自 scheme-source.md（双幂次拟合 1/3、R≥20 占比≥95%、光致跳变/背景≥3、ΔE_res≤40 meV、44 meV/144 fs 终端、非磁参考零劈裂门槛等）
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=9/recent=9、steps=4、报告 3789 字符 ≤8000
+
+## v8.0.20 - 2026-11-19 任务15：tmd-bic 启动包补全晋级 ready（ready 12→13）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（理想 anapole 非线性激发 2609.37894、TCMT/BIC Fano 框架 2505.00396、CrSBr 磁控平带 BIC 2601.16790（弱相关如实定位）、3R-MoS₂ 平带准 BIC 2609.07082、二维非线性综述 2411.12905）+ 索引（三类共振-工具对应表）；笔记 3→9、近 24 月 2→8
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（能量流分配模型+联合设计曲面 / 干涉分离协议四类指纹 / 强耦合区同步测量 / 难点应对收口），判据数值取自 scheme-source.md（共振峰位≤2 nm、极值位置≤8%、间距容差 25%、四类指纹+五项判据、拉比频率偏差≤10%、限制函数≤20%、分裂>100 meV/40 meV 失效界、150 倍/10³ 量级增强参照等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=8、steps=4、报告 3750 字符 ≤8000
