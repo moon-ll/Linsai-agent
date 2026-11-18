@@ -1,5 +1,29 @@
 # 变更记录
 
+## v8.0.8 - 2026-11-18 references.bib 批量回填 15 包（A4 1/16→15/16）（worklist 任务 4）
+
+> 背景：v7 迁移启动包 04_references/ 只有 bib-candidates 与 references-source.md，
+> 无 references.bib，A4 直接判 0 条（16/16 失败）。
+
+- **新增 scripts/topic_references_backfill.py**（零 LLM）：合并 candidates →
+  DOI/arXiv/归一化标题去重 → 补 source 溯源行 → 生成规范 references.bib。
+  条目集合 = references-source.md 编号条目（正文 [N] 引用基准），键名内嵌编号
+  ref<N>（正文 [N] ↔ bib 键机械一一对应）；candidates 仅补 author/journal/year，
+  身份字段（doi/eprint）以编号行为准。诚实性设计：标题只在可靠可得时写入
+  （引号原文/DOI/arXiv 命中候选/边界启发过校验），其余不写 title、完整编号行
+  原文进 note（零编造零信息损失）；无 DOI/arXiv 标 needs_review；编号表与
+  candidates 双缺 → 跳过并如实报「资料覆盖不足」。--plan/--apply/--force/
+  --self-check 全套；--self-check 覆盖双姓氏风格（Šmejkal L / D. J. Thouless）、
+  裸 DOI、无题名条目。
+- **批量结果**：15 包生成（14 numbered + 1 candidates-only），A4 通过 1/16→
+  **15/16**（attosecond 此前已过）。校验全绿：悬空 0、重复键 0、source 行全。
+- **两例如实挂起**（红线「不编造」）：keldysh（编号表与 candidates 全缺，v7
+  legacy sections/references.md 亦 0 字节——待深研链 B1 补齐）；tdse-tddft
+  （编号表缺失，报告 [N] 引用的列表 v7 从未生成——candidates-only bib 保留，
+  悬空 5 记审计 research_topics/_audit/references-backfill.json）。
+- **验证**：--self-check 过；15 包 validate 全过（tdse-tddft 悬空 5 为已记录
+  例外）；A4 dry-run 全量复核（上方逐包结果）。
+
 ## v8.0.7 - 2026-11-18 attosecond 启动包过线晋级 ready + 验收晋级清零 check_gaps（worklist 任务 3）
 
 > 背景：attosecond 是唯一在跑深研链的阻塞点（needs_human=true，后 14 个排队）。
