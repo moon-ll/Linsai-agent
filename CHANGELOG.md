@@ -1,5 +1,22 @@
 # 变更记录
 
+## v8.0.6 - 2026-11-18 深研链解锁：B1 超时误判修复 + B3 迁移稿校验（执行 worklist 任务 1/2）
+
+> 背景：执行外部执行清单（worklist-and-prompt.md，2026-11-18）。attosecond 课题 11-18
+> 实况：background 1800s 超时（success=false）但产物 49,917 字节已落盘（verify.ok=true），
+> 旧代码仍记缺口并 break——gap_repair_counts.background 已 2 次，再失败即 needs_human 永久停摆。
+
+- **任务1 B1 超时误判修复**（deep_research.deep_dive）：缺口判定只看产物验收
+  （verify.ok）——runner 失败但产物已落盘过验 → 不计缺口、不 break、继续下一步，
+  run_log 加 note 留痕；产物缺失才停（单遍纪律保留）。不改 1800s 超时值本身。
+- **任务2 B3 迁移稿校验**（deep_research._scheme_is_migration_draft）：scheme 步跳过
+  前先识别迁移稿特征（scheme-source.md 存在 / 文件头迁移声明 / A3 同口径 steps=0），
+  命中即强制 B3 重写——修复「迁移稿被当成已完成致 A3 永挂」。不改 A3 判据标准。
+- **测试**：test_topic_pipeline 24→26（新增反向用例各 1：超时过验续跑、迁移稿强制重写；
+  已用 git show HEAD 旧代码验证两用例修复前必失败）。
+- **验证**：self_test --module **3596/3596** 全量通过；调用点核查 cli.py/daily.py
+  返回契约不变（gaps 语义收窄为「产物缺失」，为修复本意）。
+
 ## v8.0.5 - 2026-11-18 ZCode 每日治理：基准门分级（业务等人 ≠ 门禁红）
 
 > v8.0.3→v8.0.5 重编号（v7.2.103 协议：与并行 v8.0.4 批次撞号，后到者改号，不删改他人条目）。

@@ -189,7 +189,99 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         self.assertEqual([s["step"] for s in dive2["steps_run"]],
                          ["background", "problem", "scheme"])
 
+    def test_timeout_with_verified_artifact_not_a_gap(self):
+        """v8.0.6 任务1反向用例：runner 超时但产物过验 → 不计缺口、继续下一步。
+
+        复现 attosecond 11-18 实况：background 1800s 超时（success=false），
+        却已产出 49,917 字节 literature-map.md（verify.ok=true）。旧代码仍记
+        gaps=["background"] 并 break——本用例在旧代码下必然失败。
+        """
+        tid = self._tid()
+        bg_called = {"n": 0}
+
+        def timeout_runner(profile, prompt, timeout=900):
+            if profile == "researcher":
+                bg_called["n"] += 1
+                tdir = Path(tstate.topic_dir(tid))
+                bg = tdir / "01_background"
+                bg.mkdir(parents=True, exist_ok=True)
+                # 同构产物：真实超时留下的 literature-map（≥50 字节）
+                (bg / "literature-map.md").write_text(
+                    "## 领域地图\n超时前已落盘的检索骨架。\n" * 5, encoding="utf-8")
+                return {"success": False, "output": "", "error": "hermes agent 超时（1800s）",
+                        "elapsed_s": 1800.32}
+            return self._mock_runner(tid)(profile, prompt, timeout=timeout)
+
+        dive = deep_research.deep_dive(tid, runner=timeout_runner)
+        self.assertEqual(dive["gaps"], [], "产物过验的超时步不得计入缺口")
+        self.assertTrue(dive["success"])
+        steps = [s["step"] for s in dive["steps_run"]]
+        self.assertEqual(steps, ["background", "problem", "scheme"],
+                         "background 过验后必须继续执行后续步骤")
+        note = dive["steps_run"][0].get("note", "")
+        self.assertIn("产物已过验", note)
+        # 缺口计数不增长（attosecond 已 2 次，再计 1 次即 needs_human 停摆）
+        data = tstate.load_state()
+        self.assertNotIn("background", data["topics"][tid].get("gap_repair_counts", {}))
+        self.assertFalse(data["topics"][tid].get("needs_human", False))
+        # 重跑不重复执行已过验的步（产物存在即跳过）
+        dive2 = deep_research.deep_dive(tid, runner=timeout_runner)
+        self.assertEqual([s["step"] for s in dive2["steps_run"] if s.get("skipped")],
+                         ["background", "problem", "scheme"])
+        self.assertEqual(bg_called["n"], 1)
+
+    def test_migration_draft_scheme_forces_rewrite(self):
+        """v8.0.6 任务2反向用例：迁移稿 scheme 不算完成 → B3 强制重写。
+
+        旧代码只校验「产物存在且 ≥50 字节」，迁移稿（steps=0）被跳过，
+        A3 永挂——本用例在旧代码下 scheme 不会被执行。
+        """
+        tid = self._tid()
+        # 模拟 migration.py 迁移产物：scheme-source.md + 迁移稿头 + 无 S 步
+        tdir = Path(tstate.topic_dir(tid))
+        sc = tdir / "03_scheme"
+        sc.mkdir(parents=True, exist_ok=True)
+        (sc / "scheme-source.md").write_text("# v7 方案章节\n\n正文。\n", encoding="utf-8")
+        (sc / "kb-methods-pack.md").write_text("# 方法素材包（迁移挂载）\n\n方法：演示。\n", encoding="utf-8")
+        (sc / "scheme.md").write_text(
+            "# 方案分解（v7 迁移稿）\n\n> 迁移自 research_proposals/optimizing/x/04_proposal/"
+            "sections/scheme.md；步骤编号/首月路线/判据格式待深研改写为 S1..Sn 口径。\n\n"
+            "### 1. 总体技术路线\n\n散文式旧章节，无 S1..Sn 步骤节。\n", encoding="utf-8")
+        # 三个特征逐一自检（识别逻辑本身）
+        self.assertTrue(deep_research._scheme_is_migration_draft(tdir))  # source 存在
+        (sc / "scheme-source.md").unlink()
+        self.assertTrue(deep_research._scheme_is_migration_draft(tdir))  # 头部声明
+        (sc / "scheme.md").write_text("# 方案分解\n\n无迁移声明但零步骤。\n", encoding="utf-8")
+        self.assertTrue(deep_research._scheme_is_migration_draft(tdir))  # steps=0
+        # 正式 scheme（S1..Sn）不判迁移稿
+        proper = self._tmp.name + "/proper"
+        Path(proper).mkdir(parents=True)
+        (Path(proper) / "scheme.md").write_text(
+            "## S1 步骤一\n判据：信噪比 > 3。\n\n## S2 步骤二\n判据：误差 < 5%。\n",
+            encoding="utf-8")
+        self.assertFalse(deep_research._scheme_is_migration_draft(Path(proper)))
+        # 深研行为：scheme 必须被执行（不被跳过），writer 重写后 A3 可过
+        calls = []
+
+        def tracking_runner(profile, prompt, timeout=900):
+            calls.append(profile)
+            return self._mock_runner(tid)(profile, prompt, timeout=timeout)
+
+        dive = deep_research.deep_dive(tid, runner=tracking_runner)
+        self.assertIn("writer", calls, "迁移稿必须触发 B3 重写（writer profile）")
+        # scheme 迁移稿不得以「产物已存在」跳过
+        skipped = [s for s in dive["steps_run"] if s.get("skipped")]
+        self.assertEqual([s["step"] for s in skipped], [],
+                         "scheme 迁移稿不得跳过（background/problem 本就无产物需执行）")
+        rewritten = [s for s in dive["steps_run"] if s.get("step") == "scheme"]
+        self.assertTrue(rewritten and rewritten[0].get("verify", {}).get("ok"))
+        chk = acceptance.check_topic(tid)
+        a3 = next(r for r in chk["verdict"]["results"] if r["code"] == "A3")
+        self.assertTrue(a3["passed"], "B3 重写后 A3 应转 pass")
+        self.assertGreaterEqual(a3["evidence"]["steps"], 3)
+
     def test_acceptance_fails_without_artifacts(self):
+
         tid = self._tid()
         chk = acceptance.check_topic(tid)
         self.assertFalse(chk["verdict"]["passed"])

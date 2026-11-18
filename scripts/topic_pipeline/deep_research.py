@@ -135,6 +135,30 @@ def _verify_artifacts(tdir: Path, step: str) -> Dict[str, Any]:
     return {"step": step, "ok": ok_all, "artifacts": detail}
 
 
+def _scheme_is_migration_draft(tdir: Path) -> bool:
+    """v8.0.6 B3 迁移稿识别：迁移稿不视为「已完成」，强制 B3 重写。
+
+    特征（任一命中即判迁移稿，与 migration.py 产物特征一致）：
+    ① 03_scheme/scheme-source.md 存在；② 文件头含迁移声明
+    （「迁移稿」/「待深研改写」）；③ 按 A3 口径（acceptance.check_a3 同一
+    正则）步骤数为 0。不改 A3 判据标准，只改「什么算完成」的识别。
+    """
+    scheme = tdir / "03_scheme" / "scheme.md"
+    if not scheme.exists():
+        return False
+    if (tdir / "03_scheme" / "scheme-source.md").exists():
+        return True
+    try:
+        text = scheme.read_text(encoding="utf-8")
+    except Exception:
+        return True
+    head = text[:600]
+    if "迁移稿" in head or "待深研改写" in head:
+        return True
+    import re as _re
+    return not _re.findall(r"^#{1,3}\s*S\d+", text, _re.M)
+
+
 def _read_state_rec(topic_id: str) -> Dict[str, Any]:
     data = state.load_state()
     return data, (state.get_topic(data, topic_id) or {})
@@ -173,11 +197,14 @@ def deep_dive(
     for step in steps:
         if step not in STEP_PROFILE_MAP:
             return {"success": False, "error": f"未知步骤: {step}"}
-        # 已有产物且 ≥50 字节的步骤跳过（补齐模式只做缺的）
+        # 已有产物且 ≥50 字节的步骤跳过（补齐模式只做缺的）；
+        # v8.0.6：scheme 步的迁移稿不视为已完成（steps=0 会让 A3 永挂，强制重写）
         verify0 = _verify_artifacts(tdir, step)
-        if verify0["ok"]:
+        if verify0["ok"] and not (step == "scheme" and _scheme_is_migration_draft(tdir)):
             run_log.append({"step": step, "skipped": "产物已存在"})
             continue
+        if step == "scheme" and verify0["ok"]:
+            run_log.append({"step": step, "note": "迁移稿判为缺口，强制 B3 重写"})
         if dry_run:
             run_log.append({"step": step, "dry_run": True})
             continue
@@ -190,9 +217,14 @@ def deep_dive(
             "elapsed_s": res.get("elapsed_s"), "error": res.get("error", ""),
             "verify": verify,
         })
-        if not (res.get("success") and verify["ok"]):
+        # v8.0.6：缺口只看产物验收。runner 失败（如超时）但产物已落盘且过验
+        # （attosecond 11-18 实例：1800s 超时却产出 49,917 字节 literature-map）
+        # → 不计缺口、不 break，继续下一步；产物缺失才停（单遍纪律保留）。
+        if not verify["ok"]:
             gaps.append(step)
-            break  # 单遍纪律：一步失败即停，缺口留待下次补齐
+            break  # 单遍纪律：产物缺失即停，缺口留待下次补齐
+        if not res.get("success"):
+            run_log[-1]["note"] = "runner 失败但产物已过验，按产物续跑"
 
     # v8.0.2：运行结果落盘（每步 success/elapsed/error 可追溯，此前仅内存+汇总行）
     if not dry_run and run_log:
