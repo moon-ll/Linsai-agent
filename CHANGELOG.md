@@ -7175,3 +7175,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（统一非平衡量子输运框架 / 第一性原理参数化 / 实验判据+器件验证 / 可行性收口），判据数值取自 scheme-source.md（一致性≤30%、标度容差 20%、门压容差 15%、k_BC 局部加密 10⁻³ Å⁻¹、脉冲宽度 100 fs 落 37–300 fs 之间、交叉轴向构型比值 2.28/2.81、D_B 与 D_xx 不可混用等）
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=9/recent=6、steps=4、报告 4129 字符 ≤8000
+
+## v8.0.19 - 2026-11-19 任务14：floquet 启动包补全晋级 ready（ready 11→12）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（同题核心 2508.02542 MnPSe₃ 40 meV/6e²/h、姊妹篇 2507.20705 MnPS₃ 充要条件+手性反号、奇宇称磁振子 2505.31411、零 SOC 能标 2507.22884、DMI 静态对照 2605.22294）+ 索引（判据-对照对应表）；笔记 3→9、近 24 月 3→9
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（两通道分解判据 / 统一判据表 23×3=69 行 / 材料平台定量计算与实验判据 / 可行性收口），判据数值取自 scheme-source.md（双幂次拟合 1/3、R≥20 占比≥95%、光致跳变/背景≥3、ΔE_res≤40 meV、44 meV/144 fs 终端、非磁参考零劈裂门槛等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=9、steps=4、报告 3789 字符 ≤8000
