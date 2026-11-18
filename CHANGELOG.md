@@ -7120,3 +7120,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - 重生成 research_topics/_audit/delivery-batch-ruleA.json：以 live --check 为准，修正晋级前陈旧 failed 快照（前 5 包实为 6/6 全过）；剩余队列 11 包均缺 A1+A3，keldysh 另缺 A4
 - 落账今日 cron 管线产出：B4 集成日志（topic-card）、kb-methods-pack 再生（16 包）、KB wikilink 回填（wiki 页）、缓存刷新
 - 验证：workbench_monitor 全绿；四晋级包 --check 6/6 复核通过
+
+## v8.0.13 - 2026-11-19 任务8：berry-mnps3 启动包补全晋级 ready（ready 5→6）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（KB 蒸馏页忠实改写，每篇带 source 溯源行；其中 2506.17917 KB 页为错挂条目经查弃用）+ notes/README-index.md，笔记 3→10、近 24 月 3→10
+- A3 scheme 步骤化：scheme.md 从节选 stub 改写 S1..S4 口径（判据数值逐一取自 scheme-source.md 原文：三泛函离散度≤10%、d′≥2.1、D_sep≥0.80、Floquet 增强≥5 倍等），含首月路线与风险判据归属
+- B4 组装（零 LLM，报告 4692 字符）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=10/recent=10、steps=4/all_steps_criteria=True、报告 4161 字符 ≤8000
