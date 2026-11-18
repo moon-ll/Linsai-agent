@@ -7157,3 +7157,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（TDDFT+Houston-SBE 双层引擎 / UPPE 传播+三层耦合迭代 / 六种全光学探测 / 消融交叉验证+参数边界），判据数值取自 scheme-source.md（Pearson>0.8、规范不变偏差≤20%、δ 中位数<0.2 且 δ<0.3 占比>70%、节拍偏差<0.1 光周期=267–1067 as、γ_K 分区 3/10 与 MgO 全域 1.62–29 等）
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=10/recent=10、steps=4、报告 3983 字符 ≤8000
+
+## v8.0.16 - 2026-11-19 任务11：chiral-hhg 启动包补全晋级 ready（ready 8→9）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（CD-HHG Chern 指纹 1807.01616、手性时序结构 Berry 几何 2409.02500、PCB 场致螺旋性 2604.27750、双圆二色 DCD-HHG 2604.21121、超表面手性 HHG 2503.10368、手性 Bloch 态 RMG 2604.11984）+ 索引（甄别协议三通道对应表）；笔记 4→11、近 24 月 4→10
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（理论正演+三色场合成 χ(t) / 标定层场手性基线 / 甄别层四条判据+份额分解+绝对构型 / 动力学层手性序时序读出），判据数值取自 scheme-source.md（灵敏度预审≥3×噪声底、|χ|≥3σ_χ、符号一致率 100%、R≥0.8、场基线残差<10%、R_t 三分支 3σ、磁场反转差分≥1% 信噪比≥3:1、残余调制<10% 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=11/recent=10、steps=4、报告 3831 字符 ≤8000
