@@ -1,5 +1,73 @@
 # 变更记录
 
+## v8.0.26 - 2026-11-19 撞号修复：CHANGELOG v8.0.14/15 与并行会话同日撞号，重编号 v8.0.24/25 消歧
+- 全量回归暴露 TestVersionMonotonic 失败（v8.0.14@2026-11-19 与 v8.0.15@2026-11-19 各出现 2 次）：本轮领取版本号时并行会话的两条同号条目尚未落盘，事后落盘撞号——守门测试按 v7.2.92 设计意图正确拦截
+- 修复：本会话的「任务9（ssh-weyl）」「任务10（houston）」两条重编号为 v8.0.24/v8.0.25 并移至时间线尾部（原位置删除、尾部追加、附消歧注记）；并行会话的两条原样保留
+- 同步包内引用：ssh-weyl/houston 两包的 scheme.md、topic-report.md、notes/README-index.md 共 8 处 v8.0.14/15 → v8.0.24/25
+- VERSION 对齐最新条目；验证：TestVersionMonotonic 4/4，全量回归 3598/3598
+## v8.0.25 - 2026-11-19 任务10：houston 启动包补全晋级 ready（ready 7→8）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（Houston 绝热解析框架 2512.24496、周内/周间分解 2404.06237、场强阈值反转 2304.11661、LZ 幅度-相位双路线 2404.08466、Bloch 轨迹偶极相位整体式干涉仪 2607.16477、缀饰带极值分岔 2610.05895）+ 索引；1808.09288 KB 页为重定向空页经查弃用；笔记 3→10、近 24 月 3→10
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（TDDFT+Houston-SBE 双层引擎 / UPPE 传播+三层耦合迭代 / 六种全光学探测 / 消融交叉验证+参数边界），判据数值取自 scheme-source.md（Pearson>0.8、规范不变偏差≤20%、δ 中位数<0.2 且 δ<0.3 占比>70%、节拍偏差<0.1 光周期=267–1067 as、γ_K 分区 3/10 与 MgO 全域 1.62–29 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=10/recent=10、steps=4、报告 3983 字符 ≤8000
+> 消歧注记：本条目原编号 v8.0.15 与并行会话同日条目撞号，依 v7.2.92 先例重编号为 v8.0.25
+
+## v8.0.24 - 2026-11-19 任务9：ssh-weyl 启动包补全晋级 ready（ready 6→7）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（SSH-Hubbard 相互作用基准 2406.04114 全文级、Haldane 边界态 HHG 2205.12810、type-II Weyl 指纹三件套 2205.06616、tilt+splitting 偶次通道 2407.09700、Floquet SOTI corner mode 2605.07190、PRX 无普适签名方法论锚 2303.17300）+ 索引，笔记 3→10、近 24 月 2→6
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（引擎五类体系验证 / Weyl 三因素反演 / ZnO 激子-HHG 耦合 / 双基线对照标定+统一框架），判据数值逐一取自 scheme-source.md（R_HOTI≥10、S_edge≥0.2 自定标 99 分位×1.5、X+Y+Z≥95%、σ_dec≤5pp、R²≥0.9、ΔI_rev≥0.5×I_threshold、δ_CD≥0.3 双基线偏差<10% 等），含首月路线与判据归属
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=10/recent=6、steps=4/all_steps_criteria=True、报告 3403 字符 ≤8000
+> 消歧注记：本条目原编号 v8.0.14 与并行会话同日条目撞号，依 v7.2.92 先例重编号为 v8.0.24（commit 7c2e 段落时间线不变）
+
+
+## v8.0.23 - 2026-11-19 任务18：keldysh 启动包补全晋级 ready（ready 15→16，kickoff 清零）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（多光子-隧穿标度双斜率 2208.10032、2D Keldysh 理论 γ=0.85 通道闭合 2408.02569、钨针尖可见度谱学 90% 2205.11161、BSV 针尖 FE=3.4±0.6 2503.22464、Wigner 时延干涉计量 2405.12603）+ 索引（三机制-判据对应表）；笔记 3→9、近 24 月 2→6
+- A4 参考文献建立：v7 迁移 references-source.md 为空，references.bib 由 5 个 KB 蒸馏页真实条目建立（每条带 source 溯源行，未编造），5/5 带溯源
+- A3 scheme 深研补齐：scheme-source.md 为空，S1..S4 从 problem.md 知识簇综合（通道闭合台阶/内周干涉/双色 Ramsey 干涉仪三机制）+ 五篇新笔记合成，γ=0.85、FE=3.4±0.6、90% 可见度等判据逐一标注出处，容差类标定值标注「首月落定」
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready；**16 包全部过线，kickoff 清零**
+- 验证：note_files=9/recent=6、steps=4、bib 5/5 带溯源、报告 4042 字符 ≤8000
+## v8.0.22 - 2026-11-19 任务17：tdse-tddft 启动包补全晋级 ready（ready 14→15）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（ML 时间传播子 2508.16554、DL×HHG 逆问题 2012.10328、阿秒计量 DL 反演 OE.452108、training-set-free 两阶段去噪 2402.18830、NN 去噪 ATAS OE.581998）+ 索引（DL 三段介入分工表）；笔记 3→9、近 24 月 2→6
+- A3 scheme 深研补齐：该包 v7 方案章节缺失（scheme-source.md 为空），S1..S4 从课题自身权威材料合成（problem.md 主问题与三层验证 + 五篇新笔记），判据与 problem.md 可判定性规则一一对应（百周期幺正性/范数守恒、OOD 经验覆盖率、Fisher 信息矩阵四参数可辨识、误差预算分列），未给定数值一律标注「标定值、首月落定」不虚构
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=6、steps=4、报告 3768 字符 ≤8000
+
+## v8.0.21 - 2026-11-19 任务16：t-tise2 启动包补全晋级 ready（ready 13→14）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（TiSe₂ 秒级中子慢通道 2509.15358、HHG 序参量指纹 0.1 meV 放大 2412.13329、MLFF 两步相变 2608.02456、热滞相干坍缩 220/160 K 2609.07923、trARPES 亚稳相 1.3 mJ/cm² PRB 113, 035113）+ 索引（解耦-探测对应表）；笔记 3→9、近 24 月 3→9
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（四模联合泵浦-探测 / 统一动力学建模含时金兹堡-朗道 / 瓶颈判别与机制分解 / 难点收口），判据数值取自 scheme-source.md（温升≤30%、可逆性≤3%、跨探针≤20%、恢复误差≤25%、n=1/4 vs 1/2、重建 90% 时刻、损伤密度<10% 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=9、steps=4、报告 3261 字符 ≤8000
+
+## v8.0.20 - 2026-11-19 任务15：tmd-bic 启动包补全晋级 ready（ready 12→13）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（理想 anapole 非线性激发 2609.37894、TCMT/BIC Fano 框架 2505.00396、CrSBr 磁控平带 BIC 2601.16790（弱相关如实定位）、3R-MoS₂ 平带准 BIC 2609.07082、二维非线性综述 2411.12905）+ 索引（三类共振-工具对应表）；笔记 3→9、近 24 月 2→8
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（能量流分配模型+联合设计曲面 / 干涉分离协议四类指纹 / 强耦合区同步测量 / 难点应对收口），判据数值取自 scheme-source.md（共振峰位≤2 nm、极值位置≤8%、间距容差 25%、四类指纹+五项判据、拉比频率偏差≤10%、限制函数≤20%、分裂>100 meV/40 meV 失效界、150 倍/10³ 量级增强参照等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=8、steps=4、报告 3750 字符 ≤8000
+
+## v8.0.19 - 2026-11-19 任务14：floquet 启动包补全晋级 ready（ready 11→12）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（同题核心 2508.02542 MnPSe₃ 40 meV/6e²/h、姊妹篇 2507.20705 MnPS₃ 充要条件+手性反号、奇宇称磁振子 2505.31411、零 SOC 能标 2507.22884、DMI 静态对照 2605.22294）+ 索引（判据-对照对应表）；笔记 3→9、近 24 月 3→9
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（两通道分解判据 / 统一判据表 23×3=69 行 / 材料平台定量计算与实验判据 / 可行性收口），判据数值取自 scheme-source.md（双幂次拟合 1/3、R≥20 占比≥95%、光致跳变/背景≥3、ΔE_res≤40 meV、44 meV/144 fs 终端、非磁参考零劈裂门槛等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=9、steps=4、报告 3789 字符 ≤8000
+
+## v8.0.18 - 2026-11-19 任务13：berry-berry 启动包补全晋级 ready（ready 10→11）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（光激活 NLHE Floquet 解锁 BCD 2609.15460、电场调控 TaIrTe₄ 168 倍+符号反转 2502.05960、KTaO₃ 2DEG skew scattering 对照 2312.05578、HHG 测 Berry 曲率奠基 1804.07565、BCD 多 Weyl 机制+材料警示 2402.18588）+ 索引（三分支-判据对应表）；笔记 3→9、近 24 月 2→6
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（统一非平衡量子输运框架 / 第一性原理参数化 / 实验判据+器件验证 / 可行性收口），判据数值取自 scheme-source.md（一致性≤30%、标度容差 20%、门压容差 15%、k_BC 局部加密 10⁻³ Å⁻¹、脉冲宽度 100 fs 落 37–300 fs 之间、交叉轴向构型比值 2.28/2.81、D_B 与 D_xx 不可混用等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=6、steps=4、报告 4129 字符 ≤8000
+
+## v8.0.17 - 2026-11-19 任务12：phonon-hhg 启动包补全晋级 ready（ready 9→10）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（延迟偶阶相移声子传感 2603.09156、声子耦合 HHG 非绝热 MoS₂ PRL 156901、模式分辨电声全光读取 2304.09459、金刚石 PM-THG 双通道干涉 2309.00167、hBN E1u 声子辅助 ~20 倍增强 2410.17956）+ 索引；笔记 5→11、近 24 月 5→9
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（声子泵浦+位移定标 / 三维相图 / 三判据通道甄别份额分解 / 扣除后反演交叉校验），判据数值取自 scheme-source.md（Q₀≤15%、SNR≥5:1、抖动≤4.5 fs、Φ≥60°、χ²_geom<3.84、s̄+w≤1、扣除后偏差≤30% 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=11/recent=9、steps=4、报告 3904 字符 ≤8000
+
+## v8.0.16 - 2026-11-19 任务11：chiral-hhg 启动包补全晋级 ready（ready 8→9）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（CD-HHG Chern 指纹 1807.01616、手性时序结构 Berry 几何 2409.02500、PCB 场致螺旋性 2604.27750、双圆二色 DCD-HHG 2604.21121、超表面手性 HHG 2503.10368、手性 Bloch 态 RMG 2604.11984）+ 索引（甄别协议三通道对应表）；笔记 4→11、近 24 月 4→10
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（理论正演+三色场合成 χ(t) / 标定层场手性基线 / 甄别层四条判据+份额分解+绝对构型 / 动力学层手性序时序读出），判据数值取自 scheme-source.md（灵敏度预审≥3×噪声底、|χ|≥3σ_χ、符号一致率 100%、R≥0.8、场基线残差<10%、R_t 三分支 3σ、磁场反转差分≥1% 信噪比≥3:1、残余调制<10% 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=11/recent=10、steps=4、报告 3831 字符 ≤8000
+
 ## v8.0.15 - 2026-11-19 过检清零缺口标记对任意阶段生效（bsv 残留修复，worklist 执行尾差）
 
 - acceptance.check_topic 过检路径的缺口清零（deep_dive_gaps/check_gaps/needs_human）
@@ -18,6 +86,20 @@
 - **规则 C（v7 legacy 只读归档）**：research_topics/_audit/v7-legacy-readonly-archive.md——物理文件零改动（research_proposals/ 逐字不碰），声明文件即只读标记；v7 尾期未提交改动（约 20 处 kb-methods-pack.md）保持原样随域冻结；vortex 矛盾点原文留档（criteria-calibration 样本 #1：dossier_verdict=attention ↔ user_decision=approve，2026-11-16T00:12:23Z）；337 pending + 2 stale running 随域冻结不清理。
 - **incident 卫生**：定位事件账本（~/.hermes/profiles/linsai/cron/cron_incidents，20 条）——逐条甄别后 ack 16 条陈旧记录（9–10 月：早期 429 周上限/90s 超时/config drift/offline/int.lower 已修复且宿主 job 已删/一次性 distill 超时）；保留 4 条当前故障不 ack（Token Plan 429 ×3，last_seen 11-13/14，扩容决策仍在用户侧；lc-workbench-monitor exit-1 ×1，11-18，监控「有 issue 即 exit 1」设计语义）。备份 tmp/worklist-exec-backup/executions.db.bak-before-ack。
 - **验证**：16 ack / 4 保留逐条输出；TestVersionMonotonic 改号后 4/4；self_test --module 3596/3597（唯一失败即本撞号触发，改号后复跑通过）。
+
+## v8.0.13 - 2026-11-19 任务8：berry-mnps3 启动包补全晋级 ready（ready 5→6）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（KB 蒸馏页忠实改写，每篇带 source 溯源行；其中 2506.17917 KB 页为错挂条目经查弃用）+ notes/README-index.md，笔记 3→10、近 24 月 3→10
+- A3 scheme 步骤化：scheme.md 从节选 stub 改写 S1..S4 口径（判据数值逐一取自 scheme-source.md 原文：三泛函离散度≤10%、d′≥2.1、D_sep≥0.80、Floquet 增强≥5 倍等），含首月路线与风险判据归属
+- B4 组装（零 LLM，报告 4692 字符）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=10/recent=10、steps=4/all_steps_criteria=True、报告 4161 字符 ≤8000
+
+
+
+## v8.0.12 - 2026-11-19 整点轮0：call_health 工单闭环 + ruleA 审计对齐晋级现状 + 今日管线产出落账
+- 关闭 2026-11-17 工单「排查调用失败链」：11-18 日报 failure_rate 44.5%，TOP 失败全为 HTTP 429（minimax×242/glm×82/glm-fallback×82），定性为双 provider 配额限流非代码缺陷，与 11-08/11-16 同源一致
+- 重生成 research_topics/_audit/delivery-batch-ruleA.json：以 live --check 为准，修正晋级前陈旧 failed 快照（前 5 包实为 6/6 全过）；剩余队列 11 包均缺 A1+A3，keldysh 另缺 A4
+- 落账今日 cron 管线产出：B4 集成日志（topic-card）、kb-methods-pack 再生（16 包）、KB wikilink 回填（wiki 页）、缓存刷新
+- 验证：workbench_monitor 全绿；四晋级包 --check 6/6 复核通过
 
 ## v8.0.11 - 2026-11-19 交付批次背景笔记回填：批次四包六项全过晋级 ready（worklist 任务 7）
 
@@ -7068,21 +7150,41 @@ settle 建页 bug，title 均正确）、7 个变体重叠页；深读全文缓�
 正是手册必须内容）；后续可再做一轮"说服性包装清理"（立项依据的意义
 渲染段、为评审设的铺垫论证）。
 
-## v7.0.1 - 2026-09-26 三大产出资产定位确立 + skill 架构文档全量更新
+## v7.0.1 - 2026-09-26 架构评估与文档基线刷新：AGENTS/ARCHITECTURE 对齐 skill 驱动架构 + 版本线纪律确立
 
-用户裁决（2026-09-26）：项目产出为三大可复用用户资产——技能库（可服务
-其它类似项目开发）/ 知识库（经过验证的知识积累）/ 课题库（核心产出）；
-可复用的流程/操作优先封装成 skill，基于 skill 进行全链路优化。
+**用户指令"查看最近更新，对整个架构进行评估与完善，提交所有变更"。**
 
-- AGENTS.md：项目概述新增"项目三大产出"节（三资产表 + 三库关系 +
-  skill 扩展原则）
-- skills/README.md：重写为技能库总览（两类技能：管线 .hermes/skills/ +
-  会话 skills/；SKILL.md 双格式规范；激活机制；新增技能准入清单）
-- docs/ARCHITECTURE.md：新增 §1.1 skill 层（三层分工/skill_loader/
-  trusted 目录/5 技能/真相源收敛）
-- docs/PROJECT-STRUCTURE.md：目录树补 .hermes/、skills/ 改会话技能库、
-  新增三大产出资产节
-- README.md：新增"项目产出"节（用户向三资产表 + 三库关系）
+**评估结论**：v7.0.0（skill 架构迭代）与 v6.10.55（计量账本）代码质量良好
+（回归 1943/1943 全绿，5 个 SKILL.md 落位 `.hermes/skills/`，skill_loader 被
+optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
+会话技能向后兼容保留），但存在三处架构级文档/流程债：
+1. **主文档脱节**：AGENTS.md 与 docs/ARCHITECTURE.md 对 v7.0.0（prompt
+   驱动→skill 驱动，MAJOR 级变更）零记载——AGENTS 架构定位仍写"v6.10+"，
+   页脚版本停在 6.9.19（2026-08-15）；ARCHITECTURE.md 停在 v6.10.44。
+   v6.10.46-55 的评审团/文献筛选器/计量账本/图谱治理等机制同样未入档。
+2. **版本线倒退**：v7.0.0（MAJOR）之后又提交 v6.10.55，违背版本单调性。
+3. **章节乱序**：ARCHITECTURE.md §8 出现在 §7 之前。
+
+**完善内容**：
+- AGENTS.md：架构定位改"v7.0+ skill 驱动"（三层分工摘要 + 指向
+  SKILL-ARCHITECTURE.md）；模块分类补 skill 资产层；hermes 协作架构补
+  skill_loader；辅助链路补录评审团（v6.10.46-51）/文献筛选器
+  （v6.10.53）/计量账本（v6.10.55）/知识库图谱治理（v6.10.52/54）四节；
+  测试基线 1939→1943；版本号规范新增"版本线纪律"（MAJOR 后不得回退
+  旧 minor 线，提交前对账 CHANGELOG 最新条目）；页脚 6.9.19→7.0.1。
+- docs/ARCHITECTURE.md：头部刷新至 v7.0.1；§3.1 补文献筛选器与图谱治理；
+  §4 补 skill 资产层（三层分工）；§5 补评审团模式与图谱治理详节；§7/§8
+  重编号修正乱序（AGENTS 交叉引用同步）。
+- VERSION：6.10.55 → 7.0.1（回到 7.x 主线，后续严格递增）。
+- 随附提交：流水线持续产出的知识库数据（raw/wiki 新增与修改）、
+  research_proposals 课题推进产物、用户人工策展的 wiki 删除批
+  （~90 页占位/跑题清理，配合 `_quarantine-20260925/` 隔离区，两区均
+  已入 .gitignore 待人工终审处置）。
+
+**验证**：全量回归 1943/1943 通过（评估时点实测）；文档内交叉引用核对
+（§7/§8、SKILL-ARCHITECTURE、skill 清单）无断链。
+
+> 历史归档：v6.x 及更早条目见 `docs/archive/CHANGELOG-2026-06_to_09-v6.md`（2026-09-27 移出）。
 
 ## v7.0.2 - 2026-09-26 PDF 全文资产移出 git（用户裁决：文献 PDF 本地已有）
 
@@ -7134,75 +7236,3 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 
 > 历史归档：v6.x 及更早条目见 `docs/archive/CHANGELOG-2026-06_to_09-v6.md`（2026-09-27 移出）。
 
-## v8.0.12 - 2026-11-19 整点轮0：call_health 工单闭环 + ruleA 审计对齐晋级现状 + 今日管线产出落账
-- 关闭 2026-11-17 工单「排查调用失败链」：11-18 日报 failure_rate 44.5%，TOP 失败全为 HTTP 429（minimax×242/glm×82/glm-fallback×82），定性为双 provider 配额限流非代码缺陷，与 11-08/11-16 同源一致
-- 重生成 research_topics/_audit/delivery-batch-ruleA.json：以 live --check 为准，修正晋级前陈旧 failed 快照（前 5 包实为 6/6 全过）；剩余队列 11 包均缺 A1+A3，keldysh 另缺 A4
-- 落账今日 cron 管线产出：B4 集成日志（topic-card）、kb-methods-pack 再生（16 包）、KB wikilink 回填（wiki 页）、缓存刷新
-- 验证：workbench_monitor 全绿；四晋级包 --check 6/6 复核通过
-
-## v8.0.13 - 2026-11-19 任务8：berry-mnps3 启动包补全晋级 ready（ready 5→6）
-- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（KB 蒸馏页忠实改写，每篇带 source 溯源行；其中 2506.17917 KB 页为错挂条目经查弃用）+ notes/README-index.md，笔记 3→10、近 24 月 3→10
-- A3 scheme 步骤化：scheme.md 从节选 stub 改写 S1..S4 口径（判据数值逐一取自 scheme-source.md 原文：三泛函离散度≤10%、d′≥2.1、D_sep≥0.80、Floquet 增强≥5 倍等），含首月路线与风险判据归属
-- B4 组装（零 LLM，报告 4692 字符）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=10/recent=10、steps=4/all_steps_criteria=True、报告 4161 字符 ≤8000
-
-## v8.0.14 - 2026-11-19 任务9：ssh-weyl 启动包补全晋级 ready（ready 6→7）
-- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（SSH-Hubbard 相互作用基准 2406.04114 全文级、Haldane 边界态 HHG 2205.12810、type-II Weyl 指纹三件套 2205.06616、tilt+splitting 偶次通道 2407.09700、Floquet SOTI corner mode 2605.07190、PRX 无普适签名方法论锚 2303.17300）+ 索引，笔记 3→10、近 24 月 2→6
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（引擎五类体系验证 / Weyl 三因素反演 / ZnO 激子-HHG 耦合 / 双基线对照标定+统一框架），判据数值逐一取自 scheme-source.md（R_HOTI≥10、S_edge≥0.2 自定标 99 分位×1.5、X+Y+Z≥95%、σ_dec≤5pp、R²≥0.9、ΔI_rev≥0.5×I_threshold、δ_CD≥0.3 双基线偏差<10% 等），含首月路线与判据归属
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=10/recent=6、steps=4/all_steps_criteria=True、报告 3403 字符 ≤8000
-
-## v8.0.15 - 2026-11-19 任务10：houston 启动包补全晋级 ready（ready 7→8）
-- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（Houston 绝热解析框架 2512.24496、周内/周间分解 2404.06237、场强阈值反转 2304.11661、LZ 幅度-相位双路线 2404.08466、Bloch 轨迹偶极相位整体式干涉仪 2607.16477、缀饰带极值分岔 2610.05895）+ 索引；1808.09288 KB 页为重定向空页经查弃用；笔记 3→10、近 24 月 3→10
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（TDDFT+Houston-SBE 双层引擎 / UPPE 传播+三层耦合迭代 / 六种全光学探测 / 消融交叉验证+参数边界），判据数值取自 scheme-source.md（Pearson>0.8、规范不变偏差≤20%、δ 中位数<0.2 且 δ<0.3 占比>70%、节拍偏差<0.1 光周期=267–1067 as、γ_K 分区 3/10 与 MgO 全域 1.62–29 等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=10/recent=10、steps=4、报告 3983 字符 ≤8000
-
-## v8.0.16 - 2026-11-19 任务11：chiral-hhg 启动包补全晋级 ready（ready 8→9）
-- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（CD-HHG Chern 指纹 1807.01616、手性时序结构 Berry 几何 2409.02500、PCB 场致螺旋性 2604.27750、双圆二色 DCD-HHG 2604.21121、超表面手性 HHG 2503.10368、手性 Bloch 态 RMG 2604.11984）+ 索引（甄别协议三通道对应表）；笔记 4→11、近 24 月 4→10
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（理论正演+三色场合成 χ(t) / 标定层场手性基线 / 甄别层四条判据+份额分解+绝对构型 / 动力学层手性序时序读出），判据数值取自 scheme-source.md（灵敏度预审≥3×噪声底、|χ|≥3σ_χ、符号一致率 100%、R≥0.8、场基线残差<10%、R_t 三分支 3σ、磁场反转差分≥1% 信噪比≥3:1、残余调制<10% 等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=11/recent=10、steps=4、报告 3831 字符 ≤8000
-
-## v8.0.17 - 2026-11-19 任务12：phonon-hhg 启动包补全晋级 ready（ready 9→10）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（延迟偶阶相移声子传感 2603.09156、声子耦合 HHG 非绝热 MoS₂ PRL 156901、模式分辨电声全光读取 2304.09459、金刚石 PM-THG 双通道干涉 2309.00167、hBN E1u 声子辅助 ~20 倍增强 2410.17956）+ 索引；笔记 5→11、近 24 月 5→9
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（声子泵浦+位移定标 / 三维相图 / 三判据通道甄别份额分解 / 扣除后反演交叉校验），判据数值取自 scheme-source.md（Q₀≤15%、SNR≥5:1、抖动≤4.5 fs、Φ≥60°、χ²_geom<3.84、s̄+w≤1、扣除后偏差≤30% 等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=11/recent=9、steps=4、报告 3904 字符 ≤8000
-
-## v8.0.18 - 2026-11-19 任务13：berry-berry 启动包补全晋级 ready（ready 10→11）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（光激活 NLHE Floquet 解锁 BCD 2609.15460、电场调控 TaIrTe₄ 168 倍+符号反转 2502.05960、KTaO₃ 2DEG skew scattering 对照 2312.05578、HHG 测 Berry 曲率奠基 1804.07565、BCD 多 Weyl 机制+材料警示 2402.18588）+ 索引（三分支-判据对应表）；笔记 3→9、近 24 月 2→6
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（统一非平衡量子输运框架 / 第一性原理参数化 / 实验判据+器件验证 / 可行性收口），判据数值取自 scheme-source.md（一致性≤30%、标度容差 20%、门压容差 15%、k_BC 局部加密 10⁻³ Å⁻¹、脉冲宽度 100 fs 落 37–300 fs 之间、交叉轴向构型比值 2.28/2.81、D_B 与 D_xx 不可混用等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=9/recent=6、steps=4、报告 4129 字符 ≤8000
-
-## v8.0.19 - 2026-11-19 任务14：floquet 启动包补全晋级 ready（ready 11→12）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（同题核心 2508.02542 MnPSe₃ 40 meV/6e²/h、姊妹篇 2507.20705 MnPS₃ 充要条件+手性反号、奇宇称磁振子 2505.31411、零 SOC 能标 2507.22884、DMI 静态对照 2605.22294）+ 索引（判据-对照对应表）；笔记 3→9、近 24 月 3→9
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（两通道分解判据 / 统一判据表 23×3=69 行 / 材料平台定量计算与实验判据 / 可行性收口），判据数值取自 scheme-source.md（双幂次拟合 1/3、R≥20 占比≥95%、光致跳变/背景≥3、ΔE_res≤40 meV、44 meV/144 fs 终端、非磁参考零劈裂门槛等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=9/recent=9、steps=4、报告 3789 字符 ≤8000
-
-## v8.0.20 - 2026-11-19 任务15：tmd-bic 启动包补全晋级 ready（ready 12→13）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（理想 anapole 非线性激发 2609.37894、TCMT/BIC Fano 框架 2505.00396、CrSBr 磁控平带 BIC 2601.16790（弱相关如实定位）、3R-MoS₂ 平带准 BIC 2609.07082、二维非线性综述 2411.12905）+ 索引（三类共振-工具对应表）；笔记 3→9、近 24 月 2→8
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（能量流分配模型+联合设计曲面 / 干涉分离协议四类指纹 / 强耦合区同步测量 / 难点应对收口），判据数值取自 scheme-source.md（共振峰位≤2 nm、极值位置≤8%、间距容差 25%、四类指纹+五项判据、拉比频率偏差≤10%、限制函数≤20%、分裂>100 meV/40 meV 失效界、150 倍/10³ 量级增强参照等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=9/recent=8、steps=4、报告 3750 字符 ≤8000
-
-## v8.0.21 - 2026-11-19 任务16：t-tise2 启动包补全晋级 ready（ready 13→14）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（TiSe₂ 秒级中子慢通道 2509.15358、HHG 序参量指纹 0.1 meV 放大 2412.13329、MLFF 两步相变 2608.02456、热滞相干坍缩 220/160 K 2609.07923、trARPES 亚稳相 1.3 mJ/cm² PRB 113, 035113）+ 索引（解耦-探测对应表）；笔记 3→9、近 24 月 3→9
-- A3 scheme 步骤化：scheme.md 改写 S1..S4（四模联合泵浦-探测 / 统一动力学建模含时金兹堡-朗道 / 瓶颈判别与机制分解 / 难点收口），判据数值取自 scheme-source.md（温升≤30%、可逆性≤3%、跨探针≤20%、恢复误差≤25%、n=1/4 vs 1/2、重建 90% 时刻、损伤密度<10% 等）
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=9/recent=9、steps=4、报告 3261 字符 ≤8000
-
-## v8.0.22 - 2026-11-19 任务17：tdse-tddft 启动包补全晋级 ready（ready 14→15）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（ML 时间传播子 2508.16554、DL×HHG 逆问题 2012.10328、阿秒计量 DL 反演 OE.452108、training-set-free 两阶段去噪 2402.18830、NN 去噪 ATAS OE.581998）+ 索引（DL 三段介入分工表）；笔记 3→9、近 24 月 2→6
-- A3 scheme 深研补齐：该包 v7 方案章节缺失（scheme-source.md 为空），S1..S4 从课题自身权威材料合成（problem.md 主问题与三层验证 + 五篇新笔记），判据与 problem.md 可判定性规则一一对应（百周期幺正性/范数守恒、OOD 经验覆盖率、Fisher 信息矩阵四参数可辨识、误差预算分列），未给定数值一律标注「标定值、首月落定」不虚构
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
-- 验证：note_files=9/recent=6、steps=4、报告 3768 字符 ≤8000
-
-## v8.0.23 - 2026-11-19 任务18：keldysh 启动包补全晋级 ready（ready 15→16，kickoff 清零）
-- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（多光子-隧穿标度双斜率 2208.10032、2D Keldysh 理论 γ=0.85 通道闭合 2408.02569、钨针尖可见度谱学 90% 2205.11161、BSV 针尖 FE=3.4±0.6 2503.22464、Wigner 时延干涉计量 2405.12603）+ 索引（三机制-判据对应表）；笔记 3→9、近 24 月 2→6
-- A4 参考文献建立：v7 迁移 references-source.md 为空，references.bib 由 5 个 KB 蒸馏页真实条目建立（每条带 source 溯源行，未编造），5/5 带溯源
-- A3 scheme 深研补齐：scheme-source.md 为空，S1..S4 从 problem.md 知识簇综合（通道闭合台阶/内周干涉/双色 Ramsey 干涉仪三机制）+ 五篇新笔记合成，γ=0.85、FE=3.4±0.6、90% 可见度等判据逐一标注出处，容差类标定值标注「首月落定」
-- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready；**16 包全部过线，kickoff 清零**
-- 验证：note_files=9/recent=6、steps=4、bib 5/5 带溯源、报告 4042 字符 ≤8000
