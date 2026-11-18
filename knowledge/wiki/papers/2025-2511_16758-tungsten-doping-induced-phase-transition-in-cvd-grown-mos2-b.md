@@ -2,9 +2,9 @@
 title: "钨掺杂诱导CVD生长MoS2双层相变——论文精读笔记"
 type: "papers"
 created: "2026-11-17T11:18:18Z"
-updated: "2026-11-17T11:21:26Z"
+updated: "2026-11-18T05:27:33Z"
 tags: ["MoS2", "transition-metal-dichalcogenides", "phase-transition", "W-doping", "CVD-growth", "polytypism", "second-harmonic-generation", "2H", "3R"]
-related: ["TMD双层堆垛工程", "arxiv:2511.16758", "强场超快", "强场超快光学", "非线性光学", "非线性光学响应调控"]
+related: ["TMD双层堆垛工程", "arxiv:2511.16758", "层间耦合", "强场超快", "强场超快光学", "非线性光学", "非线性光学响应调控"]
 source_raw: "2025-2511.16758-tungsten-doping-induced-phase-transition-in-cvd-grown-mos2-b.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -42,16 +42,6 @@ review_status: "pending"
 - 原始材料：2025-2511.16758-tungsten-doping-induced-phase-transition-in-cvd-grown-mos2-b.md
 - 蒸馏时间：2026-11-17T11:18:18Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TMD双层堆垛工程]]
-- [[arxiv:2511.16758]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[非线性光学]]
-- [[非线性光学响应调控]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -78,3 +68,15 @@ review_status: "pending"
 **适用边界**：仅基于标题与一句话描述建立的方法卡：适用于CVD生长W掺杂MoS₂双层体系，所有定量参数（掺杂阈值、相变判据、表征细节）在获取全文前均未核实，不可直接用于实验设计。
 **代表作**：Senkić, Keneipp, Ivatović, Pradeep, Meunier et al., arXiv:2511.16758 (2025)
 *方法卡回补 2026-11-17*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TMD双层堆垛工程]]
+- [[arxiv:2511.16758]]
+- [[层间耦合]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[非线性光学]]
+- [[非线性光学响应调控]]
+<!-- /linsai-wikilinks -->

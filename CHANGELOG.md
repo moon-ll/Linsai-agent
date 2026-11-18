@@ -7114,3 +7114,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 （§7/§8、SKILL-ARCHITECTURE、skill 清单）无断链。
 
 > 历史归档：v6.x 及更早条目见 `docs/archive/CHANGELOG-2026-06_to_09-v6.md`（2026-09-27 移出）。
+
+## v8.0.12 - 2026-11-19 整点轮0：call_health 工单闭环 + ruleA 审计对齐晋级现状 + 今日管线产出落账
+- 关闭 2026-11-17 工单「排查调用失败链」：11-18 日报 failure_rate 44.5%，TOP 失败全为 HTTP 429（minimax×242/glm×82/glm-fallback×82），定性为双 provider 配额限流非代码缺陷，与 11-08/11-16 同源一致
+- 重生成 research_topics/_audit/delivery-batch-ruleA.json：以 live --check 为准，修正晋级前陈旧 failed 快照（前 5 包实为 6/6 全过）；剩余队列 11 包均缺 A1+A3，keldysh 另缺 A4
+- 落账今日 cron 管线产出：B4 集成日志（topic-card）、kb-methods-pack 再生（16 包）、KB wikilink 回填（wiki 页）、缓存刷新
+- 验证：workbench_monitor 全绿；四晋级包 --check 6/6 复核通过
