@@ -40,6 +40,9 @@ BENCHMARK_CMDS: List[List[str]] = [
     [sys.executable, "-m", "unittest", "scripts.tests.test_version_monotonic"],
     [sys.executable, str(SCRIPTS_DIR / "workbench_monitor.py")],
 ]
+# v8.0.3: monitor 的 exit 1=「有 issue」是其 cron 告警语义；治理门禁只认
+# 系统级故障（[high]，如 cron 缺失/深研停滞/KB 断流），业务等人类
+# （[medium] needs_human，v8 设计行为）不禁止治理实施、转日报待办。
 
 
 def phase_benchmark() -> Dict[str, Any]:
@@ -55,7 +58,15 @@ def phase_benchmark() -> Dict[str, Any]:
             results.append({"cmd": cmd[-1], "ok": False, "error": str(exc)[:120]})
             gate = False
             continue
-        results.append({"cmd": cmd[-1], "ok": ok})
+        if cmd[-1].endswith("workbench_monitor.py") and not ok:
+            # v8.0.3 分级：仅 high 级 issue 才判红；medium 转告警
+            out = proc.stdout + proc.stderr
+            has_high = "[high]" in out
+            ok = not has_high
+            results.append({"cmd": cmd[-1], "ok": ok,
+                            "notice": "" if has_high else "medium 级告警放行（见日报待人工）"})
+        else:
+            results.append({"cmd": cmd[-1], "ok": ok})
         gate = gate and ok
     return {"gate": gate, "suites": results}
 
