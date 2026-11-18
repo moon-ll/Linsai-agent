@@ -7193,3 +7193,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（四模联合泵浦-探测 / 统一动力学建模含时金兹堡-朗道 / 瓶颈判别与机制分解 / 难点收口），判据数值取自 scheme-source.md（温升≤30%、可逆性≤3%、跨探针≤20%、恢复误差≤25%、n=1/4 vs 1/2、重建 90% 时刻、损伤密度<10% 等）
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=9/recent=9、steps=4、报告 3261 字符 ≤8000
+
+## v8.0.22 - 2026-11-19 任务17：tdse-tddft 启动包补全晋级 ready（ready 14→15）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（ML 时间传播子 2508.16554、DL×HHG 逆问题 2012.10328、阿秒计量 DL 反演 OE.452108、training-set-free 两阶段去噪 2402.18830、NN 去噪 ATAS OE.581998）+ 索引（DL 三段介入分工表）；笔记 3→9、近 24 月 2→6
+- A3 scheme 深研补齐：该包 v7 方案章节缺失（scheme-source.md 为空），S1..S4 从课题自身权威材料合成（problem.md 主问题与三层验证 + 五篇新笔记），判据与 problem.md 可判定性规则一一对应（百周期幺正性/范数守恒、OOD 经验覆盖率、Fisher 信息矩阵四参数可辨识、误差预算分列），未给定数值一律标注「标定值、首月落定」不虚构
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=9/recent=6、steps=4、报告 3768 字符 ≤8000
