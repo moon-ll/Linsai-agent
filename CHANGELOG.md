@@ -1,5 +1,21 @@
 # 变更记录
 
+## v8.0.9 - 2026-11-19 报告 wikilink 补齐 16 包全达标（G2 1/16→16/16）（worklist 任务 5）
+
+> 背景：v7 迁移启动包 topic-report.md wikilink 全 0，G2（≥5）16/16 挂。
+
+- **新增 scripts/topic_wikilink_backfill.py**（零 LLM）：报告中出现的方法名/
+  概念名/文献名 → knowledge/wiki/ 实存页映射（概念/方法页取归一化名正文匹配；
+  论文页取 bib arXiv id 命中 KB 论文页 stem），在 03_scheme/scheme.md 头部插入
+  「知识库关联」节，经 B4 重组装流入报告（直改报告会被下次组装覆盖）。
+- **红线落实**：插入前逐一核实目标文件实存（--self-check 断言 87 条全实存，
+  任一死链即中止）；映射以正文出现名为据、每链附一句话依据；修正块头说明文字
+  自带的 [[链接]] 占位假链（死链校验扫出，15 文件同步改写）。
+- **结果**：16 包报告去重 wikilink 5–8 个（attosecond 29），死链 0；G2 1/16→
+  **16/16** 全过。重组装后报告均未超 G1 上限。
+- **审计**：research_topics/_audit/wikilink-backfill.json（每课题链数与缺页记录）。
+- **验证**：--self-check 过；死链全量扫描 0；self_test --module 3597/3597。
+
 ## v8.0.8 - 2026-11-18 references.bib 批量回填 15 包（A4 1/16→15/16）（worklist 任务 4）
 
 > 背景：v7 迁移启动包 04_references/ 只有 bib-candidates 与 references-source.md，
