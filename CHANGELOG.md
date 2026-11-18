@@ -1,5 +1,15 @@
 # 变更记录
 
+## v8.0.15 - 2026-11-19 过检清零缺口标记对任意阶段生效（bsv 残留修复，worklist 执行尾差）
+
+- acceptance.check_topic 过检路径的缺口清零（deep_dive_gaps/check_gaps/needs_human）
+  原先只对 stage=kickoff 生效——晋级前已在 ready 的课题（bsv 实例）复检全过时旧
+  check_gaps 长期残留、与 kickoff-check.json passed=true 矛盾。改为对任意阶段生效；
+  目录搬移（kickoff→ready）逻辑不变。
+- 测试 27→28：新增反向用例（ready 复检清残留；已用 git show HEAD 旧代码验证
+  修复前必失败——残留 ['报告 wikilink 0 < 5'] 未清）。
+- bsv 残留记录经复检清零（check_gaps 无、needs_human=False）；全量回归 3598/3598。
+
 ## v8.0.14 - 2026-11-19 worklist 任务8 收尾：规则B/C 落账 + 16 条陈旧 incident 批量 ack
 
 > v8.0.11→v8.0.14 改号（v7.2.103 协议：并行会话先后占 v8.0.12 与 v8.0.13，后到者连续改号，不删改他人条目）。

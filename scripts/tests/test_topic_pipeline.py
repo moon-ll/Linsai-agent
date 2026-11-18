@@ -307,6 +307,26 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         # 清理后不再被 queue_head 选中（kickoff 缺口续研口径）
         self.assertEqual([i["topic_id"] for i in daily.queue_head(10) if i["topic_id"] == tid], [])
 
+    def test_check_gaps_cleared_on_ready_recheck(self):
+        """v8.0.15 反向用例：已晋级 ready 的课题复检全过也必须清残留缺口标记。
+
+        bsv 实例：晋级前已 in ready，过检路径只对 kickoff 生效，旧 check_gaps
+        长期残留、与 kickoff-check.json passed=true 矛盾——本用例在旧代码下失败。
+        """
+        tid = self._tid()
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid)["verdict"]["passed"])
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "ready")
+        # 模拟残留：手工写入旧缺口字样
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"check_gaps": ["报告 wikilink 0 < 5"]})
+            tstate.save_state(d)
+        # 复检全过 → 残留必须清零
+        self.assertTrue(acceptance.check_topic(tid)["verdict"]["passed"])
+        self.assertEqual(tstate.load_state()["topics"][tid].get("check_gaps"), [])
+
     def test_acceptance_fails_without_artifacts(self):
 
         tid = self._tid()

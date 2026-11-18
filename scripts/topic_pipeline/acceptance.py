@@ -254,16 +254,18 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
     (tdir / "kickoff-check.json").write_text(
         json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    if verdict["passed"] and rec.get("stage") in ("kickoff",):
-        # v8.0.1：transition 统一入口（状态 + 目录搬移一致；check 文件已落盘随目录走）
-        moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
+    if verdict["passed"]:
+        # v8.0.15：过检清零缺口标记对任意阶段生效——ready/active 课题复检全过时
+        # 同样清残留（bsv 实例：晋级前已 in ready，旧 check_gaps 长期残留与
+        # kickoff-check.json passed=true 矛盾）；目录搬移仍仅 kickoff→ready。
         with state.state_lock():
             data = state.load_state()
-            # v8.0.7：check_gaps 与 deep_dive_gaps 一并清零——与 fail 路径对称，
-            # 防「晋级后残留旧缺口字样」（queue_head/看板按它判定是否续研）
             state.upsert_topic(data, topic_id,
                                {"deep_dive_gaps": [], "check_gaps": [], "needs_human": False})
             state.save_state(data)
+    if verdict["passed"] and rec.get("stage") in ("kickoff",):
+        # v8.0.1：transition 统一入口（状态 + 目录搬移一致；check 文件已落盘随目录走）
+        moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
         new_tdir = Path(moved["dir"]) if moved.get("dir") else tdir
         append_card_event(new_tdir / "topic-card.md",
                           f"{state._now()} 验收自检全过 → ready（启动包就绪，待人工启动）")
