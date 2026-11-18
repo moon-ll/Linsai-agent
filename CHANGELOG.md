@@ -7199,3 +7199,10 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 深研补齐：该包 v7 方案章节缺失（scheme-source.md 为空），S1..S4 从课题自身权威材料合成（problem.md 主问题与三层验证 + 五篇新笔记），判据与 problem.md 可判定性规则一一对应（百周期幺正性/范数守恒、OOD 经验覆盖率、Fisher 信息矩阵四参数可辨识、误差预算分列），未给定数值一律标注「标定值、首月落定」不虚构
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=9/recent=6、steps=4、报告 3768 字符 ≤8000
+
+## v8.0.23 - 2026-11-19 任务18：keldysh 启动包补全晋级 ready（ready 15→16，kickoff 清零）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（多光子-隧穿标度双斜率 2208.10032、2D Keldysh 理论 γ=0.85 通道闭合 2408.02569、钨针尖可见度谱学 90% 2205.11161、BSV 针尖 FE=3.4±0.6 2503.22464、Wigner 时延干涉计量 2405.12603）+ 索引（三机制-判据对应表）；笔记 3→9、近 24 月 2→6
+- A4 参考文献建立：v7 迁移 references-source.md 为空，references.bib 由 5 个 KB 蒸馏页真实条目建立（每条带 source 溯源行，未编造），5/5 带溯源
+- A3 scheme 深研补齐：scheme-source.md 为空，S1..S4 从 problem.md 知识簇综合（通道闭合台阶/内周干涉/双色 Ramsey 干涉仪三机制）+ 五篇新笔记合成，γ=0.85、FE=3.4±0.6、90% 可见度等判据逐一标注出处，容差类标定值标注「首月落定」
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready；**16 包全部过线，kickoff 清零**
+- 验证：note_files=9/recent=6、steps=4、bib 5/5 带溯源、报告 4042 字符 ≤8000
