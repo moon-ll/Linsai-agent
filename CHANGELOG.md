@@ -1,5 +1,14 @@
 # 变更记录
 
+## v8.0.14 - 2026-11-19 worklist 任务8 收尾：规则B/C 落账 + 16 条陈旧 incident 批量 ack
+
+> v8.0.11→v8.0.14 改号（v7.2.103 协议：并行会话先后占 v8.0.12 与 v8.0.13，后到者连续改号，不删改他人条目）。
+
+- **规则 B（周末四 cron 维持停用）**：证据落账——活跃 linsai cron 表 25 job 中周末四项零存在（teardown 审计 memory/v8-cron-teardown.json 含 4 条删除记录）；恢复条件「v8 日产出口连续 3 天无产出」不成立（lc-topic-daily last_status=ok 2026-11-18，且本日管线产出密集：ready 1→5）。
+- **规则 C（v7 legacy 只读归档）**：research_topics/_audit/v7-legacy-readonly-archive.md——物理文件零改动（research_proposals/ 逐字不碰），声明文件即只读标记；v7 尾期未提交改动（约 20 处 kb-methods-pack.md）保持原样随域冻结；vortex 矛盾点原文留档（criteria-calibration 样本 #1：dossier_verdict=attention ↔ user_decision=approve，2026-11-16T00:12:23Z）；337 pending + 2 stale running 随域冻结不清理。
+- **incident 卫生**：定位事件账本（~/.hermes/profiles/linsai/cron/cron_incidents，20 条）——逐条甄别后 ack 16 条陈旧记录（9–10 月：早期 429 周上限/90s 超时/config drift/offline/int.lower 已修复且宿主 job 已删/一次性 distill 超时）；保留 4 条当前故障不 ack（Token Plan 429 ×3，last_seen 11-13/14，扩容决策仍在用户侧；lc-workbench-monitor exit-1 ×1，11-18，监控「有 issue 即 exit 1」设计语义）。备份 tmp/worklist-exec-backup/executions.db.bak-before-ack。
+- **验证**：16 ack / 4 保留逐条输出；TestVersionMonotonic 改号后 4/4；self_test --module 3596/3597（唯一失败即本撞号触发，改号后复跑通过）。
+
 ## v8.0.11 - 2026-11-19 交付批次背景笔记回填：批次四包六项全过晋级 ready（worklist 任务 7）
 
 - **17 篇三段式背景笔记**（出处/核心结论/与本课题的关联）：moire +4、key-transient +4、
