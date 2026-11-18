@@ -7163,3 +7163,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 改写 S1..S4（理论正演+三色场合成 χ(t) / 标定层场手性基线 / 甄别层四条判据+份额分解+绝对构型 / 动力学层手性序时序读出），判据数值取自 scheme-source.md（灵敏度预审≥3×噪声底、|χ|≥3σ_χ、符号一致率 100%、R≥0.8、场基线残差<10%、R_t 三分支 3σ、磁场反转差分≥1% 信噪比≥3:1、残余调制<10% 等）
 - B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=11/recent=10、steps=4、报告 3831 字符 ≤8000
+
+## v8.0.17 - 2026-11-19 任务12：phonon-hhg 启动包补全晋级 ready（ready 9→10）
+- A1 背景笔记回填：01_background/notes/ 新增 5 篇五维笔记（延迟偶阶相移声子传感 2603.09156、声子耦合 HHG 非绝热 MoS₂ PRL 156901、模式分辨电声全光读取 2304.09459、金刚石 PM-THG 双通道干涉 2309.00167、hBN E1u 声子辅助 ~20 倍增强 2410.17956）+ 索引；笔记 5→11、近 24 月 5→9
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（声子泵浦+位移定标 / 三维相图 / 三判据通道甄别份额分解 / 扣除后反演交叉校验），判据数值取自 scheme-source.md（Q₀≤15%、SNR≥5:1、抖动≤4.5 fs、Φ≥60°、χ²_geom<3.84、s̄+w≤1、扣除后偏差≤30% 等）
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=11/recent=9、steps=4、报告 3904 字符 ≤8000
