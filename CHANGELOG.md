@@ -7145,3 +7145,9 @@ optimize/executor/hermes_pipeline/idea_generator 四处消费，旧 `skills/`
 - A3 scheme 步骤化：scheme.md 从节选 stub 改写 S1..S4 口径（判据数值逐一取自 scheme-source.md 原文：三泛函离散度≤10%、d′≥2.1、D_sep≥0.80、Floquet 增强≥5 倍等），含首月路线与风险判据归属
 - B4 组装（零 LLM，报告 4692 字符）→ --check 六项全过 → 自动晋级 ready
 - 验证：note_files=10/recent=10、steps=4/all_steps_criteria=True、报告 4161 字符 ≤8000
+
+## v8.0.14 - 2026-11-19 任务9：ssh-weyl 启动包补全晋级 ready（ready 6→7）
+- A1 背景笔记回填：01_background/notes/ 新增 6 篇五维笔记（SSH-Hubbard 相互作用基准 2406.04114 全文级、Haldane 边界态 HHG 2205.12810、type-II Weyl 指纹三件套 2205.06616、tilt+splitting 偶次通道 2407.09700、Floquet SOTI corner mode 2605.07190、PRX 无普适签名方法论锚 2303.17300）+ 索引，笔记 3→10、近 24 月 2→6
+- A3 scheme 步骤化：scheme.md 改写 S1..S4（引擎五类体系验证 / Weyl 三因素反演 / ZnO 激子-HHG 耦合 / 双基线对照标定+统一框架），判据数值逐一取自 scheme-source.md（R_HOTI≥10、S_edge≥0.2 自定标 99 分位×1.5、X+Y+Z≥95%、σ_dec≤5pp、R²≥0.9、ΔI_rev≥0.5×I_threshold、δ_CD≥0.3 双基线偏差<10% 等），含首月路线与判据归属
+- B4 组装（零 LLM）→ --check 六项全过 → 自动晋级 ready
+- 验证：note_files=10/recent=6、steps=4/all_steps_criteria=True、报告 3403 字符 ≤8000
