@@ -259,7 +259,10 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
         moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
         with state.state_lock():
             data = state.load_state()
-            state.upsert_topic(data, topic_id, {"deep_dive_gaps": [], "needs_human": False})
+            # v8.0.7：check_gaps 与 deep_dive_gaps 一并清零——与 fail 路径对称，
+            # 防「晋级后残留旧缺口字样」（queue_head/看板按它判定是否续研）
+            state.upsert_topic(data, topic_id,
+                               {"deep_dive_gaps": [], "check_gaps": [], "needs_human": False})
             state.save_state(data)
         new_tdir = Path(moved["dir"]) if moved.get("dir") else tdir
         append_card_event(new_tdir / "topic-card.md",

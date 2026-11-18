@@ -1,5 +1,33 @@
 # 变更记录
 
+## v8.0.7 - 2026-11-18 attosecond 启动包过线晋级 ready + 验收晋级清零 check_gaps（worklist 任务 3）
+
+> 背景：attosecond 是唯一在跑深研链的阻塞点（needs_human=true，后 14 个排队）。
+> 今晨 B1 超时但产出 49,917 字节 literature-map + 17 条 CrossRef/arXiv 实测 bib
+> （超时产物按 v8.0.6 修复验收后有效）。
+
+- **任务3 内容补齐**（research_topics/kickoff/general-attosecond-streaking-20260822/）：
+  - 03_scheme/scheme.md 迁移稿 → S1..S4 步骤化（每步 方法/输入/操作/输出/判据/
+    预计工作量/失败处理 + 里程碑 M1..M4 + 首月路线 + 备选路径 A/B/C）。全部数值
+    取自迁移底稿 scheme-source.md（未引入新数值），设计值/待标定量逐处注明来源
+    与标定途径；底稿原样保留不改。
+  - literature-map.md 文献锚点 [ref:N] → [ref:<bib键>]（按 bib 头部自述映射，
+    101 处机械替换）；「[[知识库页]]」模板占位链接改写为实文说明（消除虚假链接）。
+  - kasmi2023evaluating 条目维持 runner 的「待核验不承重」处置不动（bib 含之、
+    正文不引，A4 判据不卡未引用条目）。
+- **验收全过**：A1（22 笔记/近24月17/KB链29）A2（novelty 0.1389）A3（S 步骤 4、
+  每步判据、首月路线、素材包）A4（17 条全带 source、悬空 0）G1（5537≤8000）
+  G2（去重 wikilink 29，逐个校验实存）→ **自动晋级 ready/，needs_human 清零**。
+- **晋级状态卫生修复**（acceptance.check_topic）：pass 路径此前只清
+  deep_dive_gaps/needs_human，check_gaps 残留旧缺口字样（与 kickoff-check.json
+  passed=true 矛盾，queue_head 按它判续研）——补 "check_gaps": [] 与 fail 路径
+  对称。attosecond 残留记录一并清理（备份+逐字段 diff：仅 check_gaps 与
+  updated_at 变化，其余课题零差异；语义幂等复验）。
+- **队列流转确认**：--daily --dry-run 队首已移至 general-berry-berry-20261107
+  （attosecond 晋级 ready 后脱离 kickoff 续研队列）。
+- **验证**：test_topic_pipeline 27/27（新增 check_gaps 清零反向用例）；
+  交叉自检 C2 数值溯源抽查 29 个关键值全部同形见于迁移底稿（3 处为排版等价形）。
+
 ## v8.0.6 - 2026-11-18 深研链解锁：B1 超时误判修复 + B3 迁移稿校验（执行 worklist 任务 1/2）
 
 > 背景：执行外部执行清单（worklist-and-prompt.md，2026-11-18）。attosecond 课题 11-18

@@ -280,6 +280,33 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         self.assertTrue(a3["passed"], "B3 重写后 A3 应转 pass")
         self.assertGreaterEqual(a3["evidence"]["steps"], 3)
 
+    def test_check_gaps_cleared_on_pass(self):
+        """v8.0.7 反向用例：先失败后过检，check_gaps 必须随晋级清零。
+
+        旧代码晋级路径只清 deep_dive_gaps/needs_human，check_gaps 残留旧
+        缺口字样（与 kickoff-check.json passed=true 矛盾，queue_head 会把它
+        当缺口续研）——本用例在旧代码下必然失败。
+        """
+        tid = self._tid()
+        # 先制造一次失败自检（无产物 → A1/A3/A4/G2 记缺口）
+        chk0 = acceptance.check_topic(tid)
+        self.assertFalse(chk0["verdict"]["passed"])
+        data = tstate.load_state()
+        self.assertTrue(data["topics"][tid].get("check_gaps"))
+        # 补齐产物后过检晋级
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"], chk["verdict"]["gaps"])
+        data = tstate.load_state()
+        self.assertEqual(data["topics"][tid]["stage"], "ready")
+        self.assertEqual(data["topics"][tid].get("check_gaps"), [],
+                         "晋级后 check_gaps 必须清零（与 kickoff-check.json 一致）")
+        self.assertEqual(data["topics"][tid].get("deep_dive_gaps"), [])
+        self.assertFalse(data["topics"][tid].get("needs_human", False))
+        # 清理后不再被 queue_head 选中（kickoff 缺口续研口径）
+        self.assertEqual([i["topic_id"] for i in daily.queue_head(10) if i["topic_id"] == tid], [])
+
     def test_acceptance_fails_without_artifacts(self):
 
         tid = self._tid()
