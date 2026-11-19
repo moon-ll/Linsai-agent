@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.29 - 2026-11-20 整点轮1：全族回归守护验证 + 方法卡回补收官确认
+- 守护性验证：整点轮首次跑齐模块外三族回归——scenario 16/16、persona 38/38、Web API 虚拟用户 59/59 全绿（本轮模块族沿用轮0 3605/3605，代码零变更）
+- 方法卡回补**收官确认**：台账 3929/3929 页全消化（ok 2856 + no_method 1073，2026-11-19T13:12Z 完成），--worklist 发射 0 页——约 1090 页 A 级存量（v7.0.7 全库模式）已清零
+- 退役候选（待用户裁决，不代做）：ZCode 自动化 automation-89b6c9f1（每 30 分钟回补批）与 hermes lc-zcode-worker（方法卡发射清单）均已无活可干，继续按表空转；回补产物（方法卡+素材包+台账）保持现状不动
+- 缓存落账：learning-opps-cache 时间戳刷新（signals 空、degraded fail-open 正常）
+- 验证：scenario/persona/web 三族全绿；kb_methods_backfill --status/--worklist 双证清零
 ## v8.0.28 - 2026-11-20 整点轮0：workbench_monitor 补备份产物新鲜度检查（监控盲区修复）
 - 缺口发现：备份保留窗 9 天内 11-14/11-16 两天缺 *-auto.zip 包（约 22% 失败率），而 cron 对账只校验 lc-daily-backup job 存在性、health_sensor 不覆盖备份域——job 在 ≠ 产物在
 - check_backups()：产物级校验 backups/ 下 *-auto.zip 最新 mtime（专项/partial 包不参与）；分级沿用 v8.0.3 门语义——>30h（缺 1 个日周期，容忍备份耗时与调度抖动）= medium 转日报，>54h（连续缺 2 周期）= high 入治理门；目录缺失/无 auto 包 = high
