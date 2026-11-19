@@ -2,9 +2,9 @@
 title: "2013-1312_1679-broadband-isolated-attosecond-pulses-generation-characteriza"
 type: "papers"
 created: "2026-08-29T17:49:51Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-11-19T05:26:58Z"
 tags: []
-related: ["FROG", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "量子度规"]
+related: ["Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications", "FROG", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "量子度规"]
 source_raw: "2013-1312.1679-broadband-isolated-attosecond-pulses-generation-characteriza.md"
 growth_stage: "seedling"
 confidence: 0.5
@@ -134,6 +134,7 @@ HHG 自然产生 XUV/SXR 波段超宽带 attosecond pulse trains，光谱从原�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications]]
 - [[FROG]]
 - [[孤立阿秒脉冲]]
 - [[强场驱动]]

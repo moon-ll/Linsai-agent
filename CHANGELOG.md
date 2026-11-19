@@ -1,5 +1,12 @@
 # 变更记录
 
+## v8.0.27 - 2026-11-20 整点轮0：文献链产出落账（22 篇知识卡 + 简报 + 治理日报 + 账本刷新）
+- 新增 knowledge/wiki/papers/ 22 篇自动生长知识卡（BayesHHG 贝叶斯 HHG 谱学推断、FROG 贝叶斯恢复、贝叶斯参数估计量子动力学、ML-TDSE 仿真器、DL 拓扑不变量、DL-HHG 谱预测、Floquet 量子几何、双圆光调控拓扑相与非线性霍尔、Γ 点铋烯拓扑、Floquet 拓扑相变破缺、交错磁通方晶格、高温超导序参量超快读出、光伏霍尔统一理论、Na K 壳层原子因子测定、多通道单光子电离阿秒动力学、宽带孤立阿秒脉冲相关三篇 arXiv 早期经典等）+ knowledge/raw/papers/ 1 篇（2611.23998 超快连续调控与电学探测）
+- 简报落账：briefing-2026-11-18（无用户交互日简报，hermes-briefing 04:40 产出）入索引，136→137 篇
+- 治理日报 daily-2026-11-19.md 落账：产线清空（ready 16 全部待人工 activate/reject）、工单 0、BUG 0/7 天、失败率 44.6%（429 配额持续定性）
+- 3 篇既有知识卡生长（related 概念扩展 + 正文增补）；16 份 v7 legacy 域 kb-methods-pack 日常重生成（生成时间戳/关键词刷新，内容无实质变更，worker 按日重算属正常漂移）
+- 缓存账本刷新：learning-opps-cache、adoption-ledger（25 sessions/2 pilots）、worklist（11-19 call_health 429 同源关闭）
+- 验证：py_compile 全过、self_test --module 3598/3598 全绿、workbench_monitor 全绿
 ## v8.0.26 - 2026-11-19 撞号修复：CHANGELOG v8.0.14/15 与并行会话同日撞号，重编号 v8.0.24/25 消歧
 - 全量回归暴露 TestVersionMonotonic 失败（v8.0.14@2026-11-19 与 v8.0.15@2026-11-19 各出现 2 次）：本轮领取版本号时并行会话的两条同号条目尚未落盘，事后落盘撞号——守门测试按 v7.2.92 设计意图正确拦截
 - 修复：本会话的「任务9（ssh-weyl）」「任务10（houston）」两条重编号为 v8.0.24/v8.0.25 并移至时间线尾部（原位置删除、尾部追加、附消歧注记）；并行会话的两条原样保留

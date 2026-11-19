@@ -2,9 +2,9 @@
 title: "Perfect spatiotemporal optical vortex driven high harmonic generation"
 type: "papers"
 created: "2026-11-18T10:55:00Z"
-updated: "2026-11-18T11:20:36Z"
+updated: "2026-11-19T05:26:58Z"
 tags: ["HHG", "时空光学涡旋", "PSTOV", "OAM", "拓扑荷"]
-related: ["general-vortex-oam-hhg-20261101", "强场超快", "横向OAM守恒", "涡旋光束驱动HHG", "非偶极效应"]
+related: ["general-vortex-oam-hhg-20261101", "强场超快", "横向OAM守恒", "涡旋光束驱动HHG", "非偶极效应", "高次谐波产生"]
 source_raw: "2025-2509.06430-perfect-spatiotemporal-optical-vortex-driven-high-harmonic-g.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -39,15 +39,6 @@ review_status: "pending"
 - 原始材料：2025-2509.06430-perfect-spatiotemporal-optical-vortex-driven-high-harmonic-g.md
 - 蒸馏时间：2026-11-18T10:55:00Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[general-vortex-oam-hhg-20261101]]
-- [[强场超快]]
-- [[横向OAM守恒]]
-- [[涡旋光束驱动HHG]]
-- [[非偶极效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -64,3 +55,14 @@ review_status: "pending"
 **适用边界**：摘要级理论工作（无 PDF）——数值结果（拓扑荷范围/谐波阶次/标度律常数）待全文；PSTOV 在真实聚焦几何与电离条件下的稳定性、时空涡旋时间维结构对谐波时间轮廓的影响待查；纯理论工作、实验可检验的明确预言（如谐波环拓扑荷上限）尚未明确；与非偶极修正的定量偏离在何种驱动强度下变得显著待评估；应用：若实验可产生 PSTOV 驱动场、谐波 OAM 标度律检验将不受光束形态变化干扰（OAM 守恒干净基准测量）。
 **代表作**：arXiv:2509.06430（2025），Perfect spatiotemporal optical vortex driven high harmonic generation（PSTOV 解耦拓扑荷-环尺寸+OAM 守恒干净基准素材；vortex-oam-hhg 提案直接相关）
 *方法卡回补 2026-11-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[general-vortex-oam-hhg-20261101]]
+- [[强场超快]]
+- [[横向OAM守恒]]
+- [[涡旋光束驱动HHG]]
+- [[非偶极效应]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->
