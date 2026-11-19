@@ -115,7 +115,9 @@ def test_arxiv():
             "published": "published",
         },
         "links": [
-            (f"arxiv.org/pdf/{arxiv_id}", "arXiv PDF 链接"),
+            # v8.0.33: 溯源契约=该 ID 的 arXiv 链接存在（pdf 或 abs 形式均可）——
+            # 原检查只认 pdf 形式，模型回显 abs 形式时误判失败
+            (f"/{arxiv_id}", "arXiv 来源链接"),
         ]
     })
 

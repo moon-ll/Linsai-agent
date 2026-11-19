@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.33 - 2026-11-20 整点轮3：修复 v8.0.32 回归（BUG-51）+ arXiv 溯源契约修正，E2E 3/3 恢复全绿
+- **BUG-51（v8.0.32 引入的回归，E2E 抓获）**：轮3 修 `_ensure_arxiv_pdf_link` 接线时的 Edit 以 `def _build_web_search_distill_prompt` 行为锚尾但未还回，def 定义被吞——其函数体沦为 helper 内 return 后死代码（py_compile 与模块回归均不覆盖该符号故双绿漏过），web 蒸馏运行时 NameError。根因：符号级 Edit 未在改后立即验证被改符号的 import；教训——**编辑函数边界锚点后必须 `python3 -c "from x import y"` 冒烟**，E2E 这类长链测试是符号回归的最后防线
+- 修复：还回 def 行（函数体原样归位），`from learning_engine import _build_web_search_distill_prompt` 冒烟通过
+- **溯源契约修正**：E2E 复跑仍 8/9——模型回显 `arxiv.org/abs/` 形式而检查只认 `pdf/` 形式；溯源契约本义是"该 ID 的 arXiv 链接存在"，检查改 `/arxiv_id` 子串（pdf/abs 双形式命中），9/9
+- E2E 三次迭代如实记录：run1 8/9（pdf 检查失败）→ v8.0.32 → run2 8/9+web 导入崩溃（暴露 BUG-51）→ v8.0.33 → run3 **3/3 三来源链路全绿**（arXiv/web/raw）
+- 验证：E2E 3/3、py_compile 全过、self_test --module 3612/3612、web prompt 构建冒烟（len=752）
 ## v8.0.32 - 2026-11-20 整点轮3：arXiv 来源链接确定性补齐（E2E 方差误判根因修复）
 - E2E 暴露：test_e2e_learning_full.py arXiv 通道 8/9——"arXiv PDF 链接"子项 ✗；定位为 LLM 回显方差（prompt 自带链接但模型未回显），且**真实管线无链接后处理**（3 篇真实生产页 0 命中 arxiv.org/pdf）——E2E 检验了生产不保证的契约，属测试保真度缺陷叠加生产溯源缺口
 - 生产修复：learning_engine 新增 _ensure_arxiv_pdf_link——落盘前确定性补齐来源节链接（幂等：pdf/abs 任一形式存在即原样返回；无来源节补建最小节；追加位置=来源节末尾/下一二级标题前），接线 distill_arxiv_paper 落盘前

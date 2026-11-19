@@ -294,6 +294,9 @@ def _ensure_arxiv_pdf_link(wiki_text: str, arxiv_id: str) -> str:
     lines.insert(end, link_line)
     trailing = "\n" if wiki_text.endswith("\n") else ""
     return "\n".join(lines) + trailing
+
+
+def _build_web_search_distill_prompt(web_data: Dict[str, Any]) -> str:
     """构建联网检索结果蒸馏 prompt。"""
     title = web_data.get("title", "")
     snippet = web_data.get("snippet", "")
