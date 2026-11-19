@@ -89,7 +89,7 @@ def test_arxiv():
     print(f"  论文: {title[:60]}... (ID: {arxiv_id})")
 
     # 使用 learning_engine 的接口，但替换 LLM 调用为直接 claude CLI
-    from learning_engine import _build_arxiv_distill_prompt
+    from learning_engine import _build_arxiv_distill_prompt, _ensure_arxiv_pdf_link
     prompt = _build_arxiv_distill_prompt(paper)
 
     system = (
@@ -98,6 +98,9 @@ def test_arxiv():
     )
     raw_output = _call_claude(system, prompt)
     wiki_text = _extract_wiki_content(raw_output)
+    # v8.0.31: 对齐真实管线——落盘前确定性补齐 arXiv 来源链接（原 E2E
+    # 跳过该生产步骤，把 LLM 回显方差误判为链路失败）
+    wiki_text = _ensure_arxiv_pdf_link(wiki_text, arxiv_id)
 
     # 保存
     safe = re.sub(r'[^\w\s-]', '', title).strip().replace(" ", "-")[:50]

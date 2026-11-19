@@ -268,7 +268,32 @@ review_status: "pending"
 """
 
 
-def _build_web_search_distill_prompt(web_data: Dict[str, Any]) -> str:
+def _ensure_arxiv_pdf_link(wiki_text: str, arxiv_id: str) -> str:
+    """确定性补齐来源节的 arXiv 链接（v8.0.31）。
+
+    背景：蒸馏 prompt 虽自带 PDF 链接，但 LLM 输出方差下可能不回显
+    （2026-11-20 实测 3 篇真实生产页 0 命中 arxiv.org/pdf）；来源可溯源
+    是知识页硬要求，故落盘前机械补齐。幂等：已含 pdf/abs 任一形式则原样
+    返回；无来源节时补建最小来源节。
+    """
+    if not arxiv_id:
+        return wiki_text
+    if f"arxiv.org/pdf/{arxiv_id}" in wiki_text or f"arxiv.org/abs/{arxiv_id}" in wiki_text:
+        return wiki_text
+    link_line = f"- [arXiv PDF](https://arxiv.org/pdf/{arxiv_id})"
+    lines = wiki_text.splitlines()
+    src_idx = next((i for i, l in enumerate(lines) if l.strip() == "## 来源"), None)
+    if src_idx is None:
+        return wiki_text.rstrip("\n") + f"\n\n## 来源\n\n{link_line}\n"
+    # 追加到来源节末尾（下一个二级标题前；来源节常为最后一节 → 文末）
+    end = len(lines)
+    for j in range(src_idx + 1, len(lines)):
+        if lines[j].startswith("## "):
+            end = j
+            break
+    lines.insert(end, link_line)
+    trailing = "\n" if wiki_text.endswith("\n") else ""
+    return "\n".join(lines) + trailing
     """构建联网检索结果蒸馏 prompt。"""
     title = web_data.get("title", "")
     snippet = web_data.get("snippet", "")
@@ -424,6 +449,9 @@ def distill_arxiv_paper(paper_data: Dict[str, Any],
             print(f"  ⚠ PDF 下载/提取失败（不影响蒸馏）: {e}")
 
     wiki_text, concepts, hints = distill_content("arxiv_paper", paper_data, cost_tracker)
+
+    # v8.0.31: 落盘前确定性补齐 arXiv 来源链接（LLM 输出方差下可能缺失）
+    wiki_text = _ensure_arxiv_pdf_link(wiki_text, arxiv_id)
 
     # 保存 wiki
     kb.save_distilled_wiki(wiki_rel, wiki_text, raw_rel_path=f"arxiv:{arxiv_id}")

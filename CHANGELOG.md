@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.31 - 2026-11-20 整点轮3：备份目标补 research_topics（v8 课题库备份盲区修复）
+- 缺口发现：备份 zip 仅含 8 个目标域（sessions/memory/tasks/knowledge/references/projects/persona/research_proposals），**v8 核心课题库 research_topics 不在其中**——v6.9.59 给 research_proposals 补过同款盲区，v8 迁移时未同步给后继域
+- 修复：BACKUP_TARGETS 增补 research_topics（581 文件/8.2MB，入包成本可忽略）；课题库虽入 git（remote 存在），但"课题"位列用户数据无价清单，zip 双保险使恢复不依赖 git 可用性；restore 对旧包向后兼容（包内无该目录则跳过替换）
+- 自检增强：_self_check 增加 research_topics 纳入断言（沿 projects 先例模式）
+- E2E 附带验证：备份 zip 中央目录可读（18166 文件/7.9GB 解压量，关键 worklist 齐全）——恢复可验证原则巡检
+- 验证：backup_manager --self-check 通过（18764 文件 = +598 课题库文件，✓ research_topics 已纳入）
 ## v8.0.30 - 2026-11-20 整点轮2：cron 清单全量对账 + 文档三处漂移修正
 - 全量对账（hermes_bridge.cron_list_profile 只读）：实际 25 job vs AGENTS 基线 23——简报组实为 6（含每日汇总 20:00）、周末链实为 10（input+n1-4+r2-6）；25 个全部近期有运行，两 KB paused 项 last_run 停在 10 月底与标注一致
 - 磁盘核查：可用 41Gi（备份保留窗 44G），排除 11-14/11-16 备份缺包的空间根因（真实根因未定位，v8.0.28 产物级监控可捕获未来缺口）

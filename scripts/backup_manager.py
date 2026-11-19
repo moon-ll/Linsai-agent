@@ -49,7 +49,10 @@ BACKUPS_DIR = PROJECT_ROOT / "backups"
 # 备份范围：用户数据目录（与 .gitignore 排除范围一致 —— 用户数据不进 git，进备份）
 # v6.9.59: 补 research_proposals——申请书正文（sections/proposal-draft）此前
 # 不在备份范围，违反"用户数据无价"原则（人工优化申请书前发现的盲区）
-BACKUP_TARGETS = ["sessions", "memory", "tasks", "knowledge", "references", "projects", "persona", "research_proposals"]
+# v8.0.31: 补 research_topics——v8 核心课题库迁移时未同步进备份目标（v6.9.59
+# 同款盲区）。课题库虽入 git，但"课题"位列用户数据无价清单，zip 双保险使
+# 恢复不依赖 git 可用性；restore 对旧包向后兼容（包内无该目录则跳过替换）
+BACKUP_TARGETS = ["sessions", "memory", "tasks", "knowledge", "references", "projects", "persona", "research_proposals", "research_topics"]
 # 24 小时内已有备份则 auto_backup 跳过（避免每次启动都打包）
 AUTO_BACKUP_INTERVAL_HOURS = 24
 
@@ -285,6 +288,13 @@ def _self_check() -> None:
             has_projects = any(n.startswith("projects/") for n in names)
             assert has_projects, "projects 目录存在但未被纳入备份"
             print("  ✓ projects 目录已纳入备份")
+        # v8.0.31: 验证 research_topics（v8 核心课题库）已纳入备份
+        topics_root = PROJECT_ROOT / "research_topics"
+        if topics_root.exists():
+            names = zf.namelist()
+            has_topics = any(n.startswith("research_topics/") for n in names)
+            assert has_topics, "research_topics 目录存在但未被纳入备份"
+            print("  ✓ research_topics 目录已纳入备份")
     # 清理临时备份
     tmp.unlink()
     assert len(list_backups()) == before, "清理后备份数量异常"
