@@ -95,12 +95,12 @@ CLI 经薄 shim `scripts/topic_pipeline.py` 调用（import 解析到同名包�
 
 ## 5. cron 拓扑（v8）
 
-hermes gateway 承载（`~/.hermes/profiles/linsai/cron/`），23 个活跃 job：
+hermes gateway 承载（`~/.hermes/profiles/linsai/cron/`），25 个活跃 job：
 
-- **保留（文献/KB/备份）**：简报×5、lc-kb-sync、lc-kb-distill(+pm/night/sunday)、
-  lc-weekend-input×9、lc-daily-backup、lc-zcode-worker
+- **保留（文献/KB/备份）**：简报×6（含每日汇总 20:00）、lc-kb-sync、lc-kb-distill(+pm/night/sunday)、
+  lc-weekend-input×10、lc-daily-backup、lc-zcode-worker（方法卡回补已于 2026-11-19 收官清零，空转待裁决）
 - **新增（v8）**：lc-topic-daily（`topic_pipeline.py --daily`）、lc-workbench-monitor（`workbench_monitor.py`）
-- **已停用（v7 优化环 14 个）**：审计见 `research_topics/_audit/v8-cron-teardown.json`
+- **已停用（v7 优化环 14 个）**：审计见 `memory/v8-cron-teardown.json`
 
 cron 对账由 `workbench_monitor.V8_CRON_EXPECTED` 承担（v7 的 `lifecycle/cron_manifest.py`
 + `lifecycle_monitor.py` 随优化环退役，保留代码不再调度它们）。

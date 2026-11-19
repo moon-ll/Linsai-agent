@@ -185,11 +185,13 @@ research_topics/
 
 ## 6. cron v8 清单（对账基准）
 
-### 6.1 保留（文献/KB/备份链，23 个 —— 自动化优势所在）
+### 6.1 保留（文献/KB/备份链，25 个 —— 自动化优势所在）
 
-简报×5（检索入池/候选判定/经典文献/高分深读/健康检查）、lc-kb-sync、lc-kb-distill、
+简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 经典文献 14:23 / 高分深读 16:23 /
+健康检查 23:30 / 每日汇总 20:00）、lc-kb-sync、lc-kb-distill、
 lc-kb-distill-pm、lc-kb-distill-night（paused）、lc-kb-distill-sunday（paused）、
-lc-weekend-input×9（发现链核心）、lc-zcode-worker、lc-daily-backup。
+lc-weekend-input×10（input + n1-4 + r2-6，发现链核心）、lc-zcode-worker（方法卡回补
+2026-11-19 收官清零，空转待裁决）、lc-daily-backup。
 
 ### 6.2 移除（v7 优化环，14 个 —— 2026-11-16 已执行，审计 `memory/v8-cron-teardown.json`）
 

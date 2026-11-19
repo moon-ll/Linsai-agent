@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-11-17（v8.0.0 架构迁移）
+> 最后更新：2026-11-20（v8.0.30 cron 清单对账：23→25、审计路径勘误、备份新鲜度入健康检查）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -258,22 +258,22 @@ LinSai-CoPilot/
 调用方式：`hermes --profile <p> -z <prompt>`（oneshot agent loop）；
 `topic_pipeline.hermes_runner.run_hermes` 统一封装（环境清洗 + API 错误特征检测 + 计量入账）。
 
-### v8 cron 清单（hermes gateway，23 个活跃）
+### v8 cron 清单（hermes gateway，25 个活跃）
 
 | 组 | job |
 |----|-----|
-| 文献发现（保留） | 林赛简报×5（检索入池/候选判定/经典文献/高分深读/健康检查） |
+| 文献发现（保留） | 林赛简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 经典文献 14:23 / 高分深读 16:23 / 健康检查 23:30 / 每日汇总 20:00） |
 | 知识库治理（保留） | lc-kb-sync、lc-kb-distill、lc-kb-distill-pm、lc-kb-distill-night(paused)、lc-kb-distill-sunday(paused) |
-| 周末输入链（保留） | lc-weekend-input×9（发现链核心，new 路由已桥接到 topics 域） |
-| 系统（保留） | lc-daily-backup、lc-zcode-worker（方法卡发射清单） |
+| 周末输入链（保留） | lc-weekend-input×10（input 周六 09:30 + n1-4 周六/周日晨 + r2-6 周日午后；发现链核心，new 路由已桥接到 topics 域） |
+| 系统（保留） | lc-daily-backup（13:00 全量 zip）、lc-zcode-worker（方法卡发射清单；**回补已收官 2026-11-19（3929/3929 清零），现空转，退役待用户裁决**） |
 | **v8 新增** | **lc-topic-daily**（工作日 09:30 深研 worker）、**lc-workbench-monitor**（6h 轻量监控） |
 
-v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`research_topics/_audit/v8-cron-teardown.json`）；
+v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-teardown.json`）；
 安装入口统一为 `topic_pipeline.py --setup-cron`（幂等），不要再用 v7 的 `--setup-cron-v2`。
 
 ### 工作台辅助层
 
-- **健康检查**：`workbench_monitor.py`（cron 对账 + kickoff 停滞 + needs_human 计数 + KB 告警复用）。
+- **健康检查**：`workbench_monitor.py`（cron 对账 + kickoff 停滞 + needs_human 计数 + 备份产物新鲜度 + KB 告警复用）。
 - **人机分工**：执行/修复/治理全自动（文献链+深研），**3 个法定节点人工**：
   问题候选否决（reject）、启动包采纳启动（activate）、课题收尾归档（archive）。
 - **计量账本**：`step_usage`（JSONL 月分片）继续记录全部 LLM/hermes 调用。
