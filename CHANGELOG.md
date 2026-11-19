@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.37 - 2026-11-20 整点轮7：夜间交付自我审计 + 远程备份滞后 5 个月风险发现
+- 夜间交付审计：整点轮 10 commit（v8.0.27→36）与 CHANGELOG 条目逐一对应、版本序列连续、VERSION 对齐（守门 OK）；backups/ 无 selfcheck 残留；工作树仅剩账本时间戳漂移
+- **风险发现：git 本地领先 origin/main 875 commits（最早未推送 commit 2026-06-17 v2.6.1，距今 5 个月）**——GitHub 远程（moon-ll/Linsai-agent）作为 tracked 内容（课题库/脚本/文档）的异地恢复点已长期失效；数据安全三原则中"恢复可验证/升级可回滚"的异地 leg 缺失。推送属对外动作且涉及仓库可见性，不代做，**建议用户尽快 `git push origin main`**
+- adoption-ledger pilots 核查：2 条均为历史记录（10-31 adopted / 11-01 rolled_back），无 pending 试点
+- 验证：对账仅只读；py_compile + self_test --module 3617/3617 + 版本守门 OK
 ## v8.0.36 - 2026-11-20 整点轮6：启动包裁决速览 digest（16 包人工裁决一页化）
 - 新增 research_topics/_audit/decision-brief-2026-11-19.md：16 个 ready 包的裁决速览表（笔记/近24月、A2 相似度、方案步骤+判据、bib 溯源数、报告字数、跨包最高相似邻居），零 LLM 机械汇总自各包 kickoff-check.json + 状态索引 + 轮4 相似度产物
 - 用途：人工 activate/reject 节点的一页化决策辅助——含启动/否决命令与法定节点提醒；数据快照随审计日期固化
