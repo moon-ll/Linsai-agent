@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.34 - 2026-11-20 整点轮4：跨包相似度矩阵工具（人工启动裁决辅助）+ 16 包方向分散结论
+- 新增 scripts/topic_cross_similarity.py：ready 包两两 2-gram Jaccard 矩阵（A2 同族算法零 LLM，文本=标题+一句话问题），分级 ≥0.50 硬门级 / ≥0.30 高重叠；产物落 research_topics/_audit/cross-similarity-<UTC日期>.json
+- 动机：A2 硬门只在注册时对照"新候选 vs 存量"，存量包两两重叠从未盘点；16 包待人工 activate/reject，裁决者需"哪几个包是同一方向"的聚类视图
+- **首轮实测结论：120 对全部 <0.30，无高重叠对**——16 包方向分散，逐一裁决互不影响（此结论供用户裁决参考，已随审计产物入档）
+- 新增 scripts/tests/test_topic_cross_similarity.py 5 用例（同文 hard/异文 normal/空文本跳过/对数降序/阈值序）
+- 验证：新测试 5/5、self-check ✓、py_compile 全过、self_test --module 3617/3617
 ## v8.0.33 - 2026-11-20 整点轮3：修复 v8.0.32 回归（BUG-51）+ arXiv 溯源契约修正，E2E 3/3 恢复全绿
 - **BUG-51（v8.0.32 引入的回归，E2E 抓获）**：轮3 修 `_ensure_arxiv_pdf_link` 接线时的 Edit 以 `def _build_web_search_distill_prompt` 行为锚尾但未还回，def 定义被吞——其函数体沦为 helper 内 return 后死代码（py_compile 与模块回归均不覆盖该符号故双绿漏过），web 蒸馏运行时 NameError。根因：符号级 Edit 未在改后立即验证被改符号的 import；教训——**编辑函数边界锚点后必须 `python3 -c "from x import y"` 冒烟**，E2E 这类长链测试是符号回归的最后防线
 - 修复：还回 def 行（函数体原样归位），`from learning_engine import _build_web_search_distill_prompt` 冒烟通过
