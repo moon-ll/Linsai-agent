@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.36 - 2026-11-20 整点轮6：启动包裁决速览 digest（16 包人工裁决一页化）
+- 新增 research_topics/_audit/decision-brief-2026-11-19.md：16 个 ready 包的裁决速览表（笔记/近24月、A2 相似度、方案步骤+判据、bib 溯源数、报告字数、跨包最高相似邻居），零 LLM 机械汇总自各包 kickoff-check.json + 状态索引 + 轮4 相似度产物
+- 用途：人工 activate/reject 节点的一页化决策辅助——含启动/否决命令与法定节点提醒；数据快照随审计日期固化
+- 数据面印象（供裁决参考）：A2 相似度全部 ≤0.19（阈值 0.50 富余充足）、bib 溯源 100%（如 chiral-hhg 54/54）、报告字数 2911-5537 均 ≤8000、步骤判据全 ✓
+- 过程修正：版本守门失败一次（先升 VERSION 后写 CHANGELOG 的顺序错误，守门正确拦截）——已按正确顺序重排
+- 验证：py_compile 全过、self_test --module 3617/3617、版本守门 OK、--check-all 16/16
 ## v8.0.35 - 2026-11-20 整点轮5：基线对账轻巡（AGENTS 测试基线 + step_usage 分片 + 活服务健康）
 - AGENTS.md 测试基线对账：--module 3594（v8.0.0 记录）→ **3617**（v8.0.34 实测，含整点轮新增 monitor 7/source links 7/cross similarity 5 用例），scenario/persona 补 E2E 3/3 现状
 - step_usage 历史分片审计：2026-09/10/11 三分片共 10796 行 JSONL 全部有效、0 损坏
