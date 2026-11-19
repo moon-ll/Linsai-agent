@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.32 - 2026-11-20 整点轮3：arXiv 来源链接确定性补齐（E2E 方差误判根因修复）
+- E2E 暴露：test_e2e_learning_full.py arXiv 通道 8/9——"arXiv PDF 链接"子项 ✗；定位为 LLM 回显方差（prompt 自带链接但模型未回显），且**真实管线无链接后处理**（3 篇真实生产页 0 命中 arxiv.org/pdf）——E2E 检验了生产不保证的契约，属测试保真度缺陷叠加生产溯源缺口
+- 生产修复：learning_engine 新增 _ensure_arxiv_pdf_link——落盘前确定性补齐来源节链接（幂等：pdf/abs 任一形式存在即原样返回；无来源节补建最小节；追加位置=来源节末尾/下一二级标题前），接线 distill_arxiv_paper 落盘前
+- E2E 保真修正：test_e2e_learning_full.py arXiv 通道对齐真实管线（_extract_wiki_content 后过同一后处理再落盘校验）——原 E2E 跳过该生产步骤
+- 新增 scripts/tests/test_learning_source_links.py 7 用例（追加位置/节尾/幂等 pdf/幂等 abs/补建来源节/空 ID 直通/换行保持）
+- 验证：新测试 7/7、py_compile 全过、self_test --module 全量回归绿（见下条提交）
 ## v8.0.31 - 2026-11-20 整点轮3：备份目标补 research_topics（v8 课题库备份盲区修复）
 - 缺口发现：备份 zip 仅含 8 个目标域（sessions/memory/tasks/knowledge/references/projects/persona/research_proposals），**v8 核心课题库 research_topics 不在其中**——v6.9.59 给 research_proposals 补过同款盲区，v8 迁移时未同步给后继域
 - 修复：BACKUP_TARGETS 增补 research_topics（581 文件/8.2MB，入包成本可忽略）；课题库虽入 git（remote 存在），但"课题"位列用户数据无价清单，zip 双保险使恢复不依赖 git 可用性；restore 对旧包向后兼容（包内无该目录则跳过替换）
