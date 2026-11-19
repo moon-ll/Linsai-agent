@@ -2,10 +2,12 @@
 # -*- coding: utf-8 -*-
 """工作台轻量健康检查（v8）——替代 v7 lifecycle_monitor 的精简版。
 
-检查三件事（v8 不再有优化环，监控面大幅收窄）：
+检查四件事（v8 不再有优化环，监控面大幅收窄）：
 ① cron 对账：v8 保留清单（文献/KB/备份/深研）逐个存在性校验；
 ② topics 健康：kickoff 停滞（>3 天无更新）、needs_human 待办计数；
-③ KB 告警：复用 health_sensor 的知识库告警（fail-open）。
+③ 备份新鲜度：每日 auto 备份包产物级校验（cron 对账只看 job 存在性，
+   11-14/11-16 两天缺包未被发现的盲区由此补上）；
+④ KB 告警：复用 health_sensor 的知识库告警（fail-open）。
 结果写 memory/workbench-monitor.json，异常打印 ⚠。
 
 用法示例：
@@ -36,6 +38,11 @@ V8_CRON_EXPECTED = [
     "lc-daily-backup", "lc-zcode-worker",
 ]
 KICKOFF_STALL_DAYS = 3
+# 备份新鲜度分级：>30h=缺 1 个日备份周期（medium，转日报）；
+# >54h=连续缺 2 个周期（high，备份链疑似断裂，入治理门）。
+# 容忍备份本身耗时（约 20 分钟）与调度抖动，故 Warn 取 24h+6h。
+BACKUP_WARN_HOURS = 30.0
+BACKUP_CRITICAL_HOURS = 54.0
 
 
 def _now() -> str:
@@ -94,8 +101,34 @@ def check_kb() -> List[Dict[str, Any]]:
         return []
 
 
+def check_backups(backups_dir: Path | None = None) -> List[Dict[str, Any]]:
+    """备份产物新鲜度（v8.0.28 新增，产物级校验）。
+
+    动机：cron 对账只校验 lc-daily-backup job 存在性；2026-11 保留窗内
+    11-14/11-16 两天实际缺 auto 包而监控全绿——job 在 ≠ 产物在。
+    只认 *-auto.zip（每日自动全量），专项/partial 包不参与新鲜度。
+    """
+    root = backups_dir if backups_dir is not None else PROJECT_ROOT / "backups"
+    if not root.exists():
+        return [{"issue": "备份目录缺失: backups/", "severity": "high"}]
+    auto = [p for p in root.glob("*-auto.zip") if p.is_file()]
+    if not auto:
+        return [{"issue": "无每日自动备份包（*-auto.zip）", "severity": "high"}]
+    latest = max(auto, key=lambda p: p.stat().st_mtime)
+    age_h = (datetime.now(timezone.utc).timestamp() - latest.stat().st_mtime) / 3600.0
+    if age_h > BACKUP_CRITICAL_HOURS:
+        sev = "high"
+    elif age_h > BACKUP_WARN_HOURS:
+        sev = "medium"
+    else:
+        return []
+    return [{"issue": f"备份过期: 最新 auto 包 {latest.name} 已 {age_h:.0f} 小时未更新"
+                      f"（warn {BACKUP_WARN_HOURS:.0f}h / critical {BACKUP_CRITICAL_HOURS:.0f}h）",
+             "severity": sev}]
+
+
 def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
-    issues = check_crons() + check_topics() + check_kb()
+    issues = check_crons() + check_topics() + check_backups() + check_kb()
     report = {
         "checked_at": _now(),
         "ok": not issues,
@@ -114,6 +147,7 @@ def main() -> int:
     args = ap.parse_args()
     if args.self_check:
         assert V8_CRON_EXPECTED and KICKOFF_STALL_DAYS > 0
+        assert 0 < BACKUP_WARN_HOURS < BACKUP_CRITICAL_HOURS
         print("✓ workbench_monitor 自检通过")
         return 0
     report = run_monitor(dry_run=args.dry_run)

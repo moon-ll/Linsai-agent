@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.28 - 2026-11-20 整点轮0：workbench_monitor 补备份产物新鲜度检查（监控盲区修复）
+- 缺口发现：备份保留窗 9 天内 11-14/11-16 两天缺 *-auto.zip 包（约 22% 失败率），而 cron 对账只校验 lc-daily-backup job 存在性、health_sensor 不覆盖备份域——job 在 ≠ 产物在
+- check_backups()：产物级校验 backups/ 下 *-auto.zip 最新 mtime（专项/partial 包不参与）；分级沿用 v8.0.3 门语义——>30h（缺 1 个日周期，容忍备份耗时与调度抖动）= medium 转日报，>54h（连续缺 2 周期）= high 入治理门；目录缺失/无 auto 包 = high
+- 接线 run_monitor（cron/topics/备份/KB 四查）+ 自检断言阈值序；历史缺口属累积 zip 语义（次日成功包子涵前日变更，颗粒度损失非数据丢失），不做回补
+- 新增 scripts/tests/test_workbench_monitor.py 7 用例（新鲜/30-54h medium/>54h high/目录缺失/无 auto 包/最新包胜出/阈值序）
+- 验证：新测试 7/7、self-check ✓、真实运行全绿（最新包 11.5h）、self_test --module 3605/3605 全绿
 ## v8.0.27 - 2026-11-20 整点轮0：文献链产出落账（22 篇知识卡 + 简报 + 治理日报 + 账本刷新）
 - 新增 knowledge/wiki/papers/ 22 篇自动生长知识卡（BayesHHG 贝叶斯 HHG 谱学推断、FROG 贝叶斯恢复、贝叶斯参数估计量子动力学、ML-TDSE 仿真器、DL 拓扑不变量、DL-HHG 谱预测、Floquet 量子几何、双圆光调控拓扑相与非线性霍尔、Γ 点铋烯拓扑、Floquet 拓扑相变破缺、交错磁通方晶格、高温超导序参量超快读出、光伏霍尔统一理论、Na K 壳层原子因子测定、多通道单光子电离阿秒动力学、宽带孤立阿秒脉冲相关三篇 arXiv 早期经典等）+ knowledge/raw/papers/ 1 篇（2611.23998 超快连续调控与电学探测）
 - 简报落账：briefing-2026-11-18（无用户交互日简报，hermes-briefing 04:40 产出）入索引，136→137 篇
