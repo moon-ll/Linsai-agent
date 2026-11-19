@@ -1,5 +1,12 @@
 # 变更记录
 
+## v8.0.35 - 2026-11-20 整点轮5：基线对账轻巡（AGENTS 测试基线 + step_usage 分片 + 活服务健康）
+- AGENTS.md 测试基线对账：--module 3594（v8.0.0 记录）→ **3617**（v8.0.34 实测，含整点轮新增 monitor 7/source links 7/cross similarity 5 用例），scenario/persona 补 E2E 3/3 现状
+- step_usage 历史分片审计：2026-09/10/11 三分片共 10796 行 JSONL 全部有效、0 损坏
+- 活服务健康：web_server 心跳持续 200（最近一次 12 秒前）；会话内 curl 直连 localhost 被沙箱阻断（HTTP 000，双端点一致），非服务故障——活实例 API 冒烟受会话沙箱限制，以日志心跳 + 隔离环境 59/59 Web 测试双重佐证
+- 知识库健康快照：coverage 0.98、别名命中率 0.85、方法卡覆盖 72.7%（papers_with_card 2856/3929）、待蒸馏 140<300——全绿
+- 16 包 --check-all 复跑 16/16 全过（六项判据当前态确认）
+- 验证：py_compile 全过、self_test --module 3617/3617、版本守门 OK
 ## v8.0.34 - 2026-11-20 整点轮4：跨包相似度矩阵工具（人工启动裁决辅助）+ 16 包方向分散结论
 - 新增 scripts/topic_cross_similarity.py：ready 包两两 2-gram Jaccard 矩阵（A2 同族算法零 LLM，文本=标题+一句话问题），分级 ≥0.50 硬门级 / ≥0.30 高重叠；产物落 research_topics/_audit/cross-similarity-<UTC日期>.json
 - 动机：A2 硬门只在注册时对照"新候选 vs 存量"，存量包两两重叠从未盘点；16 包待人工 activate/reject，裁决者需"哪几个包是同一方向"的聚类视图
