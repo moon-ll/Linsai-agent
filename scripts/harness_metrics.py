@@ -39,6 +39,9 @@ from common import load_json, save_json  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).parent.parent
 SNAPSHOT_PATH = PROJECT_ROOT / "memory" / ".cache" / "harness-metrics-snapshot.json"
+HISTORY_PATH = PROJECT_ROOT / "memory" / ".cache" / "harness-metrics-history.jsonl"
+# 趋势历史行数上限（超过则滚动保留后半，防无界增长）
+HISTORY_MAX_LINES = 2000
 
 # 备份新鲜度阈值与 workbench_monitor 对齐（>30h medium，>54h high）
 BACKUP_WARN_HOURS = 30.0
@@ -347,6 +350,40 @@ def derive_alerts(snap: Dict[str, Any]) -> List[str]:
     return alerts
 
 
+def append_history(snap: Dict[str, Any], path: Path = HISTORY_PATH) -> Dict[str, Any]:
+    """快照关键指标压缩为一行 JSONL 追加（有界滚动），供轮间趋势对比。
+
+    与全量快照的关系：快照供当轮细读，历史供跨轮漂移检测
+    （如 ready 最老天数持续增长 → 裁决紧迫度提示）。
+    """
+    t = snap.get("topics", {})
+    cr = snap.get("cron", {})
+    su = snap.get("step_usage_24h", {})
+    b = snap.get("backup", {})
+    ms = snap.get("monitor_state", {})
+    row = {
+        "ts": snap.get("generated_at"),
+        "ready": t.get("fs_counts", {}).get("ready"),
+        "ready_oldest_days": t.get("ready_oldest_days"),
+        "needs_human": len(t.get("needs_human", [])),
+        "incidents_48h": cr.get("incidents_recent_48h"),
+        "calls_24h": su.get("calls"),
+        "success_rate": su.get("success_rate"),
+        "distill": snap.get("kb", {}).get("distill_remaining"),
+        "backup_age_h": b.get("age_hours"),
+        "monitor_ok": ms.get("ok"),
+        "ahead": snap.get("git", {}).get("ahead"),
+        "alerts_n": len(snap.get("alerts", [])),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+    lines.append(json.dumps(row, ensure_ascii=False))
+    if len(lines) > HISTORY_MAX_LINES:
+        lines = lines[-HISTORY_MAX_LINES // 2:]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return row
+
+
 def build_snapshot(root: Path = PROJECT_ROOT) -> Dict[str, Any]:
     """六路采集合并为一份快照（每路独立 fail-open）。"""
     snap: Dict[str, Any] = {"generated_at": _now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -436,9 +473,11 @@ def main() -> int:
         return _self_check()
     snap = build_snapshot(PROJECT_ROOT)
     save_json(SNAPSHOT_PATH, snap)
+    row = append_history(snap)
     if not args.quiet:
         print(_summary(snap))
         print(f"快照: {SNAPSHOT_PATH}")
+        print(f"历史: {HISTORY_PATH}（+1 行）")
     return 0
 
 

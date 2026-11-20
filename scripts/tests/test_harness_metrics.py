@@ -23,6 +23,7 @@ sys.path.insert(0, str(SCRIPTS))
 from harness_metrics import (  # noqa: E402
     BACKUP_CRITICAL_HOURS,
     DISTILL_BACKLOG_LIMIT,
+    append_history,
     collect_backup,
     collect_monitor_state,
     collect_step_usage,
@@ -204,6 +205,48 @@ class TestCollectMonitorState(unittest.TestCase):
         ms = collect_monitor_state(self.root)
         self.assertIsNone(ms["ok"])
         self.assertEqual(derive_alerts({"monitor_state": ms}), [])
+
+
+class TestAppendHistory(unittest.TestCase):
+    """趋势历史：行完整性 + 有界滚动（超限保留后半）。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "h.jsonl"
+        self.addCleanup(self._tmp.cleanup)
+
+    def _snap(self, ts: str) -> dict:
+        return {
+            "generated_at": ts,
+            "topics": {"fs_counts": {"ready": 16}, "ready_oldest_days": 1.0, "needs_human": ["t1"]},
+            "cron": {"incidents_recent_48h": 0},
+            "step_usage_24h": {"calls": 45, "success_rate": 1.0},
+            "backup": {"age_hours": 5.0},
+            "monitor_state": {"ok": True},
+            "git": {"ahead": 0},
+            "kb": {"distill_remaining": 46},
+            "alerts": ["x"],
+        }
+
+    def test_row_and_append(self):
+        row = append_history(self._snap("2026-11-21T04:30:00Z"), path=self.path)
+        self.assertEqual(row["ready"], 16)
+        self.assertEqual(row["needs_human"], 1)
+        self.assertEqual(row["calls_24h"], 45)
+        lines = self.path.read_text(encoding="utf-8").strip().splitlines()
+        self.assertEqual(len(lines), 1)
+        json.loads(lines[0])  # 合法 JSON
+
+    def test_bounded_rotation(self):
+        from harness_metrics import HISTORY_MAX_LINES
+
+        # 2100 次追加：第 2001 次触发滚动（2000+1 → 保留 1000，该次自身也被截入）
+        # 之后剩余 99 次 → 1000 + 99 = 1099
+        for i in range(HISTORY_MAX_LINES + 100):
+            append_history(self._snap(f"2026-11-21T00:00:{i % 60:02d}Z"), path=self.path)
+        n = len(self.path.read_text(encoding="utf-8").strip().splitlines())
+        self.assertEqual(n, HISTORY_MAX_LINES // 2 + 99)
+        self.assertLess(n, HISTORY_MAX_LINES + 1)  # 有界性
 
 
 class TestDeriveAlerts(unittest.TestCase):

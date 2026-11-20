@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.52 - 2026-11-21 半点轮5：harness_metrics 趋势历史落盘（有界 JSONL）
+- 新增 append_history：每轮把 12 个关键指标压缩一行追加 memory/.cache/harness-metrics-history.jsonl（超 2000 行滚动保留 1000），快照供当轮细读、历史供跨轮漂移检测
+- 新增 2 用例（行完整性 + 有界滚动差一修正：第 2001 次追加被滚动吸收，期望 1099）；基线 3635→3637
+- 实跑验证：历史首行落盘（12 指标完整）；--module 3637/3637 全量通过（83.1s）
+
 ## v8.0.51 - 2026-11-21 整点轮5：13:00 备份专项预检通过
 - 三重确认：BACKUP_TARGETS 含 research_topics（v8.0.31 注释留痕）+ 备份自校验 assert（backup_manager.py:291-296）+ hermes wrapper `--daily` 全量默认目标非子集——13:00 首个含课题库备份将正常产出
 - 观察落盘 harness-observations.md；健康检查 ✓ 全部正常
