@@ -1,5 +1,12 @@
 # 变更记录
 
+## v8.0.43 - 2026-11-21 整点轮1：push 阻断根因诊断 + snapshot 桥接恢复点建立
+- 根因确诊：main 未推送范围（2026-06-17 起 881 commits）含 v7.0.2 裁决前入库的 1809 个 raw/pdfs blob（4.2GB），GitHub 端 main 更新被拒/挂死；此前"exit 0"实为管道 tail 退出码（误报已纠正）
+- 分块推送（80→20 commits + keepalive + 看门狗）推进 400 commits 成功，PDF 重区间（20 commits ≈ 4.8M 行）确认无法常规磨过
+- 无损桥接：commit-tree orphan 快照（HEAD 树 196MB/16k blobs）→ origin/snapshot-20261121 推送成功，异地恢复点恢复有效；不动工作树、不改历史、纯增量
+- main 历史同步方案（重写去 PDF / LFS / 仅快照 / 重建仓库）立案 worklist 等用户裁决
+- 验证：ls-remote 确认 snapshot-20261121 = ed36c27a；分块日志 /tmp/chunked_push*.log 存档
+
 ## v8.0.42 - 2026-11-20 主动推进期轮0收尾：双节奏 automation 上线 + 测试基线 3627
 - 48h 推进期 automation-2ae5d6a2（cron 0,30 * * * *，96 次）：整点分流巡检推进 / 半点分流数据采集与 harness 优化（单会话只能挂一个 automation，故用双分钟列表实现用户的双节奏要求）
 - AGENTS.md 测试基线 3617→3627（+test_harness_metrics 10）
