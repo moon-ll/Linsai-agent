@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.48 - 2026-11-21 半点轮2：周末链 n1 非空转验证 + harness 观察落盘
+- 数据驱动否决"n1 先于补货空转"假设：00:36 实跑含跨周重置 + kb_mine + topic_match(defer 3) + compose_ideas(ideas 3)，候选暂存待 09:30 input 聚合——链路按设计运转
+- harness-observations.md 首两条观察落盘（均不立案）；快照差量仅自然老化，无新增 incident
+- 验证：harness_metrics 刷新正常；py_compile 通过
+
 ## v8.0.47 - 2026-11-21 整点轮3：AGENTS 文档真值对账 + 周末链预检
 - cron 头部计数修正 24→"共 25：22 活跃 + 3 暂停"（jobs.json 实测：total 25 / paused 3，此前口径把 2 个 KB 暂停算入活跃）；测试基线 3627→3635 同步（test_harness_metrics 13 + test_snapshot_bridge 5）
 - 周末链预检：10 job 全部 scheduled（n1 周六 00:30 昨夜 00:36 已 ok 发射，next=11-28 属正常轮转；input 主链 09:30 待发射）；lc-topic-daily next=周一 09:30 ✓（周末空转正常）
