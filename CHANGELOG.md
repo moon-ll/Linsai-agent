@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.50 - 2026-11-21 半点轮4：lc-topic-daily 供给链健康实测 + cron runs 口径澄清
+- 假警报排查：`cron runs` 对 no_agent 脚本 job 不记录执行痕迹（monitor 对照同样为空）——daily worker 实际 last_run 11-20 09:30 ok + 3 天输出，一直在正常发射
+- daily 空收件箱行为实测：wrapper 重定向 logs/lc_topic_daily.log；空队列优雅空闲（"等待周末输入链"）且智能回退做 ready 包缺口修复——设计良好
+- 两条观察落盘 harness-observations.md（均不立案）
+- 验证：py_compile 通过；版本守门 OK
+
 ## v8.0.49 - 2026-11-21 整点轮4：恢复点可恢复性实测（位级无损）
 - 浅克隆 origin/snapshot-latest 实测恢复：16,013 文件全部检出，树 SHA 与本地 HEAD 完全一致（048cd020，位级无损），AGENTS.md 哈希一致，16 个 ready 课题俱在（316MB）——备份纪律"恢复可验证"闭环
 - 验证结论补入 main 阻断工单（支撑方案③评估）；测试克隆已清理
