@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.49 - 2026-11-21 整点轮4：恢复点可恢复性实测（位级无损）
+- 浅克隆 origin/snapshot-latest 实测恢复：16,013 文件全部检出，树 SHA 与本地 HEAD 完全一致（048cd020，位级无损），AGENTS.md 哈希一致，16 个 ready 课题俱在（316MB）——备份纪律"恢复可验证"闭环
+- 验证结论补入 main 阻断工单（支撑方案③评估）；测试克隆已清理
+- 验证：py_compile 通过；监控 ✓ 全部正常
+
 ## v8.0.48 - 2026-11-21 半点轮2：周末链 n1 非空转验证 + harness 观察落盘
 - 数据驱动否决"n1 先于补货空转"假设：00:36 实跑含跨周重置 + kb_mine + topic_match(defer 3) + compose_ideas(ideas 3)，候选暂存待 09:30 input 聚合——链路按设计运转
 - harness-observations.md 首两条观察落盘（均不立案）；快照差量仅自然老化，无新增 incident
