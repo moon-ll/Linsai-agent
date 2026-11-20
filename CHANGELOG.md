@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.40 - 2026-11-20 主动推进期轮0：晨间行动清单 1/3 项落地
+- git push origin main：本地领先 878 commits（5 个月）经用户裁决推送（用户授权 48h 推进期，整点轮保持远程同步）
+- 空转自动化退役（用户裁决"全部停掉"）：ZCode 回补 automation-89b6c9f1 删除（空转 2425 次，prompt 存档 memory/self-optimize/archive-automation-89b6c9f1-prompt.md）+ hermes lc-zcode-worker 暂停（恢复命令见审计）；hermes cron 25→24，AGENTS.md 三处同步
+- 审计：memory/self-optimize/automation-decommission-2026-11-20.json；v8.0.39 白天文献链产出落账（raw 77 页 + 方法包刷新）
+- 16 个启动包裁决仍待用户（法定节点，每轮提醒）
+
 ## v8.0.39 - 2026-11-20 主动推进期开启：白天文献链产出落账
 - 新增 knowledge/raw 文献页 77（白天简报/深读链产出）+ 5 篇知识卡更新 + 简报索引/自优化台账刷新
 - kb_methods_pack 刷新 17 个课题方法素材包（30 分钟回补 automation 空转尾差，待裁决退役）
