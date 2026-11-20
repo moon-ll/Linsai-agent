@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.42 - 2026-11-20 主动推进期轮0收尾：双节奏 automation 上线 + 测试基线 3627
+- 48h 推进期 automation-2ae5d6a2（cron 0,30 * * * *，96 次）：整点分流巡检推进 / 半点分流数据采集与 harness 优化（单会话只能挂一个 automation，故用双分钟列表实现用户的双节奏要求）
+- AGENTS.md 测试基线 3617→3627（+test_harness_metrics 10）
+- 验证：--module 3627/3627 全量通过（92.8s）；push 后台进行中（878 commits 大包传输）
+
 ## v8.0.41 - 2026-11-20 主动推进期轮0：harness_metrics 六路运转指标采集（半点轮数据入口）
 - 新增 scripts/harness_metrics.py（零 LLM 只读）：课题漏斗（fs 真相源+索引漂移对账）/cron 健康（paused 存储对账+incidents 总数与 48h 新增）/step_usage 24h（跨月窗口）/备份新鲜/KB 积压/git 同步，快照落 memory/.cache/harness-metrics-snapshot.json，每路 fail-open
 - 新增 scripts/tests/test_harness_metrics.py 10 用例；--self-check 真实源验证（含发现 48h 新增 incident 1 条）
