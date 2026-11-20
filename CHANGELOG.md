@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.41 - 2026-11-20 主动推进期轮0：harness_metrics 六路运转指标采集（半点轮数据入口）
+- 新增 scripts/harness_metrics.py（零 LLM 只读）：课题漏斗（fs 真相源+索引漂移对账）/cron 健康（paused 存储对账+incidents 总数与 48h 新增）/step_usage 24h（跨月窗口）/备份新鲜/KB 积压/git 同步，快照落 memory/.cache/harness-metrics-snapshot.json，每路 fail-open
+- 新增 scripts/tests/test_harness_metrics.py 10 用例；--self-check 真实源验证（含发现 48h 新增 incident 1 条）
+- 发现并立案 worklist：monitor 告警按设计 exit 1 被 hermes cron 记为 incident（语义冲突，待半点轮解耦）
+- 验证：py_compile 通过；test_harness_metrics 10/10；自检输出六路齐 + 2 告警 1 提示
+
 ## v8.0.40 - 2026-11-20 主动推进期轮0：晨间行动清单 1/3 项落地
 - git push origin main：本地领先 878 commits（5 个月）经用户裁决推送（用户授权 48h 推进期，整点轮保持远程同步）
 - 空转自动化退役（用户裁决"全部停掉"）：ZCode 回补 automation-89b6c9f1 删除（空转 2425 次，prompt 存档 memory/self-optimize/archive-automation-89b6c9f1-prompt.md）+ hermes lc-zcode-worker 暂停（恢复命令见审计）；hermes cron 25→24，AGENTS.md 三处同步
