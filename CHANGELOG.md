@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.46 - 2026-11-21 半点轮1：monitor 告警退出码与 incident 语义解耦（工单结账）
+- workbench_monitor.main 退出语义恒 0（告警≠失败）：hermes cron 不再把设计内告警记为 incident（11-18/19 实证 1 条污染），incident 流只留真实崩溃；告警可见性走 stdout 日志 + workbench-monitor.json 状态文件
+- harness_metrics 新增第⑦路 monitor_state 采集 + 告警推导（high→✗，其他→⚠），可见性不降级；wrapper/manifest 无需改动（--setup-cron 幂等保持）
+- worklist 工单结账（status=done + resolution）；新增 3 用例（基线 3632→3635）
+- 验证：monitor-exit=0 实测；20 用例全过；--module 3635/3635 全量通过（81.9s）
+
 ## v8.0.45 - 2026-11-21 整点轮2补：snapshot_bridge force 语义修正
 - 实测本机 git 对 --force-with-lease=<ref>=<expect> 显式期望仍按非快进拒绝（误拒 floating 刷新）；floating 分支单写者，降级纯 --force 并在 docstring 记录实测证据
 - 已刷新 snapshot-latest → 27b8525e91（含 v8.0.44/45）；worklist 阻断项补轮间保鲜协议（每轮 commit 后跑 snapshot_bridge.py）

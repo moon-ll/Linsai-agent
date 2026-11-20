@@ -154,7 +154,11 @@ def main() -> int:
     print(("✓ " if report["ok"] else "⚠ ") + report["summary"])
     for i in report["issues"]:
         print(f"  [{i.get('severity', 'medium')}] {i['issue']}")
-    return 0 if report["ok"] else 1
+    # 退出语义（v8.0.46）：告警 ≠ 失败，恒 0——避免 hermes cron 把设计内告警
+    # 记为 incident（11-18/11-19 实证 1 条污染）。告警可见性由 stdout 日志 +
+    # memory/workbench-monitor.json 状态文件承担（harness_metrics 已接）；
+    # incident 流只留真实崩溃（异常退出仍为非 0）。
+    return 0
 
 
 if __name__ == "__main__":

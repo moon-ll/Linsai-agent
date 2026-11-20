@@ -24,6 +24,7 @@ from harness_metrics import (  # noqa: E402
     BACKUP_CRITICAL_HOURS,
     DISTILL_BACKLOG_LIMIT,
     collect_backup,
+    collect_monitor_state,
     collect_step_usage,
     collect_topics,
     derive_alerts,
@@ -163,6 +164,46 @@ class TestCollectBackup(unittest.TestCase):
         b = collect_backup(self.root / "nope")
         self.assertIsNone(b["latest"])
         self.assertIn("issue", b)
+
+
+class TestCollectMonitorState(unittest.TestCase):
+    """monitor 状态采集（v8.0.46 语义：告警走 state 文件，不产 incident）。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        (self.root / "memory").mkdir(parents=True)
+        self.addCleanup(self._tmp.cleanup)
+
+    def _write_state(self, payload: dict):
+        (self.root / "memory" / "workbench-monitor.json").write_text(
+            json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+        )
+
+    def test_unhealthy_state(self):
+        self._write_state({
+            "checked_at": "2026-11-21T01:30:00Z", "ok": False,
+            "issues": [{"issue": "备份过期", "severity": "high"},
+                       {"issue": "kickoff 停滞", "severity": "medium"}],
+        })
+        ms = collect_monitor_state(self.root)
+        self.assertFalse(ms["ok"])
+        self.assertEqual(ms["issues_count"], 2)
+        self.assertEqual(ms["high_count"], 1)
+        alerts = derive_alerts({"monitor_state": ms})
+        self.assertTrue(any("workbench-monitor" in a for a in alerts))
+        self.assertTrue(any(a.startswith("✗") for a in alerts))
+
+    def test_healthy_state_no_alert(self):
+        self._write_state({"checked_at": "2026-11-21T01:30:00Z", "ok": True, "issues": []})
+        ms = collect_monitor_state(self.root)
+        self.assertTrue(ms["ok"])
+        self.assertEqual(derive_alerts({"monitor_state": ms}), [])
+
+    def test_missing_state_file(self):
+        ms = collect_monitor_state(self.root)
+        self.assertIsNone(ms["ok"])
+        self.assertEqual(derive_alerts({"monitor_state": ms}), [])
 
 
 class TestDeriveAlerts(unittest.TestCase):

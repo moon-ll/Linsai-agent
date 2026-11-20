@@ -267,6 +267,25 @@ def collect_worklist(root: Path) -> Dict[str, Any]:
     return {"total": len(items), "by_status": dict(c)}
 
 
+def collect_monitor_state(root: Path) -> Dict[str, Any]:
+    """workbench-monitor 状态文件（monitor 告警可见性入口，v8.0.46 语义）。
+
+    monitor 告警不再产生 hermes incident（退出码恒 0），本采集保证告警
+    仍进入 metrics 快照告警推导，可见性不降级。
+    """
+    st = load_json(root / "memory" / "workbench-monitor.json", default={}) or {}
+    if not isinstance(st, dict) or "ok" not in st:
+        return {"ok": None, "issues_count": None, "high_count": 0, "checked_at": None}
+    issues = [i for i in st.get("issues", []) if isinstance(i, dict)]
+    high = sum(1 for i in issues if i.get("severity") == "high")
+    return {
+        "ok": st.get("ok"),
+        "issues_count": len(issues),
+        "high_count": high,
+        "checked_at": st.get("checked_at"),
+    }
+
+
 def collect_git(root: Path) -> Dict[str, Any]:
     """git 远程同步状态（ahead/behind），fail-open。"""
     out: Dict[str, Any] = {}
@@ -317,6 +336,14 @@ def derive_alerts(snap: Dict[str, Any]) -> List[str]:
     rate = su.get("success_rate")
     if isinstance(rate, float) and su.get("calls", 0) >= 5 and rate < SUCCESS_RATE_FLOOR:
         alerts.append(f"⚠ step_usage 24h 成功率 {rate:.0%} < {SUCCESS_RATE_FLOOR:.0%}")
+    ms = snap.get("monitor_state", {})
+    if ms.get("ok") is False:
+        hi = ms.get("high_count") or 0
+        prefix = "✗" if hi else "⚠"
+        alerts.append(
+            f"{prefix} workbench-monitor 报告异常（issues {ms.get('issues_count')}，high {hi}，"
+            f"checked {ms.get('checked_at')}）"
+        )
     return alerts
 
 
@@ -330,6 +357,7 @@ def build_snapshot(root: Path = PROJECT_ROOT) -> Dict[str, Any]:
         ("backup", lambda: collect_backup(root / "backups")),
         ("kb", lambda: collect_kb(root)),
         ("worklist", lambda: collect_worklist(root)),
+        ("monitor_state", lambda: collect_monitor_state(root)),
         ("git", lambda: collect_git(root)),
     )
     for name, fn in steps:
@@ -371,6 +399,9 @@ def _summary(snap: Dict[str, Any]) -> str:
     lines.append(f"⑤ KB: 蒸馏积压={kb.get('distill_remaining')} 方法卡遗留={kb.get('methods_backfill_pending')}")
     g = snap.get("git", {})
     lines.append(f"⑥ git: ahead={g.get('ahead')} behind={g.get('behind')}")
+    ms = snap.get("monitor_state", {})
+    if ms.get("ok") is not None:
+        lines.append(f"⑦ monitor: ok={ms.get('ok')} issues={ms.get('issues_count')} high={ms.get('high_count')}")
     for a in snap.get("alerts", []):
         lines.append(a)
     if not snap.get("alerts"):
@@ -382,7 +413,7 @@ def _self_check() -> int:
     """自检：真实源只读采集 + 合成快照告警推导。"""
     ok = True
     snap = build_snapshot(PROJECT_ROOT)
-    for key in ("generated_at", "topics", "cron", "step_usage_24h", "backup", "kb", "worklist", "git", "alerts"):
+    for key in ("generated_at", "topics", "cron", "step_usage_24h", "backup", "kb", "worklist", "monitor_state", "git", "alerts"):
         if key not in snap:
             print(f"✗ 快照缺字段 {key}")
             ok = False
