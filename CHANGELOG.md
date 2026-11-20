@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.54 - 2026-11-21 半点轮7：ahead 波动算术澄清 + n2 发射时刻记录
+- ahead 489→492 = v8.0.51/52/53 本地提交累积（无远程变动）；n2 05:30 发射中，完成态 06:00 轮核验
+- 观察落盘；metrics 采集正常（monitor ok，无新增 incident）
+- 验证：py_compile 通过；版本守门 OK
+
 ## v8.0.53 - 2026-11-21 整点轮6：PROJECT-STRUCTURE 脚本清单同步
 - docs/PROJECT-STRUCTURE.md scripts 段补 harness_metrics.py / snapshot_bridge.py 两个新脚本（含版本与用途注记），workbench_monitor 行补 v8.0.46 退出语义注记；WORKBENCH-ARCHITECTURE.md 扫描无漂移（不枚举脚本/cron 计数）
 - monitor cron 06:00 发射核验留待下轮（当前 05:00，last_run 昨夜 00:00 ok）
