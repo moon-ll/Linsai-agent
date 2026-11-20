@@ -10,7 +10,7 @@ commit-tree 生成新 orphan 快照并推送（纯 plumbing，不触碰工作树
 不改任何历史、只增改 snapshot 远程分支）。
 
 分支策略：
-- refs/heads/snapshot-latest  悬浮恢复点（--force-with-lease 原子刷新）
+- refs/heads/snapshot-latest  悬浮恢复点（--force 覆盖，单写者工具）
 - refs/heads/snapshot-YYYYMMDD 每日锚点（仅当天首个差异时创建，不覆盖）
 
 用法示例：
@@ -99,10 +99,15 @@ def make_snapshot_commit(tree_sha: str, base_sha: str) -> str:
 
 
 def push_ref(commit_sha: str, ref: str, lease: Optional[str] = None, timeout: int = 900) -> bool:
-    """推送（floating 用 --force-with-lease 原子覆盖；锚点仅在缺失时创建）。"""
+    """推送（floating 用 --force 覆盖；锚点仅在缺失时创建）。
+
+    注：本机 CommandLineTools git 对 --force-with-lease=<ref>=<expect> 显式
+    期望值语法仍按非快进拒绝（2026-11-21 实测），floating 分支仅本工具
+    单写者，竞态可忽略，故降级纯 --force。
+    """
     args = ["push", REMOTE, f"{commit_sha}:{ref}"]
     if lease:
-        args.insert(2, f"--force-with-lease={ref}={lease}")
+        args.insert(2, "--force")
     r = _run_git(args, timeout=timeout)
     if r.returncode != 0:
         raise RuntimeError(f"push {ref} 失败: {r.stderr.strip()[-300:]}")

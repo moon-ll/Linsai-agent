@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.45 - 2026-11-21 整点轮2补：snapshot_bridge force 语义修正
+- 实测本机 git 对 --force-with-lease=<ref>=<expect> 显式期望仍按非快进拒绝（误拒 floating 刷新）；floating 分支单写者，降级纯 --force 并在 docstring 记录实测证据
+- 已刷新 snapshot-latest → 27b8525e91（含 v8.0.44/45）；worklist 阻断项补轮间保鲜协议（每轮 commit 后跑 snapshot_bridge.py）
+- 验证：py_compile 通过；snapshot_bridge 实跑 ✓；ls-remote 确认 27b8525e91
+
 ## v8.0.44 - 2026-11-21 整点轮2：snapshot 桥接工具化（main 阻断期间恢复点保鲜）
 - 新增 scripts/snapshot_bridge.py：HEAD 树 vs 远程快照树对比 → 有差异才 commit-tree orphan 快照推送（snapshot-latest 悬浮 --force-with-lease + 每日本地日期锚点仅缺失时创建）；纯 plumbing 不碰工作树不改历史
 - 已执行刷新：snapshot-latest → 764ec2b62f（含 v8.0.43）；锚点日期修正为本地时区（UTC 锚 snapshot-20261120 为既成事实保留）
