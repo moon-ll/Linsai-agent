@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.53 - 2026-11-21 整点轮6：PROJECT-STRUCTURE 脚本清单同步
+- docs/PROJECT-STRUCTURE.md scripts 段补 harness_metrics.py / snapshot_bridge.py 两个新脚本（含版本与用途注记），workbench_monitor 行补 v8.0.46 退出语义注记；WORKBENCH-ARCHITECTURE.md 扫描无漂移（不枚举脚本/cron 计数）
+- monitor cron 06:00 发射核验留待下轮（当前 05:00，last_run 昨夜 00:00 ok）
+- 验证：py_compile 通过；监控 ✓ 全部正常
+
 ## v8.0.52 - 2026-11-21 半点轮5：harness_metrics 趋势历史落盘（有界 JSONL）
 - 新增 append_history：每轮把 12 个关键指标压缩一行追加 memory/.cache/harness-metrics-history.jsonl（超 2000 行滚动保留 1000），快照供当轮细读、历史供跨轮漂移检测
 - 新增 2 用例（行完整性 + 有界滚动差一修正：第 2001 次追加被滚动吸收，期望 1099）；基线 3635→3637

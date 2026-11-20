@@ -63,7 +63,9 @@ LinSai-CoPilot/
 ├── scripts/                   # 工具脚本（Python 3，零依赖）
 │   ├── topic_pipeline/        # ★ v8 课题启动包管线（14 模块，见 docs/ARCHITECTURE.md §3）
 │   ├── topic_pipeline.py      # CLI shim（import 解析到同名包）
-│   ├── workbench_monitor.py   # 轻量健康检查（cron 对账/topics/KB）
+│   ├── workbench_monitor.py   # 轻量健康检查（cron 对账/topics/KB；v8.0.46 起告警恒 exit 0）
+│   ├── harness_metrics.py     # ★ v8.0.41 运转指标采集（六路+monitor_state，半点轮数据入口，快照+有界趋势历史）
+│   ├── snapshot_bridge.py     # ★ v8.0.44 snapshot 桥接恢复点保鲜（main 历史阻断期间，orphan 快照推送）
 │   ├── copilot_engine.py      # 1v1 会话引擎（工作台协作助手）
 │   ├── web_server.py          # Web 聚合器（Mixin 路由，含 /api/topics/*）
 │   ├── deep_read_pipeline.py · literature_service.py · literature_screener.py
