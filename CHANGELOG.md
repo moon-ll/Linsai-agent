@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.51 - 2026-11-21 整点轮5：13:00 备份专项预检通过
+- 三重确认：BACKUP_TARGETS 含 research_topics（v8.0.31 注释留痕）+ 备份自校验 assert（backup_manager.py:291-296）+ hermes wrapper `--daily` 全量默认目标非子集——13:00 首个含课题库备份将正常产出
+- 观察落盘 harness-observations.md；健康检查 ✓ 全部正常
+- 验证：py_compile 通过；版本守门 OK
+
 ## v8.0.50 - 2026-11-21 半点轮4：lc-topic-daily 供给链健康实测 + cron runs 口径澄清
 - 假警报排查：`cron runs` 对 no_agent 脚本 job 不记录执行痕迹（monitor 对照同样为空）——daily worker 实际 last_run 11-20 09:30 ok + 3 天输出，一直在正常发射
 - daily 空收件箱行为实测：wrapper 重定向 logs/lc_topic_daily.log；空队列优雅空闲（"等待周末输入链"）且智能回退做 ready 包缺口修复——设计良好
