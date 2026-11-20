@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.44 - 2026-11-21 整点轮2：snapshot 桥接工具化（main 阻断期间恢复点保鲜）
+- 新增 scripts/snapshot_bridge.py：HEAD 树 vs 远程快照树对比 → 有差异才 commit-tree orphan 快照推送（snapshot-latest 悬浮 --force-with-lease + 每日本地日期锚点仅缺失时创建）；纯 plumbing 不碰工作树不改历史
+- 已执行刷新：snapshot-latest → 764ec2b62f（含 v8.0.43）；锚点日期修正为本地时区（UTC 锚 snapshot-20261120 为既成事实保留）
+- 新增 tests/test_snapshot_bridge.py 5 用例（决策纯逻辑离线单测）；基线 3627→3632
+- 验证：py_compile 通过；--module 3632/3632 全量通过（78.9s）；main 推送仍被 4.2GB 遗留 PDF 阻断（ahead 483，裁决挂 worklist 等用户）
+
 ## v8.0.43 - 2026-11-21 整点轮1：push 阻断根因诊断 + snapshot 桥接恢复点建立
 - 根因确诊：main 未推送范围（2026-06-17 起 881 commits）含 v7.0.2 裁决前入库的 1809 个 raw/pdfs blob（4.2GB），GitHub 端 main 更新被拒/挂死；此前"exit 0"实为管道 tail 退出码（误报已纠正）
 - 分块推送（80→20 commits + keepalive + 看门狗）推进 400 commits 成功，PDF 重区间（20 commits ≈ 4.8M 行）确认无法常规磨过
