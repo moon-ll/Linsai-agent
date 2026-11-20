@@ -176,11 +176,12 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.42，2026-11-20）**：
-- `--module`：**3627/3627 全量通过**（v8.0.0 迁移后：339 个 v7 优化环断言随模块归档移出回归，
+**当前基线（v8.0.47，2026-11-21）**：
+- `--module`：**3635/3635 全量通过**（v8.0.0 迁移后：339 个 v7 优化环断言随模块归档移出回归，
   新增 test_topic_pipeline 24 + test_web_routes_topics 10 用例；周末链桥接、cron 幂等测试已适配 v8；
   2026-11-20 整点轮新增 test_workbench_monitor 7 + test_learning_source_links 7 +
-  test_topic_cross_similarity 5 用例；48h 推进期轮0新增 test_harness_metrics 10 用例）。
+  test_topic_cross_similarity 5 用例；48h 推进期新增 test_harness_metrics 13 +
+  test_snapshot_bridge 5 用例）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
   验收自检/迁移/周末桥接/每日调度，零 LLM 零 hermes）。
@@ -260,7 +261,7 @@ LinSai-CoPilot/
 调用方式：`hermes --profile <p> -z <prompt>`（oneshot agent loop）；
 `topic_pipeline.hermes_runner.run_hermes` 统一封装（环境清洗 + API 错误特征检测 + 计量入账）。
 
-### v8 cron 清单（hermes gateway，24 个活跃）
+### v8 cron 清单（hermes gateway，共 25：22 活跃 + 3 暂停）
 
 | 组 | job |
 |----|-----|

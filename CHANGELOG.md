@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.47 - 2026-11-21 整点轮3：AGENTS 文档真值对账 + 周末链预检
+- cron 头部计数修正 24→"共 25：22 活跃 + 3 暂停"（jobs.json 实测：total 25 / paused 3，此前口径把 2 个 KB 暂停算入活跃）；测试基线 3627→3635 同步（test_harness_metrics 13 + test_snapshot_bridge 5）
+- 周末链预检：10 job 全部 scheduled（n1 周六 00:30 昨夜 00:36 已 ok 发射，next=11-28 属正常轮转；input 主链 09:30 待发射）；lc-topic-daily next=周一 09:30 ✓（周末空转正常）
+- 验证：py_compile 通过；workbench_monitor ✓ 全部正常；今日专项：09:30 链补货核验、13:00 备份首含 research_topics
+
 ## v8.0.46 - 2026-11-21 半点轮1：monitor 告警退出码与 incident 语义解耦（工单结账）
 - workbench_monitor.main 退出语义恒 0（告警≠失败）：hermes cron 不再把设计内告警记为 incident（11-18/19 实证 1 条污染），incident 流只留真实崩溃；告警可见性走 stdout 日志 + workbench-monitor.json 状态文件
 - harness_metrics 新增第⑦路 monitor_state 采集 + 告警推导（high→✗，其他→⚠），可见性不降级；wrapper/manifest 无需改动（--setup-cron 幂等保持）
