@@ -1,5 +1,9 @@
 # 变更记录
 
+## v8.0.71 - 2026-11-21 整点轮17：备份新鲜度复位（数据安全三层就位）
+- backup_age 0.7h 复位；三层恢复体系：日备 zip×7（最新含课题库）+ GitHub snapshot-latest（最新树位级可恢复）+ GitHub main（基线+400 commits）
+- 观察落盘；验证：py_compile 通过、版本守门 OK
+
 ## v8.0.70 - 2026-11-21 半点轮20：周六专项② PASS——备份首含 research_topics 落地闭环
 - 新 zip 2026-11-21T05-00-25Z（6.85GB）含 research_topics/ 591 条目；抽查 topic-report.md + _topics.json（快照 16 ready）✓；轮转 7 份（11-12 已清）、磁盘净稳定 17Gi、incidents 20 不增长
 - 夜间报告盲区模式#2（新域漏备份目标）正式闭环：v8.0.31 补目标 → v8.0.51 预检 → 本轮产物级落地核验
