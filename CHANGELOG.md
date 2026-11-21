@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.94 - 2026-11-22 机动轮里程碑：v8 全链首跑通，第 17 个启动包诞生
+- general-solid-nsdr-kev-hhg-20261121 全流程：register（新颖性 0.1366）→ deep-dive B1/B2/B3（researcher/analyst/writer，21.6 分钟三步全 success）→ assemble（报告 6843 字符）→ 缺口修复（A4 位置引用映射 9 处+图例去模式化；G2 补 3 条实存页 wikilink；A1 literature-map 按节拆 8 张主题笔记零改写）→ --check 六项全过 → 自动晋级 ready
+- ready 16→17、看板共 22；周一深研产能前拉完成；B1-B3 hermes 三步均 success（step_usage 计量入账）
+- 教训：图例行 `[ref:N]` 会被引用检查器计为 dangling——writer 产出组装期需去模式化；--check 全过自动晋级 ready 属管线既定行为
+- 验证：--list 看板正确；py_compile 通过、版本守门 OK
+
 ## v8.0.93 - 2026-11-22 机动轮①：attosecond-streaking bib 17→19（--check 全过）
 - 补录 2 条带源：双边带 RABBITT 装置（2603.27477，CEP 稳定 NOPA+45as RMS+VMI 两边带 π 相位）+ 多通道阿秒动力学（2022 NatCommun，双光子干涉同时提取通道相位与幅值）
 - n3 00:30 在途（完成态下轮核验）；MOC-HHG 确认为索引页非候选
