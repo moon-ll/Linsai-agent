@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.99 - 2026-11-22 机动轮：provenance_audit 溯源审计工具化（17 包全扫干净）
+- 新增 scripts/provenance_audit.py：ready 包"全文核实"声明 × 溯源页级别机械对账 + 悬空键兜底（零 LLM 只读，审计产物 _audit/provenance-audit.json）
+- 首跑抓出 NSDR ref12 残留同型失真的复核路径；启发式两处精度修正（wiki 路径优先于 raw、排除"待核实"前缀）后 17/17 干净
+- 新增 tests/test_provenance_audit.py 3 用例；验证：py_compile 通过、版本守门 OK
+
 ## v8.0.98 - 2026-11-22 机动轮内容 QA：NSDR 包溯源诚实性修正（2 处，check 全过）
 - 对源抽检 4 数值声明：ref6/ref8/ref2 逐字吻合；抓到 2 处失真——①J3B 自设阈值 0.1 as/eV 被标 [V] 全文核实（problem.md 诚实、scheme 压缩失真）→ 改 [P]+原子基准 0.85/0.88 [ref:2][V] ②ref12 MgO 7.8eV"全文核实"实为摘要级 raw 页 → 如实降级
 - --check 全过（A4 23/23）；模式：B3 writer 溯源类型可能压缩失真，PI 级抽检为裁决前必要 QA
