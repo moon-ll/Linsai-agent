@@ -1,5 +1,9 @@
 # 变更记录
 
+## v8.0.100 - 2026-11-22 机动轮：全量回归 3640/3640 + AGENTS 基线同步
+- --module 全量 3640/3640 通过（88.2s）：v8.0.52 后累计 +5 用例（趋势历史 2 + provenance 3）首跑确认；AGENTS 基线行 v8.0.47/3635 → v8.0.100/3640
+- 验证：py_compile 通过、版本守门 OK
+
 ## v8.0.99 - 2026-11-22 机动轮：provenance_audit 溯源审计工具化（17 包全扫干净）
 - 新增 scripts/provenance_audit.py：ready 包"全文核实"声明 × 溯源页级别机械对账 + 悬空键兜底（零 LLM 只读，审计产物 _audit/provenance-audit.json）
 - 首跑抓出 NSDR ref12 残留同型失真的复核路径；启发式两处精度修正（wiki 路径优先于 raw、排除"待核实"前缀）后 17/17 干净
