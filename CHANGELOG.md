@@ -1,5 +1,11 @@
 # 变更记录
 
+## v8.0.82 - 2026-11-21 整点轮22补：snapshot 推送被拒修复（165MB tmp 扫入事故）
+- 根因：外部抓取进程的 knowledge/tmpii4emtwa.tmp（165.34MB > GitHub 100MB 硬限）用完即删，但被 v8.0.81 的 git add -A 扫入 tree → snapshot 推送 pre-receive 拒绝（GH001）
+- 修复：git rm --cached 移出 tree + .gitignore 补 *.tmp 模式（防复发）；165MB blob 留存本地对象库（不推送），main 重写时一并剔除（已补入阻断工单）
+- 教训沉淀：并行进程产物可能恰在 add -A 窗口出现——后续整点轮 commit 前对 ?? 新增文件做体积扫描（>50MB 先核实）
+- 验证：zip 内容级复核后重推 snapshot-latest；py_compile 通过、版本守门 OK
+
 ## v8.0.81 - 2026-11-21 整点轮22：稳态巡检（r3 预检）
 - 健康 ✓；r3 scheduled 19:30；观察落盘；验证：py_compile 通过、版本守门 OK
 
