@@ -11,6 +11,12 @@
 - 每日汇总 20:01:47 ok；calls 24h 121（晚间链滚动）；其余全稳；观察落盘
 - 验证：py_compile 通过、版本守门 OK
 
+## v8.0.89 - 2026-11-21 机动轮②：KB 挖掘注册首个范式内问题候选（周一深研有料）
+- general-solid-nsdr-kev-hhg-20261121 注册成功（新颖性 0.1366）：固体 NSDR/双空穴-双电子复合扩展 HHG 至 keV/水窗区 + 量子几何调制——源自 concepts/keV 能区双电子效应扩展 HHG 页自报开放问题（原子体系已解析证明 4.7-5.5U_p/1.2keV，固体对应物"尚待建立"），16 包无一覆盖
+- 收件箱 0→1：周一 09:30 lc-topic-daily 深研 worker 首次有燃料（B1-B4 链可跑通）；related 挂 houston-kronig-penney + tdse-tddft
+- 命名坑：--register 自动加 general- 前缀 → 双前缀已改名修复（保序改 _topics.json key）
+- 验证：--list 看板正确；py_compile 通过、版本守门 OK
+
 ## v8.0.88 - 2026-11-21 用户反馈落地：机动队员使命 + 首件课题实证（keldysh-schottky 补强）
 - 用户反馈：轮次应作机动队员直接推进课题/项目，不得退化为看门狗——接纳并落实：机动任务菜单注册进 worklist（ready 包补强/KB 挖掘候选 --register/可执行性打磨/文献桥接/关联加深）
 - 首件实证：keldysh-schottky-20261115（16 包中 bib 最薄 5 条）→ KB 检索 4 页逐页核实 → 补录 3 条带溯源条目（NEGF 发射理论 2610.13251 / 针尖阵列 channel closing 2609.28056 / k-PEEM 动量显微 2609.13354）+ 报告文献补强段（外推边界警示）
