@@ -1,5 +1,9 @@
 # 变更记录
 
+## v8.0.64 - 2026-11-21 半点轮16：七路全稳（calls 81 滚动）
+- calls 24h 63→81（周末链段）；蒸馏 46、monitor ok、无新告警；观察落盘
+- 验证：py_compile 通过、版本守门 OK
+
 ## v8.0.63 - 2026-11-21 整点轮12：周六专项① input 主发射核验 PASS
 - lc-weekend-input 09:36:19 ok 完成、正确转入 11-28 下周轮转；weekend_input stage done（attempts 5 无错误）；收件箱"有理由的空"与晨间 defer 判读一致——周末链 ×10 的周六段全部核验通过（n1 00:36/n2 05:35/判定 08:29/input 09:36）
 - 剩余专项：r2 15:30、13:00 备份首含 research_topics
