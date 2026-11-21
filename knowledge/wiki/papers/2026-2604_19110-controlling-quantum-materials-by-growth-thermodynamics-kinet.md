@@ -2,13 +2,13 @@
 title: "Controlling Quantum Materials by Growth: Thermodynamics, Kinetics, and Defect Engineering in Transition Metal Dichalcogenides"
 type: "papers"
 created: "2026-11-21T10:52:15Z"
-updated: "2026-11-21T10:52:15Z"
+updated: "2026-11-21T11:18:41Z"
 tags: ["TMD", "晶体生长", "缺陷工程", "CDW", "量子材料"]
-related: ["1T-TiSe2", "CDW调控", "强场超快动力学", "样品质量边界条件"]
+related: ["1T-TiSe2", "CDW调控", "光致相变", "强场超快", "强场超快动力学", "样品质量边界条件", "泵浦探测"]
 source_raw: "2026-2604.19110-controlling-quantum-materials-by-growth-thermodynamics-kinet.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,6 +45,9 @@ review_status: "pending"
 
 - [[1T-TiSe2]]
 - [[CDW调控]]
+- [[光致相变]]
+- [[强场超快]]
 - [[强场超快动力学]]
 - [[样品质量边界条件]]
+- [[泵浦探测]]
 <!-- /linsai-wikilinks -->

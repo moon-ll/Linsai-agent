@@ -2,9 +2,9 @@
 title: "dmft"
 type: "methods"
 created: "2026-09-25T19:44:29Z"
-updated: "2026-11-21T07:35:37Z"
+updated: "2026-11-21T11:18:41Z"
 tags: ["方法学", "#type/method"]
-related: ["2410.01424", "Mott转变", "强关联体系", "非线性光学"]
+related: ["2410.01424", "Mott转变", "强关联体系", "精确对角化", "非线性光学"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.8
@@ -63,5 +63,6 @@ DMFT 将晶格强关联电子模型以局域自能自洽映射为 Anderson 杂�
 - [[2410.01424]]
 - [[Mott转变]]
 - [[强关联体系]]
+- [[精确对角化]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

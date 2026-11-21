@@ -2,13 +2,13 @@
 title: "Ultrafast Decoherence of Charge Density Waves in K0.3MoO3 — 论文精读笔记"
 type: "papers"
 created: "2026-11-21T10:50:24Z"
-updated: "2026-11-21T10:50:24Z"
+updated: "2026-11-21T11:18:41Z"
 tags: ["电荷密度波", "超快退相干", "时间分辨X射线衍射", "K0.3MoO3", "相变动力学"]
-related: ["1T-TiSe2 CDW", "CDW瞬态调控", "强场超快光学", "非平衡态物态"]
+related: ["1T-TiSe2 CDW", "CDW瞬态调控", "强场超快", "强场超快光学", "电荷密度波", "非平衡态物态"]
 source_raw: "2026-2601.21030-ultrafast-decoherence-of-charge-density-waves-in-k03moo3.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,6 +45,8 @@ review_status: "pending"
 
 - [[1T-TiSe2 CDW]]
 - [[CDW瞬态调控]]
+- [[强场超快]]
 - [[强场超快光学]]
+- [[电荷密度波]]
 - [[非平衡态物态]]
 <!-- /linsai-wikilinks -->

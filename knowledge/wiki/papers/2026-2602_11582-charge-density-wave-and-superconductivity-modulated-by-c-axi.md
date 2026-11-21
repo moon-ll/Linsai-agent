@@ -2,13 +2,13 @@
 title: "TaSe2多型体中c轴堆叠对CDW与超导的调制"
 type: "papers"
 created: "2026-11-21T10:59:04Z"
-updated: "2026-11-21T10:59:04Z"
+updated: "2026-11-21T11:18:41Z"
 tags: ["TaSe2", "CDW", "超导", "多型体", "中子衍射", "deepxiv-论文库"]
-related: ["1T-TaSe2", "NSFC-强场超快", "大卫之星", "电荷密度波"]
+related: ["1T-TaSe2", "NSFC-强场超快", "大卫之星", "层间耦合", "强场超快", "电荷密度波"]
 source_raw: "2026-2602.11582-charge-density-wave-and-superconductivity-modulated-by-c-axi.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,5 +45,7 @@ review_status: "pending"
 - [[1T-TaSe2]]
 - [[NSFC-强场超快]]
 - [[大卫之星]]
+- [[层间耦合]]
+- [[强场超快]]
 - [[电荷密度波]]
 <!-- /linsai-wikilinks -->

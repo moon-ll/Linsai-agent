@@ -2,13 +2,13 @@
 title: "Geometric Ginzburg-Landau theory of charge ordering and commensurability - 论文精读笔记"
 type: "papers"
 created: "2026-11-21T10:54:15Z"
-updated: "2026-11-21T10:54:15Z"
+updated: "2026-11-21T11:18:41Z"
 tags: ["CDW", "量子几何", "Ginzburg-Landau理论", "公度性", "deepxiv-论文库"]
-related: ["1T-TiSe2 CDW", "强场超快动力学", "电荷密度波", "量子度规"]
+related: ["1T-TiSe2 CDW", "quantum metric", "强场超快", "强场超快光学", "强场超快动力学", "泵浦探测", "电荷密度波", "量子几何", "量子度规"]
 source_raw: "2026-2609.10678-geometric-ginzburg-landau-theory-of-charge-ordering-and-comm.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -43,7 +43,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[1T-TiSe2 CDW]]
+- [[quantum metric]]
+- [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快动力学]]
+- [[泵浦探测]]
 - [[电荷密度波]]
+- [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

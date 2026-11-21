@@ -2,13 +2,13 @@
 title: "Nonvolatile optical switching of surface metallicity in 1T-TaSe2"
 type: "papers"
 created: "2026-11-21T10:57:31Z"
-updated: "2026-11-21T10:57:31Z"
+updated: "2026-11-21T11:18:41Z"
 tags: ["1T-TaSe2", "CDW", "非易失光切换", "表面金属化", "强场超快"]
-related: ["CDW量子材料", "光致相变", "表面-体电子对比"]
+related: ["CDW量子材料", "arpes", "光致相变", "强场超快", "电荷密度波", "表面-体电子对比"]
 source_raw: "2025-2512.21628-nonvolatile-optical-switching-of-surface-metallicity-in-1t-t.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -43,6 +43,9 @@ review_status: "pending"
 ## 关联概念
 
 - [[CDW量子材料]]
+- [[arpes]]
 - [[光致相变]]
+- [[强场超快]]
+- [[电荷密度波]]
 - [[表面-体电子对比]]
 <!-- /linsai-wikilinks -->
