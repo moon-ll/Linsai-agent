@@ -289,6 +289,16 @@ def collect_monitor_state(root: Path) -> Dict[str, Any]:
     }
 
 
+def collect_disk(root: Path) -> Dict[str, Any]:
+    """磁盘余量（GB）——2026-11-22 失控 ugrep 234GB 写爆临时区的盲区补丁。"""
+    import shutil as _shutil
+    try:
+        usage = _shutil.disk_usage(str(root))
+        return {"free_gb": round(usage.free / (1024**3), 1), "total_gb": round(usage.total / (1024**3), 1)}
+    except Exception as e:  # noqa: BLE001
+        return {"error": str(e)}
+
+
 def collect_git(root: Path) -> Dict[str, Any]:
     """git 远程同步状态（ahead/behind），fail-open。"""
     out: Dict[str, Any] = {}
@@ -339,6 +349,12 @@ def derive_alerts(snap: Dict[str, Any]) -> List[str]:
     rate = su.get("success_rate")
     if isinstance(rate, float) and su.get("calls", 0) >= 5 and rate < SUCCESS_RATE_FLOOR:
         alerts.append(f"⚠ step_usage 24h 成功率 {rate:.0%} < {SUCCESS_RATE_FLOOR:.0%}")
+    dk = snap.get("disk", {})
+    free = dk.get("free_gb")
+    if isinstance(free, (int, float)) and free < 10:
+        alerts.append(f"✗ 磁盘余量 {free}GB < 10GB（备份/抓取面临 ENOSPC，需清理）")
+    elif isinstance(free, (int, float)) and free < 20:
+        alerts.append(f"⚠ 磁盘余量 {free}GB < 20GB（关注）")
     ms = snap.get("monitor_state", {})
     if ms.get("ok") is False:
         hi = ms.get("high_count") or 0
@@ -360,6 +376,12 @@ def append_history(snap: Dict[str, Any], path: Path = HISTORY_PATH) -> Dict[str,
     cr = snap.get("cron", {})
     su = snap.get("step_usage_24h", {})
     b = snap.get("backup", {})
+    dk = snap.get("disk", {})
+    free = dk.get("free_gb")
+    if isinstance(free, (int, float)) and free < 10:
+        alerts.append(f"✗ 磁盘余量 {free}GB < 10GB（备份/抓取面临 ENOSPC，需清理）")
+    elif isinstance(free, (int, float)) and free < 20:
+        alerts.append(f"⚠ 磁盘余量 {free}GB < 20GB（关注）")
     ms = snap.get("monitor_state", {})
     row = {
         "ts": snap.get("generated_at"),
@@ -373,6 +395,7 @@ def append_history(snap: Dict[str, Any], path: Path = HISTORY_PATH) -> Dict[str,
         "backup_age_h": b.get("age_hours"),
         "monitor_ok": ms.get("ok"),
         "ahead": snap.get("git", {}).get("ahead"),
+        "disk_free_gb": snap.get("disk", {}).get("free_gb"),
         "alerts_n": len(snap.get("alerts", [])),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -395,6 +418,7 @@ def build_snapshot(root: Path = PROJECT_ROOT) -> Dict[str, Any]:
         ("kb", lambda: collect_kb(root)),
         ("worklist", lambda: collect_worklist(root)),
         ("monitor_state", lambda: collect_monitor_state(root)),
+        ("disk", lambda: collect_disk(root)),
         ("git", lambda: collect_git(root)),
     )
     for name, fn in steps:
@@ -435,7 +459,14 @@ def _summary(snap: Dict[str, Any]) -> str:
     kb = snap.get("kb", {})
     lines.append(f"⑤ KB: 蒸馏积压={kb.get('distill_remaining')} 方法卡遗留={kb.get('methods_backfill_pending')}")
     g = snap.get("git", {})
-    lines.append(f"⑥ git: ahead={g.get('ahead')} behind={g.get('behind')}")
+    dk = snap.get("disk", {})
+    lines.append(f"⑥ git: ahead={g.get('ahead')} behind={g.get('behind')} · 磁盘余量 {dk.get('free_gb')}GB")
+    dk = snap.get("disk", {})
+    free = dk.get("free_gb")
+    if isinstance(free, (int, float)) and free < 10:
+        alerts.append(f"✗ 磁盘余量 {free}GB < 10GB（备份/抓取面临 ENOSPC，需清理）")
+    elif isinstance(free, (int, float)) and free < 20:
+        alerts.append(f"⚠ 磁盘余量 {free}GB < 20GB（关注）")
     ms = snap.get("monitor_state", {})
     if ms.get("ok") is not None:
         lines.append(f"⑦ monitor: ok={ms.get('ok')} issues={ms.get('issues_count')} high={ms.get('high_count')}")
@@ -450,7 +481,7 @@ def _self_check() -> int:
     """自检：真实源只读采集 + 合成快照告警推导。"""
     ok = True
     snap = build_snapshot(PROJECT_ROOT)
-    for key in ("generated_at", "topics", "cron", "step_usage_24h", "backup", "kb", "worklist", "monitor_state", "git", "alerts"):
+    for key in ("generated_at", "topics", "cron", "step_usage_24h", "backup", "kb", "worklist", "monitor_state", "disk", "git", "alerts"):
         if key not in snap:
             print(f"✗ 快照缺字段 {key}")
             ok = False
