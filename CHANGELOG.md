@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.93 - 2026-11-22 机动轮①：attosecond-streaking bib 17→19（--check 全过）
+- 补录 2 条带源：双边带 RABBITT 装置（2603.27477，CEP 稳定 NOPA+45as RMS+VMI 两边带 π 相位）+ 多通道阿秒动力学（2022 NatCommun，双光子干涉同时提取通道相位与幅值）
+- n3 00:30 在途（完成态下轮核验）；MOC-HHG 确认为索引页非候选
+- 验证：py_compile 通过、版本守门 OK
+
 ## v8.0.92 - 2026-11-22 机动轮①：tdse-tddft ML 方法层补强（bib 10→13，--check 全过）
 - 发现并修复证据层错位：包主张"ML 代理加速/可解释反演"但原 bib 10 条全为 HHG 物理、零 ML 方法文献——补录 3 条带源（energy-embedded PINN / PINN 本征问题+谱反演同构 / 少数据逆设计 QGAN），全部指向 KB 蒸馏页
 - 昨晚超时快照推送确认落地（远程 d24dc6eae）；--check 六项全过（A4 13/13）
