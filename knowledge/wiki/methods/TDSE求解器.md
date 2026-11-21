@@ -2,22 +2,22 @@
 title: "TDSE求解器"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-11-20T16:36:05Z"
+updated: "2026-11-21T01:36:11Z"
 tags: ["计算方法", "TDSE", "数值模拟", "type/method", "topic/HHG", "status/mature", "status/growing"]
 related: ["1401.2878", "1609.09852", "1807.01616", "2012.10328", "2020-2012_10328-deep-learning-and-high-harmonic-generation", "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2025-2512_15370-orientation-dependent-high-harmonic-generation-in-zno", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2610.35991-theoretical-study-of-high-order-harmonic-generation-in-solid", "2304.11661", "2311.13309", "2312.14174", "2405.01351", "2407.09662", "2409.03622", "2502.08811", "2506.07445", "2506.10379", "2509.06647", "2511.12372", "2512.15370", "2512.24496", "2604.06703", "2606.22714", "2609.20559", "5-11", "Berry曲率", "CEP稳定", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "Floquet工程", "Floquet边带", "Hamiltonian learning via inverse physics-informed neural networks", "Han & Wörner (2024)", "Lewenstein模型", "RABBIT", "RABBITT", "TDDFT", "TDSE", "Ueda", "arpes", "circular-dichroism", "rainbow-RABBITT", "strong-field-ionization", "三步模型", "亮压缩真空", "压缩真空态", "固体HHG", "固态高次谐波", "圆二色性", "带内/带间电流分解", "强场电离", "强场驱动", "掺杂体系中固态高次谐波生成对激光场强的依赖", "物理信息神经网络（PINN）", "电荷密度波", "相位匹配", "高次谐波产生", "高次谐波光谱学", "高次谐波谱学：一维准晶中的迁移率边"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["TDSE-solver", "time-dependent-schrodinger", "含时薛定谔求解"]
-updated_at: "2026-11-20T16:36:05Z"
-settled_count: 40
+updated_at: "2026-11-21T01:36:11Z"
+settled_count: 41
 ---
 
 <!-- methods-settle:v1 -->
 
 ## 原理
 
-TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既作为深度学习正/逆网络的物理引擎批量生成带物理标签训练集、机器学习仿真器的真值与训练数据来源、贝叶斯参数估计的似然内核，又作为量子计量学基准验证SFA框架Fisher信息结论；在量子光HHG方向经TDSE/SFA校验确立偶次谐波幅值对2ω场强的线性标度并支撑量子化BSV驱动下纠缠谐波态的解析刻画，量子化驱动场模型表明谐波偶极辐射继承驱动场压缩与关联结构、是Wigner负性根源；含库仑模拟中作为合成条纹谱真值基准，可升级至双电子全关联TDSE或RMT多体TDSE（F⁻九电子）；阿秒条纹方向以从头TDSE分离激光场致时间平移并与BSR EWS延迟组合验证亚阿秒可加分解；求解域推广至固态（多能带/紧束缚/实空间/拓扑模型/取向分辨ZnO/非公度势mobility edge）并作为半经典方法（含Herman-Kluk传播子）精度标定的精确解基准；还可扩展至随机量子光场统计——在采样场轨迹系综下演化波函数统计里德堡激发概率，以及作为HARP类模拟工具的微观含相位谐波源项输入传播计算；软件实现上现有TDSE-Z开源框架以弱形式Galerkin离散化的BenDaniel-Duke厄米动能算符（-1/2 ∇·(m⁻¹(r)∇)）配几何自适应B样条网格，统一求解原子/分子/半导体有效质量（位置依赖质量）体系的一至三维强场动力学，在材料界面严格保持(1/m*)∇ψ概率流、消除伪界面反射，静态本征求解器经Quesne PDM解析基准与GaAs/Al0.3Ga0.7As双量子阱验证（隧穿劈裂指数衰减符合WKB至亚百分位），时间传播引擎经氢Rydberg系列、HHG截止律与谐振子解析解检验并确认维度对完全捕获强光-物质相互作用的重要性，基于PETSc/SLEPc/PetIGA生态、数百CPU核强扩展性稳健，静态本征求解器支持可选GPU卸载而时间传播引擎目前CPU优化。
+TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既作为深度学习正/逆网络的物理引擎、机器学习仿真器真值与贝叶斯参数估计似然内核，又作为量子计量学基准验证SFA框架Fisher信息结论；在量子光HHG方向经TDSE/SFA校验确立偶次谐波幅值对2ω场强的线性标度并支撑量子化BSV驱动下纠缠谐波态刻画；含库仑模拟中作为合成条纹谱真值基准，可升级至双电子全关联TDSE或RMT多体TDSE（F⁻九电子）；阿秒条纹方向以从头TDSE验证亚阿秒可加分解；求解域推广至固态（多能带/紧束缚/实空间/拓扑模型/取向分辨ZnO/非公度势mobility edge）并作为半经典方法精度标定基准；在无序固态体系中（如Ga离子注入a-Si的隧穿电离增强），TDSE/TDDFT类含无序量子动力学模拟用于区分无序对能带结构与相干性/退相干通道的各自贡献——HHG谱的roll-off印记退相干增强，为电离-退相干权衡提供微观解释；软件实现上TDSE-Z开源框架以弱形式Galerkin离散化BenDaniel-Duke厄米动能算符配几何自适应B样条网格统一求解原子/分子/半导体有效质量体系一至三维强场动力学，基于PETSc/SLEPc/PetIGA生态、数百CPU核强扩展稳健，静态本征求解器支持GPU卸载而时间传播引擎目前CPU优化。
 
 ## 参数表
 
@@ -32,10 +32,13 @@ TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一�
 | Ne 2s-2p相对条纹时延（Schultze实验值） | 21 ± 5 as（理论约为其一半） | paper:2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n |
 | RABBITT边带振荡频率 | 2ω（S2q(τ)=A+Bcos[2ωτ+C]） | paper:2025-2506.07445-circular-rabbitt-goes-under-threshold |
 | uRABBITT阈下条件 | (2q−1)ω < |Ei| < (2q+1)ω | paper:2025-2506.07445-circular-rabbitt-goes-under-threshold |
+| a-Si隧穿电离增强实验驱动波长 | 3.6 μm，约50 fs脉宽 | paper:2026-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization- |
+| Ga离子注入剂量范围 | 2×10¹² – 4×10¹⁶ ions·cm⁻² | paper:2026-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization- |
+| Si在3.6 μm处折射率 | n = 3.4 | paper:2026-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization- |
 
 ## 适用边界
 
-TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶斯似然内核时可靠域由参数空间覆盖与采样成本决定，多电子关联需双电子TDSE或RMT多体TDSE（成本随电子数急剧攀升），Ne条纹2s-2p时延理论值偏小约2倍且可加分解以XUV一阶微扰为前提，量子光HHG高斯纠缠结论限于低耗尽与微扰线性区（r增大失效），固态各实现限于各自模型设定、不含电子-电子关联与宏观传播，半经典标定结论仅对所校验体系与参数区间成立；新引入的TDSE-Z类有效质量框架同样以单活性电子（含BDD有效质量哈密顿）为前提、不含真实多体关联，其时间传播引擎目前仅CPU优化（GPU仅限静态本征求解器），且维度对HHG谱的完全捕获至关重要、低维结果不可直接外推至真实三维体系；随机量子光场采样方案的统计精度受轨迹样本数限制。
+TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶斯似然内核时可靠域由参数空间覆盖与采样成本决定，多电子关联需双电子TDSE或RMT多体TDSE（成本随电子数急剧攀升；复杂固态无序体系常需TDDFT类近似），Ne条纹2s-2p时延理论值偏小约2倍且可加分解以XUV一阶微扰为前提，量子光HHG高斯纠缠结论限于低耗尽与微扰线性区（r增大失效），固态各实现限于各自模型设定、不含电子-电子关联与宏观传播，含无序模拟需能区分能带结构变化与退相干通道对HHG谱的混合贡献、且动态无序（声子、零点运动）与液相体系尚待扩展；TDSE-Z类有效质量框架以单活性电子为前提、时间传播引擎目前仅CPU优化，且维度对HHG谱完全捕获至关重要、低维结果不可直接外推至真实三维体系；随机量子光场采样方案的统计精度受轨迹样本数限制。
 
 ## 代表作
 
@@ -50,7 +53,6 @@ TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶�
 
 ## 证据日志
 
-- 2026-10-24｜r91｜仅简报｜[paper:2020-2005.12654-angle-resolved-time-delays-for-shake-up-ionization-of-helium] 双电子含时薛定谔方程（TDSE）从头算求解：为氦 shake-up 各通道提供含相位的角分辨双光子矩阵元，是全部延迟分析的基准数据。
 - 2026-10-24｜r91｜仅简报｜[paper:2020-2003.12409-electron-correlation-and-short-range-dynamics-in-attosecond] 含时 R-matrix（RMT）多体 TDSE：对 F⁻ 九电子体系做内外区耦合的全关联含时薛定谔方程求解，量化多体关联对 attoclock 偏移角的贡献。
 - 2026-10-24｜r92｜仅简报｜[paper:2024-2401.04299-time-dependent-theory-of-reconstruction-of-attosecond-harmon] TDSE含时薛定谔方程数值模拟：作为基准验证半经典理论对边带产额与相位的预言，确认其在中强探针场下仍适用。
 - 2026-10-24｜r92｜回原文｜[paper:2016-1609.09852-multi-level-perspective-on-high-order-harmonic-generation-in] 多能级 TDSE（晶体动量表象）：用 Γ 点附近几条能带截断的时域薛定谔方程复现了固态 HHG 的多平台谱，验证了少带模型的充分性。
@@ -80,6 +82,7 @@ TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶�
 - 2026-11-20｜r1｜回原文｜[paper:2026-2608.18472-unified-strong-field-dynamics-simulations-from-ato] 含时薛定谔方程（TDSE）数值传播：作为框架核心引擎，统一求解原子/分子/半导体有效质量体系的强场动力学。
 - 2026-11-20｜r1｜仅简报｜[paper:2026-2609.25753-photon-statistics-control-of-strong-field-rydberg-] 含时薛定谔方程（TDSE）求解：用于在采样场轨迹下演化原子波函数并统计里德堡态激发概率。
 - 2026-11-20｜r1｜仅简报｜[paper:2026-2610.35440-harp-a-simulation-tool-for-high-order-harmonic-gen] 单原子响应（SFA/TDSE偶极）：提供含相位与频率依赖的微观谐波源项，作为传播计算的输入。
+- 2026-11-21｜r1｜回原文｜[paper:2026-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization-] 含无序的强场量子动力学模拟（如 TDDFT 或 TDSE 模型）：区分无序对能带结构与相干性/退相干通道的各自贡献
 
 <!-- /methods-settle:v1 -->
 

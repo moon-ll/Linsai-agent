@@ -1,5 +1,10 @@
 # 变更记录
 
+## v8.0.63 - 2026-11-21 整点轮12：周六专项① input 主发射核验 PASS
+- lc-weekend-input 09:36:19 ok 完成、正确转入 11-28 下周轮转；weekend_input stage done（attempts 5 无错误）；收件箱"有理由的空"与晨间 defer 判读一致——周末链 ×10 的周六段全部核验通过（n1 00:36/n2 05:35/判定 08:29/input 09:36）
+- 剩余专项：r2 15:30、13:00 备份首含 research_topics
+- 验证：py_compile 通过、监控 ✓、版本守门 OK
+
 ## v8.0.62 - 2026-11-21 半点轮14：input 主发射在途记录
 - lc-weekend-input 于 09:30 整发射中（完成态 10:00 轮核验）；metrics 采集正常
 - 验证：py_compile 通过、版本守门 OK
