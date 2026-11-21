@@ -2,13 +2,13 @@
 title: "Interplay of Excitonic Charge Density Wave and Superconductivity in Transition Metal Dichalcogenides 精读笔记"
 type: "papers"
 created: "2026-11-21T04:56:05Z"
-updated: "2026-11-21T04:56:05Z"
+updated: "2026-11-21T05:25:12Z"
 tags: ["1T-TiSe2", "激子绝缘体", "电荷密度波", "超导竞争", "过渡金属硫族化合物"]
-related: ["CDW超快失稳", "强场THz驱动", "插层调控", "激子序参量"]
+related: ["CDW超快失稳", "强场THz驱动", "强场超快", "插层调控", "激子序参量", "电荷密度波", "相干声子"]
 source_raw: "2026-2608.29822-interplay-of-excitonic-charge-density-wave-and-superconducti.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,6 +45,9 @@ review_status: "pending"
 
 - [[CDW超快失稳]]
 - [[强场THz驱动]]
+- [[强场超快]]
 - [[插层调控]]
 - [[激子序参量]]
+- [[电荷密度波]]
+- [[相干声子]]
 <!-- /linsai-wikilinks -->

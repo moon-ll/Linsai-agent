@@ -2,13 +2,13 @@
 title: "Excitons and Optical Response in Excitonic Insulator Candidate TiSe2"
 type: "papers"
 created: "2026-11-21T04:54:25Z"
-updated: "2026-11-21T04:54:25Z"
+updated: "2026-11-21T05:25:12Z"
 tags: ["excitonic-insulator", "TiSe2", "激子", "光学响应", "第一性原理"]
-related: ["CDW超快动力学", "强场超快光学", "激子绝缘体机制之争"]
+related: ["CDW超快动力学", "强场超快", "强场超快光学", "激子绝缘体机制之争"]
 source_raw: "2025-2510.00556-excitons-and-optical-response-in-excitonic-insulator-candida.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -41,6 +41,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[CDW超快动力学]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[激子绝缘体机制之争]]
 <!-- /linsai-wikilinks -->

@@ -2,13 +2,13 @@
 title: "激子序在量子材料中的指纹、平台与机遇 — 论文精读笔记"
 type: "papers"
 created: "2026-11-21T04:52:21Z"
-updated: "2026-11-21T04:52:21Z"
+updated: "2026-11-21T05:25:12Z"
 tags: ["激子绝缘体", "量子材料", "综述", "超快探测", "1T-TiSe2"]
-related: ["TiSe2", "激子绝缘体序", "电荷密度波", "超快光谱"]
+related: ["TiSe2", "强场超快", "激子绝缘体序", "电荷密度波", "相干声子", "超快光谱"]
 source_raw: "2026-2603.24211-excitonic-order-in-quantum-materials-fingerprints-platforms.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -43,7 +43,9 @@ review_status: "pending"
 ## 关联概念
 
 - [[TiSe2]]
+- [[强场超快]]
 - [[激子绝缘体序]]
 - [[电荷密度波]]
+- [[相干声子]]
 - [[超快光谱]]
 <!-- /linsai-wikilinks -->

@@ -2,13 +2,13 @@
 title: "A Perspective on Topological Charge Density Wave Materials"
 type: "papers"
 created: "2026-11-21T04:50:32Z"
-updated: "2026-11-21T04:50:32Z"
+updated: "2026-11-21T05:25:12Z"
 tags: ["拓扑材料", "电荷密度波", "综述", "超快动力学"]
-related: ["CDW超快调控", "强场THz驱动", "拓扑边界态"]
+related: ["CDW超快调控", "强场THz驱动", "强场超快", "强场驱动", "拓扑边界态", "相干声子"]
 source_raw: "2026-2611.13360-a-perspective-on-topological-charge-density-wave-materials.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -50,5 +50,8 @@ review_status: "pending"
 
 - [[CDW超快调控]]
 - [[强场THz驱动]]
+- [[强场超快]]
+- [[强场驱动]]
 - [[拓扑边界态]]
+- [[相干声子]]
 <!-- /linsai-wikilinks -->

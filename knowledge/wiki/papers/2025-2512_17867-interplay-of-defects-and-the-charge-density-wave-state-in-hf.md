@@ -2,13 +2,13 @@
 title: "Hf掺杂ZrTe3中缺陷与电荷密度波态的互演：论文精读笔记"
 type: "papers"
 created: "2026-11-21T04:59:26Z"
-updated: "2026-11-21T04:59:26Z"
+updated: "2026-11-21T05:25:12Z"
 tags: ["charge-density-wave", "ZrTe3", "缺陷工程", "STM", "DFT", "过渡金属三碲化物"]
-related: ["1T-TiSe2 CDW", "CDW非线性动力学", "缺陷调控超快相变", "超快电子衍射"]
+related: ["1T-TiSe2 CDW", "CDW非线性动力学", "强场超快", "强场驱动", "缺陷调控超快相变", "超快电子衍射"]
 source_raw: "2025-2512.17867-interplay-of-defects-and-the-charge-density-wave-state-in-hf.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -47,6 +47,8 @@ review_status: "pending"
 
 - [[1T-TiSe2 CDW]]
 - [[CDW非线性动力学]]
+- [[强场超快]]
+- [[强场驱动]]
 - [[缺陷调控超快相变]]
 - [[超快电子衍射]]
 <!-- /linsai-wikilinks -->

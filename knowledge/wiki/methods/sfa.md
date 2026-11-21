@@ -2,9 +2,9 @@
 title: "强场近似（SFA）电离动量谱计算"
 type: "methods"
 created: "2026-11-20T21:34:27Z"
-updated: "2026-11-20T21:34:27Z"
+updated: "2026-11-21T05:25:12Z"
 tags: ["方法学", "#type/method"]
-related: []
+related: ["强场电离"]
 source_raw: ""
 growth_stage: "seedling"
 confidence: 0.5
@@ -37,5 +37,5 @@ settled_count: 1
 <!-- linsai-wikilinks -->
 ## 关联概念
 
-_暂无关联概念_
+- [[强场电离]]
 <!-- /linsai-wikilinks -->

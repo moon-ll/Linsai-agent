@@ -2,13 +2,13 @@
 title: "Topical review: the nature of the ground state and possibility of a quantum spin liquid in 1T metal dichalcogenides"
 type: "papers"
 created: "2026-11-21T04:57:45Z"
-updated: "2026-11-21T04:57:45Z"
+updated: "2026-11-21T05:25:11Z"
 tags: ["1T-TaX2", "量子自旋液体", "Mott绝缘体", "CDW", "层状材料"]
-related: ["1T-TaS2 CDW 超快调控", "Mott 物理", "hidden state"]
+related: ["1T-TaS2 CDW 超快调控", "Mott 物理", "hidden state", "层间耦合", "强场超快"]
 source_raw: "2025-2509.17419-topical-review-the-nature-of-the-ground-state-and-possibilit.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,4 +45,6 @@ review_status: "pending"
 - [[1T-TaS2 CDW 超快调控]]
 - [[Mott 物理]]
 - [[hidden state]]
+- [[层间耦合]]
+- [[强场超快]]
 <!-- /linsai-wikilinks -->
