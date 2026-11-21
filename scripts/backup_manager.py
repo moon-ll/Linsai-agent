@@ -217,7 +217,8 @@ def auto_backup() -> Optional[Path]:
         return None
 
 
-# 每日备份保留份数（v6.9.54）：单份全量约 0.8GB，7 份 ≈ 5.6GB 上限
+# 每日备份保留份数（v6.9.54；v8.0.65 校准）：单份全量实测约 6.8GB（含 knowledge/raw 页面），
+# 7 份 ≈ 47GB 上限——磁盘余量 <8GB 时应先清盘再依赖轮转（create→prune 瞬时需 ~7GB）
 DAILY_BACKUP_KEEP = 7
 
 
