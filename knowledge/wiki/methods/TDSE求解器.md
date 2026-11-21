@@ -2,22 +2,22 @@
 title: "TDSE求解器"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-11-21T07:36:34Z"
+updated: "2026-11-21T11:35:57Z"
 tags: ["计算方法", "TDSE", "数值模拟", "type/method", "topic/HHG", "status/mature", "status/growing"]
 related: ["1401.2878", "1609.09852", "1807.01616", "2012.10328", "2020-2012_10328-deep-learning-and-high-harmonic-generation", "2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2025-2506_07445-circular-rabbitt-goes-under-threshold", "2025-2512_15370-orientation-dependent-high-harmonic-generation-in-zno", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2026-2610.35991-theoretical-study-of-high-order-harmonic-generation-in-solid", "2304.11661", "2311.13309", "2312.14174", "2405.01351", "2407.09662", "2409.03622", "2502.08811", "2506.07445", "2506.10379", "2509.06647", "2511.12372", "2512.15370", "2512.24496", "2604.06703", "2606.22714", "2609.20559", "5-11", "Berry曲率", "CEP稳定", "Continuum-continuum 跃迁振幅的解析表达（含角动量依赖）—— Ji", "Floquet工程", "Floquet边带", "Hamiltonian learning via inverse physics-informed neural networks", "Han & Wörner (2024)", "Lewenstein模型", "RABBIT", "RABBITT", "TDDFT", "TDSE", "Ueda", "arpes", "circular-dichroism", "rainbow-RABBITT", "strong-field-ionization", "三步模型", "亮压缩真空", "压缩真空态", "固体HHG", "固态高次谐波", "圆二色性", "带内/带间电流分解", "强场电离", "强场驱动", "掺杂体系中固态高次谐波生成对激光场强的依赖", "物理信息神经网络（PINN）", "电荷密度波", "相位匹配", "高次谐波产生", "高次谐波光谱学", "高次谐波谱学：一维准晶中的迁移率边"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["TDSE-solver", "time-dependent-schrodinger", "含时薛定谔求解"]
-updated_at: "2026-11-21T07:36:34Z"
-settled_count: 42
+updated_at: "2026-11-21T11:35:57Z"
+settled_count: 43
 ---
 
 <!-- methods-settle:v1 -->
 
 ## 原理
 
-TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既作为深度学习正/逆网络的物理引擎、机器学习仿真器真值与贝叶斯参数估计似然内核，又作为量子计量学基准验证SFA框架Fisher信息结论；在量子光HHG方向经TDSE/SFA校验确立偶次谐波幅值对2ω场强的线性标度并支撑量子化BSV驱动下纠缠谐波态刻画；含库仑模拟中作为合成条纹谱真值基准，可升级至双电子全关联TDSE或RMT多体TDSE（F⁻九电子）；阿秒条纹方向以从头TDSE验证亚阿秒可加分解，且全维TDSE含各向异性分波与残余势可复现两光子电离实验偏差、确认非偶极/非各向同性破缺来源，开源实现Qprop-nd以Coulomb-propagator/FGH算法在单活跃电子框架下纳入非偶极项；求解域推广至固态（多能带/紧束缚/实空间/拓扑模型/取向分辨ZnO/非公度势mobility edge/MgO Cooper极小）并作为半经典方法精度标定基准；在无序固态体系中TDSE/TDDFT类含无序量子动力学模拟用于区分能带结构与退相干通道贡献；软件实现上TDSE-Z以弱形式Galerkin离散化BenDaniel-Duke厄米动能算符配几何自适应B样条网格统一求解原子/分子/半导体体系一至三维强场动力学，GPU卸载静态本征、CPU优化时间传播。
+TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一性原理响应：既作为深度学习正/逆网络的物理引擎、机器学习仿真器真值与贝叶斯参数估计似然内核，又作为量子计量学基准验证SFA框架Fisher信息结论，并为非绝热隧穿电离中的通道分解与时间延迟理论提供基准验证；在量子光HHG方向经TDSE/SFA校验确立偶次谐波幅值对2ω场强的线性标度并支撑量子化BSV驱动下纠缠谐波态刻画；含库仑模拟中作为合成条纹谱、相位分辨attoclock与rainbow条纹检索真值基准，可升级至双电子全关联TDSE或RMT多体TDSE（F⁻九电子）；阿秒条纹方向以从头TDSE验证亚阿秒可加分解，且全维TDSE含各向异性分波与残余势可复现两光子电离实验偏差、确认非偶极/非各向同性破缺来源，开源实现Qprop-nd以Coulomb-propagator/FGH算法在单活跃电子框架下纳入非偶极项；求解域推广至固态（多能带/紧束缚/实空间/拓扑模型/取向分辨ZnO/非公度势mobility edge/MgO Cooper极小）并作为半经典方法与绝热近似精度标定基准；在无序固态体系中TDSE/TDDFT类含无序量子动力学模拟用于区分能带结构与退相干通道贡献；软件实现上TDSE-Z以弱形式Galerkin离散化BenDaniel-Duke厄米动能算符配几何自适应B样条网格统一求解原子/分子/半导体体系一至三维强场动力学，GPU卸载静态本征、CPU优化时间传播。
 
 ## 参数表
 
@@ -38,7 +38,7 @@ TDSE求解器通过数值求解含时薛定谔方程给出强场体系的第一�
 
 ## 适用边界
 
-TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶斯似然内核时可靠域由参数空间覆盖与采样成本决定，多电子关联需双电子TDSE或RMT多体TDSE（成本随电子数急剧攀升；复杂固态无序体系常需TDDFT类近似），Ne条纹2s-2p时延理论值偏小约2倍且可加分解以XUV一阶微扰为前提，非偶极扩展（如Qprop-nd）限于单活跃电子框架且非偶极项适用性受波长/强度限制，量子光HHG高斯纠缠结论限于低耗尽与微扰线性区（r增大失效），固态各实现限于各自模型设定、不含电子-电子关联与宏观传播，含无序模拟需能区分能带结构变化与退相干通道对HHG谱的混合贡献、动态无序与液相体系尚待扩展；TDSE-Z类有效质量框架以单活性电子为前提、时间传播引擎目前仅CPU优化，且维度对HHG谱完全捕获至关重要、低维结果不可直接外推至真实三维体系；随机量子光场采样方案的统计精度受轨迹样本数限制。
+TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶斯似然内核时可靠域由参数空间覆盖与采样成本决定，多电子关联需双电子TDSE或RMT多体TDSE（成本随电子数急剧攀升；复杂固态无序体系常需TDDFT类近似），Ne条纹2s-2p时延理论值偏小约2倍且可加分解以XUV一阶微扰为前提，非偶极扩展（如Qprop-nd）限于单活跃电子框架且非偶极项适用性受波长/强度限制，量子光HHG高斯纠缠结论限于低耗尽与微扰线性区（r增大失效），固态各实现限于各自模型设定、不含电子-电子关联与宏观传播，含无序模拟需能区分能带结构变化与退相干通道对HHG谱的混合贡献、动态无序与液相体系尚待扩展；TDSE-Z类有效质量框架以单活性电子为前提、时间传播引擎目前仅CPU优化，且维度对HHG谱完全捕获至关重要、低维结果不可直接外推至真实三维体系；随机量子光场采样方案的统计精度受轨迹样本数限制；作为非绝热隧穿电离时延理论基准时，其验证有效性仍以模型哈密顿量（如通道分解近似）的设定为前提。
 
 ## 代表作
 
@@ -46,14 +46,13 @@ TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶�
 - paper:2026-2609.35401-qprop-nd-a-nondipole-extension-of-the-qprop-packag
 - paper:2026-2609.25753-photon-statistics-control-of-strong-field-rydberg-
 - paper:2026-2610.35440-harp-a-simulation-tool-for-high-order-harmonic-gen
+- paper:2026-2610.08609-time-delay-in-nonadiabatic-tunneling-ionization
 - paper:2025-2506.07445-circular-rabbitt-goes-under-threshold
 - paper:2014-1401.2878-time-delays-for-attosecond-streaking-in-photoionization-of-n
 - paper:2020-2012.10328-deep-learning-and-high-harmonic-generation
-- paper:2023-2303.13940-femtosecond-pulse-parameter-estimation-from-photoelectron-mo
 
 ## 证据日志
 
-- 2026-10-24｜r92｜仅简报｜[paper:2024-2401.04299-time-dependent-theory-of-reconstruction-of-attosecond-harmon] TDSE含时薛定谔方程数值模拟：作为基准验证半经典理论对边带产额与相位的预言，确认其在中强探针场下仍适用。
 - 2026-10-24｜r92｜回原文｜[paper:2016-1609.09852-multi-level-perspective-on-high-order-harmonic-generation-in] 多能级 TDSE（晶体动量表象）：用 Γ 点附近几条能带截断的时域薛定谔方程复现了固态 HHG 的多平台谱，验证了少带模型的充分性。
 - 2026-10-30｜r100｜回原文｜[paper:2025-2512.24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in] 含时薛定谔方程数值演化（TDSE）：作为基准校验绝热近似的适用窗口（频率、场强、脉冲长度范围）。
 - 2026-10-30｜r101｜仅简报｜[paper:2022-2211.06244-formation-of-the-solid-state-high-order-harmonic-generation] 动量空间 TDSE（紧束缚两带链模型）：为固体 HHG 提供全量子基准谱，可与半导体 Bloch 方程或 Houston 基结果互证。
@@ -83,6 +82,7 @@ TDSE逐点全维求解成本高：作为训练标签源/仿真器真值/贝叶�
 - 2026-11-20｜r1｜仅简报｜[paper:2026-2610.35440-harp-a-simulation-tool-for-high-order-harmonic-gen] 单原子响应（SFA/TDSE偶极）：提供含相位与频率依赖的微观谐波源项，作为传播计算的输入。
 - 2026-11-21｜r1｜回原文｜[paper:2026-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization-] 含无序的强场量子动力学模拟（如 TDDFT 或 TDSE 模型）：区分无序对能带结构与相干性/退相干通道的各自贡献
 - 2026-11-21｜r1｜仅简报｜[paper:2026-2609.35401-qprop-nd-a-nondipole-extension-of-the-qprop-packag] TDSE 数值求解（Coulomb-propagator / FGH 算法）：给出单活跃电子框架下含非偶极项的推广形式与开源实现
+- 2026-11-21｜r1｜仅简报｜[paper:2026-2610.08609-time-delay-in-nonadiabatic-tunneling-ionization] 含时薛定谔方程（TDSE）数值模拟：为通道分解与时间延迟理论提供基准验证。
 
 <!-- /methods-settle:v1 -->
 
