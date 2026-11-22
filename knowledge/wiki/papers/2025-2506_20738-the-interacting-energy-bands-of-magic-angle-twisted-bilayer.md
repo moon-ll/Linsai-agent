@@ -2,13 +2,13 @@
 title: "魔角双层石墨烯的相互作用能带：量子扭转显微镜直接成像"
 type: "papers"
 created: "2026-11-22T04:51:01Z"
-updated: "2026-11-22T04:51:01Z"
+updated: "2026-11-22T05:24:53Z"
 tags: ["moire平带", "MATBG", "量子扭转显微镜", "强关联电子体系", "论文精读"]
-related: ["Mott物理", "moiré强场探测", "平带关联物理", "强场超快动力学"]
+related: ["Mott物理", "moiré强场探测", "平带关联物理", "强场超快", "强场超快光学", "强场超快动力学", "强场驱动", "相位匹配", "高次谐波产生"]
 source_raw: "2025-2506.20738-the-interacting-energy-bands-of-magic-angle-twisted-bilayer.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -65,5 +65,10 @@ review_status: "pending"
 - [[Mott物理]]
 - [[moiré强场探测]]
 - [[平带关联物理]]
+- [[强场超快]]
+- [[强场超快光学]]
 - [[强场超快动力学]]
+- [[强场驱动]]
+- [[相位匹配]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

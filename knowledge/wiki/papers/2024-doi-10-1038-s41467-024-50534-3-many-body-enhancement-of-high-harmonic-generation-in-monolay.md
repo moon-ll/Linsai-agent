@@ -2,13 +2,13 @@
 title: "Many-body enhancement of high-harmonic generation in monolayer MoS2"
 type: "papers"
 created: "2026-11-22T04:54:32Z"
-updated: "2026-11-22T04:54:32Z"
+updated: "2026-11-22T05:24:53Z"
 tags: ["HHG", "二维材料", "MoS2", "多体效应", "激子", "Berry曲率", "TD-aGW"]
-related: ["二维材料非线性光学", "强场超快光学", "转角摩尔强场探针", "高次谐波产生"]
+related: ["Berry 曲率", "TDDFT", "二维材料非线性光学", "含时密度泛函", "强场超快", "强场超快光学", "转角摩尔强场探针", "非线性光学", "高次谐波产生"]
 source_raw: "2024-doi-10.1038-s41467-024-50534-3-many-body-enhancement-of-high-harmonic-generation-in-monolay.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,8 +45,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
+- [[TDDFT]]
 - [[二维材料非线性光学]]
+- [[含时密度泛函]]
+- [[强场超快]]
 - [[强场超快光学]]
 - [[转角摩尔强场探针]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

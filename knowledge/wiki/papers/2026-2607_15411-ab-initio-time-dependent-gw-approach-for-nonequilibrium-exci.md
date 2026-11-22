@@ -2,13 +2,13 @@
 title: "Ab initio time-dependent GW approach for nonequilibrium exciton-phonon coupled dynamics across momentum space"
 type: "papers"
 created: "2026-11-22T04:58:02Z"
-updated: "2026-11-22T04:58:02Z"
+updated: "2026-11-22T05:24:53Z"
 tags: ["TD-GW", "exciton-phonon-coupling", "trARPES", "WSe2", "valley-scattering", "first-principles"]
-related: ["moiré强场探测", "trARPES", "激子动力学", "谷间散射"]
+related: ["arpes", "moiré强场探测", "trARPES", "强场泵浦-探测", "激子动力学", "谷间散射"]
 source_raw: "2026-2607.15411-ab-initio-time-dependent-gw-approach-for-nonequilibrium-exci.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -43,8 +43,10 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[moiré强场探测]]
 - [[trARPES]]
+- [[强场泵浦-探测]]
 - [[激子动力学]]
 - [[谷间散射]]
 <!-- /linsai-wikilinks -->

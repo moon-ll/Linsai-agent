@@ -2,13 +2,13 @@
 title: "Exciton-driven coherent dressing in transient absorption"
 type: "papers"
 created: "2026-11-22T04:56:17Z"
-updated: "2026-11-22T04:56:17Z"
+updated: "2026-11-22T05:24:53Z"
 tags: ["瞬态吸收", "激子", "相干修饰", "TD-aGW", "MoS2", "范德华材料"]
-related: ["含时GW方法", "强场超快动力学", "激子物理", "莫尔体系强场探测"]
+related: ["TDDFT", "arpes", "含时GW方法", "强场超快", "强场超快动力学", "激子物理", "莫尔体系强场探测", "莫尔超晶格"]
 source_raw: "2026-2610.36263-exciton-driven-coherent-dressing-in-transient-absorption.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -45,8 +45,12 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
+- [[arpes]]
 - [[含时GW方法]]
+- [[强场超快]]
 - [[强场超快动力学]]
 - [[激子物理]]
 - [[莫尔体系强场探测]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->
