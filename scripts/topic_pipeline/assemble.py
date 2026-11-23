@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List
 
-from . import state
+from . import citations, state
 from .card import append_card_event
 from .constants import G1_REPORT_MAX_CHARS
 
@@ -81,15 +81,22 @@ def _wikilink_count(text: str) -> int:
     return len(set(re.findall(r"\[\[([^\]]+)\]\]", text)))
 
 
-def mount_methods_pack(topic_id: str) -> Dict[str, Any]:
+def mount_methods_pack(topic_id: str, tdir: Path = None) -> Dict[str, Any]:
     """B4：按课题关键词聚合 KB 方法页/方法主题/论文方法卡 → 03_scheme/kb-methods-pack.md。
 
     复用 kb_methods_pack 的匹配器（零 LLM，只读知识库）；A3 验收要求素材包已挂载。
+
+    Args:
+        topic_id: 课题 id
+        tdir: 显式指定课题目录（默认从状态库解析）
     """
-    tdir_path = state.topic_dir(topic_id)
-    if tdir_path is None:
-        return {"success": False, "error": f"课题不存在或目录缺失: {topic_id}"}
-    tdir = Path(tdir_path)
+    if tdir is None:
+        tdir_path = state.topic_dir(topic_id)
+        if tdir_path is None:
+            return {"success": False, "error": f"课题不存在或目录缺失: {topic_id}"}
+        tdir = Path(tdir_path)
+    else:
+        tdir = Path(tdir)
     from .card import parse_card
     fields = parse_card(tdir / "topic-card.md")
     text_parts = [str(fields.get("title", "")), str(fields.get("problem", ""))]
@@ -126,18 +133,46 @@ def mount_methods_pack(topic_id: str) -> Dict[str, Any]:
     return {"success": True, "pack": str(out), "matched": matched}
 
 
-def assemble_report(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
-    """B4：把深研产物组装为课题报告（零 LLM）。"""
-    tdir_path = state.topic_dir(topic_id)
-    if tdir_path is None:
-        return {"success": False, "error": f"课题不存在或目录缺失: {topic_id}"}
-    tdir = Path(tdir_path)
+def _state_dir(topic_id: str) -> Optional[Path]:
+    """状态库中登记的课题目录（不存在则 None）。"""
+    try:
+        p = state.topic_dir(topic_id)
+    except Exception:  # noqa: BLE001
+        return None
+    return Path(p) if p else None
+
+
+def assemble_report(topic_id: str, dry_run: bool = False,
+                    tdir: Path = None) -> Dict[str, Any]:
+    """B4：把深研产物组装为课题报告（零 LLM）。
+
+    Args:
+        topic_id: 课题 id
+        dry_run: 只预览不写盘
+        tdir: 显式指定课题目录（默认从状态库解析）。
+              传入时**不读写全局状态**，供离线修复/测试在隔离目录上工作。
+    """
+    if tdir is None:
+        tdir_path = state.topic_dir(topic_id)
+        if tdir_path is None:
+            return {"success": False, "error": f"课题不存在或目录缺失: {topic_id}"}
+        tdir = Path(tdir_path)
+    else:
+        tdir = Path(tdir)
     from .card import parse_card
     fields = parse_card(tdir / "topic-card.md")
-    st_data = state.load_state()
-    rec = state.get_topic(st_data, topic_id) or {}
+    if tdir is not None and Path(tdir).resolve() == _state_dir(topic_id):
+        st_data = state.load_state()
+        rec = state.get_topic(st_data, topic_id) or {}
+    else:
+        # 隔离目录：用课题卡字段兜底，不触碰全局状态
+        rec = {"stage": fields.get("stage", ""), "title": fields.get("title", ""),
+               "source": fields.get("source", ""), "related": fields.get("related", [])}
     if not dry_run:
-        mount_methods_pack(topic_id)
+        mount_methods_pack(topic_id, tdir=tdir)
+        # v8.0.159：B1 写作期以 [ref:N] 序号占位，此处归一为 bib 实键，
+        # 使正文与报告引用一致、A4 判据可查证。
+        citations.normalize_topic_refs(tdir)
 
     related = rec.get("related") or fields.get("related") or []
     related_str = "、".join(related) if related else "（暂无，显式声明）"

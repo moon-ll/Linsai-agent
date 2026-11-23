@@ -92,11 +92,37 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
 | A1 | 背景调研充分 | 笔记/知识卡 ≥8 篇（近 24 个月 ≥3）+ KB wikilink ≥3 |
 | A2 | 问题定位清晰 | problem.md 含一句话陈述 + 新颖性对照；相似度 <0.50（2-gram Jaccard） |
 | A3 | 方案分解明确 | ≥3 个步骤节、每步含判据、含首月路线、方法素材包已挂 |
-| A4 | 参考文献真实 | bib 非空、每条带 source 溯源行、报告引用键与 bib 对得上 |
+| A4 | 参考文献真实 | bib 非空、每条带 source 溯源行、**正文引用全部可解析（无悬空）+ bib 被正文实际引用覆盖率 ≥60%** |
 | G1 | 篇幅约束 | 报告 ≤8000 字（课题报告 ≠ 项目书） |
-| G2 | 关联明确 | related 字段显式声明 + 报告 wikilink ≥5 |
+| G2 | 关联明确 | related 字段显式声明 + **正文**内联 wikilink ≥5（不含「G2 补齐」凑数附录段） |
 
 同缺口补 2 次仍不过 → `needs_human` 挂起等人裁决。
+
+**正文口径（A4/G2 统一，v8.0.159）**：只统计课题自身产物
+（`01_background/` `02_problem/` `03_scheme/` 下的正文与笔记），排除
+`references-source.md`（待引用目标表）、`*-source.md`（v7 迁移原稿）、
+`kb-methods-pack.md`（素材包）、`topic-card.md`（课题卡）、
+「知识库关联（v8.0.9 G2 补齐）」附录段（凑数段）。
+详见 `scripts/topic_pipeline/citations.py` 与 `docs/WORKBENCH-ARCHITECTURE.md` §4.1。
+
+**自动修复链（v8.0.159）**：A4/G2 不过检时走零 LLM 修复链
+（`scripts/topic_quality_repair.py --apply`）：
+
+| 步骤 | 动作 |
+|------|------|
+| R1 | 引用归一：`[ref:N]` 序号占位 → bib 实键 |
+| R2 | 附录剥离：移除 G2 凑数附录段 |
+| R2.5/R2.6 | 死链清理：移除指向不存在 KB 页的自造 wikilink（正文 + 报告双口径） |
+| R3 | 内联链接：正文概念出现处注入 `[[KB 页]]`（只链实存页） |
+| R3.5 | 正文引用接入（B3.5，LLM 单遍）：把库存 bib 文献接入已有论断 |
+| R3.6 | legacy 域写入护栏：检出 LLM 步骤写进 `research_proposals/` 的越界写入并回滚 |
+| R4 | 重组装：B4 重生成报告，使正文与报告一致 |
+
+`--llm` 开启 R3.5（质量优先档，耗 token）；不加该参数时全链零 LLM。
+
+**写入边界**：`research_proposals/` 是 v7 遗留只读对照区，v8 流程不得写入。
+R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给文件名时 agent
+会自行搜到 legacy 域同名旧稿并改写它（2026-11-23 实测三例，R3.6 兜底回滚）。
 
 ---
 

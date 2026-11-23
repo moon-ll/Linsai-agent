@@ -97,6 +97,10 @@ class TestWebRoutesTopics(unittest.TestCase):
         rf.mkdir(parents=True, exist_ok=True)
         (rf / "references.bib").write_text(
             "@article{a2026,\n  title={A},\n  source: [[知识页0]]\n}\n", encoding="utf-8")
+        # 正文须实际引用 bib 条目（A4 双向硬门：bib 须被正文引用）
+        (bg / "note-0.md").write_text(
+            "笔记 0（2026-01）[[知识页0]] 关键数值 1.2 eV 带出处说明。[ref:a2026]\n" * 6,
+            encoding="utf-8")
         # 报告含 ≥5 wikilink + related 字段
         report = "# 报告\n\n[[知识页0]] [[知识页1]] [[知识页2]] [[知识页3]] [[知识页4]]\n"
         (tdir / "topic-report.md").write_text(report, encoding="utf-8")

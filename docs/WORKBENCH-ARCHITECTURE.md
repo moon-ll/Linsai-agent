@@ -154,12 +154,60 @@ research_topics/
 | **A1** | 背景调研充分 | `01_background/` 文献笔记/知识卡 ≥ 8 篇；其中近 24 个月 ≥ 3 篇；KB 页 wikilink ≥ 3 |
 | **A2** | 问题定位清晰 | `02_problem/problem.md` 存在且含「问题一句话陈述」节；新颖性对照节非空；相似度 < 0.50（2-gram Jaccard 确定性算法，对全阶段既有课题） |
 | **A3** | 方案分解明确 | `03_scheme/scheme.md` 含 ≥ 3 个步骤节（S1..Sn）；每步含「判据」字样；含「首月路线」节；`kb-methods-pack.md` 存在 |
-| **A4** | 参考文献真实 | `04_references/references.bib` 非空；每条 bib 条目含 `source:` 溯源行（KB 页/raw 论文/检索池三源之一）；报告内 [ref:N] 与 bib 键一一对得上 |
+| **A4** | 参考文献真实 | `04_references/references.bib` 非空；每条 bib 条目含 `source:` 溯源行（KB 页/raw 论文/检索池三源之一）；**双向硬门**（v8.0.159 加严）：① 正文引用标记须全部解析到 bib 条目（无悬空）；② bib 条目须被正文实际引用，覆盖率 ≥ 60% |
 | **G1** | 篇幅约束 | topic-report.md 正文 ≤ 8000 字（课题报告 ≠ 项目书，防庞杂） |
-| **G2** | 关联明确 | topic-card 头域 related 字段存在（空列表须显式声明无关联）；报告内 [[wikilink]] ≥ 5 |
+| **G2** | 关联明确 | topic-card 头域 related 字段存在（空列表须显式声明无关联）；**正文**内 [[wikilink]] ≥ 5（v8.0.159 加严：只认课题正文内联链接，剔除「知识库关联（G2 补齐）」凑数附录段） |
 
 补齐机制：自检不过 → 缺口清单写回卡片 → 下次深研会话定向补齐；同一缺口补 2 次仍不过
 → 状态挂 `needs_human`，进工作台待办（等人裁决，不自动重试）。
+
+#### 4.1 正文口径（v8.0.159）
+
+A4/G2 的「正文」统一按 `topic_pipeline/citations.py` 的口径统计，只计入课题自身产物
+（`01_background/` `02_problem/` `03_scheme/` 下的正文与笔记），**排除**：
+
+| 排除对象 | 理由 |
+|---------|------|
+| `references-source.md` | 参考文献编号表本身，是待引用的目标而非引用方 |
+| `*-source.md`（idea-source / scheme-source / method-manual-source） | v7 迁移留存原稿，引用密度不代表 v8 启动包正文 |
+| `kb-methods-pack.md` | B4 挂载的素材包，非课题正文 |
+| `topic-card.md` | 课题卡 |
+| 「知识库关联（v8.0.9 G2 补齐）」附录段 | 为过门而贴的独立段落，与正文无因果关系 |
+
+引用形态与解析：正文支持 `[ref:实键]`、`[ref:序号]`、`[序号]` 三种标记形态。
+序号 → bib 键的映射按可查证依据逐级降级（`topic_pipeline/citations.py:build_number_map`）：
+
+1. bib 条目 `note` 字段首个 `[ref:N]`（权威依据，实测 20/20 正确）
+2. bib 键名 `refN` 后缀
+3. bib 内节注释标记 `% ===== [ref:N] =====`（次级依据，实测仅 9/20 正确）
+4. `references-source.md` 编号表按 DOI / arXiv / 标题匹配
+
+数字角标排除项：Markdown 表格行内的 `[N]`（编号表条目）、≥100 的 `[111]`（晶向/面指数）、
+格式说明占位符 `[ref:N]`。
+
+#### 4.2 A4/G2 自动修复链（v8.0.159）
+
+加严判据若只报错而无修复路径，缺口会直接堆积到 `needs_human`。本项目提供零 LLM 的
+确定性修复链（`scripts/topic_quality_repair.py`，`topic_pipeline/repair.py`）：
+
+| 步骤 | 动作 | LLM |
+|------|------|-----|
+| R1 | 引用归一：`[ref:N]` 序号占位 → bib 实键 | 否 |
+| R2 | 附录剥离：移除 G2 凑数附录段 | 否 |
+| R2.5/R2.6 | 死链清理：移除指向不存在 KB 页的自造 wikilink（正文 + 报告双口径），保留链接文字 | 否 |
+| R3 | 内联链接：在正文真实出现概念处注入 `[[KB 页]]`（只链实存页，注入前逐条核实存在性） | 否 |
+| R3.5 | 正文引用接入：把库存 bib 文献接入已有论断（B3.5，LLM 单遍，产出经零 LLM 校验：悬空拒收 + 无增益拒收） | **是** |
+| R3.6 | legacy 域写入护栏：比对 `research_proposals/` 域文件指纹，检出 LLM 步骤的越界写入即内容级回滚并留证据 | 否 |
+| R4 | 重组装：B4 重新生成报告，使正文与报告一致 | 否 |
+
+R3.5 属质量优先档：把库存文献转为实质引用是产出质量的实质提升，不是可省的 token 开销。
+落盘前校验不通过即拒收（宁缺毋滥），不引入 bib 之外的新文献、不改写论断实质内容。
+
+**写入边界（v8.0.160 教训）**：R3.5 把正文交给 hermes agent 改写时，prompt 必须给出
+**绝对路径**。只给文件名（如 `reading-notes.md`）时，agent 会在仓库内自行搜索同名文件——
+v7 遗留域 `research_proposals/optimizing/<id>/02_literature/reading-notes.md` 与
+v8 启动包正文同名，agent 会命中 legacy 那份并把改写结果写进 legacy 目录，
+v8 正文反而没被改到（2026-11-23 实测三例）。R3.6 护栏为此兜底：越界写入一律回滚。
 
 ---
 
