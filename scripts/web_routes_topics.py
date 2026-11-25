@@ -180,7 +180,10 @@ class TopicsRoutesMixin:
             tdir = moved.get("dir") or tstate.topic_dir(tid)
             if tdir:
                 append_card_event(Path(tdir) / "topic-card.md", f"→ active（人工立项启动，工作台）")
-            self._send_json({"success": True, "id": tid, "stage": "active"})
+            # v8.0.164：工作台衔接（建推进任务）；失败不影响已完成的启动
+            from topic_pipeline import handoff
+            self._send_json({"success": True, "id": tid, "stage": "active",
+                             "handoff": handoff.notify("activated", tid)})
         except Exception as e:  # noqa: BLE001
             self._send_json({"success": False, "error": str(e)}, status=500)
 
@@ -229,7 +232,10 @@ class TopicsRoutesMixin:
             if moved.get("dir"):
                 append_card_event(Path(moved["dir"]) / "topic-card.md",
                                   f"{moved.get('from', '')} → archive（收尾归档，工作台）")
-            self._send_json({"success": True, "id": tid, "stage": "archive"})
+            # v8.0.164：知识回流（raw 层 + 项目索引 + 知识库页面）；失败不影响已完成的归档
+            from topic_pipeline import handoff
+            self._send_json({"success": True, "id": tid, "stage": "archive",
+                             "handoff": handoff.notify("archived", tid)})
         except Exception as e:  # noqa: BLE001
             self._send_json({"success": False, "error": str(e)}, status=500)
 

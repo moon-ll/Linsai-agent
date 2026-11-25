@@ -166,7 +166,16 @@ def _locate_fast(body: str, ntitle: str,
             continue
         if "[[" in body[line_start:line_end]:
             continue
-        return {"pos": abs_pos, "line": body.count("\n", 0, abs_pos) + 1}
+        # v8.0.164：结束位置按归一化索引映射回原文。旧实现由调用方按 len(title)
+        # 切，而匹配是在归一化文本（去空格/标点）上做的——原文写法与页面标题
+        # 长度不同时会吃字或留字，产出 [[X]]YY]] 这类坏链接（实测 8 个包 13 处）。
+        raw_end = _map_back(body[line_start:line_end], idx + len(ntitle))
+        abs_end = line_start + (raw_end if raw_end is not None else line_end - line_start)
+        # 拉丁词尾边界：不把更长单词的一部分当成概念（RABBITT 里的 RABBIT）
+        if ntitle[-1].isascii() and ntitle[-1].isalnum() and abs_end < len(body) \
+                and re.match(r"[0-9A-Za-z]", body[abs_end]):
+            continue
+        return {"pos": abs_pos, "end": abs_end, "line": body.count("\n", 0, abs_pos) + 1}
     return None
 
 
@@ -282,12 +291,12 @@ def inject_inline_links(tdir: Path, files: Optional[List[Path]] = None,
         targets = find_inline_targets(text, pages, min_len=min_len, limit=limit)
         if not targets:
             continue
-        # 从后往前替换，避免偏移失效
+        # 从后往前替换，避免偏移失效。结束位置取定位结果（见 _locate_fast），
+        # 标签用实存页标题——其归一化形式与原文命中段相同，可被死链检查解析。
         out = text
         for t in sorted(targets, key=lambda x: -x["pos"]):
-            pos = t["pos"]
-            title = t["title"]
-            out = out[:pos] + f"[[{title}]]" + out[pos + len(title):]
+            pos, end, title = t["pos"], t["end"], t["title"]
+            out = out[:pos] + f"[[{title}]]" + out[end:]
             injected += 1
             linked.append(t["stem"])
         p.write_text(out, encoding="utf-8")

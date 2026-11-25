@@ -296,6 +296,13 @@ class WeekendPipeline:
                 job["repair_attempts"] = 0
                 if "result" in job:
                     del job["result"]
+                # v8.0.164：input 阶段跨周后轮次归 1（见下方 input_round 处理），
+                # job 自身的 round 标必须同步——产物校验 _verify_artifacts 按
+                # job.round 拼 {round} 文件名。此前漏同步：新一周首轮写 r1、校验
+                # 找上周的 r140 → 每个 tick 误判产物缺失并级联重置 topic_match /
+                # compose_ideas（2026-11-21/22 实测 9 次，首次路由结果被重跑覆盖）。
+                if stage == STAGE_INPUT:
+                    job["round"] = 1
                 reset_count += 1
 
         if reset_count > 0 and stage == STAGE_INPUT:
@@ -312,6 +319,42 @@ class WeekendPipeline:
             self._save_unlocked()
 
         return reset_count
+
+    def _heal_stale_round(self, stage: str, job: Dict[str, Any], pattern: str,
+                          date_str: str) -> Optional[int]:
+        """产物缺失时的轮次号错位自愈（v8.0.164）；无需/无法自愈返回 None。
+
+        判据取 job 自身执行结果里记录的轮次（deep_digest / methods_settle 落盘
+        result.round），不靠「job.round 与当前轮次比大小」猜测：
+          result.round == 当前轮次、job.round > result.round、且 result.round 的产物在位
+        → job.round 是陈旧偏高的标签，认领为 result.round 并视为产物在位。
+        其余一律返回 None（按 job.round 定位产物的既有契约不变：v6.9.98）。
+        """
+        if stage != STAGE_INPUT or "round" not in job:
+            return None
+        res_round = (job.get("result") or {}).get("round") \
+            if isinstance(job.get("result"), dict) else None
+        try:
+            res_round = int(res_round)
+            tagged = int(job.get("round"))
+        except (TypeError, ValueError):
+            return None
+        from .rounds import current_round
+        if res_round != current_round(self.state) or tagged <= res_round:
+            return None
+        try:
+            healed = PROJECT_ROOT / pattern.format(date=date_str, round=res_round)
+        except (KeyError, IndexError, ValueError):
+            return None
+        if not healed.exists():
+            return None
+        if _log:
+            _log.warning(
+                f"[weekend-pipeline] 轮次号错位自愈: {job.get('job_id', '')} "
+                f"round {tagged}→{res_round}（执行结果记录为准，认领产物 {healed.name}）"
+            )
+        job["round"] = res_round
+        return res_round
 
     def _build_reverse_deps(self) -> Dict[str, List[str]]:
         """构建反向依赖图：job_id → 依赖它的下游 job_id 列表。"""
@@ -334,6 +377,7 @@ class WeekendPipeline:
         Returns: 重置的 job 数量
         """
         to_reset: set = set()
+        healed_any = False
         for job in self.state.get("jobs", []):
             if job.get("stage") != stage:
                 continue
@@ -353,6 +397,9 @@ class WeekendPipeline:
             except (KeyError, IndexError, ValueError):
                 continue
             if not artifact_path.exists():
+                if self._heal_stale_round(stage, job, pattern, date_str) is not None:
+                    healed_any = True
+                    continue
                 to_reset.add(jid)
                 if _log:
                     _log.warning(
@@ -395,8 +442,9 @@ class WeekendPipeline:
                 del job["result"]
             reset_count += 1
 
-        if reset_count > 0:
-            # 同 _reset_stage_for_new_week：调用方持锁，禁嵌套锁
+        if reset_count > 0 or healed_any:
+            # 同 _reset_stage_for_new_week：调用方持锁，禁嵌套锁。
+            # 自愈改了 job.round 也须落盘，否则下个 tick 仍带陈旧标记。
             self._save_unlocked()
 
         return reset_count

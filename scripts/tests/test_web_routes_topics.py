@@ -77,12 +77,16 @@ class TestWebRoutesTopics(unittest.TestCase):
         bg.mkdir(parents=True, exist_ok=True)
         for i in range(8):
             (bg / f"note-{i}.md").write_text(f"笔记 {i}（2026-01）[[知识页{i}]] 关键数值 1.2 eV 带出处说明。" * 6, encoding="utf-8")
+        (bg / "literature-map.md").write_text(
+            "# 领域地图\n\n[[贝里曲率]] 偶极驱动的非线性霍尔效应已有三族理论解释 [ref:a2026]。\n", encoding="utf-8")
         pr = tdir / "02_problem"
         pr.mkdir(parents=True, exist_ok=True)
+        # v8.0.164：一句话陈述须是可判定的问题；新颖性对照须有 ≥2 条实质条目
         (pr / "problem.md").write_text(
-            "## 问题一句话陈述\n\n测试问题：在隔离环境中验证课题工作台路由的验收口径与流转不变量。\n\n"
-            "## 新颖性对照（差异点）\n\n1. 与既有工作差异一：对象不同。\n2. 差异二：方法路径不同。\n"
-            "3. 差异三：判据口径不同。\n\n## 可检验判据\n\n- [V] 谐波圆二色性符号翻转（文献已核实）\n"
+            "## 问题一句话陈述\n\n在隔离环境中，贝里曲率偶极贡献能否与带内电流贡献在实验上分离开来？\n\n"
+            "## 新颖性对照（差异点）\n\n1. 与既有工作差异一：既有工作只做静态输运测量，对象不同。"
+            "\n2. 差异二：本课题改用偏振分辨谐波谱，方法路径不同。\n"
+            "3. 差异三：以谐波圆二色性的符号翻转作判据，判据口径不同。\n\n## 可检验判据\n\n- [V] 谐波圆二色性符号翻转（文献已核实）\n"
             "- [P] 判据阈值 0.1（自设阈值，理由：信噪比经验）\n- [D] 响应幅度待预研标定\n", encoding="utf-8")
         sc = tdir / "03_scheme"
         sc.mkdir(parents=True, exist_ok=True)
@@ -101,11 +105,10 @@ class TestWebRoutesTopics(unittest.TestCase):
         (bg / "note-0.md").write_text(
             "笔记 0（2026-01）[[知识页0]] 关键数值 1.2 eV 带出处说明。[ref:a2026]\n" * 6,
             encoding="utf-8")
-        # 报告含 ≥5 wikilink + related 字段
-        report = "# 报告\n\n[[知识页0]] [[知识页1]] [[知识页2]] [[知识页3]] [[知识页4]]\n"
-        (tdir / "topic-report.md").write_text(report, encoding="utf-8")
         # check 只从 kickoff 晋级 ready——先模拟深研进入 kickoff
         tstate.transition(tid, "kickoff", "测试进入深研")
+        # v8.0.164：报告由 B4 组装（背景节非占位、含首月路线；手写的最小报告过不了验收）
+        assemble.assemble_report(tid)
         chk = acceptance.check_topic(tid)
         self.assertTrue(chk["verdict"]["passed"], chk["verdict"]["gaps"])
 

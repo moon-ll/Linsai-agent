@@ -12,9 +12,10 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 from . import citations, state
+from . import related as related_mod
 from .card import append_card_event
 from .constants import G1_REPORT_MAX_CHARS
 
@@ -41,11 +42,58 @@ _REPORT_TEMPLATE_HEAD = """# {title}
 ## 四、方案分解
 
 {scheme}
-
+{roadmap}
 ## 五、参考文献
 
 {references}
 """
+
+#: reading-notes.md 至少这么大，才拿来当报告背景节的回退来源
+_BG_FALLBACK_MIN_BYTES = 800
+#: 报告里「首月路线」节的篇幅上限（超出则节选并给全文指针）
+_ROADMAP_MAX_CHARS = 1800
+_BG_NOTE = "> 注：本包暂无 `literature-map.md`，以上节选自文献阅读笔记 `reading-notes.md`。"
+_BG_MISSING = "（产物缺失，待深研补齐——缺 `01_background/literature-map.md`，亦无可用的文献阅读笔记）"
+
+
+def _background_text(tdir: Path, limit: int = 2600) -> Tuple[str, str]:
+    """报告「背景调研摘要」的文本与来源文件名（v8.0.164）。
+
+    v7 迁移包没有 B1 产物 literature-map.md，但 01_background/reading-notes.md
+    是实打实的文献笔记；旧实现此时直接写「产物缺失」——18 个就绪包里 15 个的
+    报告因此没有背景节，验收却照样全过。
+    """
+    lmap = tdir / "01_background" / "literature-map.md"
+    if lmap.exists() and lmap.read_text(encoding="utf-8").strip():
+        return _read_or(lmap, limit=limit), "literature-map.md"
+    notes = tdir / "01_background" / "reading-notes.md"
+    if notes.exists() and notes.stat().st_size >= _BG_FALLBACK_MIN_BYTES \
+            and notes.read_text(encoding="utf-8").strip():
+        return _read_or(notes, limit=limit) + "\n\n" + _BG_NOTE, "reading-notes.md"
+    return _BG_MISSING, ""
+
+
+def _roadmap_text(tdir: Path) -> str:
+    """从 scheme.md 抽出「首月路线」节，供报告完整收录（v8.0.164）。
+
+    报告是入口，方案节只是节选（3600 字符）；旧实现首月路线常落在截断线之后，
+    18 个就绪包里 11 个的报告因此不含首月路线。
+    """
+    scheme = tdir / "03_scheme" / "scheme.md"
+    if not scheme.exists():
+        return ""
+    text = scheme.read_text(encoding="utf-8")
+    m = re.search(r"^(#{1,4})[^\n]*首月路线[^\n]*\n", text, re.M)
+    if not m:
+        return ""
+    rest = text[m.end():]
+    nxt = re.search(r"^#{1,%d}\s" % len(m.group(1)), rest, re.M)
+    body = (rest[:nxt.start()] if nxt else rest).strip()
+    if not body:
+        return ""
+    if len(body) > _ROADMAP_MAX_CHARS:
+        body = body[:_ROADMAP_MAX_CHARS] + "\n\n……（节选，全文见 `03_scheme/scheme.md`）"
+    return f"### 首月路线\n\n{body}\n\n"
 
 
 def _read_or(path: Path, fallback: str = "（产物缺失，待深研补齐）", limit: int = 2600) -> str:
@@ -134,12 +182,12 @@ def mount_methods_pack(topic_id: str, tdir: Path = None) -> Dict[str, Any]:
 
 
 def _state_dir(topic_id: str) -> Optional[Path]:
-    """状态库中登记的课题目录（不存在则 None）。"""
+    """状态库中登记的课题目录（规范化路径；不存在则 None）。"""
     try:
         p = state.topic_dir(topic_id)
     except Exception:  # noqa: BLE001
         return None
-    return Path(p) if p else None
+    return Path(p).resolve() if p else None
 
 
 def assemble_report(topic_id: str, dry_run: bool = False,
@@ -177,41 +225,35 @@ def assemble_report(topic_id: str, dry_run: bool = False,
     related = rec.get("related") or fields.get("related") or []
     related_str = "、".join(related) if related else "（暂无，显式声明）"
 
-    bg = _read_or(tdir / "01_background" / "literature-map.md")
+    bg, bg_source = _background_text(tdir)
+    roadmap = _roadmap_text(tdir)
     prob = _read_or(tdir / "02_problem" / "problem.md", limit=2600)
     scheme = _read_or(tdir / "03_scheme" / "scheme.md", limit=3600)
 
-    report = _REPORT_TEMPLATE_HEAD.format(
-        title=fields.get("title") or rec.get("title", topic_id),
-        topic_id=topic_id,
-        stage=rec.get("stage", ""),
-        source=fields.get("source") or rec.get("source", ""),
-        related=related_str,
-        problem=fields.get("problem") or rec.get("problem", "（待注册补充）"),
-        background=bg,
-        problem_sec=prob,
-        scheme=scheme,
-        references=_bib_summary(tdir),
-    )
-    # G1 篇幅自适应：超限时按比例收缩三节再拼一次（确定性，保证 ≤ 上限）
-    if len(report) > G1_REPORT_MAX_CHARS:
-        budget = G1_REPORT_MAX_CHARS - (len(report) - len(bg) - len(prob) - len(scheme)) - 200
-        budget = max(budget, 2400)
-        bg = _read_or(tdir / "01_background" / "literature-map.md", limit=int(budget * 0.30) or 800)
-        prob = _read_or(tdir / "02_problem" / "problem.md", limit=int(budget * 0.30) or 800)
-        scheme = _read_or(tdir / "03_scheme" / "scheme.md", limit=int(budget * 0.40) or 1000)
-        report = _REPORT_TEMPLATE_HEAD.format(
+    def _render(bg_text: str, prob_text: str, scheme_text: str) -> str:
+        return _REPORT_TEMPLATE_HEAD.format(
             title=fields.get("title") or rec.get("title", topic_id),
             topic_id=topic_id,
             stage=rec.get("stage", ""),
             source=fields.get("source") or rec.get("source", ""),
             related=related_str,
             problem=fields.get("problem") or rec.get("problem", "（待注册补充）"),
-            background=bg,
-            problem_sec=prob,
-            scheme=scheme,
+            background=bg_text,
+            problem_sec=prob_text,
+            scheme=scheme_text,
+            roadmap=roadmap,
             references=_bib_summary(tdir),
         )
+
+    report = _render(bg, prob, scheme)
+    # G1 篇幅自适应：超限时按比例收缩三节再拼一次（确定性，保证 ≤ 上限）
+    if len(report) > G1_REPORT_MAX_CHARS:
+        budget = G1_REPORT_MAX_CHARS - (len(report) - len(bg) - len(prob) - len(scheme)) - 200
+        budget = max(budget, 2400)
+        bg = _background_text(tdir, limit=int(budget * 0.30) or 800)[0]
+        prob = _read_or(tdir / "02_problem" / "problem.md", limit=int(budget * 0.30) or 800)
+        scheme = _read_or(tdir / "03_scheme" / "scheme.md", limit=int(budget * 0.40) or 1000)
+        report = _render(bg, prob, scheme)
     body_chars = len(report)
     over_limit = body_chars > G1_REPORT_MAX_CHARS
     if dry_run:
@@ -221,11 +263,21 @@ def assemble_report(topic_id: str, dry_run: bool = False,
         tdir / "topic-card.md",
         f"{state._now()} B4 启动包集成完成（报告 {body_chars} 字符{'，超 G1 上限' if over_limit else ''}）",
     )
-    return {
+    out = {
         "success": True,
         "topic_id": topic_id,
         "report": str(tdir / "topic-report.md"),
         "report_chars": body_chars,
         "over_limit": over_limit,
         "wikilinks": _wikilink_count(report),
+        "background_source": bg_source,
+        "roadmap_in_report": bool(roadmap),
     }
+    # v8.0.164：课题间关联——生产目录（非隔离修复目录）上写 related 并挂报告「关联课题」节
+    if Path(tdir).resolve() == _state_dir(topic_id):
+        try:
+            # 模块别名 related_mod：本函数局部变量 related（报告头「关联课题」行）会遮蔽模块名
+            out["related"] = related_mod.attach(topic_id, Path(tdir))
+        except Exception as e:  # noqa: BLE001 —— 关联失败不影响报告产出
+            out["related"] = {"error": str(e)[:200]}
+    return out

@@ -73,6 +73,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--assemble", default="", metavar="TOPIC_ID")
     ap.add_argument("--check", default="", metavar="TOPIC_ID")
     ap.add_argument("--check-all", action="store_true")
+    ap.add_argument("--relate", nargs="?", const="all", default="", metavar="TOPIC_ID",
+                    help="刷新课题间关联并更新报告（缺省 all=全库；--dry-run 只看结果）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
     ap.add_argument("--reject", default="", metavar="TOPIC_ID")
     ap.add_argument("--reject-reason", default="")
@@ -161,6 +163,34 @@ def main(argv: Optional[List[str]] = None) -> int:
         if v["gaps"]:
             print("  缺口:", "；".join(v["gaps"]))
         return 0 if v["passed"] else 1
+    if args.relate:
+        # v8.0.164：课题间关联（共享参考文献 / 知识库页），零 LLM
+        from . import related
+        apply = not args.dry_run
+        data = state.load_state()
+        titles = {t: (r.get("title") or t) for t, r in data.get("topics", {}).items()}
+        if args.relate == "all":
+            res = related.relate_all(apply=apply)
+            links = related.link(sorted(titles), apply=False)
+            print(("✓ " if apply else "○ ") + f"全库关联刷新：{res['total']} 个课题，"
+                  f"关联有变化 {len(res['changed'])} 个，无邻居 {len(res['isolated'])} 个"
+                  + (f"，报告因篇幅未挂关联节 {len(res['report_skipped'])} 个" if res["report_skipped"] else ""))
+            if res["isolated"]:
+                print("  无邻居:", ",".join(t.replace("general-", "")[:28] for t in res["isolated"]))
+        else:
+            links = related.link([args.relate], apply=apply)
+            if args.relate not in links:
+                print("✗ 课题不存在或无可分析的正文:", args.relate)
+                return 1
+        for tid, xs in sorted(links.items()):
+            if args.relate != "all" and tid != args.relate:
+                continue
+            if not xs:
+                continue
+            print(f"  ◐ {tid.replace('general-', '')[:30]}")
+            for x in xs:
+                print(f"      - {titles.get(x['id'], x['id']).replace('general-', '')[:30]:32} 共享文献 {x['refs']} / 知识库页 {x['kb']}")
+        return 0
     if args.check_all:
         data = state.load_state()
         ids = state.list_by_stage(data, "kickoff") + state.list_by_stage(data, "ready")
@@ -195,7 +225,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         if tdir:
             from .card import append_card_event
             append_card_event(Path(tdir) / "topic-card.md", f"{state._now()} → active（人工立项启动）")
-        print("✓ 已启动（active）:", args.activate, "——正式研究开始，建议同步 task_manager 建任务")
+        print("✓ 已启动（active）:", args.activate, "——正式研究开始")
+        # v8.0.164：工作台衔接（建推进任务，经子进程调核心层脚本）
+        from . import handoff
+        h = handoff.notify("activated", args.activate)
+        if h.get("task_id"):
+            print(f"  ✓ 推进任务{'已建' if h.get('created') else '已存在'}: {h['task_id']}（任务描述内有启动包路径，可直接对林赛说）")
+        elif h.get("error"):
+            print(f"  ⚠ 工作台衔接失败（课题已启动，不受影响）: {h['error']}")
         return 0
     if args.reject:
         with state.state_lock():
@@ -214,6 +251,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("✗ 归档中止（状态未变）:", e)
             return 1
         print("✓ 已归档:", args.archive)
+        # v8.0.164：知识回流（raw 层 + 项目索引 + 知识库页面，经子进程调核心层脚本）
+        from . import handoff
+        h = handoff.notify("archived", args.archive)
+        if h.get("kb_path"):
+            print(f"  ✓ 知识回流: {h['kb_path']}（raw 层 {len(h.get('raw_copied') or [])} 个文件"
+                  + (f"；关闭推进任务 {len(h['tasks_closed'])} 个" if h.get("tasks_closed") else "") + "）")
+        elif h.get("error"):
+            print(f"  ⚠ 知识回流失败（课题已归档；可重跑 python3 scripts/topic_handoff.py --archived {args.archive}）: {h['error']}")
         return 0
 
     # ------------------------------------------------ 迁移

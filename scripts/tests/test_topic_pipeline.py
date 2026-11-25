@@ -11,6 +11,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -90,7 +91,11 @@ class TopicPipelineBase(unittest.TestCase):
                 pr.mkdir(parents=True, exist_ok=True)
                 (pr / "problem.md").write_text(
                     "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献。\n\n"
-                    "## 新颖性对照（差异点）\n\n1. 与既有工作差异一\n2. 差异二\n3. 差异三\n\n"
+                    # v8.0.164：新颖性对照须有 ≥2 条实质条目（≥30 字），一句话陈述须是问句
+                    "## 新颖性对照（差异点）\n\n"
+                    "1. 与既有工作差异一：既有工作只讨论静态贝里曲率偶极，本课题关注非平衡分布。\n"
+                    "2. 差异二：本课题用偏振分辨谐波谱，方法路径与既有输运测量不同。\n"
+                    "3. 差异三：以谐波圆二色性符号翻转为判据，判据口径不同。\n\n"
                     "## 可检验判据\n\n- [V] 谐波圆二色性符号翻转\n- [P] 判据阈值 0.1\n- [D] 待标定\n",
                     encoding="utf-8")
             elif profile == "writer":
@@ -284,6 +289,8 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
                          "scheme 迁移稿不得跳过（background/problem 本就无产物需执行）")
         rewritten = [s for s in dive["steps_run"] if s.get("step") == "scheme"]
         self.assertTrue(rewritten and rewritten[0].get("verify", {}).get("ok"))
+        # v8.0.164：A3 同时查报告含首月路线——与真实流程一致，先组装再验收
+        assemble.assemble_report(tid)
         chk = acceptance.check_topic(tid)
         a3 = next(r for r in chk["verdict"]["results"] if r["code"] == "A3")
         self.assertTrue(a3["passed"], "B3 重写后 A3 应转 pass")
@@ -526,6 +533,286 @@ class TestDaily(TopicPipelineBase):
         self.assertTrue(res["results"][0]["check"]["passed"], res["summary"])
         self.assertEqual(res["results"][0]["check"]["gaps"], [])
         self.assertIn("✓ 全过", res["summary"])
+
+
+class TestHonestAcceptance(TopicPipelineBase):
+    """v8.0.164 验收门做实：每条用例对应一个曾被占位内容钻过的漏洞。
+
+    实测背景（18 个就绪包）：15 个报告背景节是占位、16 个靠过程文档凑 A1、
+    13 个一句话陈述不是问句、16 个没有任何新颖性对照、11 个报告不含首月路线、
+    8 个正文有切坏的链接——六项检查却全部放行。
+    """
+
+    def _check_all(self, tid):
+        return {r["code"]: r for r in acceptance.check_topic(tid, dry_run=True)["verdict"]["results"]}
+
+    def test_process_documents_do_not_count_as_literature(self):
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        tstate.transition(tid, "kickoff", "测试")
+        bg = tdir / "01_background"
+        bg.mkdir(parents=True, exist_ok=True)
+        for name in ("gap-report.md", "README-index.md", "direction-calibration.md",
+                     "novelty-inventory.md", "literature-report.md", "calibration-notes.md",
+                     "method-notes.md", "extra-process-doc.md"):
+            (bg / name).write_text("过程文档，不是文献笔记。" * 20, encoding="utf-8")
+        a1 = acceptance.check_a1(tdir)
+        self.assertFalse(a1["passed"], "8 个过程文档不得让 A1 通过")
+        self.assertIn("文献 0 < 8", a1["gaps"][0])
+        self.assertEqual((a1["evidence"]["paper_notes"], a1["evidence"]["cited_refs"]), (0, 0))
+
+    def test_cited_references_count_when_notes_are_aggregated(self):
+        # NSDR 式布局：没有每篇一个的 note-*.md，文献靠 bib + 正文引用体现
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        tstate.transition(tid, "kickoff", "测试")
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        (tdir / "04_references" / "references.bib").write_text(
+            "".join("@article{k%d,\n  title={Paper %d},\n  year={2026},\n  source: [[知识页0]]\n}\n" % (i, i)
+                    for i in range(9)), encoding="utf-8")
+        (tdir / "01_background").mkdir(parents=True, exist_ok=True)
+        (tdir / "01_background" / "core-refs.md").write_text(
+            "核心文献组。" + " ".join("[ref:k%d]" % i for i in range(9)) + "\n", encoding="utf-8")
+        a1 = acceptance.check_a1(tdir)
+        self.assertEqual((a1["evidence"]["paper_notes"], a1["evidence"]["cited_refs"]), (0, 9))
+        self.assertEqual(a1["evidence"]["recent_count"], 9)
+
+    def test_report_background_placeholder_is_a_gap(self):
+        tid = self._to_ready_pkg()
+        tdir = Path(tstate.topic_dir(tid))
+        rep = (tdir / "topic-report.md").read_text(encoding="utf-8")
+        head, _, tail = rep.partition("## 二、背景调研摘要")
+        _, _, rest = tail.partition("## 三、问题定位")
+        (tdir / "topic-report.md").write_text(
+            head + "## 二、背景调研摘要\n\n（产物缺失，待深研补齐）\n\n## 三、问题定位" + rest, encoding="utf-8")
+        a1 = self._check_all(tid)["A1"]
+        self.assertFalse(a1["passed"])
+        self.assertTrue(any("背景调研摘要」为占位" in g for g in a1["gaps"]), a1["gaps"])
+
+    def test_migration_todo_note_is_not_a_novelty_comparison(self):
+        tid = self._to_ready_pkg()
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "02_problem" / "problem.md").write_text(
+            "# 问题定位（v7 迁移稿）\n\n> 迁移自 research_proposals/optimizing/x/00_research_idea.md；"
+            "新颖性对照与判据三标记待深研补齐。\n\n## 问题一句话陈述\n\n" + "综述性陈述，不是问题。" * 8 + "\n",
+            encoding="utf-8")
+        rec = tstate.load_state()["topics"][tid]
+        a2 = acceptance.check_a2(tdir, tid, rec)
+        self.assertFalse(a2["passed"])
+        self.assertTrue(any("不是可判定的问题" in g for g in a2["gaps"]), a2["gaps"])
+        self.assertTrue(any("新颖性对照」节" in g for g in a2["gaps"]), a2["gaps"])
+        self.assertEqual((a2["evidence"]["novelty_chars"], a2["evidence"]["novelty_items"]), (0, 0))
+
+    def test_real_question_with_comparison_passes_a2(self):
+        tid = self._to_ready_pkg()
+        tdir = Path(tstate.topic_dir(tid))
+        rec = tstate.load_state()["topics"][tid]
+        a2 = acceptance.check_a2(tdir, tid, rec)
+        self.assertTrue(a2["passed"], a2["gaps"])
+        self.assertTrue(a2["evidence"]["is_question"])
+        self.assertGreaterEqual(a2["evidence"]["novelty_items"], 2)
+
+    def test_report_must_contain_first_month_roadmap(self):
+        tid = self._to_ready_pkg()
+        tdir = Path(tstate.topic_dir(tid))
+        rep = (tdir / "topic-report.md").read_text(encoding="utf-8")
+        self.assertIn("首月路线", rep, "组装后报告应含首月路线")
+        cut = rep.replace("### 首月路线", "### 路线").replace("首月路线", "路线")
+        (tdir / "topic-report.md").write_text(cut, encoding="utf-8")
+        a3 = self._check_all(tid)["A3"]
+        self.assertFalse(a3["passed"])
+        self.assertTrue(any("报告未含「首月路线」" in g for g in a3["gaps"]), a3["gaps"])
+        self.assertTrue(a3["evidence"]["first_month"], "scheme.md 本身仍有首月路线")
+
+    def test_malformed_wikilink_is_a_gap_and_injector_no_longer_creates_it(self):
+        tid = self._to_ready_pkg()
+        tdir = Path(tstate.topic_dir(tid))
+        note = tdir / "01_background" / "note-0.md"
+        note.write_text(note.read_text(encoding="utf-8") + "\n此前 [[RABBIT]]ITT]] 与条纹谱两类手段。\n", encoding="utf-8")
+        self.assertEqual(acceptance.malformed_wikilinks(note.read_text(encoding="utf-8")), ["[[RABBIT]]ITT]]"])
+        self.assertFalse(self._check_all(tid)["G2"]["passed"])
+        note.write_text(note.read_text(encoding="utf-8").replace("[[RABBIT]]ITT]]", "RABBITT"), encoding="utf-8")
+        # 注入器：RABBITT 里的 RABBIT 不得被链接；原文写法与页面标题长度不同时不得吃字
+        wiki = Path(self._tmp.name) / "knowledge" / "wiki" / "concepts"
+        wiki.mkdir(parents=True, exist_ok=True)
+        (wiki / "rabbit.md").write_text('---\ntitle: "RABBIT"\n---\n\n内容\n', encoding="utf-8")
+        (wiki / "berry.md").write_text('---\ntitle: "Berry 曲率"\n---\n\n内容\n', encoding="utf-8")
+        target = tdir / "01_background" / "literature-map.md"
+        target.write_text("此前 RABBITT 与 Berry曲率偶极 两类手段。\n", encoding="utf-8")
+        from topic_pipeline import wikilinks
+        wikilinks.inject_inline_links(tdir, files=[target], project_root=Path(self._tmp.name))
+        out = target.read_text(encoding="utf-8")
+        self.assertIn("RABBITT 与", out, "拉丁词不得在更长单词内部被链接")
+        self.assertIn("[[Berry 曲率]]偶极", out, "按归一化位置切原文：不得吃掉「偶」")
+        self.assertEqual(acceptance.malformed_wikilinks(out), [])
+
+    def _to_ready_pkg(self):
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"], chk["verdict"]["gaps"])
+        return tid
+
+    def test_assemble_background_falls_back_to_reading_notes(self):
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "01_background" / "literature-map.md").unlink()
+        notes = tdir / "01_background" / "reading-notes.md"
+        notes.write_text("# 文献阅读笔记\n\n## 2601.00001\n\n这是实打实的文献笔记内容。" * 30, encoding="utf-8")
+        res = assemble.assemble_report(tid)
+        self.assertEqual(res["background_source"], "reading-notes.md")
+        rep = (tdir / "topic-report.md").read_text(encoding="utf-8")
+        sec = acceptance._report_section(rep, "背景调研摘要")
+        self.assertIn("这是实打实的文献笔记内容", sec)
+        self.assertIn("reading-notes.md", sec)
+        self.assertTrue(acceptance.check_a1(tdir, rep)["passed"])
+
+    def test_assemble_reports_missing_background_honestly(self):
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "01_background" / "literature-map.md").unlink()
+        res = assemble.assemble_report(tid)
+        self.assertEqual(res["background_source"], "")
+        self.assertFalse(acceptance.check_a1(tdir, (tdir / "topic-report.md").read_text(encoding="utf-8"))["passed"])
+
+    def test_assemble_keeps_report_within_g1(self):
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid, content_scale=6))
+        res = assemble.assemble_report(tid)
+        self.assertFalse(res["over_limit"], res["report_chars"])
+        self.assertLessEqual(len(re.sub(r"\s", "", (Path(tstate.topic_dir(tid)) / "topic-report.md").read_text(encoding="utf-8"))),
+                             constants.G1_REPORT_MAX_CHARS)
+
+
+class TestRelated(TopicPipelineBase):
+    """v8.0.164 课题间关联：共享文献/知识库页 → related 字段 + 报告「关联课题」节。"""
+
+    _PROBLEMS = [
+        "莫尔超晶格中的贝里曲率符号能否用圆偏振谐波读出",
+        "拓扑边缘态的高次谐波能否区分手征方向",
+        "二维缺陷态载流子寿命能否用皮秒超声测量",
+        "激子绝缘体的序参量能否用太赫兹脉冲翻转",
+        "量子度规张量能否用二次谐波相位直接标定",
+    ]
+
+    def _pkg(self, slug, refs, kb):
+        n = len(tstate.load_state()["topics"])
+        tid = self._register(title=f"关联测试{slug}", problem=self._PROBLEMS[n % len(self._PROBLEMS)], slug=slug)["topic_id"]
+        tstate.transition(tid, "kickoff", "测试")
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        (tdir / "04_references" / "references.bib").write_text(
+            "".join("@article{k%d,\n  title={Paper %d},\n  doi={10.1000/x%d},\n  year={2026},\n  source: [[p]]\n}\n" % (r, r, r)
+                    for r in refs), encoding="utf-8")
+        (tdir / "01_background").mkdir(parents=True, exist_ok=True)
+        (tdir / "01_background" / "reading-notes.md").write_text(
+            " ".join("[[%s]]" % k for k in kb) + "\n" + "正文内容。" * 60, encoding="utf-8")
+        (tdir / "topic-report.md").write_text(
+            "# 报告\n\n## 一、问题一句话陈述\n\n能否成立？\n\n## 五、参考文献\n\n共若干条。\n", encoding="utf-8")
+        return tid, tdir
+
+    def test_shared_refs_link_topics_and_update_report(self):
+        from topic_pipeline import related
+        a, tdir_a = self._pkg("rel-a", [1, 2, 3, 4], ["k%d" % i for i in range(7)])
+        b, _ = self._pkg("rel-b", [3, 4, 5], ["k1", "k2"])          # 共享 2 篇文献 → 关联
+        c, _ = self._pkg("rel-c", [9], ["z1"])                       # 孤立
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, a, {"related": [c]})              # 人工声明过一条关联
+            tstate.save_state(d)
+        res = related.relate_all()
+        self.assertEqual(sorted(res["changed"]), sorted([a, b]))
+        self.assertEqual(res["isolated"], [c])
+        rec = tstate.load_state()["topics"][a]
+        self.assertEqual(rec["related"], [c, b], "人工声明在前，自动关联在后")
+        self.assertEqual(rec["related_auto"]["manual"], [c])
+        self.assertEqual(list(rec["related_auto"]["links"]), [b])
+        rep = (tdir_a / "topic-report.md").read_text(encoding="utf-8")
+        self.assertIn("## 六、关联课题", rep)
+        self.assertIn("`%s`" % b, rep)
+        self.assertIn("共享文献 2 篇、共享知识库页 2 个", rep)
+        self.assertIn("人工声明关联", rep)
+        self.assertLess(rep.index("## 六、关联课题"), rep.index("## 五、参考文献"), "关联节排在参考文献之前")
+        self.assertEqual(related.relate_all()["changed"], [], "幂等：无变化不再改写")
+        self.assertEqual(rep.count(related._SECTION_START), 1, "受管区块只出现一次")
+
+    def test_assemble_attaches_related_section(self):
+        # 组装（B4）落盘后报告须带「关联课题」节——回归：assemble_report 的局部变量
+        # related 曾遮蔽同名模块，attach 调用报错被吞，报告静默缺节
+        from topic_pipeline import related
+        first = self._register()["topic_id"]
+        deep_research.deep_dive(first, runner=self._mock_runner(first))
+        assemble.assemble_report(first)
+        second = self._register(title="第二课题", problem="第二课题研究能否用双色场调控", slug="rel-second")["topic_id"]
+        deep_research.deep_dive(second, runner=self._mock_runner(second))
+        res = assemble.assemble_report(second)
+        self.assertNotIn("error", res.get("related") or {}, res.get("related"))
+        rep = (Path(tstate.topic_dir(second)) / "topic-report.md").read_text(encoding="utf-8")
+        self.assertIn("## 六、关联课题", rep)
+        self.assertIn("`%s`" % first, rep, "两个 mock 包共享 2 条 bib 文献，应互为关联")
+        # 单课题组装只刷新自己；反向关联（老课题 → 新课题）由全库刷新补齐，且幂等
+        self.assertEqual(related.relate_all()["changed"], [first], "老课题应在全库刷新时补上指向新课题的关联")
+        first_rep = (Path(tstate.topic_dir(first)) / "topic-report.md").read_text(encoding="utf-8")
+        self.assertIn("`%s`" % second, first_rep)
+        self.assertEqual(related.relate_all()["changed"], [], "全库刷新幂等")
+
+    def test_shared_kb_pages_link_topics(self):
+        from topic_pipeline import related
+        a, _ = self._pkg("kb-a", [1], ["p%d" % i for i in range(6)])
+        b, _ = self._pkg("kb-b", [2], ["p%d" % i for i in range(6)])
+        c, _ = self._pkg("kb-c", [3], ["p0", "p1", "p2", "p3"])      # 只共享 4 个，不到阈值
+        res = related.link(apply=False)
+        self.assertEqual([x["id"] for x in res[a]], [b])
+        self.assertEqual(res[c], [])
+
+    def test_report_section_yields_to_g1_limit(self):
+        from topic_pipeline import related
+        a, tdir_a = self._pkg("g1-a", [1, 2, 3, 4], ["k%d" % i for i in range(7)])
+        for i in range(3):
+            self._pkg("g1-n%d" % i, [3, 4, 20 + i], [])
+        pad = "x" * (constants.G1_REPORT_MAX_CHARS - 40)
+        (tdir_a / "topic-report.md").write_text("# 报告\n\n" + pad + "\n\n## 五、参考文献\n\n共若干条。\n", encoding="utf-8")
+        out = related.attach(a, tdir_a)
+        self.assertFalse(out["report_updated"], "加了关联节会超 G1 上限 → 不动报告")
+        self.assertNotIn("## 六、关联课题", (tdir_a / "topic-report.md").read_text(encoding="utf-8"))
+        self.assertGreater(len(out["links"]), 0, "状态里的关联照常落盘")
+
+
+class TestHandoff(TopicPipelineBase):
+    """v8.0.164 流转后的工作台衔接：启动建任务 / 归档回流知识库（经核心层脚本）。"""
+
+    def test_notify_skips_non_production_domain(self):
+        from topic_pipeline import handoff
+        tid = self._register()["topic_id"]
+        res = handoff.notify("activated", tid)
+        self.assertEqual(res.get("skipped"), "非生产数据域，跳过工作台衔接",
+                         "临时数据域上不得调用衔接脚本（会写到生产 tasks/ 与 knowledge/）")
+        self.assertFalse(handoff.notify("bogus", tid).get("ok"))
+
+    def test_notify_parses_json_and_reports_failures(self):
+        import stat
+        from topic_pipeline import handoff
+        tid = self._register()["topic_id"]
+        prod_root = handoff.PRODUCTION_TOPICS_ROOT   # 模拟生产数据域，脚本换成假的
+        good = Path(self._tmp.name) / "good.py"
+        good.write_text("import json\nprint('noise line')\nprint(json.dumps({'ok': True, 'task_id': 'TASK-1', 'created': True}))\n", encoding="utf-8")
+        bad = Path(self._tmp.name) / "bad.py"
+        bad.write_text("import sys\nprint('boom', file=sys.stderr)\nsys.exit(1)\n", encoding="utf-8")
+        ok = handoff.notify("activated", tid, script=good, topics_root=prod_root)
+        self.assertEqual((ok["ok"], ok["task_id"]), (True, "TASK-1"), "取标准输出最后一行 JSON")
+        self.assertEqual(ok["created"], True)
+        err = handoff.notify("archived", tid, script=bad, topics_root=prod_root)
+        self.assertFalse(err["ok"])
+        self.assertIn("boom", err["error"], "脚本失败须带回错误输出")
+
+    def test_handoff_script_self_check(self):
+        import subprocess
+        r = subprocess.run([sys.executable, str(SCRIPTS / "topic_handoff.py"), "--self-check"],
+                           capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 class _GitRepoTopicBase(TopicPipelineBase):

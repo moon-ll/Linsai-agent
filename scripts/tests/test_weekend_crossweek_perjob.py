@@ -437,6 +437,100 @@ class WeekendCrossweekPerJobTests(TestSuite):
         self.assert_eq(ir.get("round"), 1, "跨周重置后 round 归 1")
         self.assert_eq(ir.get("last_summaries_path"), "", "清除上周末产物指针")
 
+    def _test_crossweek_reset_syncs_job_round(self):
+        """v8.0.164：input 跨周重置把 input_round 归 1 时，须同步 job.round。
+
+        生产实测（2026-11-21/22）：上周末止于第 140 轮；跨周重置只把
+        input_round 归 1，job 仍带 round=140 → 新一周首轮写 r1、产物校验
+        按 job.round 找 r140 → 每个 tick 误判产物缺失并级联重置
+        topic_match / compose_ideas（周末 9 次，首次路由结果被重跑覆盖）。
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        p = WeekendPipeline.__new__(WeekendPipeline)
+        p.state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+        p.state = self._state_with_jobs([
+            self._job("input_deep_digest_papers", "2026-11-22T11:30:00Z", stage="input", round=140),
+            self._job("input_compose_ideas", "2026-11-22T11:33:00Z", stage="input", round=140),
+        ])
+        p.state["input_round"] = {"round": 140}
+
+        self._freeze_now(2026, 11, 28, 9, 30)  # 下一个周六的入口 cron 时刻
+        try:
+            n = p._reset_stage_for_new_week("input")
+        finally:
+            self._unfreeze()
+
+        self.assert_eq(n, 2, "两个跨周 input job 应被重置")
+        self.assert_eq(p.state["input_round"].get("round"), 1, "跨周后轮次归 1")
+        for j in p.state["jobs"]:
+            self.assert_eq(j.get("round"), 1, f"{j['job_id']} 的 round 标须与当前轮次同步")
+        # 落盘一致：重置会把状态写回 state_path
+        saved = json.loads((self.tmp_root / "memory" / "weekend-pipeline.json").read_text(encoding="utf-8"))
+        self.assert_eq([j.get("round") for j in saved["jobs"]], [1, 1], "落盘的 round 标也应同步")
+
+    def _test_verify_artifacts_heals_stale_round(self):
+        """v8.0.164：轮次标签陈旧偏高、执行结果记录的轮次产物在位 → 自愈不重置；其余照常重置。
+
+        判据是 job.result.round（deep_digest / methods_settle 落盘的实际轮次），
+       不是「job.round 与当前轮次比大小」——后者会破坏 v6.9.98 契约
+        （test_weekend_input_rounds：r2 缺 r2 文件须重置，r1 不得冒充）。
+        """
+        from weekend_pipeline.pipeline import WeekendPipeline
+
+        wkd = self.tmp_root / "memory" / "weekend-input"
+        wkd.mkdir(parents=True, exist_ok=True)
+        pattern = "memory/weekend-input/summaries-{date}-r{round}.json"
+        r1 = wkd / "summaries-2026-11-22-r1.json"
+
+        def _pipeline(job_round, result_round):
+            p = WeekendPipeline.__new__(WeekendPipeline)
+            p.state_path = self.tmp_root / "memory" / "weekend-pipeline.json"
+            digest = self._job("input_deep_digest_papers", "2026-11-22T11:30:00Z",
+                               stage="input", round=job_round, artifact=pattern)
+            if result_round is not None:
+                digest["result"] = {"success": True, "round": result_round}
+            p.state = self._state_with_jobs([
+                digest,
+                self._job("input_topic_match", "2026-11-22T11:33:00Z", stage="input",
+                          round=job_round, depends_on=["input_deep_digest_papers"]),
+            ])
+            p.state["input_round"] = {"round": 1}
+            return p
+
+        def _jobs(p):
+            return {j["job_id"]: j for j in p.state["jobs"]}
+
+        # ① 生产现场：标签 140、执行结果记录 round=1、r1 在位 → 自愈，不重置、不级联
+        r1.write_text("{}", encoding="utf-8")
+        p = _pipeline(140, 1)
+        self.assert_eq(p._verify_artifacts("input"), 0, "结果记录的轮次产物在位，不得重置（含级联）")
+        after = _jobs(p)
+        self.assert_eq(after["input_deep_digest_papers"].get("round"), 1, "round 标应认领为结果记录的轮次")
+        self.assert_eq(after["input_topic_match"]["status"], "done", "下游不得被级联重置")
+        saved = json.loads((self.tmp_root / "memory" / "weekend-pipeline.json").read_text(encoding="utf-8"))
+        self.assert_eq([j.get("round") for j in saved["jobs"]], [1, 140], "自愈结果须落盘（只改出问题的 job）")
+
+        # ② 无结果记录可依 → 不猜，按 job.round 定位（v6.9.98 契约）：r140 不在 → 重置
+        p = _pipeline(140, None)
+        self.assert_eq(p._verify_artifacts("input"), 2, "无结果记录不得拿 r1 冒充，须重置并级联")
+        self.assert_eq(_jobs(p)["input_deep_digest_papers"].get("round"), 140, "未自愈不得改 round 标")
+
+        # ③ 结果记录的轮次与标签一致（真·第 2 轮，r2 缺失，磁盘只有 r1）→ 照常重置
+        p = _pipeline(2, 2)
+        p.state["input_round"] = {"round": 2}
+        self.assert_eq(p._verify_artifacts("input"), 2, "真缺失须重置自身并级联下游")
+        after = _jobs(p)
+        self.assert_eq(after["input_deep_digest_papers"]["status"], "pending", "真缺失：自身重置")
+        self.assert_eq(after["input_topic_match"]["status"], "pending", "真缺失：下游级联重置")
+        self.assert_eq(after["input_deep_digest_papers"].get("round"), 2, "真缺失不得篡改 round 标")
+
+        # ④ 有结果记录但记录的轮次产物也不在 → 无从认领，照常重置
+        r1.unlink()
+        p = _pipeline(140, 1)
+        self.assert_eq(p._verify_artifacts("input"), 2, "无从认领的产物须重置")
+        self.assert_eq(_jobs(p)["input_deep_digest_papers"]["status"], "pending", "无从认领：自身重置")
+
     # ------------------------------------------------------------------
     # 调度
     # ------------------------------------------------------------------
@@ -456,6 +550,8 @@ class WeekendCrossweekPerJobTests(TestSuite):
             self._test_true_cross_week_resets_unfinished_jobs()
             self._test_reset_clears_repair_counters()
             self._test_input_round_back_to_one()
+            self._test_crossweek_reset_syncs_job_round()
+            self._test_verify_artifacts_heals_stale_round()
         finally:
             if getattr(self, "_owns_tmp", False):
                 self.teardown()
