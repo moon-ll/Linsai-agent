@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """课题启动包管线（v8）——每日深研调度（--daily，cron lc-topic-daily 入口）。
 
-每个工作日对队首问题候选执行：深研（B1→B3）→ 组装（B4）→ 验收自检。
+每个工作日对队首问题候选执行：深研（B1→B3）→ 组装（B4）→ 验收自检 → 提交生产数据快照。
 配额默认 1 课题/天，`memory/config/workbench.json` 可调：
     {"daily_quota": 1, "deep_research_enabled": true}
+
+末尾的快照提交（topic_pipeline.snapshot）只提交 _topics.json 与本批课题目录，
+结果记在返回值的 snapshot_commit；提交失败不影响深研产出，但 CLI 以非 0 退出。
 
 用法示例：
     python3 scripts/topic_pipeline.py --daily
@@ -15,7 +18,7 @@ from typing import Any, Dict, List, Optional
 
 from common import load_json
 
-from . import acceptance, assemble, deep_research, state
+from . import acceptance, assemble, deep_research, snapshot, state
 from .constants import DEFAULT_DAILY_QUOTA, PROJECT_ROOT
 
 _CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "workbench.json"
@@ -82,13 +85,19 @@ def run_daily(dry_run: bool = False, runner=None) -> Dict[str, Any]:
                                   "passed": bool(verdict.get("passed")), "gaps": verdict.get("gaps", []),
                                   "stage_dir_conflict": bool((chk or {}).get("stage_dir_conflict"))}
                         if isinstance(chk, dict) else chk})
-    return {
+    out = {
         "success": True,
         "quota": quota,
         "processed": len(batch),
         "results": results,
         "summary": "；".join(f"{r['topic_id']}: {_one_line(r)}" for r in results),
     }
+    if not dry_run:
+        # v8.0.163：无人值守的产出写完即提交，生产数据不悬在未提交状态
+        # （2026-11-23 教训：worker 产出数小时未提交，被一次 git 回退吞掉）
+        tids = [item["topic_id"] for item in batch]
+        out["snapshot_commit"] = snapshot.commit_topics(tids, f"topics: 每日深研自动提交 {','.join(tids)}")
+    return out
 
 
 def _one_line(r: Dict[str, Any]) -> str:

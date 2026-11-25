@@ -12,10 +12,13 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SCRIPTS))
@@ -30,6 +33,7 @@ from topic_pipeline import (  # noqa: E402
     migration,
     registration,
     similarity,
+    snapshot,
     state as tstate,
     weekend_bridge,
 )
@@ -475,6 +479,14 @@ class TestWeekendBridge(TopicPipelineBase):
         # 不存在的课题 → False
         self.assertFalse(weekend_bridge.write_supplementary_sources_v8("nope", {}, {}))
 
+    def test_snapshot_skipped_outside_git(self):
+        # v8.0.163：数据域不在 git 工作区内（临时目录）时快照提交跳过，写入本身不受影响
+        tid = self._register()["topic_id"]
+        er = weekend_bridge.enrich_from_idea_v8(tid, {"cluster_id": "c1", "background": "b", "gap": "g"})
+        self.assertTrue(er["success"])
+        self.assertTrue(er["snapshot_commit"]["ok"])
+        self.assertIn("不在 git", er["snapshot_commit"]["skipped"])
+
 
 class TestDaily(TopicPipelineBase):
     def test_daily_processes_queue(self):
@@ -514,6 +526,147 @@ class TestDaily(TopicPipelineBase):
         self.assertTrue(res["results"][0]["check"]["passed"], res["summary"])
         self.assertEqual(res["results"][0]["check"]["gaps"], [])
         self.assertIn("✓ 全过", res["summary"])
+
+
+class _GitRepoTopicBase(TopicPipelineBase):
+    """临时数据域同构为生产布局的 git 仓库（<tmp>/research_topics/），供快照提交集成测试使用。"""
+
+    def _git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        return subprocess.run(["git", *args], cwd=self._tmp.name, capture_output=True, text=True, env=env)
+
+    def _track_root(self):
+        """git init + 初始提交，返回初始 HEAD。"""
+        hooks = Path(self._tmp.name) / "no-hooks"
+        hooks.mkdir(exist_ok=True)
+        self._git("init", "-q")
+        for k, v in (("user.email", "t@example.com"), ("user.name", "t"),
+                     ("commit.gpgsign", "false"), ("core.hooksPath", str(hooks))):
+            self._git("config", k, v)
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", "init")
+        return self._git("rev-parse", "HEAD").stdout.strip()
+
+    def _committed_since(self, base):
+        return self._git("diff", "--no-renames", "--name-only", base, "HEAD").stdout.split()
+
+    def _pending(self):
+        return self._git("status", "--porcelain", "--", "research_topics").stdout
+
+
+@unittest.skipUnless(shutil.which("git"), "需要 git")
+class TestDailySnapshotCommit(_GitRepoTopicBase):
+    """v8.0.163：每日 worker 跑完即提交生产数据。
+
+    动机（2026-11-23 事故）：09:30 worker 的产出直到 17:53 才提交，其间 15:19 被
+    一次 git 回退吞掉状态记录。末尾的 test_uncommitted_output_is_lost_to_git_revert
+    是事故的对照组，test_committed_output_survives_git_revert 是处置组。
+    """
+
+    def test_daily_run_commits_worker_output(self):
+        tid = self._register()["topic_id"]
+        base = self._track_root()
+        res = daily.run_daily(runner=self._mock_runner(tid))
+        sc = res["snapshot_commit"]
+        self.assertTrue(sc["ok"] and sc.get("commit"), sc)
+        committed = self._committed_since(base)
+        self.assertIn("research_topics/_topics.json", committed)
+        self.assertTrue(all(p.startswith("research_topics/") for p in committed), committed)
+        stage = tstate.load_state()["topics"][tid]["stage"]
+        self.assertIn(f"research_topics/{stage}/{tid}/topic-report.md", committed)
+        self.assertEqual(self._pending(), "", "worker 的产出应全部提交，无残留")
+        self.assertTrue(self._git("log", "-1", "--format=%s").stdout.startswith(f"topics: 每日深研自动提交 {tid}"))
+
+    def test_committed_output_survives_git_revert(self):
+        # 处置组：产出已提交 → 会话在工作区上整树回退 + 清未跟踪文件也丢不掉
+        tid = self._register()["topic_id"]
+        self._track_root()
+        daily.run_daily(runner=self._mock_runner(tid))
+        self._git("checkout", "--", ".")
+        self._git("clean", "-fdq")
+        self.assertEqual(self._git("status", "--porcelain").stdout, "")
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "ready")
+        self.assertEqual(tstate.stage_dir_issues(tid, "ready", require_report=True), [])
+        self.assertEqual(tstate.stage_copies(tid), [self.root / "ready" / tid])
+
+    def test_uncommitted_output_is_lost_to_git_revert(self):
+        # 对照组（事故复现）：不提交就回退 → 状态记录被打回注册态，整包消失
+        tid = self._register()["topic_id"]
+        self._track_root()
+        noop = {"ok": True, "skipped": "测试停用提交"}
+        with mock.patch.object(snapshot, "commit_topics", return_value=noop):
+            res = daily.run_daily(runner=self._mock_runner(tid))
+        self.assertEqual(res["snapshot_commit"], noop)
+        self._git("checkout", "--", ".")
+        self._git("clean", "-fdq")
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "questions")
+        self.assertFalse(any((p / "topic-report.md").exists() for p in tstate.stage_copies(tid)))
+
+    def test_daily_dry_run_does_not_commit(self):
+        tid = self._register()["topic_id"]
+        base = self._track_root()
+        res = daily.run_daily(dry_run=True, runner=self._mock_runner(tid))
+        self.assertNotIn("snapshot_commit", res)
+        self.assertEqual(self._git("rev-parse", "HEAD").stdout.strip(), base)
+        self.assertEqual(self._git("diff", "--cached", "--name-only").stdout, "")
+
+    def test_daily_empty_queue_has_no_snapshot(self):
+        self.assertNotIn("snapshot_commit", daily.run_daily())
+
+    def test_daily_cli_exits_nonzero_when_commit_fails(self):
+        tid = self._register()["topic_id"]
+        self._track_root()
+        failed = {"ok": False, "error": "git add 失败: index.lock: File exists"}
+        buf = io.StringIO()
+        with mock.patch.object(snapshot, "commit_topics", return_value=failed), \
+                mock.patch.object(deep_research, "run_hermes", self._mock_runner(tid)), \
+                contextlib.redirect_stdout(buf):
+            rc = cli.main(["--daily"])
+        self.assertEqual(rc, 1)
+        self.assertIn("生产数据未提交", buf.getvalue())
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "ready", "深研产出不受影响")
+
+    def test_daily_cli_prints_commit(self):
+        tid = self._register()["topic_id"]
+        self._track_root()
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes", self._mock_runner(tid)), \
+                contextlib.redirect_stdout(buf):
+            rc = cli.main(["--daily"])
+        self.assertEqual(rc, 0)
+        self.assertIn("生产数据已提交", buf.getvalue())
+
+
+@unittest.skipUnless(shutil.which("git"), "需要 git")
+class TestWeekendBridgeSnapshot(_GitRepoTopicBase):
+    """v8.0.163：周末输入链三个写入点（注册 / 知识卡注入 / 补充信息源）写完即提交。"""
+
+    def test_weekend_bridge_writes_are_committed(self):
+        tid = self._register()["topic_id"]
+        base = self._track_root()
+        day = datetime.now(timezone.utc).strftime("%Y%m%d")
+
+        er = weekend_bridge.enrich_from_idea_v8(tid, {"cluster_id": "c1", "background": "b", "gap": "g"})
+        self.assertTrue(er["snapshot_commit"]["ok"] and er["snapshot_commit"].get("commit"), er)
+        self.assertIn(f"research_topics/questions/{tid}/01_background/knowledge-card-{day}.md",
+                      self._committed_since(base))
+        h1 = self._git("rev-parse", "HEAD").stdout.strip()
+
+        ok = weekend_bridge.write_supplementary_sources_v8(
+            tid, {"member_summaries": [{"source_id": "s1", "title": "P1", "summary": "摘要"}]},
+            {"s1": {"title": "P1", "summary": "摘要", "path": "p.md"}})
+        self.assertTrue(ok)
+        self.assertIn(f"research_topics/questions/{tid}/01_background/supplementary-sources-{day}.json",
+                      self._committed_since(h1))
+        h2 = self._git("rev-parse", "HEAD").stdout.strip()
+
+        rr = weekend_bridge.register_from_idea_v8({"title": "簇知识", "background": "x", "gap": "y",
+                                                   "cluster_id": "c9", "keywords": ["Floquet Engineering"]})
+        self.assertTrue(rr["registered"], rr)
+        self.assertTrue(rr["snapshot_commit"].get("commit"), rr)
+        self.assertIn(f"research_topics/questions/{rr['topic_id']}/topic-card.md",
+                      self._committed_since(h2))
+        self.assertEqual(self._pending(), "")
 
 
 if __name__ == "__main__":

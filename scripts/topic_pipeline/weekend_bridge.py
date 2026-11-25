@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional
 
 from common import load_json, save_json
 
-from . import registration, state
+from . import registration, snapshot, state
 from .card import append_card_event, render_card
 from . import constants as _C
 
@@ -36,6 +36,11 @@ def _cfg() -> Dict[str, Any]:
 def weekend_register_mode() -> str:
     """周末链注册模式：topics（v8 默认）/ legacy_proposals（回滚用）。"""
     return str(_cfg().get("weekend_register") or "topics")
+
+
+def _commit_snapshot(topic_id: str, what: str) -> Dict[str, Any]:
+    """无人值守写入写完即提交（v8.0.163）；结果只记录，不影响调用方的返回值。"""
+    return snapshot.commit_topics([topic_id], f"topics: 周末输入链自动提交 {what} {topic_id}")
 
 
 def _slug_from_cluster(cluster: Dict[str, Any]) -> str:
@@ -67,6 +72,7 @@ def register_from_idea_v8(idea: Dict[str, Any]) -> Dict[str, Any]:
     )
     if res.get("registered"):
         res["proposal_id"] = res["topic_id"]
+        res["snapshot_commit"] = _commit_snapshot(res["topic_id"], "注册")
     return res
 
 
@@ -90,7 +96,7 @@ def enrich_from_idea_v8(topic_id: str, idea: Dict[str, Any]) -> Dict[str, Any]:
     target.write_text(existing + ("\n\n" if existing else "") + body, encoding="utf-8")
     append_card_event(tdir / "topic-card.md", f"{state._now()} merge 知识卡注入（簇 {idea.get('cluster_id', '')}）")
     return {"success": True, "message": "知识卡已注入 01_background/", "topic_id": topic_id,
-            "proposal_id": topic_id}
+            "proposal_id": topic_id, "snapshot_commit": _commit_snapshot(topic_id, "知识卡注入")}
 
 
 def write_supplementary_sources_v8(topic_id: str, cluster: Dict[str, Any],
@@ -122,6 +128,7 @@ def write_supplementary_sources_v8(topic_id: str, cluster: Dict[str, Any],
             existing.setdefault("entries", []).append(e)
     existing["updated_at"] = state._now()
     save_json(out, existing)
+    _commit_snapshot(topic_id, "补充信息源挂载")
     return True
 
 

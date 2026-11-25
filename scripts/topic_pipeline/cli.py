@@ -114,6 +114,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("✓" if res.get("success") else "✗", res.get("summary") or res.get("skipped") or res.get("error", ""))
         for r in res.get("results", []):
             print(f"  ◐ {r['topic_id']} 深研gaps={r['deep_dive'].get('gaps', [])}")
+        # v8.0.163：生产数据快照提交结果——失败则非 0 退出，让 cron 失败流看见
+        sc = res.get("snapshot_commit") or {}
+        if sc.get("commit"):
+            print(f"  ✓ 生产数据已提交 {sc['commit']}（{len(sc['files'])} 个文件）")
+        elif sc.get("error"):
+            print(f"  ✗ 生产数据未提交（深研产出不受影响，须人工补提交）: {sc['error']}")
+            return 1
         return 0
 
     # ------------------------------------------------ 深研

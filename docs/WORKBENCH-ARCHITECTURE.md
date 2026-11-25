@@ -257,7 +257,13 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 
 | job | schedule | 入口 |
 |-----|----------|------|
-| lc-topic-daily | 30 9 * * 1-5 | `topic_pipeline.py --daily`（取队首 question 深研→集成→自检→晋级；配额 1 课题/天，`memory/config/workbench.json` 可调） |
+| lc-topic-daily | 30 9 * * 1-5 | `topic_pipeline.py --daily`（取队首 question 深研→集成→自检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调） |
+
+生产数据快照提交（v8.0.163，`topic_pipeline/snapshot.py`）：`research_topics/` 是运行中的生产数据，
+不能悬在未提交状态等人来提交（2026-11-23：worker 产出数小时未提交，被一次 git 回退吞掉状态记录）。
+每日 worker 跑完、周末输入链每个写入点之后，各提交一个只含 `_topics.json` 与相关课题目录的
+commit：路径限定（别的会话已暂存的内容不受影响）、只用 `git add` / `git commit`、不 push；
+数据域不在 git 工作区内时跳过；提交失败不影响产出，`--daily` 以非 0 退出。
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
 
 ---
