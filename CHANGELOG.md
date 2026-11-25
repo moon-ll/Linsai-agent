@@ -1,5 +1,13 @@
 # 变更记录
 
+## v8.0.162 - 2026-11-25 ati 假就绪根因取证（更正 v8.0.161 两处「未查明」）
+- 成因（两步）：① 11-23 15:19 前后，agent 开发会话（证据指向 Trae CN）用 git 把已跟踪文件还原到 HEAD——`_topics.json` 的 ati 条目被打回 11-22 注册态，`questions/<id>/topic-card.md` 被还原；② 11-24 09:30 lc-topic-daily 在该现场重走流转，旧 `move_topic_dir` 经 `topic_dir` 回退扫描（questions 先于 kickoff）把只有一张课题卡的 `questions/<id>/` 整个改名搬进 `ready/`，完整包留在 `kickoff/`
+- 取证依据：11-23 13:00 每日备份（ati 仍为 kickoff/needs_human）；git 残留 stash 提交 4a747df40（15:24:15）的工作树——`_topics.json` 与 HEAD 逐字节相同、`questions/<id>/topic-card.md` 复现；同窗口 4 组残留 stash（15:20:06 / 15:24:15 / 15:24:25 / 15:24:44，均带 untracked files 父提交）；Trae CN 快照库 121 个标签的时刻与 `logs/linsai.log` 进程启动对齐，同时段 ZCode 无 agent 会话；用修复前代码（f3417560d）在临时目录复现第②步，结果与实际一致
+- 更正：v8.0.161 所记「11-23T12:42Z 审计仍记 kickoff」不构成状态证据（该 stage 取自目录名）；「ready/ 残留空壳创建者未查明（mtime 11-23 15:19）」前提有误——该 mtime 属于被 git 还原的 `questions/<id>/`，随改名带入 `ready/`
+- 数据影响：仅 ati 的状态条目丢失（13:00 备份与 HEAD 逐课题比对仅此一条不同）；其余 16 个 ready 包的未提交改动被回退后由修复链重跑重现。按 v8.0.161 的检查逻辑回看，15:19 之后的现场会被 `workbench_monitor` 判为「阶段目录重复」，每日 worker 遇多副本会直接拒跑
+- 仍未确定：具体 git 命令无直接记录（Trae 会话库非明文，未读取）；15:19 的回退是否连带清除未跟踪文件；3 个 `.pack` 文件 mtime 为 15:24:44 的原因
+- 记录：审计文件补 `root_cause_followup`；课题卡追加更正行。无代码改动
+
 ## v8.0.161 - 2026-11-25 阶段目录冲突护栏 + ati-holography 假就绪修复
 - 缺陷：`move_topic_dir` 在目标阶段目录已存在时静默跳过搬移，而 `topic_dir` 优先信任状态记录。2026-11-24 09:30 lc-topic-daily 把 ati-holography-solid 当作全新候选重走流转（状态记录此前被重置回注册态，三步深研均「产物已存在」跳过），一秒内 questions→kickoff→ready，启动包滞留 kickoff/。看板与治理日报计「ready 18（+1）」，而 ready/ 下仅一张课题卡，网页端为空报告，监控未发现
 - 修正①：`state.transition` 预检先于改状态（`plan_move`，按磁盘全阶段扫描、不信任状态记录）——目标已存在而别处仍有副本 / 多副本来源不明 → 抛 `StageDirConflict`，状态与目录都不动；单副本而状态领先或落后于目录时，重发流转即收口
