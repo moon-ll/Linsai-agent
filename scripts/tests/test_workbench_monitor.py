@@ -6,8 +6,12 @@
 本测试用临时备份目录 + mtime 打桩验证分级告警：
   目录缺失 / 无 auto 包 → high；>54h → high；>30h → medium；新鲜 → 无告警。
 
+v8.0.161 增补阶段目录一致性（check_topics）：状态阶段 = 目录位置、无跨阶段
+副本、启动包有报告、无孤儿目录——2026-11-24 ati-holography 假就绪实例的盲区。
+
 零 LLM / 零 hermes / 零真实 backups 目录触碰。
 """
+import json
 import os
 import sys
 import tempfile
@@ -18,10 +22,12 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SCRIPTS))
 
+from topic_pipeline import constants as tconstants  # noqa: E402
 from workbench_monitor import (  # noqa: E402
     BACKUP_CRITICAL_HOURS,
     BACKUP_WARN_HOURS,
     check_backups,
+    check_topics,
 )
 
 
@@ -83,6 +89,72 @@ class TestCheckBackups(unittest.TestCase):
 
     def test_threshold_ordering(self):
         self.assertLess(BACKUP_WARN_HOURS, BACKUP_CRITICAL_HOURS)
+
+
+class TestStageDirConsistency(unittest.TestCase):
+    """v8.0.161 check_topics：阶段目录一致性（临时数据域，零真实 research_topics 触碰）。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name) / "research_topics"
+        self.root.mkdir(parents=True)
+        self._orig = tconstants.TOPICS_ROOT
+        tconstants.TOPICS_ROOT = self.root
+        self.addCleanup(self._teardown)
+
+    def _teardown(self):
+        tconstants.TOPICS_ROOT = self._orig
+        self._tmp.cleanup()
+
+    def _write_state(self, **topics):
+        (self.root / "_topics.json").write_text(
+            json.dumps({"topics": topics, "rejected": {}}, ensure_ascii=False), encoding="utf-8")
+
+    def _mk(self, stage, tid, report=True):
+        d = self.root / stage / tid
+        d.mkdir(parents=True)
+        (d / "topic-card.md").write_text("# 卡\n", encoding="utf-8")
+        if report:
+            (d / "topic-report.md").write_text("# 报告\n", encoding="utf-8")
+        return d
+
+    def test_consistent_topics_no_issue(self):
+        self._write_state(**{"general-a-20260101": {"stage": "ready"},
+                            "general-b-20260101": {"stage": "questions"},
+                            "general-c-20260101": {"stage": "archive"}})
+        self._mk("ready", "general-a-20260101")
+        self._mk("questions", "general-b-20260101", report=False)
+        self._mk("archive", "general-c-20260101")
+        self.assertEqual(check_topics(), [])
+
+    def test_split_ready_topic_flagged_high(self):
+        # 现场：状态记 ready，ready/ 只有课题卡，完整包留在 kickoff/
+        tid = "general-ati-20261122"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._mk("kickoff", tid)
+        self._mk("ready", tid, report=False)
+        issues = check_topics()
+        self.assertEqual([i["severity"] for i in issues], ["high", "high"])
+        self.assertIn("阶段目录重复", issues[0]["issue"])
+        self.assertIn("启动包不完整", issues[1]["issue"])
+
+    def test_state_ahead_of_dir_flagged(self):
+        tid = "general-a-20260101"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._mk("kickoff", tid)
+        issues = check_topics()
+        self.assertCountEqual([i["issue"].split(":")[0] for i in issues],
+                              ["阶段目录缺失", "阶段目录重复"])
+        self.assertTrue(all(i["severity"] == "high" for i in issues))
+
+    def test_orphan_dir_flagged(self):
+        self._write_state()
+        self._mk("ready", "general-orphan-20260101")
+        issues = check_topics()
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0]["severity"], "medium")
+        self.assertIn("孤儿课题目录", issues[0]["issue"])
+        self.assertIn("ready/general-orphan-20260101", issues[0]["issue"])
 
 
 if __name__ == "__main__":

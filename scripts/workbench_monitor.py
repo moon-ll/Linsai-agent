@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """工作台轻量健康检查（v8）——替代 v7 lifecycle_monitor 的精简版。
 
-检查四件事（v8 不再有优化环，监控面大幅收窄）：
+检查五件事（v8 不再有优化环，监控面大幅收窄）：
 ① cron 对账：v8 保留清单（文献/KB/备份/深研）逐个存在性校验；
-② topics 健康：kickoff 停滞（>3 天无更新）、needs_human 待办计数；
+② topics 健康：kickoff 停滞（>3 天无更新）、needs_human 待办计数、
+   阶段目录一致性（状态阶段 = 目录位置、无跨阶段副本、启动包有报告、无孤儿目录）；
 ③ 备份新鲜度：每日 auto 备份包产物级校验（cron 对账只看 job 存在性，
    11-14/11-16 两天缺包未被发现的盲区由此补上）；
 ④ KB 告警：复用 health_sensor 的知识库告警（fail-open）。
@@ -63,13 +64,27 @@ def check_crons() -> List[Dict[str, Any]]:
     return issues
 
 
+def _orphan_topic_dirs(topics: Dict[str, Any]) -> List[str]:
+    """磁盘上有、状态里无的阶段目录（返回「阶段/课题ID」）。"""
+    from topic_pipeline import constants as tconst
+    out: List[str] = []
+    for stage in tconst.STAGES:
+        root = Path(tconst.TOPICS_ROOT) / stage
+        if not root.is_dir():
+            continue
+        out += [f"{stage}/{p.name}" for p in sorted(root.iterdir())
+                if p.is_dir() and not p.name.startswith((".", "_")) and p.name not in topics]
+    return out
+
+
 def check_topics() -> List[Dict[str, Any]]:
-    """topics 健康：kickoff 停滞 + needs_human 待办。"""
+    """topics 健康：kickoff 停滞 + needs_human 待办 + 阶段目录一致性。"""
     from topic_pipeline import state as tstate
     data = tstate.load_state()
+    topics = data.get("topics") or {}
     issues: List[Dict[str, Any]] = []
     now = datetime.now(timezone.utc)
-    for tid, rec in (data.get("topics") or {}).items():
+    for tid, rec in topics.items():
         if not isinstance(rec, dict):
             continue
         if rec.get("stage") == "kickoff":
@@ -81,8 +96,18 @@ def check_topics() -> List[Dict[str, Any]]:
                                    "severity": "medium"})
             except ValueError:
                 pass
-    needs = [tid for tid, rec in (data.get("topics") or {}).items()
-             if isinstance(rec, dict) and rec.get("needs_human")]
+        # v8.0.161：阶段目录一致性（目录位置 = 状态阶段、无跨阶段副本、启动包有报告）。
+        # 2026-11-24 ati-holography 实例：看板计 18 个 ready 而其中 1 个 ready/ 下只有
+        # 课题卡，完整包留在 kickoff/——本检查与治理日报此前均未发现。
+        stage = rec.get("stage")
+        if stage in tstate.STAGES:
+            for msg in tstate.stage_dir_issues(tid, stage, require_report=stage in ("ready", "active")):
+                issues.append({"issue": msg, "severity": "high"})
+    orphans = _orphan_topic_dirs(topics)
+    if orphans:
+        issues.append({"issue": f"孤儿课题目录（不在 _topics.json）{len(orphans)} 个: {','.join(orphans[:5])}",
+                       "severity": "medium"})
+    needs = [tid for tid, rec in topics.items() if isinstance(rec, dict) and rec.get("needs_human")]
     if needs:
         issues.append({"issue": f"needs_human 待人裁决 {len(needs)} 个: {','.join(needs[:5])}",
                        "severity": "medium"})

@@ -115,6 +115,32 @@ def _run_selected(filters: List[str]) -> List[TestSuite]:
     return suites
 
 
+# 持有临时目录引用：进程退出时随 TemporaryDirectory 终结器自动清理（不残留）
+_CACHE_TMP: Optional[Any] = None
+
+
+def _isolate_module_caches() -> None:
+    """把写死在真实 memory/ 下的模块级缓存重定向到临时目录（v8.0.161）。
+
+    human_queue._STRATEGY_CACHE 是模块常量：test_human_queue_branch_masking 等
+    4 个套件经 collect_human_queue 调到 _pending_strategy_suggestions，缓存超过
+    1h TTL 时写穿真实 memory/.cache/human-queue-strategy-cache.json（该文件入
+    git，回归一次即弄脏工作区）。套件自行重定向该常量者（test_strategy_
+    dispositions）不受影响——其在 setUp 保存、teardown 还原本函数设的临时路径。
+    """
+    global _CACHE_TMP
+    if _CACHE_TMP is not None:
+        return
+    try:
+        import tempfile as _tempfile
+        import human_queue as _hq
+        _CACHE_TMP = _tempfile.TemporaryDirectory(prefix="linsai-hq-cache-")
+        _hq._STRATEGY_CACHE = Path(_CACHE_TMP.name) / "human-queue-strategy-cache.json"
+    except Exception as e:  # noqa: BLE001 —— 隔离失败不阻塞测试
+        _CACHE_TMP = None
+        print(f"⚠ 策略缓存隔离失败（不影响测试）: {e}")
+
+
 def run_tests(filters: Optional[List[str]] = None, web_ci: bool = False) -> Dict[str, Any]:
     """程序化接口：运行内测并返回结构化结果。
 
@@ -145,6 +171,7 @@ def run_tests(filters: Optional[List[str]] = None, web_ci: bool = False) -> Dict
             "summary": str,  # 人类可读摘要
         }
     """
+    _isolate_module_caches()
     if filters:
         suites = _run_selected(filters)
     else:

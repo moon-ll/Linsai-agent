@@ -171,7 +171,12 @@ class TopicsRoutesMixin:
                                 status=400)
                 return
             # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
-            moved = tstate.transition(tid, "active", "人工立项启动（工作台）")
+            try:
+                moved = tstate.transition(tid, "active", "人工立项启动（工作台）")
+            except tstate.StageDirConflict as e:  # v8.0.161：目录冲突，状态未变
+                self._send_json({"success": False, "error": str(e),
+                                 "stage_dir_conflict": True}, status=409)
+                return
             tdir = moved.get("dir") or tstate.topic_dir(tid)
             if tdir:
                 append_card_event(Path(tdir) / "topic-card.md", f"→ active（人工立项启动，工作台）")
@@ -215,7 +220,12 @@ class TopicsRoutesMixin:
                 self._send_json({"success": False, "error": f"课题不存在: {tid}"}, status=404)
                 return
             # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
-            moved = tstate.transition(tid, "archive", "收尾归档（人工，工作台）")
+            try:
+                moved = tstate.transition(tid, "archive", "收尾归档（人工，工作台）")
+            except tstate.StageDirConflict as e:  # v8.0.161：目录冲突，状态未变
+                self._send_json({"success": False, "error": str(e),
+                                 "stage_dir_conflict": True}, status=409)
+                return
             if moved.get("dir"):
                 append_card_event(Path(moved["dir"]) / "topic-card.md",
                                   f"{moved.get('from', '')} → archive（收尾归档，工作台）")

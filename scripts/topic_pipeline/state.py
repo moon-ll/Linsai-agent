@@ -78,6 +78,100 @@ def set_flag(data: Dict[str, Any], topic_id: str, key: str, value: Any) -> Dict[
     return upsert_topic(data, topic_id, {key: value})
 
 
+class StageDirConflict(RuntimeError):
+    """阶段目录冲突：磁盘上同 ID 课题目录无法安全搬移（须人工合并）。"""
+
+
+def stage_copies(topic_id: str) -> List["Path"]:  # noqa: F821
+    """全阶段扫描：磁盘上现存的同 ID 课题目录（按 STAGES 顺序）。"""
+    from pathlib import Path
+
+    return [p for p in (Path(_C.TOPICS_ROOT) / st / topic_id for st in STAGES) if p.is_dir()]
+
+
+def stage_dir_issues(topic_id: str, stage: str, require_report: bool = False) -> List[str]:
+    """阶段目录一致性核查（零写入）：目录位置须与状态阶段一致，且无跨阶段副本。
+
+    v8.0.161 新增。2026-11-24 ati-holography 实例：状态记 ready、看板计 18 个
+    启动包，而 ready/ 下只有课题卡，完整包留在 kickoff/——监控与治理日报均未发现。
+
+    Args:
+        require_report: ready/active 课题须有 topic-report.md（启动包完整）。
+
+    Returns:
+        问题说明列表；一致时为空列表。
+    """
+    from pathlib import Path
+
+    names = [p.parent.name for p in stage_copies(topic_id)]
+    issues: List[str] = []
+    if stage not in names:
+        where = f"（磁盘副本在: {','.join(names)}）" if names else "（磁盘无目录）"
+        issues.append(f"阶段目录缺失: {topic_id} 状态为 {stage} 但 {stage}/ 下无目录{where}")
+    extra = [n for n in names if n != stage]
+    if extra:
+        issues.append(f"阶段目录重复: {topic_id} 在 {stage}/ 之外另有副本: {','.join(extra)}")
+    if require_report and stage in names \
+            and not (Path(_C.TOPICS_ROOT) / stage / topic_id / "topic-report.md").exists():
+        issues.append(f"启动包不完整: {topic_id} 的 {stage}/ 目录缺 topic-report.md")
+    return issues
+
+
+def plan_move(topic_id: str, to_stage: str) -> Dict[str, Any]:
+    """阶段搬移预检（零写入）：在改状态之前判定能否安全搬移。
+
+    v8.0.161 新增。搬移来源只认磁盘扫描，不信任状态记录——状态可能已被重置
+    或领先于目录；原实现在目标目录已存在时静默返回目标，而 topic_dir 优先信任
+    状态记录，状态一旦指向目标阶段，源目录就解析成目标自身，启动包留在原阶段。
+
+    Returns:
+        {dst, src, ok, conflict}：
+        - 目标已在位且无其它副本 → src=None（幂等空操作）
+        - 目标不存在、恰有一个其它阶段副本 → src=该副本
+        - 其余情况 → ok=False + conflict 说明（调用方不得改状态）
+    """
+    from pathlib import Path
+
+    dst = Path(_C.TOPICS_ROOT) / to_stage / topic_id
+    others = [p for p in stage_copies(topic_id) if p.parent.name != to_stage]
+    plan: Dict[str, Any] = {"dst": dst, "src": None, "ok": True, "conflict": ""}
+    if len(others) > 1:
+        plan["ok"] = False
+        plan["conflict"] = (f"{topic_id} 在多个阶段目录下有副本"
+                            f"（{','.join(p.parent.name for p in others)}），无法判定搬移来源")
+    elif others and dst.exists():
+        plan["ok"] = False
+        plan["conflict"] = (f"目标 {to_stage}/{topic_id} 已存在，而 "
+                            f"{others[0].parent.name}/{topic_id} 仍有副本（须人工合并）")
+    elif others:
+        plan["src"] = others[0]
+    return plan
+
+
+def _apply_move(plan: Dict[str, Any]) -> Optional["Path"]:  # noqa: F821
+    """按预检结果执行物理搬移（预检后目标被并发创建 → 仍按冲突报错，不覆盖）。"""
+    import shutil as _shutil
+
+    src, dst = plan["src"], plan["dst"]
+    if src is None:
+        return dst if dst.exists() else None
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        raise StageDirConflict(
+            f"阶段目录冲突：搬移执行时目标 {dst.parent.name}/{dst.name} 已被并发创建")
+    _shutil.move(str(src), str(dst))
+    return dst
+
+
+def flag_dir_conflict(topic_id: str, messages: List[str]) -> None:
+    """阶段目录冲突挂起：置 needs_human 并把说明写入 check_gaps（看板/监控可见）。"""
+    with state_lock():
+        data = load_state()
+        upsert_topic(data, topic_id, {
+            "needs_human": True, "check_gaps": list(messages), "stage_dir_conflict": list(messages)})
+        save_state(data)
+
+
 def transition(topic_id: str, to_stage: str, note: str = "") -> Dict[str, Any]:
     """阶段流转唯一入口（v8.0.1）：状态 set_stage + 目录物理搬移。
 
@@ -85,8 +179,11 @@ def transition(topic_id: str, to_stage: str, note: str = "") -> Dict[str, Any]:
     否则 topic_dir 信任状态记录会指向不存在的目录（2026-11-17 全量验证发现的
     破缺点：acceptance 晋级 ready、CLI/Web activate、CLI archive 等 4 处只改状态）。
 
+    v8.0.161：预检先于改状态——目标目录已存在而别处仍有副本时抛 StageDirConflict，
+    状态与目录都不动（此前静默跳过搬移，启动包留在原阶段）。
+
     Returns:
-        {topic_id, from, to, dir}；课题不存在抛 KeyError。
+        {topic_id, from, to, dir}；课题不存在抛 KeyError，目录冲突抛 StageDirConflict。
     """
     if to_stage not in STAGES:
         raise ValueError(f"非法阶段: {to_stage}（合法值 {STAGES}）")
@@ -96,9 +193,12 @@ def transition(topic_id: str, to_stage: str, note: str = "") -> Dict[str, Any]:
         if not rec:
             raise KeyError(f"课题不存在: {topic_id}")
         from_stage = rec.get("stage", "")
+        plan = plan_move(topic_id, to_stage)
+        if not plan["ok"]:
+            raise StageDirConflict(f"阶段目录冲突：{plan['conflict']}")
         set_stage(data, topic_id, to_stage, note)
         save_state(data)
-    moved = move_topic_dir(topic_id, to_stage)
+        moved = _apply_move(plan)
     return {"topic_id": topic_id, "from": from_stage, "to": to_stage, "dir": moved}
 
 
@@ -161,21 +261,15 @@ def topic_dir(topic_id: str, stage: Optional[str] = None) -> Optional["Path"]:  
 
 
 def move_topic_dir(topic_id: str, to_stage: str) -> Optional["Path"]:  # noqa: F821
-    """阶段即目录：物理搬移课题目录到目标阶段（幂等，不覆盖已有目标）。"""
-    from pathlib import Path
-    import shutil as _shutil
+    """阶段即目录：物理搬移课题目录到目标阶段（幂等，不覆盖已有目标）。
 
-    src = topic_dir(topic_id)
-    if src is None:
-        return None
-    dst = _C.TOPICS_ROOT / to_stage / topic_id
-    if Path(src).resolve() == dst.resolve():
-        return dst
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists():
-        return dst
-    _shutil.move(str(src), str(dst))
-    return dst
+    v8.0.161：目标已存在且别处仍有副本 → 抛 StageDirConflict（不再静默跳过）。
+    状态流转请走 transition——它先预检再改状态。
+    """
+    plan = plan_move(topic_id, to_stage)
+    if not plan["ok"]:
+        raise StageDirConflict(f"阶段目录冲突：{plan['conflict']}")
+    return _apply_move(plan)
 
 
 def all_topics_for_match() -> List[Dict[str, str]]:

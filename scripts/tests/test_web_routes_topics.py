@@ -191,6 +191,21 @@ class TestWebRoutesTopics(unittest.TestCase):
         data = tstate.load_state()
         self.assertEqual(data["topics"][tid]["stage"], "archive")
 
+    def test_activate_and_archive_abort_on_dir_conflict_409(self):
+        # v8.0.161：别处另有同 ID 副本 → 409，状态与目录都不动
+        tid = self._register()
+        (self.root / "ready" / tid).mkdir(parents=True)
+        for method, action in (("_topics_activate", "activate"), ("_topics_archive", "archive")):
+            self._call(method, f"/api/topics/{tid}/{action}")
+            status, payload = self.h.last
+            self.assertEqual(status, 409, payload)
+            self.assertTrue(payload["stage_dir_conflict"])
+            self.assertIn("阶段目录冲突", payload["error"])
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "questions")
+        self.assertTrue((self.root / "questions" / tid).exists())
+        self.assertFalse((self.root / "active" / tid).exists())
+        self.assertFalse((self.root / "archive" / tid).exists())
+
     def test_check_promotes_to_ready(self):
         tid = self._register()
         self._to_ready(tid)

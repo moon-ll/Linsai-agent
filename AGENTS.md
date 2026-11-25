@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-11-20（v8.0.40 空转自动化退役：lc-zcode-worker 暂停 + ZCode 回补 automation 删除，cron 25→24）
+> 最后更新：2026-11-25（v8.0.161 阶段目录护栏：流转前预检 + 监控一致性检查；此前 v8.0.40 空转自动化退役 cron 25→24）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -97,6 +97,11 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
 | G2 | 关联明确 | related 字段显式声明 + **正文**内联 wikilink ≥5（不含「G2 补齐」凑数附录段） |
 
 同缺口补 2 次仍不过 → `needs_human` 挂起等人裁决。
+
+**阶段目录护栏（v8.0.161）**：流转前先按磁盘全阶段扫描预检——目标阶段目录已存在
+而别处仍有同 ID 副本时抛 `StageDirConflict`，状态与目录都不动并挂 `needs_human`
+（不再静默跳过搬移）。遇到冲突须人工合并副本后复检 `--check`，不要手工挪文件绕过。
+2026-11-24 ati-holography 曾因此「假就绪」（看板计 ready 而启动包滞留 kickoff/）。
 
 **正文口径（A4/G2 统一，v8.0.159）**：只统计课题自身产物
 （`01_background/` `02_problem/` `03_scheme/` 下的正文与笔记），排除
@@ -302,7 +307,7 @@ v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-tea
 
 ### 工作台辅助层
 
-- **健康检查**：`workbench_monitor.py`（cron 对账 + kickoff 停滞 + needs_human 计数 + 备份产物新鲜度 + KB 告警复用）。
+- **健康检查**：`workbench_monitor.py`（cron 对账 + kickoff 停滞 + needs_human 计数 + 阶段目录一致性 + 备份产物新鲜度 + KB 告警复用）。
 - **人机分工**：执行/修复/治理全自动（文献链+深研），**3 个法定节点人工**：
   问题候选否决（reject）、启动包采纳启动（activate）、课题收尾归档（archive）。
 - **计量账本**：`step_usage`（JSONL 月分片）继续记录全部 LLM/hermes 调用。

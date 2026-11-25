@@ -179,7 +179,11 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("✗ 仅 ready（或人工裁量 questions/kickoff）可启动，当前:", rec.get("stage"))
             return 1
         # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
-        moved = state.transition(args.activate, "active", "人工立项启动（工作台）")
+        try:
+            moved = state.transition(args.activate, "active", "人工立项启动（工作台）")
+        except state.StageDirConflict as e:  # v8.0.161：目录冲突，状态未变
+            print("✗ 启动中止（状态未变）:", e)
+            return 1
         tdir = moved.get("dir") or state.topic_dir(args.activate)
         if tdir:
             from .card import append_card_event
@@ -197,7 +201,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     if args.archive:
         # v8.0.1：transition 统一入口（状态 + 目录搬移一致）
-        state.transition(args.archive, "archive", "收尾归档（人工）")
+        try:
+            state.transition(args.archive, "archive", "收尾归档（人工）")
+        except state.StageDirConflict as e:  # v8.0.161：目录冲突，状态未变
+            print("✗ 归档中止（状态未变）:", e)
+            return 1
         print("✓ 已归档:", args.archive)
         return 0
 

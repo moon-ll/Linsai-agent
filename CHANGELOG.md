@@ -1,5 +1,17 @@
 # 变更记录
 
+## v8.0.161 - 2026-11-25 阶段目录冲突护栏 + ati-holography 假就绪修复
+- 缺陷：`move_topic_dir` 在目标阶段目录已存在时静默跳过搬移，而 `topic_dir` 优先信任状态记录。2026-11-24 09:30 lc-topic-daily 把 ati-holography-solid 当作全新候选重走流转（状态记录此前被重置回注册态，三步深研均「产物已存在」跳过），一秒内 questions→kickoff→ready，启动包滞留 kickoff/。看板与治理日报计「ready 18（+1）」，而 ready/ 下仅一张课题卡，网页端为空报告，监控未发现
+- 修正①：`state.transition` 预检先于改状态（`plan_move`，按磁盘全阶段扫描、不信任状态记录）——目标已存在而别处仍有副本 / 多副本来源不明 → 抛 `StageDirConflict`，状态与目录都不动；单副本而状态领先或落后于目录时，重发流转即收口
+- 修正②：调用方接入——每日 worker 不派活直接挂 `needs_human`；验收自检六项全过但目录不一致时不晋级（`dir_issues` 入 verdict，冲突消除后复检自动清挂起）；CLI 启动/归档中止返回 1；Web 启动/归档返回 409
+- 修正③：每日 worker 汇总行补 passed/gaps 平铺字段——原表达式读已被剥离的 verdict，「✓ 全过」分支从未可达（恒显示「◐ 缺口 」）
+- 监控：`workbench_monitor.check_topics` 增加阶段目录一致性（状态阶段 = 目录位置、无跨阶段副本、启动包有报告 → high）与孤儿课题目录（medium）；修复前对新检查实测报出 ati 两条 high
+- 数据修复：ati-holography-solid 完整包（32 个文件）由 kickoff/ 并入 ready/ 替换空壳，恢复 related（keldysh-schottky、solid-nsdr-kev-hhg）与流转历史（取自课题卡真实事件，原历史未删改）。修复前快照 backups/stage-dir-repair-20261125/（逐文件 sha256 复核），审计 research_topics/_audit/stage-dir-repair-2026-11-25.json。修复后 23 个课题零不一致、18 个 ready 包报告全部实存、`--check` 六项全过、监控恢复绿
+- 未查明：状态记录被重置回注册态的触发源（11-23T12:42Z 审计仍记 kickoff，11-24T01:30Z 前被重置）；ready/ 残留空壳目录的创建者（目录 mtime 11-23 15:19）
+- 文档：AGENTS.md 补「阶段目录护栏」；WORKBENCH-ARCHITECTURE §4 补护栏说明
+- 测试隔离：`self_test.run_tests` 入口把 `human_queue._STRATEGY_CACHE` 重定向到临时目录——此前 test_human_queue_branch_masking 等 4 个套件经 `collect_human_queue` 在缓存超过 1h TTL 时写穿真实 `memory/.cache/human-queue-strategy-cache.json`（该文件入 git，全量回归一次即弄脏工作区；带 TTL 打桩的追踪运行实测 14 次写入）
+- 测试：新增 15 例（冲突时状态与目录不动 / 多副本报错 / 目标在位幂等 / 单副本收口 / 每日 worker 复现现场 / 空壳阻断晋级与恢复 / ready 游离副本挂起 / `stage_dir_issues` / CLI 中止 / 汇总行 / 监控 4 例 / Web 409），全库 3696/3696 全绿
+
 ## v8.0.160 - 2026-11-23 B3.5 写入边界修复：prompt 绝对路径 + R3.6 legacy 域护栏
 - 缺陷：B3.5 prompt 只传文件名，hermes agent 自行在仓库搜同名文件，把改写结果写进 v7 遗留域（research_proposals/ 下 3 个文件被污染），v8 正文反而零引用（writer state.db 会话 id=174099/174158 留有证据）
 - 修正①：_build_prompt 改传正文绝对路径 + 明确「唯一允许写入的目标 / 不要写文件，由调用方落盘 / 勿在仓库其他位置寻找同名文件」

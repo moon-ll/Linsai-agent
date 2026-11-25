@@ -188,7 +188,14 @@ def deep_dive(
     # questions → kickoff 晋级（首次深研时；阶段即目录，transition 统一入口）
     data, rec = _read_state_rec(topic_id)
     if rec.get("stage") == "questions" and not dry_run:
-        moved = state.transition(topic_id, "kickoff", "进入深研")
+        try:
+            moved = state.transition(topic_id, "kickoff", "进入深研")
+        except state.StageDirConflict as e:
+            # v8.0.161：目录冲突不深研——状态未动，挂 needs_human 等人合并
+            # （2026-11-24 ati-holography：状态被重置后重走晋级，搬移静默跳过）
+            state.flag_dir_conflict(topic_id, [str(e)])
+            return {"success": False, "error": str(e), "stage_dir_conflict": True,
+                    "steps_run": [], "gaps": []}
         tdir = Path(moved["dir"]) if moved.get("dir") else tdir
         append_card_event(tdir / "topic-card.md", f"{state._now()} questions → kickoff（进入单遍深研）")
 

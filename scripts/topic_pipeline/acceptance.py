@@ -300,13 +300,19 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
     ]
     failed = [r for r in results if not r["passed"]]
     all_gaps = sorted({g for r in failed for g in r["gaps"]})
+    stage = rec.get("stage", "")
     verdict = {
         "topic_id": topic_id,
-        "stage": rec.get("stage", ""),
+        "stage": stage,
         "passed": not failed,
         "results": results,
         "gaps": all_gaps,
     }
+    # v8.0.161：阶段目录一致性——目录位置须与状态一致、无跨阶段副本、启动包须有
+    # 报告。不一致时即使六项全过也不晋级、不清缺口（挂 needs_human 等人合并）。
+    dir_issues = state.stage_dir_issues(topic_id, stage, require_report=stage in ("ready", "active"))
+    if dir_issues:
+        verdict["dir_issues"] = dir_issues
 
     if dry_run:
         return {"success": True, "dry_run": True, "verdict": verdict}
@@ -315,6 +321,12 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
     (tdir / "kickoff-check.json").write_text(
         json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    if verdict["passed"] and dir_issues:
+        state.flag_dir_conflict(topic_id, dir_issues)
+        append_card_event(tdir / "topic-card.md",
+                          f"{state._now()} 阶段目录不一致，已挂 needs_human（须人工合并）: {'；'.join(dir_issues)}")
+        return {"success": False, "topic_id": topic_id, "error": "；".join(dir_issues),
+                "stage_dir_conflict": True, "verdict": verdict}
     if verdict["passed"]:
         # v8.0.15：过检清零缺口标记对任意阶段生效——ready/active 课题复检全过时
         # 同样清残留（bsv 实例：晋级前已 in ready，旧 check_gaps 长期残留与
@@ -322,11 +334,19 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
         with state.state_lock():
             data = state.load_state()
             state.upsert_topic(data, topic_id,
-                               {"deep_dive_gaps": [], "check_gaps": [], "needs_human": False})
+                               {"deep_dive_gaps": [], "check_gaps": [], "needs_human": False,
+                                "stage_dir_conflict": []})
             state.save_state(data)
-    if verdict["passed"] and rec.get("stage") in ("kickoff",):
+    if verdict["passed"] and stage in ("kickoff",):
         # v8.0.1：transition 统一入口（状态 + 目录搬移一致；check 文件已落盘随目录走）
-        moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
+        try:
+            moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
+        except state.StageDirConflict as e:
+            # v8.0.161：目标 ready/ 已有残留目录——状态未动，挂起等人合并
+            state.flag_dir_conflict(topic_id, [str(e)])
+            append_card_event(tdir / "topic-card.md", f"{state._now()} 晋级受阻 → needs_human: {e}")
+            return {"success": False, "topic_id": topic_id, "error": str(e),
+                    "stage_dir_conflict": True, "verdict": verdict}
         new_tdir = Path(moved["dir"]) if moved.get("dir") else tdir
         append_card_event(new_tdir / "topic-card.md",
                           f"{state._now()} 验收自检全过 → ready（启动包就绪，待人工启动）")

@@ -7,8 +7,11 @@
 
 零 LLM / 零 hermes：runner 用 mock 写产物；数据域重定向到临时目录。
 """
+import contextlib
+import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -20,6 +23,7 @@ sys.path.insert(0, str(SCRIPTS))
 from topic_pipeline import (  # noqa: E402
     acceptance,
     assemble,
+    cli,
     constants,
     daily,
     deep_research,
@@ -503,6 +507,14 @@ class TestDaily(TopicPipelineBase):
         self.assertEqual(res["quota"], constants.DEFAULT_DAILY_QUOTA)
         self.assertEqual(res["processed"], 1)
 
+    def test_daily_summary_reports_pass(self):
+        # v8.0.161：汇总行原先读已被剥离的 verdict，「✓ 全过」分支从未可达
+        tid = self._register()["topic_id"]
+        res = daily.run_daily(runner=self._mock_runner(tid))
+        self.assertTrue(res["results"][0]["check"]["passed"], res["summary"])
+        self.assertEqual(res["results"][0]["check"]["gaps"], [])
+        self.assertIn("✓ 全过", res["summary"])
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -590,6 +602,166 @@ class TestTransitionInvariant(TopicPipelineBase):
             tstate.transition("general-nope-20260101", "active")
         with self.assertRaises(ValueError):
             tstate.transition(self._register()["topic_id"], "bogus-stage")
+
+    # ---------------- v8.0.161 阶段目录冲突护栏（2026-11-24 ati-holography 假就绪实例）
+
+    def _split_topic(self):
+        """复刻现场：状态被重置回 questions，questions/ 与 ready/ 各有一个空壳，
+        kickoff/ 留着完整包。"""
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.set_stage(d, tid, "questions", "测试：模拟状态被重置回注册态")
+            tstate.save_state(d)
+        for stub in ("questions", "ready"):
+            (self.root / stub / tid).mkdir(parents=True)
+            (self.root / stub / tid / "topic-card.md").write_text("# 空壳\n", encoding="utf-8")
+        return tid
+
+    def _snapshot(self, tid):
+        return {p.relative_to(self.root).as_posix(): p.stat().st_size
+                for st in constants.STAGES
+                for p in (self.root / st / tid).rglob("*") if p.is_file()}
+
+    def _to_kickoff_package(self):
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        return tid
+
+    def test_transition_conflict_keeps_state_and_dirs(self):
+        tid = self._register()["topic_id"]
+        leftover = self.root / "kickoff" / tid
+        leftover.mkdir(parents=True)
+        (leftover / "topic-card.md").write_text("残留\n", encoding="utf-8")
+        with self.assertRaises(tstate.StageDirConflict) as cm:
+            tstate.transition(tid, "kickoff", "进入深研")
+        self.assertIn("kickoff", str(cm.exception))
+        rec = tstate.load_state()["topics"][tid]
+        self.assertEqual(rec["stage"], "questions", "冲突时状态不得前进")
+        self.assertEqual(len(rec["stage_history"]), 1)
+        self.assertEqual(len(tstate.stage_copies(tid)), 2)
+        self.assertTrue((self.root / "questions" / tid).exists())
+        self.assertEqual((leftover / "topic-card.md").read_text(encoding="utf-8"), "残留\n",
+                         "残留目录不得被覆盖")
+
+    def test_transition_ambiguous_copies_raise(self):
+        tid = self._register()["topic_id"]
+        for st in ("kickoff", "ready"):
+            (self.root / st / tid).mkdir(parents=True)
+        with self.assertRaises(tstate.StageDirConflict):
+            tstate.transition(tid, "active", "测试启动")
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "questions")
+        self.assertFalse((self.root / "active" / tid).exists())
+
+    def test_transition_idempotent_when_dir_already_in_place(self):
+        tid = self._register()["topic_id"]
+        moved = tstate.move_topic_dir(tid, "kickoff")  # 目录先行、状态落后
+        self.assertEqual(Path(moved), self.root / "kickoff" / tid)
+        res = tstate.transition(tid, "kickoff", "进入深研")
+        self.assertEqual(Path(res["dir"]), self.root / "kickoff" / tid)
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "kickoff")
+        self.assertEqual(len(tstate.stage_copies(tid)), 1)
+
+    def test_transition_single_stray_copy_is_reconciled(self):
+        # 状态领先于目录（记 ready，目录还在 kickoff/，单副本）→ 重发流转即收口
+        tid = self._to_kickoff_package()
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.set_stage(d, tid, "ready", "测试：状态领先于目录")
+            tstate.save_state(d)
+        tstate.transition(tid, "ready", "补发流转")
+        self.assertTrue((self.root / "ready" / tid / "topic-report.md").exists())
+        self.assertFalse((self.root / "kickoff" / tid).exists())
+
+    def test_daily_refuses_split_topic_and_flags_human(self):
+        tid = self._split_topic()
+        before = self._snapshot(tid)
+
+        def must_not_run(profile, prompt, timeout=900):
+            raise AssertionError("目录冲突时不得派活深研")
+
+        res = daily.run_daily(runner=must_not_run)
+        self.assertIn("阶段目录冲突", res["summary"])
+        self.assertTrue(res["results"][0]["deep_dive"]["stage_dir_conflict"])
+        self.assertEqual(res["results"][0]["check"], {"skipped": "阶段目录冲突"})
+        rec = tstate.load_state()["topics"][tid]
+        self.assertEqual(rec["stage"], "questions", "冲突时状态不得前进")
+        self.assertTrue(rec["needs_human"])
+        self.assertIn("阶段目录冲突", rec["check_gaps"][0])
+        self.assertEqual(self._snapshot(tid), before, "冲突时目录不得改动")
+        self.assertEqual(daily.queue_head(3), [], "挂起后不得再进每日队列")
+
+    def test_check_blocked_by_leftover_ready_stub_then_recovers(self):
+        tid = self._to_kickoff_package()
+        stub = self.root / "ready" / tid
+        stub.mkdir(parents=True)
+        (stub / "topic-card.md").write_text("# 空壳\n", encoding="utf-8")
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"], "六项本身应全过")
+        self.assertFalse(chk["success"])
+        self.assertTrue(chk["stage_dir_conflict"])
+        self.assertTrue(chk["verdict"]["dir_issues"])
+        rec = tstate.load_state()["topics"][tid]
+        self.assertEqual(rec["stage"], "kickoff", "目录冲突时不得晋级")
+        self.assertTrue(rec["needs_human"])
+        self.assertEqual((stub / "topic-card.md").read_text(encoding="utf-8"), "# 空壳\n",
+                         "空壳不得被覆盖")
+        self.assertTrue((self.root / "kickoff" / tid / "topic-report.md").exists())
+        # 人工清掉空壳后复检 → 晋级并清挂起标记
+        (stub / "topic-card.md").unlink()
+        stub.rmdir()
+        chk2 = acceptance.check_topic(tid)
+        self.assertTrue(chk2["success"] and chk2["verdict"]["passed"], chk2)
+        rec2 = tstate.load_state()["topics"][tid]
+        self.assertEqual(rec2["stage"], "ready")
+        self.assertFalse(rec2["needs_human"])
+        self.assertEqual(rec2["check_gaps"], [])
+        self.assertEqual(rec2["stage_dir_conflict"], [])
+        self.assertTrue((self.root / "ready" / tid / "topic-report.md").exists())
+        self.assertFalse((self.root / "kickoff" / tid).exists())
+
+    def test_check_flags_ready_topic_with_stray_copy(self):
+        tid = self._to_ready()
+        stray = self.root / "kickoff" / tid
+        stray.mkdir(parents=True)
+        (stray / "topic-card.md").write_text("# 游离副本\n", encoding="utf-8")
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"] and not chk["success"])
+        rec = tstate.load_state()["topics"][tid]
+        self.assertEqual(rec["stage"], "ready")
+        self.assertTrue(rec["needs_human"])
+        self.assertTrue(any("阶段目录重复" in g for g in rec["check_gaps"]))
+        self.assertEqual((stray / "topic-card.md").read_text(encoding="utf-8"), "# 游离副本\n",
+                         "自检不得擅自删除副本")
+
+    def test_stage_dir_issues(self):
+        tid = self._register()["topic_id"]
+        self.assertEqual(tstate.stage_dir_issues(tid, "questions"), [])
+        self.assertEqual(
+            tstate.stage_dir_issues(tid, "ready"),
+            [f"阶段目录缺失: {tid} 状态为 ready 但 ready/ 下无目录（磁盘副本在: questions）",
+             f"阶段目录重复: {tid} 在 ready/ 之外另有副本: questions"])
+        shutil.move(str(self.root / "questions" / tid), str(self.root / "ready" / tid))
+        self.assertEqual(tstate.stage_dir_issues(tid, "ready"), [])
+        self.assertEqual(tstate.stage_dir_issues(tid, "ready", require_report=True),
+                         [f"启动包不完整: {tid} 的 ready/ 目录缺 topic-report.md"])
+        self.assertEqual(tstate.stage_dir_issues("general-nope-20260101", "ready"),
+                         ["阶段目录缺失: general-nope-20260101 状态为 ready 但 ready/ 下无目录（磁盘无目录）"])
+
+    def test_cli_activate_and_archive_abort_on_dir_conflict(self):
+        tid = self._register()["topic_id"]
+        (self.root / "ready" / tid).mkdir(parents=True)
+        for flag in ("--activate", "--archive"):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main([flag, tid])
+            self.assertEqual(rc, 1, flag)
+            self.assertIn("中止（状态未变）", buf.getvalue())
+        self.assertEqual(tstate.load_state()["topics"][tid]["stage"], "questions")
+        self.assertFalse((self.root / "active" / tid).exists())
+        self.assertFalse((self.root / "archive" / tid).exists())
 
     def test_migration_backfills_novelty(self):
         self._mk_legacy_two() if hasattr(self, "_mk_legacy_two") else None

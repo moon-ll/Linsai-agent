@@ -64,18 +64,38 @@ def run_daily(dry_run: bool = False, runner=None) -> Dict[str, Any]:
     for item in batch:
         tid = item["topic_id"]
         dive = deep_research.deep_dive(tid, dry_run=dry_run, runner=runner)
+        if dive.get("stage_dir_conflict"):
+            # v8.0.161：阶段目录冲突——已挂 needs_human，组装/自检一并跳过
+            results.append({"topic_id": tid, "title": item["title"], "deep_dive": dive,
+                            "assemble": {"skipped": "阶段目录冲突"},
+                            "check": {"skipped": "阶段目录冲突"}})
+            continue
         asm = assemble.assemble_report(tid, dry_run=dry_run)
         chk = acceptance.check_topic(tid, dry_run=dry_run) if not dive.get("gaps") else {"skipped": "深研有缺口"}
+        verdict = (chk or {}).get("verdict", {}) if isinstance(chk, dict) else {}
         results.append({"topic_id": tid, "title": item["title"],
                         "deep_dive": {k: v for k, v in dive.items() if k != "steps_run"},
                         "assemble": {k: v for k, v in asm.items() if k != "report"},
-                        "check": {k: v for k, v in (chk or {}).items() if k != "verdict"} if isinstance(chk, dict) else chk})
+                        # v8.0.161：补 passed/gaps 平铺字段——汇总行原先读 verdict，
+                        # 而 verdict 已在此处剥离，「✓ 全过」分支从未可达
+                        "check": {**{k: v for k, v in (chk or {}).items() if k != "verdict"},
+                                  "passed": bool(verdict.get("passed")), "gaps": verdict.get("gaps", []),
+                                  "stage_dir_conflict": bool((chk or {}).get("stage_dir_conflict"))}
+                        if isinstance(chk, dict) else chk})
     return {
         "success": True,
         "quota": quota,
         "processed": len(batch),
         "results": results,
-        "summary": "；".join(
-            f"{r['topic_id']}: {'✓ 全过' if (r.get('check') or {}).get('verdict', {}).get('passed') else '◐ 缺口 ' + ','.join((r.get('check') or {}).get('verdict', {}).get('gaps', []) or r.get('deep_dive', {}).get('gaps', []))}"
-            for r in results),
+        "summary": "；".join(f"{r['topic_id']}: {_one_line(r)}" for r in results),
     }
+
+
+def _one_line(r: Dict[str, Any]) -> str:
+    """单课题汇总行（cron 日志用）。"""
+    chk = r.get("check") or {}
+    if chk.get("stage_dir_conflict") or (r.get("deep_dive") or {}).get("stage_dir_conflict"):
+        return "✗ 阶段目录冲突（已挂 needs_human，须人工合并）"
+    if chk.get("passed"):
+        return "✓ 全过"
+    return "◐ 缺口 " + ",".join(chk.get("gaps") or (r.get("deep_dive") or {}).get("gaps", []))
