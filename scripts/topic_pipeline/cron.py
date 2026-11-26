@@ -1,17 +1,25 @@
 # -*- coding: utf-8 -*-
 """课题启动包管线（v8）——cron 安装（hermes gateway no-agent 脚本 job）。
 
-v8 深研链两个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
-    lc-topic-daily        30 9 * * 1-5   每日深研 worker
+v8 深研链三个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
+    lc-topic-input        50 8 * * *     每日输入链（发现端：文献消化→聚类→课题匹配→注册候选）
+    lc-topic-daily        30 9 * * 1-5   每日深研 worker（09:30 消费 08:50 注册的候选）
     lc-workbench-monitor  0 */6 * * *    工作台轻量健康检查
 
 幂等：同名 job 先删后建（与 lifecycle/framework 的 _cron_create_idempotent 语义一致）。
+
+v8.0.165（用户裁决 2026-11-26：输入端应每天运行）：发现端由「周末输入链」改为每日输入链。
+安装时清理 v6/v7 遗留的 lc-weekend-input* 共 10 个周末 job（同一入口周末各触发 5 次，
+保留会与每日 job 叠加、把周配额在周末提前耗尽）。清理前的 job 定义写入
+memory/v8-input-daily-cron-migration.json 供回滚。
 
 用法示例：
     python3 scripts/topic_pipeline.py --setup-cron
 """
 from __future__ import annotations
 
+import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -19,8 +27,15 @@ from .constants import PROJECT_ROOT
 
 HERMES_PROFILE_SCRIPTS = Path.home() / ".hermes" / "profiles" / "linsai" / "scripts"
 
+#: v6/v7 遗留的周末输入链 job 名前缀——v8.0.165 起由 lc-topic-input 取代，安装时清理
+LEGACY_WEEKEND_INPUT_PREFIX = "lc-weekend-input"
+#: 周末输入链 job 定义备份（回滚依据）
+LEGACY_CRON_AUDIT_PATH = PROJECT_ROOT / "memory" / "v8-input-daily-cron-migration.json"
+
 # (job 名, cron 表达式, wrapper 文件名, 说明)
 V8_CRON_JOBS = [
+    ("lc-topic-input", "50 8 * * *", "lc_topic_input.sh",
+     "每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选（发现端）"),
     ("lc-topic-daily", "30 9 * * 1-5", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
     ("lc-workbench-monitor", "0 */6 * * *", "lc_workbench_monitor.sh",
@@ -52,10 +67,12 @@ def setup_cron() -> Dict[str, Any]:
         return {"success": False, "error": f"hermes_bridge 不可用: {e}"}
 
     jobs: List[Dict[str, Any]] = []
+    removed_legacy: List[Dict[str, Any]] = []
     for name, schedule, wrapper, comment in V8_CRON_JOBS:
-        command = ("python3 scripts/topic_pipeline.py --daily"
-                   if name == "lc-topic-daily"
-                   else "python3 scripts/workbench_monitor.py")
+        command = {
+            "lc-topic-input": "python3 scripts/weekend_orchestrator.py --input",
+            "lc-topic-daily": "python3 scripts/topic_pipeline.py --daily",
+        }.get(name, "python3 scripts/workbench_monitor.py")
         _write_wrapper(wrapper, command, comment)
         existing = {j.get("name"): j.get("id") for j in hb.cron_list_profile("linsai")}
         if existing.get(name):
@@ -66,7 +83,34 @@ def setup_cron() -> Dict[str, Any]:
         )
         jobs.append({"name": name, "schedule": schedule, "wrapper": wrapper,
                      "success": res.get("success", False), "message": res.get("message", "")})
-    return {"success": all(j["success"] for j in jobs), "jobs": jobs}
+    removed_legacy = _remove_legacy_weekend_input(hb)
+    return {"success": all(j["success"] for j in jobs), "jobs": jobs,
+            "removed_legacy": removed_legacy}
+
+
+def _remove_legacy_weekend_input(hb) -> List[Dict[str, Any]]:
+    """清理 v6/v7 遗留的 lc-weekend-input* job；先备份定义再删（幂等：没有就什么都不做）。"""
+    legacy = [j for j in hb.cron_list_profile("linsai")
+              if str(j.get("name", "")).startswith(LEGACY_WEEKEND_INPUT_PREFIX)]
+    if not legacy:
+        return []
+    audit: Dict[str, Any] = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                             "why": "v8.0.165：发现端由周末输入链改为每日输入链（lc-topic-input）",
+                             "rollback": "按 removed 里的定义用 hermes --profile linsai cron add 逐个重建，"
+                                         "wrapper 脚本 ~/.hermes/profiles/linsai/scripts/lc_weekend_input.sh 未删",
+                             "removed": legacy}
+    try:
+        LEGACY_CRON_AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        LEGACY_CRON_AUDIT_PATH.write_text(
+            json.dumps(audit, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    removed = []
+    for j in legacy:
+        res = hb.cron_delete(j.get("id"))
+        removed.append({"name": j.get("name"), "schedule": j.get("schedule"),
+                        "success": res.get("success", False)})
+    return removed
 
 
 def teardown_cron() -> Dict[str, Any]:

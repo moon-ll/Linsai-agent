@@ -1,5 +1,16 @@
 # 变更记录
 
+## v8.0.165 - 2026-11-26 输入链由周末改为每日运行（发现端每天补候选）
+- 背景（用户裁决 2026-11-26）：v8 框架下发现端应每天运行。此前输入链只在周六、周日各触发 5 次（10 个 lc-weekend-input* job），问题收件箱一周只补一次；而每日深研 worker 每个工作日都要消耗候选——v8 上线以来自动注册的候选为 0，worker 一直「队列为空」
+- 新增 `weekend_pipeline/cadence.py`：节奏开关 `memory/config/workbench.json` 的 `input_daily`。false（缺省）= 周末模式，既有语义一字不改；true = 每日模式——窗口每天 23:59 前开、阶段按天重置（锚点 = 当天 00:00，每天一轮）、深读把周配额摊到每天（50/7 → 每天 8 篇，**周总量 50 不变**——那是 2026-11-15 的 token 治理裁决，每日运行不得放大）、new 课题配额改为按自然周持久计数（此前是「每次运行」上限 3，每天跑会放大 7 倍，而每个候选都触发一次整轮深研）
+- 分流点：`rounds.input_window_closed`（原周末判定改名 `weekend_window_closed` 保留）、`pipeline._reset_stage_for_new_week` 的锚点、`input_jobs` 的深读篇数上限与 new 配额余量
+- 修复一处 v8 接入遗留：`run_input_compose` 以 `success` 字段判定是否把文献簇标 linked，而 v8 的 `register_from_idea_v8` 返回 `{registered, topic_id}` 没有 `success`——注册成功后簇不会被标记，下一轮会被重复路由。v8 上线以来没有成功注册过，故未暴露。现补齐字段并计入周配额（回归 `test_input_daily_cadence`）
+- 阶段重置时一并清除上一周期的路由文件指针（与轮次重置同口径，防 compose 误读旧路由）
+- cron：新增 `lc-topic-input`（`50 8 * * *`，早于 09:30 的每日深研 worker，当天注册的候选当天可被消费）；`--setup-cron` 安装时清理 10 个 lc-weekend-input*（先备份定义到 `memory/v8-input-daily-cron-migration.json`）；监控对账清单同步
+- 上线：2026-11-26 08:32 打开 `input_daily` 并安装；线上 13 个 job 全部 active，首次运行 08:50。上线前用线上状态副本 + 冻结时钟预演：7 个 job 在工作日被正确重置并顺序执行
+- 文档：AGENTS.md 工作流程与 cron 清单、WORKBENCH-ARCHITECTURE §6.3
+- 测试：新增 `test_input_daily_cadence.py`（50 条断言：两种模式的窗口/锚点/日限、周配额摊分、new 周配额、工作日重置、cron 安装与清理、监控对账、注册后标 linked）；既有周末链套件（66/66、57/57、35/35）不回归；全库 __TOTAL__
+
 ## v8.0.164 - 2026-11-26 验收门做实 + 课题间关联 + 启动衔接 + 归档回流 + 周末链轮次修复
 - **验收门做实**（A1/A2/A3/G2，`topic_pipeline/acceptance.py`）：三处可被占位内容绕过的漏洞——A1 把 gap-report / README / 校准说明等过程文档算成文献笔记；A2 只做关键词匹配，迁移说明「新颖性对照…待深研补齐」一句话本身含关键词即通过；A3 不查报告本身。改为：文献量取「正文实引参考文献」与「每篇论文一个的笔记文件」之大（不依赖目录布局）且报告背景节非占位；一句话陈述须是可判定的问题（疑问/判定形式）且新颖性对照须有 ≥2 条实质条目；报告须含首月路线；正文不得有切坏的链接
 - **报告组装**（B4）：缺 `literature-map.md` 时背景节回退到 `reading-notes.md`（≥800 字节才算可用），确实没有则如实写缺；「首月路线」单独收录进报告（此前落在方案节截断线之后）；修 `_state_dir` 规范化路径比较（临时目录下曾误判为隔离目录）

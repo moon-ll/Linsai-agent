@@ -171,11 +171,11 @@ class WeekendPipeline:
             return 0
 
         try:
-            # 本周末锚点：最近过去的周六 00:00（本地时间）。
+            # 重置锚点（cadence 分流）：周末模式 = 最近过去的周六 00:00；
+            # 每日模式（v8.0.165）= 当天 00:00（跨天重置，每天一轮）。
             local_now = datetime.now().astimezone()
-            days_since_sat = (local_now.weekday() - 5) % 7
-            anchor = (local_now - timedelta(days=days_since_sat)).replace(
-                hour=0, minute=0, second=0, microsecond=0)
+            from .cadence import stage_anchor
+            anchor = stage_anchor(local_now)
         except Exception:
             return 0
 
@@ -312,6 +312,9 @@ class WeekendPipeline:
             ir["round"] = 1
             ir["prev_round_finished_at"] = ""
             ir["last_summaries_path"] = ""
+            # v8.0.165：路由产物指针一并清除（与 reset_input_for_new_round 同口径），
+            # 防 compose 在 topic_match 未跑成时误读上一周期的路由
+            ir["last_routes_path"] = ""
 
         if reset_count > 0:
             # 注意：调用方 sync_stage_jobs 已持有 weekend-pipeline 锁，

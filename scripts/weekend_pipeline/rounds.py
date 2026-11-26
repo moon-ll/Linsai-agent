@@ -100,7 +100,13 @@ def remaining_sources(state: Dict[str, Any]) -> Optional[int]:
 
 
 def input_window_closed(now: Optional[datetime] = None) -> bool:
-    """周末输入窗口是否已闭合（不再开新轮）。
+    """输入窗口是否已闭合（不再开新轮）——按 cadence 分流周末模式 / 每日模式（v8.0.165）。"""
+    from .cadence import window_closed
+    return window_closed(now)
+
+
+def weekend_window_closed(now: Optional[datetime] = None) -> bool:
+    """周末模式的输入窗口是否已闭合（不再开新轮）。
 
     口径（北京时间）：周六全天开；周日 23:59 前开、之后闭；工作日
     （周一至周五）恒闭——轮次接力是周末链路语义，工作日触发（如

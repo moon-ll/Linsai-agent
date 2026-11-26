@@ -40,6 +40,18 @@ except Exception:
 DEEP_DIGEST_WEEKLY_QUOTA = 50
 
 
+def _digest_batch_limit(n_papers: int, quota_left: int) -> int:
+    """本轮深读篇数上限（v8.0.165）。
+
+    单轮上限与周配额余额取小；每日模式再把周配额摊到每天——周总量不变
+    （50 篇/周是 2026-11-15 的 token 治理裁决，每日运行不得把它放大）。
+    """
+    from .cadence import digest_daily_limit
+    limit = min(int(n_papers), DIGEST_BATCH_LIMIT, max(0, int(quota_left)))
+    daily = digest_daily_limit(DEEP_DIGEST_WEEKLY_QUOTA)
+    return min(limit, daily) if daily is not None else limit
+
+
 def _iso_week_key(ts: str) -> str:
     """UTC ISO 时间戳 → "YYYY-Www" 周键（配额按自然周滚动）。"""
     from datetime import datetime
@@ -321,7 +333,7 @@ def run_input_deep_digest(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
     # ③ 计数：成功深读篇数入 state（deep_digest_quota）。
     quota = _digest_quota_state(state)
     quota_left = max(0, DEEP_DIGEST_WEEKLY_QUOTA - int(quota.get("digested") or 0))
-    batch = papers[:min(DIGEST_BATCH_LIMIT, quota_left)]
+    batch = papers[:_digest_batch_limit(len(papers), quota_left)]
 
     if papers and quota_left <= 0 and not dry_run:
         _ensure_input_dir()
@@ -856,6 +868,40 @@ def _load_all_stage_proposals() -> List[Dict[str, Any]]:
 # v7.3.22 裁决 3 + v7.3.76 quota_review_1109 执行：输入端去重/拆分/方向过滤
 # 落地且当周候选簇 27≥10，复核通过后由 2 提至 3（一次性有据放开，非默认放宽）。
 NEW_WEEKLY_QUOTA = 3
+
+
+def _new_quota_left(state: Dict[str, Any]) -> int:
+    """new 课题配额余量（v8.0.165）。
+
+    周末模式：每次运行 NEW_WEEKLY_QUOTA（历史语义不变）。
+    每日模式：按自然周持久计数——此前是「每次运行」上限，输入链每天跑会放大 7 倍，
+    而每个候选都会触发一次整轮深研。
+    """
+    from .cadence import input_daily_enabled
+    if not input_daily_enabled():
+        return NEW_WEEKLY_QUOTA
+    q = _new_quota_state(state)
+    return max(0, NEW_WEEKLY_QUOTA - int(q.get("registered") or 0))
+
+
+def _new_quota_state(state: Dict[str, Any]) -> Dict[str, Any]:
+    """读/滚动本周 new 课题配额计数器（随 job 执行落盘）。"""
+    week = _iso_week_key(now_utc())
+    q = state.get("new_topic_quota")
+    if not isinstance(q, dict) or q.get("week") != week:
+        q = {"week": week, "registered": 0, "topic_ids": []}
+        state["new_topic_quota"] = q
+    return q
+
+
+def _bump_new_quota(state: Dict[str, Any], topic_id: str) -> None:
+    """每日模式：新课题注册成功后计入本周配额。"""
+    from .cadence import input_daily_enabled
+    if not input_daily_enabled():
+        return
+    q = _new_quota_state(state)
+    q["registered"] = int(q.get("registered") or 0) + 1
+    q.setdefault("topic_ids", []).append(topic_id)
 # new 门槛成员数（与 clusters.MIN_CLUSTER_MEMBERS 对齐，弱簇只允许
 # merge/expansion 信息注入，不满足则 defer 继续积累）
 NEW_MIN_MEMBERS = 3
@@ -1062,7 +1108,7 @@ def run_input_topic_match(state: Dict[str, Any], job: Dict[str, Any], dry_run: b
 
     proposals = _load_all_stage_proposals()
     scope_terms = load_scope_terms()
-    quota_left = NEW_WEEKLY_QUOTA
+    quota_left = _new_quota_left(state)
     # 配额优先给成员最多的簇：先按成员数降序处理，先到先得
     open_c.sort(key=lambda c: len(c.get("member_source_ids", [])), reverse=True)
     pool_marked = False
@@ -1675,6 +1721,14 @@ def run_input_compose(state: Dict[str, Any], job: Dict[str, Any], dry_run: bool 
                     result = register_from_idea_v8(idea)
                 else:
                     result = lc.register_from_idea(idea, project_type="general")
+                if use_topics and isinstance(result, dict) and result.get("registered"):
+                    # v8.0.165：v8 注册返回 {registered, topic_id}，没有 success——下方
+                    # mark_linked 以 success 为据，此前 v8 注册成功后簇不标 linked，下一轮
+                    # 会被重复路由。补齐字段，并计入本周 new 配额（每日模式持久计数）。
+                    result["success"] = True
+                    result["proposal_id"] = result.get("topic_id")
+                    if not dry_run:
+                        _bump_new_quota(state, result["topic_id"])
         elif action == "merge" and target_id:
             if use_topics:
                 result = enrich_from_idea_v8(target_id, idea)

@@ -282,6 +282,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         res = setup_cron()
         for j in res.get("jobs", []):
             print(("✓ " if j["success"] else "✗ ") + f"{j['name']} {j['schedule']}")
+        removed = res.get("removed_legacy") or []
+        if removed:
+            print(f"  ✓ 已清理周末输入链遗留 job {len(removed)} 个: "
+                  + ",".join(r["name"] for r in removed if r["success"]))
+            bad = [r["name"] for r in removed if not r["success"]]
+            if bad:
+                print("  ✗ 清理失败: " + ",".join(bad))
         return 0 if res.get("success") else 1
     if args.teardown_cron:
         from .cron import teardown_cron
