@@ -40,7 +40,7 @@ def weekend_register_mode() -> str:
 
 def _commit_snapshot(topic_id: str, what: str) -> Dict[str, Any]:
     """无人值守写入写完即提交（v8.0.163）；结果只记录，不影响调用方的返回值。"""
-    return snapshot.commit_topics([topic_id], f"topics: 周末输入链自动提交 {what} {topic_id}")
+    return snapshot.commit_topics([topic_id], f"topics: 输入链自动提交 {what} {topic_id}")
 
 
 def _slug_from_cluster(cluster: Dict[str, Any]) -> str:
