@@ -47,7 +47,7 @@
 ```
 【A 文献链】（保留 v7 全部设施，自动化优势所在）
   简报 4次/天 → Gate 评分 → 深读 → 蒸馏 → 聚类 → topic_match
-      ↓ 周末输入链（compose new 动作）
+      ↓ 每日输入链（compose new 动作，每天 08:50）
       ↓
   questions/ 问题收件箱（课题候选：知识卡 + 来源簇 + 方向校准）
 
@@ -73,7 +73,7 @@
 
 | 阶段 | 目录 | 含义 | 进入方式 |
 |------|------|------|---------|
-| `questions` | `research_topics/questions/` | 问题候选，等待深研 | 周末输入链 new 动作 / 人工 `--register` |
+| `questions` | `research_topics/questions/` | 问题候选，等待深研 | 每日输入链 new 动作 / 人工 `--register` |
 | `kickoff` | `research_topics/kickoff/` | 深研进行中 | `--deep-dive`（B1→B4 顺序执行） |
 | `ready` | `research_topics/ready/` | 启动包完成，待人工启动 | 自检通过自动晋级 |
 | `active` | `research_topics/active/` | 人工已启动，正式研究中 | 用户一键启动 / `--activate` |
@@ -256,7 +256,7 @@ v8 正文反而没被改到（2026-11-23 实测三例）。R3.6 护栏为此兜�
 简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 经典文献 14:23 / 高分深读 16:23 /
 健康检查 23:30 / 每日汇总 20:00）、lc-kb-sync、lc-kb-distill、
 lc-kb-distill-pm、lc-kb-distill-night（paused）、lc-kb-distill-sunday（paused）、
-lc-weekend-input×10（input + n1-4 + r2-6，发现链核心）、lc-zcode-worker（方法卡回补
+lc-topic-input（原 lc-weekend-input×10，v8.0.165 改为每天 08:50，见 §6.3）、lc-zcode-worker（方法卡回补
 2026-11-19 收官清零，空转待裁决）、lc-daily-backup。
 
 ### 6.2 移除（v7 优化环，14 个 —— 2026-11-16 已执行，审计 `memory/v8-cron-teardown.json`）
@@ -269,11 +269,16 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 
 | job | schedule | 入口 |
 |-----|----------|------|
+| lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
 | lc-topic-daily | 30 9 * * 1-5 | `topic_pipeline.py --daily`（取队首 question 深研→集成→自检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调） |
+
+输入链节奏（v8.0.165，`weekend_pipeline/cadence.py`）：开关 `workbench.json` 的 `input_daily`（缺省 false = 周末模式，
+语义不变）。每日模式下阶段按天重置、每天一轮；深读把周配额 50 篇摊到每天 8 篇（周总量不变，2026-11-15 的 token
+治理裁决）；new 课题按自然周持久计数（上限 3/周）。08:50 早于 09:30 的每日 worker，当天注册的候选当天可被消费。
 
 生产数据快照提交（v8.0.163，`topic_pipeline/snapshot.py`）：`research_topics/` 是运行中的生产数据，
 不能悬在未提交状态等人来提交（2026-11-23：worker 产出数小时未提交，被一次 git 回退吞掉状态记录）。
-每日 worker 跑完、周末输入链每个写入点之后，各提交一个只含 `_topics.json` 与相关课题目录的
+每日 worker 跑完、输入链每个写入点之后，各提交一个只含 `_topics.json` 与相关课题目录的
 commit：路径限定（别的会话已暂存的内容不受影响）、只用 `git add` / `git commit`、不 push；
 数据域不在 git 工作区内时跳过；提交失败不影响产出，`--daily` 以非 0 退出。
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |

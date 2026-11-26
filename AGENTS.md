@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-11-26（v8.0.164 验收门做实 + 课题间关联 + 启动衔接 + 归档回流；v8.0.163 写完即提交；v8.0.161 阶段目录护栏）
+> 最后更新：2026-11-26（v8.0.165 输入链改为每日运行；v8.0.164 验收门做实 + 课题间关联 + 启动衔接 + 归档回流）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -71,7 +71,7 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
 
 ```
 【A 文献链】（保留 v7 全部设施）简报 4次/天 → Gate 评分 → 深读 → 蒸馏 → 聚类
-  → topic_match → 周末输入链 compose → questions/ 问题收件箱（A2 新颖性硬门）
+  → topic_match → 每日输入链 compose（每天 08:50）→ questions/ 问题收件箱（A2 新颖性硬门）
 
 【B 深研链】（v8 核心）每日对队首问题候选单遍深研（配额默认 1 课题/天）：
   B1 背景调研（researcher profile）→ 01_background/literature-map.md
@@ -304,15 +304,20 @@ LinSai-CoPilot/
 调用方式：`hermes --profile <p> -z <prompt>`（oneshot agent loop）；
 `topic_pipeline.hermes_runner.run_hermes` 统一封装（环境清洗 + API 错误特征检测 + 计量入账）。
 
-### v8 cron 清单（hermes gateway，共 25：22 活跃 + 3 暂停）
+### v8 cron 清单（hermes gateway，共 13，全部 active）
 
 | 组 | job |
 |----|-----|
 | 文献发现（保留） | 林赛简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 经典文献 14:23 / 高分深读 16:23 / 健康检查 23:30 / 每日汇总 20:00） |
 | 知识库治理（保留） | lc-kb-sync、lc-kb-distill、lc-kb-distill-pm、lc-kb-distill-night(paused)、lc-kb-distill-sunday(paused) |
-| 周末输入链（保留） | lc-weekend-input×10（input 周六 09:30 + n1-4 周六/周日晨 + r2-6 周日午后；发现链核心，new 路由已桥接到 topics 域） |
+| 每日输入链（v8.0.165） | **lc-topic-input**（每天 08:50：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册候选；取代原 lc-weekend-input×10——用户裁决 2026-11-26「输入端应该每天运行」） |
 | 系统（保留） | lc-daily-backup（13:00 全量 zip）；lc-zcode-worker **已于 2026-11-20 用户裁决暂停**（回补收官 3929/3929，恢复：`hermes --profile linsai cron resume lc-zcode-worker`，审计：`memory/self-optimize/automation-decommission-2026-11-20.json`） |
 | **v8 新增** | **lc-topic-daily**（工作日 09:30 深研 worker）、**lc-workbench-monitor**（6h 轻量监控） |
+
+**每日输入链口径（v8.0.165，`weekend_pipeline/cadence.py`）**：开关是 `workbench.json` 的 `input_daily`
+（删掉或设 false 即回到周末模式，既有语义不变）。每日模式下：阶段按天重置，每天一轮；深读把**周配额 50 篇
+摊到每天 8 篇，周总量不变**（50 篇/周是 2026-11-15 的 token 治理裁决）；new 课题按自然周持久计数，上限 3
+（每个候选都会触发一次整轮深研）。一次 `weekend_orchestrator.py --input` 调用会顺序跑完整轮 7 步。
 
 v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-teardown.json`）；
 安装入口统一为 `topic_pipeline.py --setup-cron`（幂等），不要再用 v7 的 `--setup-cron-v2`。
@@ -391,7 +396,7 @@ worker 在错误现场上产出一个「假就绪」课题。
 改动到 `research_topics/`（课题、状态文件）时尤其如此——这是生产数据。
 
 **管线自身的快照提交（v8.0.163）**：无人值守的写入方写完即提交，不等人来提交。每日深研
-worker（`--daily`）跑完、周末输入链每个写入点（注册 / 知识卡注入 / 补充信息源）之后，各提交
+worker（`--daily`）跑完、输入链每个写入点（注册 / 知识卡注入 / 补充信息源）之后，各提交
 一个只含 `_topics.json` 与相关课题目录的 commit（`topic_pipeline/snapshot.py`：路径限定，
 不影响别的会话已暂存的内容；不 push）。提交失败时 `--daily` 以非 0 退出，深研产出不受影响，
 但须人工补提交。
