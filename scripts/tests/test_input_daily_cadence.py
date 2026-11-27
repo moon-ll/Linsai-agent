@@ -206,8 +206,17 @@ class InputDailyCadenceTests(TestSuite):
             res = cron.setup_cron()
             removed_first = [r["name"] for r in res["removed_legacy"]]
             first_deleted = list(deleted)
+            wrapper_stat = (scripts_dir / "lc_topic_input.sh").stat()
+            wrapper_key = (wrapper_stat.st_ino, wrapper_stat.st_mtime_ns)
             jobs[:] = [j for j in jobs if not j["name"].startswith("lc-weekend-input")]   # 模拟已删除
             res2 = cron.setup_cron()
+            # 幂等重装不得改写内容未变的 wrapper（安装时另一个 job 可能正在执行它）
+            wrapper_stat2 = (scripts_dir / "lc_topic_input.sh").stat()
+            self.assert_eq((wrapper_stat2.st_ino, wrapper_stat2.st_mtime_ns), wrapper_key,
+                           "内容未变的 wrapper 不得被重写")
+            self.assert_eq(sorted(p.name for p in scripts_dir.iterdir()), [
+                "lc_topic_daily.sh", "lc_topic_discover.sh", "lc_topic_input.sh", "lc_workbench_monitor.sh"],
+                "不得残留临时文件；四个 v8 job 的 wrapper 齐备")
 
         self.assert_true(res["success"], json.dumps(res, ensure_ascii=False))
         self.assert_eq(sorted(r["name"] for r in res["removed_legacy"]), ["lc-weekend-input", "lc-weekend-input-r2"],

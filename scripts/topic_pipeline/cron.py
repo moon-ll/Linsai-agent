@@ -53,12 +53,27 @@ cd {project_root} || exit 1
 
 
 def _write_wrapper(filename: str, command: str, comment: str) -> Path:
+    """写 wrapper 脚本；内容没变则不写，要写则原子替换。
+
+    幂等安装可能发生在另一个 job 正被执行的时候（2026-11-27：08:51 安装时 08:50 的
+    输入链正在跑）。此前无条件「先清空再写」——内容虽相同，但有一个空文件窗口，
+    正在读这个脚本的 bash 可能读到截断的内容。现在：内容一致直接返回；确有变化时
+    写临时文件再 rename（正在运行的进程继续用旧 inode，不受影响）。
+    """
     HERMES_PROFILE_SCRIPTS.mkdir(parents=True, exist_ok=True)
     path = HERMES_PROFILE_SCRIPTS / filename
-    path.write_text(_WRAPPER_TEMPLATE.format(
+    content = _WRAPPER_TEMPLATE.format(
         comment=comment, project_root=PROJECT_ROOT,
-        command=command, logfile=filename.replace(".sh", ".log")), encoding="utf-8")
-    path.chmod(0o755)
+        command=command, logfile=filename.replace(".sh", ".log"))
+    try:
+        if path.read_text(encoding="utf-8") == content:
+            return path
+    except OSError:
+        pass
+    tmp = path.with_name(f".{filename}.tmp")
+    tmp.write_text(content, encoding="utf-8")
+    tmp.chmod(0o755)
+    tmp.replace(path)
     return path
 
 
