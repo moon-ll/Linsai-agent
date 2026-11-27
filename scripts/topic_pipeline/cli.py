@@ -62,6 +62,91 @@ def _print_board() -> int:
     return 0
 
 
+def _repair_one(tid: str, dry_run: bool) -> int:
+    """把一个不达标的启动包做成达标的（--repair <topic_id>）。
+
+    流程：复检（不计次）→ 修复 → 重新组装 → 复检 → 提交 → 刷新总览。不受 needs_human /
+    补齐次数限制（是人要修的）；阶段目录冲突仍会拦下。返回 0 = 达标（或预览成功）。
+    """
+    from . import gap_repair, overview, snapshot
+    chk = acceptance.check_topic(tid, dry_run=dry_run, count_failures=False)
+    if not chk.get("success"):
+        print("✗", chk.get("error"))
+        return 1
+    if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
+        print(f"✓ {tid} 已达标（六项全过），无需修复")
+        return 0
+    t0 = time.time()
+    rep = gap_repair.auto_repair(tid, dry_run=dry_run, force=True, verdict=chk["verdict"])
+    if rep.get("error"):
+        print("✗", rep["error"])
+        return 1
+    if rep.get("skipped"):
+        print("○", rep["skipped"])
+        return 1
+    p = rep["plan"]
+    if dry_run:
+        print(f"○ (预览) {tid} 将定向重研: {','.join(p['research']) or '无'}"
+              f"｜ 零 LLM 修复链: {'是' if p['zero_llm'] else '否'}")
+        for r in chk["verdict"]["results"]:
+            if not r["passed"]:
+                print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+        return 0
+    for r in rep["research"]:
+        print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
+              + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
+    if rep.get("zero_llm"):
+        print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
+    if not rep.get("acted"):
+        print("✗ 修复未产生任何改动")
+        return 1
+    assemble.assemble_report(tid)
+    chk = acceptance.check_topic(tid, count_failures=False)
+    v = chk["verdict"]
+    print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'六项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
+          f"（耗时 {round(time.time() - t0)} 秒）")
+    for r in v["results"]:
+        if not r["passed"]:
+            print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+    sc = snapshot.commit_topics([tid], f"topics: 缺口修复 {tid}（{'达标' if v['passed'] else '仍有缺口'}）",
+                                 extra_paths=[p for p in (overview.refresh_path(),) if p])
+    if sc.get("commit"):
+        print(f"  ✓ 生产数据已提交 {sc['commit']}")
+    elif sc.get("error"):
+        print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
+    return 0 if v["passed"] else 1
+
+
+def _repair_batch(dry_run: bool) -> int:
+    """--repair all：把所有「已产出、不达标」的启动包逐个修达标。
+
+    可重复执行：已达标的自动跳过（_repair_one 会报「已达标」）。连续失败 2 个即停——
+    多半是 API 额度 / 配置类的外部故障，继续跑只会白白耗时；排查后重新执行即可，已完成的不会重做。
+    深研进行中的课题不动（人工触发，见 deep_dive_in_progress）。
+    """
+    targets = []
+    data = state.load_state()
+    for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "kickoff"):
+        if deep_research.deep_dive_in_progress(tid):
+            continue
+        chk = acceptance.check_topic(tid, dry_run=True)
+        v = chk.get("verdict") or {}
+        if chk.get("success") and not v.get("passed") and not v.get("dir_issues"):
+            targets.append(tid)
+    print(f"{'○ (预览)' if dry_run else '✓'} 待修复的启动包 {len(targets)} 个")
+    for tid in targets:
+        print(f"  - {tid}")
+    streak = 0
+    for i, tid in enumerate(targets, 1):
+        print(f"[{i}/{len(targets)}] {tid}")
+        rc = _repair_one(tid, dry_run)
+        streak = streak + 1 if rc != 0 else 0
+        if not dry_run and streak >= 2:
+            print("✗ 连续 2 个修复失败，停止批处理（排查后重新执行 --repair all，已完成的不会重做）")
+            return 1
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="课题启动包管线（v8 工作台）")
     ap.add_argument("--register", action="store_true", help="注册问题候选")
@@ -84,8 +169,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="刷新课题间关联并更新报告（缺省 all=全库；--dry-run 只看结果）")
     ap.add_argument("--overview", action="store_true",
                     help="刷新启动包总览（research_topics/_audit/启动包总览.md，零 LLM；--dry-run 只打印）")
-    ap.add_argument("--repair", default="", metavar="TOPIC_ID",
-                    help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；--dry-run 只看会做什么）")
+    ap.add_argument("--repair", default="", metavar="TOPIC_ID|all",
+                    help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；"
+                         "all = 所有已产出且不达标的包逐个修，可重复执行；--dry-run 只看会做什么）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
     ap.add_argument("--reject", default="", metavar="TOPIC_ID")
     ap.add_argument("--reject-reason", default="")
@@ -156,56 +242,10 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # ------------------------------------------------ 人工触发的缺口修复
     if args.repair:
-        # v8.0.168：把不达标的启动包做成达标的。流程：复检（不计次）→ 修复 → 重新组装 → 复检 → 提交。
-        # 不受 needs_human / 补齐次数限制（是人要修的）；阶段目录冲突仍会拦下。
-        from . import gap_repair, overview, snapshot
-        tid = args.repair
-        chk = acceptance.check_topic(tid, dry_run=args.dry_run, count_failures=False)
-        if not chk.get("success"):
-            print("✗", chk.get("error"))
-            return 1
-        if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
-            print(f"✓ {tid} 已达标（六项全过），无需修复")
-            return 0
-        t0 = time.time()
-        rep = gap_repair.auto_repair(tid, dry_run=args.dry_run, force=True, verdict=chk["verdict"])
-        if rep.get("error"):
-            print("✗", rep["error"])
-            return 1
-        if rep.get("skipped"):
-            print("○", rep["skipped"])
-            return 1
-        p = rep["plan"]
-        if args.dry_run:
-            print(f"○ (预览) {tid} 将定向重研: {','.join(p['research']) or '无'}"
-                  f"｜ 零 LLM 修复链: {'是' if p['zero_llm'] else '否'}")
-            for r in chk["verdict"]["results"]:
-                if not r["passed"]:
-                    print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
-            return 0
-        for r in rep["research"]:
-            print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
-                  + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
-        if rep.get("zero_llm"):
-            print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
-        if not rep.get("acted"):
-            print("✗ 修复未产生任何改动")
-            return 1
-        assemble.assemble_report(tid)
-        chk = acceptance.check_topic(tid, count_failures=False)
-        v = chk["verdict"]
-        print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'六项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
-              f"（耗时 {round(time.time() - t0)} 秒）")
-        for r in v["results"]:
-            if not r["passed"]:
-                print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
-        sc = snapshot.commit_topics([tid], f"topics: 缺口修复 {tid}（{'达标' if v['passed'] else '仍有缺口'}）",
-                                     extra_paths=[p for p in (overview.refresh_path(),) if p])
-        if sc.get("commit"):
-            print(f"  ✓ 生产数据已提交 {sc['commit']}")
-        elif sc.get("error"):
-            print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
-        return 0 if v["passed"] else 1
+        # v8.0.168：把不达标的启动包做成达标的；v8.0.170：all = 批量（可重复执行）
+        if args.repair == "all":
+            return _repair_batch(args.dry_run)
+        return _repair_one(args.repair, args.dry_run)
 
     # ------------------------------------------------ 深研
     if args.deep_dive:

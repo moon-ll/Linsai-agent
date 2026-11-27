@@ -1113,5 +1113,89 @@ class TestProblemSync(_FixtureBase):
         self.assertIn("先读背景材料（绝对路径）", prompt)
 
 
+class TestRepairBatchAndHeal(_FixtureBase):
+    """--repair all（可重复执行的批处理）与「修复被打断」后的自愈。"""
+
+    def _broken(self, slug: str) -> str:
+        tid = self._register(title=f"待修课题 {slug}", problem=f"{slug} 课题：能否用圆偏振太赫兹调控反铁磁畴", slug=slug)["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "02_problem" / "problem.md").write_text(
+            BAD_PROBLEM + "\n" + "本课题综述贝里曲率偶极在非线性霍尔效应中的作用与现有结果。" * 4, encoding="utf-8")
+        assemble.assemble_report(tid)
+        tstate.transition(tid, "ready", "测试：放进已产出")
+        return tid
+
+    def _valid(self, slug: str) -> str:
+        tid = self._register(title=f"达标课题 {slug}", problem=f"{slug} 课题：二维材料声子谱的第一性原理计算流程", slug=slug)["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        acceptance.check_topic(tid, count_failures=False)
+        return tid
+
+    def test_repair_all_skips_valid_and_is_repeatable(self):
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        good = self._valid("batch-ok")
+        bad = self._broken("batch-gap")
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes", self._mock_runner(bad)), contextlib.redirect_stdout(buf):
+            rc = cli.main(["--repair", "all"])
+        out = buf.getvalue()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("待修复的启动包 1 个", out)
+        self.assertIn(bad, out)
+        self.assertNotIn(f"定向重研", out.split(good)[0].split("\n", 1)[1] if good in out else "", "已达标的不会被重研")
+        self.assertIn("六项全过，达标", out)
+        self.assertFalse(tstate.get_topic(tstate.load_state(), bad)["needs_human"])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc2 = cli.main(["--repair", "all"])
+        self.assertEqual(rc2, 0)
+        self.assertIn("待修复的启动包 0 个", buf.getvalue(), "可重复执行：已修好的不再出现")
+
+    def test_repair_batch_stops_after_two_consecutive_failures(self):
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        tids = [self._broken(f"batch-f{i}") for i in range(3)]
+        fail = lambda profile, prompt, timeout=900: {"success": False, "error": "模拟 API 故障", "elapsed_s": 0}   # noqa: E731
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes", fail), contextlib.redirect_stdout(buf):
+            rc = cli.main(["--repair", "all"])
+        out = buf.getvalue()
+        self.assertEqual(rc, 1)
+        self.assertIn("待修复的启动包 3 个", out)
+        self.assertIn("[1/3]", out)
+        self.assertIn("[2/3]", out)
+        self.assertNotIn("[3/3]", out, "连续 2 个失败即停")
+        self.assertIn("连续 2 个修复失败", out)
+        for tid in tids:
+            self.assertTrue((Path(tstate.topic_dir(tid)) / "02_problem" / "problem.md").exists(), "失败的原稿已移回")
+
+    def test_heal_restores_archived_draft_left_by_interrupted_repair(self):
+        tid = self._valid("heal-a")
+        tdir = Path(tstate.topic_dir(tid))
+        moved = gap_repair._archive(tdir, "problem", "20261128T000000Z")     # 模拟：归档之后进程被杀
+        self.assertEqual(len(moved), 1)
+        self.assertFalse((tdir / "02_problem" / "problem.md").exists())
+        self.assertEqual(gap_repair.heal_orphan_archive(tdir), ["02_problem/problem.md"])
+        self.assertTrue((tdir / "02_problem" / "problem.md").exists(), "归档稿已移回原位")
+        self.assertEqual(gap_repair.heal_orphan_archive(tdir), [], "无空位时什么都不做")
+        self.assertFalse(list((tdir / "_attempts").rglob("problem.md")))
+
+    def test_auto_repair_heals_before_rerunning(self):
+        tid = self._broken("heal-b")
+        tdir = Path(tstate.topic_dir(tid))
+        gap_repair._archive(tdir, "problem", "20261128T000000Z")
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid), force=True, verdict=v)
+        self.assertTrue(res["acted"], res)
+        self.assertIn("自愈", (tdir / "topic-card.md").read_text(encoding="utf-8"))
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
+
+
 if __name__ == "__main__":
     unittest.main()

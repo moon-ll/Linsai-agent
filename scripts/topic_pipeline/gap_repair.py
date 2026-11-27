@@ -30,6 +30,7 @@ R4 重组装除外）。开关：memory/config/workbench.json 的 auto_repair_en
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -181,6 +182,30 @@ def _clear_dive_gap(topic_id: str, step: str) -> None:
         state.save_state(data)
 
 
+def heal_orphan_archive(tdir: Path) -> List[str]:
+    """自愈：上一次修复中途被打断（进程被杀）会留下「原稿已归档、新稿没写出」的空位。
+
+    产物不在原位、而 _attempts/ 里有归档稿时，把最新一份归档稿移回。返回移回的相对路径。
+    没有归档稿的不动（那不是修复留下的空位）。
+    """
+    back: List[str] = []
+    att = tdir / "_attempts"
+    if not att.is_dir():
+        return back
+    for targets in RESEARCH_TARGETS.values():
+        for rel in targets:
+            if (tdir / rel).exists():
+                continue
+            cands = sorted(att.glob(f"*/{rel}"))
+            if not cands:
+                continue
+            dst = tdir / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(cands[-1], dst)
+            back.append(rel)
+    return back
+
+
 def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
                 project_root: Optional[Path] = None, force: bool = False,
                 verdict: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -221,6 +246,11 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
         return out
 
     from . import deep_research, repair
+    # 上一次修复若被打断（进程被杀），先把留在 _attempts/ 的原稿放回原位，再从头来
+    healed = heal_orphan_archive(tdir)
+    if healed:
+        append_card_event(tdir / "topic-card.md",
+                          f"{state._now()} 自愈：上次修复被打断，已把归档的原稿移回原位（{'、'.join(healed)}）")
     root = Path(project_root) if project_root is not None else Path(_C.TOPICS_ROOT).parent
     card = tdir / "topic-card.md"
     # 写入边界护栏（同 R3.6）：LLM 步骤前后比对 legacy 域指纹

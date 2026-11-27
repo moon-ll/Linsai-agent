@@ -824,6 +824,14 @@ class TestDiscovery(TopicPipelineBase):
 
     NOW = datetime(2026, 11, 27, 1, 5, tzinfo=timezone.utc)
 
+    def setUp(self):
+        super().setUp()
+        # 配额类用例不读生产配置：workbench.json 的 discovery_weekly_quota 是可调的运营参数
+        # （v8.0.170 起为 5），用例按缺省值 3 断言，所以把配置打桩成空
+        patcher = mock.patch.object(daily, "_config", return_value={})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def _papers(self):
         """近两周窗口的文献：3 篇在范式内、1 篇离题、1 篇在窗口外。"""
         inp = Path(self._tmp.name) / "memory" / "weekend-input"

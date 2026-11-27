@@ -242,7 +242,9 @@ agent 运行（2026-11-27 生产实测：B1 约 10、B2 约 11–13、B3 约 8 �
 
 **人工触发的修复（v8.0.168）**：`python3 scripts/topic_pipeline.py --repair <topic_id>` 把已产出但不达标的包
 做成达标的——复检（不计次）→ 修复（`auto_repair(force=True)`：不受 `needs_human` 与补齐次数限制，阶段目录
-冲突仍拦）→ 重新组装 → 复检 → 提交。存量 v7 迁移包多数只差问题定位（A2），一次约 13 分钟（试点实测）。
+冲突仍拦）→ 重新组装 → 复检 → 提交。`--repair all`（v8.0.170）对全部已产出且不达标的包逐个执行，可重复执行，
+连续失败 2 个即停；修复中途被打断留下的空位（原稿已归档、新稿没写出）由下一次修复自动移回原稿。
+存量 v7 迁移包多数只差问题定位（A2），一次约 13 分钟（试点实测）。
 这些包的方案分解仍是 v7 迁移稿（多方向并列，未必对准重写后的问题定位；验收 A3 只查结构）——总览的「方案」列
 标出原生 / 迁移稿。B2 完成后课题卡与状态的「一句话问题」同步为问题定位的陈述；B2 提示词附既有课题清单
 与课题目录里实际存在的背景材料。
@@ -311,7 +313,7 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 | job | schedule | 入口 |
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
-| lc-topic-discover | 5 9 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 3，`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调） |
+| lc-topic-discover | 5 9 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调） |
 | lc-topic-daily | 30 9 * * 1-5 | `topic_pipeline.py --daily`（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过） |
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
 
@@ -338,7 +340,9 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
    `research_topics/_audit/discovery-<日期>.json`（含被拒候选与原因、配额满后顺延的候选）。
 5. **回流**：被拒候选连同原因进入之后 14 天的提示词，避免模型每天原样重提同一批。
 
-周配额 3（按自然周持久计数，与输入链 new 课题配额同口径）——每个注册的候选都会触发一次整轮深研，不宜调高。
+周配额是有意识的成本闸门（按自然周持久计数）——每个注册的候选都会触发一次整轮深研（约 30 分钟）。
+**v8.0.170 起为 5**（用户 2026-11-28「持续产出优化」）：正好用满工作日每天 1 个的深研 worker，每周约 2.5 小时模型时间；
+再往上调须同时提高 `daily_quota` 或让 worker 在周末也跑。
 2026-11-27 首次真实试跑（dry-run）：158 篇窗口文献 → 提议 5 个 → 通过 2 个。
 
 **尚未做**：新文献并入**已有课题**的仲裁区间。新文献现在既进不了已有簇、也成不了新簇，已有课题拿不到

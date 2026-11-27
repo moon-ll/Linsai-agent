@@ -26,7 +26,11 @@
 - 用户关心的是**产出高质量、有效（验收达标）启动包的效率**。排工作优先级只看一条：能不能让
   达标的启动包更多、更快、质量更高。
 - 产出物要归纳整理好：`research_topics/_audit/启动包总览.md`（`--overview`，自动刷新）一页看清
-  哪些达标可用、哪些不达标及缺什么、在途多少；不达标的包用 `--repair <id>` 修达标。
+  哪些达标可用、哪些不达标及缺什么、在途多少；不达标的包用 `--repair <id>` 修达标，
+  `--repair all` 一条命令修完所有已产出且不达标的包（可重复执行；连续失败 2 个即停）。
+- **持续产出优化（用户 2026-11-28）**：按上述目标持续推进，不必逐项请示。有成本含义的调整（配额、
+  批量重研）要如实写进 CHANGELOG 与配置说明，并保持一键可改回。修复中途被打断留下的空位
+  （原稿已归档、新稿没写出）由下一次修复自动移回（`gap_repair.heal_orphan_archive`）。
 
 **为什么放弃 v7 全流程自动化**（用户裁决三条根因）：完整项目书内容庞杂难以自动化
 优化好；多轮评审优化 token 消耗过大；上下文限制下自动化不擅长多方信息与跨时间
@@ -217,7 +221,7 @@ R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给�
 python3 scripts/topic_pipeline.py --list                    # 课题看板
 python3 scripts/topic_pipeline.py --discover [--dry-run]   # 每日问题发现（cron 入口；--dry-run 只看不注册）
 python3 scripts/topic_pipeline.py --overview [--dry-run]   # 启动包总览：达标 / 不达标 / 在途（零 LLM；每日自动刷新）
-python3 scripts/topic_pipeline.py --repair <topic_id> [--dry-run]  # 把不达标的启动包修达标（人工触发；约 13 分钟起）
+python3 scripts/topic_pipeline.py --repair <topic_id>|all [--dry-run]  # 把不达标的启动包修达标（all=全部，可重复执行；约 13 分钟/个）
 python3 scripts/topic_pipeline.py --register --title "..." --problem "..." --slug "..."
 python3 scripts/topic_pipeline.py --daily                   # 每日深研 worker（cron 入口）
 python3 scripts/topic_pipeline.py --deep-dive <topic_id>    # 手动深研（可 --steps background,problem）
@@ -270,11 +274,11 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.169，2026-11-27）**：
-- `--module`：**3868/3868 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+**当前基线（v8.0.170，2026-11-28）**：
+- `--module`：**3872/3872 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
   v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
   v8.0.166 每日问题发现 `TestDiscovery` 10 例 + cron wrapper 2 条断言、v8.0.167 `test_native_formats` 42 例、
-  v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例；逐版数字见 CHANGELOG 各条末尾）。
+  v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例、v8.0.170 批量修复与自愈 4 例；逐版数字见 CHANGELOG 各条末尾）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
   验收自检/迁移/周末桥接/每日调度/每日问题发现，零 hermes；LLM 一律 mock）与
@@ -373,7 +377,7 @@ LinSai-CoPilot/
 | 文献发现（保留） | 林赛简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 经典文献 14:23 / 高分深读 16:23 / 健康检查 23:30 / 每日汇总 20:00） |
 | 知识库治理（保留） | lc-kb-sync、lc-kb-distill、lc-kb-distill-pm、lc-kb-distill-night(paused)、lc-kb-distill-sunday(paused) |
 | 每日输入链（v8.0.165） | **lc-topic-input**（每天 08:50：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册候选；取代原 lc-weekend-input×10——用户裁决 2026-11-26「输入端应该每天运行」） |
-| **每日问题发现（v8.0.166）** | **lc-topic-discover**（每天 09:05：LLM 读近两周新消化的文献 → 找出未被现有课题覆盖的方向 → 提候选问题；零 LLM 硬规则把关后注册；周配额 3） |
+| **每日问题发现（v8.0.166）** | **lc-topic-discover**（每天 09:05：LLM 读近两周新消化的文献 → 找出未被现有课题覆盖的方向 → 提候选问题；零 LLM 硬规则把关后注册；周配额 5，v8.0.170 起） |
 | 系统（保留） | lc-daily-backup（13:00 全量 zip）；lc-zcode-worker **已于 2026-11-20 用户裁决暂停**（回补收官 3929/3929，恢复：`hermes --profile linsai cron resume lc-zcode-worker`，审计：`memory/self-optimize/automation-decommission-2026-11-20.json`） |
 | **v8 新增** | **lc-topic-daily**（工作日 09:30 深研 worker）、**lc-workbench-monitor**（6h 轻量监控） |
 
@@ -390,7 +394,10 @@ LinSai-CoPilot/
 问句形式（15–300 字且为疑问句）；≥3 篇支撑文献且逐字取自清单（不许凭记忆补）；命中课题组范式的支撑文献
 ≥2 篇且过半；写明与最接近课题的实质差异；注册时再过 A2 新颖性硬门。被拒候选记入
 `research_topics/_audit/discovery-<日期>.json` 并回流进之后 14 天的提示词；配额满了之后仍合格的记为「顺延」。
-每天 1 次 LLM 调用；每个注册的候选会触发一次整轮深研，所以周配额 3 不宜调高。
+每天 1 次 LLM 调用；每个注册的候选会触发一次整轮深研（约 30 分钟），所以周配额是有意识的成本闸门。
+**v8.0.170 起设为 5**（`workbench.json` 的 `discovery_weekly_quota`），正好用满工作日每天 1 个的深研 worker，
+每周约 2.5 小时模型时间；此前是 3，worker 每周空闲 2 天。再往上调须同时提高 `daily_quota` 或让 worker
+在周末也跑，否则候选只会在队列里堆积。
 开关与配额在 `memory/config/workbench.json`：`{"discovery_enabled": true, "discovery_weekly_quota": 3}`。
 **尚未做**：放宽「新文献并入已有课题」的仲裁区间（新文献现在既进不了已有簇、也成不了新簇，
 已有课题拿不到补充文献）。

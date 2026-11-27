@@ -38,7 +38,7 @@ V8_CRON_JOBS = [
     ("lc-topic-input", "50 8 * * *", "lc_topic_input.sh",
      "每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选（发现端）"),
     ("lc-topic-discover", "5 9 * * *", "lc_topic_discover.sh",
-     "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额 3）"),
+     "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额见 workbench.json）"),
     ("lc-topic-daily", "30 9 * * 1-5", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
     ("lc-workbench-monitor", "0 */6 * * *", "lc_workbench_monitor.sh",
