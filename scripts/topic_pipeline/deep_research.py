@@ -11,6 +11,7 @@ researcher / analyst / writer profile，skill 纪律经 skill_loader 注入
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -57,8 +58,12 @@ def _load_card_fields(tdir: Path) -> Dict[str, Any]:
     return parse_card(tdir / "topic-card.md")
 
 
-def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
-    """构造深研派活 prompt（中文自然语言，产物契约明确）。"""
+def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] = None) -> str:
+    """构造深研派活 prompt（中文自然语言，产物契约明确）。
+
+    Args:
+        note: 追加在任务说明之前的附加说明（v8.0.167 缺口定向重研：上次验收未通过的原因）
+    """
     problem = fields.get("problem", "")
     title = fields.get("title", "")
     common_head = (
@@ -70,6 +75,8 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
         f"池中无记录不得写入，禁止凭记忆杜撰文献与数值。\n"
         f"课题卡：{tdir / 'topic-card.md'}（先读）\n"
     )
+    if note:
+        common_head += "\n" + note.rstrip() + "\n\n"
     if step == "background":
         return common_head + (
             "任务（B1 背景调研）：产出 01_background/literature-map.md——\n"
@@ -77,8 +84,13 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
             "② 核心文献组：≥8 篇关键文献（含 ≥3 篇近 24 个月），每篇给出：出处、"
             "与本问题的关系一句话、关键数值/结论（原样保留并注明出处）；\n"
             "③ 知识库关联：列出可关联的 [[知识库页]]（检索 knowledge/wiki/）；\n"
-            "④ 检索到的文献条目同步写入 04_references/references.bib，"
-            "每条末行注明 `source: <KB页名|raw/papers路径|检索池>`（A4 溯源要求）。\n"
+            # v8.0.167：写法与 citations / acceptance 实际认的格式逐条对应——2026-11-27 首个真实
+            # 深研包按旧写法产出了 163 个 [ref:N] 与逐条定义行，却没有任何机制建立 N→bib 键的对应
+            "④ 检索到的文献条目同步写入 04_references/references.bib：每个条目含 "
+            "`source = {KB页名|raw/papers路径|检索来源}` 溯源字段，且 note 字段以本条的 [ref:N] 开头；"
+            "未被正文引用的条目不要写入（A4 要求 ≥60% 的条目被正文实际引用）；\n"
+            "⑤ 文献地图末尾给出编号文献表：每条一行「[ref:N] 第一作者 et al., 期刊 卷, 页 (年份) "
+            "— arXiv:ID 或 DOI」，N 与正文引用一一对应（验收据此把 [ref:N] 对到 bib 条目）。\n"
             "可用工具：多源学术检索与本地知识库检索。完成后写文件，不重复粘贴全文。\n"
             "【时间预算】本步限时 30 分钟：先完成检索骨架并尽早把 literature-map.md 与 references.bib "
             "落盘（先写后补），避免超时零产物。\n"
@@ -94,9 +106,11 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
             "疑问词或问号），单一、具体、可检验，禁止罗列多个问题，禁止写成领域综述；"
             "小节标题含「问题一句话陈述」；\n"
             "② 为什么是这个问题（现状与空白，≤5 段，带文献锚点）；\n"
-            "③ 新颖性对照：小节标题含「新颖性对照」或「差异点」，逐条编号列出与既有工作 / "
-            "既有课题（本库 research_topics/ 下的其它课题）的实质差异（≥3 条，每条说清"
+            "③ 新颖性对照：小节标题含「新颖性对照」或「差异点」，逐条编号（1. 2. 3. …）列出与"
+            "既有工作 / 既有课题（本库 research_topics/ 下的其它课题）的实质差异（≥3 条，每条说清"
             "对方做了什么、本课题不同在哪）；只写「待深研补齐」不算对照；\n"
+            "⑤ 引用写法：正文用 [ref:<bib 键>] 引用 04_references/references.bib 的条目；若另用标签"
+            "（如 [R1]），须在文末给出「引用索引」表：| [R1] | 文献 | bib 键 | 用到的关键事实 |。\n"
             "④ 可检验判据：给出 3-5 条判据，每条标注 [V]（已核实外部文献）/ "
             "[P]（自设阈值，说明理由）/ [D]（需预研标定）。\n"
             + _skill_block("problem")
@@ -109,16 +123,61 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any]) -> str:
             "③ 风险与备选路线：每个关键步骤一条 fallback；\n"
             "④ 方法学素材：检索 knowledge/wiki/methods/ 与论文方法卡，"
             "把可用方法的参数（含单位与出处）写进对应步骤（参数溯源纪律）。\n"
-            "同步更新 04_references/references.bib（新增引用补 source 溯源行）。\n"
+            "同步更新 04_references/references.bib（新增引用的条目含 source = {…} 溯源字段；"
+            "bib 只登记论文，库内方法页 / 概念页在正文用 [[methods/…]] 等链接引用即可）。\n"
             + _skill_block("scheme")
         )
     raise ValueError(f"未知深研步骤: {step}")
+
+
+def _set_running(topic_id: str, pid: int) -> None:
+    """标记「深研进行中」（pid + 时间），供人工复检判断是否只做预览。"""
+    with state.state_lock():
+        data = state.load_state()
+        state.upsert_topic(data, topic_id, {"deep_dive_running": {"at": state._now(), "pid": pid}})
+        state.save_state(data)
+
+
+def _clear_running(topic_id: str) -> None:
+    try:
+        with state.state_lock():
+            data = state.load_state()
+            rec = state.get_topic(data, topic_id)
+            if rec and rec.get("deep_dive_running"):
+                rec.pop("deep_dive_running", None)     # upsert_topic 会忽略 None，须直接删字段
+                state.save_state(data)
+    except Exception:  # noqa: BLE001 —— 清标记失败不影响深研结果
+        pass
+
+
+def deep_dive_in_progress(topic_id: str) -> bool:
+    """该课题是否有深研正在本机进行（标记的 pid 仍存活；进程已不在的视为残留标记）。
+
+    v8.0.167。2026-11-27 实况：B3 还在跑，工作台上的「组装 + 验收自检」把课题晋级到 ready/，
+    目录被搬走——worker 回到旧路径收尾时崩溃，最后的快照提交也随之丢失。
+    """
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    run = rec.get("deep_dive_running")
+    pid = run.get("pid") if isinstance(run, dict) else None
+    if not pid:
+        return False
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except (PermissionError, ValueError, TypeError):
+        return True
+    except OSError:
+        return True
+    return True
 
 
 def _append_run_log(tdir: Path, entry: Dict[str, Any]) -> None:
     """深研运行历史落盘（保留最近 10 次），供诊断与 token 复盘。"""
     import json as _json
     path = tdir / "deep-dive-runs.json"
+    if not tdir.is_dir():
+        return  # 目录已被搬走 / 删除：运行记录无从落盘，不影响深研结果
     try:
         history = _json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     except Exception:
@@ -175,13 +234,16 @@ def deep_dive(
     steps: Optional[List[str]] = None,
     dry_run: bool = False,
     runner=None,
+    note: Optional[str] = None,
 ) -> Dict[str, Any]:
     """对指定课题执行单遍深研（默认 B1→B2→B3 顺序，跳过已完成步骤）。
 
     Args:
         runner: 可注入的 hermes 执行函数（测试用 mock）；默认 run_hermes
+        note: 追加到各步 prompt 的附加说明（缺口定向重研用，见 gap_repair）
     Returns:
-        {topic_id, steps_run, steps_ok, verify, gaps, next}
+        {topic_id, steps_run, steps_ok, verify, gaps, next, relocated?}
+        relocated：步骤执行期间课题目录已被搬走（被晋级 / 归档 / 否决），本次深研到此为止
     """
     runner = runner or run_hermes
     steps = steps or list(STEP_PROFILE_MAP.keys())
@@ -205,6 +267,17 @@ def deep_dive(
         tdir = Path(moved["dir"]) if moved.get("dir") else tdir
         append_card_event(tdir / "topic-card.md", f"{state._now()} questions → kickoff（进入单遍深研）")
 
+    if not dry_run:
+        _set_running(topic_id, os.getpid())
+    try:
+        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note)
+    finally:
+        if not dry_run:
+            _clear_running(topic_id)
+
+
+def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[str],
+                dry_run: bool, runner, note: Optional[str]) -> Dict[str, Any]:
     run_log: List[Dict[str, Any]] = []
     gaps: List[str] = []
     for step in steps:
@@ -222,8 +295,18 @@ def deep_dive(
             run_log.append({"step": step, "dry_run": True})
             continue
         profile = STEP_PROFILE_MAP[step]
-        prompt = _prompt(step, tdir, fields)
+        prompt = _prompt(step, tdir, fields, note)
         res = runner(profile, prompt, timeout=STEP_TIMEOUTS.get(step, 900))
+        # v8.0.167：步骤执行期间目录可能已被搬走（工作台复检晋级 / 人工归档）——按状态重新定位；
+        # 搬走了就到此为止，不判缺口、不往旧路径写任何东西
+        cur = state.topic_dir(topic_id)
+        if cur is None or Path(cur) != tdir:
+            stage_now = (state.get_topic(state.load_state(), topic_id) or {}).get("stage", "?")
+            run_log.append({"step": step, "profile": profile, "success": res.get("success"),
+                            "elapsed_s": res.get("elapsed_s"),
+                            "note": f"步骤执行期间课题目录已变为 {cur}（阶段 {stage_now}），本次深研到此为止"})
+            return {"success": True, "topic_id": topic_id, "dir": str(cur or ""),
+                    "steps_run": run_log, "gaps": [], "relocated": str(cur or "")}
         verify = _verify_artifacts(tdir, step)
         run_log.append({
             "step": step, "profile": profile, "success": res.get("success"),

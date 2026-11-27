@@ -1,0 +1,308 @@
+# -*- coding: utf-8 -*-
+"""课题启动包管线（v8）——验收缺口自动修复（v8.0.167）。
+
+为什么需要：发现端修好之后，候选能注册、能被深研，但验收自检一旦不过，自动路径就断在
+人工节点上。此前「缺口清单写回」之后没有任何环节真的去补：
+  · 内容类缺口（A1 背景不足 / A2 陈述不是问句、新颖性对照不够 / A3 步骤缺判据）：
+    下一次深研只补**缺失的产物**——三步产物都在就全部跳过，于是连查三次、计数到 3，
+    挂 needs_human；
+  · 引用 / 链接类缺口（A4 / G2）：零 LLM 修复链（repair.repair_topic）只能手动跑，
+    每日流程不调用。
+文档写的是「自检不过则把缺口清单留下，由下一次深研补齐（每个缺口只补两次，仍不过即
+挂起等人裁决）」，实现上对内容缺口并不成立。本模块把它做实：
+
+  内容缺口 → 定向重研：把该步产物移入课题目录的 _attempts/<时间戳>/（归档不删除），
+              带上「上次验收未通过的缺口」只重跑这一步，其余步骤不动；重研没产出就把
+              原稿移回，包回到修复前的状态；
+  引用 / 链接缺口 → repair.repair_topic（零 LLM：引用归一 / 死链清理 / 内联链接 / 重组装）。
+
+次数约束沿用验收计数器 gap_repair_counts（每次验收不过 +1）：同一缺口累计不超过
+GAP_REPAIR_LIMIT 次就允许再修，超过的留给人工节点。写入边界同 R3.6：LLM 步骤前后
+比对 v7 遗留域（research_proposals/）指纹，越界写入即内容级回滚。
+
+调用方（daily.run_daily）在修复后重新组装并复检；本模块不组装、不复检（零 LLM 链内的
+R4 重组装除外）。开关：memory/config/workbench.json 的 auto_repair_enabled（缺省 true）。
+
+用法示例：
+    python3 scripts/topic_pipeline.py --daily        # 深研 → 组装 → 自检 →（不过）自动修复 → 复检
+    cd scripts && python3 -m topic_pipeline.gap_repair   # 自检
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from . import constants as _C, state
+from .card import append_card_event
+from .constants import GAP_REPAIR_LIMIT
+
+#: legacy 域目录名（相对项目根）——测试里在临时根下造一个，用来验证越界写入回滚
+LEGACY_DIRNAME = "research_proposals"
+
+#: 验收判据 → 负责的深研步骤（内容类缺口走定向重研）
+CODE_STEP = {"A1": "background", "A2": "problem", "A3": "scheme"}
+#: 定向重研时归档的产物（相对课题目录）。**不含 references.bib**——文献库是 B1 / B3
+#: 累积写入的，归档掉会让 B2 / B3 的正文引用全部悬空。
+RESEARCH_TARGETS = {
+    "background": ["01_background/literature-map.md"],
+    "problem": ["02_problem/problem.md"],
+    "scheme": ["03_scheme/scheme.md"],
+}
+#: 引用 / 链接类缺口 → 零 LLM 修复链
+ZERO_LLM_CODES = ("A4", "G2")
+
+_STEP_LABEL = {"background": "B1 背景调研", "problem": "B2 问题定位", "scheme": "B3 方案分解"}
+
+#: 各判据未通过时的具体改法。验收的 evidence 是给维护者看的结构化证据，不能原样丢给重研的
+#: agent——要告诉它改成什么样才能过（写法与 acceptance / citations 实际认的格式一致）。
+FIX_GUIDE = {
+    "A1": "背景调研的文献须能被机器核对：在 01_background/literature-map.md 末尾给出编号文献表，"
+          "每条一行「[ref:N] 第一作者 et al., 期刊 卷, 页 (年份) — arXiv:ID 或 DOI」，正文用 [ref:N] 引用；"
+          "被引用的条目写入 04_references/references.bib，每个条目的 note 字段以 [ref:N] 开头"
+          "（≥8 篇，其中 ≥3 篇为近 24 个月）。",
+    "A2": "02_problem/problem.md 须有标题含「新颖性对照」或「差异点」的小节，逐条编号（1. 2. 3. …）"
+         "列出 ≥3 条实质对照，每条 ≥30 字，写清对方做了什么、本课题不同在哪；"
+         "「问题一句话陈述」须是单一、可判定的问句。",
+    "A3": "03_scheme/scheme.md 须有 ≥3 个步骤节（标题以 S1、S2… 开头），每个步骤节都含「判据」；"
+         "并含「首月路线」小节。",
+    "A4": "04_references/references.bib 的每个条目须有 source = {KB 页名 或 raw/papers 路径 或 检索来源} 字段；"
+         "正文引用须能对应到 bib 条目（[ref:键]、编号文献表、或文末引用索引表均可）；"
+         "未被正文引用的条目不要留在 bib 里（须有 ≥60% 的条目被正文实际引用）。",
+    "G2": "正文内联 ≥5 个指向实存知识库页的 [[wikilink]]（knowledge/wiki/ 下确实存在的页）。",
+}
+
+
+def load_verdict(tdir: Path) -> Dict[str, Any]:
+    """读最近一次验收自检结果（kickoff-check.json）；缺失或损坏按空处理。"""
+    try:
+        data = json.loads((tdir / "kickoff-check.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 —— 没有自检记录就没有可修的缺口
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def plan(tdir: Path, rec: Dict[str, Any]) -> Dict[str, Any]:
+    """根据最近一次自检结果与缺口计数，给出修复计划（纯函数，不读写文件以外的任何东西）。
+
+    Returns:
+        {failed, evidence, research, exhausted, zero_llm}
+        research  待定向重研的步骤；exhausted  已补满次数、留给人工的判据
+    """
+    failed = [r for r in load_verdict(tdir).get("results", [])
+              if isinstance(r, dict) and not r.get("passed")]
+    counts = rec.get("gap_repair_counts", {}) or {}
+    research: List[str] = []
+    exhausted: List[str] = []
+    for r in failed:
+        code = str(r.get("code"))
+        step = CODE_STEP.get(code)
+        if not step:
+            continue
+        try:
+            used = int(counts.get(code, 0) or 0)
+        except (TypeError, ValueError):
+            used = 0
+        if used > GAP_REPAIR_LIMIT:
+            exhausted.append(code)
+            continue
+        if step not in research:
+            research.append(step)
+    return {
+        "failed": [r.get("code") for r in failed],
+        # 给人 / 给 agent 看的是 gaps 里的一句话判词；evidence 是结构化证据，只在调试时看
+        "evidence": {str(r.get("code")): "；".join(r.get("gaps") or []) or str(r.get("evidence") or "")
+                     for r in failed},
+        "research": research,
+        "exhausted": exhausted,
+        "zero_llm": any(r.get("code") in ZERO_LLM_CODES for r in failed),
+    }
+
+
+def gap_note(step: str, p: Dict[str, Any], tdir: Path) -> str:
+    """定向重研时追加到该步 prompt 的缺口说明：逐条列出未通过的原因与要改写的绝对路径。"""
+    lines = ["【上次验收未通过的缺口——本次重研必须逐条解决，否则仍不通过】"]
+    for code, ev in p["evidence"].items():
+        if CODE_STEP.get(code) == step:
+            lines.append(f"· {code} 未通过：{ev}")
+            lines.append(f"  改法：{FIX_GUIDE.get(code, '')}")
+    targets = "、".join(str(tdir / rel) for rel in RESEARCH_TARGETS[step])
+    lines.append(f"只改写以下文件（绝对路径）：{targets}。不得写入 research_proposals/（v7 遗留只读域）。")
+    return "\n".join(lines) + "\n"
+
+
+def _archive(tdir: Path, step: str, stamp: str) -> List[Dict[str, str]]:
+    """把该步现有产物移入 _attempts/<时间戳>/（归档不删除），使深研把它当作缺口重做。"""
+    moved: List[Dict[str, str]] = []
+    for rel in RESEARCH_TARGETS[step]:
+        src = tdir / rel
+        if not src.exists():
+            continue
+        dst = tdir / "_attempts" / stamp / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        src.rename(dst)
+        moved.append({"from": rel, "to": str(dst.relative_to(tdir))})
+    return moved
+
+
+def _restore(tdir: Path, moved: List[Dict[str, str]]) -> List[str]:
+    """重研没产出时把归档的原稿移回原位（原位已有新稿则不动，归档保留）。"""
+    back: List[str] = []
+    for m in moved:
+        dst = tdir / m["from"]
+        src = tdir / m["to"]
+        if dst.exists() or not src.exists():
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        src.rename(dst)
+        back.append(m["from"])
+    return back
+
+
+def _run_error(res: Dict[str, Any]) -> str:
+    """从深研返回值里取该步的错误说明（runner 的错误记在 steps_run 条目上，不在顶层）。"""
+    for entry in reversed(res.get("steps_run") or []):
+        if isinstance(entry, dict) and entry.get("error"):
+            return str(entry["error"])
+    return str(res.get("error") or "")
+
+
+def _clear_dive_gap(topic_id: str, step: str) -> None:
+    """原稿已移回 → 该步不再是「深研缺口」（否则次日 worker 会为它空跑一轮）。"""
+    with state.state_lock():
+        data = state.load_state()
+        rec = state.get_topic(data, topic_id) or {}
+        gaps = [g for g in (rec.get("deep_dive_gaps") or []) if g != step]
+        state.upsert_topic(data, topic_id, {"deep_dive_gaps": gaps})
+        state.save_state(data)
+
+
+def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
+                project_root: Optional[Path] = None) -> Dict[str, Any]:
+    """对自检不过的课题执行自动修复：内容缺口定向重研 + 引用 / 链接缺口零 LLM 修复链。
+
+    不组装、不复检（零 LLM 链内的 R4 重组装除外）——由调用方在修复后重做。
+
+    Args:
+        runner: 可注入的 hermes 执行函数 (profile, prompt, timeout) -> dict（测试用 mock）
+        project_root: 项目根（缺省取当前数据域的上一级——课题目录在 v8 布局里比项目根
+            深三层 research_topics/<阶段>/<课题>，上溯两层会落到 research_topics/）
+    Returns:
+        {acted, plan, research: [...], zero_llm, legacy_violation, skipped?, dry_run?}
+    """
+    rec_dir = state.topic_dir(topic_id)
+    if rec_dir is None:
+        return {"acted": False, "error": f"课题不存在或目录缺失: {topic_id}"}
+    tdir = Path(rec_dir)
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    if rec.get("needs_human") or rec.get("stage_dir_conflict"):
+        return {"acted": False, "skipped": "needs_human（留给人工节点）"}
+    p = plan(tdir, rec)
+    out: Dict[str, Any] = {"acted": False, "plan": p, "research": [], "zero_llm": None,
+                           "legacy_violation": False}
+    if not p["research"] and not p["zero_llm"]:
+        out["skipped"] = "没有可自动修复的缺口" + (
+            f"（{'/'.join(p['exhausted'])} 已补 {GAP_REPAIR_LIMIT} 次仍不过，留给人工）"
+            if p["exhausted"] else "")
+        return out
+    if dry_run:
+        out["dry_run"] = True
+        return out
+
+    from . import deep_research, repair
+    root = Path(project_root) if project_root is not None else Path(_C.TOPICS_ROOT).parent
+    card = tdir / "topic-card.md"
+    # 写入边界护栏（同 R3.6）：LLM 步骤前后比对 legacy 域指纹
+    legacy_before, legacy_snaps = repair._snapshot_legacy(root)   # root 须是项目根：见 project_root 说明
+
+    stamp = state._now().replace("-", "").replace(":", "")
+    for step in p["research"]:
+        moved = _archive(tdir, step, stamp)
+        try:
+            res = deep_research.deep_dive(topic_id, steps=[step], dry_run=False, runner=runner,
+                                          note=gap_note(step, p, tdir))
+        except Exception as e:  # noqa: BLE001 —— 修复失败不得打断主流程
+            res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": [step]}
+        ok = step not in (res.get("gaps") or [])
+        restored: List[str] = []
+        if not ok:
+            restored = _restore(tdir, moved)
+            if restored:
+                _clear_dive_gap(topic_id, step)
+        codes = "/".join(c for c in p["evidence"] if CODE_STEP.get(c) == step)
+        out["research"].append({"step": step, "codes": codes, "ok": ok, "archived": moved,
+                                "restored": restored, "error": _run_error(res)[:200]})
+        append_card_event(
+            card, f"{state._now()} 缺口自动修复：{codes} → 定向重研 {_STEP_LABEL[step]}"
+                  + ("（✓ 产物已更新，原稿归档 _attempts/）" if ok else "（✗ 重研未产出，原稿已移回）"))
+        out["acted"] = out["acted"] or ok
+
+    legacy_diff = repair._legacy_diff(legacy_before, root)
+    if legacy_diff["changed"] or legacy_diff["added"]:
+        out["legacy_violation"] = True
+        out["legacy_restored"] = repair._legacy_rollback(root, legacy_diff["changed"], legacy_snaps)
+        append_card_event(card, f"{state._now()} 缺口自动修复：检出对 research_proposals/ 的越界写入，已内容级回滚")
+
+    if p["zero_llm"]:
+        rep = repair.repair_topic(tdir, project_root=root, do_reassemble=True)
+        out["zero_llm"] = {"after": rep.get("after"),
+                           "steps": [s.get("step") for s in rep.get("steps", [])]}
+        out["acted"] = True
+        append_card_event(
+            card, f"{state._now()} 缺口自动修复：{'/'.join(c for c in p['failed'] if c in ZERO_LLM_CODES)}"
+                  " → 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
+    return out
+
+
+def _self_check() -> None:
+    """自检：修复计划、缺口说明、归档 / 移回往返；零 LLM、零 hermes、零生产写入。"""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tdir = Path(tmp) / "kickoff" / "general-demo-20261127"
+        tdir.mkdir(parents=True)
+        # 没有自检记录 → 无缺口可修
+        assert plan(tdir, {})["research"] == [] and not plan(tdir, {})["zero_llm"], "无自检记录应无计划"
+        verdict = {"results": [
+            {"code": "A1", "passed": True}, {"code": "G1", "passed": True},
+            {"code": "A2", "passed": False, "evidence": "一句话陈述不是问句"},
+            {"code": "A3", "passed": False, "evidence": "报告不含首月路线"},
+            {"code": "G2", "passed": False, "evidence": "正文 wikilink 2 < 5"},
+        ]}
+        (tdir / "kickoff-check.json").write_text(json.dumps(verdict, ensure_ascii=False), encoding="utf-8")
+        p = plan(tdir, {})
+        assert p["research"] == ["problem", "scheme"], p
+        assert p["zero_llm"] is True and p["failed"] == ["A2", "A3", "G2"]
+        # A2 已补满次数 → 不再重研，只留 A3
+        p2 = plan(tdir, {"gap_repair_counts": {"A2": GAP_REPAIR_LIMIT + 1, "A3": 1}})
+        assert p2["research"] == ["scheme"] and p2["exhausted"] == ["A2"], p2
+        # 刚好到上限（= LIMIT）仍允许再修一次；计数器语义是「验收不过 +1」
+        p3 = plan(tdir, {"gap_repair_counts": {"A2": GAP_REPAIR_LIMIT}})
+        assert p3["research"] == ["problem", "scheme"], p3
+
+        note = gap_note("problem", p, tdir)
+        assert "一句话陈述不是问句" in note and "首月路线" not in note, "缺口说明只带本步的缺口"
+        assert str(tdir / "02_problem" / "problem.md") in note and "research_proposals/" in note
+
+        # 归档 / 移回往返
+        art = tdir / "02_problem" / "problem.md"
+        art.parent.mkdir(parents=True)
+        art.write_text("旧稿", encoding="utf-8")
+        moved = _archive(tdir, "problem", "20261127T010000Z")
+        assert not art.exists() and len(moved) == 1, "归档后原位应空出，深研才会重做"
+        assert (tdir / moved[0]["to"]).read_text(encoding="utf-8") == "旧稿", "归档不删除"
+        assert _archive(tdir, "problem", "20261127T010000Z") == [], "已归档的再归档是空操作"
+        assert _restore(tdir, moved) == ["02_problem/problem.md"] and art.read_text(encoding="utf-8") == "旧稿"
+        # 原位已有新稿 → 不覆盖，归档保留
+        moved2 = _archive(tdir, "problem", "20261127T010001Z")
+        art.write_text("新稿", encoding="utf-8")
+        assert _restore(tdir, moved2) == [] and art.read_text(encoding="utf-8") == "新稿", "不得用旧稿盖掉新稿"
+        assert (tdir / moved2[0]["to"]).exists(), "归档稿保留（归档不删除）"
+
+        # references.bib 永不归档
+        assert all("references.bib" not in rel for rels in RESEARCH_TARGETS.values() for rel in rels)
+    print("✓ topic_pipeline.gap_repair 自检通过")
+
+
+if __name__ == "__main__":
+    _self_check()

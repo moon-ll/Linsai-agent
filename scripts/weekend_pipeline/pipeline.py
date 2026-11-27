@@ -174,7 +174,7 @@ class WeekendPipeline:
             # 重置锚点（cadence 分流）：周末模式 = 最近过去的周六 00:00；
             # 每日模式（v8.0.165）= 当天 00:00（跨天重置，每天一轮）。
             local_now = datetime.now().astimezone()
-            from .cadence import stage_anchor
+            from .cadence import input_daily_enabled, stage_anchor
             anchor = stage_anchor(local_now)
         except Exception:
             return 0
@@ -273,8 +273,10 @@ class WeekendPipeline:
         )
 
         if _log:
+            # v8.0.167：每日模式下重置的是昨天那一轮，日志却天天写「跨周」——如实说成跨天
+            span = "跨天（每日模式）" if input_daily_enabled() else "跨周"
             _log.info(
-                f"[weekend-pipeline] 检测到跨周（最早待重置 job 距今 {delta_days} 天），"
+                f"[weekend-pipeline] 检测到{span}（最早待重置 job 距今 {delta_days} 天），"
                 f"重置 {stage} 阶段 {len(to_reset_ids)} 个 job"
             )
 

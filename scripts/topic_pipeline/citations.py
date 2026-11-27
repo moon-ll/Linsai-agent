@@ -28,6 +28,15 @@
      ① bib 键名以 ref<N> 结尾 → 直接命中
      ② bib 条目 note 字段含 [ref:N] → 直接命中
      ③ references-source.md 的编号条目与 bib 条目按 DOI/arXiv/标题匹配
+     ④ 01_background/ 下回录表的「| [N] | DOI |」行
+     ⑤ 正文里的显式对照表：表格某格是标签 [R1] / [1]，另一格恰为 bib 键
+        （agent 自己写的「引用索引」表）
+     ⑥ 正文里的编号文献定义行：「[ref:N] 第一作者 et al., 期刊 卷, 页 (年份) — arXiv:ID」
+        与 bib 条目按 arXiv → DOI → 第一作者+年份（卷/页消歧）匹配
+   ⑤⑥ 是 v8.0.167 补的。2026-11-27 首个真实深研包实测：B1 按提示词写了 163 个
+   [ref:N]，文末也有逐条带 arXiv 号的定义行，但 bib 键是 Liu2024EuTe4Optical 这种，
+   ①–④ 四种来源一个都对不上 → A1/A4 判「0 篇实引」。标签（非数字，如 R1）只在 ⑤
+   显式给出时才被当作引用标记。
 
 用法示例：
     from topic_pipeline.citations import body_text, resolve_citations
@@ -174,6 +183,84 @@ def _entry_arxiv(entry: str) -> str:
     return ""
 
 
+def _entry_first_author(entry: str) -> str:
+    """第一作者姓氏（author 字段首个作者：'Liu, Qiaomei' → 'liu'；'Q. Liu' → 'liu'）。"""
+    authors = _entry_field(entry, "author")
+    if not authors:
+        return ""
+    first = re.split(r"\s+and\s+", authors, maxsplit=1, flags=re.I)[0].strip()
+    surname = first.split(",")[0] if "," in first else (first.split() or [""])[-1]
+    return re.sub(r"[^a-z一-鿿]", "", surname.lower())
+
+
+#: author 字段不可用的写法（agent 按「无法核实的元数据不填充」纪律如实标注）
+_UNUSABLE_AUTHOR_RE = re.compile(r"unknown|未知|待核实|^\{\s*\}$|^$", re.I)
+
+
+def _author_unusable(entry: str) -> bool:
+    a = _entry_field(entry, "author").strip()
+    return not a or bool(_UNUSABLE_AUTHOR_RE.search(a))
+
+
+def _key_prefix(entry_key: str) -> Tuple[str, str]:
+    """条目键的「姓氏+年份」前缀（Wang2024PolarCDWChirality → ('wang', '2024')）。"""
+    m = re.match(r"^([A-Z][a-z]{1,15})((?:19|20)\d{2})[A-Z_]", entry_key)
+    return (m.group(1).lower(), m.group(2)) if m else ("", "")
+
+
+def _entry_year(entry: str) -> str:
+    m = re.search(r"(20\d{2}|19\d{2})", _entry_field(entry, "year") or "")
+    return m.group(1) if m else ""
+
+
+#: 正文内的编号文献定义行：行首（可带标题符 / 列表符 / 加粗）是 [ref:N] 或 [N]，其后是文献描述
+_DEF_LINE_RE = re.compile(r"^\s*(?:#{1,6}\s*|[-*•]\s+|\d+[.、)]\s+)?\**\s*\[ref:(\d{1,3})\]\**\s*(.*)$")
+_DEF_LINE_NUM_RE = re.compile(r"^\s*(?:#{1,6}\s*|[-*•]\s+)?\**\s*\[(\d{1,3})\]\**\s+(.*)$")
+#: 文献标签的形态：R1 / ref:1 / 1 ——不认 S1、T2 这类步骤或表格编号（免得把「步骤 → 来源」
+#: 的对应当成引用标签）
+_LABEL_BODY = r"(?:[Rr][eE][fF]:?)?[Rr]?\d{1,3}"
+#: 表格单元格里的引用标签：整格只是一个 [R1] / [1] / [ref:1]
+_LABEL_CELL_RE = re.compile(r"^\**\s*\[(" + _LABEL_BODY + r")\]\s*\**$")
+
+
+def _match_def(text: str, by_arxiv: Dict[str, str], by_doi: Dict[str, str],
+               by_author_year: Dict[Tuple[str, str], List[Dict[str, str]]],
+               by_volpage: Optional[Dict[Tuple[str, str], List[Tuple[str, str]]]] = None) -> str:
+    """把一行文献描述对到 bib 条目：arXiv → DOI → 卷+页+年份 → 第一作者+年份（卷/页消歧）。对不上返回空串。"""
+    if by_volpage:
+        # 「Nat Commun 15, 9276 (2024)」：卷、首页、年份三者同时吻合才算
+        m_vp = re.search(r"(?<!\d)(\d{1,4})\s*[,，]\s*(\d{1,6})(?!\d)", text)
+        y_vp = re.search(r"(20\d{2}|19\d{2})", text)
+        if m_vp and y_vp:
+            cands = [k for k, y in by_volpage.get((m_vp.group(1), m_vp.group(2)), []) if y == y_vp.group(0)]
+            if len(cands) == 1:
+                return cands[0]
+    m = re.search(r"arxiv[:\s]*([0-9]{4}\.[0-9]{4,5})", text, re.I)
+    if m and m.group(1) in by_arxiv:
+        return by_arxiv[m.group(1)]
+    m = re.search(r"(10\.\d{4,9}/[^\s,;)\]}]+)", text)
+    if m and _norm_doi(m.group(1)) in by_doi:
+        return by_doi[_norm_doi(m.group(1))]
+    # 姓氏须是标签后的第一个词，且紧跟 et al / 逗号 / and（正文换行后恰以角标开头的句子对不上）
+    m = re.match(r"\s*([A-Z][A-Za-zÀ-ÿ'\-]+)\s*(?:et\s+al|[,.]|and\b)", text)
+    y = re.search(r"(20\d{2}|19\d{2})", text)
+    if not (m and y):
+        return ""
+    cands = by_author_year.get((m.group(1).lower(), y.group(0))) or []
+    if not cands:
+        return ""
+    if len(cands) == 1:
+        return cands[0]["key"]
+    nums = set(re.findall(r"\d+", text))
+    best, best_score = "", 0
+    for c in cands:
+        score = sum(1 for f in ("volume", "pages")
+                    if c.get(f) and any(tok and tok in nums for tok in re.split(r"[-–,]", c[f])))
+        if score > best_score:
+            best, best_score = c["key"], score
+    return best
+
+
 def build_number_map(tdir: Path, bib_keys: Sequence[str]) -> Dict[str, str]:
     """构建「序号 → bib 键」映射（仅用可查证依据，逐级降级）。
 
@@ -181,9 +268,13 @@ def build_number_map(tdir: Path, bib_keys: Sequence[str]) -> Dict[str, str]:
       ① bib 键名以 ref<N> 结尾
       ② bib 条目 note 字段含 [ref:N]
       ③ references-source.md 编号条目与 bib 条目按 DOI / arXiv / 标题匹配
+      ④ 01_background/ 下回录表的「| [N] | DOI |」行
+      ⑤ 正文里的显式对照表（标签格 + bib 键格）
+      ⑥ 正文里的编号文献定义行（arXiv → DOI → 第一作者+年份）
 
     Returns:
-        {"1": "Porta2020ItIsAllAboutPhases", ...}（仅含成功映射项）
+        {"1": "Porta2020ItIsAllAboutPhases", "R1": "Liu2024EuTe4Optical", ...}（仅含成功映射项；
+        数字键是序号，非数字键是 ⑤ 显式给出的标签）
     """
     bib_path = tdir / "04_references" / "references.bib"
     if not bib_path.exists():
@@ -303,7 +394,100 @@ def build_number_map(tdir: Path, bib_keys: Sequence[str]) -> Dict[str, str]:
             if key:
                 num_map[nk] = key
 
+    # ⑤⑥ 正文自身给出的对应关系（零 LLM，只用可核对的标识）
+    if entries:
+        by_arxiv: Dict[str, str] = {}
+        by_doi: Dict[str, str] = {}
+        by_author_year: Dict[Tuple[str, str], List[Dict[str, str]]] = {}
+        by_volpage: Dict[Tuple[str, str], List[Tuple[str, str]]] = {}
+        for key, entry in entries:
+            ax = _entry_arxiv(entry)
+            if ax:
+                by_arxiv.setdefault(ax, key)
+            doi = _entry_doi(entry)
+            if doi:
+                by_doi.setdefault(doi, key)
+            yr = _entry_year(entry)
+            # 第一作者姓氏：author 字段可用取字段，否则回退到条目键的「姓氏+年份」前缀
+            fa = "" if _author_unusable(entry) else _entry_first_author(entry)
+            if not fa:
+                kp = _key_prefix(key)
+                fa = kp[0] if (kp[1] and (not yr or kp[1] == yr)) else ""
+            if fa and yr:
+                by_author_year.setdefault((fa, yr), []).append(
+                    {"key": key, "volume": _entry_field(entry, "volume"),
+                     "pages": _entry_field(entry, "pages")})
+            vol, pg = _entry_field(entry, "volume").strip(), _entry_field(entry, "pages").strip()
+            if vol and pg and yr:
+                head = re.split(r"[-–,]", pg)[0].strip()
+                if vol.isdigit() and head.isdigit():
+                    by_volpage.setdefault((vol, head), []).append((key, yr))
+        keyset = {k for k, _ in entries}
+        #: 行内「标签（键）」/「标签 = 键」/「标签: 键」（R1（Liu2024EuTe4Optical）、R13 = Kim2022…）
+        inline_pair = None
+        if keyset:
+            inline_pair = re.compile(
+                r"\[?(" + _LABEL_BODY + r")\]?\s*[（(=＝:：]\s*[`\"“'『]?(" + "|".join(re.escape(k) for k in sorted(keyset, key=len, reverse=True)) + r")(?![A-Za-z0-9_])")
+        for p in body_files(tdir):
+            try:
+                text = p.read_text(encoding="utf-8")
+            except Exception:  # noqa: BLE001
+                continue
+            if inline_pair:
+                for m in inline_pair.finditer(text):
+                    lab = m.group(1)
+                    num_map.setdefault(str(int(lab)) if lab.isdigit() else lab, m.group(2))
+            for line in text.splitlines():
+                if line.lstrip().startswith("|"):
+                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                    labels = [m.group(1) for c in cells for m in [_LABEL_CELL_RE.match(c)] if m]
+                    keys = [k for k in (c.strip("`* ") for c in cells) if k in keyset]
+                    if labels and len(keys) == 1:
+                        for lab in labels:
+                            num_map.setdefault(str(int(lab)) if lab.isdigit() else lab, keys[0])
+                    continue
+                m = _DEF_LINE_RE.match(line) or _DEF_LINE_NUM_RE.match(line)
+                if not m:
+                    continue
+                label = str(int(m.group(1)))
+                if label in num_map:
+                    continue
+                hit = _match_def(m.group(2), by_arxiv, by_doi, by_author_year, by_volpage)
+                if hit:
+                    num_map[label] = hit
+
     return num_map
+
+
+def other_cited_keys(text: str, entries: Sequence[Tuple[str, str]]) -> Set[str]:
+    """不经引用记号、但同样可核对的「正文实引」：
+
+    · 正文直接写出了条目键（整词出现，长度 ≥6）——与 [ref:键] 只差一层方括号；
+    · 条目 source 指向知识库页（knowledge/wiki/<域>/<页>.md），正文以 [[<域>/<页>]] 或 [[<页>]]
+      链接到该页——方法 / 概念类条目在正文里的引用方式就是链接（2026-11-27 首个真实深研包：
+      writer 把 15 个知识库页登记成 @misc 条目，正文用 [[methods/…]] 引用，旧口径判它们全部
+      「未被引用」，文献库 36 条的覆盖率被压到 39%）。
+    """
+    out: Set[str] = set()
+    if not text:
+        return out
+    for key, entry in entries:
+        if len(key) >= 6 and re.search(r"(?<![A-Za-z0-9_])" + re.escape(key) + r"(?![A-Za-z0-9_])", text):
+            out.add(key)
+    for key, entry in entries:
+        m = re.search(r"knowledge[/\\]wiki[/\\]([^/\\}\s;]+)[/\\]([^/\\}\s;]+?)\.md", _entry_field(entry, "source") + " " + entry,
+                      re.I)
+        if not m:
+            continue
+        ns, page = m.group(1), m.group(2)
+        targets = {ns + "/" + page, page}
+        for link in re.findall(r"\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]", text):
+            name = link.strip().replace("\\", "/")
+            name = name[2:] if name.startswith("./") else name
+            if name in targets or name.split("/")[-1] == page and name.startswith(ns):
+                out.add(key)
+                break
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -352,13 +536,29 @@ def _split_ref_group(payload: str) -> List[str]:
     return out
 
 
-def extract_markers(text: str) -> List[str]:
+_LABEL_PATTERN_CACHE: Dict[Tuple[str, ...], "re.Pattern[str]"] = {}
+
+
+def _label_pattern(labels: Sequence[str]) -> "re.Pattern[str]":
+    key = tuple(labels)
+    pat = _LABEL_PATTERN_CACHE.get(key)
+    if pat is None:
+        if len(_LABEL_PATTERN_CACHE) > 64:
+            _LABEL_PATTERN_CACHE.clear()
+        pat = re.compile(r"\[(?:" + "|".join(re.escape(l) for l in labels) + r")\]")
+        _LABEL_PATTERN_CACHE[key] = pat
+    return pat
+
+
+def extract_markers(text: str, labels: Optional[Sequence[str]] = None) -> List[str]:
     """抽取正文中的全部引用标记（统一为标记值字符串）。
 
-    返回值含三类：
+    返回值含四类：
       - 实键名（形如 Porta2020ItIsAllAboutPhases）
       - 序号（形如 "12"，来自 [ref:12] 或 [12]）
       - 组合标记被拆成的多个单值
+      - 标签（形如 "R1"，来自 [R1]）——仅当 labels 里给出了该标签（正文里的显式
+        对照表声明过它指向哪个 bib 键）才抽取；没有声明的方括号词不当作引用
 
     排除的非引用形态：
       - Markdown 表格行内的 [N]（编号表本身，是引用目标而非引用方）
@@ -385,11 +585,18 @@ def extract_markers(text: str) -> List[str]:
         if line.lstrip().startswith("|"):
             continue
         marks.append(m.group(1))
+    labels = [l for l in dict.fromkeys(labels or []) if l and not l.isdigit()]
+    if labels:
+        labels.sort(key=len, reverse=True)
+        for m in _label_pattern(labels).finditer(text):
+            if m.start() not in covered:
+                marks.append(m.group(0)[1:-1])
     return marks
 
 
 def resolve_citations(text: str, bib_keys: Sequence[str],
-                      num_map: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
+                      num_map: Optional[Dict[str, str]] = None,
+                      extra_cited: Optional[Set[str]] = None) -> Dict[str, Any]:
     """解析正文引用标记，产出可查证的对齐结果。
 
     Returns:
@@ -401,11 +608,12 @@ def resolve_citations(text: str, bib_keys: Sequence[str],
           "uncited_bib": [bib 键,...]       bib 中未被正文引用的条目
           "cited_ratio": float              引用覆盖率（0-1）
           "total_markers": int              正文引用标记总数
+          extra_cited 由调用方经 other_cited_keys 给出（直接写出键名 / 知识库链接等价）
         }
     """
     bibset = set(bib_keys)
     num_map = num_map or {}
-    marks = extract_markers(text)
+    marks = extract_markers(text, [k for k in num_map if not k.isdigit()])
 
     cited: Set[str] = set()
     dangling: Set[str] = set()
@@ -421,6 +629,7 @@ def resolve_citations(text: str, bib_keys: Sequence[str],
             continue
         dangling.add(mk)
 
+    cited |= {k for k in (extra_cited or set()) if k in bibset}
     n_bib = len(bibset)
     uncited = sorted(bibset - cited) if n_bib else []
     return {

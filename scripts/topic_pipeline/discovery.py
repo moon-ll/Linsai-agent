@@ -378,13 +378,18 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
     if not dry_run:
         audit_dir = _audit_dir()
         audit_dir.mkdir(parents=True, exist_ok=True)
-        save_json(audit_dir / f"discovery-{now.strftime('%Y-%m-%d')}.json", {
+        audit_path = audit_dir / f"discovery-{now.strftime('%Y-%m-%d')}.json"
+        save_json(audit_path, {
             "at": now_utc(), "window": len(summaries), "proposed": len(proposed),
             "registered": registered, "rejected": dropped, "deferred": deferred,
             "quota_left": report["quota_left"]})
+        # 写完即提交：注册的候选 + 审计记录（被拒 / 顺延的记录是次日回流的依据，同样要入库；
+        # v8.0.166 首日实测审计文件被漏在快照外，靠人工补提交）
         ids = [r["topic_id"] for r in registered]
-        if ids:
-            snapshot.commit_topics(ids, f"topics: 每日问题发现注册候选 {','.join(ids)}")
+        day = now.strftime("%Y-%m-%d")
+        subject = (f"topics: 每日问题发现注册候选 {','.join(ids)}" if ids
+                   else f"topics: 每日问题发现审计记录 {day}（注册 0、拒收 {len(dropped)}、顺延 {len(deferred)}）")
+        report["snapshot_commit"] = snapshot.commit_topics(ids, subject, extra_paths=[str(audit_path)])
     return report
 
 

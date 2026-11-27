@@ -236,8 +236,8 @@ class AcceptanceGateTest(unittest.TestCase):
         self.assertTrue(res["passed"], res["gaps"])
         self.assertEqual(res["evidence"]["dangling_unrecoverable"], ["20", "29"])
         self.assertEqual(res["evidence"]["dangling_recoverable"], [])
-        # 但必须如实报告
-        self.assertTrue(any("不可恢复" in g for g in res["gaps"]))
+        # 但必须如实报告（v8.0.167 文案改中性：不再断言「迁移期」，但须点明是数字角标且不阻塞）
+        self.assertTrue(any("数字角标" in g and "不阻塞" in g for g in res["gaps"]), res["gaps"])
 
     def test_a4_recoverable_key_dangling_blocks(self):
         """实键形式的悬空（键名写错）仍必须阻塞判据。"""

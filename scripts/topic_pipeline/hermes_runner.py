@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import time
 from typing import Any, Dict, List
@@ -35,6 +36,18 @@ _API_ERROR_SIGNATURES = (
 )
 
 
+#: 测试进程保险丝（v8.0.167）：环境变量置位后 run_hermes 一律拒绝启动真实 agent。
+#: 由 self_test --module 在进程启动时设置。放在环境变量而不是「给测试里的模块对象打桩」，
+#: 是因为回归套件里多个测试模块会 del sys.modules[...] 重载 topic_pipeline*，先加载的
+#: 测试文件打到的桩会落在过期对象上——2026-11-27 副本回归实测：隔离失效 + 真实队列里
+#: 有候选 → 对真实候选发起了真实深研（约 25 分钟 agent 时间）。环境变量与对象新旧无关。
+NO_HERMES_ENV = "LINSAI_NO_HERMES"
+
+
+def hermes_disabled_by_env() -> bool:
+    return bool(os.environ.get(NO_HERMES_ENV, "").strip())
+
+
 def detect_api_error(output: str) -> str:
     if not output:
         return ""
@@ -47,7 +60,15 @@ def detect_api_error(output: str) -> str:
 
 
 def run_hermes(profile: str, prompt: str, timeout: int = 900) -> Dict[str, Any]:
-    """执行一次 hermes oneshot（agent loop 自主执行），入账 step_usage。"""
+    """执行一次 hermes oneshot（agent loop 自主执行），入账 step_usage。
+
+    环境变量 LINSAI_NO_HERMES 置位时不启动 agent，直接返回失败（测试进程保险丝）。
+    """
+    if hermes_disabled_by_env():
+        return {"success": False, "output": "", "blocked_by": NO_HERMES_ENV,
+                "error": f"{NO_HERMES_ENV} 已置位：回归测试进程不得启动真实 hermes agent"
+                         "（数据域隔离失效，或用例漏传 runner）",
+                "elapsed_s": 0.0}
     cmd: List[str] = ["hermes", "--profile", profile, "-z", prompt]
     env = hermes_subprocess_env()
     t0 = time.time()

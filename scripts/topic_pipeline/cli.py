@@ -153,7 +153,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # ------------------------------------------------ 验收自检
     if args.check:
-        res = acceptance.check_topic(args.check, dry_run=args.dry_run)
+        # 人工复检：不累计补齐次数、不改挂起标记（只有每日 worker 的自动复检才计数）
+        res = acceptance.check_topic(args.check, dry_run=args.dry_run, count_failures=False)
         if not res.get("success"):
             print("✗", res.get("error"))
             return 1
@@ -221,7 +222,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         ids = state.list_by_stage(data, "kickoff") + state.list_by_stage(data, "ready")
         rc = 0
         for tid in ids:
-            if acceptance.check_topic(tid).get("verdict", {}).get("passed"):
+            if acceptance.check_topic(tid, count_failures=False).get("verdict", {}).get("passed"):
                 print(f"✓ {tid}")
             else:
                 print(f"◐ {tid} 有缺口")

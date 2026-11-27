@@ -29,7 +29,7 @@ import os
 import re
 import subprocess
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import constants as _C
 from . import state as _state
@@ -82,7 +82,8 @@ def _locate(topics_root: Optional[str]) -> Tuple[str, str]:
 
 def commit_topics(topic_ids: List[str], subject: str, *,
                   topics_root: Optional[str] = None,
-                  dry_run: bool = False) -> Dict[str, Any]:
+                  dry_run: bool = False,
+                  extra_paths: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """把指定课题相关的生产数据（状态文件 + 课题目录）提交为一个 commit。
 
     Args:
@@ -91,6 +92,8 @@ def commit_topics(topic_ids: List[str], subject: str, *,
         subject: 提交说明
         topics_root: 数据域根目录，默认生产域 research_topics/（测试可注入临时仓库）
         dry_run: 只列出会提交的文件，不暂存不提交
+        extra_paths: 随本次快照一并提交的其它文件（v8.0.167：如每日问题发现的审计记录）。
+            绝对路径须在仓库内；只收「已跟踪，或未跟踪且未被忽略」的路径，其余忽略
 
     Returns:
         {ok, subject, topic_ids, paths, files, commit?, skipped?, error?, dry_run?}
@@ -119,6 +122,22 @@ def commit_topics(topic_ids: List[str], subject: str, *,
                 elif os.path.isdir(os.path.join(repo, rel)) and _split_z(_run(
                         repo, "ls-files", "-z", "--others", "--exclude-standard", "--", rel).stdout):
                     paths.append(rel)
+        # v8.0.167：附加路径——与课题目录同一口径（已跟踪，或未跟踪且未被忽略的才收）
+        for raw in extra_paths or []:
+            if os.path.isabs(raw):
+                real = os.path.realpath(raw)
+                if os.path.commonpath([real, repo]) != repo:
+                    res["error"] = f"附加路径不在仓库内: {raw}"
+                    return res
+                rel = os.path.relpath(real, repo).replace(os.sep, "/")
+            else:
+                rel = str(raw).replace(os.sep, "/")
+                rel = rel[2:] if rel.startswith("./") else rel
+            if rel in paths:
+                continue
+            if _split_z(_run(repo, "ls-files", "-z", "--", rel).stdout) or _split_z(_run(
+                    repo, "ls-files", "-z", "--others", "--exclude-standard", "--", rel).stdout):
+                paths.append(rel)
         res["paths"] = paths
 
         # 变更 = 已跟踪文件相对 HEAD 的差异 + 未跟踪文件（--no-renames：改名拆成

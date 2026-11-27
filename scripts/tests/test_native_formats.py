@@ -1,0 +1,907 @@
+# -*- coding: utf-8 -*-
+"""v8.0.167 回归测试：让真实深研产物过得了验收门 + 缺口自动修复 + 回归套件安全网。
+
+背景（2026-11-27，v8 上线后第一批真实深研包）：B1→B3 的产物内容充实（文献地图 49 KB、
+方案 51 KB、新颖性对照 16 条），但验收 6 项第一次挂 3 项——不是 agent 没写，而是管线一侧
+认不出它自然的写法：
+  · 引用：B1 按提示词写了 163 个 [ref:N] 与逐条带 arXiv 号的定义行，B2 用 [R1] 标签 + 文末
+    「引用索引」表，B3 写「R1（bib 键）」溯源表；而 N→bib 键的映射只有 ①–④ 四种来源，一个都
+    对不上 → 判「0 篇实引」；
+  · 溯源：36 条 bib 全写了标准字段 source = {…}，检测只认「source: …」冒号写法；
+  · 新颖性对照：节内容取到「任意级别的下一个标题」为止，第一个 ### 子标题就把节截成空；
+  · 覆盖率：writer 把 15 个知识库页登记成条目、正文用 [[methods/…]] 引用，被判全部未引用。
+
+同日还暴露两个流程缺陷：验收不过时没有任何环节真的去补（三步产物都在就被跳过，连查三次
+挂 needs_human）；工作台「验收自检」按钮在深研进行中被点了几次，就把课题挂成 needs_human。
+
+本文件自包含（夹具内置），原因见 _FixtureBase 的说明。
+
+运行：
+    python3 -m unittest scripts.tests.test_native_formats
+零 LLM 零 hermes（mock runner + 双重安全网），零生产写入（临时数据域）。
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SCRIPTS))
+
+from topic_pipeline import (  # noqa: E402
+    acceptance,
+    assemble,
+    citations,
+    constants,
+    daily,
+    deep_research,
+    gap_repair,
+    hermes_runner,
+    migration,
+    registration,
+    repair,
+    snapshot,
+    state as tstate,
+)
+
+
+class _FixtureBase(unittest.TestCase):
+    """公共夹具：临时数据域 + 迁移 LEGACY_ROOT 打桩 + 写产物型 mock runner。
+
+本文件**自包含**，不从别的测试模块导入夹具：self_test --module 按裸模块名加载各测试文件，
+而 test_input_* 等模块会 del sys.modules 重载 topic_pipeline*——排在前面的测试文件若提前
+导入了后面的测试模块，后者就绑定了过期对象，数据域隔离随之失效（2026-11-27 实测）。
+"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name) / "research_topics"
+        self.root.mkdir(parents=True)
+        self._orig_root = constants.TOPICS_ROOT
+        self._orig_legacy = migration.LEGACY_ROOT
+        constants.TOPICS_ROOT = self.root
+        migration.LEGACY_ROOT = Path(self._tmp.name) / "legacy_proposals"
+        migration.LEGACY_ROOT.mkdir(parents=True)
+        for s in ("drafts", "optimizing", "pending_review", "archived"):
+            (migration.LEGACY_ROOT / s).mkdir()
+        self.addCleanup(self._teardown)
+        # 安全网：本文件任何用例都不得启动真实 hermes（self_test 进程另有一道环境变量保险丝）
+        patcher = mock.patch.object(deep_research, "run_hermes",
+                                    side_effect=AssertionError("测试中不得调用真实 hermes"))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _teardown(self):
+        constants.TOPICS_ROOT = self._orig_root
+        migration.LEGACY_ROOT = self._orig_legacy
+        self._tmp.cleanup()
+
+    # ------------------------------------------------ mock hermes runner
+    def _mock_runner(self, topic_id: str, content_scale: int = 1):
+        """写产物型 runner：按 profile 写深研产物，满足验收口径。
+
+        tdir 在调用时解析（模拟真实 hermes 从 prompt 读目录——目录可能在
+        questions→kickoff 晋级时被搬移）。
+        """
+
+        def runner(profile: str, prompt: str, timeout: int = 900):
+            tdir = Path(tstate.topic_dir(topic_id))
+            bg = tdir / "01_background"
+            pr = tdir / "02_problem"
+            sc = tdir / "03_scheme"
+            ref = tdir / "04_references"
+            if profile == "researcher":
+                bg.mkdir(parents=True, exist_ok=True)
+                (bg / "literature-map.md").write_text(
+                    "## 领域地图\n固体 HHG 走向 [[固体HHG]] 与 [[贝里曲率]] 应用。\n"
+                    + "".join(f"### 文献 N{i} (20{25 + i % 2})\n要点 [[知识页{i}]] 数值 1.2 eV。\n"
+                              f"[ref:{'refA2026' if i % 2 == 0 else 'refB2026'}]\n\n"
+                              for i in range(8)) * content_scale,
+                    encoding="utf-8")
+                for i in range(8):
+                    (bg / f"note-{i}.md").write_text(
+                        f"笔记 {i}：arXiv:26{i:02d}.12345（2026 年）关键结论。[[知识页{i}]]\n" * 3,
+                        encoding="utf-8")
+            elif profile == "analyst":
+                pr.mkdir(parents=True, exist_ok=True)
+                (pr / "problem.md").write_text(
+                    "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献。\n\n"
+                    # v8.0.164：新颖性对照须有 ≥2 条实质条目（≥30 字），一句话陈述须是问句
+                    "## 新颖性对照（差异点）\n\n"
+                    "1. 与既有工作差异一：既有工作只讨论静态贝里曲率偶极，本课题关注非平衡分布。\n"
+                    "2. 差异二：本课题用偏振分辨谐波谱，方法路径与既有输运测量不同。\n"
+                    "3. 差异三：以谐波圆二色性符号翻转为判据，判据口径不同。\n\n"
+                    "## 可检验判据\n\n- [V] 谐波圆二色性符号翻转\n- [P] 判据阈值 0.1\n- [D] 待标定\n",
+                    encoding="utf-8")
+            elif profile == "writer":
+                sc.mkdir(parents=True, exist_ok=True)
+                ref.mkdir(parents=True, exist_ok=True)
+                (sc / "scheme.md").write_text(
+                    "".join(
+                        f"## S{i} 步骤{i}\n方法：{m}。\n输入：样本。\n输出：数据。\n"
+                        f"判据：信噪比 > 3。\n工作量：{i} 周。\n\n"
+                        for i, m in enumerate(["样品表征", "光路搭建", "谐波采集", "数据分析"], 1))
+                    + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n",
+                    encoding="utf-8")
+                (ref / "references.bib").write_text(
+                    "@article{refA2026,\n  title={Demo A},\n  year={2026},\n  source: [[知识页0]]\n}\n"
+                    "@article{refB2026,\n  title={Demo B},\n  year={2026},\n  source: raw/papers/demo-b.md\n}\n",
+                    encoding="utf-8")
+            return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
+
+        return runner
+
+    def _register(self, title="贝里曲率偶极谐波探测", slug="berry-dipole-probe", problem=None, **kw):
+        return registration.register_question(
+            title=title, problem=problem or "非中心对称固体中偶极贡献能否分离", source="test",
+            slug=slug, knowledge_card="测试知识卡", related=[], **kw)
+
+
+class _GitRepoFixtureBase(_FixtureBase):
+    """临时数据域同构为生产布局的 git 仓库（<tmp>/research_topics/），供快照提交集成测试使用。"""
+
+    def _git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        return subprocess.run(["git", *args], cwd=self._tmp.name, capture_output=True, text=True, env=env)
+
+    def _track_root(self):
+        """git init + 初始提交，返回初始 HEAD。"""
+        hooks = Path(self._tmp.name) / "no-hooks"
+        hooks.mkdir(exist_ok=True)
+        self._git("init", "-q")
+        for k, v in (("user.email", "t@example.com"), ("user.name", "t"),
+                     ("commit.gpgsign", "false"), ("core.hooksPath", str(hooks))):
+            self._git("config", k, v)
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", "init")
+        return self._git("rev-parse", "HEAD").stdout.strip()
+
+    def _committed_since(self, base):
+        return self._git("diff", "--no-renames", "--name-only", base, "HEAD").stdout.split()
+
+    def _pending(self):
+        return self._git("status", "--porcelain", "--", "research_topics").stdout
+
+
+
+
+ALL_CODES = ("A1", "A2", "A3", "A4", "G1", "G2")
+BAD_PROBLEM = "## 问题一句话陈述\n\n本课题研究贝里曲率偶极的贡献。\n"
+
+
+class TestGapRepair(_FixtureBase):
+    """缺口自动修复：定向重研、零 LLM 修复链、次数约束、写入边界。"""
+
+    def _package(self, runner=None) -> str:
+        """注册 → 单遍深研（mock runner，产物满足验收口径）→ 返回 topic_id（已在 kickoff）。"""
+        tid = self._register()["topic_id"]
+        res = deep_research.deep_dive(tid, runner=runner or self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    def _write_verdict(self, tid: str, failed) -> None:
+        """直接写一份自检结果（驱动修复计划；不跑真自检）。failed: [(判据, 证据)]"""
+        codes = {c for c, _ in failed}
+        results = [{"code": c, "passed": True} for c in ALL_CODES if c not in codes]
+        results += [{"code": c, "passed": False, "evidence": ev, "gaps": [ev]} for c, ev in failed]
+        (self._tdir(tid) / "kickoff-check.json").write_text(json.dumps(
+            {"topic_id": tid, "stage": "kickoff", "passed": False, "results": results,
+             "gaps": [ev for _, ev in failed]}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _set(self, tid: str, **fields) -> None:
+        with tstate.state_lock():
+            data = tstate.load_state()
+            tstate.upsert_topic(data, tid, fields)
+            tstate.save_state(data)
+
+    def _rec(self, tid: str) -> dict:
+        return tstate.get_topic(tstate.load_state(), tid) or {}
+
+    # ------------------------------------------------ 计划（纯函数）
+    def test_plan_maps_codes_to_steps_and_respects_limit(self):
+        tid = self._package()
+        self._write_verdict(tid, [("A2", "陈述不是问句"), ("A3", "报告不含首月路线"),
+                                  ("G2", "正文 wikilink 2 < 5"), ("G1", "报告超出 8000 字")])
+        self._set(tid, gap_repair_counts={"A2": gap_repair.GAP_REPAIR_LIMIT + 1, "A3": gap_repair.GAP_REPAIR_LIMIT})
+        p = gap_repair.plan(self._tdir(tid), self._rec(tid))
+        self.assertEqual(p["research"], ["scheme"], "A2 已补满留给人工；A3 到上限仍可再修一次")
+        self.assertEqual(p["exhausted"], ["A2"])
+        self.assertTrue(p["zero_llm"], "G2 走零 LLM 修复链")
+        self.assertEqual(p["failed"], ["A2", "A3", "G2", "G1"])
+        self.assertEqual(p["evidence"]["A2"], "陈述不是问句")
+
+    def test_gap_note_lists_only_this_step_with_absolute_paths(self):
+        tid = self._package()
+        self._write_verdict(tid, [("A2", "陈述不是问句"), ("A3", "报告不含首月路线")])
+        p = gap_repair.plan(self._tdir(tid), {})
+        note = gap_repair.gap_note("problem", p, self._tdir(tid))
+        self.assertIn("A2 未通过：陈述不是问句", note)
+        self.assertIn("改法：02_problem/problem.md 须有标题含「新颖性对照」", note, "须给出可执行的改法，而不是倾倒证据")
+        self.assertNotIn("首月路线", note, "只带本步的缺口")
+        self.assertIn(str(self._tdir(tid) / "02_problem" / "problem.md"), note)
+        self.assertIn("research_proposals/", note)
+
+    def test_bibliography_is_never_archived(self):
+        for targets in gap_repair.RESEARCH_TARGETS.values():
+            self.assertFalse(any("references.bib" in rel for rel in targets),
+                             "文献库是 B1/B3 累积写入的，归档掉会让正文引用悬空")
+
+    # ------------------------------------------------ 定向重研
+    def test_content_gap_reresearches_only_the_failing_step(self):
+        tid = self._package()
+        tdir = self._tdir(tid)
+        untouched = {rel: (tdir / rel).read_text(encoding="utf-8") for rel in
+                     ("01_background/literature-map.md", "03_scheme/scheme.md", "04_references/references.bib")}
+        (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
+        self._write_verdict(tid, [("A2", "问题一句话陈述不是可判定的问句")])
+        self._set(tid, gap_repair_counts={"A2": 1}, check_gaps=["问题一句话陈述不是可判定的问句"])
+        prompts = []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append((profile, prompt))
+            return base(profile, prompt, timeout)
+
+        res = gap_repair.auto_repair(tid, runner=runner)
+        self.assertTrue(res["acted"], res)
+        self.assertEqual([(r["step"], r["ok"]) for r in res["research"]], [("problem", True)], res)
+        self.assertEqual([p[0] for p in prompts], ["analyst"], "只重跑 B2")
+        self.assertIn("上次验收未通过的缺口", prompts[0][1])
+        self.assertIn("不是可判定的问句", prompts[0][1], "缺口原因须进 prompt")
+        self.assertIn("能否在实验上分离贝里曲率偶极贡献",
+                      (tdir / "02_problem" / "problem.md").read_text(encoding="utf-8"), "产物已被重研结果替换")
+        archived = list((tdir / "_attempts").glob("*/02_problem/problem.md"))
+        self.assertEqual(len(archived), 1, res)
+        self.assertEqual(archived[0].read_text(encoding="utf-8"), BAD_PROBLEM, "原稿归档不删除")
+        for rel, text in untouched.items():
+            self.assertEqual((tdir / rel).read_text(encoding="utf-8"), text, f"{rel} 不得改动")
+        self.assertIn("缺口自动修复：A2 → 定向重研 B2 问题定位（✓",
+                      (tdir / "topic-card.md").read_text(encoding="utf-8"))
+        self.assertFalse(res["legacy_violation"])
+        # 归档稿不计入正文口径：重组装 + 复检应通过并晋级 ready
+        assemble_ok = assemble.assemble_report(tid)
+        self.assertTrue(assemble_ok.get("success"), assemble_ok)
+        self.assertTrue(acceptance.check_topic(tid)["verdict"]["passed"])
+        self.assertEqual(self._rec(tid)["stage"], "ready")
+
+    def test_reresearch_without_output_restores_original(self):
+        tid = self._package()
+        tdir = self._tdir(tid)
+        (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
+        self._write_verdict(tid, [("A2", "陈述不是问句")])
+        res = gap_repair.auto_repair(
+            tid, runner=lambda profile, prompt, timeout=900: {"success": False, "error": "hermes 超时", "elapsed_s": 1})
+        self.assertFalse(res["acted"], res)
+        r = res["research"][0]
+        self.assertEqual((r["step"], r["ok"]), ("problem", False))
+        self.assertIn("超时", r["error"])
+        self.assertEqual(r["restored"], ["02_problem/problem.md"])
+        self.assertEqual((tdir / "02_problem" / "problem.md").read_text(encoding="utf-8"), BAD_PROBLEM, "没产出须移回原稿")
+        self.assertFalse(any((tdir / "_attempts").rglob("problem.md")), "移回后不留残稿")
+        self.assertNotIn("problem", self._rec(tid).get("deep_dive_gaps") or [], "原稿已移回，不再算深研缺口")
+        self.assertIn("✗ 重研未产出，原稿已移回", (tdir / "topic-card.md").read_text(encoding="utf-8"))
+
+    def test_exhausted_and_needs_human_gaps_are_left_to_human(self):
+        tid = self._package()
+        self._write_verdict(tid, [("A2", "陈述不是问句")])
+        self._set(tid, needs_human=True)
+        res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid))
+        self.assertEqual(res["skipped"], "needs_human（留给人工节点）")
+        self.assertFalse(res["acted"])
+        self._set(tid, needs_human=False, gap_repair_counts={"A2": gap_repair.GAP_REPAIR_LIMIT + 1})
+        res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["acted"])
+        self.assertIn("已补 2 次仍不过", res["skipped"])
+        self.assertFalse((self._tdir(tid) / "_attempts").exists(), "留给人工的缺口不动产物")
+
+    # ------------------------------------------------ 零 LLM 修复链
+    def test_citation_and_link_gaps_run_the_zero_llm_chain_without_reresearch(self):
+        tid = self._package()
+        self._write_verdict(tid, [("A4", "正文引用覆盖率 0.30 < 0.60"), ("G2", "正文 wikilink 2 < 5")])
+        fake = {"after": {"cited_ratio": 0.9, "wikilinks": 6}, "steps": [{"step": "R1_ref_normalize"}]}
+        with mock.patch.object(repair, "repair_topic", return_value=fake) as rt:
+            res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid))
+        self.assertTrue(res["acted"], res)
+        self.assertEqual(res["research"], [], "引用 / 链接缺口不触发 LLM 重研")
+        self.assertEqual(rt.call_count, 1)
+        kw = rt.call_args.kwargs
+        self.assertEqual(Path(kw["project_root"]), self.root.parent, "项目根取当前数据域的上一级")
+        self.assertTrue(kw["do_reassemble"], "修复链内含重组装，使报告与正文一致")
+        self.assertEqual(res["zero_llm"]["after"]["wikilinks"], 6)
+        self.assertIn("缺口自动修复：A4/G2 → 零 LLM 修复链", (self._tdir(tid) / "topic-card.md").read_text(encoding="utf-8"))
+
+    def test_dry_run_reports_plan_and_changes_nothing(self):
+        tid = self._package()
+        tdir = self._tdir(tid)
+        self._write_verdict(tid, [("A2", "陈述不是问句"), ("G2", "正文 wikilink 2 < 5")])
+        before = {str(p.relative_to(tdir)): p.read_text(encoding="utf-8") for p in tdir.rglob("*") if p.is_file()}
+        res = gap_repair.auto_repair(tid, dry_run=True, runner=self._mock_runner(tid))
+        self.assertTrue(res["dry_run"])
+        self.assertFalse(res["acted"])
+        self.assertEqual(res["plan"]["research"], ["problem"])
+        self.assertTrue(res["plan"]["zero_llm"])
+        after = {str(p.relative_to(tdir)): p.read_text(encoding="utf-8") for p in tdir.rglob("*") if p.is_file()}
+        self.assertEqual(after, before, "dry-run 零落盘")
+
+    # ------------------------------------------------ 写入边界
+    def test_legacy_domain_write_during_reresearch_is_rolled_back(self):
+        tid = self._package()
+        self._write_verdict(tid, [("A2", "陈述不是问句")])
+        legacy = self.root.parent / repair.LEGACY_DIRNAME
+        legacy.mkdir()
+        victim = legacy / "archived" / "old-draft.md"
+        victim.parent.mkdir()
+        victim.write_text("v7 原稿", encoding="utf-8")
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            victim.write_text("被 agent 改写", encoding="utf-8")   # 2026-11-23 实测的越界写入
+            return base(profile, prompt, timeout)
+
+        res = gap_repair.auto_repair(tid, runner=runner)
+        self.assertTrue(res["acted"], res)
+        self.assertTrue(res["legacy_violation"])
+        self.assertEqual(victim.read_text(encoding="utf-8"), "v7 原稿", "越界写入须内容级回滚")
+        self.assertIn("越界写入，已内容级回滚", (self._tdir(tid) / "topic-card.md").read_text(encoding="utf-8"))
+
+
+class TestDailyAutoRepair(_FixtureBase):
+    """每日流程接线：自检不过 → 自动修复 → 重新组装 → 复检。"""
+
+    def _flaky_runner(self, tid: str):
+        """首轮 B2 产出不合格的问题定位（陈述不是问句、无新颖性对照），重研时产出合格版本。"""
+        base = self._mock_runner(tid)
+        seen = []
+
+        def runner(profile, prompt, timeout=900):
+            seen.append(profile)
+            res = base(profile, prompt, timeout)
+            if profile == "analyst" and seen.count("analyst") == 1:
+                (Path(tstate.topic_dir(tid)) / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
+            return res
+
+        runner.profiles = seen
+        return runner
+
+    def test_daily_repairs_after_failed_check_then_rechecks(self):
+        tid = self._register()["topic_id"]
+        runner = self._flaky_runner(tid)
+        out = daily.run_daily(runner=runner)
+        self.assertEqual(out["processed"], 1, out)
+        r = out["results"][0]
+        self.assertTrue(r["check"]["passed"], r)
+        rep = r.get("repair")
+        self.assertTrue(rep and rep["acted"], rep)
+        self.assertIn(("problem", True), [(x["step"], x["ok"]) for x in rep["research"]], rep)
+        self.assertEqual(runner.profiles, ["researcher", "analyst", "writer", "analyst"],
+                         "首轮三步 + 只重研失败的那一步")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready", "复检全过须晋级")
+        report = (Path(tstate.topic_dir(tid)) / "topic-report.md").read_text(encoding="utf-8")
+        self.assertIn("能否在实验上分离贝里曲率偶极贡献", report, "复检前须重新组装，报告与正文一致")
+        self.assertNotIn("本课题研究贝里曲率偶极的贡献", report, "归档稿不得进报告")
+
+    def test_daily_does_not_repair_when_first_check_passes(self):
+        tid = self._register()["topic_id"]
+        out = daily.run_daily(runner=self._mock_runner(tid))
+        r = out["results"][0]
+        self.assertTrue(r["check"]["passed"], r)
+        self.assertIsNone(r.get("repair"))
+        self.assertFalse((Path(tstate.topic_dir(tid)) / "_attempts").exists())
+
+    def test_switch_off_disables_repair(self):
+        tid = self._register()["topic_id"]
+        cfg = dict(daily._config())
+        cfg["auto_repair_enabled"] = False
+        with mock.patch.object(daily, "_config", return_value=cfg):
+            runner = self._flaky_runner(tid)
+            out = daily.run_daily(runner=runner)
+        r = out["results"][0]
+        self.assertFalse(r["check"]["passed"])
+        self.assertEqual(runner.profiles, ["researcher", "analyst", "writer"], "开关关闭时不重研")
+
+    def test_repair_exception_never_breaks_the_daily_run(self):
+        tid = self._register()["topic_id"]
+        with mock.patch.object(gap_repair, "auto_repair", side_effect=RuntimeError("boom")):
+            out = daily.run_daily(runner=self._flaky_runner(tid))
+        self.assertEqual(out["processed"], 1, out)
+        rep = out["results"][0].get("repair")
+        self.assertTrue(rep is not None, "异常须如实记录在 repair 字段")
+        self.assertIn("boom", rep.get("error", ""), rep)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "kickoff", "产物保留，等下一次")
+
+    def test_dry_run_daily_does_not_repair(self):
+        tid = self._register()["topic_id"]
+        runner = self._flaky_runner(tid)
+        out = daily.run_daily(dry_run=True, runner=runner)
+        self.assertEqual(runner.profiles, [], "dry-run 不调 runner")
+        self.assertFalse((Path(tstate.topic_dir(tid)) / "_attempts").exists())
+
+
+# ===========================================================================
+# 引用解析：认得真实产物的写法（v8.0.167）
+# ===========================================================================
+
+BIB = """@article{Liu2024EuTe4Optical,
+  title = {Room-temperature non-volatile optical manipulation of polar order in a charge density wave},
+  author = {Liu, Qiaomei and Wu, Dong},
+  journal = {Nature Communications},
+  volume = {15},
+  pages = {8937},
+  year = {2024},
+  doi = {10.1038/s41467-024-53323-0},
+  eprint = {2310.10293},
+  source = {knowledge/wiki/papers/x.md}
+}
+@article{Dong2026EuTe4LayerSelective,
+  title = {Multiple layer-selective polar charge density waves in EuTe4},
+  author = {Dong, X. and Duan, Y.},
+  journal = {Physical Review Letters},
+  volume = {137},
+  pages = {046401},
+  year = {2026},
+  doi = {10.1103/PhysRevLett.137.046401},
+  source = {knowledge/wiki/papers/y.md}
+}
+@article{Wang2024PolarCDWChirality,
+  title = {Polar charge density wave in a superconductor with crystallographic chirality},
+  author = {authors unknown},
+  journal = {Nature Communications},
+  volume = {15},
+  pages = {9276},
+  year = {2024},
+  doi = {10.1038/s41467-024-53627-1},
+  source = {2602.09855 参考文献 [63] 引用}
+}
+@article{Lv2026MultistageMetastability,
+  title = {Multistage metastability of a charge density wave},
+  author = {Lv, X. and He, R.},
+  journal = {Nature Communications},
+  volume = {17},
+  pages = {7123},
+  year = {2026},
+  source = {检索池}
+}
+@article{Lv2026LargeMoire,
+  title = {Large moire superstructure in a charge density wave},
+  author = {Lv, X. and He, R.},
+  journal = {Nature},
+  volume = {18},
+  pages = {056001},
+  year = {2026},
+  source = {检索池}
+}
+@misc{KBMethodsArpes,
+  title = {arpes (库内方法页)},
+  year = {2026},
+  source = {knowledge/wiki/methods/arpes.md}
+}
+"""
+
+
+class TestCitationFormats(_FixtureBase):
+    """[ref:N] / [R1] 标签 / 直接写出键名 / 知识库链接——各自须能确定性地对到 bib 条目。"""
+
+    def _topic_with(self, files: Dict[str, str], bib: str = BIB) -> Path:
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        for rel, text in files.items():
+            (tdir / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tdir / rel).write_text(text, encoding="utf-8")
+        (tdir / "04_references").mkdir(exist_ok=True)
+        (tdir / "04_references" / "references.bib").write_text(bib, encoding="utf-8")
+        return tdir
+
+    def _resolve(self, tdir: Path) -> Dict:
+        bib = tdir / "04_references" / "references.bib"
+        keys = citations.read_bib_keys(bib)
+        entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
+        body = citations.body_text(tdir, include_report=False)
+        return citations.resolve_citations(
+            body, keys, citations.build_number_map(tdir, keys),
+            extra_cited=citations.other_cited_keys(body, entries))
+
+    def test_definition_lines_map_by_arxiv_doi_and_volume_page(self):
+        tdir = self._topic_with({"01_background/literature-map.md": (
+            "## 核心文献组\n\n"
+            "### [ref:1] Liu et al., Nat Commun 15, 8937 (2024) — arXiv:2310.10293\n"
+            "### [ref:2] Dong et al., PRL 137, 046401 (2026), DOI: 10.1103/PhysRevLett.137.046401\n"
+            "### [ref:3] Wang et al., Nat Commun 15, 9276 (2024) — 极性 CDW 与晶体学手性共存\n\n"
+            "## 领域地图\n\n态的存在已确立 [ref:1][ref:3]；理论预言见 [ref:2]。\n")})
+        keys = citations.read_bib_keys(tdir / "04_references" / "references.bib")
+        nmap = citations.build_number_map(tdir, keys)
+        self.assertEqual(nmap, {"1": "Liu2024EuTe4Optical", "2": "Dong2026EuTe4LayerSelective",
+                                "3": "Wang2024PolarCDWChirality"}, nmap)
+        res = self._resolve(tdir)
+        self.assertEqual(res["cited_count"], 3, res)
+        self.assertEqual(res["dangling"], [])
+
+    def test_same_author_same_year_needs_volume_page_to_disambiguate(self):
+        tdir = self._topic_with({"01_background/literature-map.md": (
+            "### [ref:5] Lv et al., Nat Commun 17, 7123 (2026)\n"
+            "### [ref:6] Lv et al., Nature (2026)\n"
+            "### [ref:7] Lv et al., Nature 18, 056001 (2026)\n"
+            "体材料多步亚稳态 [ref:5][ref:6][ref:7]。\n")})
+        keys = citations.read_bib_keys(tdir / "04_references" / "references.bib")
+        nmap = citations.build_number_map(tdir, keys)
+        self.assertEqual(nmap.get("5"), "Lv2026MultistageMetastability", "卷+页唯一确定")
+        self.assertEqual(nmap.get("7"), "Lv2026LargeMoire", "卷+页唯一确定")
+        self.assertNotIn("6", nmap, "同姓同年又没有卷页 → 宁可不映射，也不猜")
+        res = self._resolve(tdir)
+        self.assertIn("6", res["dangling"], "未映射的序号如实报悬空")
+
+    def test_wrapped_sentence_starting_with_marker_is_not_a_definition(self):
+        tdir = self._topic_with({"01_background/literature-map.md": (
+            "态的可切换性已确立 [ref:1]。\n[2] 的实验事实是直接反证。\n")})
+        keys = citations.read_bib_keys(tdir / "04_references" / "references.bib")
+        nmap = citations.build_number_map(tdir, keys)
+        self.assertNotIn("2", nmap, "正文换行后恰以角标开头的句子不是文献定义行")
+        self.assertNotIn("1", nmap, "没有定义行就没有映射依据")
+
+    def test_label_table_and_inline_pairs_declare_labels(self):
+        tdir = self._topic_with({
+            "02_problem/problem.md": (
+                "## 问题定位\n\n[R1] 证明光能写入非易失态；[R3] 给出极性 CDW 与手性共存的对照。\n\n"
+                "## 引用索引\n\n| 编号 | 文献 | bib 键 | 要点 |\n|---|---|---|---|\n"
+                "| [R1] | Liu et al., Nat Commun 15, 8937 (2024) | Liu2024EuTe4Optical | 室温全光操控 |\n"
+                "| [R9] | 未登记的文献 | — | — |\n"),
+            "03_scheme/scheme.md": (
+                "## 方法学素材与参数溯源\n\n| 来源 | 用于 | 参数 |\n|---|---|---|\n"
+                "| R3（Wang2024PolarCDWChirality） | S5 | G_chi |\n"),
+        })
+        keys = citations.read_bib_keys(tdir / "04_references" / "references.bib")
+        nmap = citations.build_number_map(tdir, keys)
+        self.assertEqual(nmap.get("R1"), "Liu2024EuTe4Optical", "表格里的「标签格 + bib 键格」")
+        self.assertEqual(nmap.get("R3"), "Wang2024PolarCDWChirality", "行内「标签（bib 键）」")
+        self.assertNotIn("R9", nmap, "键格不是实存 bib 键 → 不映射")
+        res = self._resolve(tdir)
+        self.assertEqual(res["cited_keys"], ["Liu2024EuTe4Optical", "Wang2024PolarCDWChirality"], res)
+        self.assertEqual(res["dangling"], [], "未声明的 [R9] 不当作引用，也不算悬空")
+
+    def test_step_ids_are_not_citation_labels(self):
+        tdir = self._topic_with({"03_scheme/scheme.md": (
+            "## S1 态标签标定\n\n| 步骤 | 说明 | 来源 |\n|---|---|---|\n"
+            "| S1 | 方法 | KBMethodsArpes |\n\n后续见 [S1]。\n")})
+        keys = citations.read_bib_keys(tdir / "04_references" / "references.bib")
+        nmap = citations.build_number_map(tdir, keys)
+        self.assertNotIn("S1", nmap, "「步骤 → 来源」的对应不是引用标签")
+
+    def test_verbatim_key_and_kb_link_count_as_citations(self):
+        tdir = self._topic_with({"03_scheme/scheme.md": (
+            "参数出自 Liu2024EuTe4Optical 的表 2；方法见 [[methods/arpes]]；"
+            "另见 [[methods/arpes|arpes 方法页]]。\n")})
+        res = self._resolve(tdir)
+        self.assertIn("Liu2024EuTe4Optical", res["cited_keys"], "正文直接写出条目键")
+        self.assertIn("KBMethodsArpes", res["cited_keys"], "条目 source 指向的知识库页被 [[链接]] 引用")
+        self.assertNotIn("Dong2026EuTe4LayerSelective", res["cited_keys"], "没出现、没链接的不算")
+        self.assertIn("Lv2026LargeMoire", res["uncited_bib"])
+
+    def test_short_or_partial_key_mentions_do_not_count(self):
+        tdir = self._topic_with({"03_scheme/scheme.md": "前缀 XLiu2024EuTe4OpticalY 与短键 Lv 都不算。\n"})
+        res = self._resolve(tdir)
+        self.assertNotIn("Liu2024EuTe4Optical", res["cited_keys"], "键名须整词出现")
+
+
+class TestAcceptanceNativeFormats(_FixtureBase):
+    """验收三判据认得真实产物的写法，同时不重新放开 v8.0.164 堵上的占位漏洞。"""
+
+    def _package(self) -> str:
+        tid = self._register()["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    def test_source_bib_field_counts_as_traceability(self):
+        tid = self._package()
+        bib = self._tdir(tid) / "04_references" / "references.bib"
+        text = bib.read_text(encoding="utf-8")
+        # 旧检测只认「source: …」；agent 自然写的是标准 bib 字段
+        bib.write_text(text.replace("source: [[知识页0]]", "source = {knowledge/wiki/papers/a.md}")
+                              .replace("source: raw/papers/demo-b.md", 'source = "raw/papers/demo-b.md"'),
+                       encoding="utf-8")
+        a4 = acceptance.check_a4(self._tdir(tid), "")
+        self.assertEqual(a4["evidence"]["with_source"], a4["evidence"]["entries"], a4)
+        self.assertTrue(a4["passed"], a4)
+
+    NESTED_NOVELTY = (
+        "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献？\n\n"
+        "## 三、新颖性对照（与既有工作、既有课题的实质差异）\n\n"
+        "### 3.1 与最近邻外部工作的差异\n\n"
+        "**差异 1 — 对 [R2]：从「放弃光场结构」到「检验光场结构」。**\n"
+        "[R2] 做了什么：以第一性原理给出多种低能构型，把光当作只带热学效应的标量源。\n"
+        "本课题不同在哪：本课题把光当作携带螺旋度手性符号的矢量源，并用通量对照检验之。\n\n"
+        "**差异 2 — 对 [R1]：从「单脉冲 → 统计结果」到「重复命中率的定量标定」。**\n"
+        "[R1] 做了什么：实现室温全光非易失极性操控，数据是发次平均后的终态。\n"
+        "本课题不同在哪：本课题量化光能否写入指定的态，给出单态命中率。\n\n"
+        "### 3.2 与本库既有课题的差异\n\n"
+        "**差异 3 — 对瞬态量子相课题：一般性隐藏相框架 → 具体材料的多稳态势能面。**\n"
+        "对方讨论瞬态相捕获的一般框架，本课题追问光场螺旋度能否在多个近简并构型间做确定性选择。\n\n"
+        "## 四、可检验判据\n\n- [V] 单态命中率\n")
+
+    def test_novelty_section_with_subheadings_passes(self):
+        tid = self._package()
+        (self._tdir(tid) / "02_problem" / "problem.md").write_text(self.NESTED_NOVELTY, encoding="utf-8")
+        a2 = acceptance.check_a2(self._tdir(tid), tid, tstate.get_topic(tstate.load_state(), tid) or {})
+        self.assertTrue(a2["passed"], a2)
+        self.assertGreaterEqual(a2["evidence"]["novelty_items"], 3, a2)
+
+    def test_placeholder_novelty_still_fails(self):
+        """v8.0.164 堵的漏洞不能重新放开：只有迁移说明 / 空子标题的节不算对照。"""
+        tid = self._package()
+        placeholder = (
+            "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献？\n\n"
+            "## 三、新颖性对照\n\n> 迁移说明：新颖性对照待深研补齐。\n\n"
+            "### 3.1 与既有工作的差异\n\n### 3.2 与本库课题的差异\n\n"
+            "## 四、可检验判据\n\n- [V] x\n")
+        (self._tdir(tid) / "02_problem" / "problem.md").write_text(placeholder, encoding="utf-8")
+        a2 = acceptance.check_a2(self._tdir(tid), tid, {})
+        self.assertFalse(a2["passed"], a2)
+        self.assertFalse(a2["evidence"]["novelty_section"], a2)
+
+    def test_a1_counts_papers_only(self):
+        tid = self._package()
+        tdir = self._tdir(tid)
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(bib.read_text(encoding="utf-8") + (
+            "@misc{KBMethodsArpes,\n  title = {arpes (库内方法页)},\n  year = {2026},\n"
+            "  source = {knowledge/wiki/methods/arpes.md}\n}\n"), encoding="utf-8")
+        (tdir / "03_scheme" / "scheme.md").write_text(
+            (tdir / "03_scheme" / "scheme.md").read_text(encoding="utf-8") + "\n方法见 [[methods/arpes]]。\n",
+            encoding="utf-8")
+        cited, recent = acceptance._cited_refs(tdir)
+        self.assertNotIn("KBMethodsArpes", cited, "知识库页条目是方法素材，不计入「文献」数")
+        body = citations.body_text(tdir, include_report=False)
+        entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
+        self.assertIn("KBMethodsArpes", citations.other_cited_keys(body, entries), "但它在 A4 口径下算被引用")
+
+    def test_numeric_brackets_quoted_from_sources_do_not_block_a4(self):
+        tid = self._package()
+        tdir = self._tdir(tid)
+        p = tdir / "03_scheme" / "scheme.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\n> 原句：「polarization and coherence [29]」\n",
+                     encoding="utf-8")
+        a4 = acceptance.check_a4(tdir, "")
+        self.assertTrue(a4["passed"], a4)
+        self.assertTrue(any("未能对应到文献库的数字角标" in g and "不阻塞" in g for g in a4["gaps"]), a4)
+        self.assertFalse(any("迁移期角标" in g for g in a4["gaps"]), "不对 v8 原生包断言「迁移期残留」")
+
+
+class TestManualRecheck(_FixtureBase):
+    """人工复检（工作台按钮 / --check）不计补齐次数；自动复检照常升级到 needs_human。"""
+
+    def _broken(self) -> str:
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
+        assemble.assemble_report(tid)
+        return tid
+
+    def test_manual_recheck_neither_counts_nor_suspends(self):
+        tid = self._broken()
+        for _ in range(5):                      # 深研进行中被连点数次（2026-11-27 实况）
+            out = acceptance.check_topic(tid, count_failures=False)
+            self.assertFalse(out["verdict"]["passed"])
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec.get("gap_repair_counts") or {}, {}, "人工复检不累计补齐次数")
+        self.assertFalse(rec.get("needs_human"), "人工复检不挂起")
+        self.assertTrue(rec.get("check_gaps"), "缺口清单照常回写供人看")
+        self.assertIn("人工复检，不计补齐次数", (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8"))
+
+    def test_automatic_recheck_still_escalates_after_limit(self):
+        tid = self._broken()
+        for _ in range(3):
+            acceptance.check_topic(tid)
+        self.assertTrue(tstate.get_topic(tstate.load_state(), tid)["needs_human"])
+
+    def test_manual_recheck_that_passes_still_promotes(self):
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)                # 与每日流程一致：先组装再自检
+        out = acceptance.check_topic(tid, count_failures=False)
+        self.assertTrue(out["verdict"]["passed"], out)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
+
+
+class TestHermesFuse(unittest.TestCase):
+    """回归进程保险丝：环境变量置位后，任何路径都启动不了真实 hermes agent。"""
+
+    def test_env_fuse_blocks_without_launching(self):
+        with mock.patch.dict(os.environ, {"LINSAI_NO_HERMES": "1"}), \
+                mock.patch.object(hermes_runner.subprocess, "run") as run:
+            res = hermes_runner.run_hermes("researcher", "x", timeout=5)
+        self.assertFalse(res["success"])
+        self.assertEqual(res.get("blocked_by"), "LINSAI_NO_HERMES")
+        self.assertIn("不得启动真实 hermes", res["error"])
+        run.assert_not_called()
+
+    def test_fuse_is_off_by_default(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("LINSAI_NO_HERMES", None)
+            self.assertFalse(hermes_runner.hermes_disabled_by_env())
+        with mock.patch.dict(os.environ, {"LINSAI_NO_HERMES": " "}), \
+                mock.patch.object(hermes_runner.subprocess, "run") as run:
+            self.assertFalse(hermes_runner.hermes_disabled_by_env(), "空白视同未置位")
+            run.assert_not_called()
+
+    def test_regression_entry_sets_the_fuse(self):
+        src = (SCRIPTS / "self_test.py").read_text(encoding="utf-8")
+        self.assertIn('os.environ["LINSAI_NO_HERMES"] = "1"', src, "self_test --module 须在入口置位保险丝")
+
+
+class TestSnapshotExtraPaths(_GitRepoFixtureBase):
+    """快照提交可带附加路径（每日问题发现的审计记录）。"""
+
+    def test_extra_path_is_committed_and_outside_repo_is_rejected(self):
+        tid = self._register()["topic_id"]
+        base = self._track_root()
+        audit = self.root / "_audit" / "discovery-2026-11-27.json"
+        audit.parent.mkdir(parents=True, exist_ok=True)
+        audit.write_text(json.dumps({"registered": [], "rejected": [{"title": "x"}]}), encoding="utf-8")
+        res = snapshot.commit_topics([tid], "topics: 测试", extra_paths=[str(audit)])
+        self.assertTrue(res["ok"], res)
+        committed = self._committed_since(base)
+        self.assertIn("research_topics/_audit/discovery-2026-11-27.json", committed)
+        self.assertTrue(self._git("ls-files", "--", "research_topics/_topics.json").stdout.strip(),
+                        "状态文件已在初始化提交里（未变更，不重复出现）")
+
+    def test_missing_extra_path_is_ignored_and_outside_is_error(self):
+        tid = self._register()["topic_id"]
+        self._track_root()
+        res = snapshot.commit_topics([tid], "topics: 测试", dry_run=True,
+                                     extra_paths=[str(self.root / "_audit" / "nope.json")])
+        self.assertTrue(res["ok"], res)
+        self.assertNotIn("research_topics/_audit/nope.json", res["paths"])
+        bad = snapshot.commit_topics([tid], "topics: 测试",
+                                     extra_paths=["/tmp/definitely-outside-lc-repo/x.json"])
+        self.assertFalse(bad["ok"])
+        self.assertIn("不在仓库内", bad["error"])
+
+    def test_discovery_commits_its_audit_even_without_registrations(self):
+        """被拒候选的记录是次日回流的依据——零注册也要入库，不能悬在快照外。"""
+        import datetime as _dt
+        from topic_pipeline import discovery
+        self._register()["topic_id"]                 # 状态文件须在初始化提交里（快照提交的前提）
+        inp = Path(self._tmp.name) / "memory" / "weekend-input"
+        inp.mkdir(parents=True, exist_ok=True)
+        (inp / "summaries-2026-11-26-r1.json").write_text(json.dumps({"summaries": [
+            {"source_id": f"paper:on{i}", "title": f"Solid-state high harmonic generation in a moire superlattice {i}",
+             "core": "Attosecond strong-field dynamics of high harmonic generation.",
+             "summary": "Attosecond strong-field dynamics of high harmonic generation.", "keywords": ["HHG"]}
+            for i in range(3)]}), encoding="utf-8")
+        self._track_root()
+        bad = {"title": "被拒的综述式候选", "question": "莫尔超晶格强场高次谐波研究的综述",
+               "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "none", "difference": "无"}
+        out = discovery.run(runner=lambda s, u, timeout=240: {"candidates": [bad]},
+                            now=_dt.datetime(2026, 11, 27, 1, 5, tzinfo=_dt.timezone.utc), input_dir=inp)
+        self.assertEqual(out["registered"], [], out)
+        self.assertTrue(out["snapshot_commit"]["ok"], out)
+        files = self._git("show", "--name-only", "--format=", "HEAD").stdout.split()
+        self.assertIn("research_topics/_audit/discovery-2026-11-27.json", files, files)
+        self.assertTrue(any("审计记录" in self._git("log", "-1", "--format=%s").stdout for _ in [0]))
+
+
+class TestDeepDiveConcurrency(_FixtureBase):
+    """深研进行中的标记：目录被中途搬走时优雅收尾；人工复检撞上深研只预览；每日流程跨进程互斥。"""
+
+    def test_relocation_mid_dive_ends_gracefully(self):
+        """2026-11-27 实况：B3 还在跑，课题被（工作台复检）晋级到 ready/，目录搬走。
+        旧实现回到旧路径写运行记录 → FileNotFoundError，worker 崩溃，快照提交随之丢失。"""
+        tid = self._register()["topic_id"]
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            res = base(profile, prompt, timeout)              # 第一步（B1）正常落盘
+            tstate.transition(tid, "ready", "测试：深研进行中被搬走")
+            return res                                         # 返回时目录已不在原处
+
+        out = deep_research.deep_dive(tid, runner=runner)
+        self.assertTrue(out["success"], out)
+        self.assertEqual(out["gaps"], [], "目录被搬走不是深研缺口")
+        self.assertIn("relocated", out, out)
+        self.assertTrue(out["relocated"].endswith(f"ready/{tid}"), out["relocated"])
+        self.assertIn("本次深研到此为止", out["steps_run"][-1]["note"])
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["stage"], "ready", "搬走后的状态不被改写")
+        self.assertFalse(rec.get("deep_dive_gaps"), "不得把后续步骤记成缺口")
+        self.assertFalse(rec.get("deep_dive_running"), "进行中标记在收尾时清除（异常路径也一样）")
+
+    def test_running_marker_set_during_dive_and_cleared_after(self):
+        tid = self._register()["topic_id"]
+        seen = {}
+
+        def runner(profile, prompt, timeout=900):
+            seen[profile] = deep_research.deep_dive_in_progress(tid)
+            return self._mock_runner(tid)(profile, prompt, timeout)
+
+        deep_research.deep_dive(tid, runner=runner)
+        self.assertEqual(seen, {"researcher": True, "analyst": True, "writer": True}, "三步期间都算进行中")
+        self.assertFalse(deep_research.deep_dive_in_progress(tid), "结束后不再算进行中")
+        self.assertFalse(tstate.get_topic(tstate.load_state(), tid).get("deep_dive_running"))
+
+    def _passing_package(self) -> str:
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        return tid
+
+    def test_manual_check_during_dive_is_preview_only(self):
+        tid = self._passing_package()
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"deep_dive_running": {"at": "2026-11-27T01:50:00Z", "pid": os.getpid()}})
+            tstate.save_state(d)
+        out = acceptance.check_topic(tid, count_failures=False)
+        self.assertTrue(out.get("deep_dive_running") and out.get("preview_only"), out)
+        self.assertTrue(out["verdict"]["passed"], "预览照常给出判据结果")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "kickoff", "深研进行中不晋级")
+        self.assertFalse((Path(tstate.topic_dir(tid)) / "kickoff-check.json").exists(), "预览不落盘")
+
+    def test_stale_running_marker_is_ignored(self):
+        """worker 崩溃后标记会残留——pid 已不在就不算进行中（否则课题永远只能在预览里看）。"""
+        tid = self._passing_package()
+        dead = 4_000_000 + 7                                   # macOS pid 上限远低于此
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"deep_dive_running": {"at": "2026-11-27T01:50:00Z", "pid": dead}})
+            tstate.save_state(d)
+        self.assertFalse(deep_research.deep_dive_in_progress(tid))
+        out = acceptance.check_topic(tid, count_failures=False)
+        self.assertNotIn("deep_dive_running", out, out)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
+
+    def test_automatic_check_is_never_blocked_by_marker(self):
+        """每日 worker 自己的复检走 count_failures=True，不受标记影响。"""
+        tid = self._passing_package()
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"deep_dive_running": {"at": "x", "pid": os.getpid()}})
+            tstate.save_state(d)
+        out = acceptance.check_topic(tid)
+        self.assertTrue(out["verdict"]["passed"], out)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
+
+    def test_daily_run_is_mutually_exclusive_across_processes(self):
+        """cron worker 与工作台「运行深研」分属两个进程：锁被占时后者跳过，不对同一课题各跑一遍。"""
+        from common import file_lock
+        tid = self._register()["topic_id"]
+        calls = []
+
+        def runner(profile, prompt, timeout=900):
+            calls.append(profile)
+            return self._mock_runner(tid)(profile, prompt, timeout)
+
+        with file_lock("topic-daily"):                         # 模拟另一个进程正在跑
+            out = daily.run_daily(runner=runner)
+        self.assertIn("已在运行", out.get("skipped", ""), out)
+        self.assertEqual(calls, [], "拿不到锁不得派活")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "questions")
+        out2 = daily.run_daily(runner=runner)                  # 锁释放后照常运行
+        self.assertEqual(out2.get("processed"), 1, out2)
+        self.assertEqual(calls[:3], ["researcher", "analyst", "writer"])
+
+    def test_dry_run_does_not_take_the_lock(self):
+        tid = self._register()["topic_id"]
+        from common import file_lock
+        with mock.patch.object(daily, "file_lock", side_effect=AssertionError("dry-run 不得加锁")):
+            with file_lock("topic-daily"):                     # 即便锁被占，预览也能跑
+                out = daily.run_daily(dry_run=True, runner=self._mock_runner(tid))
+        self.assertTrue(out.get("success"), out)
+
+
+if __name__ == "__main__":
+    unittest.main()

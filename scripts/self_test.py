@@ -30,6 +30,7 @@ self_test.py — LinSai-CoPilot 内测统一入口
 
 import sys
 import os
+import tempfile
 import argparse
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -43,6 +44,13 @@ if str(_SCRIPTS_DIR) not in sys.path:
 _TESTS_DIR = _SCRIPTS_DIR / "tests"
 if str(_TESTS_DIR) not in sys.path:
     sys.path.insert(0, str(_TESTS_DIR))
+
+# v8.0.167：回归进程保险丝——任何用例都不得启动真实 hermes agent。置于环境变量，
+# 与各测试模块 del sys.modules 重载造成的对象新旧无关（见 topic_pipeline/hermes_runner.NO_HERMES_ENV）。
+os.environ["LINSAI_NO_HERMES"] = "1"
+# v8.0.167：回归进程用独立的锁目录——每日深研的跨进程互斥锁（topic-daily）若与真实的 cron
+# worker / 工作台共用 /tmp 下的同一锁文件，回归撞上真实运行时用例会被判「已在运行」而失败。
+os.environ.setdefault("LINSAI_LOCK_DIR", tempfile.mkdtemp(prefix="linsai-selftest-locks-"))
 
 import test_runner
 from test_runner import TestSuite

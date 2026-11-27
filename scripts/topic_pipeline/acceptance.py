@@ -58,6 +58,13 @@ def _kb_wikilinks(tdir: Path) -> List[str]:
     return sorted(links)
 
 
+def _is_kb_entry(key: str, entry: str) -> bool:
+    """知识库页条目（键名以 KB 开头，或 source 指向 knowledge/wiki/）：是方法 / 概念素材，不是论文。"""
+    if key.startswith("KB"):
+        return True
+    return bool(re.search(r"knowledge[/\\]wiki[/\\]", citations._entry_field(entry, "source") + " " + entry))
+
+
 def _cited_refs(tdir: Path) -> Tuple[List[str], int]:
     """正文实际引用到的 bib 条目键 + 其中出版年落在近 24 个月的篇数。
 
@@ -72,12 +79,17 @@ def _cited_refs(tdir: Path) -> Tuple[List[str], int]:
     entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
     keys = [k for k, _ in entries]
     try:
-        res = citations.resolve_citations(citations.body_text(tdir, include_report=False), keys,
-                                          citations.build_number_map(tdir, keys))
+        body = citations.body_text(tdir, include_report=False)
+        res = citations.resolve_citations(
+            body, keys, citations.build_number_map(tdir, keys),
+            # v8.0.167：正文直接写出条目键、或以 [[链接]] 引用条目 source 所指的知识库页，同样算实引
+            extra_cited=citations.other_cited_keys(body, entries))
     except Exception:  # noqa: BLE001
         return [], 0
-    year_of = {k: _year_of(citations._entry_field(e, "year")) for k, e in entries}
-    cited = res["cited_keys"]
+    # 「文献」= 论文条目。writer 会把用到的知识库方法页 / 概念页登记成 @misc 条目
+    # （2026-11-27 首个真实深研包：36 条里 15 条是知识库页），它们是方法素材，不计入文献数。
+    year_of = {k: _year_of(citations._entry_field(e, "year")) for k, e in entries if not _is_kb_entry(k, e)}
+    cited = [k for k in res["cited_keys"] if k in year_of]
     return cited, sum(1 for k in cited if year_of.get(k) and year_of[k] >= _RECENT_YEAR)
 
 
@@ -154,19 +166,39 @@ _NOVELTY_MIN_ITEMS = 2     # 新颖性对照至少列出的对照条目数
 
 
 def _section_body(text: str, head: "re.Pattern[str]") -> str:
+    """标题下的节内容：取到**同级或更高级**的下一个标题为止。
+
+    v8.0.167：此前取到「任意级别的下一个标题」为止——新颖性对照节若用 ### 子标题
+    分组（2026-11-27 首个真实深研包：「3.1 与最近邻外部工作的差异 / 3.2 与本库既有
+    课题的差异」），节内容在第一个子标题处就被截成空，实质内容全被漏读。
+    """
     m = head.search(text)
     if not m:
         return ""
+    level = len(re.match(r"#+", m.group(0)).group(0))
     rest = text[m.end():]
-    n = re.search(r"^#{1,4}\s", rest, re.M)
+    n = re.search(r"^#{1,%d}\s" % level, rest, re.M)
     return rest[:n.start()] if n else rest
 
 
+#: 新颖性对照条目的行首形态：编号项 / 列表项 / N1 / 「差异 N」「对照 N」引导的条目
+_NOVELTY_ITEM_RE = re.compile(r"^(?:\d+[.、)）]|[-*•]|[Nn]\d+\b|(?:差异|对照|不同点?|区别)\s*\d)")
+
+
 def _novelty_items(body: str) -> int:
-    """新颖性对照里的条目数：列表项 / 编号项 / 表格行。"""
-    lines = [l for l in body.splitlines() if l.strip() and not l.lstrip().startswith(">")]
-    items = sum(1 for l in lines if re.match(r"\s*(?:\d+[.、)）]|[-*•]|[Nn]\d+\b)", l))
-    items += sum(1 for l in lines if re.match(r"\s*\|.*\|\s*$", l) and not re.match(r"\s*\|[\s:\-|]+\|\s*$", l))
+    """新颖性对照里的条目数：列表项 / 编号项 / 「差异 N」条目 / 带编号且点明是对照的子标题 / 表格行。"""
+    items = 0
+    for l in body.splitlines():
+        raw = l.strip()
+        if not raw or raw.startswith(">"):
+            continue
+        s = re.sub(r"^(?:\*\*|__)+\s*", "", raw)        # 去掉加粗装饰（「**差异 1 — …**」）
+        if _NOVELTY_ITEM_RE.match(s):
+            items += 1
+        elif re.match(r"^#{3,6}\s*\d+[.．、-]\d*", s) and re.search(r"差异|对照|不同|区别", s):
+            items += 1
+        elif re.match(r"^\|.*\|\s*$", raw) and not re.match(r"^\|[\s:\-|]+\|\s*$", raw):
+            items += 1
     return items
 
 
@@ -273,10 +305,17 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
     }
 
 
+#: bib 条目的 source 溯源行：`source: <…>`（提示词写法）或标准 bib 字段
+#: `source = {…}` / `source = "…"`（v8.0.167：2026-11-27 首个真实深研包 36 条全写成了
+#: bib 字段——对 bib 解析器而言这才是合法写法——旧检测只认冒号，判「36 条缺溯源行」）
+_SOURCE_TRACE_RE = re.compile(
+    r"""^\s*source\s*(?:=\s*(?:\{[^}]+\}|"[^"]+"|'[^']+'|\S+)|:\s*\S)""", re.M | re.I)
+
+
 def check_a4(tdir: Path, report_text: str) -> Dict[str, Any]:
     """A4 参考文献真实（v8.0.159 双向硬门）。
 
-    ① 结构：bib 非空 + 每条带 source 溯源行
+    ① 结构：bib 非空 + 每条带 source 溯源行（`source: …` 或 `source = {…}` 均可）
     ② 正向：正文引用标记必须全部解析到 bib 条目（无悬空）
     ③ 反向：bib 条目须被正文实际引用，覆盖率 ≥ A4_MIN_CITED_RATIO
 
@@ -288,6 +327,7 @@ def check_a4(tdir: Path, report_text: str) -> Dict[str, Any]:
     exists = bib.exists()
     n_entries = n_source = 0
     keys: List[str] = []
+    entries: List[str] = []
     if exists:
         text = bib.read_text(encoding="utf-8")
         entries = re.split(r"(?=^@\w+\{)", text, flags=re.M)
@@ -297,13 +337,14 @@ def check_a4(tdir: Path, report_text: str) -> Dict[str, Any]:
             m = re.match(r"@\w+\{([^,]+),", e.strip())
             if m:
                 keys.append(m.group(1).strip())
-            if re.search(r"^\s*source\s*:", e, re.M):
+            if _SOURCE_TRACE_RE.search(e):
                 n_source += 1
 
     # 正文口径文本 + 引用解析
     body = citations.body_text(tdir)
     num_map = citations.build_number_map(tdir, keys)
-    res = citations.resolve_citations(body, keys, num_map)
+    res = citations.resolve_citations(body, keys, num_map,
+                                      extra_cited=citations.other_cited_keys(body, list(zip(keys, entries))))
     dangling = res["dangling"]
     ratio = res["cited_ratio"]
 
@@ -329,10 +370,12 @@ def check_a4(tdir: Path, report_text: str) -> Dict[str, Any]:
         if recoverable:
             gaps.append(f"正文引用了 bib 中不存在的键: {','.join(recoverable[:5])}")
         if unrecoverable:
+            # 不阻塞判据（v8.0.159 起如此）。v8.0.167 改中性表述：v7 迁移包里是随迁移丢失的
+            # 编号表角标；v8 原生包里多为转引原文句子自带的来源编号（2026-11-27 实测）。
             gaps.append(
-                f"正文残留 {len(unrecoverable)} 个不可恢复的迁移期角标"
-                f"（{','.join(unrecoverable[:5])}；对应编号表已随 v7 迁移丢失，"
-                f"须人工清理或补全文献表）")
+                f"正文有 {len(unrecoverable)} 个未能对应到文献库的数字角标"
+                f"（{','.join(unrecoverable[:5])}；v7 迁移包为编号表随迁移丢失，v8 原生包多为"
+                f"转引原文自带的来源编号；不阻塞判据，可在定稿时清理）")
         if ratio < A4_MIN_CITED_RATIO:
             gaps.append(
                 f"正文引用覆盖率 {ratio * 100:.0f}% < {A4_MIN_CITED_RATIO * 100:.0f}%"
@@ -413,8 +456,20 @@ def check_g2(rec: Dict[str, Any], report_text: str, tdir: Path = None) -> Dict[s
     }
 
 
-def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
-    """对单个课题执行六项验收自检；全过自动晋级 ready。"""
+def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = True) -> Dict[str, Any]:
+    """对单个课题执行六项验收自检；全过自动晋级 ready。
+
+    v8.0.167：人工复检（count_failures=False）撞上正在进行的深研时只做预览——不落盘、不晋级、
+    不搬目录。2026-11-27 实况：B3 还在跑，工作台上的「组装 + 验收自检」把课题晋级到 ready/，
+    目录被搬走，worker 回到旧路径收尾时崩溃，最后的快照提交也随之丢失。
+    """
+    if not dry_run and not count_failures:
+        from . import deep_research
+        if deep_research.deep_dive_in_progress(topic_id):
+            out = check_topic(topic_id, dry_run=True, count_failures=False)
+            out["deep_dive_running"] = True
+            out["preview_only"] = "深研进行中：人工复检仅预览，不晋级、不落盘"
+            return out
     tdir_path = state.topic_dir(topic_id)
     if tdir_path is None:
         return {"success": False, "error": f"课题不存在或目录缺失: {topic_id}"}
@@ -496,6 +551,18 @@ def check_topic(topic_id: str, dry_run: bool = False) -> Dict[str, Any]:
         append_card_event(new_tdir / "topic-card.md",
                           f"{state._now()} 验收自检全过 → ready（启动包就绪，待人工启动）")
     elif failed:
+        # count_failures=False：人工复检（工作台「验收自检」按钮 / 命令行 --check）。只回写缺口
+        # 清单供人看，不累计「补齐次数」、不改挂起标记——那个上限约束的是自动修复的尝试次数。
+        # v8.0.167 背景：2026-11-27 深研进行中，工作台按钮被点了数次，每次都对一个做了一半的包
+        # 计一次失败，几秒钟内就把课题挂成 needs_human，次日的 worker 随即跳过它。
+        if not count_failures:
+            with state.state_lock():
+                data = state.load_state()
+                state.upsert_topic(data, topic_id, {"check_gaps": all_gaps})
+                state.save_state(data)
+            append_card_event(tdir / "topic-card.md",
+                              f"{state._now()} 验收自检 {len(failed)} 项不过（人工复检，不计补齐次数）")
+            return {"success": True, "topic_id": topic_id, "verdict": verdict}
         counters = rec.get("gap_repair_counts", {}) or {}
         bumped = dict(counters)
         for g in all_gaps:

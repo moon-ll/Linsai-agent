@@ -240,11 +240,12 @@ class TopicsRoutesMixin:
             self._send_json({"success": False, "error": str(e)}, status=500)
 
     def _topics_check(self, parsed, body=None):
-        """运行验收自检（全过自动晋级 ready）。"""
+        """运行验收自检（全过自动晋级 ready；不过只展示缺口——人工复检不计补齐次数）。"""
         tid = _topic_id_from_path(parsed)
         try:
             from topic_pipeline import acceptance
-            res = acceptance.check_topic(tid)
+            # v8.0.167：工作台按钮是人工复检，不累计 gap_repair_counts、不改挂起标记
+            res = acceptance.check_topic(tid, count_failures=False)
             if not res.get("success"):
                 self._send_json(res, status=404)
                 return
