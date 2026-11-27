@@ -1434,6 +1434,86 @@ class TestRefcheck(_FixtureBase):
         text = overview.render(overview.collect())
         self.assertIn("一致 1/3（不一致 2）", text, "总览的达标表带文献核实")
 
+    def test_plan_fixes_title_search_first_then_author_year(self):
+        """判定顺序：先按标题检索（同题且标识符不同 → 改标识符），再看作者年份（吻合 → 用官方标题），其余留给人。"""
+        from topic_pipeline import refcheck
+        rows = [{"key": "WrongId2018", "status": refcheck.ST_MISMATCH, "id": "arxiv:1808.04690"},
+                {"key": "Paraphrased2015", "status": refcheck.ST_MISMATCH, "id": "doi:10.1364/optica.2.000405"},
+                {"key": "Good2026", "status": refcheck.ST_OK, "id": "arxiv:2310.10293"},
+                {"key": "NoIdentifier", "status": refcheck.ST_NO_ID, "id": ""}]
+        entries = refcheck.citations._bib_entries(BIB_REF)
+        hits = {"arxiv:1808.04690": [{"id": "1901.00001v2", "title": "Attosecond time-resolved photoelectron holography",
+                                      "authors": ["porat", "lewenstein"], "year": "2018"}],
+                "doi:10.1364/optica.2.000405": []}
+        meta = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays from noble metal surfaces",
+                                                "authors": ["locher", "keller"], "year": "2015"}}
+        plan = refcheck.plan_fixes(rows, entries, meta=meta, hits=hits)
+        self.assertEqual([(f["key"], f["kind"]) for f in plan],
+                         [("WrongId2018", "id"), ("Paraphrased2015", "title")])
+        self.assertEqual(plan[0]["new_id"], "arxiv:1901.00001v2")
+        # 作者年份不吻合、也检索不到同题文献 → 留给人
+        meta2 = {"doi:10.1364/optica.2.000405": {"title": "Other", "authors": ["someoneelse"], "year": "1999"}}
+        plan2 = refcheck.plan_fixes(rows, entries, meta=meta2, hits=hits)
+        self.assertEqual([(f["key"], f["kind"]) for f in plan2],
+                         [("WrongId2018", "id"), ("Paraphrased2015", "unresolved")])
+        # 同作者同年、但标题检索无同题文献：视为标题被改写（不误当成另一篇）
+        meta3 = {"arxiv:1808.04690": {"title": "Algorithms and image formation in orbital tomography",
+                                      "authors": ["porat"], "year": "2018"}}
+        plan3 = refcheck.plan_fixes([rows[0]], entries, meta=meta3, hits={"arxiv:1808.04690": []})
+        self.assertEqual([(f["key"], f["kind"]) for f in plan3], [("WrongId2018", "title")])
+
+    def test_fix_topic_rewrites_with_backup_and_rechecks(self):
+        import contextlib
+        import io
+        from topic_pipeline import cli, refcheck
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(BIB_REF, encoding="utf-8")
+        cache = Path(self._tmp.name) / "cache.json"
+        titles = {"2310.10293": "Room-temperature non-volatile optical manipulation of polar order in a charge density wave",
+                  "1901.00001v2": "Attosecond time-resolved photoelectron holography"}
+        fa = lambda ax: ("ok", titles.get(ax, "Algorithms and image formation in orbital tomography"))   # noqa: E731
+        fc = lambda doi: ("ok", "Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry")   # noqa: E731
+        with mock.patch.object(refcheck, "fetch_arxiv_title", fa), mock.patch.object(refcheck, "fetch_crossref_title", fc), \
+                mock.patch.object(refcheck.time, "sleep", lambda s: None), \
+                mock.patch.object(refcheck, "cache_path", return_value=cache):
+            res = refcheck.check_topic(tid)
+            self.assertEqual(len(res["mismatches"]), 2, res)
+            hits = {"arxiv:1808.04690": [{"id": "1901.00001v2", "title": "Attosecond time-resolved photoelectron holography",
+                                          "authors": ["porat", "lewenstein"], "year": "2018"}]}
+            meta = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry",
+                                                    "authors": ["locher", "keller"], "year": "2015"}}
+            # dry-run：给出计划但不改
+            plan = refcheck.fix_topic(tid, dry_run=True, hits=hits, meta=meta, sleep=lambda s: None)
+            self.assertTrue(plan["dry_run"])
+            self.assertEqual(sorted(f["kind"] for f in plan["plan"]), ["id", "title"])
+            self.assertEqual(bib.read_text(encoding="utf-8"), BIB_REF)
+            self.assertFalse((tdir / "_attempts").exists())
+            # 真修：标识符与标题各改一处，原稿留底，报告更新
+            fx = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None)
+            self.assertEqual([f["kind"] for f in fx["changed"]], ["id", "title"], fx)
+            self.assertEqual(fx["unresolved"], [])
+            new_bib = bib.read_text(encoding="utf-8")
+            self.assertIn("eprint = {1901.00001v2}", new_bib)
+            self.assertIn("title = {Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry}", new_bib)
+            self.assertNotIn("1808.04690", new_bib)
+            backups = list((tdir / "_attempts").glob("*/04_references/references.bib"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(backups[0].read_text(encoding="utf-8"), BIB_REF, "原稿留底")
+            self.assertEqual(fx["summary"][refcheck.ST_MISMATCH], 0, "修正后复检无不一致")
+            report = json.loads((tdir / refcheck.REPORT_REL).read_text(encoding="utf-8"))
+            self.assertEqual(len(report["fixes"]["changed"]), 2)
+            # 再跑一次：没有不一致，什么都不做
+            again = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None)
+            self.assertEqual((again["changed"], again["plan"]), ([], []))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["--refcheck", tid, "--fix"])
+            self.assertEqual(rc, 0, buf.getvalue())
+            self.assertIn("一致 3/4", buf.getvalue())          # 4 条里 1 条没有标识符
+
     def test_daily_and_repair_verify_references_after_pass(self):
         """每日流程在验收全过后顺带核实文献；夹具文献库没有标识符，所以不打网络也能跑完。"""
         from topic_pipeline import refcheck

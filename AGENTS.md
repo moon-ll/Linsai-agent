@@ -193,8 +193,13 @@ B2 的提示词附上本库既有课题清单，并列出课题目录里实际�
 
 **参考文献核实（v8.0.171，`topic_pipeline/refcheck.py`，零 LLM，只查不改）**：验收 A4 查的是溯源行的**形式**；
 这一步查文献**本身**——带 arXiv 号的查 arXiv API，带 DOI 的查 Crossref，核对标识符是否存在、标题是否对得上。
-只写报告（`04_references/refcheck.json`），不改 bib。达标后自动顺带核实（每日流程与 `--repair`，时限 90 秒），
-也可 `--refcheck <id>|all`；总览达标表有「文献核实」列。结果按标识符缓存在 `memory/refcheck-cache.json`
+核实只写报告（`04_references/refcheck.json`）。达标后自动顺带核实并修正（每日流程与 `--repair`，时限 90 秒），
+也可 `--refcheck <id>|all [--fix]`；总览达标表有「文献核实」列。
+**自动修正（v8.0.173）**只做能被官方元数据唯一确认的两类：① 先按 bib 标题检索（arXiv `ti:"…"` / Crossref
+书目检索），唯一同题文献（作者、年份吻合）且标识符不同 → 修正标识符；② 否则标识符对应的作者与年份吻合 →
+标题被改写 → 改用官方标题；③ 其余不动，报告标「须人工核对」。先检索再比作者——否则「同作者同年的另一篇
+论文」会被误当成标题改写。改之前原稿留底到 `_attempts/<时间戳>/04_references/references.bib`，改后重新核实。
+只对不一致的条目查询，条目间隔 3 秒。结果按标识符缓存在 `memory/refcheck-cache.json`
 （跨课题共享；查询失败 1 小时内不重试），条目间隔 3 秒、429 退避，到时间预算即停、未查的记「未核实」下次续查。
 2026-11-28 对 4 个达标包 129 条文献实测：一致 105、不一致 3（1 条 arXiv 号指向另一篇论文，属不可靠引用；
 2 条标识符正确、标题被改写）、无标识符 4、17 条因接口限流未查完。
@@ -236,7 +241,7 @@ R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给�
 python3 scripts/topic_pipeline.py --list                    # 课题看板
 python3 scripts/topic_pipeline.py --discover [--dry-run]   # 每日问题发现（cron 入口；--dry-run 只看不注册）
 python3 scripts/topic_pipeline.py --overview [--dry-run]   # 启动包总览：达标 / 不达标 / 在途 / 近 7 天产出效率（零 LLM；每日自动刷新）
-python3 scripts/topic_pipeline.py --refcheck <topic_id>|all [--dry-run]  # 参考文献核实：arXiv / Crossref 查标识符与标题（零 LLM，只查不改）
+python3 scripts/topic_pipeline.py --refcheck <topic_id>|all [--fix] [--dry-run]  # 参考文献核实（arXiv / Crossref）；--fix 自动修正可确认的不一致
 python3 scripts/topic_pipeline.py --repair <topic_id>|all [--dry-run]  # 把不达标的启动包修达标（all=全部，可重复执行；约 13 分钟/个）
 python3 scripts/topic_pipeline.py --register --title "..." --problem "..." --slug "..."
 python3 scripts/topic_pipeline.py --daily                   # 每日深研 worker（cron 入口）
@@ -290,11 +295,12 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.171，2026-11-28）**：
-- `--module`：**3879/3879 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+**当前基线（v8.0.173，2026-11-28）**：
+- `--module`：**3881/3881 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
   v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
   v8.0.166 每日问题发现 `TestDiscovery` 10 例 + cron wrapper 2 条断言、v8.0.167 `test_native_formats` 42 例、
-  v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例、v8.0.170 批量修复与自愈 4 例、v8.0.171 产出效率 2 例 + 参考文献核实 4 例；逐版数字见 CHANGELOG 各条末尾）。
+  v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例、v8.0.170 批量修复与自愈 4 例、v8.0.171 产出效率 2 例 + 参考文献核实 4 例 + 带序号步骤标题 1 例、v8.0.173 文献修正 2 例；
+  逐版数字见 CHANGELOG 各条末尾）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
   验收自检/迁移/周末桥接/每日调度/每日问题发现，零 hermes；LLM 一律 mock）与

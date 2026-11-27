@@ -121,8 +121,8 @@ def _repair_one(tid: str, dry_run: bool) -> int:
     return 0 if v["passed"] else 1
 
 
-def _refcheck(ids: List[str], dry_run: bool) -> int:
-    """核实启动包的参考文献（只查不改）：标识符是否存在、标题是否对得上。"""
+def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
+    """核实启动包的参考文献：标识符是否存在、标题是否对得上；fix=True 时修正能被官方元数据唯一确认的不一致条目。"""
     from . import overview, refcheck, snapshot
     rc = 0
     for tid in ids:
@@ -141,6 +141,23 @@ def _refcheck(ids: List[str], dry_run: bool) -> int:
               + (" ｜ " + "、".join(bits) if bits else "") + f"（本次查询 {res['queried']} 次）")
         for m in res["mismatches"]:
             print(f"    ✗ {m['key']}: 库内标题「{m['title'][:60]}」 ≠ 官方「{m['official_title'][:60]}」（{m['id']}）")
+        if fix and res.get("mismatches"):
+            fx = refcheck.fix_topic(tid, dry_run=dry_run)
+            if not fx.get("success"):
+                print("    ✗", fx.get("error"))
+                rc = 1
+                continue
+            for f in fx.get("plan") or []:
+                if f["kind"] == "id":
+                    print(f"    {'○ (预览)' if dry_run else '✓'} 修正标识符 {f['key']}: {f['id']} → {f['new_id']}")
+                elif f["kind"] == "title":
+                    print(f"    {'○ (预览)' if dry_run else '✓'} 改用官方标题 {f['key']}: 「{f['bib_title'][:40]}」 → 「{f['official_title'][:50]}」")
+                else:
+                    print(f"    ✗ 须人工核对 {f['key']}: {f['bib_title'][:50]}（{f['id']}）")
+            for f in fx.get("skipped") or []:
+                print(f"    ✗ 未能改写 {f['key']}: {f.get('why', '')}")
+            if not dry_run:
+                print(f"    {'✓' if not (fx.get('summary') or {}).get(refcheck.ST_MISMATCH) else '◐'} 修正后：{refcheck.summary_line(fx.get('summary') or {})}")
     if not dry_run and ids:
         sc = snapshot.commit_topics(ids, "topics: 参考文献核实报告",
                                     extra_paths=[p for p in (overview.refresh_path(),) if p])
@@ -202,6 +219,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="每日问题发现：从近两周新文献里找出未覆盖方向并注册候选（LLM 单遍；--dry-run 只看不注册）")
     ap.add_argument("--relate", nargs="?", const="all", default="", metavar="TOPIC_ID",
                     help="刷新课题间关联并更新报告（缺省 all=全库；--dry-run 只看结果）")
+    ap.add_argument("--fix", action="store_true",
+                    help="配合 --refcheck：自动修正能被官方元数据唯一确认的不一致条目（标识符错了→改标识符；标题被改写→用官方标题），原稿留底")
     ap.add_argument("--refcheck", default="", metavar="TOPIC_ID|all",
                     help="参考文献核实：arXiv / Crossref 查标识符与标题是否对得上（零 LLM，只查不改；all=全部已产出的启动包）")
     ap.add_argument("--overview", action="store_true",
@@ -263,7 +282,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.refcheck:
         ids = [args.refcheck] if args.refcheck != "all" else sorted(
             state.list_by_stage(state.load_state(), "ready") + state.list_by_stage(state.load_state(), "active"))
-        return _refcheck(ids, args.dry_run)
+        return _refcheck(ids, args.dry_run, fix=args.fix)
 
     # ------------------------------------------------ 启动包总览
     if args.overview:

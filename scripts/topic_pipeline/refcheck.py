@@ -21,7 +21,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import time
 import urllib.error
 import urllib.parse
@@ -57,6 +59,8 @@ ST_NO_ID = "无标识符"
 ST_SKIPPED = "未核实"
 
 Fetcher = Callable[[str], Tuple[str, str]]      # (status: ok/not_found/error, official_title)
+MetaFetcher = Callable[[str], Optional[Dict[str, Any]]]   # 标识符 → {title, authors, year}
+Searcher = Callable[[str], List[Dict[str, Any]]]          # 标题 → 候选 [{id, title, authors, year}]
 
 
 def cache_path() -> Path:
@@ -250,12 +254,22 @@ def read_report(tdir: Path) -> Dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
-def run_after_pass(topic_id: str, budget_s: float = DAILY_TIME_BUDGET_S) -> None:
-    """供每日流程 / --repair 在验收全过后调用：顺带核实文献；任何失败都不影响主流程。"""
+def run_after_pass(topic_id: str, budget_s: float = DAILY_TIME_BUDGET_S, fix: bool = True) -> Dict[str, Any]:
+    """供每日流程 / --repair 在验收全过后调用：核实文献，并修正能被官方元数据唯一确认的不一致条目。
+
+    任何失败都不影响主流程（外部接口的问题不能拖垮无人值守的 worker）。Returns {checked, mismatches, changed}。
+    """
+    out: Dict[str, Any] = {"checked": False, "mismatches": 0, "changed": []}
     try:
-        check_topic(topic_id, budget_s=budget_s)
-    except Exception:  # noqa: BLE001 —— 外部接口的问题不能拖垮无人值守的 worker
+        res = check_topic(topic_id, budget_s=budget_s)
+        out["checked"] = bool(res.get("success"))
+        out["mismatches"] = len(res.get("mismatches") or [])
+        if fix and res.get("mismatches"):
+            fx = fix_topic(topic_id)
+            out["changed"] = fx.get("changed") or []
+    except Exception:  # noqa: BLE001
         pass
+    return out
 
 
 def _self_check() -> None:
@@ -284,3 +298,262 @@ def _self_check() -> None:
 
 if __name__ == "__main__":
     _self_check()
+
+
+# ---------------------------------------------------------------------------
+# 修正（v8.0.173）：只做能被官方元数据唯一确认的两类修正，原稿留底
+# ---------------------------------------------------------------------------
+
+ARXIV_SEARCH = "https://export.arxiv.org/api/query?search_query={q}&max_results=5"
+CROSSREF_SEARCH = "https://api.crossref.org/works?query.bibliographic={q}&rows=5"
+_ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def _norm_surname(name: Any) -> str:
+    """人名 → 归一化姓氏（'Qiaomei Liu' / 'Liu, Qiaomei' → 'liu'）。"""
+    parts = [p for p in re.split(r"[,，\s]+", str(name or "").strip()) if p]
+    return re.sub(r"[^a-z一-鿿]", "", (parts[0] if "," in str(name or "") else parts[-1]).lower()) if parts else ""
+
+
+def _arxiv_entry(node: "ET.Element") -> Optional[Dict[str, Any]]:
+    title = " ".join((node.findtext(_ATOM + "title") or "").split())
+    if not title:
+        return None
+    link = node.findtext(_ATOM + "id") or ""
+    aid = link.rsplit("/abs/", 1)[-1].strip() if "/abs/" in link else ""
+    return {"id": aid, "title": title,
+            "authors": [_norm_surname(a.findtext(_ATOM + "name")) for a in node.findall(_ATOM + "author")],
+            "year": (node.findtext(_ATOM + "published") or "")[:4]}
+
+
+def fetch_meta_arxiv(arxiv_id: str) -> Optional[Dict[str, Any]]:
+    """arXiv 编号 → {title, authors, year}；查无 / 失败返回 None。"""
+    st, text = http_get_text(ARXIV_API.format(id=urllib.parse.quote(arxiv_id.strip())))
+    if st != "ok":
+        return None
+    try:
+        node = ET.fromstring(text).find(_ATOM + "entry")
+    except ET.ParseError:
+        return None
+    return _arxiv_entry(node) if node is not None else None
+
+
+def _crossref_item(msg: Dict[str, Any]) -> Dict[str, Any]:
+    year = ""
+    for key in ("issued", "published", "created"):
+        parts = (msg.get(key) or {}).get("date-parts") or []
+        if parts and parts[0]:
+            year = str(parts[0][0] or "")
+            break
+    return {"id": str(msg.get("DOI") or ""), "title": str((msg.get("title") or [""])[0] or ""),
+            "authors": [_norm_surname(a.get("family") or a.get("name") or "") for a in (msg.get("author") or [])],
+            "year": year}
+
+
+def fetch_meta_crossref(doi: str) -> Optional[Dict[str, Any]]:
+    """DOI → {title, authors, year}；查无 / 失败返回 None。"""
+    clean = doi.strip().replace("https://doi.org/", "").replace("http://dx.doi.org/", "")
+    st, text = http_get_text("https://api.crossref.org/works/" + urllib.parse.quote(clean, safe=""))
+    if st != "ok":
+        return None
+    try:
+        msg = (json.loads(text) or {}).get("message") or {}
+    except ValueError:
+        return None
+    return _crossref_item(msg) if msg.get("title") else None
+
+
+def search_arxiv(title: str) -> List[Dict[str, Any]]:
+    """arXiv 标题检索（ti:"…"）→ 候选列表（最多 5 条）。"""
+    st, text = http_get_text(ARXIV_SEARCH.format(q=urllib.parse.quote(f'ti:"{title}"')))
+    if st != "ok":
+        return []
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        return []
+    return [m for m in (_arxiv_entry(n) for n in root.findall(_ATOM + "entry")) if m]
+
+
+def search_crossref(title: str) -> List[Dict[str, Any]]:
+    """Crossref 书目检索 → 候选列表（最多 5 条）。"""
+    st, text = http_get_text(CROSSREF_SEARCH.format(q=urllib.parse.quote(title)))
+    if st != "ok":
+        return []
+    try:
+        items = ((json.loads(text) or {}).get("message") or {}).get("items") or []
+    except ValueError:
+        return []
+    return [_crossref_item(m) for m in items if isinstance(m, dict) and m.get("title")]
+
+
+def _year_close(a: str, b: str) -> bool:
+    if not a or not b or not (a.isdigit() and b.isdigit()):
+        return True                      # 任一方缺年份时不据此否定
+    return abs(int(a) - int(b)) <= 1     # 预印本与正式发表可能跨年
+
+
+def _base_id(ident: str) -> str:
+    """arXiv 号去掉版本后缀（1808.04690v2 → 1802… 不带 v），便于比较。"""
+    return re.sub(r"v\d+$", "", str(ident or "").strip().lower())
+
+
+def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
+               meta: Optional[Dict[str, Optional[Dict[str, Any]]]] = None,
+               hits: Optional[Dict[str, List[Dict[str, Any]]]] = None) -> List[Dict[str, Any]]:
+    """对「不一致」的条目逐条给出修正计划（纯函数；检索结果与元数据由调用方注入）。
+
+    判定顺序（v8.0.173）：
+      1. id：按 bib 标题检索到**唯一**同题文献（作者、年份吻合）且标识符不同 → 标题正确、标识符错了 → 修正标识符
+      2. title：否则，若标识符对应的作者与年份同 bib 吻合 → 标识符正确、标题被改写 → 改用官方标题
+      3. 其余记 unresolved（须人工核对）
+    先检索再比对作者，是为了不把「同作者同年的另一篇论文」误当成标题改写。
+    """
+    by_key = dict(entries)
+    meta, hits = meta or {}, hits or {}
+    plan: List[Dict[str, Any]] = []
+    for row in rows:
+        if row.get("status") != ST_MISMATCH:
+            continue
+        key = str(row.get("key"))
+        entry = by_key.get(key, "")
+        ident = str(row.get("id") or "")
+        kind, _, val = ident.partition(":")
+        bib_title = citations._entry_field(entry, "title")
+        bib_author = citations._entry_first_author(entry)
+        bib_year = citations._entry_year(entry)
+        exact = [c for c in hits.get(ident, [])
+                 if c.get("id") and _base_id(c["id"]) != _base_id(val)
+                 and norm_title(c.get("title")) == norm_title(bib_title)
+                 and (not bib_author or bib_author in (c.get("authors") or []))
+                 and _year_close(bib_year, c.get("year", ""))]
+        m = meta.get(ident)
+        if len(exact) == 1:
+            plan.append({"key": key, "kind": "id", "id": ident, "new_id": f"{kind}:{exact[0]['id']}",
+                         "bib_title": bib_title, "official_title": exact[0].get("title", ""),
+                         "note": "按标题检索到唯一同题文献（作者、年份吻合）→ 修正标识符"})
+        elif m and bib_author and bib_author in (m.get("authors") or []) and _year_close(bib_year, m.get("year", "")):
+            plan.append({"key": key, "kind": "title", "id": ident, "bib_title": bib_title,
+                         "official_title": m.get("title", ""),
+                         "note": "标识符对应的作者与年份吻合、标题检索无同题文献：标识符正确，标题被改写 → 改用官方标题"})
+        else:
+            plan.append({"key": key, "kind": "unresolved", "id": ident, "bib_title": bib_title,
+                         "note": "无法自动确认（同题检索无唯一结果，或作者 / 年份不吻合）→ 须人工核对"})
+    return plan
+
+
+def _replace_field(entry: str, field: str, value: str) -> Tuple[str, bool]:
+    """替换 bib 条目里某字段的值（`field = {…}`）。Returns (新条目, 是否改动)。"""
+    pat = re.compile(r"(\b" + re.escape(field) + r"\s*=\s*\{)([^{}]*)(\})", re.I)
+    new, n = pat.subn(lambda m: m.group(1) + value + m.group(3), entry, count=1)
+    return new, n > 0
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def apply_fixes(tdir: Path, plan: List[Dict[str, Any]], stamp: Optional[str] = None) -> Dict[str, Any]:
+    """按计划改写 references.bib；改之前把原稿留底到 _attempts/<时间戳>/04_references/。
+
+    Returns {changed: [...], skipped: [...]}（dry 性质由调用方决定：这里真的写）。
+    """
+    todo = [f for f in plan if f.get("kind") in ("title", "id")]
+    out: Dict[str, Any] = {"changed": [], "skipped": []}
+    bib = tdir / "04_references" / "references.bib"
+    if not todo or not bib.exists():
+        return out
+    text = bib.read_text(encoding="utf-8")
+    entries = dict(citations._bib_entries(text))
+    for fix in todo:
+        entry = entries.get(fix["key"])
+        if entry is None:
+            out["skipped"].append({**fix, "why": "条目已不存在"})
+            continue
+        if fix["kind"] == "title":
+            new_entry, ok = _replace_field(entry, "title", fix["official_title"])
+        else:
+            kind, _, val = fix["new_id"].partition(":")
+            new_entry, ok = _replace_field(entry, "eprint" if kind == "arxiv" else "doi", val)
+        if not ok or new_entry == entry:
+            out["skipped"].append({**fix, "why": "条目里没有可替换的字段"})
+            continue
+        text = text.replace(entry, new_entry, 1)
+        out["changed"].append(fix)
+    if out["changed"]:
+        stamp = stamp or now_utc().replace("-", "").replace(":", "")
+        backup = tdir / "_attempts" / stamp / "04_references" / "references.bib"
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(bib, backup)             # 原稿留底（复制不删除）
+        _write_atomic(bib, text)
+    return out
+
+
+def fix_topic(topic_id: str, dry_run: bool = False,
+              meta: Optional[Dict[str, Optional[Dict[str, Any]]]] = None,
+              hits: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+              searchers: Optional[Dict[str, Searcher]] = None,
+              metas: Optional[Dict[str, MetaFetcher]] = None,
+              sleep: Optional[Callable[[float], None]] = None) -> Dict[str, Any]:
+    """对一个启动包执行「修正」：只改能被官方元数据唯一确认的条目；改后重新核实并更新报告。
+
+    不一致的条目才需要查询：每条先按标题检索一次；检索不到同题文献时再取一次标识符的元数据。
+    meta / hits 可注入（测试不打网络）；注入了的不查网络。
+    """
+    rec_dir = state.topic_dir(topic_id)
+    if rec_dir is None:
+        return {"success": False, "error": f"课题不存在或目录缺失: {topic_id}"}
+    tdir = Path(rec_dir)
+    report = read_report(tdir)
+    if not report:
+        return {"success": False, "error": f"还没有核实报告，先跑 --refcheck: {topic_id}"}
+    rows = report.get("entries") or []
+    bad = [r for r in rows if r.get("status") == ST_MISMATCH]
+    if not bad:
+        return {"success": True, "topic_id": topic_id, "plan": [], "changed": [], "skipped": [], "unresolved": []}
+    bib = tdir / "04_references" / "references.bib"
+    entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
+    by_key = dict(entries)
+    meta, hits = dict(meta or {}), dict(hits or {})
+    searchers = searchers or {"arxiv": search_arxiv, "doi": search_crossref}
+    metas = metas or {"arxiv": fetch_meta_arxiv, "doi": fetch_meta_crossref}
+    sleep = sleep or time.sleep
+    queried = 0
+    # dry-run 也要检索才能给出计划（只读查询，不写任何东西）
+    for row in bad:
+        ident = str(row.get("id") or "")
+        kind, _, val = ident.partition(":")
+        if ident in hits:
+            continue
+        entry = by_key.get(str(row.get("key")), "")
+        bib_title = citations._entry_field(entry, "title")
+        if queried:
+            sleep(QUERY_INTERVAL_S)
+        hits[ident] = (searchers.get(kind) or (lambda _t: []))(bib_title) if bib_title else []
+        queried += 1
+        base = _base_id(val)
+        found = [c for c in hits[ident]
+                 if c.get("id") and _base_id(c["id"]) != base and norm_title(c.get("title")) == norm_title(bib_title)]
+        if found or ident in meta:
+            continue
+        if queried:
+            sleep(QUERY_INTERVAL_S)
+        meta[ident] = (metas.get(kind) or (lambda _v: None))(val)
+        queried += 1
+    plan = plan_fixes(rows, entries, meta=meta, hits=hits)
+    unresolved = [f for f in plan if f["kind"] == "unresolved"]
+    out: Dict[str, Any] = {"success": True, "topic_id": topic_id, "dry_run": dry_run, "plan": plan,
+                           "changed": [], "skipped": [], "unresolved": unresolved, "queried": queried}
+    if dry_run:
+        return out
+    applied = apply_fixes(tdir, plan)
+    res = check_topic(topic_id)                 # 改过标识符的条目按新标识符再查一次（其余走缓存）
+    new_report = read_report(tdir)
+    out.update(changed=applied["changed"], skipped=applied["skipped"], summary=res.get("summary"))
+    if new_report:
+        new_report["fixes"] = {"at": now_utc(), "changed": applied["changed"], "skipped": applied["skipped"],
+                               "unresolved": unresolved}
+        save_json(tdir / REPORT_REL, new_report)
+    return out
