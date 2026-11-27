@@ -398,7 +398,7 @@ LinSai-CoPilot/
 | 每日输入链（v8.0.165） | **lc-topic-input**（每天 08:50：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册候选；取代原 lc-weekend-input×10——用户裁决 2026-11-26「输入端应该每天运行」） |
 | **每日问题发现（v8.0.166）** | **lc-topic-discover**（每天 09:05：LLM 读近两周新消化的文献 → 找出未被现有课题覆盖的方向 → 提候选问题；零 LLM 硬规则把关后注册；周配额 5，v8.0.170 起） |
 | 系统（保留） | lc-daily-backup（13:00 全量 zip）；lc-zcode-worker **已于 2026-11-20 用户裁决暂停**（回补收官 3929/3929，恢复：`hermes --profile linsai cron resume lc-zcode-worker`，审计：`memory/self-optimize/automation-decommission-2026-11-20.json`） |
-| **v8 新增** | **lc-topic-daily**（工作日 09:30 深研 worker）、**lc-workbench-monitor**（6h 轻量监控） |
+| **v8 新增** | **lc-topic-daily**（每天 09:30 深研 worker，v8.0.172 起含周末；队列空则直接退出）、**lc-workbench-monitor**（6h 轻量监控） |
 
 **每日输入链口径（v8.0.165，`weekend_pipeline/cadence.py`）**：开关是 `workbench.json` 的 `input_daily`
 （删掉或设 false 即回到周末模式，既有语义不变）。每日模式下：阶段按天重置，每天一轮；深读把**周配额 50 篇
@@ -414,9 +414,9 @@ LinSai-CoPilot/
 ≥2 篇且过半；写明与最接近课题的实质差异；注册时再过 A2 新颖性硬门。被拒候选记入
 `research_topics/_audit/discovery-<日期>.json` 并回流进之后 14 天的提示词；配额满了之后仍合格的记为「顺延」。
 每天 1 次 LLM 调用；每个注册的候选会触发一次整轮深研（约 30 分钟），所以周配额是有意识的成本闸门。
-**v8.0.170 起设为 5**（`workbench.json` 的 `discovery_weekly_quota`），正好用满工作日每天 1 个的深研 worker，
-每周约 2.5 小时模型时间；此前是 3，worker 每周空闲 2 天。再往上调须同时提高 `daily_quota` 或让 worker
-在周末也跑，否则候选只会在队列里堆积。
+**v8.0.170 起设为 5**（`workbench.json` 的 `discovery_weekly_quota`），与每天 1 个的深研 worker 一周的处理能力（7 个）相匹配，
+每周约 2.5 小时模型时间；此前是 3，worker 每周空闲 2 天。再往上调须同时提高 `daily_quota`，否则候选只会在
+队列里堆积。深研 worker v8.0.172 起每天运行（含周末）：问题发现每天都跑，周末注册的候选当天即可深研。
 开关与配额在 `memory/config/workbench.json`：`{"discovery_enabled": true, "discovery_weekly_quota": 3}`。
 **尚未做**：放宽「新文献并入已有课题」的仲裁区间（新文献现在既进不了已有簇、也成不了新簇，
 已有课题拿不到补充文献）。

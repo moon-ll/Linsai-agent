@@ -309,7 +309,7 @@ def render(d: Dict[str, Any]) -> str:
     else:
         lines.append("（暂无）")
     lines += ["", "## 三、在途", ""]
-    lines.append(f"- **候选待深研 {n_q} 个**（工作日每天 1 个，先到先研）："
+    lines.append(f"- **候选待深研 {n_q} 个**（每天 1 个，先到先研）："
                  + ("；".join(f"{q['title']}（`{q['topic_id']}`）" for q in d["questions"]) or "无"))
     lines.append(f"- **深研中 / 待补缺口 {n_k} 个**："
                  + ("；".join(f"{k['title']}（`{k['topic_id']}`）" for k in d["kickoff"]) or "无"))
@@ -321,7 +321,7 @@ def render(d: Dict[str, Any]) -> str:
                      f"{disc.get('proposed', '?')} 个 ｜ 本周配额余 {disc.get('quota_left', '?')}")
     lines += ["", "## 四、产出节奏（当前配置）", "",
               f"- 新候选：每周最多 {cfg['discovery_weekly_quota']} 个（`discovery_weekly_quota`）；每个候选触发一次整轮深研，约 30 分钟",
-              f"- 深研：工作日每天 {cfg['daily_quota']} 个（`daily_quota`）；单包约 30 分钟模型时间"
+              f"- 深研：每天 {cfg['daily_quota']} 个（`daily_quota`；队列空则不跑）；单包约 30 分钟模型时间"
               "（背景调研约 10 + 问题定位约 11 + 方案分解约 8；2026-11-27 生产实测）",
               f"- 验收不过时自动修复：{'开' if cfg['auto_repair'] else '关'}（`auto_repair_enabled`）",
               "", "## 五、近 7 天产出效率", ""]

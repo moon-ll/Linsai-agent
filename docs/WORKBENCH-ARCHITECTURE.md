@@ -53,7 +53,7 @@
   questions/ 问题收件箱（课题候选：知识卡 + 来源簇 + 方向校准）
 
 【B 深研链】（v8 新核心，替代 v7 多轮优化环）
-  每个工作日对队首问题执行单遍深度研究（配额默认 1 课题/天）：
+  每天对队首问题执行单遍深度研究（配额默认 1 课题/天；队列空则不跑）：
     B1 背景调研（researcher profile）：领域地图 + 核心文献组 + KB 关联页 → 01_background/
     B2 问题定位（analyst profile）：单一具体问题陈述 + 新颖性对照 + 可检验判据 → 02_problem/
     B3 方案分解（writer profile）：可执行步骤分解 + 首月路线 → 03_scheme/
@@ -324,7 +324,7 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
 | lc-topic-discover | 5 9 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调） |
-| lc-topic-daily | 30 9 * * 1-5 | `topic_pipeline.py --daily`（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过） |
+| lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过） |
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
 
 输入链节奏（v8.0.165，`weekend_pipeline/cadence.py`）：开关 `workbench.json` 的 `input_daily`（缺省 false = 周末模式，
@@ -351,8 +351,9 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 5. **回流**：被拒候选连同原因进入之后 14 天的提示词，避免模型每天原样重提同一批。
 
 周配额是有意识的成本闸门（按自然周持久计数）——每个注册的候选都会触发一次整轮深研（约 30 分钟）。
-**v8.0.170 起为 5**（用户 2026-11-28「持续产出优化」）：正好用满工作日每天 1 个的深研 worker，每周约 2.5 小时模型时间；
-再往上调须同时提高 `daily_quota` 或让 worker 在周末也跑。
+**v8.0.170 起为 5**（用户 2026-11-28「持续产出优化」）：与每天 1 个的深研 worker 一周的处理能力相匹配，每周约 2.5 小时
+模型时间；再往上调须同时提高 `daily_quota`。深研 worker v8.0.172 起每天运行（含周末）——问题发现每天都跑，
+周末注册的候选当天即可深研。
 2026-11-27 首次真实试跑（dry-run）：158 篇窗口文献 → 提议 5 个 → 通过 2 个。
 
 **尚未做**：新文献并入**已有课题**的仲裁区间。新文献现在既进不了已有簇、也成不了新簇，已有课题拿不到

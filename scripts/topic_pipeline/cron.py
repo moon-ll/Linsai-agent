@@ -4,10 +4,13 @@
 v8 深研链四个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
     lc-topic-input        50 8 * * *     每日输入链（发现端：文献消化→聚类→课题匹配→注册候选）
     lc-topic-discover     5 9 * * *      每日问题发现（v8.0.166：LLM 从近两周新文献里找未覆盖方向并注册候选）
-    lc-topic-daily        30 9 * * 1-5   每日深研 worker（09:30 消费 08:50/09:05 注册的候选）
+    lc-topic-daily        30 9 * * *     每日深研 worker（09:30 消费 08:50/09:05 注册的候选；队列空则直接退出）
     lc-workbench-monitor  0 */6 * * *    工作台轻量健康检查
 
 幂等：同名 job 先删后建（与 lifecycle/framework 的 _cron_create_idempotent 语义一致）。
+
+v8.0.172：深研 worker 由「工作日」改为每天——问题发现每天都跑（含周末），周末注册的候选原先要等到
+周一才处理；worker 队列空时直接退出，所以周末跑不增加开销，只是让周末发现的候选当天就能深研。
 
 v8.0.165（用户裁决 2026-11-26：输入端应每天运行）：发现端由「周末输入链」改为每日输入链。
 安装时清理 v6/v7 遗留的 lc-weekend-input* 共 10 个周末 job（同一入口周末各触发 5 次，
@@ -39,7 +42,7 @@ V8_CRON_JOBS = [
      "每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选（发现端）"),
     ("lc-topic-discover", "5 9 * * *", "lc_topic_discover.sh",
      "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额见 workbench.json）"),
-    ("lc-topic-daily", "30 9 * * 1-5", "lc_topic_daily.sh",
+    ("lc-topic-daily", "30 9 * * *", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
     ("lc-workbench-monitor", "0 */6 * * *", "lc_workbench_monitor.sh",
      "工作台轻量健康检查：cron 对账 + topics 健康 + KB 告警"),
