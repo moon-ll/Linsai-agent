@@ -1015,9 +1015,10 @@ class TestOverview(_FixtureBase):
         text = overview.render(d)
         self.assertIn("**达标可用 1 个**", text)
         self.assertIn("已产出、不达标 1 个", text)
-        self.assertIn("甲课题能否做成", text, "达标包的一句话问题取自报告")
+        self.assertIn("能否在实验上分离贝里曲率偶极贡献", text,
+                      "达标包的一句话问题取自报告（B2 之后已同步为问题定位的陈述）")
         self.assertIn("陈述不是可判定的问句", text)
-        self.assertIn("重做问题定位（约 5 分钟）", text)
+        self.assertIn("重做问题定位（约 13 分钟）", text)
         self.assertIn("候选待深研 1 个", text)
         self.assertEqual([r["code"] for r in d["ready"][1]["failed"]], ["A2"])
 
@@ -1075,6 +1076,41 @@ class TestOverview(_FixtureBase):
         self.assertEqual(rc, 0, buf.getvalue())
         self.assertIn("启动包总览已刷新", buf.getvalue())
         self.assertTrue((self.root / "_audit" / "启动包总览.md").exists())
+
+
+class TestProblemSync(_FixtureBase):
+    """B2 之后课题卡与状态的「一句话问题」同步为问题定位的陈述。"""
+
+    def test_b2_syncs_card_and_state_problem(self):
+        tid = self._register(title="同步测试课题", problem="注册时写下的旧问题文本，能否做成", slug="sync-a")["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        card = (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8")
+        self.assertEqual(rec["problem"], "能否在实验上分离贝里曲率偶极贡献。")
+        self.assertIn("- 一句话问题: 能否在实验上分离贝里曲率偶极贡献。", card)
+        self.assertNotIn("注册时写下的旧问题文本", card)
+        self.assertIn("一句话问题同步为问题定位的陈述", card)
+
+    def test_missing_statement_section_leaves_card_untouched(self):
+        tid = self._register(title="无陈述节", problem="旧问题文本能否做成", slug="sync-b")["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "02_problem").mkdir(parents=True, exist_ok=True)
+        (tdir / "02_problem" / "problem.md").write_text("## 别的标题\n\n没有问题一句话陈述这一节。\n", encoding="utf-8")
+        self.assertEqual(deep_research.sync_problem_statement(tdir, tid), "")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["problem"], "旧问题文本能否做成")
+        self.assertIn("- 一句话问题: 旧问题文本能否做成", (tdir / "topic-card.md").read_text(encoding="utf-8"))
+
+    def test_existing_topics_hint_lists_other_topics_with_their_problem(self):
+        tid = self._register(title="甲课题", problem="甲课题：能否用固体高次谐波读出拓扑不变量", slug="hint-a")["topic_id"]
+        other = self._register(title="乙课题", problem="乙课题：二维材料声子谱的第一性原理计算流程", slug="hint-b")
+        self.assertTrue(other["registered"], other)                  # 文本足够不同，过新颖性硬门
+        tdir = Path(tstate.topic_dir(tid))
+        prompt = deep_research._prompt("problem", tdir, {"title": "甲课题", "problem": "x"})
+        self.assertIn("【本库既有课题清单】", prompt)
+        self.assertIn("乙课题：二维材料声子谱的第一性原理计算流程", prompt)
+        self.assertNotIn("甲课题：能否用固体高次谐波读出拓扑不变量", prompt, "不列自己")
+        self.assertIn("先读背景材料（绝对路径）", prompt)
 
 
 if __name__ == "__main__":

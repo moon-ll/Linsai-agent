@@ -169,14 +169,19 @@ A3 不查报告本身。2026-11-26 实测 18 个「就绪」包：15 个报告�
 
 每日流程里的顺序：A1/A2/A3 → R6 定向重研 → A4/G2 → R1–R4 零 LLM 链 → 重新组装 → 复检。
 同一缺口累计不超过 `GAP_REPAIR_LIMIT`（2）次，已挂 `needs_human` 的不修。R6 是 LLM 步骤，
-每次重研是一段真实的 agent 运行（实测 B1 约 10 分钟、B2 约 4 分钟、B3 约 7 分钟），
+每次重研是一段真实的 agent 运行（2026-11-27 生产实测：B1 约 10、B2 约 11–13、B3 约 8 分钟；单包约 30 分钟），
 受每日配额与上述次数上限约束。此前「缺口清单写回」之后没有任何环节真的去补：三步产物都在就被
 补齐模式跳过，零 LLM 链只能手动跑。
 
 **人工触发的修复（v8.0.168，`--repair <topic_id>`）**：把已产出但不达标的启动包做成达标的——复检（不计次）
 → 修复（`gap_repair.auto_repair(force=True)`，不受 `needs_human` 与补齐次数限制；阶段目录冲突仍拦）
 → 重新组装 → 复检 → 提交 → 刷新总览。`--dry-run` 只打印会重研哪一步。存量 v7 迁移包多数只差
-问题定位（A2），一次约 5 分钟。深研收尾只置不清 `needs_human`（清零只发生在验收全过）。
+问题定位（A2），一次约 13 分钟。深研收尾只置不清 `needs_human`（清零只发生在验收全过）。
+**注意**：存量 v7 迁移包的**方案分解仍是迁移稿**（从 v7 项目书方案节映射而来，多方向并列，未必对准重写后
+的问题定位；验收 A3 只查结构所以判过）。总览的「方案」列标出 v8 原生 / v7 迁移稿；确定要做的课题再对准
+重写方案（B3，约 8 分钟）。是否连方案一起重做是成本与质量的取舍，由用户定。
+B2 完成后课题卡与状态的「一句话问题」同步为问题定位的陈述（`deep_research.sync_problem_statement`）；
+B2 的提示词附上本库既有课题清单，并列出课题目录里实际存在的背景材料。
 
 `--llm` 开启 R3.5（质量优先档，耗 token）；不加该参数时全链零 LLM。
 
@@ -212,7 +217,7 @@ R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给�
 python3 scripts/topic_pipeline.py --list                    # 课题看板
 python3 scripts/topic_pipeline.py --discover [--dry-run]   # 每日问题发现（cron 入口；--dry-run 只看不注册）
 python3 scripts/topic_pipeline.py --overview [--dry-run]   # 启动包总览：达标 / 不达标 / 在途（零 LLM；每日自动刷新）
-python3 scripts/topic_pipeline.py --repair <topic_id> [--dry-run]  # 把不达标的启动包修达标（人工触发；约 5–15 分钟）
+python3 scripts/topic_pipeline.py --repair <topic_id> [--dry-run]  # 把不达标的启动包修达标（人工触发；约 13 分钟起）
 python3 scripts/topic_pipeline.py --register --title "..." --problem "..." --slug "..."
 python3 scripts/topic_pipeline.py --daily                   # 每日深研 worker（cron 入口）
 python3 scripts/topic_pipeline.py --deep-dive <topic_id>    # 手动深研（可 --steps background,problem）
@@ -265,11 +270,11 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.168，2026-11-27）**：
-- `--module`：**3865/3865 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+**当前基线（v8.0.169，2026-11-27）**：
+- `--module`：**3868/3868 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
   v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
   v8.0.166 每日问题发现 `TestDiscovery` 10 例 + cron wrapper 2 条断言、v8.0.167 `test_native_formats` 42 例、
-  v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例；逐版数字见 CHANGELOG 各条末尾）。
+  v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例；逐版数字见 CHANGELOG 各条末尾）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
   验收自检/迁移/周末桥接/每日调度/每日问题发现，零 hermes；LLM 一律 mock）与

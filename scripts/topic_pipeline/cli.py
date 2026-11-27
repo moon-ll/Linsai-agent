@@ -167,6 +167,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
             print(f"✓ {tid} 已达标（六项全过），无需修复")
             return 0
+        t0 = time.time()
         rep = gap_repair.auto_repair(tid, dry_run=args.dry_run, force=True, verdict=chk["verdict"])
         if rep.get("error"):
             print("✗", rep["error"])
@@ -182,7 +183,6 @@ def main(argv: Optional[List[str]] = None) -> int:
                 if not r["passed"]:
                     print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
             return 0
-        t0 = time.time()
         for r in rep["research"]:
             print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
                   + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))

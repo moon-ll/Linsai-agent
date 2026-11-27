@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -62,6 +63,23 @@ def append_card_event(path: Path, event: str) -> None:
     else:
         text = text.rstrip("\n") + f"\n\n{marker}\n\n- {stamp}\n"
     path.write_text(text, encoding="utf-8")
+
+
+def set_card_problem(path: Path, statement: str) -> bool:
+    """更新课题卡头域的「一句话问题」（压成单行）。Returns 是否有改动。"""
+    stmt = re.sub(r"\s+", " ", str(statement or "")).strip()
+    if not stmt or not path.exists():
+        return False
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if re.match(r"^\s*-\s*一句话问题\s*[：:]", line):
+            new = f"- 一句话问题: {stmt}"
+            if line.strip() == new:
+                return False
+            lines[i] = new
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            return True
+    return False
 
 
 def parse_card(path: Path) -> Dict[str, Any]:

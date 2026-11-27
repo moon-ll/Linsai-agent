@@ -12,11 +12,12 @@ researcher / analyst / writer profile，skill 纪律经 skill_loader 注入
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from . import state
-from .card import append_card_event
+from .card import append_card_event, set_card_problem
 from .constants import (
     PROJECT_ROOT,
     STEP_ARTIFACTS,
@@ -83,6 +84,26 @@ def _bg_hint(tdir: Path) -> str:
     return "、".join(names[:12]) if names else "（01_background/ 下暂无背景材料，请先检索）"
 
 
+def _existing_topics_hint(tdir: Path) -> str:
+    """问题定位步附上本库既有课题清单（编号 ｜ 标题 ｜ 一句话问题），供新颖性对照直接使用。
+
+    此前只写「与 research_topics/ 下的其它课题做对照」，agent 得逐个打开课题目录——
+    生产实测这一步 11–13 分钟（2026-11-27），且容易只对照到最近的几个。
+    """
+    try:
+        data = state.load_state()
+    except Exception:  # noqa: BLE001
+        return ""
+    rows: List[str] = []
+    for tid, rec in sorted((data.get("topics") or {}).items()):
+        if tid == tdir.name or not isinstance(rec, dict):
+            continue
+        title = re.sub(r"\s+", " ", str(rec.get("title") or ""))[:50]
+        problem = re.sub(r"\s+", " ", str(rec.get("problem") or ""))[:110]
+        rows.append(f"- {tid} ｜ {title} ｜ {problem}")
+    return "\n".join(rows)
+
+
 def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] = None) -> str:
     """构造深研派活 prompt（中文自然语言，产物契约明确）。
 
@@ -134,10 +155,12 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
             "③ 新颖性对照：小节标题含「新颖性对照」或「差异点」，逐条编号（1. 2. 3. …）列出与"
             "既有工作 / 既有课题（本库 research_topics/ 下的其它课题）的实质差异（≥3 条，每条说清"
             "对方做了什么、本课题不同在哪）；只写「待深研补齐」不算对照；\n"
-            "⑤ 引用写法：正文用 [ref:<bib 键>] 引用 04_references/references.bib 的条目；若另用标签"
-            "（如 [R1]），须在文末给出「引用索引」表：| [R1] | 文献 | bib 键 | 用到的关键事实 |。\n"
             "④ 可检验判据：给出 3-5 条判据，每条标注 [V]（已核实外部文献）/ "
             "[P]（自设阈值，说明理由）/ [D]（需预研标定）。\n"
+            "⑤ 引用写法：正文用 [ref:<bib 键>] 引用 04_references/references.bib 的条目；若另用标签"
+            "（如 [R1]），须在文末给出「引用索引」表：| [R1] | 文献 | bib 键 | 用到的关键事实 |。\n"
+            "\n【本库既有课题清单】（新颖性对照须挑出最近的几个逐一对照；不必再逐个打开课题目录）\n"
+            + _existing_topics_hint(tdir) + "\n"
             + _skill_block("problem")
         )
     if step == "scheme":
@@ -195,6 +218,49 @@ def deep_dive_in_progress(topic_id: str) -> bool:
     except OSError:
         return True
     return True
+
+
+def sync_problem_statement(tdir: Path, topic_id: str) -> str:
+    """B2 之后把课题卡与状态里的「一句话问题」同步为 02_problem/problem.md 的陈述。
+
+    问题发现的新颖性比对、给 agent 的既有课题清单、工作台看板用的都是这个字段。v7 迁移课题
+    注册时写的是「知识簇综合：…」占位文本——问题定位重写后若不同步，这些地方一直显示旧文本
+    （2026-11-27 修复存量包时实测）。口径与验收 A2 一致：取「问题一句话陈述」节的首个实质行。
+    Returns 同步后的陈述；无陈述或无变化返回空串。
+    """
+    prob = tdir / "02_problem" / "problem.md"
+    if not prob.exists():
+        return ""
+    try:
+        text = prob.read_text(encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        return ""
+    m = re.search(r"^#{1,4}\s[^\n]*问题一句话陈述[^\n]*\n", text, re.M)
+    if not m:
+        return ""
+    rest = text[m.end():]
+    n = re.search(r"^#{1,2}\s", rest, re.M)
+    stmt = ""
+    for line in (rest[:n.start()] if n else rest).splitlines():
+        s = re.sub(r"^[\s>*_\-–—|`#]+", "", line).strip().strip("*_").strip()
+        if s and not s.startswith(("迁移自", "注：", "注:")):
+            stmt = s
+            break
+    stmt = re.sub(r"\s+", " ", stmt)
+    if len(stmt) < 15:
+        return ""
+    card = tdir / "topic-card.md"
+    changed = set_card_problem(card, stmt)
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    if rec.get("problem") != stmt:
+        with state.state_lock():
+            data = state.load_state()
+            state.upsert_topic(data, topic_id, {"problem": stmt})
+            state.save_state(data)
+        changed = True
+    if changed:
+        append_card_event(card, f"{state._now()} 一句话问题同步为问题定位的陈述（课题卡与状态）")
+    return stmt if changed else ""
 
 
 def _append_run_log(tdir: Path, entry: Dict[str, Any]) -> None:
@@ -338,6 +404,10 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
             "elapsed_s": res.get("elapsed_s"), "error": res.get("error", ""),
             "verify": verify,
         })
+        if step == "problem" and verify["ok"]:
+            # v8.0.168：问题定位落定后，课题卡 / 状态的「一句话问题」跟着更新
+            if sync_problem_statement(tdir, topic_id):
+                run_log[-1]["note"] = "课题卡与状态的一句话问题已同步为问题定位的陈述"
         # v8.0.6：缺口只看产物验收。runner 失败（如超时）但产物已落盘且过验
         # （attosecond 11-18 实例：1800s 超时却产出 49,917 字节 literature-map）
         # → 不计缺口、不 break，继续下一步；产物缺失才停（单遍纪律保留）。

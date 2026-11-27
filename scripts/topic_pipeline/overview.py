@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional
 
 from common import load_json, now_utc
 
-from . import acceptance, constants as _C, daily, snapshot, state
+from . import acceptance, constants as _C, daily, deep_research, snapshot, state
 
 OVERVIEW_NAME = "启动包总览.md"
 
@@ -30,14 +30,15 @@ OVERVIEW_NAME = "启动包总览.md"
 #: 各判据对应的「做达标需要什么」（耗时为 2026-11-27 真实运行实测的量级）
 FIX_ACTION = {
     "A1": "重做背景调研（约 10 分钟）",
-    "A2": "重做问题定位（约 5 分钟）",
-    "A3": "重做方案分解（约 7 分钟）",
+    "A2": "重做问题定位（约 13 分钟）",
+    "A3": "重做方案分解（约 8 分钟）",
     "A4": "引用 / 溯源修复（零 LLM 修复链）",
     "G1": "压缩报告篇幅",
     "G2": "内联知识库链接（零 LLM 修复链）",
 }
 ALL_CODES = ("A1", "A2", "A3", "A4", "G1", "G2")
-_STEP_COST_MIN = {"A1": 10, "A2": 5, "A3": 7}
+#: 2026-11-27 生产实测：B1 9.8 分钟、B2 11.2 分钟（修复存量包时 13.0 分钟）、B3 8.0 分钟
+_STEP_COST_MIN = {"A1": 10, "A2": 13, "A3": 8}
 
 
 def _audit_dir() -> Path:
@@ -153,6 +154,8 @@ def collect() -> Dict[str, Any]:
             "passed": bool(v.get("passed")) and not v.get("dir_issues"),
             "failed": failed, "problem": _problem_line(tdir, rec), "papers": papers, "chars": chars,
             "related": rec.get("related") or [],
+            # 方案是 v8 原生稿，还是从 v7 项目书映射来的迁移稿（多方向并列，未必对准新问题定位）
+            "scheme_native": not deep_research._scheme_is_migration_draft(tdir),
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
     disc = _latest_discovery()
@@ -194,11 +197,13 @@ def render(d: Dict[str, Any]) -> str:
         "",
     ]
     if ok:
-        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 报告 |", "|---|------|-----------|---------:|---------:|------|"]
+        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 报告 |",
+                 "|---|------|-----------|---------:|---------:|------|------|"]
         for i, r in enumerate(ok, 1):
             rel = f"research_topics/{r['stage']}/{r['topic_id']}/topic-report.md"
+            scheme = "v8 原生" if r["scheme_native"] else "v7 迁移稿"
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {_cell(r['problem'], 110)} | "
-                         f"{r['papers']} | {r['chars']} | [报告]({rel}) |")
+                         f"{r['papers']} | {r['chars']} | {scheme} | [报告]({rel}) |")
     else:
         lines.append("（暂无）")
     lines += ["", "## 二、已产出、不达标", ""]
@@ -208,7 +213,7 @@ def render(d: Dict[str, Any]) -> str:
             codes = ",".join(str(f.get("code")) for f in r["failed"])
             gaps = "；".join(_gap_brief(f) for f in r["failed"])
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {codes} | {_cell(gaps, 90)} | {_cell(_fix_action(r['failed']), 60)} |")
-        lines += ["", f"修复命令（一次一个，约 5–10 分钟）：`python3 scripts/topic_pipeline.py --repair <课题 ID>`；"
+        lines += ["", f"修复命令（一次一个，约 13 分钟起）：`python3 scripts/topic_pipeline.py --repair <课题 ID>`；"
                       "先看会做什么：加 `--dry-run`。"]
     else:
         lines.append("（暂无）")
@@ -225,8 +230,8 @@ def render(d: Dict[str, Any]) -> str:
                      f"{disc.get('proposed', '?')} 个 ｜ 本周配额余 {disc.get('quota_left', '?')}")
     lines += ["", "## 四、产出节奏（当前配置）", "",
               f"- 新候选：每周最多 {cfg['discovery_weekly_quota']} 个（`discovery_weekly_quota`）；每个候选触发一次整轮深研",
-              f"- 深研：工作日每天 {cfg['daily_quota']} 个（`daily_quota`）；单包约 22 分钟模型时间"
-              "（背景调研约 10 + 问题定位约 5 + 方案分解约 7）",
+              f"- 深研：工作日每天 {cfg['daily_quota']} 个（`daily_quota`）；单包约 30 分钟模型时间"
+              "（背景调研约 10 + 问题定位约 11 + 方案分解约 8；2026-11-27 生产实测）",
               f"- 验收不过时自动修复：{'开' if cfg['auto_repair'] else '关'}（`auto_repair_enabled`）",
               "", "---", "",
               "由 `python3 scripts/topic_pipeline.py --overview` 生成（零 LLM）；每日深研、问题发现、`--repair` 之后自动刷新。"]
@@ -277,7 +282,7 @@ def _self_check() -> None:
         assert _problem_line(Path(tmp), {"problem": "卡片里的问题", "title": "t"}) == "卡片里的问题"
     a2 = {"code": "A2", "name": "问题定位清晰", "evidence": {"problem_md": True, "statement": True, "is_question": False, "novelty_section": False}}
     assert _gap_brief(a2) == "陈述不是可判定的问句；缺实质的新颖性对照", _gap_brief(a2)
-    assert _fix_action([a2]) == "重做问题定位（约 5 分钟）"
+    assert _fix_action([a2]) == "重做问题定位（约 13 分钟）"
     both = [a2, {"code": "A4"}]
     assert "重做问题定位" in _fix_action(both) and "零 LLM" in _fix_action(both)
     print("✓ topic_pipeline.overview 自检通过")
