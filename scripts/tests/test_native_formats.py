@@ -678,6 +678,26 @@ class TestAcceptanceNativeFormats(_FixtureBase):
         entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
         self.assertIn("KBMethodsArpes", citations.other_cited_keys(body, entries), "但它在 A4 口径下算被引用")
 
+    def test_kb_paper_page_sources_count_as_papers(self):
+        """溯源指向知识库**论文页**的条目也是论文（v8.0.167 初版把它们误排除，keldysh 包 12 条文献被算成 0）。"""
+        tid = self._package()
+        tdir = self._tdir(tid)
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(bib.read_text(encoding="utf-8") + (
+            "@article{Liu2024EuTe4Optical,\n  title = {Room-temperature non-volatile optical manipulation of polar order},\n"
+            "  author = {Liu, Q.}, year = {2024},\n  source = {knowledge/wiki/papers/2023-2310_10293-room-temperature.md}\n}\n"
+            "@misc{KBConceptCDW,\n  title = {cdw (库内概念页)}, year = {2026},\n"
+            "  source = {knowledge/wiki/concepts/cdw.md}\n}\n"), encoding="utf-8")
+        (tdir / "02_problem" / "problem.md").write_text(
+            (tdir / "02_problem" / "problem.md").read_text(encoding="utf-8") + "\n见 [ref:Liu2024EuTe4Optical]。\n", encoding="utf-8")
+        cited, _recent = acceptance._cited_refs(tdir)
+        self.assertIn("Liu2024EuTe4Optical", cited, "溯源是知识库论文页：计入论文")
+        self.assertTrue(acceptance._is_kb_entry("KBMethodsArpes", "source = {x}"), "键名以 KB 开头：非论文")
+        self.assertTrue(acceptance._is_kb_entry("AnyKey", "  source = {knowledge/wiki/methods/x.md}\n}"))
+        self.assertTrue(acceptance._is_kb_entry("AnyKey", "  source = {knowledge/wiki/concepts/y.md}\n}"))
+        self.assertFalse(acceptance._is_kb_entry("AnyKey", "  source = {knowledge/wiki/papers/z.md}\n}"))
+        self.assertFalse(acceptance._is_kb_entry("AnyKey", "  source = {检索池}\n}"))
+
     def test_scheme_with_numbered_step_headings_counts_as_steps(self):
         """「## 一、S1 …」这种带中文序号的步骤标题也算步骤节（2026-11-28：首版 Floquet 方案五步齐全，
         因标题带序号被判 0 步，白做了一次 7 分钟的方案重研；同一正则还把它误判成迁移稿）。"""
@@ -1203,6 +1223,40 @@ class TestRepairBatchAndHeal(_FixtureBase):
         for tid in tids:
             self.assertTrue((Path(tstate.topic_dir(tid)) / "02_problem" / "problem.md").exists(), "失败的原稿已移回")
 
+    def test_background_rerun_keeps_bib_entries_still_cited_by_other_files(self):
+        """重研 B1 的 agent 若把文献库整库换成自己的一套键，别的文件（旧方案分解）引用的旧条目会悬空
+        （2026-11-28 实测 keldysh：7 个键悬空）。修复前给文献库留底，修复后把仍被引用的旧条目合并回来。"""
+        tid = self._register()["topic_id"]
+        base = self._mock_runner(tid)
+        deep_research.deep_dive(tid, runner=base)
+        tdir = Path(tstate.topic_dir(tid))
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(bib.read_text(encoding="utf-8") + (
+            "@article{OldRef2020,\n  title = {An older paper still cited by the scheme},\n  author = {Old, A.},\n"
+            "  year = {2020},\n  source = {knowledge/wiki/papers/old.md}\n}\n"), encoding="utf-8")
+        scheme = tdir / "03_scheme" / "scheme.md"
+        scheme.write_text(scheme.read_text(encoding="utf-8") + "\n依据旧文献 [ref:OldRef2020]。\n", encoding="utf-8")
+        assemble.assemble_report(tid)
+
+        def replacing_runner(profile, prompt, timeout=900):
+            res = base(profile, prompt, timeout)
+            if profile == "researcher":       # 模拟整库重写：新文献库只剩一条、不含旧条目
+                bib.write_text("@article{refA2026,\n  title = {Demo A},\n  year = {2026},\n  source = {knowledge/wiki/papers/a.md}\n}\n", encoding="utf-8")
+            return res
+
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        v["results"] = [dict(r, passed=False) if r["code"] == "A1" else r for r in v["results"]]
+        res = gap_repair.auto_repair(tid, runner=replacing_runner, force=True, verdict=v)
+        item = next(r for r in res["research"] if r["step"] == "background")
+        self.assertTrue(item["ok"], res)
+        self.assertEqual(sorted(item["bib_merged"]), ["OldRef2020", "refB2026"], "旧方案引用的旧条目、新文献地图引用的条目都要在")
+        text = bib.read_text(encoding="utf-8")
+        self.assertIn("{OldRef2020,", text)
+        self.assertIn("{refA2026,", text)
+        self.assertTrue(list((tdir / "_attempts").glob("*/04_references/references.bib")), "重研前的文献库留底")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"], "合并后 A4 不再悬空")
+
     def test_heal_restores_archived_draft_left_by_interrupted_repair(self):
         tid = self._valid("heal-a")
         tdir = Path(tstate.topic_dir(tid))
@@ -1556,6 +1610,78 @@ class TestRefcheck(_FixtureBase):
             self.assertEqual((fx["summary"][refcheck.ST_OK], fx["summary"][refcheck.ST_NO_TITLE]), (1, 1), "补上标题后复检转为一致")
             entries = dict(refcheck.citations._bib_entries(text))
             self.assertEqual(refcheck.citations._entry_field(entries["Smejkal2022ref1"], "title"), "Emerging Research Landscape of Altermagnetism")
+
+    def test_topic_id_written_as_reference_is_unwrapped_by_zero_llm_chain(self):
+        """B2 对照既有课题时把课题 ID 写成 `[ref:<课题 ID>]`——不是文献引用，不该被 A4 判成悬空键
+        （2026-11-28 实测 keldysh）。零 LLM 修复链把它还原成纯课题 ID。"""
+        from topic_pipeline import repair as rp
+        other = self._register(title="被对照的既有课题", problem="被对照课题：能否用圆偏振太赫兹读出反铁磁畴", slug="cmp-other")["topic_id"]
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        prob = tdir / "02_problem" / "problem.md"
+        prob.write_text(prob.read_text(encoding="utf-8") + f"\n与本库课题对照 [ref:{other}]，另见不存在的键 [ref:GhostKey2020]。\n", encoding="utf-8")
+        assemble.assemble_report(tid)
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        a4 = next(r for r in v["results"] if r["code"] == "A4")
+        self.assertEqual(sorted(a4["evidence"]["dangling_recoverable"]), sorted([other, "GhostKey2020"]))
+        changed = citations.unwrap_topic_id_refs(tdir)
+        self.assertEqual(changed, ["02_problem/problem.md"])       # 报告由修复链的 R4 重新组装，不在这里改
+        text = prob.read_text(encoding="utf-8")
+        self.assertIn(f"与本库课题对照 {other}，", text)
+        self.assertIn("[ref:GhostKey2020]", text, "不是课题 ID 的键原样保留，如实报悬空")
+        # 修复链里也带这一步
+        self.assertTrue(any(st.get("step") == "R1.5_unwrap_topic_id_refs" for st in rp.repair_topic(tdir, do_reassemble=False)["steps"]))
+
+    def test_orphan_closing_brackets_are_removed_by_zero_llm_chain(self):
+        """LLM 写坏括号留下的残片（`[[A]]谐波产生]]生：……]]`）由零 LLM 修复链删掉孤立的 `]]`
+        （2026-11-28 实测 keldysh：B2 引用课题标题时写坏，报告节选边界一移就被 G2 判成坏链接）。"""
+        from topic_pipeline import wikilinks
+        clean, n = wikilinks.fix_malformed_links("（[[固体高次谐波]]谐波产生]]生：带内/带间/反常电流机制分解与多尺度全光学探测]]\n- x")
+        self.assertEqual(n, 2)
+        self.assertEqual(clean, "（[[固体高次谐波]]谐波产生生：带内/带间/反常电流机制分解与多尺度全光学探测\n- x")
+        self.assertEqual(acceptance.malformed_wikilinks(clean), [])
+        same, n0 = wikilinks.fix_malformed_links("正常 [[A]] 与 [[B|别名]] 相邻 [[C]][[D]] 不动")
+        self.assertEqual((same, n0), ("正常 [[A]] 与 [[B|别名]] 相邻 [[C]][[D]] 不动", 0))
+        unclosed, n1 = wikilinks.fix_malformed_links("没闭合的 [[A 不是它的错：不猜边界")
+        self.assertEqual((unclosed, n1), ("没闭合的 [[A 不是它的错：不猜边界", 0))
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        prob = tdir / "02_problem" / "problem.md"
+        prob.write_text(prob.read_text(encoding="utf-8") + "\n残片 [[知识页0]]谐波产生]]生：……探测]]\n", encoding="utf-8")
+        self.assertEqual(wikilinks.fix_malformed_links_from_files(tdir), ["02_problem/problem.md"])
+        self.assertEqual(acceptance.malformed_wikilinks(prob.read_text(encoding="utf-8")), [])
+
+    def test_title_fill_accepts_identifier_or_author_evidence_in_note(self):
+        """v7 批量回填的条目，备注原文里常常**没有标题**、只有作者和 DOI / arXiv 号（tmd-bic 包 25 条皆如此）。
+        凭据三选一：原文里写着这个标识符 / 原文里找得到官方标题 / 原文第一作者与年份同官方元数据吻合。"""
+        from topic_pipeline import refcheck
+        entries = refcheck.citations._bib_entries(
+            "@article{Zograf2024ref5,\n  author = {Zograf et al.},\n  year = {2024},\n  doi = {10.1038/s41566-024-01444-9},\n"
+            "  note = {编号行原文: G. Zograf, A. Yu. Polyakov, et al., Nat. Photonics 18, 751 (2024), doi:10.1038/s41566-024-01444-9.},\n"
+            "  source: references-source.md [5]\n}\n\n"
+            "@article{Tang2025ref12,\n  author = {Tang et al.},\n  year = {2025},\n  eprint = {2503.20161},\n"
+            "  note = {编号行原文: Y. Tang, H. Qin, et al., arXiv:2503.20161 (2025).},\n  source: references-source.md [12]\n}\n\n"
+            "@article{AuthorOnly2020ref7,\n  author = {Locher et al.},\n  year = {2015},\n  doi = {10.1364/optica.2.000405},\n"
+            "  note = {编号行原文: R. Locher, L. Gallmann, et al.},\n  source: references-source.md [7]\n}\n")
+        rows = [{"key": "Zograf2024ref5", "status": refcheck.ST_NO_TITLE, "id": "doi:10.1038/s41566-024-01444-9",
+                 "title": "", "official_title": "Combining ultrahigh index with exceptional nonlinearity"},
+                {"key": "Tang2025ref12", "status": refcheck.ST_NO_TITLE, "id": "arxiv:2503.20161",
+                 "title": "", "official_title": "Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces"},
+                {"key": "AuthorOnly2020ref7", "status": refcheck.ST_NO_TITLE, "id": "doi:10.1364/optica.2.000405",
+                 "title": "", "official_title": "Energy-dependent photoemission delays from noble metal surfaces"}]
+        plan = refcheck.plan_fixes(rows, entries)
+        kinds = [(f["key"], f["kind"]) for f in plan]
+        self.assertEqual(kinds, [("Zograf2024ref5", "add_title"), ("Tang2025ref12", "add_title"),
+                                 ("AuthorOnly2020ref7", "unresolved")], plan)
+        self.assertIn("写着这个标识符", plan[0]["note"])
+        meta = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays", "authors": ["locher", "gallmann"], "year": "2015"}}
+        plan2 = refcheck.plan_fixes(rows, entries, meta=meta)
+        self.assertEqual([f["kind"] for f in plan2], ["add_title", "add_title", "add_title"], "第一作者、年份吻合也可作凭据")
+        self.assertIn("第一作者", plan2[2]["note"])
+        wrong = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays", "authors": ["someoneelse"], "year": "2015"}}
+        self.assertEqual(refcheck.plan_fixes(rows, entries, meta=wrong)[2]["kind"], "unresolved", "作者对不上不补")
 
     def test_daily_and_repair_verify_references_after_pass(self):
         """每日流程在验收全过后顺带核实文献；夹具文献库没有标识符，所以不打网络也能跑完。"""

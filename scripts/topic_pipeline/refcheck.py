@@ -341,14 +341,16 @@ def _self_check() -> None:
     assert not is_paraphrase("All-optical reconstruction of a crystal band structure",
                              "Ultrafast control of strong-field electron dynamics in solids"), "实义词不重叠：不是改写"
     assert not is_paraphrase("非英文标题", "Some English Title"), "没有可比的英文实义词：不自动改"
+    n1 = "needs_review: 编号行无法可靠解析标题; 编号行原文: G. Zograf, A. Yu. Polyakov, et al., Nat. Photonics 18, 751 (2024), doi:10.1038/s41566-024-01444-9."
+    assert ident_in_note("10.1038/S41566-024-01444-9", n1) and not ident_in_note("10.1038/other", n1)
+    assert note_surname(n1) == "zograf", note_surname(n1)
+    assert note_surname("编号行原文: Šmejkal L, Sinova J, Jungwirth T. Emerging…") == "šmejkal", "带变音符号的姓氏原样保留"
+    assert ident_in_note("2503.20161v2", "编号行原文: Y. Tang, et al., arXiv:2503.20161 (2025).")
     s = summary_line({ST_OK: 18, ST_MISMATCH: 1, ST_ERROR: 2})
     assert s == "一致 18/19（不一致 1、部分未核实）", s
     assert summary_line({}) == ""
     print("✓ topic_pipeline.refcheck 自检通过")
 
-
-if __name__ == "__main__":
-    _self_check()
 
 
 # ---------------------------------------------------------------------------
@@ -363,7 +365,7 @@ _ATOM = "{http://www.w3.org/2005/Atom}"
 def _norm_surname(name: Any) -> str:
     """人名 → 归一化姓氏（'Qiaomei Liu' / 'Liu, Qiaomei' → 'liu'）。"""
     parts = [p for p in re.split(r"[,，\s]+", str(name or "").strip()) if p]
-    return re.sub(r"[^a-z一-鿿]", "", (parts[0] if "," in str(name or "") else parts[-1]).lower()) if parts else ""
+    return re.sub(r"[^\w一-鿿]", "", (parts[0] if "," in str(name or "") else parts[-1]).lower()) if parts else ""
 
 
 def _arxiv_entry(node: "ET.Element") -> Optional[Dict[str, Any]]:
@@ -444,6 +446,38 @@ def _year_close(a: str, b: str) -> bool:
     return abs(int(a) - int(b)) <= 1     # 预印本与正式发表可能跨年
 
 
+def _norm_ident(text: Any) -> str:
+    """标识符归一（比对用）：小写、去 DOI 前缀与空白、arXiv 号去版本后缀。"""
+    t = str(text or "").lower()
+    t = t.replace("https://doi.org/", "").replace("http://dx.doi.org/", "").replace("doi:", "")
+    t = re.sub(r"\s+", "", t)
+    return re.sub(r"v\d+$", "", t)
+
+
+def ident_in_note(ident_val: str, note: Any) -> bool:
+    """条目备注（编号行原文）里是否写着这个标识符——写着，说明标识符直接来自原始出处行。"""
+    n = _norm_ident(note)
+    return bool(ident_val) and _norm_ident(ident_val) in n
+
+
+def note_surname(note: Any) -> str:
+    """从备注的「编号行原文」里取第一作者姓氏（'G. Zograf, A. Yu. Polyakov, …' → 'zograf'）。"""
+    seg = str(note or "")
+    for marker in ("编号行原文:", "编号行原文：", "原文:", "原文："):
+        if marker in seg:
+            seg = seg.split(marker, 1)[1]
+            break
+    first = re.split(r"[,，;；]", seg, 1)[0]
+    toks = [t for t in re.split(r"\s+", first.strip()) if t]
+    if not toks:
+        return ""
+    if len(toks) >= 2 and re.fullmatch(r"[A-ZÀ-Þ]\.?", toks[-1]):
+        cand = toks[0]                      # 'Šmejkal L' → 姓在前
+    else:
+        cand = toks[-1]                     # 'G. Zograf' → 姓在后
+    return re.sub(r"[^\w一-鿿]", "", cand.lower())      # 保留带变音符号的字母（Šmejkal → šmejkal）
+
+
 def _base_id(ident: str) -> str:
     """arXiv 号去掉版本后缀（1808.04690v2 → 1802… 不带 v），便于比较。"""
     return re.sub(r"v\d+$", "", str(ident or "").strip().lower())
@@ -474,16 +508,28 @@ def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
         bib_author = citations._entry_first_author(entry)
         bib_year = citations._entry_year(entry)
         if row.get("status") == ST_NO_TITLE:
-            # 条目没写标题：按标识符取官方标题补上；条目 note 里若留着编号行原文，先交叉核对
+            # 条目没写标题：按标识符取官方标题补上。凭据三选一（条目 note 里通常留着编号行原文）：
+            #   ① 原文里写着这个标识符（DOI / arXiv 号直接来自出处行）；② 原文里能找到官方标题；
+            #   ③ 原文里的第一作者与官方元数据的作者吻合、年份相近。
+            # 三样都对不上就不补（标识符可能有误）。
             official = clean_bib_title(row.get("official_title"))
             note = citations._entry_field(entry, "note")
-            if official and (not norm_title(note) or norm_title(official)[:30] in norm_title(note)):
+            m = meta.get(ident)
+            how = ""
+            if official:
+                if ident_in_note(val, note):
+                    how = "备注原文里写着这个标识符"
+                elif norm_title(official)[:30] in norm_title(note):
+                    how = "官方标题与备注里的编号行原文吻合"
+                elif (m and note_surname(note) and note_surname(note) in (m.get("authors") or [])
+                      and _year_close(citations._entry_year(entry), m.get("year", ""))):
+                    how = "备注原文的第一作者、年份与官方元数据吻合"
+            if official and how:
                 plan.append({"key": key, "kind": "add_title", "id": ident, "bib_title": "",
-                             "official_title": official,
-                             "note": "条目缺标题：按标识符补官方标题（与条目备注里的编号行原文吻合）"})
+                             "official_title": official, "note": f"条目缺标题：按标识符补官方标题（{how}）"})
             else:
                 plan.append({"key": key, "kind": "unresolved", "id": ident, "bib_title": "",
-                             "note": "条目缺标题，且官方标题对不上条目备注里的原文（或查不到）→ 须人工核对"})
+                             "note": "条目缺标题，且标识符 / 官方标题 / 作者都对不上条目备注里的原文（或查不到）→ 须人工核对"})
             continue
         exact = [c for c in hits.get(ident, [])
                  if c.get("id") and _base_id(c["id"]) != _base_id(val)
@@ -597,13 +643,24 @@ def fix_topic(topic_id: str, dry_run: bool = False,
     queried = 0
     # dry-run 也要检索才能给出计划（只读查询，不写任何东西）
     for row in bad:
-        if row.get("status") == ST_NO_TITLE:
-            continue                         # 官方标题已在核实报告里，不需要再检索
         ident = str(row.get("id") or "")
         kind, _, val = ident.partition(":")
         if ident in hits:
             continue
         entry = by_key.get(str(row.get("key")), "")
+        if row.get("status") == ST_NO_TITLE:
+            # 官方标题已在核实报告里；备注原文里有标识符或有标题就不必再查，否则取一次元数据核作者
+            if ident in meta:
+                continue
+            note = citations._entry_field(entry, "note")
+            official = clean_bib_title(row.get("official_title"))
+            if official and (ident_in_note(val, note) or norm_title(official)[:30] in norm_title(note)):
+                continue
+            if queried:
+                sleep(QUERY_INTERVAL_S)
+            meta[ident] = (metas.get(kind) or (lambda _v: None))(val)
+            queried += 1
+            continue
         bib_title = citations._entry_field(entry, "title")
         if queried:
             sleep(QUERY_INTERVAL_S)
@@ -633,3 +690,6 @@ def fix_topic(topic_id: str, dry_run: bool = False,
                                "unresolved": unresolved}
         save_json(tdir / REPORT_REL, new_report)
     return out
+
+if __name__ == "__main__":
+    _self_check()

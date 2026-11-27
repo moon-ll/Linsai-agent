@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -206,6 +207,45 @@ def heal_orphan_archive(tdir: Path) -> List[str]:
     return back
 
 
+def _backup_bib(tdir: Path, stamp: str) -> Optional[Path]:
+    """重研 B1 之前给文献库留底（B1 的 agent 可能整库重写，而不是在原有条目上追加）。"""
+    bib = tdir / "04_references" / "references.bib"
+    if not bib.exists():
+        return None
+    backup = tdir / "_attempts" / stamp / "04_references" / "references.bib"
+    if not backup.exists():
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(bib, backup)       # 复制而非移动：原库仍要留给 agent 读
+    return backup
+
+
+def merge_cited_bib_entries(tdir: Path, old_bib: Optional[Path]) -> List[str]:
+    """重研 B1 之后：新文献库里缺、而正文仍在引用的旧条目，追加回去。
+
+    2026-11-28 实测（keldysh）：重做的背景调研把 references.bib 整库换成自己的一套键，
+    旧方案分解引用的 7 个键全部悬空（A4）。Returns 追加的键。
+    """
+    new_bib = tdir / "04_references" / "references.bib"
+    if old_bib is None or not old_bib.exists() or not new_bib.exists():
+        return []
+    from . import citations
+    old_text = old_bib.read_text(encoding="utf-8")
+    new_text = new_bib.read_text(encoding="utf-8")
+    new_keys = set(citations.read_bib_keys(new_bib))
+    old_entries = citations._bib_entries(old_text)
+    old_keys = {k for k, _ in old_entries}
+    cited = {m for m in citations.extract_markers(citations.body_text(tdir)) if m in old_keys and m not in new_keys}
+    if not cited:
+        return []
+    add = [entry for k, entry in old_entries if k in cited]
+    with new_bib.open("a", encoding="utf-8") as f:
+        if not new_text.endswith("\n"):
+            f.write("\n")
+        f.write("\n% 以下条目由缺口修复从重研前的文献库合并回来（正文仍在引用）\n")
+        f.write("\n".join(e.strip() + "\n" for e in add))
+    return [k for k, _ in old_entries if k in cited]
+
+
 def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
                 project_root: Optional[Path] = None, force: bool = False,
                 verdict: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -258,6 +298,7 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
 
     stamp = state._now().replace("-", "").replace(":", "")
     for step in p["research"]:
+        bib_backup = _backup_bib(tdir, stamp) if step == "background" else None
         moved = _archive(tdir, step, stamp)
         try:
             res = deep_research.deep_dive(topic_id, steps=[step], dry_run=False, runner=runner,
@@ -270,12 +311,14 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
             restored = _restore(tdir, moved)
             if restored:
                 _clear_dive_gap(topic_id, step)
+        merged = merge_cited_bib_entries(tdir, bib_backup) if (ok and step == "background") else []
         codes = "/".join(c for c in p["evidence"] if CODE_STEP.get(c) == step)
         out["research"].append({"step": step, "codes": codes, "ok": ok, "archived": moved,
-                                "restored": restored, "error": _run_error(res)[:200]})
+                                "restored": restored, "error": _run_error(res)[:200], "bib_merged": merged})
         append_card_event(
             card, f"{state._now()} 缺口自动修复：{codes} → 定向重研 {_STEP_LABEL[step]}"
-                  + ("（✓ 产物已更新，原稿归档 _attempts/）" if ok else "（✗ 重研未产出，原稿已移回）"))
+                  + ("（✓ 产物已更新，原稿归档 _attempts/" + (f"；文献库合并回 {len(merged)} 个仍被引用的旧条目" if merged else "") + "）"
+                     if ok else "（✗ 重研未产出，原稿已移回）"))
         out["acted"] = out["acted"] or ok
 
     legacy_diff = repair._legacy_diff(legacy_before, root)

@@ -11,6 +11,8 @@
                 （映射依据：bib note 字段 / 键名 refN 后缀 / 节注释标记 /
                   references-source.md 编号表，逐级降级，全部可查证）
   R2 附录剥离：移除「知识库关联（v8.0.9 G2 补齐）」凑数附录段
+  R1.5 课题 ID 还原：`[ref:<本库课题 ID>]` 不是文献引用，还原成纯课题 ID（v8.0.176）
+  R2.7 坏链接修复：删掉没有配对的孤立 `]]`（v8.0.176）
   R3 内联链接：在正文真实出现概念处注入 [[KB 页]] 链接（只链实存页）
   R3.5 引用接入：LLM 把 bib 库存文献挂到正文论断上（质量优先档）
   R4 重组装：B4 重新生成报告，使正文与报告一致
@@ -149,6 +151,10 @@ def repair_topic(tdir: Path, project_root: Optional[Path] = None,
                             "unmapped": norm["unmapped"],
                             "num_map_size": norm["num_map_size"]})
 
+    # R1.5 课题 ID 不是文献键：`[ref:<本库课题 ID>]` → 纯课题 ID（B2 对照既有课题时的误写）
+    unwrapped = citations.unwrap_topic_id_refs(tdir)
+    report["steps"].append({"step": "R1.5_unwrap_topic_id_refs", "changed": unwrapped})
+
     # R2 附录剥离
     stripped = strip_appendix_from_files(tdir)
     report["steps"].append({"step": "R2_appendix_strip", "changed": stripped})
@@ -172,6 +178,10 @@ def repair_topic(tdir: Path, project_root: Optional[Path] = None,
                 report_path.write_text(rclean, encoding="utf-8")
                 report["steps"].append({"step": "R2.6_report_dead_link_strip",
                                         "dead": rdead[:10]})
+
+    # R2.7 坏链接修复：删掉没有配对的孤立 `]]`（LLM 写坏括号留下的残片）
+    malformed = wikilinks.fix_malformed_links_from_files(tdir)
+    report["steps"].append({"step": "R2.7_malformed_link_fix", "changed": malformed})
 
     # R3 内联链接
     inj = wikilinks.inject_inline_links(tdir, project_root=root)

@@ -643,6 +643,37 @@ def resolve_citations(text: str, bib_keys: Sequence[str],
     }
 
 
+def unwrap_topic_id_refs(tdir: Path, topic_ids: Optional[Sequence[str]] = None) -> List[str]:
+    """把正文里 `[ref:<本库课题 ID>]` 还原成纯课题 ID（零 LLM，落盘）。
+
+    B2 写「与本库既有课题的对照」时，可能把课题 ID 当成文献键加上 `[ref:]`——它不是文献引用，
+    却会被 A4 判成「引用了 bib 中不存在的键」（2026-11-28 实测 keldysh）。Returns 被改动的文件。
+    """
+    if topic_ids is None:
+        from . import state as _state
+        topic_ids = set((_state.load_state().get("topics") or {}).keys())
+    ids = {str(t) for t in topic_ids if t}
+    if not ids:
+        return []
+    changed: List[str] = []
+    for p in body_files(tdir):
+        try:
+            old = p.read_text(encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            continue
+        if "[ref:" not in old:
+            continue
+
+        def _sub(m: "re.Match[str]") -> str:
+            return m.group(1) if m.group(1) in ids else m.group(0)
+
+        new = re.sub(r"\[ref:([^\]\s]+)\]", _sub, old)
+        if new != old:
+            p.write_text(new, encoding="utf-8")
+            changed.append(str(p.relative_to(tdir)) if p.is_relative_to(tdir) else str(p))
+    return changed
+
+
 # ---------------------------------------------------------------------------
 # 引用键归一（B4 组装期）
 # ---------------------------------------------------------------------------

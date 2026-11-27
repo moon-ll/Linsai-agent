@@ -229,6 +229,57 @@ def strip_dead_links(text: str, wiki_root: Path) -> Tuple[str, List[str]]:
     return re.sub(r"\[\[([^\]\n]+)\]\]", _sub, text), dead
 
 
+#: wikilink 的开 / 闭定界符
+_LINK_OPEN, _LINK_CLOSE = "[[", "]]"
+
+
+def fix_malformed_links(text: str) -> Tuple[str, int]:
+    """删掉没有配对的孤立 `]]`（零 LLM）。
+
+    LLM 引用课题标题 / 概念时会写坏括号，形如 `[[A]]谐波产生]]生：……]]`——第一个 `[[A]]` 是完整链接，
+    后面两个 `]]` 是残片。孤立的闭括号会被 G2 判成「切坏的链接」（v8.0.164 实测 13 处，当时手工处理）。
+    逐个扫描、按配对计数：遇到没有未闭合 `[[` 的 `]]` 就删。只删「多出来的闭括号」；没闭合的 `[[`
+    原样保留（不猜它的边界）。Returns (修复后文本, 删掉的残片数)。
+    """
+    out: List[str] = []
+    i, depth, fixed = 0, 0, 0
+    n = len(text)
+    while i < n:
+        if text.startswith(_LINK_OPEN, i):
+            depth += 1
+            out.append(_LINK_OPEN)
+            i += 2
+        elif text.startswith(_LINK_CLOSE, i):
+            if depth > 0:
+                depth -= 1
+                out.append(_LINK_CLOSE)
+            else:
+                fixed += 1                 # 孤立闭括号：残片，删
+            i += 2
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out), fixed
+
+
+def fix_malformed_links_from_files(tdir: Path) -> List[str]:
+    """清理课题正文产物里的孤立闭括号，返回被修复的文件列表。"""
+    from .citations import body_files
+    changed: List[str] = []
+    for p in body_files(tdir):
+        try:
+            text = p.read_text(encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            continue
+        if _LINK_CLOSE not in text:
+            continue
+        clean, fixed = fix_malformed_links(text)
+        if fixed and clean != text:
+            p.write_text(clean, encoding="utf-8")
+            changed.append(str(p.relative_to(tdir)) if p.is_relative_to(tdir) else str(p))
+    return changed
+
+
 def strip_dead_links_from_files(tdir: Path, project_root: Path) -> List[str]:
     """清理课题正文产物中的死链，返回被清理的文件列表。"""
     from .citations import body_files

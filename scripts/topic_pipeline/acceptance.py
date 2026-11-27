@@ -59,10 +59,16 @@ def _kb_wikilinks(tdir: Path) -> List[str]:
 
 
 def _is_kb_entry(key: str, entry: str) -> bool:
-    """知识库页条目（键名以 KB 开头，或 source 指向 knowledge/wiki/）：是方法 / 概念素材，不是论文。"""
+    """非论文条目：键名以 KB 开头，或 source 指向知识库的**非论文页**（方法 / 概念 / 综述 / 项目页）。
+
+    知识库里的论文页（knowledge/wiki/papers/…）是一篇真实论文的蒸馏笔记——溯源指向它的条目
+    仍是论文，要计入文献数。v8.0.167 初版把所有指向 knowledge/wiki/ 的条目都排除了，
+    2026-11-28 实测 keldysh 包 12 条文献全部因此被算成 0（A1 误判），总览的实引论文数也偏低。
+    """
     if key.startswith("KB"):
         return True
-    return bool(re.search(r"knowledge[/\\]wiki[/\\]", citations._entry_field(entry, "source") + " " + entry))
+    m = re.search(r"knowledge[/\\]wiki[/\\]([^/\\}\s;]+)", citations._entry_field(entry, "source") + " " + entry)
+    return bool(m) and m.group(1).lower() != "papers"
 
 
 def _cited_refs(tdir: Path) -> Tuple[List[str], int]:
