@@ -80,6 +80,36 @@ def clean_bib_title(text: Any) -> str:
     return " ".join(t.split())
 
 
+#: 英文停用词：比对标题是否「同题 / 改写」时忽略
+_STOP_EN = frozenset(("a an the of in on for and or to by with from via at as is are be its their this that these those "
+                      "using into between within without under over after before during").split())
+
+
+def _content_tokens(text: Any) -> List[str]:
+    """标题里的实义词（小写、去停用词）。"""
+    return [w for w in re.findall(r"[a-z0-9]+", str(text or "").lower()) if w not in _STOP_EN]
+
+
+def title_key(text: Any) -> str:
+    """去停用词后的标题键：「All-optical reconstruction of a crystal band structure」与
+    「All-optical reconstruction of crystal band structure」同键。没有拉丁实义词时退回 norm_title。"""
+    toks = _content_tokens(text)
+    return "".join(toks) if toks else norm_title(text)
+
+
+def is_paraphrase(bib_title: Any, official: Any) -> bool:
+    """bib 标题是否像官方标题的**改写**：bib 的实义词至少 60% 出现在官方标题里（且至少 2 个实义词）。
+
+    用于区分两种「标识符与标题不符」：标题被换了个说法（标识符对）vs 标识符指向了同作者同年的
+    **另一篇**论文（标题对、标识符错）——后者实义词几乎不重叠，不能自动改标题
+    （2026-11-28 实测：ati 包的 `Vampa2015…` 标题是对的，arXiv 号是同作者同年的另一篇）。
+    """
+    b, o = _content_tokens(bib_title), set(_content_tokens(official))
+    if len(b) < 2:
+        return False                      # 没有足够实义词可比（如非英文标题）：不据此自动改
+    return sum(1 for w in b if w in o) / len(b) >= 0.6
+
+
 def titles_match(a: Any, b: Any) -> bool:
     """两个标题是否指同一篇文献：归一化后，一方的前 40 个字符（短标题取较短长度）包含在另一方里。"""
     x, y = norm_title(a), norm_title(b)
@@ -303,6 +333,14 @@ def _self_check() -> None:
     assert not _fresh({"status": "error", "checked_at": "2026-11-28T00:00:00Z"}, now + timedelta(hours=2)), "失败结果短缓存"
     assert _fresh({"status": "error", "checked_at": "2026-11-28T00:30:00Z"}, now), "半小时前的失败仍算新鲜（不立刻重试）"
     assert not _fresh("junk", now)
+    assert title_key("All-optical reconstruction of a crystal band structure") == title_key("All-optical reconstruction of crystal band structure")
+    assert is_paraphrase("Attosecond photoemission from surfaces",
+                         "Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry")
+    assert is_paraphrase("Probing Ultrafast Coherent Bandgap Modulation in Monolayer WSe2 by Nonlinear Optics",
+                         "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics")
+    assert not is_paraphrase("All-optical reconstruction of a crystal band structure",
+                             "Ultrafast control of strong-field electron dynamics in solids"), "实义词不重叠：不是改写"
+    assert not is_paraphrase("非英文标题", "Some English Title"), "没有可比的英文实义词：不自动改"
     s = summary_line({ST_OK: 18, ST_MISMATCH: 1, ST_ERROR: 2})
     assert s == "一致 18/19（不一致 1、部分未核实）", s
     assert summary_line({}) == ""
@@ -449,7 +487,7 @@ def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
             continue
         exact = [c for c in hits.get(ident, [])
                  if c.get("id") and _base_id(c["id"]) != _base_id(val)
-                 and norm_title(c.get("title")) == norm_title(bib_title)
+                 and title_key(c.get("title")) == title_key(bib_title)
                  and (not bib_author or bib_author in (c.get("authors") or []))
                  and _year_close(bib_year, c.get("year", ""))]
         m = meta.get(ident)
@@ -457,13 +495,17 @@ def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
             plan.append({"key": key, "kind": "id", "id": ident, "new_id": f"{kind}:{exact[0]['id']}",
                          "bib_title": bib_title, "official_title": exact[0].get("title", ""),
                          "note": "按标题检索到唯一同题文献（作者、年份吻合）→ 修正标识符"})
-        elif m and bib_author and bib_author in (m.get("authors") or []) and _year_close(bib_year, m.get("year", "")):
+        elif (m and bib_author and bib_author in (m.get("authors") or [])
+              and _year_close(bib_year, m.get("year", "")) and is_paraphrase(bib_title, m.get("title", ""))):
             plan.append({"key": key, "kind": "title", "id": ident, "bib_title": bib_title,
                          "official_title": clean_bib_title(m.get("title")),
-                         "note": "标识符对应的作者与年份吻合、标题检索无同题文献：标识符正确，标题被改写 → 改用官方标题"})
+                         "note": "标识符对应的作者与年份吻合、标题检索无同题文献、且 bib 标题是官方标题的改写："
+                                 "标识符正确，标题被改写 → 改用官方标题"})
         else:
             plan.append({"key": key, "kind": "unresolved", "id": ident, "bib_title": bib_title,
-                         "note": "无法自动确认（同题检索无唯一结果，或作者 / 年份不吻合）→ 须人工核对"})
+                         "official_title": (m or {}).get("title", "") if m else "",
+                         "note": "无法自动确认（同题检索无唯一结果，或作者 / 年份不吻合，或标识符指向的是"
+                                 "同作者同年的另一篇论文）→ 须人工核对"})
     return plan
 
 

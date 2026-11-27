@@ -1456,11 +1456,18 @@ class TestRefcheck(_FixtureBase):
         plan2 = refcheck.plan_fixes(rows, entries, meta=meta2, hits=hits)
         self.assertEqual([(f["key"], f["kind"]) for f in plan2],
                          [("WrongId2018", "id"), ("Paraphrased2015", "unresolved")])
-        # 同作者同年、但标题检索无同题文献：视为标题被改写（不误当成另一篇）
-        meta3 = {"arxiv:1808.04690": {"title": "Algorithms and image formation in orbital tomography",
+        # 同作者同年、但 bib 标题与官方标题的实义词不重叠：标识符指向的是另一篇论文，不自动改标题
+        # （2026-11-28 实测 ati 包的 Vampa2015：标题对、arXiv 号是同作者同年的另一篇）
+        meta3 = {"arxiv:1808.04690": {"title": "Ultrafast control of strong-field electron dynamics in solids",
                                       "authors": ["porat"], "year": "2018"}}
         plan3 = refcheck.plan_fixes([rows[0]], entries, meta=meta3, hits={"arxiv:1808.04690": []})
-        self.assertEqual([(f["key"], f["kind"]) for f in plan3], [("WrongId2018", "title")])
+        self.assertEqual([(f["key"], f["kind"]) for f in plan3], [("WrongId2018", "unresolved")])
+        self.assertIn("另一篇", plan3[0]["note"])
+        # 标题只差一个停用词也算同题（按标题检索修正标识符）
+        near = [{"id": "1902.00002", "title": "Attosecond time-resolved photoelectron holography",
+                 "authors": ["porat"], "year": "2018"}]
+        plan4 = refcheck.plan_fixes([rows[0]], entries, meta=meta3, hits={"arxiv:1808.04690": near})
+        self.assertEqual([(f["key"], f["kind"]) for f in plan4], [("WrongId2018", "id")])
 
     def test_fix_topic_rewrites_with_backup_and_rechecks(self):
         import contextlib
