@@ -77,6 +77,15 @@ class _FixtureBase(unittest.TestCase):
                                     side_effect=AssertionError("测试中不得调用真实 hermes"))
         patcher.start()
         self.addCleanup(patcher.stop)
+        # 锁目录隔离：每日深研的跨进程互斥锁（topic-daily）按名字落在 LINSAI_LOCK_DIR 下。
+        # 回归入口 self_test 会把它指到临时目录，但直接 `python -m unittest` 不会——
+        # 2026-11-28 实测：直接跑测试时互斥用例去拿生产的真实锁，恰好生产的深研 worker 持有它，
+        # 用例一直等下去（反过来，用例抢到锁也会让真实 worker 跳过本次运行）。夹具自己隔离。
+        lock_dir = tempfile.mkdtemp(prefix="lc-test-locks-")
+        env = mock.patch.dict(os.environ, {"LINSAI_LOCK_DIR": lock_dir})
+        env.start()
+        self.addCleanup(env.stop)
+        self.addCleanup(shutil.rmtree, lock_dir, True)
 
     def _teardown(self):
         constants.TOPICS_ROOT = self._orig_root
@@ -669,6 +678,26 @@ class TestAcceptanceNativeFormats(_FixtureBase):
         entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
         self.assertIn("KBMethodsArpes", citations.other_cited_keys(body, entries), "但它在 A4 口径下算被引用")
 
+    def test_scheme_with_numbered_step_headings_counts_as_steps(self):
+        """「## 一、S1 …」这种带中文序号的步骤标题也算步骤节（2026-11-28：首版 Floquet 方案五步齐全，
+        因标题带序号被判 0 步，白做了一次 7 分钟的方案重研；同一正则还把它误判成迁移稿）。"""
+        tid = self._package()
+        tdir = self._tdir(tid)
+        p = tdir / "03_scheme" / "scheme.md"
+        text = p.read_text(encoding="utf-8")
+        numbered = text
+        for i, (num, step) in enumerate(zip("一二三四五六七八九十", ["S1", "S2", "S3", "S4", "S5", "S6"])):
+            numbered = numbered.replace(f"## {step} ", f"## {num}、{step} ")
+        p.write_text(numbered, encoding="utf-8")
+        self.assertIn("## 一、S1 ", numbered)
+        self.assertIn("## 四、S4 ", numbered)
+        self.assertEqual(acceptance.step_heading_count(numbered), 4)
+        self.assertFalse(deep_research._scheme_is_migration_draft(tdir), "带序号的标题不是迁移稿")
+        assemble.assemble_report(tid)                       # 方法素材包在组装时挂载
+        a3 = acceptance.check_a3(tdir, None)
+        self.assertTrue(a3["passed"], a3)
+        self.assertEqual(a3["evidence"]["steps"], 4)
+
     def test_numeric_brackets_quoted_from_sources_do_not_block_a4(self):
         tid = self._package()
         tdir = self._tdir(tid)
@@ -1194,6 +1223,231 @@ class TestRepairBatchAndHeal(_FixtureBase):
         self.assertTrue(res["acted"], res)
         self.assertIn("自愈", (tdir / "topic-card.md").read_text(encoding="utf-8"))
         assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
+
+
+class TestOverviewEfficiency(_FixtureBase):
+    """总览的「近 7 天产出效率」：读计量账本的窗口内记录，统计新候选与首检即过。"""
+
+    def test_efficiency_reads_ledger_window_only(self):
+        import datetime as _dt
+        from topic_pipeline import overview
+        ledger = Path(self._tmp.name) / "step-usage-2026-11.jsonl"
+        now = _dt.datetime.now(_dt.timezone.utc)
+
+        def row(ts, kind, name, sec, ok=True):
+            return json.dumps({"ts": ts.strftime("%Y-%m-%dT%H:%M:%SZ"), "kind": kind, "name": name,
+                               "elapsed_s": sec, "success": ok})
+
+        ledger.write_text("\n".join([
+            row(now - _dt.timedelta(hours=1), "hermes_agent", "researcher", 600),
+            row(now - _dt.timedelta(hours=2), "hermes_agent", "analyst", 780),
+            row(now - _dt.timedelta(hours=3), "hermes_agent", "analyst", 60, ok=False),
+            row(now - _dt.timedelta(hours=4), "llm_router", "glm", 12),
+            row(now - _dt.timedelta(days=9), "hermes_agent", "writer", 9999),      # 窗口外
+            "not json",
+        ]) + "\n", encoding="utf-8")
+        eff = overview.efficiency(ledger_files=[ledger, Path("/nope/lc-missing.jsonl")])
+        self.assertEqual((eff["agent_calls"], eff["agent_fail"]), (3, 1))
+        self.assertAlmostEqual(eff["agent_minutes"], (600 + 780 + 60) / 60)
+        self.assertEqual(eff["steps"]["analyst"], {"n": 2, "min": 14.0, "fail": 1})
+        self.assertNotIn("writer", eff["steps"], "窗口外的不计")
+        self.assertEqual(eff["llm_calls"], 1)
+        self.assertAlmostEqual(eff["llm_minutes"], 0.2)
+
+    def test_render_reports_new_candidates_and_first_pass(self):
+        from topic_pipeline import overview
+        tid = self._register(title="本周新候选", problem="本周新候选：能否用太赫兹脉冲切换手性畴", slug="eff-new")["topic_id"]
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"source": "daily-discovery"})
+            tstate.save_state(d)
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        acceptance.check_topic(tid, count_failures=False)
+        # 问题发现的统计取自审计记录（collect 会读 _audit/discovery-<日期>.json），所以放一份真实的
+        import datetime as _dt
+        audit = self.root / "_audit"
+        audit.mkdir(parents=True, exist_ok=True)
+        (audit / f"discovery-{_dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%d')}.json").write_text(json.dumps({
+            "proposed": 4, "registered": [{"title": "a"}, {"title": "b"}, {"title": "c"}],
+            "rejected": [{"title": "x"}], "deferred": []}), encoding="utf-8")
+        fake = {"days": 7, "since": "2000-01-01T00:00:00Z", "steps": {"researcher": {"n": 3, "min": 30.0, "fail": 0}},
+                "agent_minutes": 30.0, "agent_fail": 0, "llm_calls": 4, "llm_minutes": 2.0, "new_candidates": 1}
+        with mock.patch.object(overview, "efficiency", return_value=dict(fake)):
+            text = overview.render(overview.collect())
+        self.assertIn("**新候选**注册 1 个 → 其中已达标 1 个（首检即过 1 个，自动修复后达标 0 个）", text)
+        self.assertIn("提议 4 个 → 注册 3 个（通过率 75%）", text)
+        self.assertIn("背景调研 3 次 30 分", text)
+        self.assertIn("直接 LLM 调用 4 次 2 分钟", text)
+        # 再登记两个仍在候选队列的新候选（只有状态记录、没有目录）→ 3 个新候选里 1 个达标，其余 2 个在途
+        with tstate.state_lock():
+            d = tstate.load_state()
+            for i in range(2):
+                tstate.upsert_topic(d, f"general-queued-{i}-20261128",
+                                    {"title": f"排队候选 {i}", "stage": "questions", "source": "daily-discovery",
+                                     "problem": f"排队候选 {i}：能否用飞秒脉冲探测莫尔超晶格的能带重构", "related": []})
+            tstate.save_state(d)
+        with mock.patch.object(overview, "efficiency", return_value=dict(fake)):
+            text2 = overview.render(overview.collect())
+        self.assertIn("**新候选**注册 3 个 → 其中已达标 1 个", text2)
+        self.assertIn("其余 2 个在队列 / 深研中 / 不达标", text2)
+
+
+BIB_REF = """@article{Good2026,
+  title = {Room-temperature non-volatile optical manipulation of polar order in a charge density wave},
+  author = {Liu, Q.},
+  year = {2026},
+  eprint = {2310.10293},
+  journal = {Nature Communications},
+  source = {knowledge/wiki/papers/x.md}
+}
+@article{WrongId2018,
+  title = {Attosecond time-resolved photoelectron holography},
+  author = {Porat, G.},
+  year = {2018},
+  eprint = {1808.04690},
+  source = {检索池}
+}
+@article{Paraphrased2015,
+  title = {Attosecond photoemission from surfaces},
+  author = {Locher, R.},
+  year = {2015},
+  doi = {10.1364/optica.2.000405},
+  source = {检索池}
+}
+@misc{NoIdentifier,
+  title = {Some note without any identifier},
+  year = {2024},
+  source = {检索池}
+}
+"""
+
+
+class TestRefcheck(_FixtureBase):
+    """参考文献核实：标识符是否存在、标题是否对得上；只写报告与缓存，不改 bib；不打网络。"""
+
+    @staticmethod
+    def _fetchers():
+        calls = []
+
+        def fa(ax):
+            calls.append(("arxiv", ax))
+            return {"2310.10293": ("ok", "Room-temperature non-volatile optical manipulation of polar order in a charge density wave"),
+                    "1808.04690": ("ok", "Algorithms and image formation in orbital tomography")}.get(ax, ("not_found", ""))
+
+        def fc(doi):
+            calls.append(("doi", doi))
+            return ("ok", "Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry")
+
+        return fa, fc, calls
+
+    def test_statuses_report_cache_and_pacing(self):
+        from topic_pipeline import refcheck
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        (tdir / "04_references" / "references.bib").write_text(BIB_REF, encoding="utf-8")
+        bib_before = BIB_REF
+        fa, fc, calls = self._fetchers()
+        sleeps = []
+        cache = Path(self._tmp.name) / "refcheck-cache.json"
+        res = refcheck.check_topic(tid, cache_file=cache, fetchers=(fa, fc), sleep=sleeps.append)
+        self.assertTrue(res["success"], res)
+        report = json.loads((tdir / refcheck.REPORT_REL).read_text(encoding="utf-8"))
+        st = {r["key"]: r["status"] for r in report["entries"]}
+        self.assertEqual(st, {"Good2026": refcheck.ST_OK, "WrongId2018": refcheck.ST_MISMATCH,
+                              "Paraphrased2015": refcheck.ST_MISMATCH, "NoIdentifier": refcheck.ST_NO_ID})
+        self.assertEqual([m["key"] for m in res["mismatches"]], ["WrongId2018", "Paraphrased2015"])
+        self.assertIn("Algorithms and image formation", res["mismatches"][0]["official_title"])
+        self.assertEqual(res["queried"], 3)
+        self.assertEqual(sleeps, [refcheck.QUERY_INTERVAL_S] * 2, "相邻两次查询之间等待")
+        self.assertEqual((tdir / "04_references" / "references.bib").read_text(encoding="utf-8"), bib_before, "只查不改")
+        line = refcheck.summary_line(res["summary"])
+        self.assertIn("一致 1/3", line)
+        self.assertIn("不一致 2", line)
+        fa2, fc2, calls2 = self._fetchers()
+        res2 = refcheck.check_topic(tid, cache_file=cache, fetchers=(fa2, fc2), sleep=sleeps.append)
+        self.assertEqual((res2["queried"], calls2), (0, []), "第二次全部命中缓存")
+        self.assertEqual(res2["summary"][refcheck.ST_MISMATCH], 2)
+
+    def test_dry_run_writes_nothing_budget_and_lookup_failures(self):
+        from topic_pipeline import refcheck
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        (tdir / "04_references" / "references.bib").write_text(BIB_REF, encoding="utf-8")
+        fa, fc, _ = self._fetchers()
+        cache = Path(self._tmp.name) / "dry.json"
+        res = refcheck.check_topic(tid, dry_run=True, cache_file=cache, fetchers=(fa, fc), sleep=lambda s: None)
+        self.assertEqual(res["summary"][refcheck.ST_OK], 1)
+        self.assertFalse(cache.exists(), "dry-run 不写缓存")
+        self.assertFalse((tdir / refcheck.REPORT_REL).exists(), "dry-run 不写报告")
+
+        fa, fc, calls = self._fetchers()
+        res0 = refcheck.check_topic(tid, cache_file=Path(self._tmp.name) / "b.json", budget_s=0,
+                                    fetchers=(fa, fc), sleep=lambda s: None)
+        self.assertEqual((res0["queried"], calls), (0, []), "到时间预算即停，不发请求")
+        self.assertEqual(res0["summary"][refcheck.ST_SKIPPED], 3)
+
+        res3 = refcheck.check_topic(tid, cache_file=Path(self._tmp.name) / "c.json",
+                                    fetchers=(lambda ax: ("not_found", ""), lambda doi: ("error", "")), sleep=lambda s: None)
+        s = res3["summary"]
+        self.assertEqual((s[refcheck.ST_NOT_FOUND], s[refcheck.ST_ERROR]), (2, 1))
+        self.assertIn("查无 2", refcheck.summary_line(s))
+        self.assertIn("部分未核实", refcheck.summary_line(s))
+
+    def test_cli_refcheck_single_all_and_overview_column(self):
+        """达标的包：文献库与报告一致（保留被引用的两个键，并带上标识符），再加一条错引用。"""
+        import contextlib
+        import io
+        from topic_pipeline import cli, overview, refcheck
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references" / "references.bib").write_text(
+            "@article{refA2026,\n  title = {Demo A}, year = {2026}, eprint = {2310.10293},\n  source = {knowledge/wiki/papers/x.md}\n}\n"
+            "@article{refB2026,\n  title = {Demo B}, year = {2026}, doi = {10.1364/optica.2.000405},\n  source = {raw/papers/demo-b.md}\n}\n"
+            "@article{WrongId2018,\n  title = {Attosecond time-resolved photoelectron holography}, year = {2018}, eprint = {1808.04690},\n  source = {检索池}\n}\n",
+            encoding="utf-8")
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "换文献库后仍然达标")
+        fa = lambda ax: ("ok", {"2310.10293": "Demo A"}.get(ax, "Algorithms and image formation in orbital tomography"))   # noqa: E731
+        fc = lambda doi: ("ok", "Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry")   # noqa: E731
+        patches = (mock.patch.object(refcheck, "fetch_arxiv_title", fa), mock.patch.object(refcheck, "fetch_crossref_title", fc),
+                   mock.patch.object(refcheck.time, "sleep", lambda s: None),
+                   mock.patch.object(refcheck, "cache_path", return_value=Path(self._tmp.name) / "cache.json"))
+        buf = io.StringIO()
+        with patches[0], patches[1], patches[2], patches[3], contextlib.redirect_stdout(buf):
+            rc = cli.main(["--refcheck", tid, "--dry-run"])
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertIn("文献核实：一致 1/3", buf.getvalue())
+        self.assertIn("不一致 2", buf.getvalue())
+        self.assertIn("WrongId2018", buf.getvalue(), "不一致的条目要列出来")
+        self.assertFalse((tdir / refcheck.REPORT_REL).exists())
+        buf = io.StringIO()
+        with patches[0], patches[1], patches[2], patches[3], contextlib.redirect_stdout(buf):
+            rc = cli.main(["--refcheck", "all"])
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertTrue((tdir / refcheck.REPORT_REL).exists(), "all 覆盖全部已产出的启动包")
+        text = overview.render(overview.collect())
+        self.assertIn("一致 1/3（不一致 2）", text, "总览的达标表带文献核实")
+
+    def test_daily_and_repair_verify_references_after_pass(self):
+        """每日流程在验收全过后顺带核实文献；夹具文献库没有标识符，所以不打网络也能跑完。"""
+        from topic_pipeline import refcheck
+        tid = self._register()["topic_id"]
+        calls = []
+        no_net = (mock.patch.object(refcheck, "fetch_arxiv_title", lambda ax: calls.append(ax) or ("ok", "x")),
+                  mock.patch.object(refcheck, "fetch_crossref_title", lambda doi: calls.append(doi) or ("ok", "x")),
+                  mock.patch.object(refcheck, "cache_path", return_value=Path(self._tmp.name) / "cache.json"))
+        with no_net[0], no_net[1], no_net[2]:
+            out = daily.run_daily(runner=self._mock_runner(tid))
+        self.assertEqual(calls, [], "夹具文献库无标识符：不发请求")
+        self.assertTrue(out["results"][0]["check"]["passed"], out)
+        self.assertTrue((Path(tstate.topic_dir(tid)) / refcheck.REPORT_REL).exists(), "验收全过后顺带核实文献")
+        # 达标后手动复检不受影响
         self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
 
 

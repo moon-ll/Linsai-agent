@@ -107,6 +107,10 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
             asm = assemble.assemble_report(tid, dry_run=dry_run)
             chk = acceptance.check_topic(tid, dry_run=dry_run)
         verdict = (chk or {}).get("verdict", {}) if isinstance(chk, dict) else {}
+        if verdict.get("passed") and not dry_run:
+            # v8.0.171：达标的包顺带核实参考文献（arXiv / Crossref，零 LLM，只查不改；失败不影响主流程）
+            from . import refcheck
+            refcheck.run_after_pass(tid)
         results.append({"topic_id": tid, "title": item["title"],
                         "deep_dive": {k: v for k, v in dive.items() if k != "steps_run"},
                         "assemble": {k: v for k, v in asm.items() if k != "report"},

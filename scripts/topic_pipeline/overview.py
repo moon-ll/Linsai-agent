@@ -16,15 +16,78 @@ research_topics/_audit/启动包总览.md。刷新时机：每日深研 worker �
 """
 from __future__ import annotations
 
+import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from common import load_json, now_utc
 
-from . import acceptance, constants as _C, daily, deep_research, snapshot, state
+from . import acceptance, constants as _C, daily, deep_research, refcheck, snapshot, state
 
 OVERVIEW_NAME = "启动包总览.md"
+
+#: 「近 N 天产出效率」的统计窗口（天）
+EFFICIENCY_DAYS = 7
+#: 深研 / 修复各步骤对应的 hermes profile（计量账本里的 name）
+_PROFILE_LABEL = {"researcher": "背景调研", "analyst": "问题定位", "writer": "方案分解"}
+
+
+def _ledger_files() -> List[Path]:
+    """计量账本的月分片（当月与上月）：近 7 天的记录可能跨月。"""
+    try:
+        import step_usage
+        usage = Path(step_usage.USAGE_DIR)
+        prefix = step_usage.SHARD_PREFIX
+    except Exception:  # noqa: BLE001
+        return []
+    now = datetime.now(timezone.utc)
+    months = [now.strftime("%Y-%m"), (now - timedelta(days=31)).strftime("%Y-%m")]
+    return [usage / f"{prefix}{m}.jsonl" for m in months]
+
+
+def efficiency(days: int = EFFICIENCY_DAYS, ledger_files: Optional[List[Path]] = None) -> Dict[str, Any]:
+    """近 N 天的产出与开销（零 LLM；读计量账本 step-usage-*.jsonl 与课题状态）。
+
+    用户裁决 2026-11-28「持续产出优化」：要持续优化，先得有连续的度量。
+    """
+    now = datetime.now(timezone.utc)
+    since = (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out: Dict[str, Any] = {"days": days, "since": since, "steps": {}, "agent_minutes": 0.0,
+                           "agent_calls": 0, "agent_fail": 0, "llm_minutes": 0.0, "llm_calls": 0}
+    for f in (ledger_files if ledger_files is not None else _ledger_files()):
+        if not f or not f.exists():
+            continue
+        try:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(r, dict) or str(r.get("ts") or "") < since:
+                continue
+            try:
+                minutes = float(r.get("elapsed_s") or 0) / 60
+            except (TypeError, ValueError):
+                minutes = 0.0
+            if r.get("kind") == "hermes_agent":
+                st = out["steps"].setdefault(str(r.get("name") or "?"), {"n": 0, "min": 0.0, "fail": 0})
+                st["n"] += 1
+                st["min"] += minutes
+                if r.get("success") is False:
+                    st["fail"] += 1
+                    out["agent_fail"] += 1
+                out["agent_minutes"] += minutes
+                out["agent_calls"] += 1
+            else:
+                out["llm_minutes"] += minutes
+                out["llm_calls"] += 1
+    return out
+
 
 #: 各判据不过时「缺什么」的短话（按证据取最贴切的一条）
 #: 各判据对应的「做达标需要什么」（耗时为 2026-11-27 真实运行实测的量级）
@@ -121,6 +184,22 @@ def _latest_discovery() -> Dict[str, Any]:
     return load_json(files[-1], default={}) or {}
 
 
+def _discovery_totals(since_day: str) -> Dict[str, int]:
+    """近 N 天问题发现的累计：提议 / 注册 / 拒收 / 顺延（读每日审计记录）。"""
+    tot = {"proposed": 0, "registered": 0, "rejected": 0, "deferred": 0, "days": 0}
+    for p in sorted(_audit_dir().glob("discovery-????-??-??.json")):
+        if p.name[len("discovery-"):-len(".json")] < since_day:
+            continue
+        d = load_json(p, default={}) or {}
+        if not isinstance(d, dict):
+            continue
+        tot["days"] += 1
+        tot["proposed"] += int(d.get("proposed") or 0)
+        for k in ("registered", "rejected", "deferred"):
+            tot[k] += len(d.get(k) or [])
+    return tot
+
+
 def collect() -> Dict[str, Any]:
     """汇总当前所有启动包与在途候选（零 LLM，只读）。"""
     data = state.load_state()
@@ -150,17 +229,29 @@ def collect() -> Dict[str, Any]:
                 chars = 0
         ready.append({
             "topic_id": tid, "title": rec.get("title") or tid, "stage": rec.get("stage"),
-            "source": rec.get("source") or "", "needs_human": bool(rec.get("needs_human")),
+            "source": rec.get("source") or "", "created_at": str(rec.get("created_at") or ""),
+            "repaired": (tdir / "_attempts").is_dir(),
+            "needs_human": bool(rec.get("needs_human")),
             "passed": bool(v.get("passed")) and not v.get("dir_issues"),
             "failed": failed, "problem": _problem_line(tdir, rec), "papers": papers, "chars": chars,
             "related": rec.get("related") or [],
             # 方案是 v8 原生稿，还是从 v7 项目书映射来的迁移稿（多方向并列，未必对准新问题定位）
             "scheme_native": not deep_research._scheme_is_migration_draft(tdir),
+            # 参考文献核实（v8.0.171，--refcheck / 达标后自动）：一致 / 不一致 / 未核实
+            "refcheck": refcheck.summary_line(refcheck.read_report(tdir).get("summary") or {}),
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
     disc = _latest_discovery()
     cfg = daily._config()
+    eff = efficiency()
+    # 近 N 天的新候选（问题发现注册的）与问题发现的提议 / 注册 / 顺延
+    eff["new_candidates"] = sum(
+        1 for rec in (data.get("topics") or {}).values()
+        if isinstance(rec, dict) and rec.get("source") == "daily-discovery"
+        and str(rec.get("created_at") or "") >= eff["since"])
+    eff["discovery"] = _discovery_totals(eff["since"][:10])
     return {
+        "eff": eff,
         "generated_at": now_utc(),
         "ready": ready,
         "questions": [{"topic_id": t, "title": (state.get_topic(data, t) or {}).get("title") or t}
@@ -197,13 +288,13 @@ def render(d: Dict[str, Any]) -> str:
         "",
     ]
     if ok:
-        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 报告 |",
-                 "|---|------|-----------|---------:|---------:|------|------|"]
+        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 报告 |",
+                 "|---|------|-----------|---------:|---------:|------|------|------|"]
         for i, r in enumerate(ok, 1):
             rel = f"research_topics/{r['stage']}/{r['topic_id']}/topic-report.md"
             scheme = "v8 原生" if r["scheme_native"] else "v7 迁移稿"
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {_cell(r['problem'], 110)} | "
-                         f"{r['papers']} | {r['chars']} | {scheme} | [报告]({rel}) |")
+                         f"{r['papers']} | {r['chars']} | {scheme} | {r['refcheck'] or '未核实'} | [报告]({rel}) |")
     else:
         lines.append("（暂无）")
     lines += ["", "## 二、已产出、不达标", ""]
@@ -233,7 +324,43 @@ def render(d: Dict[str, Any]) -> str:
               f"- 深研：工作日每天 {cfg['daily_quota']} 个（`daily_quota`）；单包约 30 分钟模型时间"
               "（背景调研约 10 + 问题定位约 11 + 方案分解约 8；2026-11-27 生产实测）",
               f"- 验收不过时自动修复：{'开' if cfg['auto_repair'] else '关'}（`auto_repair_enabled`）",
-              "", "---", "",
+              "", "## 五、近 7 天产出效率", ""]
+    eff = d.get("eff") or {}
+    if eff:
+        since = eff.get("since", "")
+        new_ok = [r for r in ready if r["passed"] and r.get("source") == "daily-discovery" and r.get("created_at", "") >= since]
+        first_pass = [r for r in new_ok if not r.get("repaired")]
+        repaired_all = [r for r in ready if r["passed"] and r.get("repaired")]
+        new_total = int(eff.get("new_candidates", 0) or 0)
+        lines.append(f"- **新候选**注册 {new_total} 个 → 其中已达标 {len(new_ok)} 个"
+                     f"（首检即过 {len(first_pass)} 个，自动修复后达标 {len(new_ok) - len(first_pass)} 个），"
+                     f"其余 {max(0, new_total - len(new_ok))} 个在队列 / 深研中 / 不达标")
+        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后六项全过的全部启动包）")
+        disc = eff.get("discovery") or {}
+        proposed = int(disc.get("proposed", 0) or 0)
+        registered = int(disc.get("registered", 0) or 0)
+        if disc.get("days"):
+            rate = f"{round(100 * registered / proposed)}%" if proposed else "—"
+            lines.append(f"- **问题发现**运行 {disc['days']} 天：提议 {proposed} 个 → 注册 {registered} 个（通过率 {rate}），"
+                         f"拒收 {disc.get('rejected', 0)} 个，顺延 {disc.get('deferred', 0)} 个")
+        steps = eff.get("steps") or {}
+        parts = []
+        for key, label in _PROFILE_LABEL.items():
+            st = steps.get(key)
+            if st and st["n"]:
+                parts.append(f"{label} {st['n']} 次 {st['min']:.0f} 分")
+        other = [(k, v) for k, v in steps.items() if k not in _PROFILE_LABEL and v["n"]]
+        fail = int(eff.get("agent_fail", 0) or 0)
+        detail = ""
+        if parts:
+            n_other = sum(v["n"] for _, v in other)
+            min_other = sum(v["min"] for _, v in other)
+            detail = f"（{' ｜ '.join(parts)}" + (f"；其他 {n_other} 次 {min_other:.0f} 分" if other else "") + "）"
+        lines.append(f"- **模型时间**：深研与修复 {eff.get('agent_minutes', 0):.0f} 分钟{detail}，"
+                     f"失败 {fail} 次；文献链等直接 LLM 调用 {eff.get('llm_calls', 0)} 次 {eff.get('llm_minutes', 0):.0f} 分钟")
+        lines += ["", "口径：模型时间取自计量账本 `memory/usage/step-usage-*.jsonl`（agent 耗时，不含其内部 token 用量）；"
+                      "新候选按注册时间计，首检即过 = 课题目录下没有 `_attempts/`。"]
+    lines += ["", "---", "",
               "由 `python3 scripts/topic_pipeline.py --overview` 生成（零 LLM）；每日深研、问题发现、`--repair` 之后自动刷新。"]
     return "\n".join(lines) + "\n"
 

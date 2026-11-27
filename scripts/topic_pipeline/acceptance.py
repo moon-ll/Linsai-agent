@@ -259,6 +259,17 @@ def check_a2(tdir: Path, topic_id: str, rec: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+#: 方案步骤节的标题（v8.0.171）：`## S1 …` / `## 一、S1 …` / `### S2：…`——S 号之前允许中文序号前缀。
+#: 此前只认「标题以 S 加数字开头」：2026-11-28 首版 Floquet 方案写的是「## 一、S1 基准层…」（五步齐全、
+#: 每步含判据），被判 0 步，白做了一次 7 分钟的方案重研。deep_research._scheme_is_migration_draft 同用此式。
+STEP_HEAD_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*)?S\d+", re.M)
+
+
+def step_heading_count(text: str) -> int:
+    """方案里步骤节（S1..Sn）的个数。"""
+    return len(STEP_HEAD_RE.findall(text or ""))
+
+
 def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
     """A3 方案分解明确：scheme.md ≥3 步骤节 + 每步判据 + 首月路线 + 方法素材包。
 
@@ -272,10 +283,9 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
     has_first_month = False
     if exists:
         text = scheme.read_text(encoding="utf-8")
-        step_heads = re.findall(r"^#{1,3}\s*S\d+", text, re.M)
-        steps = len(step_heads)
+        steps = step_heading_count(text)
         has_first_month = bool(re.search(r"首月路线", text))
-        blocks = re.split(r"^#{1,3}\s*S\d+.*$", text, flags=re.M)[1:]
+        blocks = re.split(STEP_HEAD_RE.pattern + r".*$", text, flags=re.M)[1:]
         all_have_criteria = bool(blocks) and all("判据" in b for b in blocks)
     pack = (tdir / "03_scheme" / "kb-methods-pack.md").exists()
     report_has_first_month = report_text is None or "首月路线" in (report_text or "")

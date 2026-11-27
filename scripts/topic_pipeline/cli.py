@@ -10,6 +10,7 @@
     python3 scripts/topic_pipeline.py --check-all                 # 全量自检（人工复检，不计补齐次数）
     python3 scripts/topic_pipeline.py --repair <topic_id> [--dry-run]  # 把不达标的启动包修达标（人工触发）
     python3 scripts/topic_pipeline.py --overview [--dry-run]     # 启动包总览：达标 / 不达标 / 在途
+    python3 scripts/topic_pipeline.py --refcheck <topic_id>|all   # 参考文献核实（只查不改）
     python3 scripts/topic_pipeline.py --discover [--dry-run]     # 每日问题发现（cron 入口）
     python3 scripts/topic_pipeline.py --relate [all|<topic_id>]  # 课题间关联
     python3 scripts/topic_pipeline.py --activate <topic_id>       # 人工启动（ready→active）
@@ -103,6 +104,9 @@ def _repair_one(tid: str, dry_run: bool) -> int:
     assemble.assemble_report(tid)
     chk = acceptance.check_topic(tid, count_failures=False)
     v = chk["verdict"]
+    if v["passed"]:
+        from . import refcheck
+        refcheck.run_after_pass(tid)            # 顺带核实文献（失败不影响修复结果）
     print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'六项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
           f"（耗时 {round(time.time() - t0)} 秒）")
     for r in v["results"]:
@@ -115,6 +119,37 @@ def _repair_one(tid: str, dry_run: bool) -> int:
     elif sc.get("error"):
         print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
     return 0 if v["passed"] else 1
+
+
+def _refcheck(ids: List[str], dry_run: bool) -> int:
+    """核实启动包的参考文献（只查不改）：标识符是否存在、标题是否对得上。"""
+    from . import overview, refcheck, snapshot
+    rc = 0
+    for tid in ids:
+        res = refcheck.check_topic(tid, dry_run=dry_run)
+        if not res.get("success"):
+            print("✗", res.get("error"))
+            rc = 1
+            continue
+        s = res["summary"]
+        bits = []
+        for key, label in ((refcheck.ST_MISMATCH, "不一致"), (refcheck.ST_NOT_FOUND, "查无此号"),
+                           (refcheck.ST_ERROR, "查询失败"), (refcheck.ST_SKIPPED, "未核实"), (refcheck.ST_NO_ID, "无标识符")):
+            if s.get(key):
+                bits.append(f"{label} {s[key]}")
+        print(f"{'○ (预览)' if dry_run else '✓'} {tid} 文献核实：一致 {s.get(refcheck.ST_OK, 0)}/{res['total']}"
+              + (" ｜ " + "、".join(bits) if bits else "") + f"（本次查询 {res['queried']} 次）")
+        for m in res["mismatches"]:
+            print(f"    ✗ {m['key']}: 库内标题「{m['title'][:60]}」 ≠ 官方「{m['official_title'][:60]}」（{m['id']}）")
+    if not dry_run and ids:
+        sc = snapshot.commit_topics(ids, "topics: 参考文献核实报告",
+                                    extra_paths=[p for p in (overview.refresh_path(),) if p])
+        if sc.get("commit"):
+            print(f"  ✓ 已提交 {sc['commit']}")
+        elif sc.get("error"):
+            print(f"  ✗ 未提交（报告已写入）: {sc['error']}")
+            rc = 1
+    return rc
 
 
 def _repair_batch(dry_run: bool) -> int:
@@ -167,6 +202,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="每日问题发现：从近两周新文献里找出未覆盖方向并注册候选（LLM 单遍；--dry-run 只看不注册）")
     ap.add_argument("--relate", nargs="?", const="all", default="", metavar="TOPIC_ID",
                     help="刷新课题间关联并更新报告（缺省 all=全库；--dry-run 只看结果）")
+    ap.add_argument("--refcheck", default="", metavar="TOPIC_ID|all",
+                    help="参考文献核实：arXiv / Crossref 查标识符与标题是否对得上（零 LLM，只查不改；all=全部已产出的启动包）")
     ap.add_argument("--overview", action="store_true",
                     help="刷新启动包总览（research_topics/_audit/启动包总览.md，零 LLM；--dry-run 只打印）")
     ap.add_argument("--repair", default="", metavar="TOPIC_ID|all",
@@ -221,6 +258,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  ✗ 生产数据未提交（深研产出不受影响，须人工补提交）: {sc['error']}")
             return 1
         return 0
+
+    # ------------------------------------------------ 参考文献核实
+    if args.refcheck:
+        ids = [args.refcheck] if args.refcheck != "all" else sorted(
+            state.list_by_stage(state.load_state(), "ready") + state.list_by_stage(state.load_state(), "active"))
+        return _refcheck(ids, args.dry_run)
 
     # ------------------------------------------------ 启动包总览
     if args.overview:

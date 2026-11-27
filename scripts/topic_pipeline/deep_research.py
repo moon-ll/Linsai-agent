@@ -311,8 +311,8 @@ def _scheme_is_migration_draft(tdir: Path) -> bool:
     head = text[:600]
     if "迁移稿" in head or "待深研改写" in head:
         return True
-    import re as _re
-    return not _re.findall(r"^#{1,3}\s*S\d+", text, _re.M)
+    from .acceptance import step_heading_count
+    return step_heading_count(text) == 0
 
 
 def _read_state_rec(topic_id: str) -> Dict[str, Any]:
