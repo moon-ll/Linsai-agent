@@ -815,6 +815,262 @@ class TestHandoff(TopicPipelineBase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
+class TestDiscovery(TopicPipelineBase):
+    """v8.0.166 每日问题发现（语义发现）：LLM 只提议，零 LLM 硬规则把关后才注册。
+
+    动机：字面聚类发现端已失效（新文献与已有簇最高相似度 0.04–0.10 < 判定线 0.15，
+    孤儿池 572 篇里 519 篇互不相似）→ 候选恒为 0。本类用 mock LLM 验证注册与把关。
+    """
+
+    NOW = datetime(2026, 11, 27, 1, 5, tzinfo=timezone.utc)
+
+    def _papers(self):
+        """近两周窗口的文献：3 篇在范式内、1 篇离题、1 篇在窗口外。"""
+        inp = Path(self._tmp.name) / "memory" / "weekend-input"
+        inp.mkdir(parents=True, exist_ok=True)
+
+        def on(i):
+            return {"source_id": f"paper:on{i}", "keywords": ["HHG", "moire"],
+                    "title": f"Solid-state high harmonic generation in a moire superlattice driven by strong fields {i}",
+                    "core": f"Paper {i} reports attosecond dynamics of high harmonic generation in moire superlattices.",
+                    "summary": "Attosecond strong-field dynamics of high harmonic generation.",
+                    "path": f"knowledge/raw/papers/on{i}.md"}
+        off = [{"source_id": f"paper:off{i}", "title": f"Implied volatility surface calibration model {i}",
+                "core": "Option pricing with deep learning.", "keywords": []} for i in range(3)]
+        (inp / "summaries-2026-11-26-r1.json").write_text(
+            json.dumps({"summaries": [on(1), on(2)] + off}), encoding="utf-8")
+        (inp / "summaries-2026-11-20.json").write_text(json.dumps({"summaries": [on(3)]}), encoding="utf-8")
+        (inp / "summaries-2026-10-01.json").write_text(
+            json.dumps({"summaries": [dict(on(9))]}), encoding="utf-8")
+        return inp
+
+    def _cand(self, **over):
+        c = {"title": "莫尔超晶格中强场高次谐波的阿秒动力学",
+             "question": "莫尔超晶格能否用高次谐波读出强场下的阿秒动力学？",
+             "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "none",
+             "difference": "现有课题都没有涉及莫尔超晶格中的强场阿秒动力学读出，本候选聚焦这一空白。",
+             "rationale": "三篇文献各自给出了莫尔超晶格中高次谐波的阿秒动力学证据，但都未做统一的读出方案。",
+             "keywords": ["moire", "attosecond", "hhg"]}
+        c.update(over)
+        return c
+
+    @staticmethod
+    def _runner(seen, out):
+        def runner(system, user, timeout=240):
+            seen.append((system, user, timeout))
+            return out() if callable(out) else out
+        return runner
+
+    def test_window_selection_and_dedup(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        got = discovery.window_summaries(self.NOW, input_dir=inp)
+        self.assertEqual([s["source_id"] for s in got],
+                         ["paper:off0", "paper:off1", "paper:off2", "paper:on1", "paper:on2", "paper:on3"],
+                         "只取近 14 天；窗口外的 10-01 文件不进")
+
+    def test_valid_candidate_is_registered_with_evidence_on_card(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        existing = self._register(title="既有交变磁体谐波课题甲", problem="交变磁体高次谐波能否探测反铁磁序", slug="existing-alt")["topic_id"]
+        seen = []
+        res = discovery.run(runner=self._runner(seen, {"candidates": [self._cand(closest_topic_id=existing)]}),
+                            now=self.NOW, input_dir=inp)
+        self.assertTrue(res["success"], res)
+        self.assertEqual(len(res["registered"]), 1, res)
+        self.assertEqual(res["rejected"], [])
+        tid = res["registered"][0]["topic_id"]
+        rec = tstate.load_state()["topics"][tid]
+        self.assertEqual((rec["stage"], rec["source"]), ("questions", "daily-discovery"))
+        self.assertEqual(rec["related"], [existing], "最接近的课题记入 related，供问题定位步做新颖性对照")
+        card = (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8")
+        for needle in ("paper:on1", "knowledge/raw/papers/on1.md", "与最接近课题的差异", "聚焦这一空白", "提出理由"):
+            self.assertIn(needle, card)
+        system, user, _ = seen[0]
+        self.assertIn("宁缺毋滥", system)
+        self.assertIn("paper:on1", user, "清单须带 source_id")
+        self.assertIn("既有交变磁体谐波课题甲", user, "现有课题清单须进提示词（防同题）")
+        audit = json.loads((self.root / "_audit" / "discovery-2026-11-27.json").read_text(encoding="utf-8"))
+        self.assertEqual(audit["registered"][0]["topic_id"], tid)
+        self.assertEqual(res["quota_left"], 2)
+
+    def test_hard_rules_reject_bad_candidates(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        bad = [
+            self._cand(question="莫尔超晶格强场高次谐波研究的综述"),                 # 非问句
+            self._cand(evidence=["paper:on1", "paper:on2"]),                      # 不足 3 篇
+            self._cand(evidence=["paper:on1", "paper:on2", "paper:ghost"]),       # 清单外文献
+            self._cand(evidence=["paper:off0", "paper:off1", "paper:off2"]),    # 离题（3 篇不同文献）
+            self._cand(closest_topic_id="general-nope-20260101"),                 # 课题 id 不存在
+            self._cand(difference="无"),                                         # 未写差异
+            "not-a-dict",
+        ]
+        res = discovery.run(runner=self._runner([], {"candidates": bad + [self._cand()]}),
+                            now=self.NOW, input_dir=inp)
+        self.assertEqual(len(res["registered"]), 1, "只有合格候选被注册")
+        self.assertEqual(len(res["rejected"]), len(bad))
+        reasons = " | ".join(r["reason"] for r in res["rejected"])
+        for needle in ("可判定的问句", "篇 <", "清单外", "课题组范式", "不存在", "实质差异", "不是对象"):
+            self.assertIn(needle, reasons)
+        self.assertEqual(res["proposed"], len(bad) + 1)
+
+    def test_quota_and_switch_skip_without_calling_llm(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        with tstate.state_lock():
+            d = tstate.load_state()
+            for i in range(3):
+                tstate.upsert_topic(d, f"general-used-{i}-20261123",
+                                   {"title": f"本周已用 {i}", "stage": "questions", "source": "daily-discovery",
+                                    "created_at": "2026-11-23T00:00:00Z", "related": []})
+            tstate.upsert_topic(d, "general-lastweek-20261101",
+                               {"title": "上周的不占配额", "stage": "questions", "source": "daily-discovery",
+                                "created_at": "2026-11-01T00:00:00Z", "related": []})
+            tstate.save_state(d)
+        seen = []
+        res = discovery.run(runner=self._runner(seen, {"candidates": [self._cand()]}), now=self.NOW, input_dir=inp)
+        self.assertEqual(res.get("skipped"), "本周新候选配额已用尽")
+        self.assertEqual(seen, [], "配额用尽不得调用 LLM")
+        with mock.patch.object(daily, "_config", return_value={"discovery_enabled": False}):
+            res2 = discovery.run(runner=self._runner(seen, {"candidates": [self._cand()]}), now=self.NOW, input_dir=inp)
+        self.assertTrue(res2["skipped"].startswith("discovery_enabled=false"))
+        self.assertEqual(seen, [])
+
+    def test_dry_run_and_llm_failure_register_nothing(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        res = discovery.run(dry_run=True, runner=self._runner([], {"candidates": [self._cand()]}),
+                            now=self.NOW, input_dir=inp)
+        self.assertEqual([r.get("dry_run") for r in res["registered"]], [True])
+        failed = discovery.run(runner=lambda s, u, timeout=240: None, now=self.NOW, input_dir=inp)
+        self.assertFalse(failed["success"])
+        self.assertIn("不可解析", failed["error"])
+        self.assertFalse((self.root / "_audit" / "discovery-2026-11-27.json").exists(), "未注册成功不落审计")
+        self.assertNotIn("daily-discovery", {r.get("source") for r in tstate.load_state()["topics"].values()})
+
+    def test_no_candidates_is_a_normal_outcome(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        res = discovery.run(runner=self._runner([], {"candidates": []}), now=self.NOW, input_dir=inp)
+        self.assertTrue(res["success"])
+        self.assertEqual((res["proposed"], res["registered"], res["rejected"]), (0, [], []))
+
+    def test_paradigm_rule_allows_mixed_evidence(self):
+        """范式口径（2026-11-27 真实试跑后放宽）：命中范式的支撑文献 ≥2 篇且过半即可——
+        允许带入静态物性 / 理论背景文献；但文献基础大半不在本领域的不收。"""
+        from topic_pipeline import discovery
+        inp = self._papers()
+        mix = [
+            self._cand(evidence=["paper:on1", "paper:on2", "paper:off0", "paper:off1"],
+                       title="混合证据之超快写入与对称性理论", question="圆偏振泵浦能否超快选择性地写入手性畴？",
+                       keywords=["ultrafast", "chirality", "writing"]),                       # 2/4 过半 → 通过
+            self._cand(evidence=["paper:on1", "paper:off0", "paper:off1", "paper:off2"],
+                       title="混合证据之仅一篇超快", question="静态手性畴能否仅凭圆偏振光场实现选择性操控？",
+                       keywords=["chiral", "domain", "light"]),                              # 1/4 → 拒收
+            self._cand(evidence=["paper:on1", "paper:on2", "paper:off0", "paper:off1", "paper:off2"],
+                       title="混合证据之二比三", question="层状晶体中的隐藏态能否被光写入？",
+                       keywords=["hidden", "state", "stacking"]),                            # 2/5 不过半 → 拒收
+            self._cand(evidence=["paper:on1", "paper:on2", "paper:on3", "paper:off0", "paper:off1", "paper:off2"],
+                       title="混合证据之三比三", question="强场驱动下二维材料的载流子能否被阿秒计时？",
+                       keywords=["carrier", "timing", "attosecond"]),                        # 3/6 → 通过
+        ]
+        res = discovery.run(runner=self._runner([], {"candidates": mix}), now=self.NOW, input_dir=inp)
+        self.assertEqual([r["title"] for r in res["registered"]],
+                         ["混合证据之超快写入与对称性理论", "混合证据之三比三"], res)
+        self.assertEqual([r["reason"] for r in res["rejected"]],
+                         ["支撑文献仅 1/4 篇命中课题组范式（须 ≥2 篇且过半）",
+                          "支撑文献仅 2/5 篇命中课题组范式（须 ≥2 篇且过半）"], res["rejected"])
+
+    def test_rule_rejected_candidates_feed_back_into_prompt(self):
+        """被硬规则拒收的候选记入审计，之后 14 天内回流进提示词（防模型天天原样重提）。"""
+        from datetime import timedelta
+        from topic_pipeline import discovery
+        inp = self._papers()
+        bad = self._cand(title="被拒的综述式候选", question="莫尔超晶格强场高次谐波研究的综述")
+        first = discovery.run(runner=self._runner([], {"candidates": [bad]}), now=self.NOW, input_dir=inp)
+        self.assertEqual(first["registered"], [])
+        self.assertIn("discovery-2026-11-27.json", [p.name for p in (self.root / "_audit").glob("discovery-*.json")],
+                      "即使零注册也要落审计——拒收记录是回流的来源")
+
+        seen = []
+        discovery.run(runner=self._runner(seen, {"candidates": []}), now=self.NOW + timedelta(days=1), input_dir=inp)
+        system, user, _ = seen[0]
+        self.assertIn("不要原样重提", system)
+        self.assertIn("此前未通过硬规则的候选", user)
+        self.assertIn("被拒的综述式候选", user)
+        self.assertIn("可判定的问句", user, "回流须带拒收原因，模型才知道改什么")
+        self.assertIn("一次最多提 5 个", system)
+
+        # 窗口外的旧审计不回流
+        old = self.root / "_audit" / "discovery-2026-10-01.json"
+        old.write_text(json.dumps({"rejected": [{"title": "十天半月之前的旧候选", "reason": "x"}]},
+                                  ensure_ascii=False), encoding="utf-8")
+        titles = [r["title"] for r in discovery.rule_rejected(self.NOW)]
+        self.assertEqual(titles, ["被拒的综述式候选"])
+
+    def test_candidates_beyond_quota_are_deferred_not_dropped(self):
+        """配额满了之后仍合格的候选记为「顺延」并进审计，不静默丢弃。"""
+        from topic_pipeline import discovery
+        inp = self._papers()
+        with tstate.state_lock():
+            d = tstate.load_state()
+            for i in range(2):
+                tstate.upsert_topic(d, f"general-used-{i}-20261123",
+                                    {"title": f"本周已用 {i}", "stage": "questions", "source": "daily-discovery",
+                                     "created_at": "2026-11-23T00:00:00Z", "related": []})
+            tstate.save_state(d)
+        cands = [
+            self._cand(title="转角双层体系中谐波偏振的拓扑读出",
+                       question="转角双层体系的谐波偏振能否读出能带拓扑不变量？",
+                       keywords=["twisted", "harmonic", "polarization"]),
+            self._cand(title="椭圆偏振强场下二维材料的阿秒电离计时",
+                       question="椭圆偏振强场下二维材料的阿秒电离时刻能否被量化？",
+                       keywords=["elliptical", "ionization", "timing"]),
+            self._cand(title="莫尔超晶格中强场高次谐波的阿秒动力学",
+                       question="莫尔超晶格能否用高次谐波读出强场下的阿秒动力学？",
+                       keywords=["moire", "attosecond", "hhg"]),
+        ]
+        res = discovery.run(runner=self._runner([], {"candidates": cands}), now=self.NOW, input_dir=inp)
+        self.assertEqual(len(res["registered"]), 1, res)
+        self.assertEqual(res["quota_left"], 0)
+        self.assertEqual([r["title"] for r in res["deferred"]], [c["title"] for c in cands[1:]], res)
+        audit = json.loads((self.root / "_audit" / "discovery-2026-11-27.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(audit["deferred"]), 2)
+        self.assertEqual(sum(1 for r in tstate.load_state()["topics"].values()
+                             if r.get("source") == "daily-discovery"), 3, "顺延的不注册")
+
+    def test_cli_dispatch_discover_and_check_all(self):
+        """CLI 分发：--discover 的输出带问句；--check-all 必须可达。
+
+        回归（v8.0.166 开发中引入）：插入 --discover 分支时吃掉了 `if args.check_all:`
+        这一行，全量自检的函数体变成不可达代码，而当时没有任何用例覆盖它。
+        """
+        from topic_pipeline import cli, discovery
+        inp = self._papers()
+        real_run = discovery.run
+
+        def fixed_run(dry_run=False, runner=None):
+            return real_run(dry_run=dry_run, runner=runner, now=self.NOW, input_dir=inp)
+
+        buf = io.StringIO()
+        with mock.patch.object(discovery, "run", fixed_run), \
+                mock.patch.object(discovery, "_llm_json", return_value={"candidates": [self._cand()]}), \
+                contextlib.redirect_stdout(buf):
+            rc = cli.main(["--discover", "--dry-run"])
+        out = buf.getvalue()
+        self.assertEqual(rc, 0, out)
+        for needle in ("每日问题发现：近 6 篇新文献", "通过 1 个", "(预览，未注册)", "问句: 莫尔超晶格能否"):
+            self.assertIn(needle, out)
+        self.assertEqual(tstate.load_state()["topics"], {}, "dry-run 不注册")
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["--check-all"])
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertIn("无 kickoff/ready 课题", buf.getvalue())
+
+
 class _GitRepoTopicBase(TopicPipelineBase):
     """临时数据域同构为生产布局的 git 仓库（<tmp>/research_topics/），供快照提交集成测试使用。"""
 

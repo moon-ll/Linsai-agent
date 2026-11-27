@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """课题启动包管线（v8）——cron 安装（hermes gateway no-agent 脚本 job）。
 
-v8 深研链三个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
+v8 深研链四个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
     lc-topic-input        50 8 * * *     每日输入链（发现端：文献消化→聚类→课题匹配→注册候选）
-    lc-topic-daily        30 9 * * 1-5   每日深研 worker（09:30 消费 08:50 注册的候选）
+    lc-topic-discover     5 9 * * *      每日问题发现（v8.0.166：LLM 从近两周新文献里找未覆盖方向并注册候选）
+    lc-topic-daily        30 9 * * 1-5   每日深研 worker（09:30 消费 08:50/09:05 注册的候选）
     lc-workbench-monitor  0 */6 * * *    工作台轻量健康检查
 
 幂等：同名 job 先删后建（与 lifecycle/framework 的 _cron_create_idempotent 语义一致）。
@@ -36,6 +37,8 @@ LEGACY_CRON_AUDIT_PATH = PROJECT_ROOT / "memory" / "v8-input-daily-cron-migratio
 V8_CRON_JOBS = [
     ("lc-topic-input", "50 8 * * *", "lc_topic_input.sh",
      "每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选（发现端）"),
+    ("lc-topic-discover", "5 9 * * *", "lc_topic_discover.sh",
+     "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额 3）"),
     ("lc-topic-daily", "30 9 * * 1-5", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
     ("lc-workbench-monitor", "0 */6 * * *", "lc_workbench_monitor.sh",
@@ -71,6 +74,7 @@ def setup_cron() -> Dict[str, Any]:
     for name, schedule, wrapper, comment in V8_CRON_JOBS:
         command = {
             "lc-topic-input": "python3 scripts/weekend_orchestrator.py --input",
+            "lc-topic-discover": "python3 scripts/topic_pipeline.py --discover",
             "lc-topic-daily": "python3 scripts/topic_pipeline.py --daily",
         }.get(name, "python3 scripts/workbench_monitor.py")
         _write_wrapper(wrapper, command, comment)

@@ -1,0 +1,444 @@
+# -*- coding: utf-8 -*-
+"""课题启动包管线（v8）——每日问题发现（v8.0.166，LLM 单遍）。
+
+为什么需要这一步：发现端原先只靠「文献之间的字面相似度」工作——新文献与已有簇够像
+就并入，孤儿之间够像就聚成新簇，新簇再由课题匹配判 new。2026-11-26 实测这套机制
+已经认不出新文献：
+  · 当天深读的 7 篇在题新文献，与 119 个已有簇的最高相似度只有 0.04–0.10（判定线
+    0.15，模型仲裁区间 0.12 起步）——系统其实找对了最接近的方向（「AI 辅助拓扑高次
+    谐波」→「固态高次谐波探测拓扑物态」），只是分数够不着线；
+  · 孤儿池 572 篇里 519 篇与池内任何一篇都不相似，新簇恒为 0。
+于是候选恒为 0，每日深研 worker 一直「队列为空」。再等多少天都一样。
+
+本模块改用语义发现：每天输入链跑完后，把近 WINDOW_DAYS 天新消化的文献连同**现有
+课题清单**交给 LLM，请它找出尚未被现有课题覆盖的方向、提出候选问题。这正是 v8 里
+唯一成功产出过课题的路径——ati-holography 与 solid-nsdr 都是「读新文献 → 提出一个
+聚焦的问题 → 注册」，只是当时由人工会话完成。
+
+LLM 只负责提议；落盘前经零 LLM 硬规则把关（_validate）：
+  ① 问题须是单一、可判定的问句；② ≥ MIN_EVIDENCE 篇支撑文献，且逐字取自本次清单
+  （不许凭记忆编造）；③ 支撑文献里命中课题组范式（强场驱动 / 超快测量 / 高次谐波）的
+  须 ≥ MIN_ON_TOPIC 篇**且过半**——文献基础得在本领域，但允许带入静态物性 / 理论背景
+  文献（2026-11-27 首次真实试跑：按「几乎全部命中」把关会误杀「超快写入 + 对称性
+  理论」这类混合证据的合格方向）；④ 须写明与最接近课题的实质差异（深研的问题定位步
+  以此为种子）；⑤ 注册时再过 A2 新颖性硬门。周配额 DEFAULT_WEEKLY_QUOTA（每个候选都会
+  触发一次整轮深研）。
+
+  被硬规则拒收的候选记入审计文件，并在之后 FEEDBACK_DAYS 天内回流进提示词——否则模型
+  每天都会原样重提同一批被拒候选，白耗提议名额。配额满了之后的合格候选记为「顺延」
+  （不落盘，下周由模型从同一窗口重新提出）。
+
+注册进 questions/ 后由每日深研 worker（09:30）消费。开关与配额在
+memory/config/workbench.json：{"discovery_enabled": true, "discovery_weekly_quota": 3}。
+
+用法示例：
+    python3 scripts/topic_pipeline.py --discover            # 每日运行（cron lc-topic-discover）
+    python3 scripts/topic_pipeline.py --discover --dry-run  # 只看不注册
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from common import load_json, now_utc, save_json
+
+from . import constants as _C, daily, registration, snapshot, state
+from .constants import PROJECT_ROOT
+
+SOURCE = "daily-discovery"
+WINDOW_DAYS = 14                 # 回看窗口：新方向通常在数天到两周内积累出 2–3 篇文献
+MIN_EVIDENCE = 3                 # 候选须由 ≥3 篇新文献支撑（与「成新簇至少 3 篇」同口径）
+DEFAULT_WEEKLY_QUOTA = 3         # 每周新候选上限（沿用发现端原周配额）
+MAX_PAPERS = 220                 # 送入 LLM 的文献条数上限（按新到旧截断，防上下文失控）
+MAX_PROPOSE = 5                  # 一次最多提几个候选（多于配额，给硬规则拒收留余量）
+MIN_ON_TOPIC = 2                 # 命中课题组范式的支撑文献下限（另须过半）
+FEEDBACK_DAYS = 14               # 被硬规则拒收的候选回流进提示词的天数
+MIN_DIFFERENCE_CHARS = 30        # 「与最接近课题的差异」最少字数
+_CORE_EXCERPT = 200              # 每篇送入 LLM 的核心结论截断长度
+
+WEEKEND_INPUT_DIR = PROJECT_ROOT / "memory" / "weekend-input"
+
+
+def _audit_dir() -> Path:
+    """审计输出目录：跟随当前数据域（测试的临时数据域不得写进生产 _audit）。"""
+    return Path(_C.TOPICS_ROOT) / "_audit"
+
+_QUESTION_RE = re.compile(r"[？?]|能否|能不能|可否|是否|有无|如何|怎样|为何|为什么|何以|什么|哪些|哪种|多大|多长|多少")
+_NONE_IDS = ("", "none", "null", "无", "none.", "n/a")
+
+
+# ---------------------------------------------------------------------------
+# 取数
+# ---------------------------------------------------------------------------
+
+def window_summaries(now: Optional[datetime] = None, input_dir: Optional[Path] = None,
+                     window_days: int = WINDOW_DAYS) -> List[Dict[str, Any]]:
+    """近 window_days 天深读产物的去重汇总（同一 source_id 取最新一轮；按 source_id 排序）。
+
+    读的是输入链每轮落盘的 summaries-<日期>[-rN].json；日期取文件名里的日期
+    （一轮一份，不依赖文件 mtime）。
+    """
+    now = now or datetime.now(timezone.utc)
+    floor = (now - timedelta(days=window_days)).strftime("%Y-%m-%d")
+    root = Path(input_dir) if input_dir is not None else WEEKEND_INPUT_DIR
+    out: Dict[str, Dict[str, Any]] = {}
+    for p in sorted(root.glob("summaries-*.json")):
+        day = p.name[len("summaries-"):-len(".json")].split("-r")[0]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or day < floor:
+            continue
+        data = load_json(p, default={}) or {}
+        for s in (data.get("summaries") or []) if isinstance(data, dict) else []:
+            if isinstance(s, dict) and s.get("source_id"):
+                out[str(s["source_id"])] = s
+    return [out[k] for k in sorted(out)]
+
+
+def _existing_context(data: Dict[str, Any]) -> Tuple[List[Dict[str, str]], List[str]]:
+    """现有课题（全阶段）与否决台账标题——候选不得与之同题。"""
+    topics = [{"id": tid, "stage": rec.get("stage", ""), "title": rec.get("title", ""),
+               "problem": (rec.get("problem") or "")[:160]}
+              for tid, rec in sorted((data.get("topics") or {}).items()) if isinstance(rec, dict)]
+    rejected = [str(r.get("title") or "") for r in (data.get("rejected") or {}).values()
+                if isinstance(r, dict) and r.get("title")]
+    return topics, rejected
+
+
+def rule_rejected(now: Optional[datetime] = None, audit_dir: Optional[Path] = None,
+                 days: int = FEEDBACK_DAYS) -> List[Dict[str, str]]:
+    """近 days 天被硬规则拒收的候选（按标题去重，取最近一次原因）——回流进提示词。"""
+    now = now or datetime.now(timezone.utc)
+    floor = (now - timedelta(days=days)).strftime("%Y-%m-%d")
+    root = Path(audit_dir) if audit_dir is not None else _audit_dir()
+    out: Dict[str, Dict[str, str]] = {}
+    for p in sorted(root.glob("discovery-*.json")):
+        day = p.name[len("discovery-"):-len(".json")]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or day < floor:
+            continue
+        data = load_json(p, default={}) or {}
+        for r in (data.get("rejected") or []) if isinstance(data, dict) else []:
+            if isinstance(r, dict) and r.get("title"):
+                out[str(r["title"])] = {"title": str(r["title"]), "reason": str(r.get("reason") or "")}
+    return list(out.values())
+
+
+def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
+               weekly_quota: Optional[int] = None) -> int:
+    """本周新候选配额余量（按自然周持久计数，口径同发现端原周配额）。"""
+    now = now or datetime.now(timezone.utc)
+    cfg = daily._config()
+    quota = int(weekly_quota if weekly_quota is not None
+                 else cfg.get("discovery_weekly_quota", DEFAULT_WEEKLY_QUOTA))
+    week = now.isocalendar()[:2]
+    used = 0
+    for rec in (data.get("topics") or {}).values():
+        if not isinstance(rec, dict) or rec.get("source") != SOURCE:
+            continue
+        try:
+            created = datetime.fromisoformat(str(rec.get("created_at", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if created.isocalendar()[:2] == week:
+            used += 1
+    return max(0, quota - used)
+
+
+# ---------------------------------------------------------------------------
+# 提示词
+# ---------------------------------------------------------------------------
+
+def _clean(text: Any) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def build_prompt(summaries: List[Dict[str, Any]], topics: List[Dict[str, str]],
+                 rejected: List[str], rule_rejected: Optional[List[Dict[str, str]]] = None,
+                 max_propose: int = MAX_PROPOSE) -> Tuple[str, str]:
+    """构造 (system, user) 两段式提示词。
+
+    Args:
+        rule_rejected: 此前被硬规则拒收的候选 [{title, reason}]（回流，防原样重提）
+    """
+    system = (
+        "你是强场超快光学课题组的科研秘书。任务：从「近两周新消化的文献」里发现**尚未被现有课题"
+        "覆盖**的研究方向，并提出可以立项的候选问题。\n"
+        "原则——宁缺毋滥：没有合格候选就输出空列表 {\"candidates\": []}，不要为了交差硬凑。\n"
+        "硬性要求：\n"
+        "1. 候选问题必须是单一、具体、可判定的问句（含「能否 / 是否 / 如何 / 有无」或问号），"
+        "不要写成领域综述或并列多个问题。\n"
+        "2. 每个候选至少由 3 篇清单里的文献支撑；evidence 填它们的 source_id，必须逐字抄自清单，"
+        "不得凭记忆补清单外的文献。\n"
+        "3. 必须落在课题组范式内：强场驱动（光场作为超快旋钮）、超快（阿秒/飞秒）测量或调控、"
+        "固体与二维材料的高次谐波与强场光谱，以及它们与拓扑、磁性、莫尔/二维材料的交叉。"
+        "纯材料物性、纯器件工程、准静态第一性原理计算、机器学习方法学本身不算。\n"
+        "4. 不得与「现有课题」或「已否决课题」中的任何一个同题。若与某个现有课题最接近，"
+        "必须在 difference 里具体写清：对方做了什么、本候选不同在哪。\n"
+        "5. 「此前未通过硬规则的候选」列出的方向不要原样重提；确要再提，须先解决所列问题"
+        "（通常是换成命中课题组范式的支撑文献，或把陈述改成单一问句）。\n"
+        "6. 一次最多提 %d 个候选，按把握从高到低排列（本周配额有限，最有把握的放最前）。\n"
+        "7. 只输出一个 JSON 对象，不要任何解释文字。" % max_propose
+    )
+    lines = ["【近两周新消化的文献】（共 %d 篇）" % len(summaries)]
+    for s in summaries:
+        kw = "、".join(str(k) for k in (s.get("keywords") or [])[:5])
+        lines.append("- [%s] %s ｜ %s%s" % (
+            s.get("source_id"), _clean(s.get("title")), _clean(s.get("core") or s.get("summary"))[:_CORE_EXCERPT],
+            (" ｜ 关键词: " + kw) if kw else ""))
+    lines.append("")
+    lines.append("【现有课题】（共 %d 个，候选不得与之同题）" % len(topics))
+    for t in topics:
+        lines.append("- %s ｜ %s ｜ %s" % (t["id"], _clean(t["title"]), _clean(t["problem"])[:120]))
+    if rejected:
+        lines.append("")
+        lines.append("【已否决课题】（不得重新提出）")
+        for title in rejected:
+            lines.append("- " + _clean(title))
+    if rule_rejected:
+        lines.append("")
+        lines.append("【此前未通过硬规则的候选】（近 %d 天；不要原样重提）" % FEEDBACK_DAYS)
+        for r in rule_rejected:
+            lines.append("- %s ｜ 原因: %s" % (_clean(r.get("title"))[:80], _clean(r.get("reason"))[:120]))
+    lines.append("")
+    lines.append(
+        "输出格式（严格 JSON）：\n"
+        "{\"candidates\": [{"
+        "\"title\": \"不超过 30 字的中文标题\", "
+        "\"question\": \"一句话问句\", "
+        "\"evidence\": [\"source_id\", \"source_id\", \"source_id\"], "
+        "\"closest_topic_id\": \"最接近的现有课题 id；确无接近者填 none\", "
+        "\"difference\": \"与最接近课题的实质差异（不少于 50 字；closest 为 none 时写与整批课题的关系）\", "
+        "\"rationale\": \"为什么现在值得立项（不超过 120 字，引用 evidence 中的具体结果）\", "
+        "\"keywords\": [\"3-6 个英文关键词\"]}]}"
+    )
+    return system, "\n".join(lines)
+
+
+def _llm_json(system: str, user: str, timeout: int = 240) -> Any:
+    """调 LLM 并容错解析 JSON（经 llm_gateway；不可用/解析失败返回 None，由调用方如实报告）。"""
+    from llm_gateway import is_llm_available, llm_complete
+    from llm_json_lib import extract_json
+    if not is_llm_available():
+        return None
+    ok, text, meta = llm_complete(system, user, timeout=timeout, prefer="weekend_input")
+    if not ok:
+        return None
+    value, _reason = extract_json(text)
+    return value
+
+
+# ---------------------------------------------------------------------------
+# 把关（零 LLM）
+# ---------------------------------------------------------------------------
+
+def _in_paradigm(s: Dict[str, Any], scope_terms: List[str]) -> bool:
+    """支撑文献是否命中课题组范式（与发现端新课题门槛同口径：方向词表 + 核心范式词）。"""
+    from weekend_pipeline.sources import core_theme_hit, scope_hit
+    text = " ".join([str(s.get("title") or ""),
+                     str(s.get("summary") or s.get("core") or "")[:1200],
+                     " ".join(str(k) for k in (s.get("keywords") or []))])
+    return scope_hit(text, scope_terms) is not None and core_theme_hit(text) is not None
+
+
+def _closest(c: Dict[str, Any]) -> str:
+    """最接近的现有课题 id（none / 无 / 空 统一为空串）。"""
+    value = _clean(c.get("closest_topic_id"))
+    return "" if value.lower() in _NONE_IDS else value
+
+
+def _validate(c: Any, index: Dict[str, Dict[str, Any]], topic_ids: set,
+              scope_terms: List[str]) -> Tuple[bool, str]:
+    """候选硬规则；返回 (是否通过, 不通过原因)。"""
+    if not isinstance(c, dict):
+        return False, "候选不是对象"
+    title = _clean(c.get("title"))
+    question = _clean(c.get("question"))
+    if not (4 <= len(title) <= 60):
+        return False, f"标题长度不合要求（{len(title)} 字）"
+    if not (15 <= len(question) <= 300) or not _QUESTION_RE.search(question):
+        return False, "问题不是可判定的问句"
+    raw = c.get("evidence")
+    if not isinstance(raw, list) or not raw:
+        return False, "缺支撑文献"
+    if any(str(e) not in index for e in raw):
+        return False, "evidence 含清单外的 source_id（不许凭记忆补文献）"
+    evidence = list(dict.fromkeys(str(e) for e in raw))
+    if len(evidence) < MIN_EVIDENCE:
+        return False, f"支撑文献 {len(evidence)} 篇 < {MIN_EVIDENCE}"
+    on_topic = sum(1 for e in evidence if _in_paradigm(index[e], scope_terms))
+    if on_topic < max(MIN_ON_TOPIC, (len(evidence) + 1) // 2):
+        return False, (f"支撑文献仅 {on_topic}/{len(evidence)} 篇命中课题组范式"
+                       f"（须 ≥{MIN_ON_TOPIC} 篇且过半）")
+    closest = _closest(c)
+    if closest and closest not in topic_ids:
+        return False, f"closest_topic_id 不存在: {closest[:60]}"
+    if len(_clean(c.get("difference"))) < MIN_DIFFERENCE_CHARS:
+        return False, "未写明与最接近课题的实质差异"
+    return True, ""
+
+
+# ---------------------------------------------------------------------------
+# 落地
+# ---------------------------------------------------------------------------
+
+def _slug(c: Dict[str, Any]) -> str:
+    """候选 id 的 slug：取英文关键词；没有再退回标题。"""
+    from .weekend_bridge import _slug_from_cluster
+    kw = [str(k) for k in (c.get("keywords") or []) if re.search(r"[A-Za-z]", str(k))]
+    return _slug_from_cluster({"title": _clean(c.get("title")), "keywords": kw})
+
+
+def _knowledge_card(c: Dict[str, Any], evidence: List[Dict[str, Any]],
+                    topics: Dict[str, Dict[str, str]]) -> str:
+    closest = _closest(c)
+    lines = [f"来源：每日问题发现（{now_utc()[:10]}）——由近 {WINDOW_DAYS} 天新消化文献中 {len(evidence)} 篇支撑。",
+             "", "## 提出理由", "", _clean(c.get("rationale")) or "（未给出）", "", "## 支撑文献（深研请先读原文）", ""]
+    for s in evidence:
+        path = s.get("path") or ""
+        lines.append(f"- [{s.get('source_id')}] {_clean(s.get('title'))}" + (f"  ／ 原文: {path}" if path else ""))
+    lines += ["", "## 与最接近课题的差异", ""]
+    if closest and closest in topics:
+        lines.append(f"- 最接近课题: {closest}（{topics[closest]['title']}）")
+    lines.append(f"- {_clean(c.get('difference'))}")
+    return "\n".join(lines) + "\n"
+
+
+def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
+        input_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """每日入口：取窗口文献 → LLM 提议 → 硬规则把关 → 注册问题候选 → 提交。
+
+    Args:
+        runner: 可注入的 LLM 调用函数 (system, user, timeout) -> Any（测试用 mock）
+    Returns:
+        {success, skipped?, window, quota_left, proposed, registered: [...], rejected: [...], deferred: [...]}
+    """
+    now = now or datetime.now(timezone.utc)
+    cfg = daily._config()
+    if not cfg.get("discovery_enabled", True):
+        return {"success": True, "skipped": "discovery_enabled=false（workbench.json）"}
+    data = state.load_state()
+    left = quota_left(data, now)
+    if left <= 0:
+        return {"success": True, "skipped": "本周新候选配额已用尽", "quota_left": 0}
+    summaries = window_summaries(now, input_dir=input_dir)[-MAX_PAPERS:]
+    if len(summaries) < MIN_EVIDENCE:
+        return {"success": True, "skipped": f"近 {WINDOW_DAYS} 天可用文献不足 {MIN_EVIDENCE} 篇",
+                "window": len(summaries), "quota_left": left}
+    topics, rejected_titles = _existing_context(data)
+    topic_ids = {t["id"] for t in topics}
+    index = {str(s["source_id"]): s for s in summaries}
+    system, user = build_prompt(summaries, topics, rejected_titles, rule_rejected=rule_rejected(now))
+
+    runner = runner or _llm_json
+    out = runner(system, user, timeout=240)
+    if not isinstance(out, dict) or not isinstance(out.get("candidates", []), list):
+        return {"success": False, "error": "LLM 输出不可解析或不合格式", "window": len(summaries),
+                "quota_left": left, "registered": [], "rejected": [], "deferred": []}
+    proposed = out.get("candidates") or []
+
+    from weekend_pipeline.sources import load_scope_terms
+    scope_terms = load_scope_terms(persist=False)
+    registered: List[Dict[str, Any]] = []
+    dropped: List[Dict[str, Any]] = []
+    deferred: List[Dict[str, Any]] = []
+    # 逐个审查全部提议，不先截断提议列表——排在前面的不合格候选会挤掉排在后面的
+    # 合格候选；配额满了之后仍合格的记为「顺延」（如实报告，不静默丢弃）
+    for c in proposed:
+        ok, reason = _validate(c, index, topic_ids, scope_terms)
+        if not ok:
+            dropped.append({"title": _clean(c.get("title") if isinstance(c, dict) else c)[:60], "reason": reason})
+            continue
+        evidence = [index[e] for e in dict.fromkeys(str(e) for e in c["evidence"])]
+        closest = _closest(c)
+        item = {"title": _clean(c["title"]), "question": _clean(c["question"]),
+                "evidence": [s["source_id"] for s in evidence], "closest_topic_id": closest}
+        if len(registered) >= left:
+            deferred.append(item)
+            continue
+        if dry_run:
+            item["dry_run"] = True
+            registered.append(item)
+            continue
+        res = registration.register_question(
+            title=item["title"], problem=item["question"], source=SOURCE, slug=_slug(c),
+            knowledge_card=_knowledge_card(c, evidence, {t["id"]: t for t in topics}),
+            related=[closest] if closest else [])
+        if not res.get("registered"):
+            dropped.append({"title": item["title"], "reason": f"注册未通过: {res.get('reason', '')[:120]}"})
+            continue
+        item["topic_id"] = res["topic_id"]
+        registered.append(item)
+
+    report = {
+        "success": True, "dry_run": dry_run, "window": len(summaries), "proposed": len(proposed),
+        "registered": registered, "rejected": dropped, "deferred": deferred,
+        "quota_left": left - len([r for r in registered if not r.get("dry_run")]),
+    }
+    if not dry_run:
+        audit_dir = _audit_dir()
+        audit_dir.mkdir(parents=True, exist_ok=True)
+        save_json(audit_dir / f"discovery-{now.strftime('%Y-%m-%d')}.json", {
+            "at": now_utc(), "window": len(summaries), "proposed": len(proposed),
+            "registered": registered, "rejected": dropped, "deferred": deferred,
+            "quota_left": report["quota_left"]})
+        ids = [r["topic_id"] for r in registered]
+        if ids:
+            snapshot.commit_topics(ids, f"topics: 每日问题发现注册候选 {','.join(ids)}")
+    return report
+
+
+def _self_check() -> None:
+    """自检：纯函数（窗口选取 / 硬规则把关），零 LLM、零生产写入。"""
+    import tempfile
+    s_on = {"source_id": "paper:a", "title": "Solid-state high harmonic generation in a Moire superlattice",
+            "summary": "Attosecond dynamics of high harmonic generation driven by a strong field.", "keywords": ["HHG"],
+            "path": "knowledge/raw/papers/a.md"}
+    s_off = {"source_id": "paper:b", "title": "Implied volatility surface calibration", "summary": "Option pricing.", "keywords": []}
+    idx = {s["source_id"]: s for s in (s_on, s_off)}
+    scope = load_scope_terms_for_check()
+    good = {"title": "莫尔超晶格中强场驱动高次谐波的阿秒动力学", "question": "莫尔超晶格能否用高次谐波读出强场下的阿秒动力学？",
+            "evidence": ["paper:a", "paper:a"], "closest_topic_id": "none",
+            "difference": "现有课题未涉及莫尔超晶格中的强场阿秒动力学与高次谐波读出，本候选聚焦该空白。"}
+    assert _validate(good, idx, {"general-x-20260101"}, scope)[0] is False, "2 篇不得通过"
+    idx["paper:c"] = dict(s_on, source_id="paper:c")
+    good["evidence"] = ["paper:a", "paper:c", "paper:b"]
+    assert _validate(good, idx, set(), scope)[1] == "", "3 篇（2 篇在范式内）应通过"
+    assert _validate(dict(good, question="莫尔超晶格的强场高次谐波研究综述"), idx, set(), scope)[0] is False, "非问句"
+    assert _validate(dict(good, evidence=["paper:a", "paper:c", "paper:zzz"]), idx, set(), scope)[0] is False, "清单外文献"
+    assert _validate(dict(good, closest_topic_id="general-nope-20260101"), idx, set(), scope)[0] is False, "课题 id 不存在"
+    # 范式口径：命中范式的 ≥2 篇且过半（允许带入静态物性 / 理论背景文献）
+    idx["paper:d"] = dict(s_off, source_id="paper:d")
+    idx["paper:e"] = dict(s_off, source_id="paper:e")
+    assert _validate(dict(good, evidence=["paper:a", "paper:c", "paper:b", "paper:d"]), idx, set(), scope)[0], "2/4 过半应通过"
+    assert _validate(dict(good, evidence=["paper:a", "paper:b", "paper:d", "paper:e"]), idx, set(), scope)[0] is False, "1/4 不得通过"
+    assert _validate(dict(good, evidence=["paper:a", "paper:c", "paper:b", "paper:d", "paper:e"]), idx, set(), scope)[0] is False, "2/5 不过半"
+    with tempfile.TemporaryDirectory() as tmp:
+        from common import save_json as _save
+        root = Path(tmp)
+        _save(root / "summaries-2026-11-20.json", {"summaries": [dict(s_on, title="old")]})
+        _save(root / "summaries-2026-11-26-r1.json", {"summaries": [s_on]})
+        _save(root / "summaries-2026-10-01.json", {"summaries": [s_off]})
+        now = datetime(2026, 11, 27, tzinfo=timezone.utc)
+        got = window_summaries(now=now, input_dir=root)
+        assert [s["source_id"] for s in got] == ["paper:a"] and got[0]["title"] != "old", "窗口选取与去重（取最新一轮）"
+        data = {"topics": {"t1": {"source": SOURCE, "created_at": "2026-11-23T00:00:00Z"},
+                           "t2": {"source": SOURCE, "created_at": "2026-11-01T00:00:00Z"}}}
+        assert quota_left(data, now, weekly_quota=3) == 2, "周配额只数本周"
+        _save(root / "discovery-2026-11-27.json", {"rejected": [{"title": "被拒候选甲", "reason": "非问句"}]})
+        _save(root / "discovery-2026-10-01.json", {"rejected": [{"title": "窗口外旧候选", "reason": "x"}]})
+        fed = rule_rejected(now, audit_dir=root)
+        assert [r["title"] for r in fed] == ["被拒候选甲"] and fed[0]["reason"] == "非问句", "拒收候选回流（窗口外不回流）"
+        system, user = build_prompt([s_on], [], [], rule_rejected=fed)
+        assert "被拒候选甲 ｜ 原因: 非问句" in user and "一次最多提 %d 个" % MAX_PROPOSE in system, "拒收回流与提议上限须进提示词"
+    print("✓ topic_pipeline.discovery 自检通过")
+
+
+def load_scope_terms_for_check() -> List[str]:
+    """自检用：加载方向词表（只读，不落盘）。"""
+    from weekend_pipeline.sources import load_scope_terms
+    return load_scope_terms(persist=False)
+
+
+if __name__ == "__main__":
+    _self_check()

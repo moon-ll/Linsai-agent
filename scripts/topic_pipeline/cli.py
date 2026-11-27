@@ -73,6 +73,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--assemble", default="", metavar="TOPIC_ID")
     ap.add_argument("--check", default="", metavar="TOPIC_ID")
     ap.add_argument("--check-all", action="store_true")
+    ap.add_argument("--discover", action="store_true",
+                    help="每日问题发现：从近两周新文献里找出未覆盖方向并注册候选（LLM 单遍；--dry-run 只看不注册）")
     ap.add_argument("--relate", nargs="?", const="all", default="", metavar="TOPIC_ID",
                     help="刷新课题间关联并更新报告（缺省 all=全库；--dry-run 只看结果）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
@@ -190,6 +192,29 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  ◐ {tid.replace('general-', '')[:30]}")
             for x in xs:
                 print(f"      - {titles.get(x['id'], x['id']).replace('general-', '')[:30]:32} 共享文献 {x['refs']} / 知识库页 {x['kb']}")
+        return 0
+    if args.discover:
+        # v8.0.166：每日问题发现（语义发现取代已失效的字面聚类）
+        from . import discovery
+        res = discovery.run(dry_run=args.dry_run)
+        if not res.get("success"):
+            print("✗", res.get("error"))
+            return 1
+        if res.get("skipped"):
+            print("○", res["skipped"])
+            return 0
+        print(("○ " if args.dry_run else "✓ ") + f"每日问题发现：近 {res['window']} 篇新文献 → 模型提议 {res['proposed']} 个，"
+              f"通过 {len(res['registered'])} 个，拒收 {len(res['rejected'])} 个"
+              + (f"，顺延 {len(res['deferred'])} 个" if res.get("deferred") else "")
+              + f"；本周新候选配额余 {res['quota_left']}")
+        for r in res["registered"]:
+            print(f"  {'○ (预览，未注册)' if r.get('dry_run') else '✓ ' + r.get('topic_id', '')}  {r['title']}")
+            print(f"      问句: {r['question']}")
+            print(f"      支撑: {len(r['evidence'])} 篇" + (f" ｜ 最接近课题: {r['closest_topic_id']}" if r.get("closest_topic_id") else ""))
+        for r in res.get("deferred") or []:
+            print(f"  ○ (本周配额已满，顺延)  {r['title']}  ← {len(r['evidence'])} 篇支撑")
+        for r in res["rejected"]:
+            print(f"  ✗ {r['title'] or '(无标题)'}: {r['reason']}")
         return 0
     if args.check_all:
         data = state.load_state()

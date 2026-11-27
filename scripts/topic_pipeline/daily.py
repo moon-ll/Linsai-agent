@@ -61,7 +61,7 @@ def run_daily(dry_run: bool = False, runner=None) -> Dict[str, Any]:
     quota = int(cfg.get("daily_quota") or DEFAULT_DAILY_QUOTA)
     batch = queue_head(quota)
     if not batch:
-        return {"success": True, "skipped": "问题队列为空（等待周末输入链发现）"}
+        return {"success": True, "skipped": "问题队列为空（等待每日问题发现注册候选）"}
 
     results: List[Dict[str, Any]] = []
     for item in batch:

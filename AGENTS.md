@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-11-26（v8.0.165 输入链改为每日运行；v8.0.164 验收门做实 + 课题间关联 + 启动衔接 + 归档回流）
+> 最后更新：2026-11-27（v8.0.166 每日问题发现上线——发现端改语义发现；v8.0.165 输入链改为每日运行；v8.0.164 验收门做实 + 课题间关联 + 启动衔接 + 归档回流）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -71,7 +71,9 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
 
 ```
 【A 文献链】（保留 v7 全部设施）简报 4次/天 → Gate 评分 → 深读 → 蒸馏 → 聚类
-  → topic_match → 每日输入链 compose（每天 08:50）→ questions/ 问题收件箱（A2 新颖性硬门）
+  → topic_match → 每日输入链 compose（每天 08:50）
+  → **每日问题发现（每天 09:05：LLM 提议 + 零 LLM 硬规则把关，候选的实际来源）**
+  → questions/ 问题收件箱（A2 新颖性硬门）
 
 【B 深研链】（v8 核心）每日对队首问题候选单遍深研（配额默认 1 课题/天）：
   B1 背景调研（researcher profile）→ 01_background/literature-map.md
@@ -167,6 +169,7 @@ R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给�
 
 ```bash
 python3 scripts/topic_pipeline.py --list                    # 课题看板
+python3 scripts/topic_pipeline.py --discover [--dry-run]   # 每日问题发现（cron 入口；--dry-run 只看不注册）
 python3 scripts/topic_pipeline.py --register --title "..." --problem "..." --slug "..."
 python3 scripts/topic_pipeline.py --daily                   # 每日深研 worker（cron 入口）
 python3 scripts/topic_pipeline.py --deep-dive <topic_id>    # 手动深研（可 --steps background,problem）
@@ -219,15 +222,13 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.100，2026-11-22）**：
-- `--module`：**3640/3640 全量通过**（v8.0.0 迁移后：339 个 v7 优化环断言随模块归档移出回归，
-  新增 test_topic_pipeline 24 + test_web_routes_topics 10 用例；周末链桥接、cron 幂等测试已适配 v8；
-  2026-11-20 整点轮新增 test_workbench_monitor 7 + test_learning_source_links 7 +
-  test_topic_cross_similarity 5 用例；48h 推进期新增 test_harness_metrics 15 +
-  test_snapshot_bridge 5 + test_provenance_audit 3 用例）。
+**当前基线（v8.0.166，2026-11-27）**：
+- `--module`：**3812/3812 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+  v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
+  v8.0.166 每日问题发现 `TestDiscovery` 10 例；逐版数字见 CHANGELOG 各条末尾）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
-  验收自检/迁移/周末桥接/每日调度，零 LLM 零 hermes）。
+  验收自检/迁移/周末桥接/每日调度/每日问题发现，零 hermes；LLM 一律 mock）。
 
 ---
 
@@ -304,13 +305,14 @@ LinSai-CoPilot/
 调用方式：`hermes --profile <p> -z <prompt>`（oneshot agent loop）；
 `topic_pipeline.hermes_runner.run_hermes` 统一封装（环境清洗 + API 错误特征检测 + 计量入账）。
 
-### v8 cron 清单（hermes gateway，共 13，全部 active）
+### v8 cron 清单（hermes gateway，共 14，全部 active）
 
 | 组 | job |
 |----|-----|
 | 文献发现（保留） | 林赛简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 经典文献 14:23 / 高分深读 16:23 / 健康检查 23:30 / 每日汇总 20:00） |
 | 知识库治理（保留） | lc-kb-sync、lc-kb-distill、lc-kb-distill-pm、lc-kb-distill-night(paused)、lc-kb-distill-sunday(paused) |
 | 每日输入链（v8.0.165） | **lc-topic-input**（每天 08:50：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册候选；取代原 lc-weekend-input×10——用户裁决 2026-11-26「输入端应该每天运行」） |
+| **每日问题发现（v8.0.166）** | **lc-topic-discover**（每天 09:05：LLM 读近两周新消化的文献 → 找出未被现有课题覆盖的方向 → 提候选问题；零 LLM 硬规则把关后注册；周配额 3） |
 | 系统（保留） | lc-daily-backup（13:00 全量 zip）；lc-zcode-worker **已于 2026-11-20 用户裁决暂停**（回补收官 3929/3929，恢复：`hermes --profile linsai cron resume lc-zcode-worker`，审计：`memory/self-optimize/automation-decommission-2026-11-20.json`） |
 | **v8 新增** | **lc-topic-daily**（工作日 09:30 深研 worker）、**lc-workbench-monitor**（6h 轻量监控） |
 
@@ -318,6 +320,19 @@ LinSai-CoPilot/
 （删掉或设 false 即回到周末模式，既有语义不变）。每日模式下：阶段按天重置，每天一轮；深读把**周配额 50 篇
 摊到每天 8 篇，周总量不变**（50 篇/周是 2026-11-15 的 token 治理裁决）；new 课题按自然周持久计数，上限 3
 （每个候选都会触发一次整轮深研）。一次 `weekend_orchestrator.py --input` 调用会顺序跑完整轮 7 步。
+
+**每日问题发现口径（v8.0.166，`topic_pipeline/discovery.py`）**：输入链的「聚类 → 成新簇 → 课题匹配 new」
+这条字面相似度路径**目前实际产出为 0**——2026-11-26 实测当天 7 篇在题新文献与 119 个已有簇的最高相似度
+只有 0.04–0.10（判定线 0.15，模型仲裁区间 0.12 起步），孤儿池 572 篇里 519 篇互不相似，新簇恒为 0。
+所以每天 09:05 由 LLM 做一遍**语义发现**：把近 14 天新消化的文献（上限 220 篇）连同现有课题清单、否决台账、
+此前被规则拒收的候选交给模型，请它找出未被覆盖的方向并提出候选问题（一次最多 5 个）。落盘前过零 LLM 硬规则：
+问句形式（15–300 字且为疑问句）；≥3 篇支撑文献且逐字取自清单（不许凭记忆补）；命中课题组范式的支撑文献
+≥2 篇且过半；写明与最接近课题的实质差异；注册时再过 A2 新颖性硬门。被拒候选记入
+`research_topics/_audit/discovery-<日期>.json` 并回流进之后 14 天的提示词；配额满了之后仍合格的记为「顺延」。
+每天 1 次 LLM 调用；每个注册的候选会触发一次整轮深研，所以周配额 3 不宜调高。
+开关与配额在 `memory/config/workbench.json`：`{"discovery_enabled": true, "discovery_weekly_quota": 3}`。
+**尚未做**：放宽「新文献并入已有课题」的仲裁区间（新文献现在既进不了已有簇、也成不了新簇，
+已有课题拿不到补充文献）。
 
 v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-teardown.json`）；
 安装入口统一为 `topic_pipeline.py --setup-cron`（幂等），不要再用 v7 的 `--setup-cron-v2`。

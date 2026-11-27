@@ -36,6 +36,7 @@ V8_CRON_EXPECTED = [
     "lc-workbench-monitor",
     "lc-kb-sync", "lc-kb-distill", "lc-kb-distill-pm",
     "lc-topic-input",   # v8.0.165：每日输入链（取代 lc-weekend-input×10）
+    "lc-topic-discover",  # v8.0.166：每日问题发现（语义发现）
     "lc-daily-backup", "lc-zcode-worker",
 ]
 KICKOFF_STALL_DAYS = 3

@@ -48,6 +48,7 @@
 【A 文献链】（保留 v7 全部设施，自动化优势所在）
   简报 4次/天 → Gate 评分 → 深读 → 蒸馏 → 聚类 → topic_match
       ↓ 每日输入链（compose new 动作，每天 08:50）
+      ↓ 每日问题发现（每天 09:05：LLM 语义发现 + 零 LLM 硬规则把关，v8.0.166）
       ↓
   questions/ 问题收件箱（课题候选：知识卡 + 来源簇 + 方向校准）
 
@@ -73,7 +74,7 @@
 
 | 阶段 | 目录 | 含义 | 进入方式 |
 |------|------|------|---------|
-| `questions` | `research_topics/questions/` | 问题候选，等待深研 | 每日输入链 new 动作 / 人工 `--register` |
+| `questions` | `research_topics/questions/` | 问题候选，等待深研 | 每日问题发现（lc-topic-discover，v8.0.166）/ 每日输入链 new 动作 / 人工 `--register` |
 | `kickoff` | `research_topics/kickoff/` | 深研进行中 | `--deep-dive`（B1→B4 顺序执行） |
 | `ready` | `research_topics/ready/` | 启动包完成，待人工启动 | 自检通过自动晋级 |
 | `active` | `research_topics/active/` | 人工已启动，正式研究中 | 用户一键启动 / `--activate` |
@@ -270,18 +271,45 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 | job | schedule | 入口 |
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
+| lc-topic-discover | 5 9 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 3，`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调） |
 | lc-topic-daily | 30 9 * * 1-5 | `topic_pipeline.py --daily`（取队首 question 深研→集成→自检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调） |
+| lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
 
 输入链节奏（v8.0.165，`weekend_pipeline/cadence.py`）：开关 `workbench.json` 的 `input_daily`（缺省 false = 周末模式，
 语义不变）。每日模式下阶段按天重置、每天一轮；深读把周配额 50 篇摊到每天 8 篇（周总量不变，2026-11-15 的 token
-治理裁决）；new 课题按自然周持久计数（上限 3/周）。08:50 早于 09:30 的每日 worker，当天注册的候选当天可被消费。
+治理裁决）；new 课题按自然周持久计数（上限 3/周）。08:50 / 09:05 早于 09:30 的每日 worker，当天注册的候选当天可被消费。
+
+**每日问题发现（v8.0.166，`topic_pipeline/discovery.py`）**：输入链里「新文献归簇 → 孤儿成新簇 → 课题匹配 new」
+这条字面相似度路径目前产出为 0。2026-11-26 实测：当天深读的 7 篇在题新文献与 119 个已有簇的最高相似度只有
+0.04–0.10（归簇判定线 0.15，模型仲裁区间 0.12 起步）——系统找对了最接近的方向，只是分数够不着线；孤儿池
+572 篇里 519 篇与池内任何一篇都不相似，新簇恒为 0。v8 上线以来自动注册的候选因此为 0，每日深研 worker
+一直「队列为空」；再等多少天都一样。所以加一步语义发现，每天 09:05：
+
+1. **取数**：近 14 天输入链落盘的深读产物（`memory/weekend-input/summaries-<日期>[-rN].json`，同一文献取最新一轮，
+   上限 220 篇）+ 现有课题清单（全阶段）+ 否决台账 + 此前 14 天被硬规则拒收的候选。
+2. **LLM 提议**（每天 1 次调用，`prefer="weekend_input"`）：找出尚未被现有课题覆盖的方向，提出候选问题
+   （一次最多 5 个，按把握排序）。模型只负责提议。
+3. **零 LLM 硬规则**（`_validate`）：① 问题须是单一、可判定的问句（15–300 字）；② ≥3 篇支撑文献，且 source_id
+   逐字取自本次清单（不许凭记忆补文献——首次真实试跑里 5 个提议有 2 个栽在这一条）；③ 命中课题组范式的支撑文献
+   ≥2 篇**且过半**（文献基础得在本领域，但允许带入静态物性 / 理论背景文献）；④ 须写明与最接近课题的实质差异
+   （≥30 字），`closest_topic_id` 须实存；⑤ 注册时再过 A2 新颖性硬门。
+4. **落地**：注册进 `questions/`（`source="daily-discovery"`，知识卡带提出理由、支撑文献原文路径、与最接近课题的
+  差异；最接近的课题记入 `related`），随后提交生产数据快照（§6.3 末段）。审计落
+   `research_topics/_audit/discovery-<日期>.json`（含被拒候选与原因、配额满后顺延的候选）。
+5. **回流**：被拒候选连同原因进入之后 14 天的提示词，避免模型每天原样重提同一批。
+
+周配额 3（按自然周持久计数，与输入链 new 课题配额同口径）——每个注册的候选都会触发一次整轮深研，不宜调高。
+2026-11-27 首次真实试跑（dry-run）：158 篇窗口文献 → 提议 5 个 → 通过 2 个。
+
+**尚未做**：新文献并入**已有课题**的仲裁区间。新文献现在既进不了已有簇、也成不了新簇，已有课题拿不到
+补充文献；语义发现只解决「提出新候选」，不解决「给旧课题补文献」。
 
 生产数据快照提交（v8.0.163，`topic_pipeline/snapshot.py`）：`research_topics/` 是运行中的生产数据，
 不能悬在未提交状态等人来提交（2026-11-23：worker 产出数小时未提交，被一次 git 回退吞掉状态记录）。
 每日 worker 跑完、输入链每个写入点之后，各提交一个只含 `_topics.json` 与相关课题目录的
 commit：路径限定（别的会话已暂存的内容不受影响）、只用 `git add` / `git commit`、不 push；
 数据域不在 git 工作区内时跳过；提交失败不影响产出，`--daily` 以非 0 退出。
-| lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
+每日问题发现注册候选之后同样提交一个快照 commit。
 
 ---
 
