@@ -223,9 +223,9 @@ python3 -m py_compile scripts/*.py
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
 **当前基线（v8.0.166，2026-11-27）**：
-- `--module`：**3812/3812 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+- `--module`：**3814/3814 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
   v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
-  v8.0.166 每日问题发现 `TestDiscovery` 10 例；逐版数字见 CHANGELOG 各条末尾）。
+  v8.0.166 每日问题发现 `TestDiscovery` 10 例 + cron wrapper 2 条断言；逐版数字见 CHANGELOG 各条末尾）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
 - v8 新管线测试：`scripts/tests/test_topic_pipeline.py`（注册/新颖性硬门/深研 mock/组装/
   验收自检/迁移/周末桥接/每日调度/每日问题发现，零 hermes；LLM 一律 mock）。
