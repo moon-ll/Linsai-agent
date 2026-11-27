@@ -56,6 +56,7 @@ ST_MISMATCH = "不一致"
 ST_NOT_FOUND = "查无此号"
 ST_ERROR = "查询失败"
 ST_NO_ID = "无标识符"
+ST_NO_TITLE = "缺标题"
 ST_SKIPPED = "未核实"
 
 Fetcher = Callable[[str], Tuple[str, str]]      # (status: ok/not_found/error, official_title)
@@ -70,6 +71,13 @@ def cache_path() -> Path:
 
 def norm_title(text: Any) -> str:
     return re.sub(r"[^\w一-鿿]+", "", str(text or "").lower())
+
+
+def clean_bib_title(text: Any) -> str:
+    """官方标题写进 bib 之前的清理：去掉 HTML / JATS 标签与花括号（会破坏 bib 字段），压平空白。"""
+    t = re.sub(r"<[^>]+>", "", str(text or ""))
+    t = t.replace("{", "").replace("}", "")
+    return " ".join(t.split())
 
 
 def titles_match(a: Any, b: Any) -> bool:
@@ -155,7 +163,10 @@ def _status_of(hit: Dict[str, Any], title: str) -> str:
         return ST_ERROR
     if st == "not_found":
         return ST_NOT_FOUND
-    return ST_OK if titles_match(title, hit.get("official_title")) else ST_MISMATCH
+    official = clean_bib_title(hit.get("official_title"))
+    if not norm_title(title):
+        return ST_NO_TITLE            # 有标识符、查得到，但条目没写标题（v7 批量回填的条目普遍如此）
+    return ST_OK if titles_match(title, official) else ST_MISMATCH
 
 
 def check_topic(topic_id: str, dry_run: bool = False, cache_file: Optional[Path] = None,
@@ -209,7 +220,7 @@ def check_topic(topic_id: str, dry_run: bool = False, cache_file: Optional[Path]
         rows.append({"key": key, "id": ident, "status": _status_of(hit, title),
                      "title": title, "official_title": hit.get("official_title", "")})
     summary = {s: sum(1 for r in rows if r["status"] == s)
-               for s in (ST_OK, ST_MISMATCH, ST_NOT_FOUND, ST_ERROR, ST_NO_ID, ST_SKIPPED)}
+               for s in (ST_OK, ST_MISMATCH, ST_NO_TITLE, ST_NOT_FOUND, ST_ERROR, ST_NO_ID, ST_SKIPPED)}
     out: Dict[str, Any] = {"success": True, "topic_id": topic_id, "total": len(entries), "summary": summary,
                            "mismatches": [r for r in rows if r["status"] == ST_MISMATCH],
                            "queried": queried}
@@ -235,6 +246,8 @@ def summary_line(summary: Dict[str, Any]) -> str:
     extra = []
     if summary.get(ST_MISMATCH):
         extra.append(f"不一致 {summary[ST_MISMATCH]}")
+    if summary.get(ST_NO_TITLE):
+        extra.append(f"缺标题 {summary[ST_NO_TITLE]}")
     if summary.get(ST_NOT_FOUND):
         extra.append(f"查无 {summary[ST_NOT_FOUND]}")
     if summary.get(ST_ERROR) or summary.get(ST_SKIPPED):
@@ -264,7 +277,7 @@ def run_after_pass(topic_id: str, budget_s: float = DAILY_TIME_BUDGET_S, fix: bo
         res = check_topic(topic_id, budget_s=budget_s)
         out["checked"] = bool(res.get("success"))
         out["mismatches"] = len(res.get("mismatches") or [])
-        if fix and res.get("mismatches"):
+        if fix and (res.get("mismatches") or (res.get("summary") or {}).get(ST_NO_TITLE)):
             fx = fix_topic(topic_id)
             out["changed"] = fx.get("changed") or []
     except Exception:  # noqa: BLE001
@@ -413,7 +426,7 @@ def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
     meta, hits = meta or {}, hits or {}
     plan: List[Dict[str, Any]] = []
     for row in rows:
-        if row.get("status") != ST_MISMATCH:
+        if row.get("status") not in (ST_MISMATCH, ST_NO_TITLE):
             continue
         key = str(row.get("key"))
         entry = by_key.get(key, "")
@@ -422,6 +435,18 @@ def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
         bib_title = citations._entry_field(entry, "title")
         bib_author = citations._entry_first_author(entry)
         bib_year = citations._entry_year(entry)
+        if row.get("status") == ST_NO_TITLE:
+            # 条目没写标题：按标识符取官方标题补上；条目 note 里若留着编号行原文，先交叉核对
+            official = clean_bib_title(row.get("official_title"))
+            note = citations._entry_field(entry, "note")
+            if official and (not norm_title(note) or norm_title(official)[:30] in norm_title(note)):
+                plan.append({"key": key, "kind": "add_title", "id": ident, "bib_title": "",
+                             "official_title": official,
+                             "note": "条目缺标题：按标识符补官方标题（与条目备注里的编号行原文吻合）"})
+            else:
+                plan.append({"key": key, "kind": "unresolved", "id": ident, "bib_title": "",
+                             "note": "条目缺标题，且官方标题对不上条目备注里的原文（或查不到）→ 须人工核对"})
+            continue
         exact = [c for c in hits.get(ident, [])
                  if c.get("id") and _base_id(c["id"]) != _base_id(val)
                  and norm_title(c.get("title")) == norm_title(bib_title)
@@ -434,7 +459,7 @@ def plan_fixes(rows: List[Dict[str, Any]], entries: List[Tuple[str, str]],
                          "note": "按标题检索到唯一同题文献（作者、年份吻合）→ 修正标识符"})
         elif m and bib_author and bib_author in (m.get("authors") or []) and _year_close(bib_year, m.get("year", "")):
             plan.append({"key": key, "kind": "title", "id": ident, "bib_title": bib_title,
-                         "official_title": m.get("title", ""),
+                         "official_title": clean_bib_title(m.get("title")),
                          "note": "标识符对应的作者与年份吻合、标题检索无同题文献：标识符正确，标题被改写 → 改用官方标题"})
         else:
             plan.append({"key": key, "kind": "unresolved", "id": ident, "bib_title": bib_title,
@@ -460,7 +485,7 @@ def apply_fixes(tdir: Path, plan: List[Dict[str, Any]], stamp: Optional[str] = N
 
     Returns {changed: [...], skipped: [...]}（dry 性质由调用方决定：这里真的写）。
     """
-    todo = [f for f in plan if f.get("kind") in ("title", "id")]
+    todo = [f for f in plan if f.get("kind") in ("title", "add_title", "id")]
     out: Dict[str, Any] = {"changed": [], "skipped": []}
     bib = tdir / "04_references" / "references.bib"
     if not todo or not bib.exists():
@@ -472,7 +497,14 @@ def apply_fixes(tdir: Path, plan: List[Dict[str, Any]], stamp: Optional[str] = N
         if entry is None:
             out["skipped"].append({**fix, "why": "条目已不存在"})
             continue
-        if fix["kind"] == "title":
+        if fix["kind"] == "add_title":
+            # 条目没有 title 字段：在首行（@type{key,）之后插一行
+            head = re.compile(r"^(@\w+\s*\{\s*[^,\n]+,\s*\n)", re.M)
+            if not head.search(entry) or re.search(r"\btitle\s*=", entry, re.I):
+                out["skipped"].append({**fix, "why": "条目已有标题或格式无法识别"})
+                continue
+            new_entry, ok = head.sub(lambda m: m.group(1) + "  title = {" + fix["official_title"] + "},\n", entry, count=1), True
+        elif fix["kind"] == "title":
             new_entry, ok = _replace_field(entry, "title", fix["official_title"])
         else:
             kind, _, val = fix["new_id"].partition(":")
@@ -510,7 +542,7 @@ def fix_topic(topic_id: str, dry_run: bool = False,
     if not report:
         return {"success": False, "error": f"还没有核实报告，先跑 --refcheck: {topic_id}"}
     rows = report.get("entries") or []
-    bad = [r for r in rows if r.get("status") == ST_MISMATCH]
+    bad = [r for r in rows if r.get("status") in (ST_MISMATCH, ST_NO_TITLE)]
     if not bad:
         return {"success": True, "topic_id": topic_id, "plan": [], "changed": [], "skipped": [], "unresolved": []}
     bib = tdir / "04_references" / "references.bib"
@@ -523,6 +555,8 @@ def fix_topic(topic_id: str, dry_run: bool = False,
     queried = 0
     # dry-run 也要检索才能给出计划（只读查询，不写任何东西）
     for row in bad:
+        if row.get("status") == ST_NO_TITLE:
+            continue                         # 官方标题已在核实报告里，不需要再检索
         ident = str(row.get("id") or "")
         kind, _, val = ident.partition(":")
         if ident in hits:

@@ -1514,6 +1514,42 @@ class TestRefcheck(_FixtureBase):
             self.assertEqual(rc, 0, buf.getvalue())
             self.assertIn("一致 3/4", buf.getvalue())          # 4 条里 1 条没有标识符
 
+    def test_title_less_entries_get_official_title_with_cross_check(self):
+        """v7 批量回填的条目普遍没有 title 字段（标题没能从编号行解析出来，原文留在 note 里）：
+        标为「缺标题」，按标识符补官方标题，并与 note 里的原文交叉核对；对不上的留给人。"""
+        from topic_pipeline import refcheck
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        bib = tdir / "04_references" / "references.bib"
+        original = (
+            "@article{Smejkal2022ref1,\n  author = {Šmejkal et al.},\n  year = {2022},\n  doi = {10.1103/PhysRevX.12.040501},\n"
+            "  note = {needs_review: 编号行原文: Šmejkal L, Sinova J, Jungwirth T. Emerging research landscape of altermagnetism. Phys Rev X, 2022, 12: 040501.},\n"
+            "  source: references-source.md [1]\n}\n\n"
+            "@article{Doe2020ref2,\n  author = {Doe et al.},\n  year = {2020},\n  doi = {10.1000/xyz},\n"
+            "  note = {编号行原文: Doe J. A completely different paper. 2020.},\n  source: references-source.md [2]\n}\n")
+        bib.write_text(original, encoding="utf-8")
+        fc = lambda doi: ("ok", "Emerging <i>Research</i> Landscape of Altermagnetism") if "physrevx" in doi else ("ok", "Some Unrelated Official Title")   # noqa: E731（DOI 传入时已小写）
+        with mock.patch.object(refcheck, "fetch_crossref_title", fc), \
+                mock.patch.object(refcheck, "fetch_arxiv_title", lambda ax: ("ok", "x")), \
+                mock.patch.object(refcheck.time, "sleep", lambda s: None), \
+                mock.patch.object(refcheck, "cache_path", return_value=Path(self._tmp.name) / "cache.json"):
+            res = refcheck.check_topic(tid)
+            st = {r["key"]: r["status"] for r in json.loads((tdir / refcheck.REPORT_REL).read_text(encoding="utf-8"))["entries"]}
+            self.assertEqual(st, {"Smejkal2022ref1": refcheck.ST_NO_TITLE, "Doe2020ref2": refcheck.ST_NO_TITLE})
+            self.assertEqual(res["mismatches"], [], "缺标题不算不一致")
+            self.assertIn("缺标题 2", refcheck.summary_line(res["summary"]))
+            fx = refcheck.fix_topic(tid, sleep=lambda s: None)
+            self.assertEqual([f["kind"] for f in fx["plan"]], ["add_title", "unresolved"], fx)
+            text = bib.read_text(encoding="utf-8")
+            self.assertIn("  title = {Emerging Research Landscape of Altermagnetism},", text, "补的是清理过的官方标题（去标签）")
+            self.assertNotIn("title = {Some Unrelated", text, "note 原文对不上的不补")
+            self.assertIn("Doe J. A completely different paper.", text, "原 note 不动")
+            self.assertEqual(list((tdir / "_attempts").glob("*/04_references/references.bib"))[0].read_text(encoding="utf-8"), original)
+            self.assertEqual((fx["summary"][refcheck.ST_OK], fx["summary"][refcheck.ST_NO_TITLE]), (1, 1), "补上标题后复检转为一致")
+            entries = dict(refcheck.citations._bib_entries(text))
+            self.assertEqual(refcheck.citations._entry_field(entries["Smejkal2022ref1"], "title"), "Emerging Research Landscape of Altermagnetism")
+
     def test_daily_and_repair_verify_references_after_pass(self):
         """每日流程在验收全过后顺带核实文献；夹具文献库没有标识符，所以不打网络也能跑完。"""
         from topic_pipeline import refcheck

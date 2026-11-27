@@ -141,7 +141,7 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
               + (" ｜ " + "、".join(bits) if bits else "") + f"（本次查询 {res['queried']} 次）")
         for m in res["mismatches"]:
             print(f"    ✗ {m['key']}: 库内标题「{m['title'][:60]}」 ≠ 官方「{m['official_title'][:60]}」（{m['id']}）")
-        if fix and res.get("mismatches"):
+        if fix and (res.get("mismatches") or res["summary"].get(refcheck.ST_NO_TITLE)):
             fx = refcheck.fix_topic(tid, dry_run=dry_run)
             if not fx.get("success"):
                 print("    ✗", fx.get("error"))
@@ -152,6 +152,8 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
                     print(f"    {'○ (预览)' if dry_run else '✓'} 修正标识符 {f['key']}: {f['id']} → {f['new_id']}")
                 elif f["kind"] == "title":
                     print(f"    {'○ (预览)' if dry_run else '✓'} 改用官方标题 {f['key']}: 「{f['bib_title'][:40]}」 → 「{f['official_title'][:50]}」")
+                elif f["kind"] == "add_title":
+                    print(f"    {'○ (预览)' if dry_run else '✓'} 补标题 {f['key']}: 「{f['official_title'][:60]}」")
                 else:
                     print(f"    ✗ 须人工核对 {f['key']}: {f['bib_title'][:50]}（{f['id']}）")
             for f in fx.get("skipped") or []:
