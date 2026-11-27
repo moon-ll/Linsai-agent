@@ -263,6 +263,16 @@ def sync_problem_statement(tdir: Path, topic_id: str) -> str:
     return stmt if changed else ""
 
 
+def _call_runner(runner, profile: str, prompt: str, timeout: int, tag: str) -> Dict[str, Any]:
+    """调用 hermes 执行函数并带上用途标记；不认 note 参数的执行函数（测试 mock）原样调用。"""
+    try:
+        return runner(profile, prompt, timeout=timeout, note=tag)
+    except TypeError as e:
+        if "note" not in str(e) and "unexpected keyword" not in str(e):
+            raise
+        return runner(profile, prompt, timeout)
+
+
 def _append_run_log(tdir: Path, entry: Dict[str, Any]) -> None:
     """深研运行历史落盘（保留最近 10 次），供诊断与 token 复盘。"""
     import json as _json
@@ -387,7 +397,9 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
             continue
         profile = STEP_PROFILE_MAP[step]
         prompt = _prompt(step, tdir, fields, note)
-        res = runner(profile, prompt, timeout=STEP_TIMEOUTS.get(step, 900))
+        # 用途标记进计量账本：「修复」= 带缺口说明的定向重研，「深研」= 其余
+        res = _call_runner(runner, profile, prompt, STEP_TIMEOUTS.get(step, 900),
+                           f"{'修复' if note else '深研'} {step}")
         # v8.0.167：步骤执行期间目录可能已被搬走（工作台复检晋级 / 人工归档）——按状态重新定位；
         # 搬走了就到此为止，不判缺口、不往旧路径写任何东西
         cur = state.topic_dir(topic_id)

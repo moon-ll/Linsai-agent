@@ -59,9 +59,13 @@ def detect_api_error(output: str) -> str:
     return ""
 
 
-def run_hermes(profile: str, prompt: str, timeout: int = 900) -> Dict[str, Any]:
+def run_hermes(profile: str, prompt: str, timeout: int = 900, note: str = "") -> Dict[str, Any]:
     """执行一次 hermes oneshot（agent loop 自主执行），入账 step_usage。
 
+    Args:
+        note: 用途标记（如「深研 problem」「修复 scheme」），随调用记入计量账本——账本按 agent
+            角色记账，而同一个角色会被不同流程使用；不标记就分不清「新包深研」与别的批处理
+            （2026-11-28 实测：近 7 天 219 次 writer 调用里 213 次是 11-23 的一次性批处理）。
     环境变量 LINSAI_NO_HERMES 置位时不启动 agent，直接返回失败（测试进程保险丝）。
     """
     if hermes_disabled_by_env():
@@ -79,7 +83,7 @@ def run_hermes(profile: str, prompt: str, timeout: int = 900) -> Dict[str, Any]:
         )
         elapsed = round(time.time() - t0, 2)
     except subprocess.TimeoutExpired:
-        _record(profile, 0.0, False, 0, len(prompt), f"超时 {timeout}s")
+        _record(profile, 0.0, False, 0, len(prompt), f"超时 {timeout}s", note=note)
         return {"success": False, "output": "", "error": f"hermes agent 超时（{timeout}s）",
                 "elapsed_s": round(time.time() - t0, 2)}
     except FileNotFoundError:
@@ -91,13 +95,13 @@ def run_hermes(profile: str, prompt: str, timeout: int = 900) -> Dict[str, Any]:
     if result.returncode == 0:
         sig = detect_api_error(output)
         if sig:
-            _record(profile, elapsed, False, len(output), len(prompt), f"API 错误特征: {sig}")
+            _record(profile, elapsed, False, len(output), len(prompt), f"API 错误特征: {sig}", note=note)
             return {"success": False, "output": output[:2000], "error": f"API 错误特征命中: {sig}",
                     "elapsed_s": elapsed}
-        _record(profile, elapsed, True, len(output), len(prompt), "")
+        _record(profile, elapsed, True, len(output), len(prompt), "", note=note)
         return {"success": True, "output": output, "error": "", "elapsed_s": elapsed}
     _record(profile, elapsed, False, 0, len(prompt),
-            (result.stderr or "").strip()[:200] or f"退出码 {result.returncode}")
+            (result.stderr or "").strip()[:200] or f"退出码 {result.returncode}", note=note)
     return {
         "success": False,
         "output": output[:2000],
@@ -106,13 +110,14 @@ def run_hermes(profile: str, prompt: str, timeout: int = 900) -> Dict[str, Any]:
     }
 
 
-def _record(profile: str, elapsed: float, success: bool, out_chars: int, in_chars: int, error: str) -> None:
+def _record(profile: str, elapsed: float, success: bool, out_chars: int, in_chars: int, error: str,
+            note: str = "") -> None:
     try:
         import step_usage
         step_usage.record_call(
             "hermes_agent", profile,
             elapsed_s=elapsed, success=success,
-            prompt_chars=in_chars, output_chars=out_chars, error=error,
+            prompt_chars=in_chars, output_chars=out_chars, error=error, note=note,
         )
     except Exception:
         pass  # 记账失败不阻塞主流程

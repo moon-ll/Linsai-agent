@@ -30,6 +30,10 @@ OVERVIEW_NAME = "启动包总览.md"
 
 #: 「近 N 天产出效率」的统计窗口（天）
 EFFICIENCY_DAYS = 7
+#: 计量账本里 agent 调用的用途标记：`深研 <步骤>` / `修复 <步骤>`（deep_research 打的）；没有标记的是别的流程
+_TAG_RE = re.compile(r"^(深研|修复)\s+(\w+)$")
+#: 深研步骤 → 标签（用途标记里记的是步骤名，不是 profile 名）
+_STEP_LABEL = {"background": "背景调研", "problem": "问题定位", "scheme": "方案分解"}
 #: 深研 / 修复各步骤对应的 hermes profile（计量账本里的 name）
 _PROFILE_LABEL = {"researcher": "背景调研", "analyst": "问题定位", "writer": "方案分解"}
 
@@ -54,8 +58,8 @@ def efficiency(days: int = EFFICIENCY_DAYS, ledger_files: Optional[List[Path]] =
     """
     now = datetime.now(timezone.utc)
     since = (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    out: Dict[str, Any] = {"days": days, "since": since, "steps": {}, "agent_minutes": 0.0,
-                           "agent_calls": 0, "agent_fail": 0, "llm_minutes": 0.0, "llm_calls": 0}
+    out: Dict[str, Any] = {"days": days, "since": since, "steps": {}, "tagged": {}, "untagged": {"n": 0, "min": 0.0},
+                           "agent_minutes": 0.0, "agent_calls": 0, "agent_fail": 0, "llm_minutes": 0.0, "llm_calls": 0}
     for f in (ledger_files if ledger_files is not None else _ledger_files()):
         if not f or not f.exists():
             continue
@@ -83,6 +87,15 @@ def efficiency(days: int = EFFICIENCY_DAYS, ledger_files: Optional[List[Path]] =
                     out["agent_fail"] += 1
                 out["agent_minutes"] += minutes
                 out["agent_calls"] += 1
+                m = _TAG_RE.match(str(r.get("note") or ""))
+                if m:
+                    tg = out["tagged"].setdefault(m.group(1), {})
+                    st = tg.setdefault(m.group(2), {"n": 0, "min": 0.0})
+                    st["n"] += 1
+                    st["min"] += minutes
+                else:
+                    out["untagged"]["n"] += 1
+                    out["untagged"]["min"] += minutes
             else:
                 out["llm_minutes"] += minutes
                 out["llm_calls"] += 1
@@ -343,21 +356,24 @@ def render(d: Dict[str, Any]) -> str:
             rate = f"{round(100 * registered / proposed)}%" if proposed else "—"
             lines.append(f"- **问题发现**运行 {disc['days']} 天：提议 {proposed} 个 → 注册 {registered} 个（通过率 {rate}），"
                          f"拒收 {disc.get('rejected', 0)} 个，顺延 {disc.get('deferred', 0)} 个")
-        steps = eff.get("steps") or {}
-        parts = []
-        for key, label in _PROFILE_LABEL.items():
-            st = steps.get(key)
-            if st and st["n"]:
-                parts.append(f"{label} {st['n']} 次 {st['min']:.0f} 分")
-        other = [(k, v) for k, v in steps.items() if k not in _PROFILE_LABEL and v["n"]]
+        def _group(tagged: Dict[str, Any], label: str) -> str:
+            tg = tagged.get(label) or {}
+            if not tg:
+                return ""
+            parts = [f"{_STEP_LABEL[k]} {tg[k]['n']} 次 {tg[k]['min']:.0f} 分" for k in _STEP_LABEL if tg.get(k)]
+            extra = [f"{k} {v['n']} 次 {v['min']:.0f} 分" for k, v in tg.items() if k not in _STEP_LABEL]
+            total = sum(v["min"] for v in tg.values())
+            return f"{label}：{total:.0f} 分钟（{' ｜ '.join(parts + extra)}）"
+
+        tagged = eff.get("tagged") or {}
+        unt = eff.get("untagged") or {"n": 0, "min": 0.0}
+        groups = [g for g in (_group(tagged, "深研"), _group(tagged, "修复")) if g]
         fail = int(eff.get("agent_fail", 0) or 0)
-        detail = ""
-        if parts:
-            n_other = sum(v["n"] for _, v in other)
-            min_other = sum(v["min"] for _, v in other)
-            detail = f"（{' ｜ '.join(parts)}" + (f"；其他 {n_other} 次 {min_other:.0f} 分" if other else "") + "）"
-        lines.append(f"- **模型时间**：深研与修复 {eff.get('agent_minutes', 0):.0f} 分钟{detail}，"
-                     f"失败 {fail} 次；文献链等直接 LLM 调用 {eff.get('llm_calls', 0)} 次 {eff.get('llm_minutes', 0):.0f} 分钟")
+        lines.append(f"- **模型时间**（agent）：合计 {eff.get('agent_minutes', 0):.0f} 分钟"
+                     + (f"——{'；'.join(groups)}" if groups else "")
+                     + (f"；未标记用途的 agent 调用 {unt['n']} 次 {unt['min']:.0f} 分（别的批处理，或打标记之前"
+                        f"的记录——同一角色会被不同流程使用，账本里分不出来）" if unt["n"] else "")
+                     + f"；失败 {fail} 次。文献链等直接 LLM 调用 {eff.get('llm_calls', 0)} 次 {eff.get('llm_minutes', 0):.0f} 分钟")
         lines += ["", "口径：模型时间取自计量账本 `memory/usage/step-usage-*.jsonl`（agent 耗时，不含其内部 token 用量）；"
                       "新候选按注册时间计，首检即过 = 课题目录下没有 `_attempts/`。"]
     lines += ["", "---", "",

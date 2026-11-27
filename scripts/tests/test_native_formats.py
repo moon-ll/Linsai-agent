@@ -1289,23 +1289,28 @@ class TestOverviewEfficiency(_FixtureBase):
         ledger = Path(self._tmp.name) / "step-usage-2026-11.jsonl"
         now = _dt.datetime.now(_dt.timezone.utc)
 
-        def row(ts, kind, name, sec, ok=True):
+        def row(ts, kind, name, sec, ok=True, note=""):
             return json.dumps({"ts": ts.strftime("%Y-%m-%dT%H:%M:%SZ"), "kind": kind, "name": name,
-                               "elapsed_s": sec, "success": ok})
+                               "elapsed_s": sec, "success": ok, "note": note})
 
         ledger.write_text("\n".join([
             row(now - _dt.timedelta(hours=1), "hermes_agent", "researcher", 600),
             row(now - _dt.timedelta(hours=2), "hermes_agent", "analyst", 780),
             row(now - _dt.timedelta(hours=3), "hermes_agent", "analyst", 60, ok=False),
             row(now - _dt.timedelta(hours=4), "llm_router", "glm", 12),
-            row(now - _dt.timedelta(days=9), "hermes_agent", "writer", 9999),      # 窗口外
+            row(now - _dt.timedelta(hours=5), "hermes_agent", "writer", 480, note="深研 scheme"),
+            row(now - _dt.timedelta(hours=6), "hermes_agent", "analyst", 300, note="修复 problem"),
+            row(now - _dt.timedelta(days=9), "hermes_agent", "writer", 9999, note="深研 scheme"),   # 窗口外
             "not json",
         ]) + "\n", encoding="utf-8")
         eff = overview.efficiency(ledger_files=[ledger, Path("/nope/lc-missing.jsonl")])
-        self.assertEqual((eff["agent_calls"], eff["agent_fail"]), (3, 1))
-        self.assertAlmostEqual(eff["agent_minutes"], (600 + 780 + 60) / 60)
-        self.assertEqual(eff["steps"]["analyst"], {"n": 2, "min": 14.0, "fail": 1})
-        self.assertNotIn("writer", eff["steps"], "窗口外的不计")
+        self.assertEqual((eff["agent_calls"], eff["agent_fail"]), (5, 1))
+        self.assertAlmostEqual(eff["agent_minutes"], (600 + 780 + 60 + 480 + 300) / 60)
+        self.assertEqual(eff["steps"]["analyst"], {"n": 3, "min": 19.0, "fail": 1}, "按角色：总数（含带标记的）")
+        self.assertEqual(eff["steps"]["writer"], {"n": 1, "min": 8.0, "fail": 0}, "窗口外的不计")
+        self.assertEqual(eff["tagged"], {"深研": {"scheme": {"n": 1, "min": 8.0}}, "修复": {"problem": {"n": 1, "min": 5.0}}},
+                         "带用途标记的按「深研 / 修复 + 步骤」分组")
+        self.assertEqual(eff["untagged"], {"n": 3, "min": 24.0}, "没标记的单列，不冒充日常深研")
         self.assertEqual(eff["llm_calls"], 1)
         self.assertAlmostEqual(eff["llm_minutes"], 0.2)
 
@@ -1327,13 +1332,20 @@ class TestOverviewEfficiency(_FixtureBase):
             "proposed": 4, "registered": [{"title": "a"}, {"title": "b"}, {"title": "c"}],
             "rejected": [{"title": "x"}], "deferred": []}), encoding="utf-8")
         fake = {"days": 7, "since": "2000-01-01T00:00:00Z", "steps": {"researcher": {"n": 3, "min": 30.0, "fail": 0}},
+                "tagged": {"深研": {"background": {"n": 3, "min": 30.0}}}, "untagged": {"n": 0, "min": 0.0},
                 "agent_minutes": 30.0, "agent_fail": 0, "llm_calls": 4, "llm_minutes": 2.0, "new_candidates": 1}
         with mock.patch.object(overview, "efficiency", return_value=dict(fake)):
             text = overview.render(overview.collect())
         self.assertIn("**新候选**注册 1 个 → 其中已达标 1 个（首检即过 1 个，自动修复后达标 0 个）", text)
         self.assertIn("提议 4 个 → 注册 3 个（通过率 75%）", text)
-        self.assertIn("背景调研 3 次 30 分", text)
+        self.assertIn("深研：30 分钟（背景调研 3 次 30 分）", text)
         self.assertIn("直接 LLM 调用 4 次 2 分钟", text)
+        with mock.patch.object(overview, "efficiency", return_value=dict(
+                fake, tagged={"深研": {"scheme": {"n": 2, "min": 16.0}}, "修复": {"problem": {"n": 1, "min": 5.0}}},
+                untagged={"n": 213, "min": 319.0})):
+            text3 = overview.render(overview.collect())
+        self.assertIn("深研：16 分钟（方案分解 2 次 16 分）；修复：5 分钟（问题定位 1 次 5 分）", text3)
+        self.assertIn("未标记用途的 agent 调用 213 次 319 分", text3)
         # 再登记两个仍在候选队列的新候选（只有状态记录、没有目录）→ 3 个新候选里 1 个达标，其余 2 个在途
         with tstate.state_lock():
             d = tstate.load_state()
