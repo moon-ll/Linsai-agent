@@ -149,7 +149,8 @@ class _GitRepoFixtureBase(_FixtureBase):
 
     def _git(self, *args):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        return subprocess.run(["git", *args], cwd=self._tmp.name, capture_output=True, text=True, env=env)
+        return subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=self._tmp.name,
+                              capture_output=True, text=True, env=env)
 
     def _track_root(self):
         """git init + 初始提交，返回初始 HEAD。"""
@@ -297,7 +298,7 @@ class TestGapRepair(_FixtureBase):
         self._write_verdict(tid, [("A2", "陈述不是问句")])
         self._set(tid, needs_human=True)
         res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid))
-        self.assertEqual(res["skipped"], "needs_human（留给人工节点）")
+        self.assertTrue(res["skipped"].startswith("needs_human"), res["skipped"])
         self.assertFalse(res["acted"])
         self._set(tid, needs_human=False, gap_repair_counts={"A2": gap_repair.GAP_REPAIR_LIMIT + 1})
         res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid))
@@ -790,9 +791,12 @@ class TestSnapshotExtraPaths(_GitRepoFixtureBase):
                             now=_dt.datetime(2026, 11, 27, 1, 5, tzinfo=_dt.timezone.utc), input_dir=inp)
         self.assertEqual(out["registered"], [], out)
         self.assertTrue(out["snapshot_commit"]["ok"], out)
+        # 审计记录与启动包总览随同一次提交入库（只留一个提交）
         files = self._git("show", "--name-only", "--format=", "HEAD").stdout.split()
         self.assertIn("research_topics/_audit/discovery-2026-11-27.json", files, files)
-        self.assertTrue(any("审计记录" in self._git("log", "-1", "--format=%s").stdout for _ in [0]))
+        self.assertIn("research_topics/_audit/启动包总览.md", files, files)
+        self.assertEqual(self._git("rev-list", "--count", "HEAD").stdout.strip(), "2", "init + 这一次")
+        self.assertIn("审计记录", self._git("log", "-1", "--format=%s").stdout)
 
 
 class TestDeepDiveConcurrency(_FixtureBase):
@@ -901,6 +905,176 @@ class TestDeepDiveConcurrency(_FixtureBase):
             with file_lock("topic-daily"):                     # 即便锁被占，预览也能跑
                 out = daily.run_daily(dry_run=True, runner=self._mock_runner(tid))
         self.assertTrue(out.get("success"), out)
+
+
+class TestForcedRepair(_FixtureBase):
+    """人工触发的修复（--repair）：不受挂起标记与补齐次数限制；目录冲突仍然拦。"""
+
+    def _broken_with_counts(self, **flags) -> str:
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
+        assemble.assemble_report(tid)
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, flags)
+            tstate.save_state(d)
+        return tid
+
+    def test_force_repairs_even_when_suspended_and_exhausted(self):
+        tid = self._broken_with_counts(needs_human=True, gap_repair_counts={"新颖性对照": 99})
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        self.assertFalse(v["passed"])
+        res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid), force=True, verdict=v)
+        self.assertTrue(res["acted"], res)
+        self.assertEqual([r["step"] for r in res["research"]], ["problem"], "直接用传入的复判结果定计划")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
+
+    def test_without_force_suspended_topic_is_left_alone(self):
+        tid = self._broken_with_counts(needs_human=True)
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid), verdict=v)
+        self.assertFalse(res["acted"])
+        self.assertTrue(res["skipped"].startswith("needs_human"), res)
+        self.assertFalse((Path(tstate.topic_dir(tid)) / "_attempts").exists())
+
+    def test_force_still_refuses_on_stage_dir_conflict(self):
+        tid = self._broken_with_counts(needs_human=True, stage_dir_conflict=["目标阶段目录已存在"])
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        res = gap_repair.auto_repair(tid, runner=self._mock_runner(tid), force=True, verdict=v)
+        self.assertFalse(res["acted"])
+        self.assertIn("阶段目录冲突", res["skipped"])
+
+    def test_deep_dive_never_clears_a_suspension_set_for_other_reasons(self):
+        """深研收尾曾按缺口计数重算 needs_human——会把因目录冲突挂起的课题悄悄解除。"""
+        tid = self._register()["topic_id"]
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"needs_human": True, "stage_dir_conflict": ["x"], "check_gaps": ["x"]})
+            tstate.save_state(d)
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertTrue(rec["needs_human"], "目录冲突的挂起不得被深研解除")
+
+    def test_cli_repair_end_to_end_with_mock_hermes(self):
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        tid = self._broken_with_counts(needs_human=True, gap_repair_counts={"新颖性对照": 99})
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes", self._mock_runner(tid)), contextlib.redirect_stdout(buf):
+            rc_dry = cli.main(["--repair", tid, "--dry-run"])
+        self.assertEqual(rc_dry, 0, buf.getvalue())
+        self.assertIn("(预览)", buf.getvalue())
+        self.assertIn("将定向重研: problem", buf.getvalue())
+        self.assertFalse((Path(tstate.topic_dir(tid)) / "_attempts").exists(), "dry-run 不动产物")
+
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes", self._mock_runner(tid)), contextlib.redirect_stdout(buf):
+            rc = cli.main(["--repair", tid])
+        out = buf.getvalue()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("六项全过，达标", out)
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertFalse(rec.get("needs_human"), "达标后挂起标记清掉")
+        self.assertEqual(rec.get("check_gaps"), [])
+        self.assertIn("启动包总览", (self.root / "_audit" / "启动包总览.md").read_text(encoding="utf-8"), "修复后刷新总览")
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc_again = cli.main(["--repair", tid])
+        self.assertEqual(rc_again, 0)
+        self.assertIn("已达标", buf.getvalue(), "已达标的不重复修")
+
+
+class TestOverview(_FixtureBase):
+    """启动包总览：一页看清达标 / 不达标 / 在途；只读复判；落盘并随快照提交。"""
+
+    def test_render_counts_and_sections(self):
+        from topic_pipeline import overview
+        good = self._register(title="达标的课题甲", problem="甲课题能否做成", slug="ok-a")["topic_id"]
+        deep_research.deep_dive(good, runner=self._mock_runner(good))
+        assemble.assemble_report(good)
+        acceptance.check_topic(good, count_failures=False)                 # 晋级 ready
+        bad = self._register(title="带缺口的课题乙", problem="乙课题能否做成", slug="gap-b")["topic_id"]
+        deep_research.deep_dive(bad, runner=self._mock_runner(bad))
+        # ≥200 字节才被当作存在的文件；陈述不是问句、且没有新颖性对照
+        Path(tstate.topic_dir(bad), "02_problem", "problem.md").write_text(
+            BAD_PROBLEM + "\n" + "本课题综述贝里曲率偶极在非线性霍尔效应中的作用与现有结果。" * 4, encoding="utf-8")
+        assemble.assemble_report(bad)
+        acceptance.check_topic(bad, count_failures=False)                  # 不计次地判出缺口
+        tstate.transition(bad, "ready", "测试：放进已产出")                 # 让它算作「已产出」
+        self._register(title="排队中的候选丙", problem="丙课题能否做成", slug="q-c")
+
+        d = overview.collect()
+        self.assertEqual([r["topic_id"] for r in d["ready"] if r["passed"]], [good])
+        self.assertEqual([r["topic_id"] for r in d["ready"] if not r["passed"]], [bad])
+        self.assertEqual(d["questions"][0]["topic_id"], "general-q-c-20261127")
+        text = overview.render(d)
+        self.assertIn("**达标可用 1 个**", text)
+        self.assertIn("已产出、不达标 1 个", text)
+        self.assertIn("甲课题能否做成", text, "达标包的一句话问题取自报告")
+        self.assertIn("陈述不是可判定的问句", text)
+        self.assertIn("重做问题定位（约 5 分钟）", text)
+        self.assertIn("候选待深研 1 个", text)
+        self.assertEqual([r["code"] for r in d["ready"][1]["failed"]], ["A2"])
+
+    def test_write_is_read_only_for_topics_and_dry_run_writes_nothing(self):
+        from topic_pipeline import overview
+        tid = self._register()["topic_id"]
+        before = tstate.load_state()
+        dry = overview.write(dry_run=True)
+        self.assertNotIn("path", dry)
+        self.assertFalse((self.root / "_audit").exists(), "dry-run 不落盘")
+        res = overview.write(commit=False)
+        self.assertTrue(Path(res["path"]).exists())
+        self.assertEqual(res["counts"]["bad"], 0, "还在候选队列的不算已产出")
+        self.assertEqual(tstate.load_state(), before, "生成总览不改动任何课题状态")
+        with mock.patch.object(overview, "write", side_effect=RuntimeError("x")):
+            self.assertIsNone(overview.refresh_path(), "刷新失败不影响主流程")
+
+    def test_daily_and_discovery_refresh_the_overview(self):
+        from topic_pipeline import discovery, overview
+        calls = []
+        tid = self._register()["topic_id"]
+        fake = lambda *a, **k: calls.append("daily") or {"path": "/nonexistent/启动包总览.md"}   # noqa: E731
+        with mock.patch.object(overview, "write", side_effect=fake):
+            out = daily.run_daily(runner=self._mock_runner(tid))
+        self.assertEqual(calls, ["daily"], "每日流程收尾刷新总览；dry-run 不刷")
+        self.assertTrue(out["snapshot_commit"]["ok"], out["snapshot_commit"])
+        calls.clear()
+        with mock.patch.object(overview, "write", side_effect=fake):
+            daily.run_daily(dry_run=True, runner=self._mock_runner(tid))
+        self.assertEqual(calls, [])
+        import datetime as _dt
+        inp = Path(self._tmp.name) / "memory" / "weekend-input"
+        inp.mkdir(parents=True, exist_ok=True)
+        (inp / "summaries-2026-11-26-r1.json").write_text(json.dumps({"summaries": [
+            {"source_id": f"paper:on{i}", "title": f"Solid-state high harmonic generation in a moire superlattice {i}",
+             "core": "Attosecond strong-field dynamics of high harmonic generation.",
+             "summary": "Attosecond strong-field dynamics of high harmonic generation.", "keywords": ["HHG"]}
+            for i in range(3)]}), encoding="utf-8")
+        cand = {"title": "莫尔超晶格中强场高次谐波的阿秒动力学", "question": "莫尔超晶格能否用高次谐波读出强场下的阿秒动力学？",
+                "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "none", "difference": "无"}
+        fake = lambda *a, **k: calls.append("discovery") or {"path": "/nonexistent/启动包总览.md"}   # noqa: E731
+        with mock.patch.object(overview, "write", side_effect=fake):
+            out = discovery.run(runner=lambda s, u, timeout=240: {"candidates": [cand]},
+                                now=_dt.datetime(2026, 11, 27, 1, 5, tzinfo=_dt.timezone.utc), input_dir=inp)
+        self.assertTrue(out["success"], out)
+        self.assertEqual(calls, ["discovery"], "问题发现之后刷新总览，且随同一次提交入库")
+
+    def test_cli_overview_prints_and_writes(self):
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["--overview"])
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertIn("启动包总览已刷新", buf.getvalue())
+        self.assertTrue((self.root / "_audit" / "启动包总览.md").exists())
 
 
 if __name__ == "__main__":

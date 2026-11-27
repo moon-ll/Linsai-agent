@@ -128,7 +128,12 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
         # v8.0.163：无人值守的产出写完即提交，生产数据不悬在未提交状态
         # （2026-11-23 教训：worker 产出数小时未提交，被一次 git 回退吞掉）
         tids = [item["topic_id"] for item in batch]
-        out["snapshot_commit"] = snapshot.commit_topics(tids, f"topics: 每日深研自动提交 {','.join(tids)}")
+        # v8.0.168：刷新启动包总览（一页看清达标 / 不达标 / 在途），随本次快照一起入库
+        from . import overview
+        out["overview"] = overview.refresh_path()
+        out["snapshot_commit"] = snapshot.commit_topics(
+            tids, f"topics: 每日深研自动提交 {','.join(tids)}",
+            extra_paths=[out["overview"]] if out["overview"] else [])
     return out
 
 

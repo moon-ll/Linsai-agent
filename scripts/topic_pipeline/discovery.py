@@ -389,7 +389,11 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         day = now.strftime("%Y-%m-%d")
         subject = (f"topics: 每日问题发现注册候选 {','.join(ids)}" if ids
                    else f"topics: 每日问题发现审计记录 {day}（注册 0、拒收 {len(dropped)}、顺延 {len(deferred)}）")
-        report["snapshot_commit"] = snapshot.commit_topics(ids, subject, extra_paths=[str(audit_path)])
+        # 启动包总览随同一次提交入库（v8.0.168：候选队列有变化）
+        from . import overview
+        ov = overview.refresh_path()
+        report["snapshot_commit"] = snapshot.commit_topics(
+            ids, subject, extra_paths=[str(audit_path)] + ([ov] if ov else []))
     return report
 
 

@@ -82,14 +82,18 @@ def load_verdict(tdir: Path) -> Dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
-def plan(tdir: Path, rec: Dict[str, Any]) -> Dict[str, Any]:
+def plan(tdir: Path, rec: Dict[str, Any], ignore_limits: bool = False,
+         verdict: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """根据最近一次自检结果与缺口计数，给出修复计划（纯函数，不读写文件以外的任何东西）。
 
     Returns:
         {failed, evidence, research, exhausted, zero_llm}
         research  待定向重研的步骤；exhausted  已补满次数、留给人工的判据
+        ignore_limits  为 True 时不看补齐次数（人工触发的修复：是人要修的，见 auto_repair(force=True)）
+        verdict  直接给出复判结果（不传则读磁盘上的 kickoff-check.json）
     """
-    failed = [r for r in load_verdict(tdir).get("results", [])
+    vd = verdict if isinstance(verdict, dict) else load_verdict(tdir)
+    failed = [r for r in vd.get("results", [])
               if isinstance(r, dict) and not r.get("passed")]
     counts = rec.get("gap_repair_counts", {}) or {}
     research: List[str] = []
@@ -103,7 +107,7 @@ def plan(tdir: Path, rec: Dict[str, Any]) -> Dict[str, Any]:
             used = int(counts.get(code, 0) or 0)
         except (TypeError, ValueError):
             used = 0
-        if used > GAP_REPAIR_LIMIT:
+        if used > GAP_REPAIR_LIMIT and not ignore_limits:
             exhausted.append(code)
             continue
         if step not in research:
@@ -178,10 +182,15 @@ def _clear_dive_gap(topic_id: str, step: str) -> None:
 
 
 def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
-                project_root: Optional[Path] = None) -> Dict[str, Any]:
+                project_root: Optional[Path] = None, force: bool = False,
+                verdict: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """对自检不过的课题执行自动修复：内容缺口定向重研 + 引用 / 链接缺口零 LLM 修复链。
 
     不组装、不复检（零 LLM 链内的 R4 重组装除外）——由调用方在修复后重做。
+
+    force（v8.0.168）：人工触发的修复（`--repair`）。每日流程里「同缺口补 2 次仍不过 → 留给人工」
+    的那道线，对「人明确要把这个包修达标」的情形不该拦着——所以 force 时不受 needs_human 与
+    补齐次数限制；阶段目录冲突仍然拦（那要先合并副本）。
 
     Args:
         runner: 可注入的 hermes 执行函数 (profile, prompt, timeout) -> dict（测试用 mock）
@@ -195,9 +204,11 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
         return {"acted": False, "error": f"课题不存在或目录缺失: {topic_id}"}
     tdir = Path(rec_dir)
     rec = state.get_topic(state.load_state(), topic_id) or {}
-    if rec.get("needs_human") or rec.get("stage_dir_conflict"):
-        return {"acted": False, "skipped": "needs_human（留给人工节点）"}
-    p = plan(tdir, rec)
+    if rec.get("stage_dir_conflict"):
+        return {"acted": False, "skipped": "阶段目录冲突（须先人工合并副本）"}
+    if rec.get("needs_human") and not force:
+        return {"acted": False, "skipped": "needs_human（留给人工节点；人工触发修复请用 --repair）"}
+    p = plan(tdir, rec, ignore_limits=force, verdict=verdict)
     out: Dict[str, Any] = {"acted": False, "plan": p, "research": [], "zero_llm": None,
                            "legacy_violation": False}
     if not p["research"] and not p["zero_llm"]:

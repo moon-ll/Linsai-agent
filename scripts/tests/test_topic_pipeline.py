@@ -1076,7 +1076,9 @@ class _GitRepoTopicBase(TopicPipelineBase):
 
     def _git(self, *args):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        return subprocess.run(["git", *args], cwd=self._tmp.name, capture_output=True, text=True, env=env)
+        # core.quotepath=off：中文文件名（如启动包总览）不被转义加引号，路径判断才准
+        return subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=self._tmp.name,
+                              capture_output=True, text=True, env=env)
 
     def _track_root(self):
         """git init + 初始提交，返回初始 HEAD。"""

@@ -7,7 +7,11 @@
     python3 scripts/topic_pipeline.py --deep-dive <topic_id>      # 手动深研
     python3 scripts/topic_pipeline.py --assemble <topic_id>       # 手动组装
     python3 scripts/topic_pipeline.py --check <topic_id>          # 验收自检
-    python3 scripts/topic_pipeline.py --check-all                 # 全量自检
+    python3 scripts/topic_pipeline.py --check-all                 # 全量自检（人工复检，不计补齐次数）
+    python3 scripts/topic_pipeline.py --repair <topic_id> [--dry-run]  # 把不达标的启动包修达标（人工触发）
+    python3 scripts/topic_pipeline.py --overview [--dry-run]     # 启动包总览：达标 / 不达标 / 在途
+    python3 scripts/topic_pipeline.py --discover [--dry-run]     # 每日问题发现（cron 入口）
+    python3 scripts/topic_pipeline.py --relate [all|<topic_id>]  # 课题间关联
     python3 scripts/topic_pipeline.py --activate <topic_id>       # 人工启动（ready→active）
     python3 scripts/topic_pipeline.py --reject <topic_id> --reason "..."
     python3 scripts/topic_pipeline.py --archive <topic_id>        # 收尾归档
@@ -20,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 from typing import List, Optional
 
@@ -77,6 +82,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="每日问题发现：从近两周新文献里找出未覆盖方向并注册候选（LLM 单遍；--dry-run 只看不注册）")
     ap.add_argument("--relate", nargs="?", const="all", default="", metavar="TOPIC_ID",
                     help="刷新课题间关联并更新报告（缺省 all=全库；--dry-run 只看结果）")
+    ap.add_argument("--overview", action="store_true",
+                    help="刷新启动包总览（research_topics/_audit/启动包总览.md，零 LLM；--dry-run 只打印）")
+    ap.add_argument("--repair", default="", metavar="TOPIC_ID",
+                    help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；--dry-run 只看会做什么）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
     ap.add_argument("--reject", default="", metavar="TOPIC_ID")
     ap.add_argument("--reject-reason", default="")
@@ -126,6 +135,77 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  ✗ 生产数据未提交（深研产出不受影响，须人工补提交）: {sc['error']}")
             return 1
         return 0
+
+    # ------------------------------------------------ 启动包总览
+    if args.overview:
+        from . import overview
+        res = overview.write(dry_run=args.dry_run)
+        c = res["counts"]
+        if args.dry_run:
+            print(res["text"])
+            return 0
+        sc = res.get("commit") or {}
+        print(f"✓ 启动包总览已刷新：达标可用 {c['ok']} 个 ｜ 不达标 {c['bad']} 个 ｜ 候选待深研 {c['questions']} 个"
+              f" ｜ 顺延 {c['deferred']} 个 → {res['path']}")
+        if sc.get("commit"):
+            print(f"  ✓ 已提交 {sc['commit']}")
+        elif sc.get("error"):
+            print(f"  ✗ 总览未提交（文件已写入）: {sc['error']}")
+            return 1
+        return 0
+
+    # ------------------------------------------------ 人工触发的缺口修复
+    if args.repair:
+        # v8.0.168：把不达标的启动包做成达标的。流程：复检（不计次）→ 修复 → 重新组装 → 复检 → 提交。
+        # 不受 needs_human / 补齐次数限制（是人要修的）；阶段目录冲突仍会拦下。
+        from . import gap_repair, overview, snapshot
+        tid = args.repair
+        chk = acceptance.check_topic(tid, dry_run=args.dry_run, count_failures=False)
+        if not chk.get("success"):
+            print("✗", chk.get("error"))
+            return 1
+        if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
+            print(f"✓ {tid} 已达标（六项全过），无需修复")
+            return 0
+        rep = gap_repair.auto_repair(tid, dry_run=args.dry_run, force=True, verdict=chk["verdict"])
+        if rep.get("error"):
+            print("✗", rep["error"])
+            return 1
+        if rep.get("skipped"):
+            print("○", rep["skipped"])
+            return 1
+        p = rep["plan"]
+        if args.dry_run:
+            print(f"○ (预览) {tid} 将定向重研: {','.join(p['research']) or '无'}"
+                  f"｜ 零 LLM 修复链: {'是' if p['zero_llm'] else '否'}")
+            for r in chk["verdict"]["results"]:
+                if not r["passed"]:
+                    print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+            return 0
+        t0 = time.time()
+        for r in rep["research"]:
+            print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
+                  + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
+        if rep.get("zero_llm"):
+            print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
+        if not rep.get("acted"):
+            print("✗ 修复未产生任何改动")
+            return 1
+        assemble.assemble_report(tid)
+        chk = acceptance.check_topic(tid, count_failures=False)
+        v = chk["verdict"]
+        print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'六项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
+              f"（耗时 {round(time.time() - t0)} 秒）")
+        for r in v["results"]:
+            if not r["passed"]:
+                print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+        sc = snapshot.commit_topics([tid], f"topics: 缺口修复 {tid}（{'达标' if v['passed'] else '仍有缺口'}）",
+                                     extra_paths=[p for p in (overview.refresh_path(),) if p])
+        if sc.get("commit"):
+            print(f"  ✓ 生产数据已提交 {sc['commit']}")
+        elif sc.get("error"):
+            print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
+        return 0 if v["passed"] else 1
 
     # ------------------------------------------------ 深研
     if args.deep_dive:

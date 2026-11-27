@@ -58,6 +58,31 @@ def _load_card_fields(tdir: Path) -> Dict[str, Any]:
     return parse_card(tdir / "topic-card.md")
 
 
+#: 背景目录里的过程文档（不是文献材料），不给「先读」提示
+_BG_PROCESS_DOCS = frozenset({"gap-report.md", "direction-calibration.md"})
+
+
+def _bg_hint(tdir: Path) -> str:
+    """问题定位步的「先读」提示：列出课题目录里实际存在的背景材料（绝对路径）。
+
+    v8 原生包是 01_background/literature-map.md，v7 迁移包是 reading-notes.md + notes/；
+    此前提示词只写 literature-map.md，修复存量迁移包时 agent 可能找不到材料。
+    """
+    bg = tdir / "01_background"
+    names: List[str] = []
+    if bg.exists():
+        for p in sorted(bg.rglob("*.md")):
+            if p.name in _BG_PROCESS_DOCS or p.name.endswith("-source.md"):
+                continue
+            try:
+                if p.stat().st_size < 800:
+                    continue
+            except OSError:
+                continue
+            names.append(str(p))
+    return "、".join(names[:12]) if names else "（01_background/ 下暂无背景材料，请先检索）"
+
+
 def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] = None) -> str:
     """构造深研派活 prompt（中文自然语言，产物契约明确）。
 
@@ -98,8 +123,8 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
         )
     if step == "problem":
         return common_head + (
-            "任务（B2 问题定位）：先读 01_background/literature-map.md（如存在），"
-            "产出 02_problem/problem.md——\n"
+            f"任务（B2 问题定位）：先读背景材料（绝对路径）：{_bg_hint(tdir)}；"
+            f"产出 {tdir / '02_problem' / 'problem.md'}——\n"
             # v8.0.164：写法与验收口径 A2 逐条对应——陈述须是可判定的问句，
             # 新颖性对照须是有标题、有条目的实质对照（只写「待深研补齐」不算）
             "① 问题一句话陈述：写成**一个可判定的问句**（含「能否 / 是否 / 如何 / 有无」等"
@@ -335,10 +360,13 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
             counters = rec.get("gap_repair_counts", {}) or {}
             for g in gaps:
                 counters[g] = counters.get(g, 0) + 1
+            # needs_human 在这里只置不清：清零交给「验收全过」（check_topic）。此前按计数重算，
+            # 会把因阶段目录冲突等原因挂起的课题悄悄解除挂起。
+            over = any(c > 2 for c in counters.values())
             state.upsert_topic(data, topic_id, {
                 "deep_dive_gaps": gaps,
                 "gap_repair_counts": counters,
-                "needs_human": any(c > 2 for c in counters.values()),
+                **({"needs_human": True} if (over or rec.get("stage_dir_conflict")) else {}),
             })
             state.save_state(data)
         if gaps:

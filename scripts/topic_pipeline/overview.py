@@ -1,0 +1,287 @@
+# -*- coding: utf-8 -*-
+"""课题启动包管线（v8）——启动包总览（v8.0.168，零 LLM）。
+
+用户裁决 2026-11-27：项目的目的就是产出课题启动包，启动包之后的事由用户自行安排；关注点是
+「高质量、有效启动包的产出效率」。所以产出物要一页看清：哪些包达标可用、哪些不达标及缺什么、
+在途的有多少。
+
+本模块按**当前**验收规则对每个已产出的包做 dry-run 复判（不改动任何状态），写成
+research_topics/_audit/启动包总览.md。刷新时机：每日深研 worker 跑完、每日问题发现之后、
+--repair 之后；也可手动刷新。
+
+用法示例：
+    python3 scripts/topic_pipeline.py --overview            # 刷新并提交
+    python3 scripts/topic_pipeline.py --overview --dry-run  # 只打印不落盘
+    cd scripts && python3 -m topic_pipeline.overview         # 自检
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from common import load_json, now_utc
+
+from . import acceptance, constants as _C, daily, snapshot, state
+
+OVERVIEW_NAME = "启动包总览.md"
+
+#: 各判据不过时「缺什么」的短话（按证据取最贴切的一条）
+#: 各判据对应的「做达标需要什么」（耗时为 2026-11-27 真实运行实测的量级）
+FIX_ACTION = {
+    "A1": "重做背景调研（约 10 分钟）",
+    "A2": "重做问题定位（约 5 分钟）",
+    "A3": "重做方案分解（约 7 分钟）",
+    "A4": "引用 / 溯源修复（零 LLM 修复链）",
+    "G1": "压缩报告篇幅",
+    "G2": "内联知识库链接（零 LLM 修复链）",
+}
+ALL_CODES = ("A1", "A2", "A3", "A4", "G1", "G2")
+_STEP_COST_MIN = {"A1": 10, "A2": 5, "A3": 7}
+
+
+def _audit_dir() -> Path:
+    return Path(_C.TOPICS_ROOT) / "_audit"
+
+
+def _cell(text: Any, limit: int = 90) -> str:
+    """表格单元格：压平空白、转义竖线、截断。"""
+    s = re.sub(r"\s+", " ", str(text or "")).replace("|", "｜").strip()
+    return s if len(s) <= limit else s[: limit - 1] + "…"
+
+
+def _problem_line(tdir: Path, rec: Dict[str, Any]) -> str:
+    """一句话问题：优先取报告「一、问题一句话陈述」的首行，其次课题卡，最后标题。"""
+    rp = tdir / "topic-report.md"
+    if rp.exists():
+        try:
+            m = re.search(r"^##\s*一、问题一句话陈述\s*\n(.*?)(?=^##\s|\Z)", rp.read_text(encoding="utf-8"), re.M | re.S)
+        except Exception:  # noqa: BLE001
+            m = None
+        if m:
+            for line in (m.group(1) if m else "").splitlines():
+                s = re.sub(r"^[\s>*_\-–—|`#]+", "", line).strip().strip("*_").strip()
+                if s and not s.startswith(("迁移自", "注：", "注:")):
+                    return s
+    return str(rec.get("problem") or rec.get("title") or "")
+
+
+def _gap_brief(result: Dict[str, Any]) -> str:
+    """把一条未过判据的证据压成一句人话。"""
+    ev = result.get("evidence") or {}
+    code = result.get("code")
+    if not isinstance(ev, dict):
+        return _cell(ev or result.get("name"), 60)
+    if code == "A2":
+        parts = []
+        if not ev.get("problem_md") or not ev.get("statement"):
+            parts.append("缺问题定位文件或一句话陈述")
+        elif not ev.get("is_question"):
+            parts.append("陈述不是可判定的问句")
+        if not ev.get("novelty_section"):
+            parts.append("缺实质的新颖性对照")
+        return "；".join(parts) or "问题定位不达标"
+    if code == "A1":
+        return f"实引文献不足（论文 {ev.get('cited_refs', 0)} 篇 / 笔记 {ev.get('paper_notes', 0)} 篇，须 ≥8 且近两年 ≥3）"
+    if code == "A3":
+        return "方案步骤不足或缺判据 / 首月路线"
+    if code == "A4":
+        bits = []
+        if ev.get("entries") and ev.get("with_source", 0) < ev.get("entries", 0):
+            bits.append("文献条目缺溯源")
+        if ev.get("dangling_recoverable"):
+            bits.append("正文引用了不存在的条目")
+        if (ev.get("cited_ratio") or 0) < (ev.get("min_ratio") or 0.6):
+            bits.append(f"文献被正文实引的比例 {round((ev.get('cited_ratio') or 0) * 100)}% 不足 60%")
+        return "；".join(bits) or "参考文献不达标"
+    if code == "G1":
+        return f"报告 {ev.get('report_chars', '?')} 字，超出 8000 字上限"
+    if code == "G2":
+        return "正文内联知识库链接不足 5 个或链接损坏"
+    return _cell(result.get("name"), 60)
+
+
+def _fix_action(failed: List[Dict[str, Any]]) -> str:
+    codes = [r["code"] for r in failed if r["code"] in FIX_ACTION]
+    if not codes:
+        return ""
+    text = " + ".join(FIX_ACTION[c] for c in codes)
+    if len(codes) < 2:
+        return text                                   # 单项：动作里已带耗时
+    minutes = sum(_STEP_COST_MIN[c] for c in codes if c in _STEP_COST_MIN)
+    return f"{text}，合计约 {minutes} 分钟" if minutes else text
+
+
+def _latest_discovery() -> Dict[str, Any]:
+    root = _audit_dir()
+    files = sorted(p for p in root.glob("discovery-*.json") if re.fullmatch(r"discovery-\d{4}-\d{2}-\d{2}\.json", p.name))
+    if not files:
+        return {}
+    return load_json(files[-1], default={}) or {}
+
+
+def collect() -> Dict[str, Any]:
+    """汇总当前所有启动包与在途候选（零 LLM，只读）。"""
+    data = state.load_state()
+    ready: List[Dict[str, Any]] = []
+    for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "active"):
+        rec = state.get_topic(data, tid) or {}
+        tdir = state.topic_dir(tid)
+        if not tdir:
+            continue
+        tdir = Path(tdir)
+        out = acceptance.check_topic(tid, dry_run=True)
+        v = out.get("verdict") or {}
+        failed = [r for r in v.get("results", []) if not r.get("passed")]
+        if v.get("dir_issues"):
+            failed = failed + [{"code": "目录", "name": "阶段目录一致性", "evidence": "；".join(v["dir_issues"])}]
+        papers = 0
+        try:
+            papers = len(acceptance._cited_refs(tdir)[0])
+        except Exception:  # noqa: BLE001
+            papers = 0
+        chars = 0
+        rp = tdir / "topic-report.md"
+        if rp.exists():
+            try:
+                chars = len(re.sub(r"\s", "", rp.read_text(encoding="utf-8")))
+            except Exception:  # noqa: BLE001
+                chars = 0
+        ready.append({
+            "topic_id": tid, "title": rec.get("title") or tid, "stage": rec.get("stage"),
+            "source": rec.get("source") or "", "needs_human": bool(rec.get("needs_human")),
+            "passed": bool(v.get("passed")) and not v.get("dir_issues"),
+            "failed": failed, "problem": _problem_line(tdir, rec), "papers": papers, "chars": chars,
+            "related": rec.get("related") or [],
+        })
+    ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
+    disc = _latest_discovery()
+    cfg = daily._config()
+    return {
+        "generated_at": now_utc(),
+        "ready": ready,
+        "questions": [{"topic_id": t, "title": (state.get_topic(data, t) or {}).get("title") or t}
+                      for t in state.list_by_stage(data, "questions")],
+        "kickoff": [{"topic_id": t, "title": (state.get_topic(data, t) or {}).get("title") or t,
+                     "gaps": (state.get_topic(data, t) or {}).get("check_gaps") or (state.get_topic(data, t) or {}).get("deep_dive_gaps") or []}
+                    for t in state.list_by_stage(data, "kickoff")],
+        "deferred": [d.get("title") for d in (disc.get("deferred") or []) if d.get("title")],
+        "discovery": {k: disc.get(k) for k in ("at", "window", "proposed", "quota_left")} if disc else {},
+        "config": {"discovery_weekly_quota": int(cfg.get("discovery_weekly_quota", 3) or 3),
+                   "daily_quota": int(cfg.get("daily_quota") or 1),
+                   "auto_repair": bool(cfg.get("auto_repair_enabled", True))},
+    }
+
+
+def render(d: Dict[str, Any]) -> str:
+    ready = d["ready"]
+    ok = [r for r in ready if r["passed"]]
+    bad = [r for r in ready if not r["passed"]]
+    n_q, n_k, n_d = len(d["questions"]), len(d["kickoff"]), len(d["deferred"])
+    cfg = d["config"]
+    total_fix = sum(sum(_STEP_COST_MIN.get(f["code"], 0) for f in r["failed"]) for r in bad)
+    lines = [
+        "# 课题启动包总览",
+        "",
+        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A4 + G1–G2）对每个已产出的包逐个复判，"
+        "复判是只读的，不改动任何状态。达标 = 六项全过。路径相对项目根。",
+        "",
+        f"**达标可用 {len(ok)} 个**　｜　已产出、不达标 {len(bad)} 个"
+        + (f"（做达标合计约 {total_fix} 分钟模型时间）" if total_fix else "")
+        + f"　｜　候选待深研 {n_q} 个　｜　深研中 / 待补 {n_k} 个　｜　问题发现顺延 {n_d} 个",
+        "",
+        "## 一、达标可用",
+        "",
+    ]
+    if ok:
+        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 报告 |", "|---|------|-----------|---------:|---------:|------|"]
+        for i, r in enumerate(ok, 1):
+            rel = f"research_topics/{r['stage']}/{r['topic_id']}/topic-report.md"
+            lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {_cell(r['problem'], 110)} | "
+                         f"{r['papers']} | {r['chars']} | [报告]({rel}) |")
+    else:
+        lines.append("（暂无）")
+    lines += ["", "## 二、已产出、不达标", ""]
+    if bad:
+        lines += ["| # | 课题 | 未过 | 缺什么 | 做达标需要 |", "|---|------|------|--------|-----------|"]
+        for i, r in enumerate(bad, 1):
+            codes = ",".join(str(f.get("code")) for f in r["failed"])
+            gaps = "；".join(_gap_brief(f) for f in r["failed"])
+            lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {codes} | {_cell(gaps, 90)} | {_cell(_fix_action(r['failed']), 60)} |")
+        lines += ["", f"修复命令（一次一个，约 5–10 分钟）：`python3 scripts/topic_pipeline.py --repair <课题 ID>`；"
+                      "先看会做什么：加 `--dry-run`。"]
+    else:
+        lines.append("（暂无）")
+    lines += ["", "## 三、在途", ""]
+    lines.append(f"- **候选待深研 {n_q} 个**（工作日每天 1 个，先到先研）："
+                 + ("；".join(f"{q['title']}（`{q['topic_id']}`）" for q in d["questions"]) or "无"))
+    lines.append(f"- **深研中 / 待补缺口 {n_k} 个**："
+                 + ("；".join(f"{k['title']}（`{k['topic_id']}`）" for k in d["kickoff"]) or "无"))
+    lines.append(f"- **问题发现顺延 {n_d} 个**（合格，但本周新候选配额已满，下周由模型重新提出）："
+                 + ("；".join(d["deferred"]) or "无"))
+    disc = d.get("discovery") or {}
+    if disc:
+        lines.append(f"- **最近一次问题发现**：{disc.get('at', '')} ｜ 窗口 {disc.get('window', '?')} 篇 → 提议 "
+                     f"{disc.get('proposed', '?')} 个 ｜ 本周配额余 {disc.get('quota_left', '?')}")
+    lines += ["", "## 四、产出节奏（当前配置）", "",
+              f"- 新候选：每周最多 {cfg['discovery_weekly_quota']} 个（`discovery_weekly_quota`）；每个候选触发一次整轮深研",
+              f"- 深研：工作日每天 {cfg['daily_quota']} 个（`daily_quota`）；单包约 22 分钟模型时间"
+              "（背景调研约 10 + 问题定位约 5 + 方案分解约 7）",
+              f"- 验收不过时自动修复：{'开' if cfg['auto_repair'] else '关'}（`auto_repair_enabled`）",
+              "", "---", "",
+              "由 `python3 scripts/topic_pipeline.py --overview` 生成（零 LLM）；每日深研、问题发现、`--repair` 之后自动刷新。"]
+    return "\n".join(lines) + "\n"
+
+
+def write(dry_run: bool = False, commit: bool = True) -> Dict[str, Any]:
+    """生成总览并落盘；非 dry-run 时随快照提交。Returns {path?, text, counts, commit?}"""
+    d = collect()
+    text = render(d)
+    ok = sum(1 for r in d["ready"] if r["passed"])
+    res: Dict[str, Any] = {"text": text, "counts": {"ok": ok, "bad": len(d["ready"]) - ok,
+                                                      "questions": len(d["questions"]), "kickoff": len(d["kickoff"]),
+                                                      "deferred": len(d["deferred"])}}
+    if dry_run:
+        return res
+    path = _audit_dir() / OVERVIEW_NAME
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    res["path"] = str(path)
+    if commit:
+        res["commit"] = snapshot.commit_topics([], "topics: 刷新启动包总览", extra_paths=[str(path)])
+    return res
+
+
+def path() -> Path:
+    return _audit_dir() / OVERVIEW_NAME
+
+
+def refresh_path() -> Optional[str]:
+    """刷新总览但不提交，返回其路径，供调用方放进**同一次**运行的快照提交
+    （每日深研 / 问题发现 / --repair 各自只留一个提交，总览随行入库）。失败不影响主流程。"""
+    try:
+        return str(write(commit=False)["path"])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _self_check() -> None:
+    """自检：纯函数（表格单元格、缺口短话、修复动作、节内容提取）。"""
+    assert _cell("a | b\n c") == "a ｜ b c", "竖线转义、空白压平"
+    assert _cell("x" * 50, 10).endswith("…") and len(_cell("x" * 50, 10)) == 10, "截断"
+    with __import__("tempfile").TemporaryDirectory() as tmp:
+        p = Path(tmp) / "topic-report.md"
+        p.write_text("## 一、问题一句话陈述\n\n> **能否用螺旋度做确定性写入？**\n\n## 二、背景调研摘要\nxxx\n", encoding="utf-8")
+        assert _problem_line(Path(tmp), {}) == "能否用螺旋度做确定性写入？", "一句话问题取报告首行并去掉装饰"
+        p.unlink()
+        assert _problem_line(Path(tmp), {"problem": "卡片里的问题", "title": "t"}) == "卡片里的问题"
+    a2 = {"code": "A2", "name": "问题定位清晰", "evidence": {"problem_md": True, "statement": True, "is_question": False, "novelty_section": False}}
+    assert _gap_brief(a2) == "陈述不是可判定的问句；缺实质的新颖性对照", _gap_brief(a2)
+    assert _fix_action([a2]) == "重做问题定位（约 5 分钟）"
+    both = [a2, {"code": "A4"}]
+    assert "重做问题定位" in _fix_action(both) and "零 LLM" in _fix_action(both)
+    print("✓ topic_pipeline.overview 自检通过")
+
+
+if __name__ == "__main__":
+    _self_check()
