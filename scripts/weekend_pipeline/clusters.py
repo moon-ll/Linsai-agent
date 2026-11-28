@@ -55,6 +55,14 @@ CLUSTER_DEFERRED = "deferred"  # v6.9.18：路由暂缓（不满足 new 门槛�
 # 防乱聚。
 ASSIGN_SIM_THRESHOLD = 0.15       # 新摘要 vs 已有簇：超过即归入
 FORM_CLUSTER_SIM_THRESHOLD = 0.15  # orphans 互相之间：超过可聚团
+# v8.0.190: 归簇 borderline 仲裁下限 0.12 → 0.05（AGENTS.md「尚未做」收官：
+# 放宽新文献并入已有课题的仲裁区间）。2026-11-26 实测：当天 7 篇在题新文献
+# 与 119 个已有簇的最高相似度只有 0.04–0.10，连 0.12 的仲裁下限都摸不到——
+# 在题文献全部落孤儿池，已有课题拿不到补充文献。下限压到 0.05 后在题区间
+# 大部落进 LLM 仲裁带；成本有界：每条摘要只对最高分簇发 ≤1 次仲裁调用
+# （每日深读配额 8 篇 → ≤8 次小调用/天），仲裁提示词保守（确信同属才 true，
+# False/异常保守孤儿），误吸风险由语义仲裁兜底。
+BORDERLINE_ASSIGN_FLOOR = 0.05
 # v6.10.28: 防换皮查重独立阈值——原与聚团共用过严：部分重叠但
 # 研究问题不同的合法新方向（如"超快光谱孤儿团 vs 已有 HHG 簇"共享
 # 泛词但核心词不同）被挡在簇外，09-19 实测 orphans 积压 567 条、
@@ -680,7 +688,7 @@ def assign_summaries(
     registry: Dict[str, Any],
     threshold: float = ASSIGN_SIM_THRESHOLD,
     llm_arbiter=None,
-    borderline_low: float = 0.12,
+    borderline_low: float = BORDERLINE_ASSIGN_FLOOR,
 ) -> Dict[str, Any]:
     """把本周摘要增量归入可吸收簇（open + linked）；未匹配的挂 orphans。
 

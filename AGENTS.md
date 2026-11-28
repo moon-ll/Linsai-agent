@@ -465,8 +465,11 @@ LinSai-CoPilot/
 每周约 2.5 小时模型时间；此前是 3，worker 每周空闲 2 天。再往上调须同时提高 `daily_quota`，否则候选只会在
 队列里堆积。深研 worker v8.0.172 起每天运行（含周末）：问题发现每天都跑，周末注册的候选当天即可深研。
 开关与配额在 `memory/config/workbench.json`：`{"discovery_enabled": true, "discovery_weekly_quota": 3}`。
-**尚未做**：放宽「新文献并入已有课题」的仲裁区间（新文献现在既进不了已有簇、也成不了新簇，
-已有课题拿不到补充文献）。
+**并入已有课题的仲裁区间已放宽（v8.0.190）**：归簇 borderline 下限 0.12 → 0.05
+（`weekend_pipeline/clusters.py` 的 `BORDERLINE_ASSIGN_FLOOR`）——2026-11-26 实测在题新文献与
+已有簇的最高相似度 0.04–0.10，连 0.12 都摸不到，在题文献全落孤儿池；压到 0.05 后在题区间
+大部落进 LLM 仲裁带（每条摘要只对最高分簇发 ≤1 次仲裁调用，8 篇/天 → ≤8 次/天，仲裁保守
+口径兜底误吸）。「成新簇」侧（FORM 阈值与 topic_match 门槛）未动。
 
 v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-teardown.json`）；
 安装入口统一为 `topic_pipeline.py --setup-cron`（幂等），不要再用 v7 的 `--setup-cron-v2`。
