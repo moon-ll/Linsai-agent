@@ -166,7 +166,7 @@ class GhostWriteGuardTests(TestSuite):
             # 否则 _check_cron_status 拓扑对账返回 cron_missing 干扰本
             # 用例断言（健康检查 14 日 04h BJT 触发）。
             _cron("lc-kb-distill-night", "50 2 * * *", now_iso),
-            _cron("lc-daily-backup", "0 13 * * *", now_iso),
+            _cron("lc-daily-backup", "30 22 * * *", now_iso),  # v8.0.189 与 manifest 同步
             _cron("lc-weekend-summary", "0 22 * * 0", now_iso),
             # v6.9.98: 周末输入链多轮化 cron 组（首轮 + 锚点 + 夜间），
             # 与 cron_manifest 清单一致，避免拓扑对账 missing 干扰本用例

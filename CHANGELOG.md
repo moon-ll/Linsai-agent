@@ -1,5 +1,13 @@
 # 变更记录
 
+## v8.0.189 - 2026-11-28 每日 cron 移窗：13:00–18:00 留空
+- 用户裁决 13:00–18:00 时段空闲，窗口内的 3 个 job 改期（hermes cron edit，网关已生效）：
+  - lc-daily-backup 13:00 → 22:30——挪到一天写入收尾后，备份覆盖当天全天写入（原 13:00 只保到上午的写入）；monitor 备份新鲜度阈值 30h，00/06/12/18 点四次巡检最大包龄 19.5h，余量充足
+  - 林赛简报·高分自动深读 16:23 → 19:23——吃满当天 4 轮简报（00/06/12/18:23）累计的高分池（原 16:23 只见 3 轮）；产出由次日 12:50 蒸馏承接
+  - 林赛简报·经典文献通道 14:23 → 20:23——挪出午后时段，避免与上午产线（输入链/发现/深研）抢 Token 额度（当日该 job 曾因额度上限 429）
+- 同步源头与文档：lifecycle/constants.py 的 DAILY_BACKUP_SCHEDULE、lifecycle/cron_manifest.py 备份条目（防重装/漂移对账改回去）、test_mechanism_hardening 断言、拓扑对账夹具（test_monitor_cron_stale / test_ghost_write_guard）里写死的 `0 13 * * *`、AGENTS.md cron 表、WORKBENCH-ARCHITECTURE.md §6.1；VERSION 领号 8.0.189
+- 验证：hermes cron list 14 个 active job 逐个核对时刻；13:00–18:00 无触发（workbench-monitor 18:00 踩窗口边界，零 LLM 秒级）；版本守门 4/4；`self_test --module` 全量通过（首轮 3898/3902——两处拓扑对账夹具仍写死 13:00 致漂移报错，随夹具同步后全过）
+
 ## v8.0.188 - 2026-11-28 完善的模型时间在总览里单列；旧课题完善收官
 - 完善走的是自动修复的同一条调用链，agent 调用在计量账本里被记成「修复 <步骤>」——今天完善 16 个旧课题的 429 分钟
   全进了总览「近 7 天产出效率」的「修复」一栏。改为 `deep_dive(usage_tag=…)`：`--refine` 的调用记「完善 <步骤>」，

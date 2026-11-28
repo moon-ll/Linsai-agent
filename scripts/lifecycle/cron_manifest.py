@@ -105,9 +105,9 @@ CRON_MANIFEST: Dict[str, Dict[str, Any]] = {
         "depends": [],
     },
     "lc-daily-backup": {
-        "schedule": "0 13 * * *",
+        "schedule": "30 22 * * *",
         "category": "framework",
-        "purpose": "每日 13:00 用户数据备份（24h 幂等防重 + 轮转保留最近 7 份，v6.9.54；v6.9.62 由 03:17 移窗避开 worker 时段并发写、并补入 framework 安装闭环）",
+        "purpose": "每日 22:30 用户数据备份（24h 幂等防重 + 轮转保留最近 7 份，v6.9.54；v6.9.62 由 03:17 移窗避开 worker 时段并发写、并补入 framework 安装闭环；v8.0.189 移至 22:30——用户裁决 13:00–18:00 留空，且覆盖当天全天写入）",
         "depends": [],
     },
     KB_SYNC_CRON_NAME: {

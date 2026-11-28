@@ -132,10 +132,11 @@ DEFAULT_KB_DISTILL_SCHEDULE = "50 12 * * *"  # 每天 12:50
 KB_DISTILL_CRON_NAME = "lc-kb-distill"
 
 # 每日用户数据备份 cron（v6.9.54 引入，v6.9.62 补入安装闭环 + 移窗）
-# 13:00（v6.9.62，原 03:17）——避开 00:30-03:30 worker 时段（zip 打包
-# 860MB 期间并发写可使 zf.write 抛 FileNotFoundError 致当日备份静默跳过）
-# 与 12:40/12:50 知识库任务链；午后无 worker 时段。
-DAILY_BACKUP_SCHEDULE = "0 13 * * *"  # 每天 13:00
+# 22:30（v8.0.189，用户裁决 13:00–18:00 留空；此前 v6.9.62 定为 13:00，原 03:17——
+# 避开 zip 打包期间并发写致当日备份静默跳过的 worker 时段）。挪到一天写入基本收尾
+# 之后（深读 19:23 / 汇总 20:00 / 经典文献 20:23 均已完成），备份覆盖当天全天写入；
+# monitor 备份新鲜度阈值 30h，00/06/12/18 点四次巡检最大包龄 19.5h，余量充足。
+DAILY_BACKUP_SCHEDULE = "30 22 * * *"  # 每天 22:30
 DAILY_BACKUP_CRON_NAME = "lc-daily-backup"
 
 # 每日日终同步 cron（v6.9.58 补录 manifest，v6.9.62 补入安装闭环）

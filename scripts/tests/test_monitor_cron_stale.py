@@ -117,7 +117,7 @@ class MonitorCronStaleTests(TestSuite):
                 "lc-daily-sync": "0 23 * * *",  # v6.9.5 新增，纳入拓扑清单
                 "lc-self-optimize": "30 16 * * *",  # v7.2.65 自迭代窗口入册
                 "lc-kb-distill-sunday": "0 20 * * 0",  # v6.9.99（T2）
-                "lc-daily-backup": "0 13 * * *",  # v6.9.54 新增，纳入拓扑清单
+                "lc-daily-backup": "30 22 * * *",  # v6.9.54 新增，纳入拓扑清单（v8.0.189 移至 22:30）
                 "lc-weekend-summary": "0 22 * * 0",  # v6.9.99（T2）
                 # v7.2.57: 评审团宿主入册（否则拓扑对账报 missing）
                 PANEL_REVIEW_CRON_NAME: DEFAULT_PANEL_REVIEW_SCHEDULE,

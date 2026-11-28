@@ -1585,8 +1585,8 @@ class SectionHygieneTests(TestSuite):
         )
         lc_const = (Path(__file__).parent.parent / "lifecycle" / "constants.py").read_text(encoding="utf-8")
         self.assert_true(
-            'DAILY_BACKUP_SCHEDULE = "0 13 * * *"' in lc_const,
-            "R4：备份窗口应移至 13:00（避开 worker 时段）",
+            'DAILY_BACKUP_SCHEDULE = "30 22 * * *"' in lc_const,
+            "R4：备份窗口应避开 worker 时段（v8.0.189 起为 22:30，13:00–18:00 用户裁决留空）",
         )
         # 15.6 R4：测试零污染
         leak_src = (Path(__file__).parent / "test_leak_guard.py").read_text(encoding="utf-8")
