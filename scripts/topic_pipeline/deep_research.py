@@ -120,6 +120,8 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
         f"不写申请书式篇幅；引用必须真实可溯源（检索池/知识库页），"
         f"池中无记录不得写入，禁止凭记忆杜撰文献与数值。\n"
         f"课题卡：{tdir / 'topic-card.md'}（先读）\n"
+        f"【写入边界】只写课题目录 {tdir} 里的文件。项目代码、脚本、配置、知识库一律不改——觉得管线哪里不对，"
+        f"在产物末尾「遗留项」里写明，不要动手改（改了会被护栏回滚并留档）。临时脚本写到系统临时目录，不要放进项目目录。\n"
     )
     if note:
         common_head += "\n" + note.rstrip() + "\n\n"

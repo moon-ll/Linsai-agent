@@ -2187,5 +2187,97 @@ class TestCardStageSync(_FixtureBase):
         self.assertFalse(card.set_card_stage(card_path(), "ready"))
 
 
+class TestWriteGuard(_FixtureBase):
+    """agent 越界写入护栏（v8.0.182）：agent 运行期间改了课题目录以外的代码 / 配置 → 留底后回滚。
+    2026-11-28 每日深研的方案 agent 顺手改了 assemble.py 与 kb_methods_pack.py，未经审查即被之后的全部管线进程加载。"""
+
+    def _repo(self):
+        import subprocess
+        root = Path(self._tmp.name) / "proj"
+        (root / "scripts").mkdir(parents=True)
+        (root / "scripts" / "a.py").write_text("x = 1\n", encoding="utf-8")
+        (root / "AGENTS.md").write_text("# 规范\n", encoding="utf-8")
+        for args in (("init", "-q"), ("config", "user.email", "t@t"), ("config", "user.name", "t"),
+                     ("add", "-A"), ("commit", "-q", "-m", "init")):
+            subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=True)
+        return root
+
+    def _manifests(self):
+        return [json.loads(p.read_text(encoding="utf-8"))
+                for p in sorted((self.root / "_audit" / "overflow-writes").glob("*/manifest.json"))]
+
+    def test_overflow_writes_are_backed_up_and_rolled_back(self):
+        import contextlib
+        import io
+        from topic_pipeline import constants as c, write_guard
+        root = self._repo()
+        mine = "# 规范（开发会话先于 agent 改的）\n"
+        (root / "AGENTS.md").write_text(mine, encoding="utf-8")            # 之前就有的改动：不归 agent
+        buf = io.StringIO()
+        with mock.patch.object(c, "PROJECT_ROOT", root), contextlib.redirect_stdout(buf):
+            with write_guard.write_guard("writer", "深研 scheme"):
+                (root / "scripts" / "a.py").write_text("x = 2\n", encoding="utf-8")     # 改代码
+                (root / "scripts" / "new.py").write_text("y = 1\n", encoding="utf-8")   # 新建文件
+        self.assertEqual((root / "scripts" / "a.py").read_text(encoding="utf-8"), "x = 1\n", "被改的代码写回 HEAD")
+        self.assertFalse((root / "scripts" / "new.py").exists(), "新建的文件移走")
+        self.assertEqual((root / "AGENTS.md").read_text(encoding="utf-8"), mine, "先于 agent 的改动不动")
+        (manifest,) = self._manifests()
+        self.assertEqual((manifest["profile"], manifest["note"], manifest["dev_hold"]), ("writer", "深研 scheme", False))
+        self.assertEqual(sorted((f["path"], f["action"]) for f in manifest["files"]),
+                         [("scripts/a.py", "已按 HEAD 还原"), ("scripts/new.py", "已移走")])
+        base = self.root / "_audit" / "overflow-writes" / manifest["at"].replace("-", "").replace(":", "")
+        self.assertEqual((base / "scripts" / "a.py").read_text(encoding="utf-8"), "x = 2\n", "agent 的版本留底")
+        self.assertEqual((base / "scripts" / "new.py").read_text(encoding="utf-8"), "y = 1\n")
+        self.assertIn("越界改写了 2 个受保护文件", buf.getvalue())
+
+    def test_dev_hold_keeps_changes_but_still_backs_up(self):
+        import contextlib
+        import io
+        from topic_pipeline import constants as c, write_guard
+        root = self._repo()
+        (self.root / "_audit").mkdir(parents=True)
+        (self.root / "_audit" / write_guard.HOLD_NAME).write_text("", encoding="utf-8")
+        with mock.patch.object(c, "PROJECT_ROOT", root), contextlib.redirect_stdout(io.StringIO()):
+            with write_guard.write_guard("researcher"):
+                (root / "scripts" / "a.py").write_text("x = 3\n", encoding="utf-8")
+        self.assertEqual((root / "scripts" / "a.py").read_text(encoding="utf-8"), "x = 3\n", "开发会话保留期间不回滚")
+        (manifest,) = self._manifests()
+        self.assertTrue(manifest["dev_hold"])
+        self.assertTrue(manifest["files"][0]["action"].startswith("留底"))
+
+    def test_run_hermes_wraps_the_agent_with_the_guard(self):
+        import contextlib
+        import io
+        import subprocess
+        from topic_pipeline import constants as c, hermes_runner
+        root = self._repo()
+        real_run = subprocess.run
+
+        def fake_run(cmd, *args, **kw):
+            if cmd[:1] == ["hermes"]:                       # 假 agent：做产物的同时改了一行代码
+                (root / "scripts" / "a.py").write_text("x = 9\n", encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 0, stdout="做完了", stderr="")
+            return real_run(cmd, *args, **kw)
+        with mock.patch.object(c, "PROJECT_ROOT", root), \
+                mock.patch.dict(os.environ, {hermes_runner.NO_HERMES_ENV: ""}), \
+                mock.patch.object(subprocess, "run", side_effect=fake_run), contextlib.redirect_stdout(io.StringIO()):
+            res = hermes_runner.run_hermes("writer", "写方案", note="深研 scheme")
+        self.assertTrue(res["success"], res)
+        self.assertEqual((root / "scripts" / "a.py").read_text(encoding="utf-8"), "x = 1\n", "agent 的越界改动被回滚")
+        (manifest,) = self._manifests()
+        self.assertEqual((manifest["profile"], manifest["note"]), ("writer", "深研 scheme"))
+
+    def test_agent_prompts_state_the_write_boundary(self):
+        """提示词先把话说清楚：只写课题目录；觉得管线不对，写进产物的「遗留项」，不动手改。"""
+        from topic_pipeline import card, deep_research, gap_repair
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        prompt = deep_research._prompt("scheme", tdir, card.parse_card(tdir / "topic-card.md"))
+        self.assertIn("【写入边界】只写课题目录", prompt)
+        self.assertIn("不要动手改", prompt)
+        self.assertIn("临时脚本写到系统临时目录", prompt)
+        self.assertIn("也不得改项目代码、脚本与配置", gap_repair.gap_note("scheme", {"evidence": {"A3": "存在缺判据的步骤"}}, tdir))
+
+
 if __name__ == "__main__":
     unittest.main()

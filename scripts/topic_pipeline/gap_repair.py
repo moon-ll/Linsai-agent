@@ -143,7 +143,7 @@ def gap_note(step: str, p: Dict[str, Any], tdir: Path, extra: str = "") -> str:
     if extra:
         lines.append(extra)
     targets = "、".join(str(tdir / rel) for rel in RESEARCH_TARGETS[step])
-    lines.append(f"只改写以下文件（绝对路径）：{targets}。不得写入 research_proposals/（v7 遗留只读域）。")
+    lines.append(f"只改写以下文件（绝对路径）：{targets}。不得写入 research_proposals/（v7 遗留只读域）；也不得改项目代码、脚本与配置——觉得管线哪里不对，写进产物的「遗留项」，不要动手改。")
     return "\n".join(lines) + "\n"
 
 

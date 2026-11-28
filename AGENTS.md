@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-11-27（v8.0.167 验收门认得真实产物的写法 + 缺口自动修复 + 并发护栏；v8.0.166 每日问题发现上线——发现端改语义发现；v8.0.165 输入链改为每日运行）
+> 最后更新：2026-11-28（v8.0.182 agent 越界写入护栏；v8.0.181 文献补正认得预印本改标题；v8.0.178 完善；v8.0.167 验收门认得真实产物的写法 + 缺口自动修复 + 并发护栏；v8.0.166 每日问题发现上线——发现端改语义发现；v8.0.165 输入链改为每日运行）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -232,6 +232,13 @@ B2 的提示词附上本库既有课题清单，并列出课题目录里实际�
 `--llm` 开启 R3.5（质量优先档，耗 token）；不加该参数时全链零 LLM。
 
 **写入边界**：`research_proposals/` 是 v7 遗留只读对照区，v8 流程不得写入。
+**agent 越界写入护栏（v8.0.182）**：深研 / 修复的 agent 是带文件工具的通用 agent，提示词写明只写课题目录；
+`hermes_runner.run_hermes` 在每次 agent 运行前后比对受保护路径（`scripts/` `.hermes/` `docs/` `skills/` `persona/`
+`references/` `memory/config/` `research_proposals/` 项目根 `tmp/` 及 `AGENTS.md` 等根文件）的 git 状态，运行期间
+新出现的改动留底到 `research_topics/_audit/overflow-writes/<时间戳>/` 后回滚。知识库不在列（KB 的 cron 与深研可能
+同时写）。**开发会话在管线运行期间改生产代码：先建保留文件 `research_topics/_audit/dev-hold`（只留底不回滚），
+提交后删掉。** 起因：2026-11-28 每日深研的方案 agent 顺手改了 `assemble.py` 与 `kb_methods_pack.py`，未经审查即被
+当天全部管线进程加载。
 R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给文件名时 agent
 会自行搜到 legacy 域同名旧稿并改写它（2026-11-23 实测三例，R3.6 兜底回滚）。
 
@@ -318,8 +325,8 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.181，2026-11-28）**：
-- `--module`：**3894/3894 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+**当前基线（v8.0.182，2026-11-28）**：
+- `--module`：**3898/3898 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
   v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
   v8.0.166 每日问题发现 `TestDiscovery` 10 例 + cron wrapper 2 条断言、v8.0.167 `test_native_formats` 42 例、
   v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例、v8.0.170 批量修复与自愈 4 例、v8.0.171 产出效率 2 例 + 参考文献核实 4 例 + 带序号步骤标题 1 例、v8.0.173 文献修正 2 例、v8.0.174 缺标题条目补全 1 例；
@@ -362,7 +369,7 @@ python3 -m py_compile scripts/*.py
 | 分类 | 说明 |
 |------|------|
 | **工作台核心** | `copilot_engine.py`、`session_manager.py`、`memory_manager.py`、`task_manager.py` 等 |
-| **课题管线（v8）** | `topic_pipeline/` 包 + `topic_pipeline.py` shim + `workbench_monitor.py`；hermes 调用统一走 `topic_pipeline.hermes_runner`（含 API 错误特征检测 + step_usage 计量） |
+| **课题管线（v8）** | `topic_pipeline/` 包 + `topic_pipeline.py` shim + `workbench_monitor.py`；hermes 调用统一走 `topic_pipeline.hermes_runner`（含 API 错误特征检测 + step_usage 计量 + v8.0.182 越界写入护栏 `write_guard`） |
 | **文献/知识库链** | `deep_read_pipeline.py`、`literature_*.py`、`external_fetcher.py`、`kb_*.py`、`weekend_pipeline/`（输入端） |
 | **共享基础设施** | `common.py`、`paths.py`、`llm_gateway.py`、`hermes_bridge.py`、`skill_loader.py`、`step_usage.py` |
 | **Web 路由 Mixin** | `web_routes_*.py`，仅被 `web_server.py` 聚合 |

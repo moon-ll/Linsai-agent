@@ -67,6 +67,8 @@ def run_hermes(profile: str, prompt: str, timeout: int = 900, note: str = "") ->
             角色记账，而同一个角色会被不同流程使用；不标记就分不清「新包深研」与别的批处理
             （2026-11-28 实测：近 7 天 219 次 writer 调用里 213 次是 11-23 的一次性批处理）。
     环境变量 LINSAI_NO_HERMES 置位时不启动 agent，直接返回失败（测试进程保险丝）。
+    v8.0.182：agent 运行前后包一道越界写入护栏（write_guard）——agent 改了课题目录以外的代码 / 配置，
+    留底后回滚。
     """
     if hermes_disabled_by_env():
         return {"success": False, "output": "", "blocked_by": NO_HERMES_ENV,
@@ -76,20 +78,22 @@ def run_hermes(profile: str, prompt: str, timeout: int = 900, note: str = "") ->
     cmd: List[str] = ["hermes", "--profile", profile, "-z", prompt]
     env = hermes_subprocess_env()
     t0 = time.time()
-    try:
-        result = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=timeout,
-            env=env, cwd=str(PROJECT_ROOT),
-        )
-        elapsed = round(time.time() - t0, 2)
-    except subprocess.TimeoutExpired:
-        _record(profile, 0.0, False, 0, len(prompt), f"超时 {timeout}s", note=note)
-        return {"success": False, "output": "", "error": f"hermes agent 超时（{timeout}s）",
-                "elapsed_s": round(time.time() - t0, 2)}
-    except FileNotFoundError:
-        return {"success": False, "output": "", "error": "未找到 hermes 命令", "elapsed_s": 0.0}
-    except Exception as e:  # noqa: BLE001
-        return {"success": False, "output": "", "error": str(e), "elapsed_s": round(time.time() - t0, 2)}
+    from .write_guard import write_guard
+    with write_guard(profile, note):
+        try:
+            result = subprocess.run(
+                cmd, capture_output=True, text=True, timeout=timeout,
+                env=env, cwd=str(PROJECT_ROOT),
+            )
+        except subprocess.TimeoutExpired:
+            _record(profile, 0.0, False, 0, len(prompt), f"超时 {timeout}s", note=note)
+            return {"success": False, "output": "", "error": f"hermes agent 超时（{timeout}s）",
+                    "elapsed_s": round(time.time() - t0, 2)}
+        except FileNotFoundError:
+            return {"success": False, "output": "", "error": "未找到 hermes 命令", "elapsed_s": 0.0}
+        except Exception as e:  # noqa: BLE001
+            return {"success": False, "output": "", "error": str(e), "elapsed_s": round(time.time() - t0, 2)}
+    elapsed = round(time.time() - t0, 2)
 
     output = (result.stdout or "").strip()
     if result.returncode == 0:
