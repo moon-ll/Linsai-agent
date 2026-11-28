@@ -360,12 +360,16 @@ def deep_dive(
     dry_run: bool = False,
     runner=None,
     note: Optional[str] = None,
+    usage_tag: Optional[str] = None,
 ) -> Dict[str, Any]:
     """对指定课题执行单遍深研（默认 B1→B2→B3 顺序，跳过已完成步骤）。
 
     Args:
         runner: 可注入的 hermes 执行函数（测试用 mock）；默认 run_hermes
         note: 追加到各步 prompt 的附加说明（缺口定向重研用，见 gap_repair）
+        usage_tag: 计量账本里的用途标记（v8.0.188）：缺省按有无 note 记「深研 / 修复」；
+            「完善」（--refine：旧课题对准新问题定位重做）须单独标出来，否则总览的效率一节
+            会把它算进「修复」——2026-11-28 完善 16 个旧课题的约 7 小时全被记成了修复
     Returns:
         {topic_id, steps_run, steps_ok, verify, gaps, next, relocated?}
         relocated：步骤执行期间课题目录已被搬走（被晋级 / 归档 / 否决），本次深研到此为止
@@ -395,14 +399,14 @@ def deep_dive(
     if not dry_run:
         _set_running(topic_id, os.getpid())
     try:
-        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note)
+        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note, usage_tag)
     finally:
         if not dry_run:
             _clear_running(topic_id)
 
 
 def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[str],
-                dry_run: bool, runner, note: Optional[str]) -> Dict[str, Any]:
+                dry_run: bool, runner, note: Optional[str], usage_tag: Optional[str] = None) -> Dict[str, Any]:
     run_log: List[Dict[str, Any]] = []
     gaps: List[str] = []
     for step in steps:
@@ -421,9 +425,9 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
             continue
         profile = STEP_PROFILE_MAP[step]
         prompt = _prompt(step, tdir, fields, note)
-        # 用途标记进计量账本：「修复」= 带缺口说明的定向重研，「深研」= 其余
+        # 用途标记进计量账本：「修复」= 带缺口说明的定向重研，「深研」= 其余，「完善」= 调用方指定（--refine）
         res = _call_runner(runner, profile, prompt, STEP_TIMEOUTS.get(step, 900),
-                           f"{'修复' if note else '深研'} {step}")
+                           f"{usage_tag or ('修复' if note else '深研')} {step}")
         # v8.0.167：步骤执行期间目录可能已被搬走（工作台复检晋级 / 人工归档）——按状态重新定位；
         # 搬走了就到此为止，不判缺口、不往旧路径写任何东西
         cur = state.topic_dir(topic_id)

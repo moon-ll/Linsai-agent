@@ -30,8 +30,9 @@ OVERVIEW_NAME = "启动包总览.md"
 
 #: 「近 N 天产出效率」的统计窗口（天）
 EFFICIENCY_DAYS = 7
-#: 计量账本里 agent 调用的用途标记：`深研 <步骤>` / `修复 <步骤>`（deep_research 打的）；没有标记的是别的流程
-_TAG_RE = re.compile(r"^(深研|修复)\s+(\w+)$")
+#: 计量账本里 agent 调用的用途标记：`深研 <步骤>` / `修复 <步骤>` / `完善 <步骤>`（deep_research 打的；完善 = --refine，
+#: v8.0.188）；没有标记的是别的流程
+_TAG_RE = re.compile(r"^(深研|修复|完善)\s+(\w+)$")
 #: 深研步骤 → 标签（用途标记里记的是步骤名，不是 profile 名）
 _STEP_LABEL = {"background": "背景调研", "problem": "问题定位", "scheme": "方案分解"}
 #: 深研 / 修复各步骤对应的 hermes profile（计量账本里的 name）
@@ -367,7 +368,7 @@ def render(d: Dict[str, Any]) -> str:
 
         tagged = eff.get("tagged") or {}
         unt = eff.get("untagged") or {"n": 0, "min": 0.0}
-        groups = [g for g in (_group(tagged, "深研"), _group(tagged, "修复")) if g]
+        groups = [g for g in (_group(tagged, "深研"), _group(tagged, "修复"), _group(tagged, "完善")) if g]
         fail = int(eff.get("agent_fail", 0) or 0)
         lines.append(f"- **模型时间**（agent）：合计 {eff.get('agent_minutes', 0):.0f} 分钟"
                      + (f"——{'；'.join(groups)}" if groups else "")

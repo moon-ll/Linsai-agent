@@ -254,6 +254,20 @@ class TestGapRepair(_FixtureBase):
         self.assertIn("research_proposals/", note)
 
     # ------------------------------------------------ R3.7 补缺失条目
+    def test_usage_tag_distinguishes_refine_from_repair_in_the_ledger(self):
+        """计量账本的用途标记：带缺口说明的定向重研记「修复 <步骤>」，调用方指定了用途（完善）就记「完善 <步骤>」。"""
+        tid = self._register()["topic_id"]
+        seen = []
+        base = self._mock_runner(tid)
+
+        def spy_runner(profile, prompt, timeout=900, note=""):
+            seen.append(note)
+            return base(profile, prompt, timeout)
+        with mock.patch.object(deep_research, "run_hermes", spy_runner):
+            deep_research.deep_dive(tid, steps=["background"], note="【缺口】背景不足", usage_tag="完善")
+            deep_research.deep_dive(tid, steps=["problem"], note="【缺口】陈述不是问句")
+        self.assertEqual(seen, ["完善 background", "修复 problem"])
+
     def test_dangling_real_keys_are_filled_or_downgraded(self):
         """R3.7（v8.0.183）：方案引用了文献库里没有的实键（keldysh 包 2026-11-28：Wachter2012RescatteringNanotip）。
         agent 只往文献库追加条目：键名对得上且带溯源行的收下；既有条目被动过则按原样写回；它声明核实不到的引用改成
@@ -1454,19 +1468,32 @@ class TestOverviewEfficiency(_FixtureBase):
             row(now - _dt.timedelta(hours=4), "llm_router", "glm", 12),
             row(now - _dt.timedelta(hours=5), "hermes_agent", "writer", 480, note="深研 scheme"),
             row(now - _dt.timedelta(hours=6), "hermes_agent", "analyst", 300, note="修复 problem"),
+            row(now - _dt.timedelta(hours=7), "hermes_agent", "researcher", 900, note="完善 background"),
             row(now - _dt.timedelta(days=9), "hermes_agent", "writer", 9999, note="深研 scheme"),   # 窗口外
             "not json",
         ]) + "\n", encoding="utf-8")
         eff = overview.efficiency(ledger_files=[ledger, Path("/nope/lc-missing.jsonl")])
-        self.assertEqual((eff["agent_calls"], eff["agent_fail"]), (5, 1))
-        self.assertAlmostEqual(eff["agent_minutes"], (600 + 780 + 60 + 480 + 300) / 60)
+        self.assertEqual((eff["agent_calls"], eff["agent_fail"]), (6, 1))
+        self.assertAlmostEqual(eff["agent_minutes"], (600 + 780 + 60 + 480 + 300 + 900) / 60)
         self.assertEqual(eff["steps"]["analyst"], {"n": 3, "min": 19.0, "fail": 1}, "按角色：总数（含带标记的）")
+        self.assertEqual(eff["steps"]["researcher"], {"n": 2, "min": 25.0, "fail": 0})
         self.assertEqual(eff["steps"]["writer"], {"n": 1, "min": 8.0, "fail": 0}, "窗口外的不计")
-        self.assertEqual(eff["tagged"], {"深研": {"scheme": {"n": 1, "min": 8.0}}, "修复": {"problem": {"n": 1, "min": 5.0}}},
-                         "带用途标记的按「深研 / 修复 + 步骤」分组")
+        self.assertEqual(eff["tagged"], {"深研": {"scheme": {"n": 1, "min": 8.0}}, "修复": {"problem": {"n": 1, "min": 5.0}},
+                                         "完善": {"background": {"n": 1, "min": 15.0}}},
+                         "带用途标记的按「深研 / 修复 / 完善 + 步骤」分组")
         self.assertEqual(eff["untagged"], {"n": 3, "min": 24.0}, "没标记的单列，不冒充日常深研")
         self.assertEqual(eff["llm_calls"], 1)
         self.assertAlmostEqual(eff["llm_minutes"], 0.2)
+
+    def test_render_lists_refine_time_apart_from_repair(self):
+        """完善（--refine）的模型时间单列，不混进「修复」（v8.0.188：2026-11-28 完善 16 个旧课题的约 7 小时被记成了修复）。"""
+        from topic_pipeline import overview
+        fake = {"days": 7, "since": "2000-01-01T00:00:00Z", "steps": {}, "untagged": {"n": 0, "min": 0.0},
+                "tagged": {"完善": {"scheme": {"n": 2, "min": 20.0}}, "修复": {"scheme": {"n": 1, "min": 10.0}}},
+                "agent_minutes": 30.0, "agent_fail": 0, "llm_calls": 0, "llm_minutes": 0.0, "new_candidates": 0}
+        with mock.patch.object(overview, "efficiency", return_value=dict(fake)):
+            text = overview.render(overview.collect())
+        self.assertIn("修复：10 分钟（方案分解 1 次 10 分）；完善：20 分钟（方案分解 2 次 20 分）", text)
 
     def test_render_reports_new_candidates_and_first_pass(self):
         from topic_pipeline import overview
@@ -2244,7 +2271,8 @@ class TestRefcheck(_FixtureBase):
             self.assertFalse((tdir / "_attempts").exists(), "dry-run 不动产物")
             n_before = len(calls)
             buf = io.StringIO()
-            with contextlib.redirect_stdout(buf):
+            with mock.patch.object(gap_repair, "auto_repair", wraps=gap_repair.auto_repair) as spy, \
+                    contextlib.redirect_stdout(buf):
                 rc = cli.main(["--refine", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
@@ -2258,6 +2286,7 @@ class TestRefcheck(_FixtureBase):
         self.assertTrue(any(a.endswith("03_scheme/scheme.md") for a in archived), "旧方案留底")
         self.assertTrue(any(a.endswith("01_background/literature-map.md") for a in archived), "旧领域地图留底")
         self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"])
+        self.assertEqual(spy.call_args.kwargs.get("usage_tag"), "完善", "完善的 agent 调用在计量账本里标「完善」，不标「修复」")
         # 已完善过的（方案已是 v8 原生稿、有领域地图）不重做；深研进行中的跳过——多路并行时同一课题不会被做两遍
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):

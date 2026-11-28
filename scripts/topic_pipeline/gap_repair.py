@@ -435,7 +435,8 @@ def fill_missing_entries(tdir: Path, runner=None, project_root: Optional[Path] =
 
 def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
                 project_root: Optional[Path] = None, force: bool = False,
-                verdict: Optional[Dict[str, Any]] = None, extra_note: str = "") -> Dict[str, Any]:
+                verdict: Optional[Dict[str, Any]] = None, extra_note: str = "",
+                usage_tag: str = "") -> Dict[str, Any]:
     """对自检不过的课题执行自动修复：内容缺口定向重研 + 引用 / 链接缺口零 LLM 修复链。
 
     不组装、不复检（零 LLM 链内的 R4 重组装除外）——由调用方在修复后重做。
@@ -490,7 +491,8 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
         moved = _archive(tdir, step, stamp)
         try:
             res = deep_research.deep_dive(topic_id, steps=[step], dry_run=False, runner=runner,
-                                          note=gap_note(step, p, tdir, extra_note))
+                                          note=gap_note(step, p, tdir, extra_note),
+                                          usage_tag=usage_tag or None)
         except Exception as e:  # noqa: BLE001 —— 修复失败不得打断主流程
             res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": [step]}
         ok = step not in (res.get("gaps") or [])

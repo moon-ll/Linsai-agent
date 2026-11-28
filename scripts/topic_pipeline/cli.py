@@ -239,7 +239,8 @@ def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
         print(f"✓ {tid} 已完善过（背景调研与方案已是 v8 原生稿），不重做")
         return 0
     t0 = time.time()
-    rep = gap_repair.auto_repair(tid, force=True, verdict=verdict, extra_note=gap_repair.REFINE_NOTE)
+    rep = gap_repair.auto_repair(tid, force=True, verdict=verdict, extra_note=gap_repair.REFINE_NOTE,
+                                 usage_tag="完善")
     if rep.get("error") or rep.get("skipped"):
         print("✗", rep.get("error") or rep.get("skipped"))
         return 1
