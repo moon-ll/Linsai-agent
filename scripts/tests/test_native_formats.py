@@ -2159,12 +2159,14 @@ class TestRefcheck(_FixtureBase):
             assert head.endswith("}"), head
             head = head[:-1].rstrip()
             orig = head + ("" if head.endswith(",") else ",") + "\n  doi = {10.1000/demo.1},\n}\n"
-        # 复制一条：换个键、去掉 journal 字段（信息更少）、正文（问题定位）引用它
-        dup = "ref1-" + keep
+        # 复制一条：换个键（带 ref<N> 后缀，正文里的 [7] 会解析到它）、去掉 year 字段（信息更少）、正文引用它
+        dup = keep + "ref7"
         body = re.sub(r"^@\w+\{[^,]+,", "@article{" + dup + ",", orig, count=1)
-        body = re.sub(r"\n\s*journal\s*=\s*\{[^}]*\},?", "", body)
+        body = re.sub(r"\n\s*year\s*=\s*\{[^}]*\},?", "", body)
         problem = tdir / "02_problem" / "problem.md"
-        problem.write_text(problem.read_text(encoding="utf-8") + f"\n另见 [ref:{dup}] 与 [ref:{keep}]。\n", encoding="utf-8")
+        problem.write_text(problem.read_text(encoding="utf-8") + (
+            f"\n另见 [ref:{keep}] 与 [7] 与 [ref:7]。另见 [R2]。\n\n"
+            f"| 引用 | 文献 | bib 键 |\n|---|---|---|\n| [R2] | Demo A | {dup} |\n"), encoding="utf-8")
         bib.write_text(bib.read_text(encoding="utf-8").replace(entries[keep], orig, 1) + body, encoding="utf-8")
         self.assertEqual([(m["keep"], m["drop"]) for m in dedupe.planned(tid)], [(keep, dup)])
         assemble.assemble_report(tid)
@@ -2182,7 +2184,10 @@ class TestRefcheck(_FixtureBase):
         self.assertTrue(fx.get("success"), fx)
         self.assertEqual(fx["deduped"], [(keep, dup)], fx)
         self.assertNotIn("article{" + dup + ",", bib.read_text(encoding="utf-8"))
-        self.assertIn(f"另见 [ref:{keep}] 与 [ref:{keep}]。", problem.read_text(encoding="utf-8"), "正文引用改成保留键")
+        after = problem.read_text(encoding="utf-8")
+        self.assertIn(f"另见 [ref:{keep}] 与 [ref:{keep}] 与 [ref:{keep}]。另见 [ref:{keep}]。", after,
+                      "按编号、按标签的引用都改成保留键的实键引用")
+        self.assertIn(f"| [R2] | Demo A | {keep} |", after, "索引表里写出的键名换成保留键")
         self.assertEqual(dedupe.planned(tid), [], "可重复执行")
         self.assertFalse(refcheck._has_duplicates(tid))
         self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "合并后仍然达标")

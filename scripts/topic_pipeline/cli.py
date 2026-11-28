@@ -189,7 +189,7 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
                 print(f"    ✗ {fx['rolled_back']}")
             for f in fx.get("skipped") or []:
                 print(f"    ✗ 未能改写 {f['key']}: {f.get('why', '')}")
-            if not dry_run:
+            if not dry_run and fx.get("summary"):
                 print(f"    {'✓' if not (fx.get('summary') or {}).get(refcheck.ST_MISMATCH) else '◐'} 修正后：{refcheck.summary_line(fx.get('summary') or {})}")
     if not dry_run and ids:
         sc = snapshot.commit_topics(ids, "topics: 参考文献核实报告",

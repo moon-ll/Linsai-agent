@@ -121,23 +121,45 @@ def plan_dedupe(entries: List[Tuple[str, str]], cited: Set[str]) -> List[Dict[st
     return plan
 
 
-def cited_keys(tdir: Path) -> Set[str]:
-    """按 A4 的口径，正文实际引用到的 bib 键。"""
+_DIRECT_KEY_RE = r"(?<![A-Za-z0-9_\-]){}(?![A-Za-z0-9_\-])"
+
+
+def cited_keys(tdir: Path, page_equivalence: bool = True) -> Set[str]:
+    """按 A4 的口径，正文实际引用到的 bib 键。
+
+    page_equivalence=False 时不认「条目 source 指向的知识库页被正文 [[链接]] 引用」这一路：
+    去重判断「并入的键改写后是否还有自己的引用」时用——保留键与它是同一篇文献、同一个知识库页，
+    那条链接引用由保留键继承，不能算并入的键仍被引用。
+    """
     bib = tdir / "04_references" / "references.bib"
     entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
     keys = [k for k, _ in entries]
     body = citations.body_text(tdir, include_report=False)
     num_map = citations.build_number_map(tdir, keys)
-    res = citations.resolve_citations(body, keys, num_map,
-                                      extra_cited=citations.other_cited_keys(body, entries))
+    if page_equivalence:
+        extra = citations.other_cited_keys(body, entries)
+    else:
+        extra = {k for k in keys if len(k) >= 6 and re.search(_DIRECT_KEY_RE.format(re.escape(k)), body)}
+    res = citations.resolve_citations(body, keys, num_map, extra_cited=extra)
     uncited = set(res["uncited_bib"])
     return {k for k in keys if k not in uncited}
 
 
-def _rewrite(text: str, item: Dict[str, str]) -> str:
-    """把引用标记里的 drop 键换成 keep 键：`[ref:键]`、`[ref:键;键2]`。键须独占一个词位。"""
+def _rewrite(text: str, item: Dict[str, str], tokens: Optional[List[str]] = None) -> str:
+    """把对 drop 键的引用改成 keep 键。三类写法都认（键 / 记号须独占一个词位）：
+    `[ref:键]`、`[ref:键;键2]`；按编号 / 标签引用的 `[3]`、`[ref:3]`、`[R1]`（记号当前解析到 drop 键时；
+    表格行里的编号是编号表本身、不是引用，不动）；以及行内与「引用索引」表里直接写出的键名。"""
     drop = re.escape(item["drop"])
-    return re.sub(r"(\[ref:[^\]]*?)(?<![\w-])" + drop + r"(?![\w-])", lambda m: m.group(1) + item["keep"], text)
+    # 词位边界只看 ASCII：`\w` 在 Python 3 里连汉字也算，键紧挨着汉字写（「见Sodemann2015ref3所示」）就替换不到
+    text = re.sub(r"(\[ref:[^\]]*?)(?<![A-Za-z0-9_\-])" + drop + r"(?![A-Za-z0-9_\-])",
+                  lambda m: m.group(1) + item["keep"], text)
+    text = re.sub(r"(?<![A-Za-z0-9_\-])" + drop + r"(?![A-Za-z0-9_\-])", item["keep"], text)
+    for tok in tokens or []:
+        alt = r"\[(?:ref:)?" + re.escape(tok) + r"\]"
+        text = "\n".join(
+            line if line.lstrip().startswith("|") else re.sub(alt, "[" + "ref:" + item["keep"] + "]", line)
+            for line in text.split("\n"))
+    return text
 
 
 def apply_dedupe(tdir: Path, plan: List[Dict[str, str]], stamp: Optional[str] = None) -> Dict[str, Any]:
@@ -160,6 +182,9 @@ def apply_dedupe(tdir: Path, plan: List[Dict[str, str]], stamp: Optional[str] = 
             return out                            # 计划与文献库对不上：什么都不动
     backup.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(bib, backup)
+    # 哪些编号 / 标签记号当前解析到要并入的键（旧稿常按编号或 [R1] 这类标签引用旧条目）
+    num_map = citations.build_number_map(tdir, list(entries))
+    tokens = {it["drop"]: sorted(t for t, k in num_map.items() if k == it["drop"] and t != it["drop"]) for it in plan}
     for p in citations.body_files(tdir):
         try:
             src = p.read_text(encoding="utf-8")
@@ -167,14 +192,14 @@ def apply_dedupe(tdir: Path, plan: List[Dict[str, str]], stamp: Optional[str] = 
             continue
         new = src
         for item in plan:
-            new = _rewrite(new, item)
+            new = _rewrite(new, item, tokens.get(item["drop"]))
         if new != src:
             dst = root / p.relative_to(tdir)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, dst)
             _write_atomic(p, new)
             out["files"].append(str(p.relative_to(tdir)))
-    still = cited_keys(tdir)                      # 改写后仍被引用的（如被显式索引表引用）留着不动
+    still = cited_keys(tdir, page_equivalence=False)   # 改写后仍被引用的（如被显式索引表引用）留着不动
     for item in plan:
         if item["drop"] in still:
             continue
@@ -259,6 +284,10 @@ def _self_check() -> None:
     rewrote = [_rewrite("见 [ref:ref1-Sodemann2015]。", item), _rewrite("[ref:ref1-Sodemann2015; Sur2026]", item),
                _rewrite("[ref:Xref1-Sodemann2015]", item)]
     assert rewrote == ["见 [ref:Sodemann2015ref3]。", "[ref:Sodemann2015ref3; Sur2026]", "[ref:Xref1-Sodemann2015]"], rewrote
+    table = "| [R1] | 文献 | ref1-Sodemann2015 |\n正文 [R1]、[3] 与 [ref:3]；表格外。\n| 3 | 编号表的一行 |"
+    out = _rewrite(table, item, ["R1", "3"])
+    assert out == ("| [R1] | 文献 | Sodemann2015ref3 |\n正文 [ref:Sodemann2015ref3]、[ref:Sodemann2015ref3] 与 [ref:Sodemann2015ref3]；表格外。\n"
+                   "| 3 | 编号表的一行 |"), out
     print("✓ topic_pipeline.dedupe 自检通过")
 
 
