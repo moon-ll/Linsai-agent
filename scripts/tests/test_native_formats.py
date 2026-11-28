@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -1629,15 +1630,16 @@ class TestRefcheck(_FixtureBase):
                                           "authors": ["porat", "lewenstein"], "year": "2018"}]}
             meta = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry",
                                                     "authors": ["locher", "keller"], "year": "2015"}}
+            no_hits = {"arxiv": lambda t: [], "doi": lambda t: []}        # 检索成功、没有同题文献
             # dry-run：给出计划但不改
-            plan = refcheck.fix_topic(tid, dry_run=True, hits=hits, meta=meta, sleep=lambda s: None)
+            plan = refcheck.fix_topic(tid, dry_run=True, hits=hits, meta=meta, sleep=lambda s: None, searchers=no_hits)
             self.assertTrue(plan["dry_run"])
             self.assertEqual(sorted(f["kind"] for f in plan["plan"]), ["id", "title", "unresolved"],
                              "没有标识符的条目按标题检索不到同题文献 → 须人工核对（v8.0.179）")
             self.assertEqual(bib.read_text(encoding="utf-8"), BIB_REF)
             self.assertFalse((tdir / "_attempts").exists())
             # 真修：标识符与标题各改一处，原稿留底，报告更新
-            fx = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None)
+            fx = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None, searchers=no_hits)
             self.assertEqual([f["kind"] for f in fx["changed"]], ["id", "title"], fx)
             self.assertEqual([(f["kind"], f["key"]) for f in fx["unresolved"]], [("unresolved", "NoIdentifier")])
             new_bib = bib.read_text(encoding="utf-8")
@@ -1651,7 +1653,7 @@ class TestRefcheck(_FixtureBase):
             report = json.loads((tdir / refcheck.REPORT_REL).read_text(encoding="utf-8"))
             self.assertEqual(len(report["fixes"]["changed"]), 2)
             # 再跑一次：没有不一致，什么都不做
-            again = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None)
+            again = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None, searchers=no_hits)
             self.assertEqual((again["changed"], again["plan"], again["queried"]), ([], [], 0),
                              "上次确认补不下的条目在有效期内不再查")
             buf = io.StringIO()
@@ -1882,6 +1884,195 @@ class TestRefcheck(_FixtureBase):
             self.assertIn(needle, buf.getvalue())
         self.assertEqual(bib.read_text(encoding="utf-8"), before)
 
+    def test_garbage_title_wrong_arxiv_and_identifiers_from_key_or_page_name(self):
+        """v8.0.181，都拿 2026-11-28 的真实条目当样本：
+        ① 标题字段里是作者名 / 截断的公式 / 中文概述（回填时解析坏了），而标识符对应的官方标题就在备注的编号行原文里 → 改用官方标题；
+        ② arXiv 号与标题不符的四种情形：arXiv 记录登记的 DOI 正是条目的 DOI → 同一篇的预印本，不动（same_work）；
+           知识库页名里有对的号 → 改正；arXiv 记录登记的是别的 DOI → 删去（DOI 保留）；作者「X et al.」又没有登记 DOI → 留给人
+           （第一作者姓氏不能取成 al——凭那个 al 曾把 4 条正确的 arXiv 号判成另一篇论文）；
+        ③ 标题粘了「*et al.* … *Phys. Rev. B* 109」的不算不一致；
+        ④ 条目键 / source 里的知识库页名也能给出候选号；⑤ 查询失败记「下次再查」，不记「确认补不下」；⑥ 查过的元数据走缓存。"""
+        from topic_pipeline import refcheck
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(
+            "@article{GarbageTitle2025,\n  title = {Han, J.-B. Ji, A}, author = {Han et al.}, year = {2025},\n"
+            "  doi = {10.1038/s41586-025-09455-4},\n"
+            "  note = {编号行原文: M. Han, J.-B. Ji, A. Blech, et al., Attosecond control and measurement of chiral "
+            "photoionization dynamics, Nature 645, 95–100 (2025). DOI: 10.1038/s41586-025-09455-4},\n"
+            "  source = {references-source.md [3] }\n}\n"
+            "@article{WrongArxivUrl2015,\n  title = {All-optical reconstruction of a crystal band structure},\n"
+            "  author = {Vampa, S.}, year = {2015},\n  doi = {10.1103/PhysRevLett.114.173902},\n"
+            "  url = {https://arxiv.org/abs/1502.02180},\n"
+            "  source: KB wiki/papers/2015-1505_06275-all-optical-reconstruction-of-crystal-band-structu\n}\n"
+            "@article{WrongArxivOtherPaper2016,\n  title = {Eliminating the dipole phase in attosecond pulse characterization using Rydberg wave packets},\n"
+            "  author = {Pabst, S.}, year = {2016},\n  doi = {10.1103/PhysRevA.94.013411}, eprint = {1602.08144},\n"
+            "  archivePrefix = {arXiv}, url = {https://arxiv.org/abs/1602.08144}\n}\n"
+            "@article{AmbiguousPreprint2018,\n  title = {Attosecond time-resolved photoelectron holography},\n"
+            "  author = {Porat, G.}, year = {2018},\n  doi = {10.1038/s41467-018-05185-6},\n"
+            "  eprint = {1808.04690}\n}\n"
+            "@article{EtalAmbiguous2019,\n  title = {Nonlinear photoresponse of type-II Weyl semimetals},\n"
+            "  author = {Ma et al.}, year = {2019},\n  doi = {10.1038/s41563-019-0300-1},\n"
+            "  eprint = {1806.08508}\n}\n"
+            "@article{RetitledPreprint2017,\n  title = {Crystallographic defects and optical properties of 2D materials},\n"
+            "  author = {Zhang, Q.}, year = {2017},\n  doi = {10.1021/acs.nanolett.7b04932},\n"
+            "  eprint = {1701.02869}\n}\n"
+            "@article{JunkTitleSamePaper2024,\n  title = {*et al.* Observation of a giant band splitting in altermagnetic MnTe. *Phys. Rev. B* **109**, no},\n"
+            "  author = {Osumi et al.}, year = {2024},\n  doi = {10.1103/PhysRevB.109.115102}, eprint = {2308.10117},\n"
+            "  note = {编号行原文: Osumi, T., Souma, S., Aoyama, T. *et al.* Observation of a giant band splitting in altermagnetic MnTe. "
+            "*Phys. Rev. B* **109**, no. 11, 115102 (2024). DOI: 10.1103/PhysRevB.109.115102; arXiv:2308.10117 (v2, 2024-02-10). 【正式发表】}\n}\n"
+            "@article{GarbageTitleRetitled2026,\n  title = {+ 1.6\\hbar\\Omega_{R,0}}, author = {Tamaya et al.}, year = {2026},\n"
+            "  doi = {10.1021/acs.jpclett.6b00001}, eprint = {2601.02869},\n"
+            "  note = {编号行原文: Y. Tamaya, et al., Diabatic Mechanisms of Higher-Order Harmonic Generation in Solids. "
+            "J. Phys. Chem. Lett. (2026). DOI: 10.1021/acs.jpclett.6b00001; arXiv:2601.02869}\n}\n"
+            "@article{FromKeyName2025,\n  title = {Energy-embedded neural solvers for one-dimensional quantum systems},\n"
+            "  author = {{KB 蒸馏页题录}}, year = {2025},\n"
+            "  source = {knowledge/wiki/papers/2025-2405_24194-energy-embedded-neural-solvers-for-one-dimensional-quantum-s.md }\n}\n"
+            "@article{FromJournalPage2026,\n  title = {Optical control of a metastable phase in the charge density wave system 1T-TaS2},\n"
+            "  author = {Saha, K. and others}, journal = {Phys. Rev. B}, volume = {113}, pages = {035113}, year = {2026},\n"
+            "  source = {knowledge/wiki/papers/2026-PhysRevB_113_035113-optical-control-of-a-metastable-phase-in-the-charge-density.md }\n}\n"
+            "@book{NoIdBook2020, title = {Some book without identifiers}, author = {Cohen, Jacob}, year = {1988}, source = {x} }\n",
+            encoding="utf-8")
+        before = bib.read_text(encoding="utf-8")
+        # arXiv 记录：(标题, 作者, 年份, 该版本登记的正式发表 DOI)
+        ax = {"1502.02180": ("Ultrafast control of strong-field electron dynamics in solids", ["yakovlev", "kruchinin"], "2015", "10.1007/978-3-319-20173-3_12"),
+              "1505.06275": ("All-optical reconstruction of a crystal band structure", ["vampa"], "2015", ""),
+              "1602.08144": ("Attosecond pulse characterization with coherent Rydberg wavepackets", ["someoneelse"], "2016", "10.1103/physreva.93.053411"),
+              "1808.04690": ("Algorithms and image formation in orbital tomography", ["kliuiev", "porat"], "2018", ""),   # 没登记 DOI
+              "1806.08508": ("Berry Curvature Enhanced Nonlinear Photogalvanic Response of Type-II Weyl Cone", ["ma", "gu", "liu"], "2019", ""),
+              "1701.02869": ("Defects and optical properties of 2D semiconductors", ["zhang"], "2017", "10.1021/acs.nanolett.7b04932"),
+              "2308.10117": ("Observation of Giant Band Splitting in Altermagnetic MnTe", ["osumi", "souma"], "2024", "10.1103/physrevb.109.115102"),
+              "2405.24194": ("Energy-embedded neural solvers for one-dimensional quantum systems", ["wang"], "2025", ""),
+              "2601.02869": ("Light-induced dynamical Bloch oscillations", ["tamaya", "ishii"], "2026", "10.1021/acs.jpclett.6b00001")}
+        doi = {"10.1038/s41586-025-09455-4": ("Attosecond control and measurement of chiral photoionization dynamics", ["han"], "2025"),
+               "10.1103/physrevlett.114.173902": ("All-optical reconstruction of a crystal band structure", ["vampa"], "2015"),
+               "10.1103/physreva.94.013411": ("Eliminating the dipole phase in attosecond pulse characterization using Rydberg wave packets", ["pabst"], "2016"),
+               "10.1038/s41467-018-05185-6": ("Attosecond time-resolved photoelectron holography", ["porat"], "2018"),
+               "10.1038/s41563-019-0300-1": ("Nonlinear photoresponse of type-II Weyl semimetals", ["ma"], "2019"),
+               "10.1021/acs.nanolett.7b04932": ("Crystallographic defects and optical properties of 2D materials", ["zhang"], "2017"),   # 正题；arXiv 版改过标题
+               "10.1103/physrevb.109.115102": ("Observation of a giant band splitting in altermagnetic MnTe", ["osumi"], "2024"),
+               "10.1103/physrevb.113.035113": ("Optical control of a metastable phase in the charge density wave system 1T-TaS2", ["saha"], "2026"),
+               "10.1021/acs.jpclett.6b00001": ("Diabatic Mechanisms of Higher-Order Harmonic Generation in Solids", ["tamaya"], "2026")}
+        meta_of = lambda table, val: ({"title": table[val][0], "authors": table[val][1], "year": table[val][2],   # noqa: E731
+                                       "doi": table[val][3] if len(table[val]) > 3 else ""} if val in table else None)
+        fail = {"arxiv": lambda t: None, "doi": lambda t: None}            # 查询失败
+        no_hits = {"arxiv": lambda t: [], "doi": lambda t: []}             # 检索成功、没有同题文献
+        for patcher in (mock.patch.object(refcheck, "fetch_arxiv_title", lambda v: (("ok",) + ax[v][:1] + ax[v][3:]) if v in ax else ("not_found", "")),
+                        mock.patch.object(refcheck, "fetch_crossref_title", lambda v: ("ok", doi[v][0]) if v in doi else ("not_found", "")),
+                        mock.patch.object(refcheck, "fetch_meta_arxiv", lambda v: meta_of(ax, v)),
+                        mock.patch.object(refcheck, "fetch_meta_crossref", lambda v: meta_of(doi, v.lower())),   # DOI 不分大小写
+                        mock.patch.object(refcheck, "search_arxiv", lambda t: []),
+                        mock.patch.object(refcheck, "search_crossref", lambda t: []),
+                        mock.patch.object(refcheck.time, "sleep", lambda s: None)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.assertEqual(refcheck._first_surname("Osumi et al."), "osumi")
+        self.assertEqual(refcheck._first_surname("KB 蒸馏页题录"), "蒸馏页题录", "拿不准的作者不算可靠")
+        res = refcheck.check_topic(tid, sleep=lambda s: None)
+        rows = {r["key"]: r for r in res["entries"]}
+        st = lambda k: rows[k]["status"]   # noqa: E731
+        self.assertEqual([st(k) for k in ("GarbageTitle2025", "WrongArxivUrl2015", "WrongArxivOtherPaper2016",
+                                          "AmbiguousPreprint2018", "EtalAmbiguous2019")], [refcheck.ST_MISMATCH] * 5)
+        self.assertEqual([st("RetitledPreprint2017"), st("JunkTitleSamePaper2024")], [refcheck.ST_OK] * 2,
+                         "arXiv 记录登记的 DOI 正是条目的 DOI（预印本改了标题）、标题粘了期刊缩写：都算一致")
+        self.assertEqual([st(k) for k in ("FromKeyName2025", "FromJournalPage2026", "NoIdBook2020")], [refcheck.ST_NO_ID] * 3)
+        self.assertEqual(st("GarbageTitleRetitled2026"), refcheck.ST_OK, "arXiv 记录登记的 DOI 正是条目的 DOI：预印本改了标题也算一致")
+
+        # 检索失败的那次：确认不了的条目记「下次再查」，不进「确认补不下」的名单
+        fx = refcheck.fix_topic(tid, rows=res["entries"], searchers=fail)
+        plan = {(f["key"], f["kind"]): f for f in fx["plan"]}
+        self.assertEqual(
+            {k for k in plan},
+            {("GarbageTitle2025", "title"), ("WrongArxivUrl2015", "fix_arxiv"), ("WrongArxivOtherPaper2016", "unresolved"),
+             ("FromKeyName2025", "add_id"), ("FromJournalPage2026", "add_id"), ("NoIdBook2020", "unresolved"),
+             ("AmbiguousPreprint2018", "unresolved"), ("EtalAmbiguous2019", "unresolved")}, fx["plan"])
+        self.assertEqual(plan[("GarbageTitle2025", "title")]["official_title"], "Attosecond control and measurement of chiral photoionization dynamics")
+        self.assertEqual(plan[("WrongArxivUrl2015", "fix_arxiv")]["new_id"], "arxiv:1505.06275", "DOI 认定论文后，用知识库页名里的号改正")
+        for k in ("WrongArxivOtherPaper2016", "NoIdBook2020", "AmbiguousPreprint2018", "EtalAmbiguous2019"):
+            self.assertTrue(plan[(k, "unresolved")].get("retry"), f"{k}：标题检索失败 → 不下结论")
+        self.assertEqual(plan[("FromKeyName2025", "add_id")]["new_id"], "arxiv:2405.24194", "source 里的知识库 arXiv 页名")
+        self.assertEqual(plan[("FromJournalPage2026", "add_id")]["new_id"], "doi:10.1103/PhysRevB.113.035113", "source 里的 APS 期刊页名")
+        self.assertEqual(sorted(f["key"] for f in fx["changed"]),
+                         ["FromJournalPage2026", "FromKeyName2025", "GarbageTitle2025", "WrongArxivUrl2015"])
+
+        # 换成检索成功（没有同题文献）：登记了别的 DOI 的那条删去错误的 arXiv 号；作者重叠的两条、书，都留给人
+        stale2 = [dict(r) for r in res["entries"]]
+        next(r for r in stale2 if r["key"] == "GarbageTitleRetitled2026")["status"] = refcheck.ST_MISMATCH   # 旧缓存没有 DOI 链接
+        fx2 = refcheck.fix_topic(tid, rows=stale2, searchers=no_hits)
+        self.assertEqual(sorted((f["key"], f["kind"]) for f in fx2["changed"]),
+                         [("GarbageTitleRetitled2026", "title"), ("WrongArxivOtherPaper2016", "drop_arxiv")])
+        self.assertEqual([(f["key"], f["kind"]) for f in fx2["plan"] if f["key"] == "GarbageTitleRetitled2026"],
+                         [("GarbageTitleRetitled2026", "title"), ("GarbageTitleRetitled2026", "same_work")],
+                         "预印本改过标题：arXiv 号不动，只把坏掉的标题字段换成正式发表版的标题")
+        left = {f["key"]: f for f in fx2["unresolved"]}
+        self.assertEqual({k for k in left}, {"AmbiguousPreprint2018", "EtalAmbiguous2019", "NoIdBook2020"})
+        for k in ("AmbiguousPreprint2018", "EtalAmbiguous2019"):
+            self.assertIn("改了标题的预印本", left[k]["note"], k)
+        self.assertEqual([left[k].get("retry") for k in ("AmbiguousPreprint2018", "EtalAmbiguous2019", "NoIdBook2020")], [False] * 3)
+        text = bib.read_text(encoding="utf-8")
+        self.assertIn("title = {Attosecond control and measurement of chiral photoionization dynamics}", text)
+        self.assertIn("url = {https://arxiv.org/abs/1505.06275}", text)
+        self.assertNotIn("1502.02180", text)
+        entries = dict(citations._bib_entries(text))
+        gone = entries["WrongArxivOtherPaper2016"]
+        self.assertEqual(len(re.findall(r"\b\w+\s*=", gone)), 4, gone)   # 只剩 title / author / year / doi
+        self.assertIn("doi = {10.1103/PhysRevA.94.013411}", gone, "DOI 保留")
+        self.assertNotRegex(gone, r"\beprint\s*=|archivePrefix\s*=|arxiv\.org", gone)
+        self.assertIn("eprint = {1808.04690}", entries["AmbiguousPreprint2018"], "拿不准的不动")
+        self.assertIn("eprint = {1806.08508}", entries["EtalAmbiguous2019"], "「X et al.」的第一作者不是 al：拿不准的不动")
+        self.assertIn("title = {Diabatic Mechanisms of Higher-Order Harmonic Generation in Solids}", entries["GarbageTitleRetitled2026"])
+        self.assertIn("eprint = {2601.02869}", entries["GarbageTitleRetitled2026"])
+        self.assertIn("eprint = {2405.24194},\n  archivePrefix = {arXiv},", entries["FromKeyName2025"])
+        self.assertIn("doi = {10.1103/PhysRevB.113.035113},", entries["FromJournalPage2026"])
+        backups = [b.read_text(encoding="utf-8") for b in (tdir / "_attempts").glob("*/04_references/references*.bib")]
+        self.assertEqual(len(backups), 2, "两次修正各留一份底；同一秒内也不互相覆盖")
+        self.assertIn(before, backups, "原稿留底")
+        again = refcheck.fix_topic(tid, searchers=fail)
+        self.assertEqual((again["changed"], again["queried"]), ([], 0), "确认不了的条目在有效期内不再查；其余已改好")
+        self.assertEqual(sorted((f["key"], f["kind"]) for f in again["plan"]),
+                         [("AmbiguousPreprint2018", "unresolved"), ("EtalAmbiguous2019", "unresolved")])
+
+        # 查过的官方元数据缓存在共享缓存里：之后不再为同一个号发请求
+        cached = json.loads((Path(self._tmp.name) / "refcheck-cache.json").read_text(encoding="utf-8"))
+        self.assertIn("meta:doi:10.1103/physreva.94.013411", cached)
+        rep = json.loads((tdir / refcheck.REPORT_REL).read_text(encoding="utf-8"))
+        rep.pop("fixes", None)                                         # 不沿用「确认不了」的记录，让它重判一次
+        (tdir / refcheck.REPORT_REL).write_text(json.dumps(rep, ensure_ascii=False), encoding="utf-8")
+        calls = []
+        with mock.patch.object(refcheck, "fetch_meta_crossref", lambda v: calls.append(v) or None):
+            rejudge = refcheck.fix_topic(tid, searchers=no_hits)
+        self.assertEqual((calls, rejudge["changed"]), ([], []), "DOI 的元数据走缓存，不再查 Crossref")
+        self.assertIn("改了标题的预印本", {f["key"]: f for f in rejudge["plan"]}["EtalAmbiguous2019"]["note"])
+
+        # 核实缓存里还没有 DOI 链接的旧记录（状态仍是「不一致」）：修正流程认出是同一篇论文的预印本，不动 bib，把链接补进缓存
+        stale = [dict(r) for r in res["entries"] if r["key"] == "RetitledPreprint2017"]
+        stale[0]["status"] = refcheck.ST_MISMATCH
+        same = refcheck.fix_topic(tid, rows=stale, searchers=no_hits)      # 这条的 DOI 元数据第一次查，查完进缓存
+        self.assertEqual(([(f["key"], f["kind"]) for f in same["plan"]], same["changed"]),
+                         ([("RetitledPreprint2017", "same_work")], []))
+        self.assertEqual(refcheck._norm_ident(cached["arxiv:1701.02869"].get("linked_doi", "")),
+                         "10.1021/acs.nanolett.7b04932", "DOI 链接补进核实缓存")
+        final = refcheck.check_topic(tid, sleep=lambda s: None)
+        summ = final["summary"]
+        self.assertEqual((summ[refcheck.ST_OK], summ[refcheck.ST_MISMATCH], summ[refcheck.ST_NO_ID]), (8, 2, 1), summ)
+        self.assertEqual({r["id"] for r in final["entries"] if r["key"] == "WrongArxivOtherPaper2016"},
+                         {"doi:10.1103/physreva.94.013411"}, "删去错误的 arXiv 号之后按 DOI 核实")
+
+    def test_latex_and_unicode_accents_do_not_cause_false_mismatches(self):
+        r"""标题里的重音：LaTeX 写法 {\'e}、\ss、\v{s} 与 Unicode é ß š 视为同一个字母
+        （2026-11-28 实测 bichromatic 包 3 条「不一致」只是 é 写成了 {\'e}）。"""
+        from topic_pipeline import refcheck
+        self.assertEqual(refcheck.fold_text("N{\\'e}el Order Swi"), "neel order swi")
+        self.assertEqual([refcheck.fold_text(x) for x in ("Néel", "Gro{\\ss}e", "{\\v{s}}mejkal", "Pu{\\v{r}}{\\v{z}}")],
+                         ["neel", "grosse", "smejkal", "purz"])
+        title = "Nonlinear Spin Polarization Enables {N\\'e}el Order Switching"
+        official = "Nonlinear Spin Polarization Enables Néel Order Switching"
+        self.assertTrue(refcheck.titles_match(title, official))
+        self.assertTrue(refcheck.same_title_tokens(title, official))
+        self.assertFalse(refcheck.titles_match("Néel order switching in MnTe", "Néel order switching in CrSb"), "去重音不等于不比对")
+
     def test_refine_redoes_background_and_scheme_for_migrated_package(self):
         """--refine：对已达标的 v7 迁移课题重做背景调研与方案分解，对准已重写的问题定位；
         完善后必须仍然达标；dry-run 不动任何东西；未达标的包拒绝完善（先 --repair）。"""
@@ -1925,6 +2116,21 @@ class TestRefcheck(_FixtureBase):
         self.assertTrue(any(a.endswith("03_scheme/scheme.md") for a in archived), "旧方案留底")
         self.assertTrue(any(a.endswith("01_background/literature-map.md") for a in archived), "旧领域地图留底")
         self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"])
+        # 已完善过的（方案已是 v8 原生稿、有领域地图）不重做；深研进行中的跳过——多路并行时同一课题不会被做两遍
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["--refine", tid])
+        self.assertEqual((rc, len(calls[n_before:])), (0, 2), buf.getvalue())
+        self.assertIn("已完善过", buf.getvalue())
+        deep_research._set_running(tid, os.getpid())
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["--refine", tid])
+            self.assertEqual((rc, len(calls[n_before:])), (0, 2), buf.getvalue())
+            self.assertIn("深研进行中", buf.getvalue())
+        finally:
+            deep_research._clear_running(tid)
         # 未达标的包拒绝完善
         (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM + "\n" + "综述贝里曲率偶极在非线性霍尔效应中的作用。" * 6, encoding="utf-8")
         buf = io.StringIO()

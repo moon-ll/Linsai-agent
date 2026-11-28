@@ -159,8 +159,16 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
                     print(f"    {'○ (预览)' if dry_run else '✓'} 清理标识符 {f['key']}: 「{f['old'][:50]}」 → {f['new_id']}")
                 elif f["kind"] == "add_id":
                     print(f"    {'○ (预览)' if dry_run else '✓'} 补标识符 {f['key']}: {f['new_id']}")
+                elif f["kind"] == "same_work":
+                    print(f"    {'○ (预览)' if dry_run else '✓'} 同一篇论文的预印本 {f['key']}: {f['id']} 登记的 DOI 正是条目的 DOI"
+                          f"（标题不同属正常，不动）")
+                elif f["kind"] == "fix_arxiv":
+                    print(f"    {'○ (预览)' if dry_run else '✓'} 改正 arXiv 号 {f['key']}: {f['id']} → {f['new_id']}（DOI 与标题对得上）")
+                elif f["kind"] == "drop_arxiv":
+                    print(f"    {'○ (预览)' if dry_run else '✓'} 删去错误的 arXiv 号 {f['key']}: {f['id']}（DOI 保留）")
                 else:
-                    print(f"    ✗ 须人工核对 {f['key']}: {str(f.get('bib_title') or f.get('old') or '')[:50]}"
+                    print(f"    ✗ {'下次再查' if f.get('retry') else '须人工核对'} {f['key']}: "
+                          f"{str(f.get('bib_title') or f.get('old') or '')[:50]}"
                           f"{('（' + f['id'] + '）') if f.get('id') else ''}：{f.get('note', '')}")
             for f in fx.get("skipped") or []:
                 print(f"    ✗ 未能改写 {f['key']}: {f.get('why', '')}")
@@ -175,6 +183,12 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
             print(f"  ✗ 未提交（报告已写入）: {sc['error']}")
             rc = 1
     return rc
+
+
+def needs_refine(tdir: Path, steps: List[str]) -> bool:
+    """还有 v7 旧稿没换：选了 scheme 而方案仍是迁移稿，或选了 background 而没有 v8 领域地图。"""
+    return bool(("scheme" in steps and deep_research._scheme_is_migration_draft(tdir))
+                or ("background" in steps and not (tdir / "01_background" / "literature-map.md").exists()))
 
 
 def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
@@ -199,6 +213,13 @@ def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
         for r in v["results"]]}
     if dry_run:
         print(f"○ (预览) {tid} 将重研: {','.join(gap_repair.CODE_STEP[c] for c in ('A1', 'A3') if gap_repair.CODE_STEP[c] in want)}")
+        return 0
+    if deep_research.deep_dive_in_progress(tid):
+        print(f"◐ {tid} 深研进行中（另一处正在处理），本次跳过")
+        return 0
+    where = state.topic_dir(tid)
+    if where and not needs_refine(Path(where), steps):
+        print(f"✓ {tid} 已完善过（背景调研与方案已是 v8 原生稿），不重做")
         return 0
     t0 = time.time()
     rep = gap_repair.auto_repair(tid, force=True, verdict=verdict, extra_note=gap_repair.REFINE_NOTE)
@@ -245,9 +266,7 @@ def _refine_batch(steps: List[str], dry_run: bool) -> int:
         rec_dir = state.topic_dir(tid)
         if not rec_dir:
             continue
-        tdir = Path(rec_dir)
-        if ("scheme" in steps and deep_research._scheme_is_migration_draft(tdir)) or \
-                ("background" in steps and not (tdir / "01_background" / "literature-map.md").exists()):
+        if needs_refine(Path(rec_dir), steps):
             targets.append(tid)
     print(f"{'○ (预览)' if dry_run else '✓'} 待完善的启动包 {len(targets)} 个（{'+'.join(steps)}）")
     for tid in targets:
