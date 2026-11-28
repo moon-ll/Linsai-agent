@@ -24,6 +24,13 @@ STAGE_LABELS = {
 }
 
 
+def stage_line(stage: str) -> str:
+    """课题卡头域的「状态」行：`- 状态: ready（启动包就绪，待人工启动）`。"""
+    label = STAGE_LABELS.get(stage, stage)
+    inner = label.replace("（", "，").rstrip("）") if "（" in label else label   # 不套两层括号
+    return f"- 状态: {stage}（{inner}）"
+
+
 def render_card(
     title: str,
     topic_id: str,
@@ -40,7 +47,7 @@ def render_card(
         f"# 课题卡：{title}",
         "",
         f"- 课题 ID: {topic_id}",
-        f"- 状态: {stage}（{STAGE_LABELS.get(stage, stage)}）",
+        stage_line(stage),
         f"- 来源: {source or '人工注册'}",
         f"- 一句话问题: {problem}",
         f"- 关联课题: {rel}",
@@ -80,6 +87,24 @@ def set_card_problem(path: Path, statement: str) -> bool:
             path.write_text("\n".join(lines) + "\n", encoding="utf-8")
             return True
     return False
+
+
+def set_card_stage(path: Path, stage: str) -> bool:
+    """把课题卡头域的「状态」行同步为当前阶段（阶段流转后调用；v8.0.179）。
+
+    此前流转只改 _topics.json 与目录位置，卡头一直停在注册 / 迁移时写下的阶段
+    （2026-11-28 实况：21 个达标包的课题卡有 20 个还写着「深研中 / 问题候选」）。
+    Returns 是否有改动。
+    """
+    path = Path(path)
+    if stage not in STAGE_LABELS or not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    new, n = re.subn(r"^[ \t]*-[ \t]*状态\s*[:：][^\n]*$", lambda _m: stage_line(stage), text, count=1, flags=re.M)
+    if not n or new == text:
+        return False
+    path.write_text(new, encoding="utf-8")
+    return True
 
 
 def parse_card(path: Path) -> Dict[str, Any]:

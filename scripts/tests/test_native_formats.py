@@ -86,6 +86,14 @@ class _FixtureBase(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
         self.addCleanup(shutil.rmtree, lock_dir, True)
+        # 安全网：文献核实不打网络、不写生产的标识符缓存。v8.0.179 起「修正」会对没有标识符的条目
+        # 按标题检索——此前只有「不一致」才发请求，不少用例没打桩检索函数。这里一律按「查询失败」处理。
+        from topic_pipeline import refcheck as _refcheck
+        for patcher in (mock.patch.object(_refcheck, "http_get_text", return_value=("error", "")),
+                        mock.patch.object(_refcheck, "cache_path",
+                                          return_value=Path(self._tmp.name) / "refcheck-cache.json")):
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def _teardown(self):
         constants.TOPICS_ROOT = self._orig_root
@@ -1624,13 +1632,14 @@ class TestRefcheck(_FixtureBase):
             # dry-run：给出计划但不改
             plan = refcheck.fix_topic(tid, dry_run=True, hits=hits, meta=meta, sleep=lambda s: None)
             self.assertTrue(plan["dry_run"])
-            self.assertEqual(sorted(f["kind"] for f in plan["plan"]), ["id", "title"])
+            self.assertEqual(sorted(f["kind"] for f in plan["plan"]), ["id", "title", "unresolved"],
+                             "没有标识符的条目按标题检索不到同题文献 → 须人工核对（v8.0.179）")
             self.assertEqual(bib.read_text(encoding="utf-8"), BIB_REF)
             self.assertFalse((tdir / "_attempts").exists())
             # 真修：标识符与标题各改一处，原稿留底，报告更新
             fx = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None)
             self.assertEqual([f["kind"] for f in fx["changed"]], ["id", "title"], fx)
-            self.assertEqual(fx["unresolved"], [])
+            self.assertEqual([(f["kind"], f["key"]) for f in fx["unresolved"]], [("unresolved", "NoIdentifier")])
             new_bib = bib.read_text(encoding="utf-8")
             self.assertIn("eprint = {1901.00001v2}", new_bib)
             self.assertIn("title = {Energy-dependent photoemission delays from noble metal surfaces by attosecond interferometry}", new_bib)
@@ -1643,7 +1652,8 @@ class TestRefcheck(_FixtureBase):
             self.assertEqual(len(report["fixes"]["changed"]), 2)
             # 再跑一次：没有不一致，什么都不做
             again = refcheck.fix_topic(tid, hits=hits, meta=meta, sleep=lambda s: None)
-            self.assertEqual((again["changed"], again["plan"]), ([], []))
+            self.assertEqual((again["changed"], again["plan"], again["queried"]), ([], [], 0),
+                             "上次确认补不下的条目在有效期内不再查")
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc = cli.main(["--refcheck", tid, "--fix"])
@@ -1758,6 +1768,120 @@ class TestRefcheck(_FixtureBase):
         wrong = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays", "authors": ["someoneelse"], "year": "2015"}}
         self.assertEqual(refcheck.plan_fixes(rows, entries, meta=wrong)[2]["kind"], "unresolved", "作者对不上不补")
 
+    def test_dirty_identifier_cleaned_and_missing_identifier_added(self):
+        """v8.0.179：doi 字段里混进了中文批注 → 取出标识符、经官方元数据确认后改回；
+        没有标识符的条目从备注里写着的号 / 按标题检索到的唯一同题文献补上；对不上的留给人。"""
+        import contextlib
+        import io
+        from topic_pipeline import cli, refcheck
+        tid = self._register()["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "04_references").mkdir(parents=True, exist_ok=True)
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(
+            # ① 写坏的 doi，没有别的标识符：此前直接判「查无此号」；标题粘着期刊缩写
+            "@article{Dirty2026,\n  title = {Nonlinear circular dichroism reveals the local Berry curvature. *Nat},\n"
+            "  author = {Tornow et al.},\n  year = {2026},\n"
+            "  doi = {10.1038/s41566-026-02025-8（单层},\n  source = {检索池}\n}\n"
+            # ② 写坏的 doi + 没有标题：改回标识符，并补官方标题（同一条目连改两处）
+            "@article{DirtyNoTitle2015,\n  author = {Cireasa et al.},\n  year = {2015},\n"
+            "  doi = {10.1038/nphys3369（该文为高次谐波对映体甄别方法的首篇实验工作},\n"
+            "  note = {编号行原文: R. Cireasa, A. E. Boguslavskiy, B. Pons, et al., Probing molecular chirality on a "
+            "sub-femtosecond timescale, Nat. Phys. 11, 654–658 (2015). DOI: 10.1038/nphys3369.},\n"
+            "  source = {检索池}\n}\n"
+            # ③ 没有标识符，号写在备注里（知识库论文页名的写法）
+            "@article{FromNote2023,\n  title = {Evaluating the accuracy of attosecond streaking time-delay measurements},\n"
+            "  author = {Kasmi and others},\n  year = {2023},\n"
+            "  note = {待核验：既有检索池著录为 Kasmi et al. 2023；知识库对应页 wiki/papers/2023-2312_14174-evaluating-the-accuracy.md},\n"
+            "  source = {检索池}\n}\n"
+            # ④ 没有标识符、备注里也没有号：按标题检索；arXiv 预印本与期刊版同时命中，有 DOI 的优先
+            "@article{FromSearch2024,\n  title = {Two-dimensional Keldysh theory for non-resonant strong-field ionization of monolayer 2D materials},\n"
+            "  author = {Her, Tsing-Hua},\n  year = {2024},\n  source = {检索池}\n}\n"
+            # ⑤ 备注里的号指向另一篇（标题对不上）：不补
+            "@article{NoteMismatch2020,\n  title = {Light-induced anomalous Hall effect in graphene},\n  author = {McIver, J. W.},\n  year = {2020},\n"
+            "  note = {DOI 10.1038/x-other-paper},\n  source = {检索池}\n}\n"
+            # ⑥ 标题检索无同题：留给人
+            "@article{SearchMiss2024,\n  title = {Some note without any identifier},\n  year = {2024},\n  source = {检索池}\n}\n",
+            encoding="utf-8")
+        titles = {"2312.14174": "Evaluating the accuracy of attosecond streaking time-delay measurements",
+                  "2408.02569": "Two-dimensional Keldysh theory for non-resonant strong-field ionization of monolayer 2D materials",
+                  "10.1038/s41566-026-02025-8": "Nonlinear circular dichroism reveals the local Berry curvature",
+                  "10.1038/nphys3369": "Probing molecular chirality on a sub-femtosecond timescale",
+                  "10.1021/acs.nanolett.4c00001": "Two-dimensional Keldysh theory for non-resonant strong-field ionization of monolayer 2D materials",
+                  "10.1038/x-other-paper": "Somebody else's paper"}
+        authors = {"2312.14174": ["kasmi"], "2408.02569": ["her"], "10.1038/s41566-026-02025-8": ["tornow"],
+                   "10.1038/nphys3369": ["cireasa"], "10.1021/acs.nanolett.4c00001": ["her"], "10.1038/x-other-paper": ["other"]}
+        meta_of = lambda ident: {"title": titles[ident], "authors": authors[ident], "year": "2024"}   # noqa: E731
+        keldysh = [{"id": "2408.02569", "title": titles["2408.02569"], "authors": ["her"], "year": "2024"},
+                   {"id": "10.1021/acs.nanolett.4c00001", "title": titles["10.1021/acs.nanolett.4c00001"], "authors": ["her", "chang"], "year": "2024"}]
+        searchers = {"arxiv": lambda t: keldysh if t.startswith("Two-dimensional Keldysh") else [],
+                     "doi": lambda t: keldysh if t.startswith("Two-dimensional Keldysh") else []}
+        metas = {"arxiv": lambda ax: meta_of(ax) if ax in titles else None, "doi": lambda doi: meta_of(doi) if doi in titles else None}
+        fa = lambda ax: ("ok", titles[ax]) if ax in titles else ("not_found", "")   # noqa: E731
+        fc = lambda doi: ("ok", titles[doi]) if doi in titles else ("not_found", "")   # noqa: E731
+        sleep = lambda s: None   # noqa: E731
+        for patcher in (mock.patch.object(refcheck, "fetch_arxiv_title", fa), mock.patch.object(refcheck, "fetch_crossref_title", fc),
+                        mock.patch.object(refcheck, "fetch_meta_arxiv", metas["arxiv"]), mock.patch.object(refcheck, "fetch_meta_crossref", metas["doi"]),
+                        mock.patch.object(refcheck, "search_arxiv", searchers["arxiv"]), mock.patch.object(refcheck, "search_crossref", searchers["doi"]),
+                        mock.patch.object(refcheck.time, "sleep", sleep)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+        res = refcheck.check_topic(tid, sleep=sleep)
+        self.assertEqual(res["dirty"], 2, "两个条目的 doi 字段里混有批注")
+        rows = {r["key"]: r for r in json.loads((tdir / refcheck.REPORT_REL).read_text(encoding="utf-8"))["entries"]}
+        self.assertEqual((rows["Dirty2026"]["status"], rows["Dirty2026"]["id"], rows["Dirty2026"]["id_dirty"]),
+                         (refcheck.ST_OK, "doi:10.1038/s41566-026-02025-8", True), "按取出的标识符去查：此前是「查无此号」")
+        self.assertEqual(rows["DirtyNoTitle2015"]["status"], refcheck.ST_NO_TITLE)
+        self.assertEqual({k: rows[k]["status"] for k in ("FromNote2023", "FromSearch2024", "NoteMismatch2020", "SearchMiss2024")},
+                         {k: refcheck.ST_NO_ID for k in ("FromNote2023", "FromSearch2024", "NoteMismatch2020", "SearchMiss2024")})
+        before = bib.read_text(encoding="utf-8")
+
+        dry = refcheck.fix_topic(tid, dry_run=True, rows=res["entries"])
+        self.assertEqual(bib.read_text(encoding="utf-8"), before, "dry-run 不改文献库")
+        kinds = {(f["key"], f["kind"]) for f in dry["plan"]}
+        self.assertEqual(kinds, {("Dirty2026", "clean_id"), ("DirtyNoTitle2015", "clean_id"), ("DirtyNoTitle2015", "add_title"),
+                                 ("FromNote2023", "add_id"), ("FromSearch2024", "add_id"),
+                                 ("NoteMismatch2020", "unresolved"), ("SearchMiss2024", "unresolved")}, dry["plan"])
+        pick = next(f for f in dry["plan"] if f["key"] == "FromSearch2024")
+        self.assertEqual(pick["new_id"], "doi:10.1021/acs.nanolett.4c00001", "预印本与期刊版同题：有 DOI 的优先")
+        self.assertEqual(next(f for f in dry["plan"] if f["key"] == "FromNote2023")["new_id"], "arxiv:2312.14174")
+
+        fx = refcheck.fix_topic(tid)
+        self.assertEqual(sorted(f["key"] for f in fx["changed"]),
+                         ["Dirty2026", "DirtyNoTitle2015", "DirtyNoTitle2015", "FromNote2023", "FromSearch2024"])
+        text = bib.read_text(encoding="utf-8")
+        self.assertIn("doi = {10.1038/s41566-026-02025-8},", text)
+        self.assertNotIn("（单层", text)
+        self.assertIn("title = {Probing molecular chirality on a sub-femtosecond timescale},", text, "同一条目连改两处都要落地")
+        self.assertIn("doi = {10.1038/nphys3369},", text)
+        self.assertIn("eprint = {2312.14174},\n  archivePrefix = {arXiv},", text)
+        self.assertNotRegex(dict(citations._bib_entries(text))["NoteMismatch2020"], r"\bdoi\s*=", "对不上的号不写进字段")
+        backups = list((tdir / "_attempts").glob("*/04_references/references.bib"))
+        self.assertEqual(len(backups), 1, "原稿留底")
+        self.assertEqual(backups[0].read_text(encoding="utf-8"), before)
+        self.assertEqual((fx["summary"][refcheck.ST_OK], fx["summary"][refcheck.ST_NO_ID]), (4, 2))
+        self.assertEqual(fx["summary"][refcheck.ST_NOT_FOUND], 0, "写坏的 doi 改回之后不再「查无此号」")
+        again = refcheck.fix_topic(tid)
+        self.assertEqual((again["changed"], again["plan"], again["queried"]), ([], [], 0),
+                         "可重复执行；上次确认补不下的条目在有效期内不再查")
+
+        # CLI：--fix 把三类都打印出来（预览不改文件）
+        patches = (mock.patch.object(refcheck, "fetch_arxiv_title", fa), mock.patch.object(refcheck, "fetch_crossref_title", fc),
+                   mock.patch.object(refcheck, "fetch_meta_arxiv", metas["arxiv"]), mock.patch.object(refcheck, "fetch_meta_crossref", metas["doi"]),
+                   mock.patch.object(refcheck, "search_arxiv", searchers["arxiv"]), mock.patch.object(refcheck, "search_crossref", searchers["doi"]),
+                   mock.patch.object(refcheck.time, "sleep", sleep),
+                   mock.patch.object(refcheck, "cache_path", return_value=Path(self._tmp.name) / "cache2.json"))
+        bib.write_text(before, encoding="utf-8")
+        (tdir / refcheck.REPORT_REL).unlink()              # 不沿用上次的修正记录：这次要把确认不了的也列出来
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["--refcheck", tid, "--fix", "--dry-run"])
+        self.assertEqual(rc, 0, buf.getvalue())
+        for needle in ("清理标识符 Dirty2026", "补标识符 FromNote2023: arxiv:2312.14174", "须人工核对 NoteMismatch2020"):
+            self.assertIn(needle, buf.getvalue())
+        self.assertEqual(bib.read_text(encoding="utf-8"), before)
+
     def test_refine_redoes_background_and_scheme_for_migrated_package(self):
         """--refine：对已达标的 v7 迁移课题重做背景调研与方案分解，对准已重写的问题定位；
         完善后必须仍然达标；dry-run 不动任何东西；未达标的包拒绝完善（先 --repair）。"""
@@ -1826,6 +1950,35 @@ class TestRefcheck(_FixtureBase):
         self.assertTrue((Path(tstate.topic_dir(tid)) / refcheck.REPORT_REL).exists(), "验收全过后顺带核实文献")
         # 达标后手动复检不受影响
         self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
+
+
+class TestCardStageSync(_FixtureBase):
+    """课题卡头域的「状态」行随阶段流转同步（v8.0.179）；存量卡头落后的可单独补齐。"""
+
+    def test_transition_syncs_card_header_and_backfill(self):
+        from topic_pipeline import card
+        tid = self._register()["topic_id"]
+        card_path = lambda: Path(tstate.topic_dir(tid)) / "topic-card.md"   # noqa: E731
+        read = lambda: card_path().read_text(encoding="utf-8")   # noqa: E731
+        self.assertIn("- 状态: questions（问题候选）", read())
+        tstate.transition(tid, "kickoff")
+        self.assertIn("- 状态: kickoff（深研中）", read(), "流转后卡头跟着改")
+        self.assertIn("- 课题 ID: " + tid, read(), "其余头域不动")
+        tstate.transition(tid, "ready")
+        self.assertIn("- 状态: ready（启动包就绪，待人工启动）", read())
+        self.assertNotIn("（启动包就绪（", read(), "不套两层括号")
+        # 存量补齐：卡头落后于所在目录时单独调用；已一致则不改
+        card_path().write_text(read().replace("- 状态: ready（启动包就绪，待人工启动）", "- 状态: kickoff（深研中）"), encoding="utf-8")
+        self.assertTrue(tstate.sync_card_stage(tstate.topic_dir(tid), "ready"))
+        self.assertFalse(tstate.sync_card_stage(tstate.topic_dir(tid), "ready"))
+        self.assertIn("- 状态: ready（启动包就绪，待人工启动）", read())
+        # 迁移稿的写法（阶段名后面不带说明）、没有卡片：前者能同步，后者不算改动
+        card_path().write_text("# 课题卡：x\n- 课题 ID: a\n- 状态: kickoff\n", encoding="utf-8")
+        self.assertTrue(card.set_card_stage(card_path(), "ready"))
+        self.assertIn("- 状态: ready（启动包就绪，待人工启动）", read())
+        self.assertFalse(card.set_card_stage(card_path(), "unknown-stage"))
+        card_path().unlink()
+        self.assertFalse(card.set_card_stage(card_path(), "ready"))
 
 
 if __name__ == "__main__":

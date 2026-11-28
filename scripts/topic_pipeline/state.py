@@ -199,7 +199,21 @@ def transition(topic_id: str, to_stage: str, note: str = "") -> Dict[str, Any]:
         set_stage(data, topic_id, to_stage, note)
         save_state(data)
         moved = _apply_move(plan)
+    if moved is not None:
+        sync_card_stage(moved, to_stage)
     return {"topic_id": topic_id, "from": from_stage, "to": to_stage, "dir": moved}
+
+
+def sync_card_stage(tdir: Any, stage: str) -> bool:
+    """课题卡头域的「状态」行同步为所在阶段（v8.0.179）。流转后调用；也可单独用于补齐存量。"""
+    from pathlib import Path
+
+    from . import card
+
+    try:
+        return card.set_card_stage(Path(tdir) / "topic-card.md", stage)
+    except OSError:
+        return False       # 卡片写不进去不影响流转本身（状态与目录已是新阶段）
 
 
 def move_to_rejected(topic_id: str) -> Optional["Path"]:  # noqa: F821
