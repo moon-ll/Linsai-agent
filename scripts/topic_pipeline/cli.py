@@ -261,15 +261,21 @@ def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
         refcheck.run_after_pass(tid)
     deep_research._clear_running(tid)
     passed = bool(v.get("passed"))
+    # 要重做的步骤里有没有没产出的（原稿已移回）：验收照过是因为旧稿结构上仍然达标，不等于完善做完了
+    undone = [r["step"] for r in rep.get("research", []) if not r.get("ok")]
     print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'六项全过，达标' if passed else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
           f"（耗时 {round(time.time() - t0)} 秒）")
-    sc = snapshot.commit_topics([tid], f"topics: 完善（对准新问题定位重做 {'+'.join(want)}）{tid}（{'达标' if passed else '仍有缺口'}）",
+    if undone:
+        print(f"  ◐ 完善未完成：{'+'.join(undone)} 重研未产出，原稿已移回（验收能过是因为旧稿仍在）"
+              f"——重新执行 --refine {tid} --steps {','.join(undone)}")
+    state_text = ("达标" if passed else "仍有缺口") + (f"，{'+'.join(undone)} 未重做" if undone else "")
+    sc = snapshot.commit_topics([tid], f"topics: 完善（对准新问题定位重做 {'+'.join(want)}）{tid}（{state_text}）",
                                 extra_paths=[p for p in (overview.refresh_path(),) if p])
     if sc.get("commit"):
         print(f"  ✓ 生产数据已提交 {sc['commit']}")
     elif sc.get("error"):
         print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
-    return 0 if passed else 1
+    return 0 if passed and not undone else 1
 
 
 def _refine_batch(steps: List[str], dry_run: bool) -> int:

@@ -303,12 +303,24 @@ def _verify_artifacts(tdir: Path, step: str) -> Dict[str, Any]:
     return {"step": step, "ok": ok_all, "artifacts": detail}
 
 
+#: 文件头的迁移声明（v8.0.187 收紧）：标题行带「迁移稿」，或「本文件/本稿…为迁移稿」的自述，或「待深研改写」。
+#: 此前只要前 600 字里出现「迁移稿」就算——重写稿的引言常会交代「旧稿是项目书式迁移稿」，于是新稿永远被当成迁移稿
+#: （2026-11-28 实测 berry-mnps3：方案已重写，总览仍标 v7 迁移稿，--refine all 还会把它再重做一遍）
+_MIGRATION_DECL_RE = re.compile(
+    r"^\s*#{1,3}[^\n]*迁移稿|本(?:文件|文|稿|方案|节)[^\n。]{0,24}?迁移稿|待深研改写", re.M)
+
+
+def _declares_migration_draft(head: str) -> bool:
+    return bool(_MIGRATION_DECL_RE.search(head or ""))
+
+
 def _scheme_is_migration_draft(tdir: Path) -> bool:
     """v8.0.6 B3 迁移稿识别：迁移稿不视为「已完成」，强制 B3 重写。
 
     特征（任一命中即判迁移稿，与 migration.py 产物特征一致）：
       ① 03_scheme/scheme-source.md 存在，**且**方案从未被管线重做过（_attempts/ 下没有
-         归档的旧方案稿）；② 文件头含迁移声明（「迁移稿」/「待深研改写」）；
+         归档的旧方案稿）；② 文件头含迁移声明（标题行带「迁移稿」/「本文件…为迁移稿」/「待深研改写」；
+      顺带提到「旧稿是迁移稿」不算，v8.0.187）；
       ③ 按 A3 口径（acceptance.check_a3 同一正则）步骤数为 0。
       不改 A3 判据标准，只改「什么算完成」的识别。
 
@@ -326,7 +338,7 @@ def _scheme_is_migration_draft(tdir: Path) -> bool:
     except Exception:
         return True
     head = text[:600]
-    if "迁移稿" in head or "待深研改写" in head:
+    if _declares_migration_draft(head):
         return True
     from .acceptance import step_heading_count
     if step_heading_count(text) == 0:

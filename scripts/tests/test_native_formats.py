@@ -2273,6 +2273,34 @@ class TestRefcheck(_FixtureBase):
             self.assertIn("深研进行中", buf.getvalue())
         finally:
             deep_research._clear_running(tid)
+        # 重研没产出（如 API 限流）、原稿移回：验收照样能过（旧稿结构上仍达标），但完善不算完成——返回 1 并说明补哪一步
+        (tdir / "03_scheme" / "scheme-source.md").write_text("v7 原稿留存", encoding="utf-8")
+        scheme_ok = (tdir / "03_scheme" / "scheme.md").read_text(encoding="utf-8")
+        old_draft = "# 方案分解（v7 迁移稿）\n" + "\n".join(scheme_ok.splitlines()[1:]) + "\n"   # 结构上仍达标的旧稿
+        (tdir / "03_scheme" / "scheme.md").write_text(old_draft, encoding="utf-8")
+
+        def flaky(profile, prompt, timeout=900, **kw):
+            calls.append((profile, prompt))
+            if profile == "writer":
+                return {"success": False, "output": "", "error": "API 错误特征命中: HTTP 429"}
+            return base(profile, prompt, timeout)
+        with mock.patch.object(deep_research, "run_hermes", flaky):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc3 = cli.main(["--refine", tid, "--steps", "background,scheme"])
+        self.assertEqual(rc3, 1, buf.getvalue())
+        self.assertIn("完善未完成：scheme 重研未产出", buf.getvalue())
+        self.assertIn(f"--refine {tid} --steps scheme", buf.getvalue())
+        self.assertEqual((tdir / "03_scheme" / "scheme.md").read_text(encoding="utf-8"), old_draft, "没产出的那步：原稿移回")
+        self.assertTrue(cli.needs_refine(tdir, ["scheme"]), "没做完的步骤下次还会被挑出来")
+        (tdir / "03_scheme" / "scheme.md").write_text(scheme_ok, encoding="utf-8")
+        # 迁移稿的判定认的是文件头的「迁移声明」，不是顺带提到（重写稿的引言常交代「旧稿是项目书式迁移稿」）
+        self.assertFalse(deep_research._declares_migration_draft(
+            "# 方案分解（v8 深研重写稿）\n\n> 本文件只重写 03_scheme/scheme.md。\n> 旧稿是双范式的**项目书式迁移稿**，三条主线。\n"))
+        self.assertTrue(deep_research._declares_migration_draft("# 方案分解（v7 迁移稿）\n"))
+        self.assertTrue(deep_research._declares_migration_draft("本文件为迁移稿，待补判据。"))
+        self.assertTrue(deep_research._declares_migration_draft("步骤编号待深研改写。"))
+        n3 = len(calls)
         # 未达标的包拒绝完善
         (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM + "\n" + "综述贝里曲率偶极在非线性霍尔效应中的作用。" * 6, encoding="utf-8")
         buf = io.StringIO()
@@ -2280,8 +2308,8 @@ class TestRefcheck(_FixtureBase):
             rc2 = cli.main(["--refine", tid])
         self.assertEqual(rc2, 1)
         self.assertIn("先 --repair 再完善", buf.getvalue())
-        # --refine all 只挑仍是 v7 旧稿的达标包
-        self.assertEqual(len(calls[n_before:]), 2)
+        # --refine all 只挑仍是 v7 旧稿的达标包：这里不应再发起任何 agent 调用
+        self.assertEqual(len(calls[n3:]), 0)
 
     def test_daily_and_repair_verify_references_after_pass(self):
         """每日流程在验收全过后顺带核实文献；夹具文献库没有标识符，所以不打网络也能跑完。"""
