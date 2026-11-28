@@ -182,6 +182,10 @@ A3 不查报告本身。2026-11-26 实测 18 个「就绪」包：15 个报告�
 受每日配额与上述次数上限约束。此前「缺口清单写回」之后没有任何环节真的去补：三步产物都在就被
 补齐模式跳过，零 LLM 链只能手动跑。
 
+**完善（v8.0.178，`--refine <topic_id>|all`）**：repair 修的是验收不过的包；refine 是在达标基础上，把仍是 v7 旧稿的
+背景调研（B1）与方案分解（B3）对准已重写的问题定位重做，原稿归档，做完必须仍然达标。
+迁移稿的判定：`scheme-source.md` 存在**且**方案从未被管线重做过——v7 原稿永久留存，不能只看文件是否存在。
+
 **人工触发的修复（v8.0.168，`--repair <topic_id>`）**：把已产出但不达标的启动包做成达标的——复检（不计次）
 → 修复（`gap_repair.auto_repair(force=True)`，不受 `needs_human` 与补齐次数限制；阶段目录冲突仍拦）
 → 重新组装 → 复检 → 提交 → 刷新总览。`--dry-run` 只打印会重研哪一步。存量 v7 迁移包多数只差
@@ -249,6 +253,7 @@ R3.5 交给 hermes agent 时 prompt 必须给正文**绝对路径**——只给�
 ```bash
 python3 scripts/topic_pipeline.py --list                    # 课题看板
 python3 scripts/topic_pipeline.py --discover [--dry-run]   # 每日问题发现（cron 入口；--dry-run 只看不注册）
+python3 scripts/topic_pipeline.py --refine <topic_id>|all [--steps background,scheme] [--dry-run]  # 完善：旧课题对准新问题定位重做背景调研与方案分解
 python3 scripts/topic_pipeline.py --overview [--dry-run]   # 启动包总览：达标 / 不达标 / 在途 / 近 7 天产出效率（零 LLM；每日自动刷新）
 python3 scripts/topic_pipeline.py --refcheck <topic_id>|all [--fix] [--dry-run]  # 参考文献核实（arXiv / Crossref）；--fix 自动修正可确认的不一致
 python3 scripts/topic_pipeline.py --repair <topic_id>|all [--dry-run]  # 把不达标的启动包修达标（all=全部，可重复执行；约 13 分钟/个）
@@ -304,8 +309,8 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v8.0.177，2026-11-28）**：
-- `--module`：**3887/3887 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
+**当前基线（v8.0.178，2026-11-28）**：
+- `--module`：**3889/3889 全量通过**（v8.0.100 时 3640；此后 v8.0.161 阶段目录护栏、v8.0.163 快照提交 22 例、
   v8.0.164 验收门做实 / 课题间关联 / 衔接 17 例、v8.0.165 每日输入链 `test_input_daily_cadence` 50 条断言、
   v8.0.166 每日问题发现 `TestDiscovery` 10 例 + cron wrapper 2 条断言、v8.0.167 `test_native_formats` 42 例、
   v8.0.168 其中人工触发修复 5 例 + 启动包总览 4 例、v8.0.169 一句话问题同步等 3 例、v8.0.170 批量修复与自愈 4 例、v8.0.171 产出效率 2 例 + 参考文献核实 4 例 + 带序号步骤标题 1 例、v8.0.173 文献修正 2 例、v8.0.174 缺标题条目补全 1 例；

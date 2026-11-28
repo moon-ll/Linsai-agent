@@ -305,15 +305,20 @@ def _scheme_is_migration_draft(tdir: Path) -> bool:
     """v8.0.6 B3 迁移稿识别：迁移稿不视为「已完成」，强制 B3 重写。
 
     特征（任一命中即判迁移稿，与 migration.py 产物特征一致）：
-    ① 03_scheme/scheme-source.md 存在；② 文件头含迁移声明
-    （「迁移稿」/「待深研改写」）；③ 按 A3 口径（acceptance.check_a3 同一
-    正则）步骤数为 0。不改 A3 判据标准，只改「什么算完成」的识别。
+      ① 03_scheme/scheme-source.md 存在，**且**方案从未被管线重做过（_attempts/ 下没有
+         归档的旧方案稿）；② 文件头含迁移声明（「迁移稿」/「待深研改写」）；
+      ③ 按 A3 口径（acceptance.check_a3 同一正则）步骤数为 0。
+      不改 A3 判据标准，只改「什么算完成」的识别。
+
+    ① 的后半句是 v8.0.178 补的：v7 原稿 scheme-source.md 按「复制不删除」永久留存，
+      此前「文件存在即判迁移稿」会让重写之后的原生稿永远被当成迁移稿——总览一直标
+      「v7 迁移稿」，每次深研还会被强制再重写一遍。管线重做时会先把旧稿归档到
+      _attempts/<时间戳>/03_scheme/，重做失败又把旧稿移回（归档随之消失），所以
+      「有归档的旧方案稿」恰好等价于「当前这份是重做之后的新稿」。
     """
     scheme = tdir / "03_scheme" / "scheme.md"
     if not scheme.exists():
         return False
-    if (tdir / "03_scheme" / "scheme-source.md").exists():
-        return True
     try:
         text = scheme.read_text(encoding="utf-8")
     except Exception:
@@ -322,7 +327,12 @@ def _scheme_is_migration_draft(tdir: Path) -> bool:
     if "迁移稿" in head or "待深研改写" in head:
         return True
     from .acceptance import step_heading_count
-    return step_heading_count(text) == 0
+    if step_heading_count(text) == 0:
+        return True
+    if (tdir / "03_scheme" / "scheme-source.md").exists():
+        att = tdir / "_attempts"
+        return not any(att.glob("*/03_scheme/scheme.md")) if att.is_dir() else True
+    return False
 
 
 def _read_state_rec(topic_id: str) -> Dict[str, Any]:

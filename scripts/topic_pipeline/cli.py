@@ -171,6 +171,92 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
     return rc
 
 
+def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
+    """对一个已达标的 v7 迁移课题做「完善」（--refine）：重做背景调研（B1）与 / 或方案分解（B3），
+    对准已重写的问题定位；然后重新组装、复检（必须仍然达标，否则走常规修复兜底）、核实文献、提交。
+
+    与 --repair 的区别：repair 修的是验收不过的包，refine 是在达标基础上把仍是 v7 旧稿的部分换成 v8 原生稿。
+    """
+    from . import gap_repair, overview, refcheck, snapshot
+    chk = acceptance.check_topic(tid, dry_run=True)
+    v = chk.get("verdict") or {}
+    if not chk.get("success") or not v.get("passed") or v.get("dir_issues"):
+        print(f"✗ {tid} 尚未达标（或有目录冲突），先 --repair 再完善")
+        return 1
+    want = [s for s in steps if s in ("background", "scheme")]
+    reasons = {"background": "背景调研仍是 v7 的阅读笔记，没有针对新问题定位的 v8 领域地图（literature-map.md）",
+               "scheme": "方案分解仍是 v7 项目书映射的迁移稿（多方向并列），没有对准重写后的问题定位"}
+    verdict = {**v, "passed": False, "results": [
+        dict(r, passed=False, gaps=[reasons[gap_repair.CODE_STEP[r["code"]]]],
+             evidence=reasons[gap_repair.CODE_STEP[r["code"]]])
+        if r["code"] in gap_repair.CODE_STEP and gap_repair.CODE_STEP[r["code"]] in want else r
+        for r in v["results"]]}
+    if dry_run:
+        print(f"○ (预览) {tid} 将重研: {','.join(gap_repair.CODE_STEP[c] for c in ('A1', 'A3') if gap_repair.CODE_STEP[c] in want)}")
+        return 0
+    t0 = time.time()
+    rep = gap_repair.auto_repair(tid, force=True, verdict=verdict, extra_note=gap_repair.REFINE_NOTE)
+    if rep.get("error") or rep.get("skipped"):
+        print("✗", rep.get("error") or rep.get("skipped"))
+        return 1
+    for r in rep["research"]:
+        print(f"  {'✓' if r['ok'] else '✗'} 重研 {r['step']}（{r['codes']}）"
+              + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80])
+              + (f"；文献库合并回 {len(r['bib_merged'])} 个仍被引用的旧条目" if r.get("bib_merged") else ""))
+    if not rep.get("acted"):
+        print("✗ 完善未产生任何改动")
+        return 1
+    assemble.assemble_report(tid)
+    chk = acceptance.check_topic(tid, count_failures=False)
+    v = chk["verdict"]
+    if not v["passed"]:
+        print("  ◐ 完善后复检有缺口，走常规修复兜底")
+        _repair_one(tid, False)
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+    else:
+        refcheck.run_after_pass(tid)
+    deep_research._clear_running(tid)
+    passed = bool(v.get("passed"))
+    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'六项全过，达标' if passed else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
+          f"（耗时 {round(time.time() - t0)} 秒）")
+    sc = snapshot.commit_topics([tid], f"topics: 完善（对准新问题定位重做 {'+'.join(want)}）{tid}（{'达标' if passed else '仍有缺口'}）",
+                                extra_paths=[p for p in (overview.refresh_path(),) if p])
+    if sc.get("commit"):
+        print(f"  ✓ 生产数据已提交 {sc['commit']}")
+    elif sc.get("error"):
+        print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
+    return 0 if passed else 1
+
+
+def _refine_batch(steps: List[str], dry_run: bool) -> int:
+    """--refine all：对所有「仍有 v7 旧稿」的达标包做完善——方案是迁移稿（选了 scheme），
+    或没有 v8 领域地图（选了 background）。连续失败 2 个即停。"""
+    data = state.load_state()
+    targets = []
+    for tid in sorted(state.list_by_stage(data, "ready") + state.list_by_stage(data, "active")):
+        if deep_research.deep_dive_in_progress(tid):
+            continue
+        rec_dir = state.topic_dir(tid)
+        if not rec_dir:
+            continue
+        tdir = Path(rec_dir)
+        if ("scheme" in steps and deep_research._scheme_is_migration_draft(tdir)) or \
+                ("background" in steps and not (tdir / "01_background" / "literature-map.md").exists()):
+            targets.append(tid)
+    print(f"{'○ (预览)' if dry_run else '✓'} 待完善的启动包 {len(targets)} 个（{'+'.join(steps)}）")
+    for tid in targets:
+        print(f"  - {tid}")
+    streak = 0
+    for i, tid in enumerate(targets, 1):
+        print(f"[{i}/{len(targets)}] {tid}")
+        rc = _refine_one(tid, steps, dry_run)
+        streak = streak + 1 if rc != 0 else 0
+        if not dry_run and streak >= 2:
+            print("✗ 连续 2 个完善失败，停止（排查后重新执行 --refine all，已完善的不会重做）")
+            return 1
+    return 0
+
+
 def _repair_batch(dry_run: bool) -> int:
     """--repair all：把所有「已产出、不达标」的启动包逐个修达标。
 
@@ -227,6 +313,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="参考文献核实：arXiv / Crossref 查标识符与标题是否对得上（零 LLM，只查不改；all=全部已产出的启动包）")
     ap.add_argument("--overview", action="store_true",
                     help="刷新启动包总览（research_topics/_audit/启动包总览.md，零 LLM；--dry-run 只打印）")
+    ap.add_argument("--refine", default="", metavar="TOPIC_ID|all",
+                    help="完善已达标的 v7 迁移课题：对准新问题定位重做背景调研与方案分解（all=全部仍是 v7 旧稿的达标包；"
+                         "--steps background,scheme 可选，默认两步；--dry-run 只看会做什么）")
     ap.add_argument("--repair", default="", metavar="TOPIC_ID|all",
                     help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；"
                          "all = 所有已产出且不达标的包逐个修，可重复执行；--dry-run 只看会做什么）")
@@ -303,6 +392,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  ✗ 总览未提交（文件已写入）: {sc['error']}")
             return 1
         return 0
+
+    # ------------------------------------------------ 完善（v7 迁移课题对准新问题定位）
+    if args.refine:
+        steps = [s.strip() for s in args.steps.split(",") if s.strip()] or ["background", "scheme"]
+        if args.refine == "all":
+            return _refine_batch(steps, args.dry_run)
+        return _refine_one(args.refine, steps, args.dry_run)
 
     # ------------------------------------------------ 人工触发的缺口修复
     if args.repair:

@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -125,13 +126,22 @@ def plan(tdir: Path, rec: Dict[str, Any], ignore_limits: bool = False,
     }
 
 
-def gap_note(step: str, p: Dict[str, Any], tdir: Path) -> str:
+REFINE_NOTE = (
+    "【本次是对已达标启动包的完善】问题定位（02_problem/problem.md）已按 v8 重写为单一可判定的问句，"
+    "并附有新颖性对照与判据表。重做时必须对准它：每一段调研、每一个步骤都要服务于这个问句与它的判据；"
+    "旧稿里与该问句无关的方向不要保留。仍可沿用的旧数值与旧判据可以吸收，但要重新组织到新问题的脉络里。"
+)
+
+
+def gap_note(step: str, p: Dict[str, Any], tdir: Path, extra: str = "") -> str:
     """定向重研时追加到该步 prompt 的缺口说明：逐条列出未通过的原因与要改写的绝对路径。"""
     lines = ["【上次验收未通过的缺口——本次重研必须逐条解决，否则仍不通过】"]
     for code, ev in p["evidence"].items():
         if CODE_STEP.get(code) == step:
             lines.append(f"· {code} 未通过：{ev}")
             lines.append(f"  改法：{FIX_GUIDE.get(code, '')}")
+    if extra:
+        lines.append(extra)
     targets = "、".join(str(tdir / rel) for rel in RESEARCH_TARGETS[step])
     lines.append(f"只改写以下文件（绝对路径）：{targets}。不得写入 research_proposals/（v7 遗留只读域）。")
     return "\n".join(lines) + "\n"
@@ -246,9 +256,37 @@ def merge_cited_bib_entries(tdir: Path, old_bib: Optional[Path]) -> List[str]:
     return [k for k, _ in old_entries if k in cited]
 
 
+def prune_uncited_entries(tdir: Path, keys: List[str]) -> List[str]:
+    """把本轮合并回来、但已无正文引用的 bib 条目移出文献库（原稿在 _attempts/ 的文献库留底里）。
+
+    重研 B1 之后合并回仍被旧方案引用的旧条目，是为了保护还没重写的文件；紧接着 B3 也重写时，
+    这些旧条目就没人引用了，留着会把 A4 的「被引用比例」拉低。只动 keys 里列出的条目。
+    Returns 被移出的键。
+    """
+    new_bib = tdir / "04_references" / "references.bib"
+    if not keys or not new_bib.exists():
+        return []
+    from . import citations
+    text = new_bib.read_text(encoding="utf-8")
+    # 只看三个正文目录：报告是由正文派生的，此刻的报告还是重做之前组装的，里面留着旧方案的引用
+    cited = set(citations.extract_markers(citations.body_text(tdir, include_report=False)))
+    entries = citations._bib_entries(text)
+    drop = [k for k, _ in entries if k in set(keys) and k not in cited]
+    if not drop:
+        return []
+    for k in drop:
+        entry = dict(entries)[k]
+        text = text.replace(entry, "", 1)
+    text = re.sub(r"\n{3,}", "\n\n", text).rstrip("\n") + "\n"
+    tmp = new_bib.with_name(new_bib.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, new_bib)
+    return drop
+
+
 def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
                 project_root: Optional[Path] = None, force: bool = False,
-                verdict: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                verdict: Optional[Dict[str, Any]] = None, extra_note: str = "") -> Dict[str, Any]:
     """对自检不过的课题执行自动修复：内容缺口定向重研 + 引用 / 链接缺口零 LLM 修复链。
 
     不组装、不复检（零 LLM 链内的 R4 重组装除外）——由调用方在修复后重做。
@@ -297,12 +335,13 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
     legacy_before, legacy_snaps = repair._snapshot_legacy(root)   # root 须是项目根：见 project_root 说明
 
     stamp = state._now().replace("-", "").replace(":", "")
+    merged_all: List[str] = []
     for step in p["research"]:
         bib_backup = _backup_bib(tdir, stamp) if step == "background" else None
         moved = _archive(tdir, step, stamp)
         try:
             res = deep_research.deep_dive(topic_id, steps=[step], dry_run=False, runner=runner,
-                                          note=gap_note(step, p, tdir))
+                                          note=gap_note(step, p, tdir, extra_note))
         except Exception as e:  # noqa: BLE001 —— 修复失败不得打断主流程
             res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": [step]}
         ok = step not in (res.get("gaps") or [])
@@ -312,12 +351,19 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
             if restored:
                 _clear_dive_gap(topic_id, step)
         merged = merge_cited_bib_entries(tdir, bib_backup) if (ok and step == "background") else []
+        merged_all.extend(merged)
+        pruned: List[str] = []
+        if ok and step == p["research"][-1] and merged_all:
+            # 最后一步也重写完了：本轮为保护旧稿而合并回来的条目，若已无人引用则移出
+            pruned = prune_uncited_entries(tdir, merged_all)
         codes = "/".join(c for c in p["evidence"] if CODE_STEP.get(c) == step)
         out["research"].append({"step": step, "codes": codes, "ok": ok, "archived": moved,
-                                "restored": restored, "error": _run_error(res)[:200], "bib_merged": merged})
+                                "restored": restored, "error": _run_error(res)[:200], "bib_merged": merged,
+                                "bib_pruned": pruned})
         append_card_event(
             card, f"{state._now()} 缺口自动修复：{codes} → 定向重研 {_STEP_LABEL[step]}"
-                  + ("（✓ 产物已更新，原稿归档 _attempts/" + (f"；文献库合并回 {len(merged)} 个仍被引用的旧条目" if merged else "") + "）"
+                  + ("（✓ 产物已更新，原稿归档 _attempts/" + (f"；文献库合并回 {len(merged)} 个仍被引用的旧条目" if merged else "")
+                     + (f"；移出 {len(pruned)} 个已无人引用的旧条目" if pruned else "") + "）"
                      if ok else "（✗ 重研未产出，原稿已移回）"))
         out["acted"] = out["acted"] or ok
 

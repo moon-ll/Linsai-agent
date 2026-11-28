@@ -1060,7 +1060,7 @@ class TestOverview(_FixtureBase):
         d = overview.collect()
         self.assertEqual([r["topic_id"] for r in d["ready"] if r["passed"]], [good])
         self.assertEqual([r["topic_id"] for r in d["ready"] if not r["passed"]], [bad])
-        self.assertEqual(d["questions"][0]["topic_id"], "general-q-c-20261127")
+        self.assertTrue(d["questions"][0]["topic_id"].startswith("general-q-c-"), d["questions"])   # 后缀是注册日期
         text = overview.render(d)
         self.assertIn("**达标可用 1 个**", text)
         self.assertIn("已产出、不达标 1 个", text)
@@ -1253,9 +1253,49 @@ class TestRepairBatchAndHeal(_FixtureBase):
         text = bib.read_text(encoding="utf-8")
         self.assertIn("{OldRef2020,", text)
         self.assertIn("{refA2026,", text)
+        self.assertEqual(item["bib_pruned"], [], "只重研 B1 时旧方案还在引用，不移出")
         self.assertTrue(list((tdir / "_attempts").glob("*/04_references/references.bib")), "重研前的文献库留底")
         assemble.assemble_report(tid)
         self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"], "合并后 A4 不再悬空")
+
+    def test_refine_prunes_old_entries_nobody_cites_after_scheme_rewrite(self):
+        """完善（B1 + B3 都重做）：B1 之后为保护旧方案合并回的旧条目，在 B3 重写、旧方案不再引用之后移出，
+        否则 A4 的被引用比例会被拉低。新文献地图 / 新方案仍引用的条目保留。"""
+        tid = self._register()["topic_id"]
+        base = self._mock_runner(tid)
+        deep_research.deep_dive(tid, runner=base)
+        tdir = Path(tstate.topic_dir(tid))
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(bib.read_text(encoding="utf-8") + (
+            "@article{OldRef2020,\n  title = {An older paper still cited by the scheme},\n  author = {Old, A.},\n"
+            "  year = {2020},\n  source = {knowledge/wiki/papers/old.md}\n}\n"), encoding="utf-8")
+        scheme = tdir / "03_scheme" / "scheme.md"
+        scheme.write_text(scheme.read_text(encoding="utf-8") + "\n依据旧文献 [ref:OldRef2020]。\n", encoding="utf-8")
+        assemble.assemble_report(tid)
+
+        old_entry = ("@article{OldRef2020,\n  title = {An older paper still cited by the scheme},\n  author = {Old, A.},\n"
+                     "  year = {2020},\n  source = {knowledge/wiki/papers/old.md}\n}\n")
+
+        def replacing_runner(profile, prompt, timeout=900):
+            res = base(profile, prompt, timeout)
+            if profile == "researcher":       # 整库重写：只剩一条
+                bib.write_text("@article{refA2026,\n  title = {Demo A},\n  year = {2026},\n  source = {knowledge/wiki/papers/a.md}\n}\n", encoding="utf-8")
+            elif profile == "writer":         # writer 重写方案与文献库时保留了旧条目（但新方案不再引用它）
+                bib.write_text(bib.read_text(encoding="utf-8") + old_entry, encoding="utf-8")
+            return res
+
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        v["results"] = [dict(r, passed=False) if r["code"] in ("A1", "A3") else r for r in v["results"]]
+        res = gap_repair.auto_repair(tid, runner=replacing_runner, force=True, verdict=v)
+        items = {r["step"]: r for r in res["research"]}
+        self.assertEqual(sorted(items["background"]["bib_merged"]), ["OldRef2020", "refB2026"])
+        self.assertEqual(items["background"]["bib_pruned"], [], "B1 完成时旧方案还在引用")
+        self.assertEqual(sorted(items["scheme"]["bib_pruned"]), ["OldRef2020"], "B3 重写后旧方案不再引用 → 移出")
+        text = bib.read_text(encoding="utf-8")
+        self.assertNotIn("{OldRef2020,", text)
+        self.assertIn("{refB2026,", text, "新文献地图仍在引用的保留")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
 
     def test_heal_restores_archived_draft_left_by_interrupted_repair(self):
         tid = self._valid("heal-a")
@@ -1694,6 +1734,59 @@ class TestRefcheck(_FixtureBase):
         self.assertIn("第一作者", plan2[2]["note"])
         wrong = {"doi:10.1364/optica.2.000405": {"title": "Energy-dependent photoemission delays", "authors": ["someoneelse"], "year": "2015"}}
         self.assertEqual(refcheck.plan_fixes(rows, entries, meta=wrong)[2]["kind"], "unresolved", "作者对不上不补")
+
+    def test_refine_redoes_background_and_scheme_for_migrated_package(self):
+        """--refine：对已达标的 v7 迁移课题重做背景调研与方案分解，对准已重写的问题定位；
+        完善后必须仍然达标；dry-run 不动任何东西；未达标的包拒绝完善（先 --repair）。"""
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        tid = self._register()["topic_id"]
+        base = self._mock_runner(tid)
+        calls = []
+
+        def runner(profile, prompt, timeout=900):
+            calls.append((profile, prompt))
+            return base(profile, prompt, timeout)
+
+        with mock.patch.object(deep_research, "run_hermes", runner):
+            deep_research.deep_dive(tid, runner=runner)
+            tdir = Path(tstate.topic_dir(tid))
+            (tdir / "03_scheme" / "scheme-source.md").write_text("v7 原稿留存", encoding="utf-8")   # 标记为迁移稿
+            self.assertTrue(deep_research._scheme_is_migration_draft(tdir))
+            assemble.assemble_report(tid)
+            self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["--refine", tid, "--dry-run"])
+            self.assertEqual(rc, 0, buf.getvalue())
+            self.assertIn("将重研: background,scheme", buf.getvalue())
+            self.assertFalse((tdir / "_attempts").exists(), "dry-run 不动产物")
+            n_before = len(calls)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["--refine", tid])
+        out = buf.getvalue()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("完善后复检：六项全过，达标", out)
+        tdir = Path(tstate.topic_dir(tid))              # 复检全过 → 已从 kickoff 晋级 ready，重新定位目录
+        self.assertEqual([c[0] for c in calls[n_before:]], ["researcher", "writer"], "只重做 B1 与 B3，不动问题定位")
+        self.assertIn("对准它", calls[n_before][1], "重研 B1 带对准新问题的说明")
+        self.assertIn("对准它", calls[n_before + 1][1])
+        self.assertFalse(deep_research._scheme_is_migration_draft(tdir), "方案不再是迁移稿")
+        archived = sorted(str(p.relative_to(tdir)) for p in (tdir / "_attempts").rglob("*.md"))
+        self.assertTrue(any(a.endswith("03_scheme/scheme.md") for a in archived), "旧方案留底")
+        self.assertTrue(any(a.endswith("01_background/literature-map.md") for a in archived), "旧领域地图留底")
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"])
+        # 未达标的包拒绝完善
+        (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM + "\n" + "综述贝里曲率偶极在非线性霍尔效应中的作用。" * 6, encoding="utf-8")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc2 = cli.main(["--refine", tid])
+        self.assertEqual(rc2, 1)
+        self.assertIn("先 --repair 再完善", buf.getvalue())
+        # --refine all 只挑仍是 v7 旧稿的达标包
+        self.assertEqual(len(calls[n_before:]), 2)
 
     def test_daily_and_repair_verify_references_after_pass(self):
         """每日流程在验收全过后顺带核实文献；夹具文献库没有标识符，所以不打网络也能跑完。"""
