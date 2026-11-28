@@ -372,6 +372,15 @@ def read_report(tdir: Path) -> Dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
+def _has_duplicates(topic_id: str) -> bool:
+    """这个包里有没有被正文引用的重复条目（零 LLM、只读、不打网络）。"""
+    try:
+        from . import dedupe
+        return bool(dedupe.planned(topic_id))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def run_after_pass(topic_id: str, budget_s: float = DAILY_TIME_BUDGET_S, fix: bool = True) -> Dict[str, Any]:
     """供每日流程 / --repair 在验收全过后调用：核实文献，并修正能被官方元数据唯一确认的不一致条目。
 
@@ -383,7 +392,7 @@ def run_after_pass(topic_id: str, budget_s: float = DAILY_TIME_BUDGET_S, fix: bo
         out["checked"] = bool(res.get("success"))
         out["mismatches"] = len(res.get("mismatches") or [])
         summary = res.get("summary") or {}
-        if fix and (out["mismatches"] or res.get("dirty")
+        if fix and (out["mismatches"] or res.get("dirty") or _has_duplicates(topic_id)
                     or any(summary.get(k) for k in (ST_NO_TITLE, ST_NOT_FOUND, ST_NO_ID))):
             fx = fix_topic(topic_id)
             out["changed"] = fx.get("changed") or []
@@ -1189,12 +1198,21 @@ def fix_topic(topic_id: str, dry_run: bool = False,
     if not report and rows is None:
         return {"success": False, "error": f"还没有核实报告，先跑 --refcheck: {topic_id}"}
     rows = rows if rows is not None else (report.get("entries") or [])
+    # v8.0.184：被正文引用的重复条目（同号且同题）合并成一个键。放在核实 / 修正里，是因为文献库要先把标识符
+    # 补全、写坏的号清洗掉，才认得出「同号」
+    from . import dedupe
+    dd = dedupe.dedupe_topic(tdir, dry_run=dry_run, topic_id=topic_id)     # 合并后会在里面重组装报告
+    deduped = [(m["keep"], m["drop"]) for m in dd["merged"]]
     bad = [r for r in rows if r.get("status") in (ST_MISMATCH, ST_NO_TITLE, ST_NOT_FOUND, ST_NO_ID) or r.get("id_dirty")]
     if not bad:
-        return {"success": True, "topic_id": topic_id, "plan": [], "changed": [], "skipped": [], "unresolved": []}
+        if dd["merged"]:
+            check_topic(topic_id)                   # 报告里的条目清单按合并后的文献库重写
+        return {"success": True, "topic_id": topic_id, "plan": [], "changed": [], "skipped": [], "unresolved": [],
+                "deduped": deduped, "dedupe_plan": dd["plan"], "rolled_back": dd.get("rolled_back", "")}
     bib = tdir / "04_references" / "references.bib"
     entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
     by_key = dict(entries)
+    rows = [r for r in rows if str(r.get("key")) in by_key]     # 刚被合并掉的条目不再处理
     meta, hits, search = dict(meta or {}), dict(hits or {}), dict(search or {})
     searchers = searchers or {"arxiv": search_arxiv, "doi": search_crossref}
     metas = metas or {"arxiv": fetch_meta_arxiv, "doi": fetch_meta_crossref}
@@ -1311,7 +1329,8 @@ def fix_topic(topic_id: str, dry_run: bool = False,
             item["rules"] = FIX_RULES_VERSION
     unresolved = [f for f in plan if f["kind"] == "unresolved"]
     out: Dict[str, Any] = {"success": True, "topic_id": topic_id, "dry_run": dry_run, "plan": plan,
-                           "changed": [], "skipped": [], "unresolved": unresolved, "queried": queried}
+                           "changed": [], "skipped": [], "unresolved": unresolved, "queried": queried,
+                           "deduped": deduped, "dedupe_plan": dd["plan"], "rolled_back": dd.get("rolled_back", "")}
     if dry_run:
         return out
     for item in plan:                           # 同一篇论文的预印本：把 DOI 链接补进核实缓存，之后核实按「一致」计

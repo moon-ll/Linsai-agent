@@ -150,7 +150,8 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
               + (" ｜ " + "、".join(bits) if bits else "") + f"（本次查询 {res['queried']} 次）")
         for m in res["mismatches"]:
             print(f"    ✗ {m['key']}: 库内标题「{m['title'][:60]}」 ≠ 官方「{m['official_title'][:60]}」（{m['id']}）")
-        if fix and (res.get("mismatches") or res.get("dirty")
+        dups = refcheck._has_duplicates(tid)
+        if fix and (res.get("mismatches") or res.get("dirty") or dups
                     or any(res["summary"].get(k) for k in (refcheck.ST_NO_TITLE, refcheck.ST_NOT_FOUND, refcheck.ST_NO_ID))):
             fx = refcheck.fix_topic(tid, dry_run=dry_run, rows=res.get("entries"))
             if not fx.get("success"):
@@ -179,6 +180,13 @@ def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
                     print(f"    ✗ {'下次再查' if f.get('retry') else '须人工核对'} {f['key']}: "
                           f"{str(f.get('bib_title') or f.get('old') or '')[:50]}"
                           f"{('（' + f['id'] + '）') if f.get('id') else ''}：{f.get('note', '')}")
+            for f in fx.get("dedupe_plan") or []:
+                if dry_run:
+                    print(f"    ○ (预览) 合并重复条目 {f['drop']} → {f['keep']}")
+            for keep, drop in fx.get("deduped") or []:
+                print(f"    ✓ 合并重复条目 {drop} → {keep}")
+            if fx.get("rolled_back"):
+                print(f"    ✗ {fx['rolled_back']}")
             for f in fx.get("skipped") or []:
                 print(f"    ✗ 未能改写 {f['key']}: {f.get('why', '')}")
             if not dry_run:

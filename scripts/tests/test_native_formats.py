@@ -22,6 +22,8 @@
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import re
@@ -2122,6 +2124,61 @@ class TestRefcheck(_FixtureBase):
         self.assertEqual((summ[refcheck.ST_OK], summ[refcheck.ST_MISMATCH], summ[refcheck.ST_NO_ID]), (8, 2, 1), summ)
         self.assertEqual({r["id"] for r in final["entries"] if r["key"] == "WrongArxivOtherPaper2016"},
                          {"doi:10.1103/physreva.94.013411"}, "删去错误的 arXiv 号之后按 DOI 核实")
+
+    def test_cited_duplicate_entries_are_merged(self):
+        """v8.0.184：同一篇文献在文献库里有两条、正文都在引用（完善后旧键与新键并存）→ 合并到信息最全的那个键。
+        判「同一篇」须标识符相同且标题相同；没被引用的重复、标题不同的（标识符错了）都不动。"""
+        from topic_pipeline import cli, dedupe, refcheck
+        tid = self._register()["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        tdir = Path(tstate.topic_dir(tid))
+        bib = tdir / "04_references" / "references.bib"
+        entries = dict(citations._bib_entries(bib.read_text(encoding="utf-8")))
+        keep = sorted(entries)[0]
+        orig = entries[keep]
+        if not citations._entry_doi(orig) and not citations._entry_arxiv(orig):     # 夹具条目不带标识符：补一个
+            head = orig.rstrip()
+            assert head.endswith("}"), head
+            head = head[:-1].rstrip()
+            orig = head + ("" if head.endswith(",") else ",") + "\n  doi = {10.1000/demo.1},\n}\n"
+        # 复制一条：换个键、去掉 journal 字段（信息更少）、正文（问题定位）引用它
+        dup = "ref1-" + keep
+        body = re.sub(r"^@\w+\{[^,]+,", "@article{" + dup + ",", orig, count=1)
+        body = re.sub(r"\n\s*journal\s*=\s*\{[^}]*\},?", "", body)
+        problem = tdir / "02_problem" / "problem.md"
+        problem.write_text(problem.read_text(encoding="utf-8") + f"\n另见 [ref:{dup}] 与 [ref:{keep}]。\n", encoding="utf-8")
+        bib.write_text(bib.read_text(encoding="utf-8").replace(entries[keep], orig, 1) + body, encoding="utf-8")
+        self.assertEqual([(m["keep"], m["drop"]) for m in dedupe.planned(tid)], [(keep, dup)])
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"])
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["--refcheck", tid, "--fix", "--dry-run"])
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertIn(f"(预览) 合并重复条目 {dup} → {keep}", buf.getvalue())
+        self.assertIn("article{" + dup + ",", bib.read_text(encoding="utf-8"), "dry-run 不动文献库")
+
+        refcheck.check_topic(tid, sleep=lambda s: None)            # 先有核实报告（CLI 的非预览路径也是这个顺序）
+        fx = refcheck.fix_topic(tid, searchers={"arxiv": lambda t: [], "doi": lambda t: []})
+        self.assertTrue(fx.get("success"), fx)
+        self.assertEqual(fx["deduped"], [(keep, dup)], fx)
+        self.assertNotIn("article{" + dup + ",", bib.read_text(encoding="utf-8"))
+        self.assertIn(f"另见 [ref:{keep}] 与 [ref:{keep}]。", problem.read_text(encoding="utf-8"), "正文引用改成保留键")
+        self.assertEqual(dedupe.planned(tid), [], "可重复执行")
+        self.assertFalse(refcheck._has_duplicates(tid))
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "合并后仍然达标")
+        self.assertNotIn(dup, (tdir / "topic-report.md").read_text(encoding="utf-8"), "报告里的参考文献表按合并后的文献库重写")
+        self.assertEqual(len(list((tdir / "_attempts").glob("*/04_references/references*.bib"))), 1, "原稿留底")
+
+        # 纯函数：标识符相同、标题不同（是标识符错了）不合并；没被引用的不动
+        def e(key, title, doi):
+            return key, f"@article{{{key},\n  title = {{{title}}}, author = {{A.}}, year = {{2020}}, doi = {{{doi}}}\n}}\n"
+        rows = [e("Hu2023", "Phonon-driven HHG in quartz", "10.1103/x.1"), e("Hu2024", "Phonon-driven HHG in silica", "10.1103/x.1"),
+                e("B2020", "A paper", "10.1103/y.2"), e("ref2-B2020", "A paper", "10.1103/Y.2")]
+        self.assertEqual(dedupe.plan_dedupe(rows, {"Hu2023", "Hu2024", "B2020"}), [], "标题不同不合并；没被引用的不动")
+        self.assertEqual(dedupe.plan_dedupe(rows, {"B2020", "ref2-B2020"}), [{"keep": "B2020", "drop": "ref2-B2020"}])
 
     def test_latex_and_unicode_accents_do_not_cause_false_mismatches(self):
         r"""标题里的重音：LaTeX 写法 {\'e}、\ss、\v{s} 与 Unicode é ß š 视为同一个字母
