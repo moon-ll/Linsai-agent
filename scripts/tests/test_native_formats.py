@@ -921,6 +921,30 @@ class TestOperationalAcceptance(_FixtureBase):
         a2 = acceptance.check_a2(self._tdir(tid), tid, {})
         self.assertTrue(a2["passed"], a2["gaps"])
 
+    def test_numbered_prefix_steps_and_heading_fields_recognized(self):
+        """v8.0.192：`## 2. S1 …` 阿拉伯数字节前缀 + `### 2.1 方法` 小节标题式字段（phonon-hhg 实稿）。
+
+        2026-11-29 phonon-hhg 重研稿 95KB、六步齐全、字段全部写成小节标题，被判 0 步——
+        与 v8.0.171 的「## 一、S1」同族的认写法问题，修识别器而不是白烧重研。
+        """
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        steps = "".join(
+            f"## {i}. S{i} 步骤{i}\n### {i}.1 方法\n做法见 [ref:refA2026]。\n"
+            f"### {i}.2 输入\n样品。\n### {i}.3 输出\n数据。\n"
+            f"### {i}.4 判据\n信噪比大于 3。\n### {i}.5 预计工作量\n{i} 周。\n\n"
+            for i in range(1, 4))
+        sch.write_text(steps + "## 4. 风险与首月路线\n先做 S1。\n", encoding="utf-8")
+        assemble.assemble_report(tid)
+        a3 = acceptance.check_a3(self._tdir(tid), None)
+        self.assertTrue(a3["evidence"]["steps"] >= 3, a3)
+        self.assertTrue(a3["evidence"]["all_steps_fields"], a3)
+        self.assertTrue(a3["evidence"]["criteria_quantified"], a3)
+        self.assertTrue(a3["passed"], a3)
+        a5 = acceptance.check_a5(self._tdir(tid))
+        self.assertTrue(a5["passed"], a5)
+        self.assertEqual(a5["evidence"]["unanchored_steps"], [], a5)
+
     def test_a3_fails_when_step_misses_fields(self):
         tid = self._package()
         sch = self._tdir(tid) / "03_scheme" / "scheme.md"

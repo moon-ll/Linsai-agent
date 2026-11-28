@@ -198,7 +198,8 @@ _QUANT_RE = re.compile(r"[≥≤<>±%]|σ|倍|p\s*[<＜]|显著|大于|小于|�
 _FIELD_HEAD_RE = re.compile(
     r"(?:\*\*(?P<b>方法|输入|输出|判据|预计工作量|工作量)[^*\n]*\*\*"
     r"|(?<![一-龥])(?P<p>方法|输入|输出|判据|预计工作量|工作量)\s*[（(][^）\n]{0,14}[）)]?[：:]"
-    r"|(?<![一-龥])(?P<p2>方法|输入|输出|判据|预计工作量|工作量)\s*[：:])")
+    r"|(?<![一-龥])(?P<p2>方法|输入|输出|判据|预计工作量|工作量)\s*[：:]"
+    r"|(?:^|\n)#{1,6}\s*(?:\d+(?:\.\d+)?\s*)?(?P<h>方法|输入|输出|判据|预计工作量)(?:[（(][^）\n]{0,20}[）)])?\s*(?=\n|$))")
 
 
 def _field_segment(block: str, field: str) -> str:
@@ -209,12 +210,12 @@ def _field_segment(block: str, field: str) -> str:
     """
     matches = list(_FIELD_HEAD_RE.finditer(block))
     for i, m in enumerate(matches):
-        name = m.group("b") or m.group("p") or m.group("p2")
+        name = m.group("b") or m.group("p") or m.group("p2") or m.group("h")
         if name != field:
             continue
         end = len(block)
         for m2 in matches[i + 1:]:
-            n2 = m2.group("b") or m2.group("p") or m2.group("p2")
+            n2 = m2.group("b") or m2.group("p") or m2.group("p2") or m2.group("h")
             if n2 != field:
                 end = m2.start()
                 break
@@ -224,7 +225,7 @@ def _field_segment(block: str, field: str) -> str:
 
 def _field_names(block: str) -> set:
     """步骤块里出现的要素名集合（方法/输入/输出/判据/工作量…）。"""
-    return {(m.group("b") or m.group("p") or m.group("p2"))
+    return {(m.group("b") or m.group("p") or m.group("p2") or m.group("h"))
             for m in _FIELD_HEAD_RE.finditer(block)}
 
 
@@ -379,15 +380,15 @@ def check_a2(tdir: Path, topic_id: str, rec: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-#: 方案步骤节的标题（v8.0.171）：`## S1 …` / `## 一、S1 …` / `### S2：…`——S 号之前允许中文序号前缀。
-#: 此前只认「标题以 S 加数字开头」：2026-11-28 首版 Floquet 方案写的是「## 一、S1 基准层…」（五步齐全、
-#: 每步含判据），被判 0 步，白做了一次 7 分钟的方案重研。deep_research._scheme_is_migration_draft 同用此式。
-STEP_HEAD_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*)?S\d+(?!\d|\.\d)", re.M)
+#: 方案步骤节的标题（v8.0.171）：`## S1 …` / `## 一、S1 …` / `### S2：…`——S 号之前允许中文序号前缀；
+#: v8.0.192 再认阿拉伯数字节前缀（`## 2. S1 …`——2026-11-29 phonon-hhg 重研稿七步齐全、95KB，
+#: 步骤全部写成「数字. S1」被判 0 步）。deep_research._scheme_is_migration_draft 同用此式。
+STEP_HEAD_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*|\d{1,2}[、.．]\s*)?S\d+(?!\d|\.\d)", re.M)
 #: 步骤标题全行，带步骤号（v8.0.179）。步骤**内**的小节标题（`### S1.4 判据`）与文末的索引小节
 #: （`### S1 引用的方法页与参数`）不是步骤，归入所属步骤——2026-11-28 完善头两个旧课题时实测：五步齐全、每步
 #: 带判据小节的方案被切成 35 个「步骤」（24 个没有判据），另一份六步方案因文末的方法页索引被判「缺判据」，
 #: 两份都白重研了一遍。
-_STEP_LINE_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*)?S(\d+)(?:\.\d+)?(?!\d|\.\d)[^\n]*", re.M)
+_STEP_LINE_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*|\d{1,2}[、.．]\s*)?S(\d+)(?:\.\d+)?(?!\d|\.\d)[^\n]*", re.M)
 
 
 def step_blocks(text: str) -> Dict[str, str]:
