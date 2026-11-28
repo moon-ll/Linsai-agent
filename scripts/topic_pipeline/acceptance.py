@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
-"""课题启动包管线（v8）——验收自检（A1-A4 + G1-G2，零 LLM）。
+"""课题启动包管线（v8）——验收自检（A1-A5 + G1-G2，零 LLM）。
 
-六项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 自动晋级
+七项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 自动晋级
 ready；不过 → 缺口清单写回课题卡与状态，同缺口补 2 次仍不过 → needs_human
 挂起等人裁决。
+
+v8.0.191 收紧（用户裁决：达标 = 具备开始做的完整信息）：A2 增查意义节与
+研究对象锁定；A3 增查每步方法/输入/输出要素与判据量化；新增 A5 方法完整
+可复现——每步「方法」须带文献锚点（[ref:bib 键] 或 [[实存知识库页]]）。
+阈值按 2026-11-29 对 22 个达标包的实证普查校准。
 
 用法示例：
     python3 scripts/topic_pipeline.py --check general-mos2-hhg-20261116
@@ -15,18 +20,22 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import citations, state
+from . import citations, state, wikilinks
 from .card import append_card_event
 from .constants import (
     A1_MIN_RECENT,
     A1_MIN_SOURCES,
     A1_RECENT_MONTHS,
+    A2_MEANING_MIN_CHARS,
     A2_NOVELTY_THRESHOLD,
+    A2_OBJECT_MIN_CHARS,
+    A3_CALIB_MIN_ROWS,
     A3_MIN_STEPS,
     A4_MIN_CITED_RATIO,
     GAP_REPAIR_LIMIT,
     G1_REPORT_MAX_CHARS,
     G2_MIN_WIKILINKS,
+    PROJECT_ROOT,
     STAGES,
 )
 
@@ -170,6 +179,94 @@ _QUESTION_RE = re.compile(r"[？?]|能否|能不能|可否|是否|有无|如何|
 _NOVELTY_MIN_CHARS = 30    # 新颖性对照正文（去空白、去引用说明行）的最小字数
 _NOVELTY_MIN_ITEMS = 2     # 新颖性对照至少列出的对照条目数
 
+# ---------------------------------------------------------------------------
+# v8.0.191 收紧：意义节 / 研究对象锁定（A2）、步骤要素与量化判据（A3）、
+# 方法文献锚点（A5）。节标题式沿用 _STATEMENT_HEAD 的「标题行匹配 + 节体截取」。
+# ---------------------------------------------------------------------------
+#: 意义节：B2 提示词的自然写法是「为什么是这个问题（现状与空白）」；兼容研究意义/动机/价值。
+_MEANING_HEAD = re.compile(r"^#{1,4}\s[^\n]*(?:为什么是这个问题|研究意义|意义与动机|动机与意义|动机|价值)[^\n]*\n", re.M)
+#: 研究对象与范围节（显式写法；陈述节带判定路径时可不设节）。
+_OBJECT_HEAD = re.compile(r"^#{1,4}\s[^\n]*(?:研究对象|对象与范围|体系与范围|材料体系|对象体系)[^\n]*\n", re.M)
+#: 判定路径：陈述节把问题钉到具体对象与观测量上的自然形态——判定性说明（eute4 三值答案表）、
+#: 判定路径、答案分支等。有它即视作「研究对象具体」（可判定的问题必然点名了对象）。
+_VERDICT_RE = re.compile(r"判定性说明|判定路径|三值答案|答案分支|可判定")
+#: 量化标记：判据须落到数字与比较/显著性上（p<0.05、≥90%、3σ、±…），或委托给含量化行的口径表。
+#: 中文比较词（大于/小于/不低于/…）同样算——「信噪比大于 3」是量化判据，不能因符号写法被卡。
+_QUANT_RE = re.compile(r"[≥≤<>±%]|σ|倍|p\s*[<＜]|显著|大于|小于|不低于|不超过|至少|以上")
+#: 步骤内要素标题：兼容原生包的「- **方法**：…」加粗列表与夹具/迁移稿的「方法：…」裸写法。
+#: 括注（如「判据（可复算）：」）并入标题匹配，不计入要素名。
+_FIELD_HEAD_RE = re.compile(
+    r"(?:\*\*(?P<b>方法|输入|输出|判据|预计工作量|工作量)[^*\n]*\*\*"
+    r"|(?<![一-龥])(?P<p>方法|输入|输出|判据|预计工作量|工作量)\s*[（(][^）\n]{0,14}[）)]?[：:]"
+    r"|(?<![一-龥])(?P<p2>方法|输入|输出|判据|预计工作量|工作量)\s*[：:])")
+
+
+def _field_segment(block: str, field: str) -> str:
+    """步骤块里某个要素（方法/输入/输出/判据…）的正文段（到下一个要素标题止）。
+
+    找不到该要素标题时返回空串——要素是否齐全由调用方另行判断，这里只负责
+    在要素存在时切出它的正文。
+    """
+    matches = list(_FIELD_HEAD_RE.finditer(block))
+    for i, m in enumerate(matches):
+        name = m.group("b") or m.group("p") or m.group("p2")
+        if name != field:
+            continue
+        end = len(block)
+        for m2 in matches[i + 1:]:
+            n2 = m2.group("b") or m2.group("p") or m2.group("p2")
+            if n2 != field:
+                end = m2.start()
+                break
+        return block[m.end():end]
+    return ""
+
+
+def _field_names(block: str) -> set:
+    """步骤块里出现的要素名集合（方法/输入/输出/判据/工作量…）。"""
+    return {(m.group("b") or m.group("p") or m.group("p2"))
+            for m in _FIELD_HEAD_RE.finditer(block)}
+
+
+def _wiki_page_names() -> set:
+    """knowledge/wiki/ 下实存页名集合（文件名主干）。[[链接]] 解析用。"""
+    root = PROJECT_ROOT.joinpath(*wikilinks.WIKI_DIRNAME)
+    if not root.exists():
+        return set()
+    return {p.stem for p in root.rglob("*.md")}
+
+
+def _criteria_quantified(text: str, blocks: Dict[str, str]) -> Tuple[bool, List[str]]:
+    """每步判据须量化（v8.0.191，A3）：行内「数字 + 比较/显著性标记」，
+    或步骤把判据委托给共享的「判据口径表」且表内含量化行（eute4 式单一真相源——
+    表行 ≥A3_CALIB_MIN_ROWS 行同时含数字与量化标记即视为覆盖全部步骤）。
+
+    Returns: (全部步骤达标, 未量化步骤号列表)
+    """
+    if not blocks:
+        return False, []
+    missing = []
+    for num, body in blocks.items():
+        seg = _field_segment(body, "判据")
+        if not seg:
+            m = _CRIT_SEG_FALLBACK_RE.search(body)
+            seg = m.group(1) if m else ""
+        if re.search(r"\d", seg) and _QUANT_RE.search(seg):
+            continue
+        missing.append(num)
+    if not missing:
+        return True, []
+    calib = _section_body(text, re.compile(r"^#{1,4}\s[^\n]*判据口径[^\n]*\n", re.M))
+    rows = [ln for ln in calib.splitlines() if ln.strip().startswith("|")]
+    n_quant = sum(1 for ln in rows if re.search(r"\d", ln) and _QUANT_RE.search(ln))
+    if n_quant >= A3_CALIB_MIN_ROWS:
+        return True, []
+    return False, missing
+
+
+#: 旧式判据段兜底（**判据**… 到下一个加粗字段）：_field_segment 认不出裸写法时使用
+_CRIT_SEG_FALLBACK_RE = re.compile(r"\*\*判据[^*\n]*\*\*([^#]*?)(?=-\s*\*\*|\Z)", re.S)
+
 
 def _section_body(text: str, head: "re.Pattern[str]") -> str:
     """标题下的节内容：取到**同级或更高级**的下一个标题为止。
@@ -220,10 +317,18 @@ def check_a2(tdir: Path, topic_id: str, rec: Dict[str, Any]) -> Dict[str, Any]:
     """
     prob = tdir / "02_problem" / "problem.md"
     exists = prob.exists() and prob.stat().st_size >= 200
-    has_statement = is_question = has_novelty = False
-    statement_chars = novelty_chars = novelty_items = 0
+    has_statement = is_question = has_novelty = has_meaning = has_object = False
+    statement_chars = novelty_chars = novelty_items = meaning_chars = object_chars = 0
     if exists:
         text = prob.read_text(encoding="utf-8")
+        # v8.0.191 收紧：意义明确 + 研究对象锁定（用户裁决「具备开始做的完整信息」）
+        meaning_chars = len(re.sub(r"\s", "", _section_body(text, _MEANING_HEAD)))
+        has_meaning = meaning_chars >= A2_MEANING_MIN_CHARS
+        object_chars = len(re.sub(r"\s", "", _section_body(text, _OBJECT_HEAD)))
+        statement_body = _section_body(text, _STATEMENT_HEAD)
+        # 研究对象具体的两种自然形态：陈述节带判定路径（判定性说明/三值答案——
+        # 可判定的问题必然点名了对象与观测量），或显式「研究对象与范围」节
+        has_object = bool(_VERDICT_RE.search(statement_body)) or object_chars >= A2_OBJECT_MIN_CHARS
         statement = ""
         for line in _section_body(text, _STATEMENT_HEAD).splitlines():
             # 剥掉行首装饰（引用符、加粗、列表符、表格线）——原生包把陈述写成
@@ -243,7 +348,8 @@ def check_a2(tdir: Path, topic_id: str, rec: Dict[str, Any]) -> Dict[str, Any]:
         novelty_items = _novelty_items(novelty)
         has_novelty = novelty_chars >= _NOVELTY_MIN_CHARS and novelty_items >= _NOVELTY_MIN_ITEMS
     nov_score = (rec.get("novelty") or {}).get("max_score", 0.0)
-    passed = exists and has_statement and is_question and has_novelty and nov_score < A2_NOVELTY_THRESHOLD
+    passed = (exists and has_statement and is_question and has_novelty
+              and has_meaning and has_object and nov_score < A2_NOVELTY_THRESHOLD)
     gaps = []
     if not exists:
         gaps.append("02_problem/problem.md 缺失")
@@ -255,12 +361,20 @@ def check_a2(tdir: Path, topic_id: str, rec: Dict[str, Any]) -> Dict[str, Any]:
         if not has_novelty:
             gaps.append(f"缺有实质内容的「新颖性对照」节（须 ≥{_NOVELTY_MIN_ITEMS} 条对照条目；"
                         "仅写「待深研补齐」的迁移说明不算）")
+        if not has_meaning:
+            gaps.append(f"缺「为什么是这个问题」意义节（或体量 {meaning_chars} < {A2_MEANING_MIN_CHARS} 字）"
+                        "——课题意义须明确")
+        if not has_object:
+            gaps.append("研究对象未锁定：一句话陈述缺判定路径（判定性说明/三值答案），"
+                        "也无「研究对象与范围」节")
     return {
         "code": "A2", "name": "问题定位清晰", "passed": passed,
         "evidence": {"problem_md": exists, "statement": has_statement,
                      "statement_chars": statement_chars, "is_question": is_question,
                      "novelty_section": has_novelty, "novelty_chars": novelty_chars,
-                     "novelty_items": novelty_items, "novelty_score": nov_score},
+                     "novelty_items": novelty_items, "novelty_score": nov_score,
+                     "meaning_chars": meaning_chars, "meaning_section": has_meaning,
+                     "object_locked": has_object, "object_chars": object_chars},
         "gaps": gaps,
     }
 
@@ -302,6 +416,9 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
     exists = scheme.exists() and scheme.stat().st_size >= 200
     steps = 0
     all_have_criteria = False
+    all_have_fields = False
+    criteria_quantified = False
+    unquant_steps: List[str] = []
     has_first_month = False
     if exists:
         text = scheme.read_text(encoding="utf-8")
@@ -309,10 +426,14 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
         steps = len(blocks)
         has_first_month = bool(re.search(r"首月路线", text))
         all_have_criteria = bool(blocks) and all("判据" in b for b in blocks.values())
+        # v8.0.191 收紧（方案可操作性）：每步须写明方法/输入/输出，判据须量化
+        all_have_fields = bool(blocks) and all(
+            {"方法", "输入", "输出"} <= _field_names(b) for b in blocks.values())
+        criteria_quantified, unquant_steps = _criteria_quantified(text, blocks)
     pack = (tdir / "03_scheme" / "kb-methods-pack.md").exists()
     report_has_first_month = report_text is None or "首月路线" in (report_text or "")
-    passed = exists and steps >= A3_MIN_STEPS and all_have_criteria and has_first_month and pack \
-        and report_has_first_month
+    passed = (exists and steps >= A3_MIN_STEPS and all_have_criteria and all_have_fields
+              and criteria_quantified and has_first_month and pack and report_has_first_month)
     gaps = []
     if not exists:
         gaps.append("03_scheme/scheme.md 缺失")
@@ -321,6 +442,11 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
             gaps.append(f"步骤数 {steps} < {A3_MIN_STEPS}")
         if not all_have_criteria:
             gaps.append("存在缺「判据」的步骤")
+        if not all_have_fields:
+            gaps.append("存在缺「方法 / 输入 / 输出」要素的步骤（每步须写明方法、输入、输出，方案才可操作）")
+        if not criteria_quantified:
+            gaps.append(f"判据未量化（步骤 {'、'.join(unquant_steps) or '全部'}）：行内须有数值与比较/显著性"
+                        "标记（如 p<0.05、≥90%），或引用含量化行的「判据口径表」")
         if not has_first_month:
             gaps.append("缺「首月路线」节")
         if not pack:
@@ -331,6 +457,9 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
         "code": "A3", "name": "方案分解明确", "passed": passed,
         "evidence": {"scheme_md": exists, "steps": steps,
                      "all_steps_criteria": all_have_criteria,
+                     "all_steps_fields": all_have_fields,
+                     "criteria_quantified": criteria_quantified,
+                     "unquantified_steps": unquant_steps,
                      "first_month": has_first_month, "methods_pack": pack,
                      "report_first_month": report_has_first_month},
         "gaps": gaps,
@@ -425,6 +554,73 @@ def check_a4(tdir: Path, report_text: str) -> Dict[str, Any]:
     }
 
 
+def check_a5(tdir: Path) -> Dict[str, Any]:
+    """A5 方法完整可复现（v8.0.191 新增）：每步「方法」须带文献锚点。
+
+    用户裁决「方法应该有对应参考文献作为启动参考，参考文献需要包含方法的完整
+    描述」的零 LLM 形态：每步的方法要素须能追到一处**可查证的描述载体**——
+    ① bib 论文条目（[ref:键]；标识符经 refcheck 核实，原文含方法描述）；
+    ② 知识库方法卡（[[实存方法页]]；参数表 + 代表作 = 蒸馏的完整描述）。
+    kb-methods-pack 素材包的存在性由 A3 把关；本判据把「方法 → 文献」逐步钉死，
+    防止方案里的方法是无出处的空壳。
+
+    「完整描述」不逐字读原文（零 LLM 不可能），链路是：锚点 → bib/方法卡 →
+    refcheck 核实过的真实文献 / KB 蒸馏页。锚点悬空（键不在 bib、页不存在）
+    不算锚点。
+    """
+    scheme = tdir / "03_scheme" / "scheme.md"
+    if not scheme.exists() or scheme.stat().st_size < 200:
+        return {
+            "code": "A5", "name": "方法完整可复现", "passed": False,
+            "evidence": {"scheme_md": False, "steps": 0, "anchored_steps": 0},
+            "gaps": ["03_scheme/scheme.md 缺失，方法文献锚点无从检查"],
+        }
+    text = scheme.read_text(encoding="utf-8")
+    blocks = step_blocks(text)
+    bib = tdir / "04_references" / "references.bib"
+    bib_keys: List[str] = []
+    if bib.exists():
+        bib_keys = [k for k, _ in citations._bib_entries(bib.read_text(encoding="utf-8"))]
+    num_map = citations.build_number_map(tdir, bib_keys) if bib_keys else {}
+    wiki_names = _wiki_page_names()
+
+    unanchored: List[str] = []
+    n_links = 0
+    for num, body in blocks.items():
+        seg = _field_segment(body, "方法") or body  # 方法要素缺失时退回整步（A3 已另行报要素缺口）
+        # ① bib 锚点：[ref:键]（编号式 [ref:N] 走 build_number_map）或裸键
+        ref_hit = False
+        for token in re.findall(r"\[ref:([^\]\|#]+)\]", seg):
+            key = token.strip()
+            if key in bib_keys or (key.isdigit() and num_map.get(key) in bib_keys):
+                ref_hit = True
+                break
+        # ② 知识库锚点：[[实存页]]
+        wl_hit = False
+        for wl in re.findall(r"\[\[([^\]|#]+)", seg):
+            page = wl.strip()
+            if page in wiki_names:
+                wl_hit = True
+                n_links += 1
+                break
+        if not (ref_hit or wl_hit):
+            unanchored.append(num)
+    passed = bool(blocks) and not unanchored
+    gaps = []
+    if not blocks:
+        gaps.append("scheme.md 无步骤节，方法文献锚点无从检查")
+    elif unanchored:
+        gaps.append(f"步骤 {'、'.join(unanchored)} 的「方法」无文献锚点"
+                    "（须 [ref:bib 键] 或 [[实存知识库方法页]]——方法要有可查证的出处才能复现）")
+    return {
+        "code": "A5", "name": "方法完整可复现", "passed": passed,
+        "evidence": {"scheme_md": True, "steps": len(blocks),
+                     "anchored_steps": len(blocks) - len(unanchored),
+                     "unanchored_steps": unanchored, "kb_method_links": n_links},
+        "gaps": gaps,
+    }
+
+
 def check_g1(report_chars: int) -> Dict[str, Any]:
     passed = report_chars <= G1_REPORT_MAX_CHARS
     return {
@@ -489,7 +685,7 @@ def check_g2(rec: Dict[str, Any], report_text: str, tdir: Path = None) -> Dict[s
 
 
 def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = True) -> Dict[str, Any]:
-    """对单个课题执行六项验收自检；全过自动晋级 ready。
+    """对单个课题执行七项验收自检；全过自动晋级 ready。
 
     v8.0.167：人工复检（count_failures=False）撞上正在进行的深研时只做预览——不落盘、不晋级、
     不搬目录。2026-11-27 实况：B3 还在跑，工作台上的「组装 + 验收自检」把课题晋级到 ready/，
@@ -519,7 +715,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         from . import related
         related.link([topic_id], apply=not dry_run)
         rec = state.get_topic(state.load_state(), topic_id) or rec
-    except Exception:  # noqa: BLE001 —— 关联失败不影响六项判据
+    except Exception:  # noqa: BLE001 —— 关联失败不影响七项判据
         pass
 
     results = [
@@ -527,6 +723,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         check_a2(tdir, topic_id, rec),
         check_a3(tdir, report_text),
         check_a4(tdir, report_text),
+        check_a5(tdir),
         check_g1(report_chars),
         check_g2(rec, report_text, tdir),
     ]
@@ -541,7 +738,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         "gaps": all_gaps,
     }
     # v8.0.161：阶段目录一致性——目录位置须与状态一致、无跨阶段副本、启动包须有
-    # 报告。不一致时即使六项全过也不晋级、不清缺口（挂 needs_human 等人合并）。
+    # 报告。不一致时即使七项全过也不晋级、不清缺口（挂 needs_human 等人合并）。
     dir_issues = state.stage_dir_issues(topic_id, stage, require_report=stage in ("ready", "active"))
     if dir_issues:
         verdict["dir_issues"] = dir_issues

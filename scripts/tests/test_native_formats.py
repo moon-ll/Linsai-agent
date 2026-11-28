@@ -132,7 +132,13 @@ class _FixtureBase(unittest.TestCase):
             elif profile == "analyst":
                 pr.mkdir(parents=True, exist_ok=True)
                 (pr / "problem.md").write_text(
+                    # v8.0.191：陈述节须带判定性说明（研究对象锁定）；意义节 ≥300 字
                     "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献。\n\n"
+                    "**判定性说明**：本问题有三值答案——能分离（谐波圆二色符号翻转）/ "
+                    "仅热效应（符号不翻转但产额随温度变化）/ 无差异；三支互斥且由同一组"
+                    "偏振分辨谐波测量区分，因此可判定。\n\n"
+                    "## 为什么是这个问题（现状与空白）\n\n"
+                    "静态贝里曲率偶极已在输运测量中被反复证实，但其非平衡光学的可分离性仍无定论：既有工作要么把光场当作只带热学效应的标量源，要么只在平衡态线性响应区讨论几何贡献。强场驱动下载流子分布完全脱离费米-狄拉克统计，几何与分布两类贡献在这一区间如何交织，是当前文献没有覆盖的空白；而偏振分辨谐波谱恰好是唯一能把两者分开的实验通道。若能分离，将为二维材料的几何光学响应建立第一个非平衡标尺；若不能分离，则说明现行几何光学框架在强场区间需要修正——两个方向的答案都有明确的科学价值，且所需样品、装置与测量链路在现有实验室条件下均可实现；同时，分离几何与分布两类贡献也是谐波谱反演唯一解的前提——这一前提在既有文献的实验参数区间内从未被检验，正是本课题要补的一环，也是后续方法路线选择的依据。相关样品生长、泵浦-探测装置与偏振分辨谱仪在本领域实验室均属成熟配置。\n\n"
                     # v8.0.164：新颖性对照须有 ≥2 条实质条目（≥30 字），一句话陈述须是问句
                     "## 新颖性对照（差异点）\n\n"
                     "1. 与既有工作差异一：既有工作只讨论静态贝里曲率偶极，本课题关注非平衡分布。\n"
@@ -145,7 +151,7 @@ class _FixtureBase(unittest.TestCase):
                 ref.mkdir(parents=True, exist_ok=True)
                 (sc / "scheme.md").write_text(
                     "".join(
-                        f"## S{i} 步骤{i}\n方法：{m}。\n输入：样本。\n输出：数据。\n"
+                        f"## S{i} 步骤{i}\n方法：{m}（[ref:refA2026]）。\n输入：样本。\n输出：数据。\n"
                         f"判据：信噪比 > 3。\n工作量：{i} 周。\n\n"
                         for i, m in enumerate(["样品表征", "光路搭建", "谐波采集", "数据分析"], 1))
                     + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n",
@@ -193,7 +199,7 @@ class _GitRepoFixtureBase(_FixtureBase):
 
 
 
-ALL_CODES = ("A1", "A2", "A3", "A4", "G1", "G2")
+ALL_CODES = ("A1", "A2", "A3", "A4", "A5", "G1", "G2")
 BAD_PROBLEM = "## 问题一句话陈述\n\n本课题研究贝里曲率偶极的贡献。\n"
 
 
@@ -734,6 +740,16 @@ class TestAcceptanceNativeFormats(_FixtureBase):
 
     NESTED_NOVELTY = (
         "## 问题一句话陈述\n\n能否在实验上分离贝里曲率偶极贡献？\n\n"
+        "**判定性说明**：三值答案（能分离 / 仅热效应 / 无差异）互斥且可由同一组偏振分辨"
+        "谐波测量区分，因此可判定。\n\n"
+        "## 为什么是这个问题（现状与空白）\n\n"
+        + "静态偶极已被输运测量证实，非平衡光学的可分离性仍无定论：既有工作要么把光场当作只带热学效应的标量源，"
+        "要么只在平衡态线性响应区讨论几何贡献。强场驱动下载流子分布完全脱离费米-狄拉克统计，几何与分布两类贡献"
+        "在这一区间如何交织，是当前文献没有覆盖的空白；偏振分辨谐波谱恰好是唯一能把两者分开的实验通道。"
+        "若能分离，将为二维材料的几何光学响应建立第一个非平衡标尺；若不能分离，则说明现行几何光学框架"
+        "在强场区间需要修正——两个方向的答案都有明确的科学价值，且所需样品、装置与测量链路均属成熟配置。"
+        "同时，这一分离也是后续方法路线选择与装置参数定标的依据：只有在非平衡区间完成分离，谐波谱的反演"
+        "才有唯一解，相关样品生长与泵浦-探测装置在本领域实验室均属成熟配置，不存在不可逾越的工程门槛。\n\n"
         "## 三、新颖性对照（与既有工作、既有课题的实质差异）\n\n"
         "### 3.1 与最近邻外部工作的差异\n\n"
         "**差异 1 — 对 [R2]：从「放弃光场结构」到「检验光场结构」。**\n"
@@ -857,6 +873,119 @@ class TestAcceptanceNativeFormats(_FixtureBase):
         self.assertTrue(any("未能对应到文献库的数字角标" in g and "不阻塞" in g for g in a4["gaps"]), a4)
         self.assertFalse(any("迁移期角标" in g for g in a4["gaps"]), "不对 v8 原生包断言「迁移期残留」")
 
+
+class TestOperationalAcceptance(_FixtureBase):
+    """v8.0.191 收紧：意义节 / 研究对象锁定 / 步骤要素与量化判据 / 方法文献锚点（A5）。
+
+    用户裁决「达标 = 具备开始做的完整信息」：问题准确清晰、意义明确、研究对象具体、
+    方案可操作、方法完整可复现且有文献支撑。阈值守记见 constants.py v8.0.191 注释块。
+    """
+
+    def _package(self) -> str:
+        tid = self._register()["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    def test_a2_fails_without_meaning_section(self):
+        tid = self._package()
+        prob = self._tdir(tid) / "02_problem" / "problem.md"
+        text = prob.read_text(encoding="utf-8")
+        prob.write_text(re.sub(r"## 为什么是这个问题.*?(?=## 新颖性对照)", "", text, flags=re.S),
+                        encoding="utf-8")
+        a2 = acceptance.check_a2(self._tdir(tid), tid, {})
+        self.assertFalse(a2["passed"], a2)
+        self.assertTrue(any("意义节" in g for g in a2["gaps"]), a2["gaps"])
+
+    def test_a2_fails_when_object_not_locked(self):
+        """陈述无判定路径、又无「研究对象与范围」节 → 研究对象未锁定。"""
+        tid = self._package()
+        prob = self._tdir(tid) / "02_problem" / "problem.md"
+        prob.write_text(re.sub(r"\*\*判定性说明\*\*.*?(?=\n## )", "", prob.read_text(encoding="utf-8"),
+                               flags=re.S), encoding="utf-8")
+        a2 = acceptance.check_a2(self._tdir(tid), tid, {})
+        self.assertFalse(a2["passed"], a2)
+        self.assertTrue(any("研究对象" in g for g in a2["gaps"]), a2["gaps"])
+
+    def test_a2_passes_with_verdict_note_only(self):
+        """判定路径即可锁定研究对象——不强制显式「研究对象与范围」节（既有自然写法）。"""
+        tid = self._package()
+        prob = self._tdir(tid) / "02_problem" / "problem.md"
+        text = prob.read_text(encoding="utf-8")
+        text = re.sub(r"## 为什么是这个问题（现状与空白）", "## 研究意义", text)
+        prob.write_text(text, encoding="utf-8")
+        a2 = acceptance.check_a2(self._tdir(tid), tid, {})
+        self.assertTrue(a2["passed"], a2["gaps"])
+
+    def test_a3_fails_when_step_misses_fields(self):
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        sch.write_text(sch.read_text(encoding="utf-8").replace("输入：样本。\n输出：数据。\n", "", 1),
+                       encoding="utf-8")
+        a3 = acceptance.check_a3(self._tdir(tid), None)
+        self.assertFalse(a3["passed"], a3)
+        self.assertTrue(any("方法 / 输入 / 输出" in g for g in a3["gaps"]), a3["gaps"])
+
+    def test_a3_quantified_via_calib_table(self):
+        """步骤把判据委托给含量化行的判据口径表也算量化（eute4 式单一真相源）。"""
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        text = sch.read_text(encoding="utf-8").replace("判据：信噪比 > 3。", "判据：见判据口径表。")
+        text += ("\n## 判据口径表（单一真相源）\n\n"
+                 "| 口径号 | 判据 | 定义与适用条件 | 数值 | 来源 |\n"
+                 "|---|---|---|---|---|\n"
+                 "| K1 | 信噪比 | 峰底比 | ≥ 3 | [P] |\n"
+                 "| K2 | 保真度 | 同参数重复收敛比例 | ≥ 90% | [P] |\n"
+                 "| K3 | 显著性 | Welch t 检验 | p < 0.05 | [P] |\n")
+        sch.write_text(text, encoding="utf-8")
+        assemble.assemble_report(tid)                       # 方法素材包由 B4 组装挂载
+        a3 = acceptance.check_a3(self._tdir(tid), None)
+        self.assertTrue(a3["evidence"]["criteria_quantified"], a3)
+        self.assertTrue(a3["passed"], a3)
+
+    def test_a3_unquantified_criteria_without_calib_table_fails(self):
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        sch.write_text(sch.read_text(encoding="utf-8").replace("判据：信噪比 > 3。", "判据：应有明显信号。"),
+                       encoding="utf-8")
+        a3 = acceptance.check_a3(self._tdir(tid), None)
+        self.assertFalse(a3["passed"], a3)
+        self.assertTrue(any("判据未量化" in g for g in a3["gaps"]), a3["gaps"])
+
+    def test_a5_fails_when_method_unanchored(self):
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        sch.write_text(sch.read_text(encoding="utf-8").replace("（[ref:refA2026]）", "", 1),
+                       encoding="utf-8")
+        a5 = acceptance.check_a5(self._tdir(tid))
+        self.assertFalse(a5["passed"], a5)
+        self.assertEqual(a5["evidence"]["unanchored_steps"], ["1"], a5)
+
+    def test_a5_kb_page_counts_as_anchor(self):
+        """知识库方法页也是「完整描述」的载体：[[实存页]] 算锚点（页名集合打桩，自包含）。"""
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        sch.write_text(sch.read_text(encoding="utf-8").replace(
+            "方法：样品表征（[ref:refA2026]）。", "方法：样品表征 [[floquet-engineering]]。", 1),
+            encoding="utf-8")
+        with mock.patch.object(acceptance, "_wiki_page_names", return_value={"floquet-engineering"}):
+            a5 = acceptance.check_a5(self._tdir(tid))
+        self.assertTrue(a5["passed"], a5)
+        self.assertGreaterEqual(a5["evidence"]["kb_method_links"], 1, a5)
+
+    def test_a5_dangling_kb_link_does_not_count(self):
+        """指向不存在页的 [[链接]] 不是锚点——「完整描述」必须真实可达。"""
+        tid = self._package()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        sch.write_text(sch.read_text(encoding="utf-8").replace(
+            "方法：样品表征（[ref:refA2026]）。", "方法：样品表征 [[不存在的方法页]]。", 1),
+            encoding="utf-8")
+        a5 = acceptance.check_a5(self._tdir(tid))
+        self.assertFalse(a5["passed"], a5)
 
 class TestManualRecheck(_FixtureBase):
     """人工复检（工作台按钮 / --check）不计补齐次数；自动复检照常升级到 needs_human。"""
@@ -1153,7 +1282,7 @@ class TestForcedRepair(_FixtureBase):
             rc = cli.main(["--repair", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("六项全过，达标", out)
+        self.assertIn("七项全过，达标", out)
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertFalse(rec.get("needs_human"), "达标后挂起标记清掉")
         self.assertEqual(rec.get("check_gaps"), [])
@@ -1324,7 +1453,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         self.assertIn("待修复的启动包 1 个", out)
         self.assertIn(bad, out)
         self.assertNotIn(f"定向重研", out.split(good)[0].split("\n", 1)[1] if good in out else "", "已达标的不会被重研")
-        self.assertIn("六项全过，达标", out)
+        self.assertIn("七项全过，达标", out)
         self.assertFalse(tstate.get_topic(tstate.load_state(), bad)["needs_human"])
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -2276,7 +2405,7 @@ class TestRefcheck(_FixtureBase):
                 rc = cli.main(["--refine", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("完善后复检：六项全过，达标", out)
+        self.assertIn("完善后复检：七项全过，达标", out)
         tdir = Path(tstate.topic_dir(tid))              # 复检全过 → 已从 kickoff 晋级 ready，重新定位目录
         self.assertEqual([c[0] for c in calls[n_before:]], ["researcher", "writer"], "只重做 B1 与 B3，不动问题定位")
         self.assertIn("对准它", calls[n_before][1], "重研 B1 带对准新问题的说明")

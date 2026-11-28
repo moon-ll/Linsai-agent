@@ -109,13 +109,14 @@ FIX_ACTION = {
     "A1": "重做背景调研（约 10 分钟）",
     "A2": "重做问题定位（约 13 分钟）",
     "A3": "重做方案分解（约 8 分钟）",
+    "A5": "重做方案分解（约 8 分钟）",
     "A4": "引用 / 溯源修复（零 LLM 修复链）",
     "G1": "压缩报告篇幅",
     "G2": "内联知识库链接（零 LLM 修复链）",
 }
-ALL_CODES = ("A1", "A2", "A3", "A4", "G1", "G2")
+ALL_CODES = ("A1", "A2", "A3", "A4", "A5", "G1", "G2")
 #: 2026-11-27 生产实测：B1 9.8 分钟、B2 11.2 分钟（修复存量包时 13.0 分钟）、B3 8.0 分钟
-_STEP_COST_MIN = {"A1": 10, "A2": 13, "A3": 8}
+_STEP_COST_MIN = {"A1": 10, "A2": 13, "A3": 8, "A5": 8}
 
 
 def _audit_dir() -> Path:
@@ -158,11 +159,19 @@ def _gap_brief(result: Dict[str, Any]) -> str:
             parts.append("陈述不是可判定的问句")
         if not ev.get("novelty_section"):
             parts.append("缺实质的新颖性对照")
+        if not ev.get("meaning_section"):
+            parts.append("缺意义节（为什么是这个问题）")
+        if not ev.get("object_locked"):
+            parts.append("研究对象未锁定（缺判定路径或对象范围节）")
         return "；".join(parts) or "问题定位不达标"
     if code == "A1":
         return f"实引文献不足（论文 {ev.get('cited_refs', 0)} 篇 / 笔记 {ev.get('paper_notes', 0)} 篇，须 ≥8 且近两年 ≥3）"
     if code == "A3":
-        return "方案步骤不足或缺判据 / 首月路线"
+        return "方案步骤不足或缺判据 / 方法要素 / 量化判据 / 首月路线"
+    if code == "A5":
+        missing = ev.get("unanchored_steps") or []
+        return (f"步骤 {'、'.join(missing)} 的「方法」缺文献锚点" if missing
+                else "方案无步骤节，方法文献无从锚定")
     if code == "A4":
         bits = []
         if ev.get("entries") and ev.get("with_source", 0) < ev.get("entries", 0):
@@ -292,7 +301,7 @@ def render(d: Dict[str, Any]) -> str:
         "# 课题启动包总览",
         "",
         f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A4 + G1–G2）对每个已产出的包逐个复判，"
-        "复判是只读的，不改动任何状态。达标 = 六项全过。路径相对项目根。",
+        "复判是只读的，不改动任何状态。达标 = 七项全过。路径相对项目根。",
         "",
         f"**达标可用 {len(ok)} 个**　｜　已产出、不达标 {len(bad)} 个"
         + (f"（做达标合计约 {total_fix} 分钟模型时间）" if total_fix else "")
@@ -349,7 +358,7 @@ def render(d: Dict[str, Any]) -> str:
         lines.append(f"- **新候选**注册 {new_total} 个 → 其中已达标 {len(new_ok)} 个"
                      f"（首检即过 {len(first_pass)} 个，自动修复后达标 {len(new_ok) - len(first_pass)} 个），"
                      f"其余 {max(0, new_total - len(new_ok))} 个在队列 / 深研中 / 不达标")
-        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后六项全过的全部启动包）")
+        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后七项全过的全部启动包）")
         disc = eff.get("discovery") or {}
         proposed = int(disc.get("proposed", 0) or 0)
         registered = int(disc.get("registered", 0) or 0)
