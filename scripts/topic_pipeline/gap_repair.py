@@ -395,10 +395,13 @@ def fill_missing_entries(tdir: Path, runner=None, project_root: Optional[Path] =
     prompt = MISSING_PROMPT.format(tdir=tdir, bib=bib,
                                    items="\n".join(f"· [ref:{k}]：{_cite_context(tdir, k)}" for k in keys))
     res = _run_agent(project_root, runner, "researcher", prompt, 900, "修复 缺失条目")
-    if not res.get("success"):
-        out["error"] = _run_error(res)[:200]
-        return out                       # 没跑成：什么都不动，下次再修
+    ran = bool(res.get("success"))
     new_text = bib.read_text(encoding="utf-8") if bib.exists() else ""
+    if not ran and new_text == old_text:
+        out["error"] = _run_error(res)[:200]
+        return out                       # 没跑成、也没留下东西：什么都不动，下次再修
+    # 没跑成但文献库已经变了（2026-11-28 实测 keldysh：agent 写完条目、在收尾时才遇到 API 错误）：
+    # 写进来的条目照常把关，但不把核实不到的引用改成文字标注——那要在 agent 明确说核实不到之后才做
     new_entries = citations._bib_entries(new_text)
     old_keys = {k for k, _ in old_entries}
     # 新条目 = 键不在旧库里的；既有条目若被动过，整份按原样写回（只留下它新追加且合规的条目）
@@ -409,8 +412,12 @@ def fill_missing_entries(tdir: Path, runner=None, project_root: Optional[Path] =
         base = old_text.rstrip("\n") + "\n" if old_text.strip() else ""
         _write_atomic(bib, base + ("\n" + "\n".join(e.strip() for _, e in keep) + "\n" if keep else ""))
     out["added"] = [k for k, _ in keep]
-    out["error"] = "" if only_added else "agent 改动了既有条目：既有条目已按原样写回，只保留它新追加且合规的条目"
-    left = [k for k in keys if k not in out["added"]]
+    if not only_added:
+        out["error"] = "agent 改动了既有条目：既有条目已按原样写回，只保留它新追加且合规的条目"
+    if not ran:
+        out["error"] = (out["error"] + "；" if out["error"] else "") + \
+            f"agent 中途出错（{_run_error(res)[:120]}），已写入的条目照常把关"
+    left = [k for k in keys if k not in out["added"]] if ran else []
     for key in left:
         marker, attr = f"[ref:{key}]", _attribution(key)
         for p in citations.body_files(tdir):

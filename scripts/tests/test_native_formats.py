@@ -314,6 +314,23 @@ class TestGapRepair(_FixtureBase):
         self.assertIn("改为文字标注", card)
         self.assertEqual(gap_repair.dangling_keys(tdir), [])
         self.assertEqual(gap_repair._attribution("Wachter2012RescatteringNanotip"), "（Wachter 等，2012；库内暂无条目）")
+
+        # agent 写完条目、收尾时才遇到 API 错误（2026-11-28 实测 keldysh）：写进来的条目照常把关；不改文字标注
+        scheme.write_text(scheme.read_text(encoding="utf-8") + "\n又一条：[ref:Extra2020Nothing]。\n", encoding="utf-8")
+        scheme_before = scheme.read_text(encoding="utf-8")
+        bib_before = bib.read_text(encoding="utf-8")
+
+        def wrote_then_failed(profile, prompt, timeout=900, note=""):
+            bib.write_text(bib_before + "@article{Wachter2012RescatteringNanotip,\n  title = {x}, year = {2012}, source = {x}\n}\n"
+                           + "@article{Extra2020Nothing,\n  title = {T}, author = {A.}, year = {2020},\n  source = {knowledge/raw/papers/e.md}\n}\n",
+                           encoding="utf-8")
+            return {"success": False, "error": "API 错误特征命中: API call failed"}
+        fill = gap_repair.fill_missing_entries(tdir, runner=wrote_then_failed)
+        self.assertEqual(fill["added"], ["Extra2020Nothing"], fill)
+        self.assertIn("中途出错", fill["error"])
+        self.assertIn("[ref:Extra2020Nothing]", scheme.read_text(encoding="utf-8"), "没跑成：不改文字标注")
+        self.assertEqual(bib.read_text(encoding="utf-8").count("@article{Wachter2012RescatteringNanotip,"), 1, "已有的条目不重复")
+        self.assertEqual(gap_repair.dangling_keys(tdir), [])
         self.assertEqual(gap_repair._attribution("ref15"), "")
 
     def test_bibliography_is_never_archived(self):
