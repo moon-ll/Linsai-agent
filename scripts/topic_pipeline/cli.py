@@ -88,7 +88,8 @@ def _repair_one(tid: str, dry_run: bool) -> int:
     p = rep["plan"]
     if dry_run:
         print(f"○ (预览) {tid} 将定向重研: {','.join(p['research']) or '无'}"
-              f"｜ 零 LLM 修复链: {'是' if p['zero_llm'] else '否'}")
+              f"｜ 零 LLM 修复链: {'是' if p['zero_llm'] else '否'}"
+              f"｜ 补缺失条目: {'如有悬空引用' if p.get('missing_entries') else '否'}")
         for r in chk["verdict"]["results"]:
             if not r["passed"]:
                 print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
@@ -98,6 +99,14 @@ def _repair_one(tid: str, dry_run: bool) -> int:
               + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
     if rep.get("zero_llm"):
         print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
+    fill = rep.get("missing_entries")
+    if fill:
+        if fill["added"]:
+            print(f"  ✓ 补缺失条目 {len(fill['added'])} 个: {', '.join(fill['added'])[:120]}")
+        if fill["downgraded"]:
+            print(f"  ◐ {len(fill['downgraded'])} 处引用核实不到，改为文字标注: {', '.join(fill['downgraded'])[:120]}")
+        if fill["error"]:
+            print(f"  ✗ 补缺失条目未完成: {fill['error']}")
     if not rep.get("acted"):
         print("✗ 修复未产生任何改动")
         return 1

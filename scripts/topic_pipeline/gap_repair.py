@@ -34,7 +34,7 @@ import os
 import re
 import shutil
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import constants as _C, state
 from .card import append_card_event
@@ -123,6 +123,8 @@ def plan(tdir: Path, rec: Dict[str, Any], ignore_limits: bool = False,
         "research": research,
         "exhausted": exhausted,
         "zero_llm": any(r.get("code") in ZERO_LLM_CODES for r in failed),
+        # v8.0.183：A4 不过且链跑完仍有悬空的实键引用时，让 agent 补条目（R3.7）；是否有悬空引用要到修复时才知道
+        "missing_entries": any(r.get("code") == "A4" for r in failed),
     }
 
 
@@ -284,6 +286,146 @@ def prune_uncited_entries(tdir: Path, keys: List[str]) -> List[str]:
     return drop
 
 
+# ---------------------------------------------------------------------------
+# R3.7 补缺失条目（v8.0.183）：正文引用了文献库里没有的实键（[ref:键]）。
+# 数字占位 [ref:N] 由 R1 归一；实键悬空此前无解——零 LLM 链跑完仍悬空，同一缺口补两次就挂 needs_human。
+# 2026-11-28 实测 keldysh 包：重写后的方案引用了 Wachter2012RescatteringNanotip，文献库里没有这个条目，
+# 知识库里也没有对应的页。做法：让 researcher 只往文献库**追加**这些条目（须有 source 溯源行；既有条目一律不动，
+# 动了就整份回滚）；它声明核实不到的引用改成文字标注，不留悬空引用；agent 运行失败则什么都不动（下次再修）。
+# ---------------------------------------------------------------------------
+
+MISSING_PROMPT = (
+    "你是林赛研究工作台的文献核对执行者。课题目录：{tdir}\n"
+    "以下正文引用了文献库里没有的条目（{bib} 里查无此键）：\n{items}\n\n"
+    "任务：逐条核实这篇文献到底是什么（线索：引用上下文；课题目录里的 01_background/、02_problem/；"
+    "知识库 knowledge/wiki/papers/ 与 knowledge/raw/papers/；必要时上网检索）。\n"
+    "- 核实到的：只在 {bib} 的末尾**追加**一个条目，键名必须与引用完全一致；字段写全：title、author、year、"
+    "期刊卷页或 arXiv 号 / DOI；必须有 source 溯源行（source = {{…}}，写明依据：知识库页路径、raw/papers 路径或检索来源）；"
+    "note 里用一句话写它在正文里支撑什么。不得改动、删除文献库里的任何既有条目。\n"
+    "- 核实不到的：不要写条目，不得编造；在最后的回复里列出「核实不到：<键>」。\n"
+    "【写入边界】只允许往上述 references.bib 追加条目；其它文件（含项目代码、脚本、配置、知识库）一律不改。\n"
+)
+
+#: 条目键的「姓氏 + 年份」前缀（Wachter2012RescatteringNanotip → Wachter / 2012），用来把核实不到的引用写成文字标注
+_KEY_NAME_RE = re.compile(r"^([A-Z][A-Za-z'\-]+?)(\d{4}[a-z]?)(?=[A-Z_]|$)")
+
+
+def dangling_keys(tdir: Path) -> List[str]:
+    """正文里解析不到文献库条目的实键引用（[ref:键]），不含数字角标。"""
+    from . import citations
+    bib = tdir / "04_references" / "references.bib"
+    if not bib.exists():
+        return []
+    entries = citations._bib_entries(bib.read_text(encoding="utf-8"))
+    keys = [k for k, _ in entries]
+    body = citations.body_text(tdir, include_report=False)
+    num_map = citations.build_number_map(tdir, keys)
+    res = citations.resolve_citations(body, keys, num_map,
+                                      extra_cited=citations.other_cited_keys(body, entries))
+    return [d for d in res["dangling"] if not d.isdigit()]
+
+
+def _cite_context(tdir: Path, key: str) -> str:
+    """这个键在正文里第一次出现处的上下文（前后各 80 字）。"""
+    from . import citations
+    for p in citations.body_files(tdir):
+        try:
+            text = p.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        m = re.search(r"\[ref:" + re.escape(key) + r"\]", text)
+        if m:
+            return " ".join(text[max(0, m.start() - 80):m.end() + 80].split())
+    return ""
+
+
+def _appended_entries(old_entries: List[Any], new_text: str) -> Tuple[bool, List[Any]]:
+    """新文献库里，旧条目是否原样、按序都在（只许追加）。Returns (是否只追加, 新增的条目)。"""
+    from . import citations
+    new_entries = citations._bib_entries(new_text)
+    i = 0
+    for key, entry in new_entries:
+        if i < len(old_entries) and (key, entry) == old_entries[i]:
+            i += 1
+    if i < len(old_entries):
+        return False, []
+    return True, new_entries[len(old_entries):]
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _run_agent(project_root: Optional[Path], runner, profile: str, prompt: str, timeout: int, note: str) -> Dict[str, Any]:
+    """跑一次 agent：runner 可注入（测试）；不给就用 hermes_runner.run_hermes（带环境变量保险丝与越界写入护栏）。"""
+    try:
+        if runner is not None:
+            try:
+                return runner(profile, prompt, timeout, note=note) or {}
+            except TypeError:
+                return runner(profile, prompt, timeout) or {}
+        from .hermes_runner import run_hermes
+        return run_hermes(profile, prompt, timeout, note=note) or {}
+    except Exception as e:  # noqa: BLE001 —— 修复失败不得打断主流程
+        return {"success": False, "error": f"{type(e).__name__}: {e}"}
+
+
+def _attribution(key: str) -> str:
+    """核实不到的引用改成的文字标注：「（Wachter 等，2012；库内暂无条目）」；键名解析不出姓氏年份就只去掉标记。"""
+    m = _KEY_NAME_RE.match(key)
+    return f"（{m.group(1)} 等，{m.group(2)[:4]}；库内暂无条目）" if m else ""
+
+
+def fill_missing_entries(tdir: Path, runner=None, project_root: Optional[Path] = None) -> Dict[str, Any]:
+    """R3.7：让 researcher 把悬空引用的条目补进文献库（只追加）；核实不到的引用改成文字标注。
+
+    Returns {acted, missing, added, downgraded, error}。agent 运行失败时什么都不动。
+    """
+    from . import acceptance, citations
+    out: Dict[str, Any] = {"acted": False, "missing": [], "added": [], "downgraded": [], "error": ""}
+    keys = dangling_keys(tdir)
+    out["missing"] = list(keys)
+    if not keys:
+        return out
+    bib = tdir / "04_references" / "references.bib"
+    old_text = bib.read_text(encoding="utf-8") if bib.exists() else ""
+    old_entries = citations._bib_entries(old_text)
+    prompt = MISSING_PROMPT.format(tdir=tdir, bib=bib,
+                                   items="\n".join(f"· [ref:{k}]：{_cite_context(tdir, k)}" for k in keys))
+    res = _run_agent(project_root, runner, "researcher", prompt, 900, "修复 缺失条目")
+    if not res.get("success"):
+        out["error"] = _run_error(res)[:200]
+        return out                       # 没跑成：什么都不动，下次再修
+    new_text = bib.read_text(encoding="utf-8") if bib.exists() else ""
+    new_entries = citations._bib_entries(new_text)
+    old_keys = {k for k, _ in old_entries}
+    # 新条目 = 键不在旧库里的；既有条目若被动过，整份按原样写回（只留下它新追加且合规的条目）
+    only_added, _ = _appended_entries(old_entries, new_text)
+    keep = [(k, e) for k, e in new_entries
+            if k not in old_keys and k in keys and acceptance._SOURCE_TRACE_RE.search(e)]
+    if keep or not only_added or new_text != old_text:
+        base = old_text.rstrip("\n") + "\n" if old_text.strip() else ""
+        _write_atomic(bib, base + ("\n" + "\n".join(e.strip() for _, e in keep) + "\n" if keep else ""))
+    out["added"] = [k for k, _ in keep]
+    out["error"] = "" if only_added else "agent 改动了既有条目：既有条目已按原样写回，只保留它新追加且合规的条目"
+    left = [k for k in keys if k not in out["added"]]
+    for key in left:
+        marker, attr = f"[ref:{key}]", _attribution(key)
+        for p in citations.body_files(tdir):
+            try:
+                text = p.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            if marker in text:
+                _write_atomic(p, text.replace(marker, attr))
+                if key not in out["downgraded"]:
+                    out["downgraded"].append(key)
+    out["acted"] = bool(out["added"] or out["downgraded"])
+    return out
+
+
 def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
                 project_root: Optional[Path] = None, force: bool = False,
                 verdict: Optional[Dict[str, Any]] = None, extra_note: str = "") -> Dict[str, Any]:
@@ -314,7 +456,7 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
     p = plan(tdir, rec, ignore_limits=force, verdict=verdict)
     out: Dict[str, Any] = {"acted": False, "plan": p, "research": [], "zero_llm": None,
                            "legacy_violation": False}
-    if not p["research"] and not p["zero_llm"]:
+    if not p["research"] and not p["zero_llm"] and not p.get("missing_entries"):
         out["skipped"] = "没有可自动修复的缺口" + (
             f"（{'/'.join(p['exhausted'])} 已补 {GAP_REPAIR_LIMIT} 次仍不过，留给人工）"
             if p["exhausted"] else "")
@@ -381,6 +523,16 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
         append_card_event(
             card, f"{state._now()} 缺口自动修复：{'/'.join(c for c in p['failed'] if c in ZERO_LLM_CODES)}"
                   " → 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
+    # R3.7：链跑完仍悬空的实键引用 → 补条目 / 改成文字标注
+    fill = fill_missing_entries(tdir, runner=runner, project_root=root)
+    if fill["added"] or fill["downgraded"] or fill["error"]:
+        out["missing_entries"] = {k: fill[k] for k in ("missing", "added", "downgraded", "error")}
+    if fill["added"] or fill["downgraded"]:
+        out["acted"] = True
+        append_card_event(
+            card, f"{state._now()} 缺口自动修复：A4 → 补缺失条目 {len(fill['added'])} 个"
+                  + (f"；{len(fill['downgraded'])} 处引用核实不到、改为文字标注" if fill["downgraded"] else "")
+                  + (f"（{fill['error']}）" if fill["error"] else ""))
     return out
 
 

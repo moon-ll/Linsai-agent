@@ -251,6 +251,69 @@ class TestGapRepair(_FixtureBase):
         self.assertIn(str(self._tdir(tid) / "02_problem" / "problem.md"), note)
         self.assertIn("research_proposals/", note)
 
+    # ------------------------------------------------ R3.7 补缺失条目
+    def test_dangling_real_keys_are_filled_or_downgraded(self):
+        """R3.7（v8.0.183）：方案引用了文献库里没有的实键（keldysh 包 2026-11-28：Wachter2012RescatteringNanotip）。
+        agent 只往文献库追加条目：键名对得上且带溯源行的收下；既有条目被动过则按原样写回；它声明核实不到的引用改成
+        文字标注；agent 没跑成则什么都不动。"""
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        tid = self._package()
+        tdir = self._tdir(tid)
+        scheme = tdir / "03_scheme" / "scheme.md"
+        bib = tdir / "04_references" / "references.bib"
+        scheme.write_text(scheme.read_text(encoding="utf-8")
+                          + "\n近邻工作：[ref:Wachter2012RescatteringNanotip] 与 [ref:Unknown2020NoPage]。\n", encoding="utf-8")
+        assemble.assemble_report(tid)
+        self.assertEqual(sorted(gap_repair.dangling_keys(tdir)), ["Unknown2020NoPage", "Wachter2012RescatteringNanotip"])
+        before, scheme_before = bib.read_text(encoding="utf-8"), scheme.read_text(encoding="utf-8")
+        entry = ("@article{Wachter2012RescatteringNanotip,\n  title = {Rescattering at the nanotip}, author = {Wachter, G.},"
+                 " year = {2012},\n  source = {knowledge/raw/papers/wachter2012.md}\n}\n")
+        self._write_verdict(tid, [("A4", "正文引用了 bib 中不存在的键: Wachter2012RescatteringNanotip")])
+
+        # 没跑成：什么都不动，下次再修
+        seen = []
+
+        def failing(profile, prompt, timeout=900, note=""):
+            seen.append((profile, note, "[ref:Wachter2012RescatteringNanotip]：" in prompt))
+            return {"success": False, "error": "API 错误特征命中: HTTP 429"}
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            rep = gap_repair.auto_repair(tid, force=True, runner=failing, verdict=None)
+        self.assertEqual(seen, [("researcher", "修复 缺失条目", True)], "提示词带着悬空的键与引用上下文，用途标记入账")
+        self.assertEqual((rep["missing_entries"]["added"], rep["missing_entries"]["error"][:10]), ([], "API 错误特征命中"))
+        self.assertEqual(bib.read_text(encoding="utf-8"), before)
+        self.assertIn("[ref:Wachter2012RescatteringNanotip]", scheme.read_text(encoding="utf-8"))
+        self.assertIn("【写入边界】只允许往上述 references.bib 追加条目", gap_repair.MISSING_PROMPT)
+
+        # 跑成：追加一条合规的、一条缺溯源行的、一条顺手加的；还动了既有条目 → 既有条目写回，只收合规的那条；核实不到的改成文字标注
+        first = citations._bib_entries(before)[0][1]
+
+        def ok_runner(profile, prompt, timeout=900, note=""):
+            touched = first.rstrip()[:-1] + "  note = {被 agent 改了},\n}\n"
+            bib.write_text(before.replace(first, touched, 1) + entry
+                           + "@article{NoSource2021,\n  title = {缺溯源行}, year = {2021}\n}\n", encoding="utf-8")
+            return {"success": True, "output": "核实不到：Unknown2020NoPage"}
+
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            rep2 = gap_repair.auto_repair(tid, force=True, runner=ok_runner)
+        self.assertEqual(rep2["missing_entries"]["added"], ["Wachter2012RescatteringNanotip"])
+        self.assertIn("既有条目已按原样写回", rep2["missing_entries"]["error"])
+        self.assertEqual(bib.read_text(encoding="utf-8"), before.rstrip("\n") + "\n\n" + entry, "既有条目原样；只收键名对得上、带溯源行的新条目")
+        text = scheme.read_text(encoding="utf-8")
+        self.assertIn("[ref:Wachter2012RescatteringNanotip]", text, "补上了条目的引用保留")
+        self.assertIn("（Unknown 等，2020；库内暂无条目）", text, "核实不到的引用改成文字标注")
+        self.assertNotIn("[ref:Unknown2020NoPage]", text)
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], acceptance.check_topic(tid, dry_run=True)["verdict"])
+        card = (tdir / "topic-card.md").read_text(encoding="utf-8")
+        self.assertIn("补缺失条目 1 个", card)
+        self.assertIn("改为文字标注", card)
+        self.assertEqual(gap_repair.dangling_keys(tdir), [])
+        self.assertEqual(gap_repair._attribution("Wachter2012RescatteringNanotip"), "（Wachter 等，2012；库内暂无条目）")
+        self.assertEqual(gap_repair._attribution("ref15"), "")
+
     def test_bibliography_is_never_archived(self):
         for targets in gap_repair.RESEARCH_TARGETS.values():
             self.assertFalse(any("references.bib" in rel for rel in targets),
