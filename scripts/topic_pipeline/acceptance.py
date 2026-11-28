@@ -268,12 +268,28 @@ def check_a2(tdir: Path, topic_id: str, rec: Dict[str, Any]) -> Dict[str, Any]:
 #: 方案步骤节的标题（v8.0.171）：`## S1 …` / `## 一、S1 …` / `### S2：…`——S 号之前允许中文序号前缀。
 #: 此前只认「标题以 S 加数字开头」：2026-11-28 首版 Floquet 方案写的是「## 一、S1 基准层…」（五步齐全、
 #: 每步含判据），被判 0 步，白做了一次 7 分钟的方案重研。deep_research._scheme_is_migration_draft 同用此式。
-STEP_HEAD_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*)?S\d+", re.M)
+STEP_HEAD_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*)?S\d+(?!\d|\.\d)", re.M)
+#: 步骤标题全行，带步骤号（v8.0.179）。步骤**内**的小节标题（`### S1.4 判据`）与文末的索引小节
+#: （`### S1 引用的方法页与参数`）不是步骤，归入所属步骤——2026-11-28 完善头两个旧课题时实测：五步齐全、每步
+#: 带判据小节的方案被切成 35 个「步骤」（24 个没有判据），另一份六步方案因文末的方法页索引被判「缺判据」，
+#: 两份都白重研了一遍。
+_STEP_LINE_RE = re.compile(r"^#{1,3}\s*(?:[一二三四五六七八九十百]+[、.．:：]\s*)?S(\d+)(?:\.\d+)?(?!\d|\.\d)[^\n]*", re.M)
+
+
+def step_blocks(text: str) -> Dict[str, str]:
+    """方案里每个步骤（S1..Sn）的正文合集 {步骤号: 文本}（按出现顺序；小节与索引小节并入所属步骤）。"""
+    src = text or ""
+    heads = list(_STEP_LINE_RE.finditer(src))
+    out: Dict[str, List[str]] = {}
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(src)
+        out.setdefault(m.group(1), []).append(src[m.end():end])
+    return {k: "\n".join(v) for k, v in out.items()}
 
 
 def step_heading_count(text: str) -> int:
-    """方案里步骤节（S1..Sn）的个数。"""
-    return len(STEP_HEAD_RE.findall(text or ""))
+    """方案里步骤（S1..Sn）的个数（按步骤号计，小节标题不单算）。"""
+    return len(step_blocks(text))
 
 
 def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
@@ -289,10 +305,10 @@ def check_a3(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
     has_first_month = False
     if exists:
         text = scheme.read_text(encoding="utf-8")
-        steps = step_heading_count(text)
+        blocks = step_blocks(text)
+        steps = len(blocks)
         has_first_month = bool(re.search(r"首月路线", text))
-        blocks = re.split(STEP_HEAD_RE.pattern + r".*$", text, flags=re.M)[1:]
-        all_have_criteria = bool(blocks) and all("判据" in b for b in blocks)
+        all_have_criteria = bool(blocks) and all("判据" in b for b in blocks.values())
     pack = (tdir / "03_scheme" / "kb-methods-pack.md").exists()
     report_has_first_month = report_text is None or "首月路线" in (report_text or "")
     passed = exists and steps >= A3_MIN_STEPS and all_have_criteria and has_first_month and pack \

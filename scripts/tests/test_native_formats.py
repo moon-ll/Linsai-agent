@@ -718,6 +718,29 @@ class TestAcceptanceNativeFormats(_FixtureBase):
         self.assertTrue(a3["passed"], a3)
         self.assertEqual(a3["evidence"]["steps"], 4)
 
+    def test_subsection_headings_inside_a_step_are_not_steps(self):
+        """「### S1.1 方法 / S1.3 判据」是步骤 S1 里的小节，不是步骤（2026-11-28：完善阿秒条纹包时，一份五步齐全、
+        每步带判据小节的方案被切成 35 个「步骤」，判「存在缺判据的步骤」，又白重研了一遍）。"""
+        import re
+        tid = self._package()
+        tdir = self._tdir(tid)
+        p = tdir / "03_scheme" / "scheme.md"
+        text = p.read_text(encoding="utf-8")
+        subbed = re.sub(r"^(## S(\d) .*)$",
+                        lambda m: m.group(1) + f"\n\n### S{m.group(2)}.1 方法\n按手册执行。\n### S{m.group(2)}.2 输入\n见上。\n"
+                                               f"### S{m.group(2)}.3 输出\n一张表。", text, flags=re.M)
+        # 文末的方法页索引小节（writer 的自然写法）：标题以 S 号开头，但不是步骤
+        subbed += "\n## 九、方法学素材与参数溯源\n\n### S1 引用的方法页\n- [[methods/a]]\n\n### S2 引用的方法页与参数\n- [[methods/b]]\n"
+        p.write_text(subbed, encoding="utf-8")
+        self.assertIn("### S1.1 方法", subbed)
+        self.assertEqual(acceptance.step_heading_count(subbed), 4, "小节标题、方法页索引不是步骤")
+        self.assertEqual(sorted(acceptance.step_blocks(subbed)), ["1", "2", "3", "4"])
+        self.assertFalse(deep_research._scheme_is_migration_draft(tdir))
+        assemble.assemble_report(tid)                       # 方法素材包在组装时挂载
+        a3 = acceptance.check_a3(tdir, None)
+        self.assertTrue(a3["passed"], a3)
+        self.assertEqual(a3["evidence"]["steps"], 4)
+
     def test_numeric_brackets_quoted_from_sources_do_not_block_a4(self):
         tid = self._package()
         tdir = self._tdir(tid)
