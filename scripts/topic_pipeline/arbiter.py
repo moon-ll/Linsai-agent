@@ -32,9 +32,10 @@ from typing import Any, Dict, List, Optional
 from . import acceptance, constants as _C, state
 
 #: 证据里每段的截断长度（字符）
-_CUT = {"statement": 400, "meaning": 450, "object": 300, "criterion": 220, "method": 150, "calib": 1200}
-#: 单包证据总上限（字符）——防长方案撑爆 prompt（v8.0.195 实测 2.4K→改后约 4.5K）
-_EVIDENCE_MAX = 5000
+_CUT = {"statement": 400, "meaning": 450, "object": 300, "criterion": 700, "method": 220, "calib": 1600}
+#: 单包证据总上限（字符）——防长方案撑爆 prompt。判据段是可操作性的核心，给足预算；
+#: 2026-11-29 首轮实跑教训：判据 220 字句中硬切被 agent 当成「关键参数未钉死」（节选伪影）。
+_EVIDENCE_MAX = 8000
 
 _DIMS = ("问题清晰", "意义明确", "对象具体", "方案可操作", "方法可复现")
 
@@ -46,7 +47,18 @@ def _now() -> str:
 def _section(text: str, head_re: "re.Pattern[str]", limit: int) -> str:
     body = acceptance._section_body(text, head_re)
     body = re.sub(r"\s+", " ", body).strip()
-    return body[:limit]
+    return _sentence_cut(body, limit)
+
+
+def _sentence_cut(text: str, limit: int) -> str:
+    """截断到句边界（。；！?），避免句中硬切被 agent 误读成「内容缺失」."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for i in range(len(cut) - 1, max(len(cut) - 120, 0), -1):
+        if cut[i] in "。；！?":
+            return cut[: i + 1] + "……（节选）"
+    return cut.rstrip("，、") + "……（节选）"
 
 
 def _llm_enabled() -> bool:
@@ -96,10 +108,10 @@ def build_evidence(tdir: Path) -> str:
     lines = [f"【方案步骤】共 {len(blocks)} 步：" + "；".join(f"S{k}" for k in blocks)]
     for k, body in blocks.items():
         crit = acceptance._field_segment(body, "判据")
-        crit = re.sub(r"\s+", " ", crit).strip()[:_CUT["criterion"]]
+        crit = _sentence_cut(re.sub(r"\s+", " ", crit).strip(), _CUT["criterion"])
         method = acceptance._field_segment(body, "方法")
         anchors = len(re.findall(r"\[ref:[^\]]+\]", method)) + len(re.findall(r"\[\[", method))
-        method_head = re.sub(r"\s+", " ", method).strip()[:_CUT["method"]]
+        method_head = _sentence_cut(re.sub(r"\s+", " ", method).strip(), _CUT["method"])
         lines.append(f"- S{k} 方法：{method_head or '（缺）'}（锚点 {anchors} 处）")
         lines.append(f"  S{k} 判据：{crit or '（缺）'}")
     calib = acceptance._section_body(stext, re.compile(r"^#{1,4}\s[^\n]*判据口径[^\n]*\n", re.M))
@@ -107,7 +119,7 @@ def build_evidence(tdir: Path) -> str:
                   if ln.strip().startswith("|") and re.search(r"\d", ln)]
     if calib_rows:
         lines.append(f"【判据口径表】量化行 {len(calib_rows)} 行（共享判据源，步骤可引用）：")
-        lines.append("  " + "\n  ".join(calib_rows)[:_CUT["calib"]])
+        lines.append(_sentence_cut("\n  ".join(calib_rows), _CUT["calib"]))
     else:
         lines.append("【判据口径表】无")
     parts.append("\n".join(lines))
@@ -151,8 +163,10 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         "问题清晰（可判定、单一具体）、意义明确（现状空白与价值说清了）、对象具体"
         "（体系/材料/观测量钉死了）、方案可操作（步骤能开工、判据可判定）、方法可复现"
         "（方法有出处、参数有依据）。机械验收（文献量/引用可解析等）已另行通过，"
-        "你只判语义质量。verdict：pass（五维均 ≥4）/ weak（有 3 分项，给出补强建议，"
-        "不阻塞）/ fail（有 ≤2 分的实质缺失，建议重研对应步骤）。"
+        "你只判语义质量。注意：证据是节选——长段可能在句中截断（以「……（节选）」标记），"
+        "截断本身不算缺陷；只判证据里可见的实质缺失（缺定义、缺参数来源、缺闭环规则）。"
+        "verdict：pass（五维均 ≥4）/ weak（有 3 分项，给出补强建议，不阻塞）/ "
+        "fail（有 ≤2 分的实质缺失，建议重研对应步骤）。"
         '只输出 JSON：{"verdict": "pass|weak|fail", "scores": {"问题清晰": n, "意义明确": n, '
         '"对象具体": n, "方案可操作": n, "方法可复现": n}, "gaps": ["≤3条，每条说清缺什么"], '
         '"reason": "≤80字"}'
