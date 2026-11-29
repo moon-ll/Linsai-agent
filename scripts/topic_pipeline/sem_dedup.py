@@ -197,7 +197,7 @@ def _self_check() -> None:
     """自检：预筛带 / 仲裁解析 / fail-open 语义。"""
     nov_hard = {"max_score": 0.9, "threshold": A2_NOVELTY_THRESHOLD,
                 "passed": False, "competitor": "x", "competitors": []}
-    dd = check_duplicate("t", "p", novelty=nov_hard, llm_fn=lambda *a: (_ for _ in ()).throw(AssertionError("硬拒不应调 LLM")))
+    dd = check_duplicate("t", "p", novelty=nov_hard, llm_fn=lambda *a: (_ for _ in ()).throw(AssertionError("硬拒不应调 LLM")), dry_run=True)
     assert dd["verdict"] == "duplicate" and dd["band"] == "hard"
 
     nov_ok = {"max_score": 0.1, "threshold": A2_NOVELTY_THRESHOLD, "passed": True,
