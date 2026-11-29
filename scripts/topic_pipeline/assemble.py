@@ -98,6 +98,17 @@ def _roadmap_text(tdir: Path) -> str:
     return f"### 首月路线\n\n{body}\n\n"
 
 
+def _sentence_cut(text: str, limit: int) -> str:
+    """截断到句边界（。；！?），避免句中硬切（v8.0.197，与 arbiter 同口径）."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for i in range(len(cut) - 1, max(len(cut) - 120, 0), -1):
+        if cut[i] in "。；！?":
+            return cut[: i + 1] + "……（节选）"
+    return cut.rstrip("，、") + "……（节选）"
+
+
 def _scheme_section(tdir: Path, keyword: str, limit: int = 1600) -> str:
     """scheme.md 里标题含 keyword 的节（节选进报告，v8.0.197——预期结果 / 启动阅读路线）。
 
@@ -191,13 +202,20 @@ def _gen_agent_brief(tdir: Path, title: str) -> str:
         def _first(field, n=140):
             seg = _acc._field_segment(body, field)
             head = re.sub(r"\s+", " ", seg).strip()
-            return (head[:n].rsplit("。", 1)[0] + "。") if head else "（见 scheme.md 对应小节）"
+            head = re.sub(r"^（[^）]{1,14}）[：:]\s*", "", head.lstrip("：:、\u3000")).rstrip(" -—")
+            return (_sentence_cut(head, n)) if head else "（见 scheme.md 对应小节）"
         anchors = sorted(set(re.findall(r"\[ref:([^\]|#]+)\]", body)))[:6]
         page_links = sorted(set(re.findall(r"\[\[([^\]|#]+)", body)))[:6]
         deps = "、".join("[ref:" + a + "]" for a in anchors) + (
             "；方法页：" + "、".join("[[" + a + "]]" for a in page_links) if page_links else "")
-        m_head = re.search(r"S" + k + r"[^\n]*", stext)
-        head_txt = m_head.group(0).split(" ", 1)[-1][:40] if m_head else ""
+        m_head = _acc._STEP_LINE_RE.search(stext)
+        head_txt = ""
+        for hm in _acc._STEP_LINE_RE.finditer(stext):
+            if hm.group(1) == k:
+                line = re.sub(r"^#{1,3}\s*", "", hm.group(0)).strip()
+                head_txt = re.sub(r"^(?:[一二三四五六七八九十百]+|\d{1,2})[、.．]\s*", "", line)
+                head_txt = re.sub(r"^S" + k + r"[：:.\s]*", "", head_txt)[:40]
+                break
         out.append("### S" + k + " " + head_txt)
         out.append(f"- 目标：{_first('方法')}")
         out.append(f"- 输入：{_first('输入')}")
