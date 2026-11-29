@@ -368,6 +368,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--repair", default="", metavar="TOPIC_ID|all",
                     help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；"
                          "all = 所有已产出且不达标的包逐个修，可重复执行；--dry-run 只看会做什么）")
+    ap.add_argument("--arbitrate", default="", metavar="TOPIC_ID|all",
+                    help="ready 包的 agent 语义仲裁（v8.0.195）：按「具备开始做的完整信息」五维复审，"
+                         "只写报告不改状态（处置由人定；all=全部 ready 包；--dry-run 不落盘）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
     ap.add_argument("--reject", default="", metavar="TOPIC_ID")
     ap.add_argument("--reject-reason", default="")
@@ -455,6 +458,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.repair == "all":
             return _repair_batch(args.dry_run)
         return _repair_one(args.repair, args.dry_run)
+
+    # ------------------------------------------------ agent 语义仲裁（ready 包复审）
+    if args.arbitrate:
+        from topic_pipeline import arbiter
+        ids = None
+        if args.arbitrate != "all":
+            ids = [args.arbitrate]
+        res = arbiter.arbitrate_all(topic_ids=ids, dry_run=args.dry_run)
+        print(f"仲裁完成：{res['ran']} 包 ｜ pass {res['pass']} ｜ weak {res['weak']} ｜ "
+              f"fail {res['fail']} ｜ 未判 {res['unjudged']}")
+        for r in res["results"]:
+            mark = {"pass": "✓", "weak": "◐", "fail": "✗", "unjudged": "○"}.get(r["verdict"], "○")
+            print(f"  {mark} {r['topic_id']}  {r.get('reason', '')[:70]}")
+        if not args.dry_run:
+            print("  报告：research_topics/_audit/arbiter-<日期>.json")
+        return 0
 
     # ------------------------------------------------ 深研
     if args.deep_dive:

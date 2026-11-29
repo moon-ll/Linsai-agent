@@ -1,5 +1,20 @@
 # 变更记录
 
+## v8.0.195 - 2026-11-29 ready 包 agent 语义仲裁（--arbitrate）
+- 用户裁决「对现在 ready 课题，按最新标准，执行一轮仲裁」——验收七项是零 LLM 形式门；
+  本轮把「达标 = 具备开始做的完整信息」的**语义维度**交给 agent 复审：问题清晰 / 意义明确 /
+  对象具体 / 方案可操作 / 方法可复现，五维 1-5 分 + gaps + verdict（pass / weak / fail）。
+- 实现（`topic_pipeline/arbiter.py` + CLI `--arbitrate <id>|all [--dry-run]`）：
+  - 证据组装（≤5KB/包）：一句话陈述、意义节、对象/判定路径、每步方法摘要与判据行
+    （含锚点计数）、判据口径表量化行、验收 A4/A5 证据、文献核实状态——方案全文不进 prompt。
+  - **建议性**：只写 `_audit/arbiter-<日期>.json`，不改课题状态、不晋级、不挂起、不触发修复，
+    处置由人定；LLM 失败记「未判」不阻塞整轮；回归保险丝 LINSAI_NO_LLM。
+- 校准注记：首轮单包试跑（eute4）被判 fail——证据组装太狠（方法段只给锚点计数、判据 160 字
+  截断、判据口径表缺席）导致「指标定义未展开」的误判；证据增强（方法内容 150 字 + 判据 220 字
+  + 口径表量化行 1200 字）后重跑全轮。
+- 验证：自检通过；TestArbiter 5 例（证据组装 / 裁决透传 / 坏裁决 / 失败不阻塞 / dry-run 不落盘）；
+  全量回归 3923/3923。
+
 ## v8.0.194 - 2026-11-29 sem_dedup 自检不再写生产台账
 - 自检的机械硬拒用例漏传 dry_run，每次 `python -m topic_pipeline.sem_dedup` 都会往
   `research_topics/_audit/dedup-<月>.jsonl` 写一条测试痕迹（"t"/hard）。补上 dry_run=True，

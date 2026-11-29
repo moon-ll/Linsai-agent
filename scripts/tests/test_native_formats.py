@@ -48,6 +48,7 @@ from topic_pipeline import (  # noqa: E402
     gap_repair,
     hermes_runner,
     migration,
+    arbiter,
     registration,
     repair,
     sem_dedup,
@@ -1091,6 +1092,60 @@ class TestSemDedup(_FixtureBase):
         res2 = registration.register_question(
             title="保险丝下的新候选", problem="另一个全新问题的陈述", source="test", slug="dedup-fuse")
         self.assertTrue(res2["registered"], res2)
+
+
+class TestArbiter(_FixtureBase):
+    """v8.0.195 ready 包 agent 语义仲裁：证据组装 / 裁决透传 / 失败不阻塞 / dry-run 不落盘。"""
+
+    def _pkg(self) -> str:
+        tid = self._register()["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    def test_evidence_contains_problem_steps_and_criteria(self):
+        tid = self._pkg()
+        ev = arbiter.build_evidence(self._tdir(tid))
+        self.assertIn("【问题一句话陈述】", ev)
+        self.assertIn("【为什么是这个问题（意义）】", ev)
+        self.assertIn("S1", ev)
+        self.assertIn("判据", ev)
+        self.assertLessEqual(len(ev), arbiter._EVIDENCE_MAX)
+
+    def test_verdict_passes_through(self):
+        tid = self._pkg()
+        r = arbiter.arbitrate_topic(tid, llm_fn=lambda s, u: {
+            "verdict": "pass", "scores": {"问题清晰": 5, "意义明确": 4, "对象具体": 4,
+                                          "方案可操作": 4, "方法可复现": 5},
+            "gaps": [], "reason": "五维达标"}, dry_run=True)
+        self.assertEqual(r["verdict"], "pass")
+        self.assertEqual(r["scores"]["方法可复现"], 5)
+
+    def test_bad_verdict_fails_unjudged(self):
+        tid = self._pkg()
+        r = arbiter.arbitrate_topic(tid, llm_fn=lambda s, u: {"verdict": "不知道"},
+                                    dry_run=True)
+        self.assertEqual(r["verdict"], "unjudged")
+
+    def test_llm_failure_unjudged_not_blocking(self):
+        tid = self._pkg()
+        r = arbiter.arbitrate_topic(tid, llm_fn=lambda s, u: (_ for _ in ()).throw(RuntimeError("接口抖动")),
+                                    dry_run=True)
+        self.assertEqual(r["verdict"], "unjudged")
+        self.assertIn("仲裁失败", r["reason"])
+
+    def test_arbitrate_all_dry_run_writes_nothing(self):
+        tid = self._pkg()
+        res = arbiter.arbitrate_all(topic_ids=[tid],
+                                    llm_fn=lambda s, u: {"verdict": "weak", "scores": {}, "gaps": ["x"], "reason": "r"},
+                                    dry_run=True)
+        self.assertEqual((res["ran"], res["weak"]), (1, 1))
+        self.assertIsNone(res["report"])
+        self.assertEqual(list(constants.TOPICS_ROOT.glob("_audit/arbiter-*")), [], "dry-run 不落盘")
 
 
 class TestManualRecheck(_FixtureBase):
