@@ -3,7 +3,7 @@
 
 为什么需要：发现端修好之后，候选能注册、能被深研，但验收自检一旦不过，自动路径就断在
 人工节点上。此前「缺口清单写回」之后没有任何环节真的去补：
-  · 内容类缺口（A1 背景不足 / A2 陈述、意义、对象、新颖性对照 / A3 步骤要素与量化判据 / A5 方法文献锚点）：
+  · 内容类缺口（A1 背景不足 / A2 陈述、意义、对象、新颖性对照 / A3 步骤要素与量化判据 / A5 方法文献锚点 / A6 预期结果 / A7 阅读路线）：
     下一次深研只补**缺失的产物**——三步产物都在就全部跳过，于是连查三次、计数到 3，
     挂 needs_human；
   · 引用 / 链接类缺口（A4 / G2）：零 LLM 修复链（repair.repair_topic）只能手动跑，
@@ -44,7 +44,8 @@ from .constants import GAP_REPAIR_LIMIT
 LEGACY_DIRNAME = "research_proposals"
 
 #: 验收判据 → 负责的深研步骤（内容类缺口走定向重研）
-CODE_STEP = {"A1": "background", "A2": "problem", "A3": "scheme", "A5": "scheme"}
+CODE_STEP = {"A1": "background", "A2": "problem", "A3": "scheme", "A5": "scheme",
+             "A6": "scheme", "A7": "scheme"}
 #: 定向重研时归档的产物（相对课题目录）。**不含 references.bib**——文献库是 B1 / B3
 #: 累积写入的，归档掉会让 B2 / B3 的正文引用全部悬空。
 RESEARCH_TARGETS = {
@@ -53,7 +54,7 @@ RESEARCH_TARGETS = {
     "scheme": ["03_scheme/scheme.md"],
 }
 #: 引用 / 链接类缺口 → 零 LLM 修复链
-ZERO_LLM_CODES = ("A4", "G2")
+ZERO_LLM_CODES = ("A4", "G2", "H1", "H2")
 
 _STEP_LABEL = {"background": "B1 背景调研", "problem": "B2 问题定位", "scheme": "B3 方案分解"}
 
@@ -77,6 +78,13 @@ FIX_GUIDE = {
          "正文引用须能对应到 bib 条目（[ref:键]、编号文献表、或文末引用索引表均可）；"
          "未被正文引用的条目不要留在 bib 里（须有 ≥60% 的条目被正文实际引用）。",
     "G2": "正文内联 ≥5 个指向实存知识库页的 [[wikilink]]（knowledge/wiki/ 下确实存在的页）。",
+    "A6": "03_scheme/scheme.md 须有「预期结果与成功图景」节：逐步写清预期看到的信号/数值范围"
+         "（含量化预期），成功与失败分别什么样——会被组装节选进报告（报告须含 ≥300 字且量化）。",
+    "A7": "03_scheme/scheme.md 末尾须有「启动阅读路线」节：按「背景入门 / 方法与实现 / 结果分析与"
+         "对照」三组列启动文献（各组 ≥2 条 [ref:bib 键]；理论课题以数值模拟方法为主，实验仅作为"
+         "后续计划并注明）——会被组装节选进报告。",
+    "H1": "00_README.md 由 B4 组装生成（说明文档：阅读顺序/前置要求/文件地图）——重新组装即可。",
+    "H2": "agent-brief.md 由 B4 组装生成（逐步执行指令：目标/输入/完成标准/依据/输出）——重新组装即可。",
 }
 
 

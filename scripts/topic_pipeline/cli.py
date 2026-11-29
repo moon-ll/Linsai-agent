@@ -75,7 +75,7 @@ def _repair_one(tid: str, dry_run: bool) -> int:
         print("✗", chk.get("error"))
         return 1
     if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
-        print(f"✓ {tid} 已达标（七项全过），无需修复")
+        print(f"✓ {tid} 已达标（十一项全过），无需修复")
         return 0
     t0 = time.time()
     rep = gap_repair.auto_repair(tid, dry_run=dry_run, force=True, verdict=chk["verdict"])
@@ -116,7 +116,7 @@ def _repair_one(tid: str, dry_run: bool) -> int:
     if v["passed"]:
         from . import refcheck
         refcheck.run_after_pass(tid)            # 顺带核实文献（失败不影响修复结果）
-    print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'七项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
+    print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'十一项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
           f"（耗时 {round(time.time() - t0)} 秒）")
     for r in v["results"]:
         if not r["passed"]:
@@ -264,7 +264,7 @@ def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
     passed = bool(v.get("passed"))
     # 要重做的步骤里有没有没产出的（原稿已移回）：验收照过是因为旧稿结构上仍然达标，不等于完善做完了
     undone = [r["step"] for r in rep.get("research", []) if not r.get("ok")]
-    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'七项全过，达标' if passed else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
+    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'十一项全过，达标' if passed else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
           f"（耗时 {round(time.time() - t0)} 秒）")
     if undone:
         print(f"  ◐ 完善未完成：{'+'.join(undone)} 重研未产出，原稿已移回（验收能过是因为旧稿仍在）"

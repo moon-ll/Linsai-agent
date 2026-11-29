@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""课题启动包管线（v8）——验收自检（A1-A5 + G1-G2，零 LLM）。
+"""课题启动包管线（v8）——验收自检（A1-A7 + G1-G2 + H1-H2，零 LLM）。
 
-七项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 自动晋级
+十一项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 自动晋级
 ready；不过 → 缺口清单写回课题卡与状态，同缺口补 2 次仍不过 → needs_human
 挂起等人裁决。
 
@@ -30,6 +30,9 @@ from .constants import (
     A2_NOVELTY_THRESHOLD,
     A2_OBJECT_MIN_CHARS,
     A3_CALIB_MIN_ROWS,
+    A6_EXPECTED_MIN_CHARS,
+    A7_MIN_ROUTE_REFS,
+    A7_GROUPS,
     A3_MIN_STEPS,
     A4_MIN_CITED_RATIO,
     GAP_REPAIR_LIMIT,
@@ -622,6 +625,108 @@ def check_a5(tdir: Path) -> Dict[str, Any]:
     }
 
 
+def check_a6(tdir: Path, report_text: str) -> Dict[str, Any]:
+    """A6 预期结果与成功图景（v8.0.197 新增）。
+
+    学生要能对照「预期看哪些结果、达到什么效果」核自己的进展：报告须含「预期结果」节
+    （B3 产出、B4 组装节选进报告），节体 ≥A6_EXPECTED_MIN_CHARS 且含量化预期
+    （数字+比较/显著性标记）。缺失 = 整段缺席（scheme 没写 → 组装节选不到）。
+    """
+    sec = _report_section(report_text, "预期结果") or _section_body(report_text, re.compile(r"^#{1,4}\s[^\n]*预期结果[^\n]*\n", re.M))
+    chars = len(re.sub(r"\s", "", sec))
+    quant = bool(re.search(r"\d", sec) and _QUANT_RE.search(sec))
+    passed = chars >= A6_EXPECTED_MIN_CHARS and (quant or not A6_QUANT_REQUIRED)
+    gaps = []
+    if chars < A6_EXPECTED_MIN_CHARS:
+        gaps.append(f"报告缺「预期结果」节（或体量 {chars} < {A6_EXPECTED_MIN_CHARS} 字）"
+                    "——预期看哪些结果、成功/失败分别什么样，须写清")
+    elif not quant:
+        gaps.append("「预期结果」缺量化预期（数字与比较/显著性标记）")
+    return {
+        "code": "A6", "name": "预期结果", "passed": passed,
+        "evidence": {"expected_chars": chars, "quantified": quant},
+        "gaps": gaps,
+    }
+
+
+def check_a7(tdir: Path, report_text: str) -> Dict[str, Any]:
+    """A7 启动阅读路线（v8.0.197 新增）：背景看什么、方法看什么、结果分析看谁。
+
+    报告含「启动阅读路线」节（B3 产出、B4 节选），节内三组标题齐（背景入门 /
+    方法与实现 / 结果分析与对照），合计实引 ≥A7_MIN_ROUTE_REFS。理论课题的
+    方法组以数值模拟文献为主，实验仅作后续计划（组内注明）。
+    """
+    sec = _report_section(report_text, "启动阅读路线") or _section_body(report_text, re.compile(r"^#{1,4}\s[^\n]*启动阅读路线[^\n]*\n", re.M))
+    chars = len(re.sub(r"\s", "", sec))
+    refs = len(set(re.findall(r"\[ref:([^\]|#]+)\]", sec)))
+    missing_groups = [g.split("|")[0] for g in A7_GROUPS if not re.search(g, sec)]
+    passed = (chars >= 100 and refs >= A7_MIN_ROUTE_REFS and not missing_groups)
+    gaps = []
+    if chars < 100:
+        gaps.append("报告缺「启动阅读路线」节——背景看什么 / 方法看什么 / 结果分析看谁，三组各列文献")
+    else:
+        if missing_groups:
+            gaps.append(f"启动阅读路线缺分组: {'、'.join(missing_groups)}")
+        if refs < A7_MIN_ROUTE_REFS:
+            gaps.append(f"启动阅读路线实引仅 {refs} 条 < {A7_MIN_ROUTE_REFS}（用 [ref:bib 键] 列出）")
+    return {
+        "code": "A7", "name": "启动阅读路线", "passed": passed,
+        "evidence": {"route_chars": chars, "route_refs": refs,
+                     "missing_groups": missing_groups},
+        "gaps": gaps,
+    }
+
+
+def check_h1(tdir: Path) -> Dict[str, Any]:
+    """H1 说明文档与前置要求（v8.0.197 新增）：00_README.md 由 B4 组装生成。
+
+    学生打开包先读 README：阅读顺序 + 前置要求（知识/工具/环境）+ 包内文件地图。
+    组装自动生成——缺失说明包没被（重新）组装过，走零 LLM 修复链重组装即可。
+    """
+    p = tdir / "00_README.md"
+    exists = p.exists() and p.stat().st_size >= 200
+    text = p.read_text(encoding="utf-8") if exists else ""
+    has_order = bool(re.search(r"阅读顺序", text))
+    has_prereq = bool(re.search(r"前置要求", text))
+    passed = exists and has_order and has_prereq
+    gaps = []
+    if not exists:
+        gaps.append("缺 00_README.md 说明文档（B4 组装生成——重新组装即可）")
+    else:
+        if not has_order:
+            gaps.append("README 缺「阅读顺序」")
+        if not has_prereq:
+            gaps.append("README 缺「前置要求」")
+    return {"code": "H1", "name": "说明文档与前置要求", "passed": passed,
+            "evidence": {"readme": exists, "has_order": has_order, "has_prereq": has_prereq},
+            "gaps": gaps}
+
+
+def check_h2(tdir: Path) -> Dict[str, Any]:
+    """H2 给辅助 agent 的指令（v8.0.197 新增）：agent-brief.md 由 B4 组装生成。
+
+    每个方案步骤一条指令（目标/输入/完成标准/依据锚点/完成后输出）——agent 按序执行、
+    逐步核对完成标准。组装自动生成（从 scheme 机械抽取）。
+    """
+    p = tdir / "agent-brief.md"
+    exists = p.exists() and p.stat().st_size >= 200
+    text = p.read_text(encoding="utf-8") if exists else ""
+    n_steps = len(set(re.findall(r"^### (S\d+)", text, re.M)))
+    has_criteria = "完成标准" in text
+    passed = exists and n_steps >= A3_MIN_STEPS and has_criteria
+    gaps = []
+    if not exists:
+        gaps.append("缺 agent-brief.md（给辅助 agent 的执行指令；B4 组装生成——重新组装即可）")
+    else:
+        if n_steps < A3_MIN_STEPS:
+            gaps.append(f"agent-brief 仅覆盖 {n_steps} 步 < {A3_MIN_STEPS}（方案步骤变更后须重组装）")
+        if not has_criteria:
+            gaps.append("agent-brief 缺「完成标准」条目")
+    return {"code": "H2", "name": "辅助 agent 指令", "passed": passed,
+            "evidence": {"brief": exists, "steps_covered": n_steps, "has_criteria": has_criteria},
+            "gaps": gaps}
+
+
 def check_g1(report_chars: int) -> Dict[str, Any]:
     passed = report_chars <= G1_REPORT_MAX_CHARS
     return {
@@ -686,7 +791,7 @@ def check_g2(rec: Dict[str, Any], report_text: str, tdir: Path = None) -> Dict[s
 
 
 def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = True) -> Dict[str, Any]:
-    """对单个课题执行七项验收自检；全过自动晋级 ready。
+    """对单个课题执行十一项验收自检；全过自动晋级 ready。
 
     v8.0.167：人工复检（count_failures=False）撞上正在进行的深研时只做预览——不落盘、不晋级、
     不搬目录。2026-11-27 实况：B3 还在跑，工作台上的「组装 + 验收自检」把课题晋级到 ready/，
@@ -716,7 +821,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         from . import related
         related.link([topic_id], apply=not dry_run)
         rec = state.get_topic(state.load_state(), topic_id) or rec
-    except Exception:  # noqa: BLE001 —— 关联失败不影响七项判据
+    except Exception:  # noqa: BLE001 —— 关联失败不影响验收判据
         pass
 
     results = [
@@ -725,8 +830,12 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         check_a3(tdir, report_text),
         check_a4(tdir, report_text),
         check_a5(tdir),
+        check_a6(tdir, report_text),
+        check_a7(tdir, report_text),
         check_g1(report_chars),
         check_g2(rec, report_text, tdir),
+        check_h1(tdir),
+        check_h2(tdir),
     ]
     failed = [r for r in results if not r["passed"]]
     all_gaps = sorted({g for r in failed for g in r["gaps"]})
@@ -739,7 +848,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         "gaps": all_gaps,
     }
     # v8.0.161：阶段目录一致性——目录位置须与状态一致、无跨阶段副本、启动包须有
-    # 报告。不一致时即使七项全过也不晋级、不清缺口（挂 needs_human 等人合并）。
+    # 报告。不一致时即使全项通过也不晋级、不清缺口（挂 needs_human 等人合并）。
     dir_issues = state.stage_dir_issues(topic_id, stage, require_report=stage in ("ready", "active"))
     if dir_issues:
         verdict["dir_issues"] = dir_issues

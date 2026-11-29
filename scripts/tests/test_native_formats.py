@@ -158,11 +158,21 @@ class _FixtureBase(unittest.TestCase):
                         f"## S{i} 步骤{i}\n方法：{m}（[ref:refA2026]）。\n输入：样本。\n输出：数据。\n"
                         f"判据：信噪比 > 3。\n工作量：{i} 周。\n\n"
                         for i, m in enumerate(["样品表征", "光路搭建", "谐波采集", "数据分析"], 1))
-                    + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n",
+                    + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n\n"
+                    + "## 预期结果与成功图景\n\n预期在 S2 起观察到谐波圆二色符号随入射螺旋度翻转，符号翻转幅度 ≥ 0.1 且 "
+                    "Welch t 检验 p < 0.05；S3 三次重复测量的翻转曲线彼此一致（相关系数 ≥ 0.9）。成功图景：得到可重复的 "
+                    "符号翻转曲线并据此反演偶极贡献大小（相对误差 ≤ 15%）。失败情形：无显著翻转（p ≥ 0.05）或信噪比 < 3 "
+                    "被噪声淹没——此时降级为产额比值判据并复核光路稳定性。\n\n"
+                    + "## 启动阅读路线\n\n### 背景入门\n- 贝里曲率偶极的非平衡光学基础 [ref:refA2026]\n"
+                    + "### 方法与实现\n- 偏振分辨谐波谱计算方法 [ref:refB2026]\n- 圆二色信号提取与统计检验 [ref:refC2026]\n"
+                    + "### 结果分析与对照\n- 既有静态输运测量对照 [ref:refA2026]\n\n"
+                    + "## 前置要求\n- 知识背景：贝里曲率与高次谐波产生基础（先读背景入门组文献）\n"
+                    + "- 工具与环境：Python 数值计算环境、DFT 计算套件\n",
                     encoding="utf-8")
                 (ref / "references.bib").write_text(
                     "@article{refA2026,\n  title={Demo A},\n  year={2026},\n  source: [[知识页0]]\n}\n"
-                    "@article{refB2026,\n  title={Demo B},\n  year={2026},\n  source: raw/papers/demo-b.md\n}\n",
+                    "@article{refB2026,\n  title={Demo B},\n  year={2026},\n  source: raw/papers/demo-b.md\n}\n"
+                    "@article{refC2026,\n  title={Demo C},\n  year={2026},\n  source: raw/papers/demo-c.md\n}\n",
                     encoding="utf-8")
             return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
 
@@ -1148,6 +1158,60 @@ class TestArbiter(_FixtureBase):
         self.assertEqual(list(constants.TOPICS_ROOT.glob("_audit/arbiter-*")), [], "dry-run 不落盘")
 
 
+class TestHandoffDocs(_FixtureBase):
+    """v8.0.197 交付件：00_README（说明/前置要求/文件地图）与 agent-brief（逐步指令）。
+
+    用户核心需求：产出可被学生/辅助 agent 继续推进的课题——说明文档与 agent 指令由
+    B4 组装零 LLM 生成，存量包重组装即得。
+    """
+
+    def _pkg(self) -> str:
+        tid = self._register()["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    def test_readme_and_agent_brief_generated_on_assemble(self):
+        tid = self._pkg()
+        assemble.assemble_report(tid)
+        readme = (self._tdir(tid) / "00_README.md").read_text(encoding="utf-8")
+        self.assertIn("阅读顺序", readme)
+        self.assertIn("前置要求", readme)
+        self.assertIn("文件地图", readme)
+        self.assertIn("topic-report.md", readme, "文件地图应列入口报告")
+        brief = (self._tdir(tid) / "agent-brief.md").read_text(encoding="utf-8")
+        self.assertIn("执行指令", brief)
+        self.assertIn("完成标准", brief)
+        self.assertIn("理论/数值模拟为主", brief, "理论为主、实验仅后续计划的口径要写明")
+        self.assertGreaterEqual(len(set(re.findall(r"^### (S\d+)", brief, re.M))), 3, brief)
+
+    def test_a6_a7_pass_on_report(self):
+        """报告含预期结果（≥300 字量化）与启动阅读路线（三组、实引 ≥3）→ A6/A7 过。"""
+        tid = self._pkg()
+        assemble.assemble_report(tid)
+        rep = (self._tdir(tid) / "topic-report.md").read_text(encoding="utf-8")
+        a6 = acceptance.check_a6(self._tdir(tid), rep)
+        self.assertTrue(a6["passed"], a6)
+        a7 = acceptance.check_a7(self._tdir(tid), rep)
+        self.assertTrue(a7["passed"], a7)
+
+    def test_a6_fails_when_scheme_has_no_expected_section(self):
+        """scheme 源头没有预期结果节 → 组装节选不到 → 报告缺 → A6 挂（须 B3 重研补）。"""
+        tid = self._pkg()
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        sch.write_text(re.sub(r"## 预期结果与成功图景[\s\S]*?(?=\n## )", "",
+                              sch.read_text(encoding="utf-8")), encoding="utf-8")
+        assemble.assemble_report(tid)
+        rep = (self._tdir(tid) / "topic-report.md").read_text(encoding="utf-8")
+        a6 = acceptance.check_a6(self._tdir(tid), rep)
+        self.assertFalse(a6["passed"])
+        self.assertTrue(any("预期结果" in g for g in a6["gaps"]))
+
+
 class TestManualRecheck(_FixtureBase):
     """人工复检（工作台按钮 / --check）不计补齐次数；自动复检照常升级到 needs_human。"""
 
@@ -1443,7 +1507,7 @@ class TestForcedRepair(_FixtureBase):
             rc = cli.main(["--repair", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("七项全过，达标", out)
+        self.assertIn("十一项全过，达标", out)
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertFalse(rec.get("needs_human"), "达标后挂起标记清掉")
         self.assertEqual(rec.get("check_gaps"), [])
@@ -1614,7 +1678,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         self.assertIn("待修复的启动包 1 个", out)
         self.assertIn(bad, out)
         self.assertNotIn(f"定向重研", out.split(good)[0].split("\n", 1)[1] if good in out else "", "已达标的不会被重研")
-        self.assertIn("七项全过，达标", out)
+        self.assertIn("十一项全过，达标", out)
         self.assertFalse(tstate.get_topic(tstate.load_state(), bad)["needs_human"])
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -1667,7 +1731,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         res = gap_repair.auto_repair(tid, runner=replacing_runner, force=True, verdict=v)
         item = next(r for r in res["research"] if r["step"] == "background")
         self.assertTrue(item["ok"], res)
-        self.assertEqual(sorted(item["bib_merged"]), ["OldRef2020", "refB2026"], "旧方案引用的旧条目、新文献地图引用的条目都要在")
+        self.assertEqual(sorted(item["bib_merged"]), ["OldRef2020", "refB2026", "refC2026"], "旧方案引用的旧条目、新文献地图与启动阅读路线引用的条目都要在")
         text = bib.read_text(encoding="utf-8")
         self.assertIn("{OldRef2020,", text)
         self.assertIn("{refA2026,", text)
@@ -1706,7 +1770,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         v["results"] = [dict(r, passed=False) if r["code"] in ("A1", "A3") else r for r in v["results"]]
         res = gap_repair.auto_repair(tid, runner=replacing_runner, force=True, verdict=v)
         items = {r["step"]: r for r in res["research"]}
-        self.assertEqual(sorted(items["background"]["bib_merged"]), ["OldRef2020", "refB2026"])
+        self.assertEqual(sorted(items["background"]["bib_merged"]), ["OldRef2020", "refB2026", "refC2026"])
         self.assertEqual(items["background"]["bib_pruned"], [], "B1 完成时旧方案还在引用")
         self.assertEqual(sorted(items["scheme"]["bib_pruned"]), ["OldRef2020"], "B3 重写后旧方案不再引用 → 移出")
         text = bib.read_text(encoding="utf-8")
@@ -1947,6 +2011,7 @@ class TestRefcheck(_FixtureBase):
         (tdir / "04_references" / "references.bib").write_text(
             "@article{refA2026,\n  title = {Demo A}, year = {2026}, eprint = {2310.10293},\n  source = {knowledge/wiki/papers/x.md}\n}\n"
             "@article{refB2026,\n  title = {Demo B}, year = {2026}, doi = {10.1364/optica.2.000405},\n  source = {raw/papers/demo-b.md}\n}\n"
+            "@article{refC2026,\n  title = {Demo C}, year = {2026}, doi = {10.1364/demo.2.000406},\n  source = {raw/papers/demo-c.md}\n}\n"
             "@article{WrongId2018,\n  title = {Attosecond time-resolved photoelectron holography}, year = {2018}, eprint = {1808.04690},\n  source = {检索池}\n}\n",
             encoding="utf-8")
         self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "换文献库后仍然达标")
@@ -1959,7 +2024,7 @@ class TestRefcheck(_FixtureBase):
         with patches[0], patches[1], patches[2], patches[3], contextlib.redirect_stdout(buf):
             rc = cli.main(["--refcheck", tid, "--dry-run"])
         self.assertEqual(rc, 0, buf.getvalue())
-        self.assertIn("文献核实：一致 1/3", buf.getvalue())
+        self.assertIn("文献核实：一致 1/4", buf.getvalue())
         self.assertIn("不一致 2", buf.getvalue())
         self.assertIn("WrongId2018", buf.getvalue(), "不一致的条目要列出来")
         self.assertFalse((tdir / refcheck.REPORT_REL).exists())
@@ -1969,7 +2034,7 @@ class TestRefcheck(_FixtureBase):
         self.assertEqual(rc, 0, buf.getvalue())
         self.assertTrue((tdir / refcheck.REPORT_REL).exists(), "all 覆盖全部已产出的启动包")
         text = overview.render(overview.collect())
-        self.assertIn("一致 1/3（不一致 2）", text, "总览的达标表带文献核实")
+        self.assertIn("一致 1/4（不一致 3）", text, "总览的达标表带文献核实")
 
     def test_plan_fixes_title_search_first_then_author_year(self):
         """判定顺序：先按标题检索（同题且标识符不同 → 改标识符），再看作者年份（吻合 → 用官方标题），其余留给人。"""
@@ -2566,7 +2631,7 @@ class TestRefcheck(_FixtureBase):
                 rc = cli.main(["--refine", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("完善后复检：七项全过，达标", out)
+        self.assertIn("完善后复检：十一项全过，达标", out)
         tdir = Path(tstate.topic_dir(tid))              # 复检全过 → 已从 kickoff 晋级 ready，重新定位目录
         self.assertEqual([c[0] for c in calls[n_before:]], ["researcher", "writer"], "只重做 B1 与 B3，不动问题定位")
         self.assertIn("对准它", calls[n_before][1], "重研 B1 带对准新问题的说明")

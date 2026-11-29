@@ -62,6 +62,12 @@ A2_MEANING_MIN_CHARS = 300  # A2：「为什么是这个问题」意义节最小
 A2_OBJECT_MIN_CHARS = 80    # A2：显式「研究对象与范围」节最小字数（陈述带判定路径时可不设节）
 A3_CALIB_MIN_ROWS = 3       # A3：判据口径表的量化行下限（步骤把判据委托给口径表时）
 A5_METHOD_ANCHOR_PER_STEP = 1  # A5：每步「方法」要素至少 1 个文献锚点（[ref:] 或 [[KB 页]]）
+# v8.0.197：读者=学生+辅助 agent——「产出可被学生/agent 继续推进的课题」（用户核心需求）
+A6_EXPECTED_MIN_CHARS = 300   # A6：报告「预期结果」节最小字数（去空白后）
+A6_QUANT_REQUIRED = True      # A6：预期须量化（数字+比较/显著性标记）
+A7_MIN_ROUTE_REFS = 3         # A7：启动阅读路线三组合计实引下限
+A7_GROUPS = ("背景入门|背景文献|入门文献", "方法与实现|方法文献|核心方法",
+             "结果分析|结果对照|分析与对照")
 
 # 同一缺口补齐次数上限：补 2 次仍不过 → needs_human 挂起等人裁决
 GAP_REPAIR_LIMIT = 2

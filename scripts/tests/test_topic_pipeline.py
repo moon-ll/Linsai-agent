@@ -116,11 +116,21 @@ class TopicPipelineBase(unittest.TestCase):
                         f"## S{i} 步骤{i}\n方法：{m}（[ref:refA2026]）。\n输入：样本。\n输出：数据。\n"
                         f"判据：信噪比 > 3。\n工作量：{i} 周。\n\n"
                         for i, m in enumerate(["样品表征", "光路搭建", "谐波采集", "数据分析"], 1))
-                    + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n",
+                    + "## 里程碑\n\n## 首月路线\n先做 S1。\n\n## 风险与备选\nfallback 换样品。\n\n"
+                    + "## 预期结果与成功图景\n\n预期在 S2 起观察到谐波圆二色符号随入射螺旋度翻转，符号翻转幅度 ≥ 0.1 且 "
+                    "Welch t 检验 p < 0.05；S3 三次重复测量的翻转曲线彼此一致（相关系数 ≥ 0.9）。成功图景：得到可重复的 "
+                    "符号翻转曲线并据此反演偶极贡献大小（相对误差 ≤ 15%）。失败情形：无显著翻转（p ≥ 0.05）或信噪比 < 3 "
+                    "被噪声淹没——此时降级为产额比值判据并复核光路稳定性。\n\n"
+                    + "## 启动阅读路线\n\n### 背景入门\n- 贝里曲率偶极的非平衡光学基础 [ref:refA2026]\n"
+                    + "### 方法与实现\n- 偏振分辨谐波谱计算方法 [ref:refB2026]\n- 圆二色信号提取与统计检验 [ref:refC2026]\n"
+                    + "### 结果分析与对照\n- 既有静态输运测量对照 [ref:refA2026]\n\n"
+                    + "## 前置要求\n- 知识背景：贝里曲率与高次谐波产生基础（先读背景入门组文献）\n"
+                    + "- 工具与环境：Python 数值计算环境、DFT 计算套件\n",
                     encoding="utf-8")
                 (ref / "references.bib").write_text(
                     "@article{refA2026,\n  title={Demo A},\n  year={2026},\n  source: [[知识页0]]\n}\n"
-                    "@article{refB2026,\n  title={Demo B},\n  year={2026},\n  source: raw/papers/demo-b.md\n}\n",
+                    "@article{refB2026,\n  title={Demo B},\n  year={2026},\n  source: raw/papers/demo-b.md\n}\n"
+                    "@article{refC2026,\n  title={Demo C},\n  year={2026},\n  source: raw/papers/demo-c.md\n}\n",
                     encoding="utf-8")
             return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
 

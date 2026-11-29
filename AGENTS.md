@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-11-29（v8.0.193 输入端 agent 语义判重；v8.0.192 认写法：数字节前缀+小节标题字段；v8.0.191 验收收紧——意义节/研究对象/要素与量化判据/方法文献锚点（A1-A5+G1-G2 七项）；v8.0.190 归簇仲裁下限 0.12→0.05；v8.0.191 验收收紧——意义节/研究对象/要素与量化判据/方法文献锚点（A1-A5+G1-G2 七项）；v8.0.189 cron 移窗——13:00–18:00 留空；v8.0.188 完善收官；v8.0.187 完善的完成判定与迁移稿判定；v8.0.186 去重认得编号 / 标签引用；v8.0.185 补缺失条目出错时的把关；v8.0.184 参考文献去重；v8.0.183 补缺失条目；v8.0.182 agent 越界写入护栏；v8.0.181 文献补正认得预印本改标题；v8.0.178 完善；v8.0.167 验收门认得真实产物的写法 + 缺口自动修复 + 并发护栏；v8.0.166 每日问题发现上线——发现端改语义发现；v8.0.165 输入链改为每日运行）
+> 最后更新：2026-11-29（v8.0.197 学生/agent 交付件标准——预期结果/阅读路线/README/agent-brief（A1-A7+G1-G2+H1-H2）；v8.0.195/196 ready 包 agent 仲裁 --arbitrate；v8.0.193 输入端 agent 语义判重；v8.0.192 认写法：数字节前缀+小节标题字段；v8.0.191 验收收紧——意义节/研究对象/要素与量化判据/方法文献锚点（A1-A5+G1-G2 七项）；v8.0.190 归簇仲裁下限 0.12→0.05；v8.0.191 验收收紧——意义节/研究对象/要素与量化判据/方法文献锚点（A1-A5+G1-G2 七项）；v8.0.189 cron 移窗——13:00–18:00 留空；v8.0.188 完善收官；v8.0.187 完善的完成判定与迁移稿判定；v8.0.186 去重认得编号 / 标签引用；v8.0.185 补缺失条目出错时的把关；v8.0.184 参考文献去重；v8.0.183 补缺失条目；v8.0.182 agent 越界写入护栏；v8.0.181 文献补正认得预印本改标题；v8.0.178 完善；v8.0.167 验收门认得真实产物的写法 + 缺口自动修复 + 并发护栏；v8.0.166 每日问题发现上线——发现端改语义发现；v8.0.165 输入链改为每日运行）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 
 ---
@@ -91,9 +91,9 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
   B1 背景调研（researcher profile）→ 01_background/literature-map.md
   B2 问题定位（analyst profile）→ 02_problem/problem.md
   B3 方案分解（writer profile）→ 03_scheme/scheme.md + references.bib
-  B4 启动包集成（零 LLM 机械组装 + KB 方法素材包挂载）→ topic-report.md
+  B4 启动包集成（零 LLM 机械组装 + KB 方法素材包挂载）→ topic-report.md + 00_README.md + agent-brief.md
 
-【C 验收自检】（零 LLM）A1-A5 + G1-G2 七项判据 → 全过自动晋级 ready/
+【C 验收自检】（零 LLM）A1-A7 + G1-G2 + H1-H2 十一项判据 → 全过自动晋级 ready/
   不过 → 自动修复（v8.0.167：内容缺口只重研失败的那一步 / 引用链接缺口走零 LLM 链）→ 重新组装 → 复检
   同一缺口补 2 次仍不过 → needs_human 挂起等人裁决
 
@@ -110,8 +110,12 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
 | A3 | 方案分解明确 | ≥3 个步骤节、每步含判据、每步含**方法/输入/输出**要素、判据**量化**（数值+比较/显著性标记，或引用含量化行的判据口径表）、含首月路线、方法素材包已挂（v8.0.191 加严）；**报告本身含首月路线** |
 | A4 | 参考文献真实 | bib 非空、每条带 source 溯源行、**正文引用全部可解析（无悬空）+ bib 被正文实际引用覆盖率 ≥60%** |
 | A5 | 方法完整可复现 | **每个步骤的「方法」须带文献锚点**——[ref:bib 键] 或 [[实存知识库方法页]]（v8.0.191 新增）；方法出处 = 经 refcheck 核实的文献原文 + KB 方法卡（参数表 = 蒸馏的完整描述），锚点悬空不算 |
+| A6 | 预期结果 | 报告含「预期结果」节 ≥300 字且**量化**（预期信号/数值范围，成功与失败分别什么样）（v8.0.197 新增；B3 写 → B4 节选进报告） |
+| A7 | 启动阅读路线 | 报告含「启动阅读路线」节：**背景入门 / 方法与实现 / 结果分析与对照**三组、合计实引 ≥3（理论课题以数值模拟方法为主，实验仅作为后续计划并注明）（v8.0.197 新增） |
 | G1 | 篇幅约束 | 报告 ≤8000 字（课题报告 ≠ 项目书） |
 | G2 | 关联明确 | related 字段显式声明 + **正文**内联 wikilink ≥5（不含「G2 补齐」凑数附录段）+ **无切坏的链接**（形如 `[[X]]YY]]`） |
+| H1 | 说明文档与前置要求 | `00_README.md` 存在，含**阅读顺序 + 前置要求 + 包内文件地图**（v8.0.197 新增；**B4 组装零 LLM 生成**，重组装即得） |
+| H2 | 辅助 agent 指令 | `agent-brief.md` 存在：逐步执行指令（目标/输入/完成标准/依据锚点/完成后输出，覆盖 ≥3 步）（v8.0.197 新增；**B4 组装零 LLM 生成**） |
 
 同缺口补 2 次仍不过 → `needs_human` 挂起等人裁决。**只有自动流程（每日 worker）的复检才计这次数**；
 工作台「验收自检」按钮与命令行 `--check` 是人工复检，不过时不计数、不改挂起标记（`count_failures=False`）。
@@ -282,6 +286,7 @@ python3 scripts/topic_pipeline.py --list                    # 课题看板
 python3 scripts/topic_pipeline.py --discover [--dry-run]   # 每日问题发现（cron 入口；--dry-run 只看不注册）
 python3 scripts/topic_pipeline.py --refine <topic_id>|all [--steps background,scheme] [--dry-run]  # 完善：旧课题对准新问题定位重做背景调研与方案分解
 python3 scripts/topic_pipeline.py --overview [--dry-run]   # 启动包总览：达标 / 不达标 / 在途 / 近 7 天产出效率（零 LLM；每日自动刷新）
+python3 scripts/topic_pipeline.py --arbitrate <topic_id>|all [--dry-run]  # ready 包 agent 语义仲裁（五维评分，建议性，只写报告）
 python3 scripts/topic_pipeline.py --refcheck <topic_id>|all [--fix] [--dry-run]  # 参考文献核实（arXiv / Crossref）；--fix 自动修正可确认的不一致
 python3 scripts/topic_pipeline.py --repair <topic_id>|all [--dry-run]  # 把不达标的启动包修达标（all=全部，可重复执行；约 13 分钟/个）
 python3 scripts/topic_pipeline.py --register --title "..." --problem "..." --slug "..."
