@@ -2,14 +2,14 @@
 title: "sbe-bloch-equations"
 type: "methods"
 created: "2026-09-20T03:03:21Z"
-updated: "2026-11-26T05:00:35Z"
+updated: "2026-11-29T01:03:40Z"
 tags: ["方法学", "type/method"]
 related: ["1409.2725", "1809.08109", "2021-2112_01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr", "2023-2310_17007-unambiguous-discrimination-of-high-harmonic-generation-mecha", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2025-2510_12443-self-attention-enabled-quantum-path-analysis-of-high-harmoni", "2025-2512_01712-effects-of-zero-point-motion-in-the-high-harmonic-generation", "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro", "2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros", "2109.04508", "2111.10986", "2112.01745", "2206.11935", "2310.17007", "2401.12929", "2405.17673", "2408.09364", "2410.11542", "2410.17077", "2501.06885", "2503.11432", "2504.01640", "2508.07869", "2508.16494", "2510.12443", "2510.15207", "2510.22064", "2511.05112", "2511.13114", "2512.01712", "2512.15370", "2602.22463", "2603.05346", "2604.13901", "2605.28236", "2607.23652", "2608.20306", "2609.20085", "2609.30282", "2610.15251", "5-11", "Berry 曲率", "Nodal-Line Semimetals 的非线性光学谱学：NbSi_xTe_2 二维节线半金属的 HHG 理论", "PLAN", "TDDFT", "TDSE", "Unveiling the Role of Electron-Phonon Scattering in Dephasing High-Order Harmonics in Solids", "bayesian-inference", "strong-field-ionization", "半导体Bloch方程", "单色激光场调控固体电子动力学以优化阿秒脉冲产生", "反常速度", "含时密度泛函", "固体HHG", "固体超快高次谐波光谱学", "固体高次谐波", "固体高次谐波产生", "带内/带间电流分解", "带内载流子动力学对二维材料光学性质的影响：I. 一般理论", "强驱动固体中电子—空穴相干性的探测", "扭曲双层石墨烯中高次谐波产生的激光椭圆率依赖", "拓扑表面态", "波形控制", "莫尔超晶格", "谷分辨高次谐波：探测 Dirac 锥之外的对称性破缺", "谷极化", "贝叶斯反演", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波光谱学"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
-updated_at: "2026-11-26T00:55:44Z"
-settled_count: 50
+updated_at: "2026-11-29T01:03:40Z"
+settled_count: 51
 aliases: ["SBE", "半导体布洛赫方程"]
 ---
 
@@ -17,31 +17,32 @@ aliases: ["SBE", "半导体布洛赫方程"]
 
 ## 原理
 
-半导体布洛赫方程（k 空间含时密度矩阵传播，Houston 基或长度/Wannier 规范，亦可实现为含时紧束缚+密度矩阵模拟，属密度矩阵类固体 HHG 模拟，桥接解析模型与 TDDFT 的中间强度区）在强场下非微扰时间演化直接获得含高阶谐波成分的电流，方程显含带间相位积累、偶极诱导跃迁、带内加速（iF·∇k）与唯象退相，Houston 基形式为强场布居与相干演化的标准框架（各 k 点解耦便于并行、有开源实现），统一描述带间极化—带内电流耦合与退相干，定量分解带内/带间电流及逐带间跃迁通道以实现固体 HHG 机制归属——新证据表明含 Berry 联络的多带 SBE 求解可给出含拓扑相位的多路径干涉图样，区分 Floquet-Volkov 单带图像之外的拓扑贡献（2609.30282，简报级）；其余已确立要点保留：手性谐波多通道相干叠加（2611.16721，简报级）、偏振—自旋/谷极化映射与 T2/γ(k) 峰位归属（2402.11449，简报级）、多能带逐导带分解（ZnO，ad5d95，简报级）、Maxwell-SBE 自洽传播耦合（2608.20306，回原文）、量子化驱动场禁戒级次谱学（2605.28236，回原文，细节待回溯）、OAM/涡旋驱动分解（2404.10293，简报级）、均匀场基准（2508.00273，简报级）、含 Berry 曲率反常速度 E×Ω(k) 的反常 HHG 表征（2206.11935，简报级）、莫尔/节线/Weyl/磁性 WSM/拓扑/倾斜-劈裂 Weyl 锥/Dirac 表面态/TMD 等多带扩展、SWE 等价性基准与 hBN 阿秒脉冲设计、含库仑修正多体扩展（s41467-024-50534-3，简报级）、唯象 T2 地位澄清（2410.04512 简报级）与 SDO 退相算符修正（2503.11432、2508.07869 原文）、退相再入幂律签名（2503.11432）、谐波相位—瞬态带结构关联（2022.01010/2309.00734，简报级）、ZnO 取向分辨（2512.15370 原文，仅定性一致）、贝叶斯参数反演前向模型（2301.08636，简报级）；2511.13114 实为 rt-TDDFT、2603.05346 主文为 TDDFT，均不计入 SBE 能力。
+半导体布洛赫方程在给定能带结构上以 k 空间含时密度矩阵作非微扰传播，统一产生带间相位、带内加速和退相干控制的 HHG 电流，并支持带内/带间及逐跃迁通道分解、Berry 联络与拓扑、Maxwell-SBE、自旋/谷与 OAM、量子化驱动及含库仑多体扩展；新证据中 SBE 复现了 NbP 的 HHG 与偏振实验结果，将手性响应归因于多通道带间跃迁的相干叠加而非单一通道。
 
 ## 参数表
 
 | 参数 | 数值 | 出处 |
 | --- | --- | --- |
-| 磁性WSM两带d·σ模型晶格常数 a=b | 3.437 Å | paper:2021-2112.01745 |
-| 磁性WSM两带d·σ模型晶格常数 c | 11.646 Å | paper:2021-2112.01745 |
-| 磁性WSM模型跃迁积分 tx/ty/tz | 1.88 / 0.49 / 0.16 eV | paper:2021-2112.01745 |
-| 磁性WSM模型Weyl点位置 | (±0.2 rad/au, 0, 0) | paper:2021-2112.01745 |
+| 磁性 WSM 两带 d·σ 模型晶格常数 a=b | 3.437 Å | paper:2021-2112.01745 |
+| 磁性 WSM 两带 d·σ 模型晶格常数 c | 11.646 Å | paper:2021-2112.01745 |
+| 磁性 WSM 模型跃迁积分 tx/ty/tz | 1.88 / 0.49 / 0.16 eV | paper:2021-2112.01745 |
+| 磁性 WSM 模型 Weyl 点位置 | (±0.2 rad/au, 0, 0) | paper:2021-2112.01745 |
 | MoS2 唯象退相时间 T2 | 100 fs | 方法页存档摘要（早期证据，出处待回原文回溯） |
 | NbSe2 唯象退相时间 T2 | 10 fs | 方法页存档摘要（早期证据，出处待回原文回溯） |
-| 多Weyl体系唯象退相时间 T2 | 1.5 fs | 方法页存档摘要（早期证据，出处待回原文回溯） |
-| 倒空间均匀k无关T2拟合实验的典型量级 | 几飞秒量级（order of a few fs） | paper:2026-2609.20085 |
-| Vampa等拟合实验所需唯象退相时间 T2 | ≈4 fs | paper:2025-2512.01712 |
-| Floss等含宏观光传播模拟所用 T2 | 10 fs | paper:2025-2512.01712 |
-| Du & Ma 声学晶格振动等效退相时间（室温，1D碳链） | ~25 fs | paper:2025-2512.01712 |
-| Du & Ma 1D碳链 Debye 温度 Θ | 150 K | paper:2025-2512.01712 |
+| 多 Weyl 体系唯象退相时间 T2 | 1.5 fs | 方法页存档摘要（早期证据，出处待回原文回溯） |
+| 倒空间均匀、k 无关 T2 拟合实验的典型量级 | 几飞秒量级（order of a few fs） | paper:2026-2609.20085 |
+| Vampa 等拟合实验所需唯象退相时间 T2 | ≈4 fs | paper:2025-2512.01712 |
+| Floss 等含宏观光传播模拟所用 T2 | 10 fs | paper:2025-2512.01712 |
+| Du & Ma 声学晶格振动等效退相时间（室温、1D 碳链） | ~25 fs | paper:2025-2512.01712 |
+| Du & Ma 1D 碳链 Debye 温度 Θ | 150 K | paper:2025-2512.01712 |
 
 ## 适用边界
 
-非微扰优势依赖给定能带结构与相干平均场泵浦近似（静态材料势、忽略载流子-载流子相互作用、非相对论与偶极近似），且隐含空间均匀驱动场假设——空间非均匀场下的偶次谐波与增强效应超出均匀场 SBE 范围、需非均匀系数方程扩展，SBE 仅作均匀场极限基准（2508.00273，简报级）；唯象退相 T2 材料依赖、倒空间均匀 T2 拟合实验典型仅几飞秒、实为空间/传播诱导轨迹过滤与零点涨落系综平均的有效参数化（仅凭谐波产率无法区分传播效应与微观退相干）——Maxwell-SBE 自洽耦合（2608.20306）可处理传播修正，但反向表明单向驱动近似下透射谱与电子结构关联解释存在系统性风险；量子化驱动场扩展（2605.28236）为模型级趋势、细节待回溯；含 Berry 曲率反常 HHG 表征（2206.11935）为简报级待核对；2402.11449 峰位归属限于低次谐波且简报级；2503.16329 中间强度区定位与 2404.10293 OAM 双带弛豫近似分解均为简报级；ZnO 逐导带分解（ad5d95）为简报级、逐带贡献指认依赖模型解释；退相再入签名作为实验探针尚待验证，微观实空间退相干替换超短 T2（2410.04512）为简报级待核对；Wannier 规范中 CDO 在带简并/交叉处不适定、需 SDO 类修正且基于无场态的退相算符不满足规范不变性；带内/带间电流分解依赖基选取、仅总电流为可观测量、机制指认依赖模型解释而非唯一实验观测，k 空间长度规范位置算符周期边界下不适定且带数收敛与规范歧义显著，Weyl/磁性 WSM/节线/莫尔/倾斜-劈裂 Weyl 锥/massive Dirac 等扩展依赖两带/紧束缚极简模型与唯象退相、仅再现趋势；拓扑能带 HHG 通道定位（2401.01100）、TMD 层依赖通道分解与 SBE 同时再现 HHG 谱及非线性吸收（2303.10956）、GaAs 量子模拟单粒子对照、SBE 再现实验谐波相位结构（2022.01010 与 2309.00734 为同工作前后版）均为简报级待核对；2511.13114 实为 rt-TDDFT、不构成 SBE 数值验证；ZnO 取向分辨对照（2512.15370，回原文）与实验仅定性一致（实测四重 vs 模型三重）；共动参考系解析约化限于强场两带问题（2501.06885，简报级），激子基 SBE 覆盖范围待原文确认；CEP 控制拓扑荷/OAM 开关（2607.23652）出自 1D 两带 SBE+唯象复偶极模型、属模型级趋势且需少周期驱动谱交叠与反演对称破缺两条件；涡旋强场 ZnO 阿秒涡旋 T2 敏感性（2410.14385）为简报级待回溯；2603.05346 主文计算为 TDDFT、SBE 在脉宽维度效应上的模拟能力仍属未经证实的空白（待 Methods/SI 回溯）；含库仑修正多体扩展（s41467-024-50534-3）为简报级、库仑修正处理方式与多体增强结论待核对；贝叶斯反演（2301.08636）受双带近似与代理精度制约并继承产率反演 T2 固有退化性、为简报级待核对；手性谐波多通道相干叠加结论（2611.16721）为简报级、其 SBE/TDDFT 归属表述含混、实现方式与通道分解细节待回原文核对；新证据含 Berry 联络多带 SBE 的拓扑多路径干涉结论（2609.30282）为简报级、Berry 联络的引入方式与 Floquet-Volkov 之外拓扑贡献的指认依赖模型解释，待回原文核对后方可计入 SBE 方法能力。
+NbP 手性结论目前仍为简报级证据，SBE 实现及多通道分解细节待回原文核对，通道归属还依赖基选取和模型解释；一般应用受给定能带、相干平均场与偶极近似、空间均匀驱动及材料依赖唯象 T2 限制，拓扑、多带和含库仑扩展多为模型级趋势，且 2511.13114 与 2603.05346 主文的 TDDFT 结果不计入 SBE 验证。
 
 ## 代表作
 
+- paper:2026-2611.16721-chiral-high-harmonic-generation-via-coherent-superposition-o
 - paper:2018-1809.08109-reciprocal-space-trajectory-perspective-on-high-harmonic-gen
 - paper:2025-2510.22064-semiconductor-wannier-equations-a-real-time-real-space-appro
 - paper:2025-2504.01640-controlling-photoexcited-electron-spin-by-light-polarization
@@ -49,11 +50,9 @@ aliases: ["SBE", "半导体布洛赫方程"]
 - paper:2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids
 - paper:2024-2405.17673-ultrafast-high-harmonic-spectroscopy-of-solids
 - paper:2024-PhysRevB.110.035405-moiré-excitons-in-biased-twisted-bilayer-graphene-under-a
-- paper:2026-2604.13901-contrasting-ultrafast-light-driven-electron-hole-interaction
 
 ## 证据日志
 
-- 2026-10-24｜r94｜回原文｜[paper:2018-1809.08109-reciprocal-space-trajectory-perspective-on-high-harmonic-gen] 半导体布洛赫方程 (SBEs)：作为 RST 轨迹图像的量子基准，验证轨迹分解的正确性并显现多轨迹量子干涉效应。
 - 2026-10-25｜r96｜回原文｜[paper:2025-2503.11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig] 半导体布洛赫方程/密度矩阵动力学（长度规范，两能级有质量Dirac模型）：分别计算带内电流与带间极化的谐波贡献，直接证实二者相干相消并定位抑制的谐波阶次。
 - 2026-10-25｜r98｜仅简报｜[paper:2021-2111.10986-high-harmonic-generation-in-monolayer-and-bilayer-of-transit] 强场半导体布洛赫方程（Houston 基）：强场下布居与相干演化的标准框架，是分解谐波微观通道的计算载体。
 - 2026-10-30｜r100｜仅简报｜[paper:2023-2303.10956-linking-high-harmonic-generation-and-strong-field-ionization] 半导体布洛赫方程（SBE）模拟：含带内电流、带间极化与唯象失相的 SBE 同时再现谐波谱与非线性吸收的角度/强度依赖。
@@ -83,6 +82,7 @@ aliases: ["SBE", "半导体布洛赫方程"]
 - 2026-11-15｜r139｜仅简报｜[paper:2023-2301.08636-bayeshhg-bayesian-inference-for-high-harmonic-generation-spe] 半导体布洛赫方程（双带前向模型）：作为被代理的物理模拟器，定义参数—谐波谱映射，能带间隙、失相时间等是反演目标（以 ZnO 体系为演示）。
 - 2026-11-20｜r1｜仅简报｜[paper:2026-2611.16721-chiral-high-harmonic-generation-via-coherent-super] 半导体布洛赫方程（SBEs）/含时密度泛函或紧模型带间电流计算：分解各带间跃迁通道贡献，证明手性谐波来自多通道相干叠加而非单通道响应。
 - 2026-11-26｜r1｜仅简报｜[paper:2026-2609.30282-attosecond-topological-interference-beyond-floquet] 多带半导体布洛赫方程（SBE）含Berry联络求解：给出含拓扑相位的多路径干涉图样，区分Floquet-Volkov单带图像之外的拓扑贡献。
+- 2026-11-29｜r1｜仅简报｜[paper:2026-2611.16721-chiral-high-harmonic-generation-via-coherent-superposition-o] 半导体Bloch方程（SBE）模拟：复现NbP的HHG及偏振实验结果，并将手性响应追溯到多通道带间跃迁的相干叠加。
 
 <!-- /methods-settle:v1 -->
 
