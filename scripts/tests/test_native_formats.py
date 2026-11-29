@@ -2025,7 +2025,7 @@ class TestRefcheck(_FixtureBase):
             rc = cli.main(["--refcheck", tid, "--dry-run"])
         self.assertEqual(rc, 0, buf.getvalue())
         self.assertIn("文献核实：一致 1/4", buf.getvalue())
-        self.assertIn("不一致 2", buf.getvalue())
+        self.assertIn("不一致 3", buf.getvalue())
         self.assertIn("WrongId2018", buf.getvalue(), "不一致的条目要列出来")
         self.assertFalse((tdir / refcheck.REPORT_REL).exists())
         buf = io.StringIO()
