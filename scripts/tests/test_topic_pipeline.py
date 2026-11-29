@@ -54,6 +54,10 @@ class TopicPipelineBase(unittest.TestCase):
         migration.LEGACY_ROOT.mkdir(parents=True)
         for s in ("drafts", "optimizing", "pending_review", "archived"):
             (migration.LEGACY_ROOT / s).mkdir()
+        # v8.0.193：语义判重的 agent 仲裁在测试进程零 LLM（回归进程零 LLM 纪律）
+        env = mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "1"})
+        env.start()
+        self.addCleanup(env.stop)
         self.addCleanup(self._teardown)
 
     def _teardown(self):

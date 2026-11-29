@@ -50,6 +50,7 @@ from topic_pipeline import (  # noqa: E402
     migration,
     registration,
     repair,
+    sem_dedup,
     snapshot,
     state as tstate,
 )
@@ -85,7 +86,9 @@ class _FixtureBase(unittest.TestCase):
         # 2026-11-28 实测：直接跑测试时互斥用例去拿生产的真实锁，恰好生产的深研 worker 持有它，
         # 用例一直等下去（反过来，用例抢到锁也会让真实 worker 跳过本次运行）。夹具自己隔离。
         lock_dir = tempfile.mkdtemp(prefix="lc-test-locks-")
-        env = mock.patch.dict(os.environ, {"LINSAI_LOCK_DIR": lock_dir})
+        # v8.0.193：语义判重的 agent 仲裁在测试进程零 LLM（LINSAI_NO_LLM 保险丝）——
+        # 直接 python -m unittest 跑时 self_test 入口的保险丝不生效，夹具自己隔离。
+        env = mock.patch.dict(os.environ, {"LINSAI_LOCK_DIR": lock_dir, "LINSAI_NO_LLM": "1"})
         env.start()
         self.addCleanup(env.stop)
         self.addCleanup(shutil.rmtree, lock_dir, True)
@@ -1010,6 +1013,85 @@ class TestOperationalAcceptance(_FixtureBase):
             encoding="utf-8")
         a5 = acceptance.check_a5(self._tdir(tid))
         self.assertFalse(a5["passed"], a5)
+
+class TestSemDedup(_FixtureBase):
+    """v8.0.193 输入端语义判重：机械预筛（≥0.50 硬拒）+ agent 仲裁（措辞不同的同一问题）。
+
+    用户裁决 2026-11-29：每个课题聚焦一个具体问题，重复问题不进流程；关键判断不能只靠
+    机械指标，引入对应 agent 执行。仲裁失败 fail-open；回归进程 LINSAI_NO_LLM 零 LLM。
+    """
+
+    _NOV_OK = {"max_score": 0.08, "threshold": 0.5, "passed": True, "competitor": "", "competitors": []}
+
+    def test_hard_band_rejects_without_llm(self):
+        calls = []
+        dd = sem_dedup.check_duplicate(
+            "重复课题", "问题陈述", novelty={"max_score": 0.9, "threshold": 0.5, "passed": False,
+                                            "competitor": "x", "competitors": []},
+            llm_fn=lambda *a: calls.append(1) or {}, dry_run=True)
+        self.assertEqual((dd["verdict"], dd["band"]), ("duplicate", "hard"))
+        self.assertEqual(calls, [], "机械硬拒不调 LLM")
+
+    def test_arbiter_duplicate_verdict(self):
+        self._register()                     # 仲裁需要有既有课题可对照
+        dd = sem_dedup.check_duplicate(
+            "换措辞的同一问题", "能否用偏振分辨谐波谱反演 Berry 曲率偶极贡献",
+            novelty=dict(self._NOV_OK),
+            llm_fn=lambda s, u: {"duplicate": True, "duplicate_of": "general-x", "reason": "同一可判定问题"},
+            source="test", dry_run=True)
+        self.assertEqual(dd["verdict"], "duplicate")
+        self.assertEqual(dd["duplicate_of"], "general-x")
+        self.assertEqual(dd["band"], "arbiter")
+
+    def test_arbiter_distinct_passes(self):
+        self._register()                     # 仲裁需要有既有课题可对照
+        dd = sem_dedup.check_duplicate(
+            "不同的问题", "另一个可判定问题", novelty=dict(self._NOV_OK),
+            llm_fn=lambda s, u: {"duplicate": False, "reason": "观测通道与判据不同"},
+            source="test", dry_run=True)
+        self.assertEqual((dd["verdict"], dd["band"]), ("distinct", "arbiter"))
+
+    def test_llm_failure_fails_open(self):
+        """仲裁失败放行——接口抖动不吞候选（误放行由 ready 前的 A2 对照与人工审阅兜底）。"""
+        self._register()
+        dd = sem_dedup.check_duplicate(
+            "t", "p", novelty=dict(self._NOV_OK),
+            llm_fn=lambda s, u: (_ for _ in ()).throw(RuntimeError("接口抖动")),
+            source="test", dry_run=True)
+        self.assertEqual((dd["verdict"], dd["band"]), ("distinct", "fail_open"))
+        self.assertIn("fail-open", dd["reason"])
+
+    def test_registration_rejects_semantic_duplicate(self):
+        """端到端：register_question 里 agent 判重复 → 不注册，理由带「语义判重」，台账留痕。"""
+        tid = self._register()["topic_id"]
+        with mock.patch.object(sem_dedup, "_llm_available", return_value=True), \
+             mock.patch.object(sem_dedup, "_default_llm",
+                               return_value={"duplicate": True, "duplicate_of": tid,
+                                             "reason": "同一可判定问题换措辞"}):
+            res = registration.register_question(
+                title="换措辞的同一问题", problem="能否用另一种测量把贝里曲率偶极贡献分离出来",
+                source="test", slug="dedup-probe")
+        self.assertFalse(res["registered"], res)
+        self.assertIn("语义判重", res["reason"])
+        self.assertEqual(res["dedup"]["duplicate_of"], tid)
+        ledgers = list(constants.TOPICS_ROOT.glob("_audit/dedup-*.jsonl"))
+        self.assertEqual(len(ledgers), 1, "判重台账应落盘（非 dry-run）")
+        rec = json.loads(ledgers[0].read_text(encoding="utf-8").splitlines()[-1])
+        self.assertEqual((rec["band"], rec["verdict"]), ("arbiter", "duplicate"))
+
+    def test_registration_passes_distinct_and_fuse(self):
+        """agent 判「不同」→ 正常注册；保险丝下（LINSAI_NO_LLM，夹具缺省）跳过仲裁直接注册。"""
+        with mock.patch.object(sem_dedup, "_llm_available", return_value=True), \
+             mock.patch.object(sem_dedup, "_default_llm",
+                               return_value={"duplicate": False, "reason": "观测通道不同"}):
+            res = registration.register_question(
+                title="不同的新问题", problem="全新方向的可判定问题陈述，与库内课题对象不同",
+                source="test", slug="dedup-pass")
+        self.assertTrue(res["registered"], res)
+        res2 = registration.register_question(
+            title="保险丝下的新候选", problem="另一个全新问题的陈述", source="test", slug="dedup-fuse")
+        self.assertTrue(res2["registered"], res2)
+
 
 class TestManualRecheck(_FixtureBase):
     """人工复检（工作台按钮 / --check）不计补齐次数；自动复检照常升级到 needs_human。"""

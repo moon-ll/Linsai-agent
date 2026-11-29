@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """课题启动包管线（v8）——问题候选注册（questions/ 入口）。
 
-注册三件事：ID 命名（沿用 v6.5.4 约定）、A2 新颖性硬门（零 LLM 2-gram
-Jaccard，与全阶段既有课题 + 否决台账对照）、课题卡落盘 + 状态登记。
+注册三件事：ID 命名（沿用 v6.5.4 约定）、A2 新颖性硬门（零 LLM 2-gram Jaccard，与全阶段
+既有课题 + 否决台账对照）+ agent 语义判重（v8.0.193：措辞不同的同一问题不进流程，重复
+判定由 LLM 裁定，见 sem_dedup）、课题卡落盘 + 状态登记。
 
 用法示例：
     python3 scripts/topic_pipeline.py --register \\
@@ -17,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from . import similarity, state
+from . import sem_dedup, similarity, state
 from .card import append_card_event, render_card
 from . import constants as _C
 from .constants import A2_NOVELTY_THRESHOLD, SCOPE_SHORT, STAGES
@@ -101,6 +102,20 @@ def register_question(
             "reason": f"新颖性不过：与既有课题相似度 {nov['max_score']} ≥ {A2_NOVELTY_THRESHOLD}（competitor: {nov['competitor']}）",
             "novelty": nov,
         }
+
+    # v8.0.193：agent 语义判重——机械门只拦字面相似的重复；「措辞不同、实质同一问题」
+    # 由 agent 裁定（用户裁决 2026-11-29：每个课题聚焦一个具体问题，重复问题不进流程）。
+    # 仲裁失败 fail-open 放行（接口抖动不吞候选）；force 跳过（显式覆盖）。
+    if not force:
+        dd = sem_dedup.check_duplicate(title, problem or "", novelty=nov,
+                                       source=source, dry_run=dry_run)
+        if dd["verdict"] == "duplicate":
+            return {
+                "registered": False,
+                "reason": f"语义判重：与既有课题 {dd['duplicate_of'] or nov['competitor']} 重复（{dd['reason']}）",
+                "novelty": nov,
+                "dedup": dd,
+            }
 
     today = datetime.now(timezone.utc).strftime("%Y%m%d")
     base_slug = make_slug(slug or title)
