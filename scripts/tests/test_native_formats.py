@@ -1295,6 +1295,74 @@ class TestArbiterMemory(_FixtureBase):
                                        [{"gap": "S2", "status": "resolved", "note": "x"}])
         self.assertEqual(table[0]["status"], "open")
 
+    def test_numbered_rewritten_judgements_are_matched(self):
+        """判官写「1. <自己改写的摘要>」——文字对不上原文，但序号明确。
+
+        2026-11-30 两次真实调用的原文：key-transient 三条基线缺口都被这样回写，
+        文字全是改写的；初版把序号与摘录写进同一个循环、循环体末尾直接 return，
+        第一条没对上就退出，三条全记成「未裁定」。
+        """
+        prior = {"gaps": [
+            "S7以S6前向引擎构造似然并反演C、ν，再与同一S6结果比较，存在核心循环验证",
+            "ν(t)缺少可观测映射、适用材料、逐点误差阈值及整数性判据",
+            "需明确强场驱动下瞬时Berry积分、含时Wilson圈与Floquet–Magnus三者的定义对应关系"]}
+        for raw in (
+            [{"gap": "1. S7反演似然依赖S6前向引擎再对标S6，闭环未破", "status": "open", "note": "a"},
+             {"gap": "2. ν(t)全链条缺失", "status": "open", "note": "b"},
+             {"gap": "3. 三种不变量定义对应、占据态与取整规则未见", "status": "open", "note": "c"}],
+            [{"gap": "1. S7反演似然依赖S6前向引擎再对标S6，闭环未破，不变量非实测独立给出", "status": "open", "note": "a"},
+             {"gap": "2. ν(t)全链条缺失", "status": "open", "note": "b"},
+             {"gap": "3. 瞬时Berry积分/Wilson圈/Floquet-Magnus对应及占据态、取整规则未见", "status": "open", "note": "c"}]):
+            table = arbiter._resolve_table(prior, raw)
+            self.assertEqual([(x["status"], x["note"]) for x in table],
+                             [("open", "a"), ("open", "b"), ("open", "c")], raw)
+        # 只裁了第 2 条：其余按未裁定计，不许把第 2 条的裁定挪给别的缺口
+        table = arbiter._resolve_table(prior, [{"gap": "第2条：ν(t) 全链条缺失", "status": "resolved", "note": "b"}])
+        self.assertEqual([x["status"] for x in table], ["open", "resolved", "open"])
+        self.assertEqual(table[0]["note"], "判官未裁定这条，按仍存在计")
+
+    # 2026-11-30 的真实文字：key-transient 三条基线缺口原文，与判官对它们的三句改写
+    _B = ("S7以S6前向引擎构造似然并反演C、ν，再与同一S6结果比较，存在核心循环验证，无法证明不变量由实测谱独立给出；需建立独立于S6的观测前向模型或留出验证闭环",
+          "ν(t)缺少可观测映射、适用材料、逐点误差阈值及整数性判据；K1、K3和整数性规则均只约束C(t)，因此无法判定双不变量目标。",
+          "需明确强场驱动下瞬时Berry积分、含时Wilson圈与Floquet–Magnus三者的定义对应关系，并规定带隙闭合、占据态选择、整数取整及低频回退规则")
+    _R = ("S7似然由S6前向引擎给出再对标S6，实测不变量非独立，核心问题'实测独立给出'不可判",
+          "ν(t)无任何可观测量映射与量化阈值，Z₂通道全链条缺失",
+          "瞬时陈数三种定义的对应关系、占据态指定、取整规则未见")
+    _OTHER = ("恰为4点时无残差自由度，不能稳健检验唯一分解",
+              "热霍尔跳变载体在 MnPS₃ 的量级不可解释",
+              "α 被用作扫描变量但未定义物理含义、单位与独立调控方式")
+
+    def test_same_gap_threshold_table(self):
+        """判别线的依据：同一缺口的改写须判「同一件事」，不同缺口须判「不同」。改阈值必须过这张表。"""
+        for b, r in zip(self._B, self._R):
+            self.assertTrue(arbiter._same_gap(r, b), f"改写应认出是同一缺口: {r[:20]}")
+            self.assertGreaterEqual(arbiter._containment(r, b), arbiter._SAME_GAP_CONTAIN + 0.05,
+                                    "距判别线不足 0.05，阈值需重审")
+        for o in self._OTHER:
+            for b in self._B:
+                self.assertFalse(arbiter._same_gap(o, b), f"不同缺口不应判同一件事: {o[:16]}")
+        for i in range(3):
+            for j in range(i + 1, 3):
+                self.assertFalse(arbiter._same_gap(self._B[i], self._B[j]), "基线缺口彼此是不同的缺口")
+
+    def test_carried_gaps_stay_verbatim_across_rounds(self):
+        """未解决的旧缺口进下一轮时沿用原文，不被判官的重述替换；真的新缺口照收。
+
+        判官每轮用自己的话重说一遍，几轮下来一条具体、带出处的批评会被稀释成泛话。
+        """
+        tid = self._pkg("arb-verbatim")
+        self._round(tid, lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                       "gaps": list(self._B), "reason": "三处实质缺失"})
+        extra = "判据口径表 K9 的合成数据回测没有规定噪声注入幅度"
+        r = self._round(tid, lambda s, u: {
+            "verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+            "gaps": list(self._R) + [extra], "reason": "旧缺口仍在，另有一处新的",
+            "resolved": [{"gap": "1. x", "status": "open", "note": "a"},
+                         {"gap": "2. y", "status": "open", "note": "b"},
+                         {"gap": "3. z", "status": "open", "note": "c"}]})
+        self.assertEqual(r["gaps"], list(self._B) + [extra], "三条原文照搬 + 一条新缺口，不含判官的重述")
+        self.assertEqual(r["verdict"], "fail")
+
     def test_pass_package_suggestions_are_not_memory(self):
         """pass 包的「补强建议」不是缺口：下一轮不带着它复审，也不封顶。
 
@@ -1376,10 +1444,13 @@ class TestArbiterMemory(_FixtureBase):
     def test_same_second_runs_get_increasing_seq(self):
         """同一秒连跑两轮：两份都留下，seq 递增，后一轮是最新。"""
         tid = self._pkg("arb-seq")
-        mk = lambda g: (lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},  # noqa: E731
-                                      "gaps": [g], "reason": "r"})
+        def mk(g, resolved=None):
+            return lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
+                                 "gaps": [g], "reason": "r", "resolved": resolved or []}
         a = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=mk("第一轮缺口"))
-        b = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=mk("第二轮缺口"))
+        # 第二轮判官须对第一轮缺口表态；未表态的旧缺口按仍存在计，会与新缺口一起带下去
+        b = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=mk(
+            "第二轮缺口", [{"gap": "1. 第一轮缺口已补", "status": "resolved", "note": "已改"}]))
         self.assertEqual((a["report"]["seq"], b["report"]["seq"]), (1, 2))
         self.assertEqual(len(arbiter._report_paths()), 2, "不得覆盖")
         self.assertEqual(arbiter.prior_findings(tid, self._tdir(tid))["gaps"], ["第二轮缺口"])
@@ -1403,9 +1474,11 @@ class TestArbiterMemory(_FixtureBase):
         d = json.loads(last.read_text(encoding="utf-8"))
         d["voided"] = True
         last.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-        # 再补一轮 weak，把基线往回推一格——作废的 pass 报告排在它之后
+        # 再补一轮 weak（判官认定基线缺口已解决、另指出一个新缺口），之后把它作废
         self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
-                                       "gaps": ["另一个实质缺口：ν(t) 无独立闭环"], "reason": "退步"})
+                                       "gaps": ["另一个实质缺口：ν(t) 无独立闭环"], "reason": "退步",
+                                       "resolved": [{"gap": "1. S7 循环验证已重构成独立前向模型",
+                                                     "status": "resolved", "note": "已改"}]})
         bad = arbiter._report_paths()[-1]
         d = json.loads(bad.read_text(encoding="utf-8"))
         d["voided"] = True
@@ -1416,7 +1489,9 @@ class TestArbiterMemory(_FixtureBase):
         d["voided"] = False
         bad.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         prior = arbiter.prior_findings(tid, self._tdir(tid))
-        self.assertEqual(prior.get("gaps"), ["另一个实质缺口：ν(t) 无独立闭环"])
+        self.assertEqual(prior.get("gaps"), ["另一个实质缺口：ν(t) 无独立闭环"], "不作废时起点是最近这轮 weak")
+        # 「判官没对旧缺口表态时原文仍带下去」由 test_carried_gaps_stay_verbatim_across_rounds
+        # 走真实的结果组装来验；这里不手写报告里的 gaps 去模拟——那验的不是被测代码。
 
     def test_reports_do_not_overwrite_and_record_digest(self):
         """同一秒内两轮报告并存（文件名带时间戳），各带方案内容哈希。"""

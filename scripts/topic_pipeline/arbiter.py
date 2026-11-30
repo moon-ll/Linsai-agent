@@ -286,8 +286,22 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         if v not in ("pass", "weak", "fail"):
             raise RuntimeError(f"未知 verdict: {v!r}")
         scores = {k: int(verdict.get("scores", {}).get(k, 0)) for k in _DIMS}
-        gaps = [str(g)[:160] for g in (verdict.get("gaps") or [])][:5]
         resolved = _resolve_table(prior, verdict.get("resolved"))
+        # 进下一轮记忆的 gaps：仍未解决的旧缺口**沿用原文**，不被判官每轮的重述替换。
+        # 判官每轮都用自己的话再说一遍，几轮下来一条具体、带出处的批评会被稀释成
+        # 「闭环不足」这种泛话（2026-11-30 实测：key-transient 的基线缺口一轮就被改写）。
+        # 判官本轮另写的条目，与已认领的旧缺口不是同一件事的，作为新缺口追加在后面。
+        carried = [x["gap"] for x in resolved if x["status"] in ("open", "unverifiable")]
+        fresh = []
+        for g in (verdict.get("gaps") or []):
+            g = str(g)[:160]
+            if not g:
+                continue
+            # 是某条旧缺口的重述，或与本轮已收的另一条新缺口重复：不收
+            if any(_same_gap(g, c) for c in carried + fresh):
+                continue
+            fresh.append(g)
+        gaps = (carried + fresh)[:5]
         # 「仍存在」与「节选里看不清」都算未解决：看不清不等于没问题，封顶并交回重研写明白
         n_open = sum(1 for r in resolved if r["status"] in ("open", "unverifiable"))
         if n_open:
@@ -315,10 +329,45 @@ def _norm_gap(s: str) -> str:
     return "".join(ch.lower() for ch in str(s or "") if ch.isalnum())
 
 
+#: 判官本轮写的缺口与某条旧缺口是否「同一件事」的判别线（2-gram 包含率）。
+#: 2026-11-30 实测 12 对真实文字：同一缺口的改写 0.41 / 0.21 / 0.39，不同缺口（跨包与基线
+#: 彼此之间共 9 对）最高 0.08。取 0.15。改这个数必须过 test_same_gap_threshold_table。
+#: 为什么不用 Jaccard：原文 63 字、改写 28 字，Jaccard 被长度差压到 0.13–0.26，与「不同」
+#: 的上限 0.03 挤在一起分不开；包含率只看短的一方的词组有多少出现在长的一方里，不受长度影响。
+_SAME_GAP_CONTAIN = 0.15
+
+
+def _gram_set(s: str, n: int = 2) -> set:
+    k = "".join(c for c in str(s or "").lower() if c.isalnum())
+    return {k[i:i + n] for i in range(len(k) - n + 1)}
+
+
+def _containment(a: str, b: str) -> float:
+    """较短一方的 2-gram 有多大比例出现在较长一方里（0–1）。"""
+    A, B = _gram_set(a), _gram_set(b)
+    if not A or not B:
+        return 0.0
+    S, L = (A, B) if len(A) <= len(B) else (B, A)
+    return len(S & L) / len(S)
+
+
+def _same_gap(a: str, b: str) -> bool:
+    """两段缺口文字是否指同一件事：2-gram 包含率 >= _SAME_GAP_CONTAIN。
+
+    判官在 resolved 与 gaps 里对同一条旧缺口写的是两种说法，字面上没有子串关系
+    （「S7反演似然依赖S6前向引擎再对标S6」vs「S7似然由S6前向引擎给出再对标S6」），
+    所以不能比子串，比包含率。比不了就当不是同一件事（多收一条，不丢新问题）。
+    """
+    try:
+        return _containment(a, b) >= _SAME_GAP_CONTAIN
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _resolve_table(prior: Dict[str, Any], raw: Any) -> List[Dict[str, str]]:
     """把判官对上轮缺口的裁定对回原缺口；没被裁到的条目按 open 算（不许悄悄漏掉）。
 
-    匹配顺序：归一化后全等 → 判官写的缺口是原缺口的子串或反之（判官常只摘半句）→ 序号。
+    匹配顺序：归一化后全等 → 序号（判官常写「1. <改写的摘要>」）→ 摘录（只摘半句）。
     """
     if not prior.get("gaps"):
         return []
@@ -331,24 +380,37 @@ def _resolve_table(prior: Dict[str, Any], raw: Any) -> List[Dict[str, str]]:
             st = "open"
         judged.append((str(item.get("gap", "")), {"status": st, "note": str(item.get("note", ""))[:80]}))
 
+    def take(j: int) -> Dict[str, str]:
+        used.add(j)
+        return judged[j][1]
+
     def match(i: int, gap: str) -> Optional[Dict[str, str]]:
+        """把原缺口第 i 条对到判官的一条裁定上；同一条裁定不许对两条缺口。"""
         key = _norm_gap(gap)
-        for text, hit in judged:
-            if _norm_gap(text) == key:
-                return hit
-        # 摘录：判官常只摘半句。片段须覆盖原缺口的 >=30% 且自身 >=6 个有效字符——
-        # 「S2」「判据」这种两三个字的短串不许当匹配（中文信息密度高，固定字符门槛不适用：
-        # 「无残差自由度」6 字是合理摘录，「S7」2 字不是）。
-        for text, hit in judged:
+        # ① 归一化后全等（判官只改了标点）
+        for j, (text, _hit) in enumerate(judged):
+            if j not in used and _norm_gap(text) == key:
+                return take(j)
+        # ② 序号：判官常写「1. <自己改写的摘要>」「缺口 2：…」「第3条」。2026-11-30 实测
+        #    两次调用都写「1. S7反演似然依赖…」——文字是改写的，按内容对不上，序号是明确的。
+        for j, (text, _hit) in enumerate(judged):
+            if j in used:
+                continue
+            head = re.match(r"^\s*(?:缺口\s*|第\s*)?(\d{1,2})(?:\s*[条.．:：、)]|\s|$)", text)
+            if head and int(head.group(1)) == i + 1:
+                return take(j)
+        # ③ 摘录：判官只摘半句。片段须覆盖原缺口的 >=30% 且自身 >=6 个有效字符——
+        #    「S2」「判据」这种两三个字的短串不许当匹配。
+        for j, (text, _hit) in enumerate(judged):
+            if j in used:
+                continue
             k = _norm_gap(text)
             if len(k) >= 6 and len(k) >= 0.3 * len(key) and (k in key or key in k):
-                return hit
-        for text, hit in judged:          # 序号：判官写「缺口 1」「第1条」
-            if re.fullmatch(r"(?:缺口\s*|第\s*)?" + str(i + 1) + r"(?:\s*条)?", text.strip()):
-                return hit
+                return take(j)
         return None
 
     out = []
+    used: set = set()
     for i, g in enumerate(prior["gaps"]):
         hit = match(i, g)
         out.append({"gap": g, "status": hit["status"] if hit else "open",
