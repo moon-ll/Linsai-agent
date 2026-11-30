@@ -161,6 +161,58 @@ def gap_note(step: str, p: Dict[str, Any], tdir: Path, extra: str = "") -> str:
     return "\n".join(lines) + "\n"
 
 
+def arbitral_gaps(topic_id: str) -> Dict[str, Any]:
+    """该包最近一次仲裁里仍未解决的缺口（v8.0.200）。
+
+    仲裁（arbiter）是语义复审，点名的缺口不进机械验收；此前没有任何环节把它们交回重研——
+    2026-11-30 实测：仲裁判 fail 的包，修复轮只按 A6/A7 追加了三节新内容，被点名的
+    旧步骤缺陷原样保留，仲裁再跑一轮却给了 pass。这里把仍 open 的缺口取出来，
+    由 arbitral_note() 写进 B3 的重研提示词。
+
+    Returns:
+        {report, verdict, open: [缺口...], resolved: [...]}；没有未解决缺口时 open 为空。
+    """
+    try:
+        from . import arbiter
+        prior = arbiter.prior_findings(topic_id, Path(state.topic_dir(topic_id) or ""))
+    except Exception:  # noqa: BLE001 —— 仲裁记录读不到不影响修复
+        return {"open": []}
+    if not prior.get("gaps"):
+        return {"open": []}
+    table = prior.get("resolved") or []
+    if table:
+        # 带裁定的记录：只取仍 open 的（unverifiable 也带上——判官看不清，重研时顺手写明白）
+        open_gaps = [x["gap"] for x in table if x.get("status") in ("open", "unverifiable")]
+    else:
+        # v1 规则的旧报告：没有逐条裁定，全部视为待处理
+        open_gaps = list(prior["gaps"])
+    return {"report": prior.get("report"), "verdict": prior.get("verdict"),
+            "open": open_gaps, "resolved": table}
+
+
+def arbitral_note(topic_id: str, step: str) -> str:
+    """仲裁缺口 → B3 重研提示词的追加说明（方案类缺口只随 scheme 步骤走）。"""
+    if step != "scheme":
+        return ""
+    info = arbitral_gaps(topic_id)
+    if not info["open"]:
+        return ""
+    lines = [
+        "",
+        "【语义仲裁点名的缺口——本次重研必须逐条改掉，不是另起一节回应】",
+        f"（出处 {info.get('report')}，当时判定 {info.get('verdict')}。"
+        "上一次重研只是追加了新章节，这些旧步骤里的缺陷原样保留，仲裁再次点名）：",
+    ]
+    for i, g in enumerate(info["open"]):
+        lines.append(f"· 缺口 {i + 1}：{g}")
+    lines.append(
+        "做法：回到被点名的步骤正文里改——补上缺失的定义 / 可识别性检验 / 独立验证 / 闭环规则，"
+        "改写原有的判据与公式，使缺口不复存在。不要只在文末新增「对仲裁意见的回应」一节，"
+        "也不要只把原话复述一遍；每条缺口在正文里改完后，在产物末尾的「遗留项」里用一行写明"
+        "「缺口 N：已在 Sx 第几段解决，解决办法是……」，便于复核。")
+    return "\n".join(lines) + "\n"
+
+
 def _archive(tdir: Path, step: str, stamp: str) -> List[Dict[str, str]]:
     """把该步现有产物移入 _attempts/<时间戳>/（归档不删除），使深研把它当作缺口重做。"""
     moved: List[Dict[str, str]] = []

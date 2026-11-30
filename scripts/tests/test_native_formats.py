@@ -1212,6 +1212,140 @@ class TestHandoffDocs(_FixtureBase):
         self.assertTrue(any("预期结果" in g for g in a6["gaps"]))
 
 
+class TestArbiterMemory(_FixtureBase):
+    """v8.0.200 仲裁带记忆 + 报告不覆盖 + 仲裁缺口接进修复链。
+
+    2026-11-30 实测：23 包全判 pass，但 key-transient 被点名「S7 循环验证」的段落一个字没改
+    （diff 修复前后的归档稿相同）。成因三处——每轮从零打分、同日报告互相覆盖、仲裁缺口没有
+    回到重研。这里逐条锁住。
+
+    报告与课题目录共用 TOPICS_ROOT，所以不打桩常量：报告落进夹具的临时数据域
+    （research_topics/_audit/），每个用例各注册一个新课题，互不串记忆。
+    """
+
+    def _pkg(self, slug: str) -> str:
+        tid = self._register(slug=slug)["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    @staticmethod
+    def _round(tid: str, reply):
+        """跑一轮仲裁：读上轮报告、写本轮报告都在夹具数据域的 _audit/ 里。"""
+        return arbiter.arbitrate_all(topic_ids=[tid], llm_fn=reply)["results"][0]
+
+    def test_prior_gaps_are_carried_into_prompt_and_capped(self):
+        """上轮 fail 的缺口原样未改：判官即便回 pass，裁决也被压回 fail。"""
+        tid = self._pkg("arb-cap")
+        gap = "S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证"
+        self._round(tid, lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                       "gaps": [gap], "reason": "循环验证"})
+        seen = {}
+        def judge(system, user):
+            seen["carried"] = gap in user and "必查项" in user
+            seen["schema"] = '"resolved"' in system
+            return {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
+                    "gaps": [], "reason": "看着挺好",
+                    "resolved": [{"gap": gap, "status": "open", "note": "原段落未改"}]}
+        r = self._round(tid, judge)
+        self.assertTrue(seen["carried"], "上轮缺口须作为必查项进证据")
+        self.assertTrue(seen["schema"], "输出格式须要求逐条裁定")
+        self.assertEqual(r["verdict"], "fail", "有未解决旧缺口时裁决不得高于上一轮")
+        self.assertEqual(r["resolved"][0]["status"], "open")
+        self.assertTrue(r["prior_report"] and r["digest"])
+
+    def test_unjudged_prior_gap_counts_as_open(self):
+        """判官没有逐条裁定上轮缺口：不许悄悄漏掉，按仍存在计，pass 压到上一轮等级。"""
+        tid = self._pkg("arb-skip")
+        self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
+                                       "gaps": ["α 未定义物理含义"], "reason": "对象不清"})
+        r = self._round(tid, lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
+                                           "gaps": [], "reason": "全好"})
+        self.assertEqual(r["verdict"], "weak")
+        self.assertEqual(r["resolved"][0]["status"], "open")
+
+    def test_unverifiable_prior_gap_also_caps(self):
+        """判官说「节选里看不清」：不算解决，裁决不升。"""
+        tid = self._pkg("arb-unv")
+        self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
+                                       "gaps": ["α 未定义物理含义"], "reason": "对象不清"})
+        r = self._round(tid, lambda s, u: {
+            "verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [], "reason": "全好",
+            "resolved": [{"gap": "α 未定义物理含义", "status": "unverifiable", "note": "节选没看到"}]})
+        self.assertEqual(r["verdict"], "weak")
+
+    def test_resolved_prior_gap_lets_verdict_through(self):
+        """逐条判已解决：裁决放行，resolved 表留痕。"""
+        tid = self._pkg("arb-ok")
+        self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
+                                       "gaps": ["α 未定义物理含义"], "reason": "对象不清"})
+        r = self._round(tid, lambda s, u: {
+            "verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [], "reason": "已补定义",
+            "resolved": [{"gap": "α 未定义物理含义", "status": "resolved", "note": "S2 已定义"}]})
+        self.assertEqual(r["verdict"], "pass")
+        self.assertEqual(r["resolved"][0]["status"], "resolved")
+
+    def test_reports_do_not_overwrite_and_record_digest(self):
+        """同一秒内两轮报告并存（文件名带时间戳），各带方案内容哈希。"""
+        tid = self._pkg("arb-files")
+        reply = lambda s, u: {"verdict": "pass", "scores": {k: 4 for k in arbiter._DIMS},  # noqa: E731
+                              "gaps": [], "reason": "ok"}
+        a = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=reply)
+        b = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=reply)
+        files = sorted(p.name for p in (constants.TOPICS_ROOT / "_audit").glob("arbiter-*.json"))
+        self.assertEqual(len(files), 2, f"重跑不得覆盖: {files}")
+        self.assertEqual(a["results"][0]["digest"], b["results"][0]["digest"])
+        self.assertEqual(len(a["results"][0]["digest"]), 16)
+        self.assertEqual(a["report"]["arbiter_version"], "v2")
+
+    def test_repair_carries_arbitral_gap_into_scheme_prompt(self):
+        """机械验收全过的包：--repair --arbitral 仍重研 B3，仲裁缺口原文进提示词。"""
+        from topic_pipeline import cli
+        tid = self._pkg("arb-fix")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "前提：机械验收已过")
+        gap = "S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证"
+        self._round(tid, lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                       "gaps": [gap], "reason": "循环验证"})
+        note = gap_repair.arbitral_note(tid, "scheme")
+        self.assertIn(gap, note, "仲裁缺口须进重研说明")
+        self.assertIn("回到被点名的步骤正文里改", note)
+        self.assertEqual(gap_repair.arbitral_note(tid, "problem"), "", "仲裁缺口只随方案步骤走")
+
+        prompts = []
+        base = self._mock_runner(tid)
+        def runner(profile, prompt, timeout=900):
+            prompts.append(prompt)
+            return base(profile, prompt, timeout)
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes", side_effect=runner), \
+             mock.patch.object(snapshot, "commit_topics", return_value={"ok": True, "files": []}), \
+             contextlib.redirect_stdout(buf):
+            rc = cli._repair_one(tid, dry_run=False, arbitral=True)
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertEqual([p for p in prompts if "语义仲裁点名的缺口" in p], prompts[-1:] and [prompts[-1]])
+        self.assertIn("✓ 定向重研 scheme", buf.getvalue())
+        self.assertTrue(list((self._tdir(tid) / "_attempts").glob("*/03_scheme/scheme.md")), "原稿归档")
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "修完仍须机械验收全过")
+
+    def test_repair_without_arbitral_flag_is_untouched(self):
+        """不带 --arbitral：机械验收全过照旧直接返回，不发 agent 调用。"""
+        from topic_pipeline import cli
+        tid = self._pkg("arb-noop")
+        assemble.assemble_report(tid)
+        buf = io.StringIO()
+        with mock.patch.object(deep_research, "run_hermes",
+                               side_effect=AssertionError("不应调用 hermes")), \
+             contextlib.redirect_stdout(buf):
+            rc = cli._repair_one(tid, dry_run=False, arbitral=False)
+        self.assertEqual(rc, 0)
+        self.assertIn("无需修复", buf.getvalue())
+
+
 class TestManualRecheck(_FixtureBase):
     """人工复检（工作台按钮 / --check）不计补齐次数；自动复检照常升级到 needs_human。"""
 

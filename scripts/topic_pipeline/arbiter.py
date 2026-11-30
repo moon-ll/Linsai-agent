@@ -38,6 +38,9 @@ _CUT = {"statement": 400, "meaning": 450, "object": 300, "criterion": 700, "meth
 _EVIDENCE_MAX = 8000
 
 _DIMS = ("问题清晰", "意义明确", "对象具体", "方案可操作", "方法可复现")
+#: 判定规则版本号（写进报告）：规则变了，旧报告里的结论按新规则重判，不与新一轮混比。
+#:   v1 = 纯打分；v2 = 带记忆复审（上轮 gaps 必查，未解决的旧缺口封顶裁决）
+ARBITER_VERSION = "v2"
 
 
 def _now() -> str:
@@ -59,6 +62,55 @@ def _sentence_cut(text: str, limit: int) -> str:
         if cut[i] in "。；！?":
             return cut[: i + 1] + "……（节选）"
     return cut.rstrip("，、") + "……（节选）"
+
+
+def _audit_dir() -> Path:
+    return _C.TOPICS_ROOT / "_audit"
+
+
+def _stamp() -> str:
+    """报告文件名里的 UTC 时间戳（精确到秒；同日重跑不覆盖）。"""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
+
+
+def _report_paths() -> List[Path]:
+    """历次仲裁报告，按时间升序（arbiter-<日期>T<时分秒>Z.json；旧版 arbiter-<日期>.json 也认）。"""
+    d = _audit_dir()
+    if not d.exists():
+        return []
+    return sorted(p for p in d.glob("arbiter-*.json"))
+
+
+def _scheme_digest(tdir: Path) -> str:
+    """方案与问题定位两份文件的内容哈希——报告里记下它，任何一轮都能对回当时的文本。"""
+    import hashlib
+    h = hashlib.sha256()
+    for rel in ("02_problem/problem.md", "03_scheme/scheme.md"):
+        f = tdir / rel
+        h.update(rel.encode("utf-8"))
+        h.update(f.read_bytes() if f.exists() else b"")
+    return h.hexdigest()[:16]
+
+
+def prior_findings(topic_id: str, tdir: Path) -> Dict[str, Any]:
+    """该包最近一次「带判定结果」的仲裁缺口（带记忆复审的输入）。
+
+    v8.0.200：此前每轮仲裁都从零打分，上一轮点名的缺口下一轮凭空消失——2026-11-30
+    实测 key-transient 的「S7 循环验证」原样未改，却从 fail 升到 pass。现在把上轮
+    gaps 作为必查项带进证据，由判官逐条裁定。只沿用「针对当前这份文本」的缺口：
+    方案/问题定位的内容哈希变了，旧缺口可能是针对旧稿的，仍带进去但注明「文本已改」。
+    """
+    for path in reversed(_report_paths()):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for r in data.get("results", []):
+            if r.get("topic_id") == topic_id and r.get("gaps"):
+                return {"report": path.name, "verdict": r.get("verdict"),
+                        "digest": r.get("digest"), "gaps": r["gaps"],
+                        "resolved": r.get("resolved")}
+    return {}
 
 
 def _llm_enabled() -> bool:
@@ -156,6 +208,25 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
             return {"topic_id": topic_id, "verdict": "unjudged", "reason": "课题目录不存在"}
         tdir = Path(tdir_path)
     evidence = build_evidence(tdir)
+    prior = prior_findings(topic_id, tdir) if tdir is not None else {}
+    digest = _scheme_digest(tdir)
+
+    carry = ""
+    schema_gaps = '"gaps": ["≤3条，每条说清缺什么"], '
+    if prior.get("gaps"):
+        changed = bool(prior.get("digest")) and prior["digest"] != digest
+        carry = (
+            f"\n\n【上一轮仲裁点名的缺口——必查项，逐条裁定】（出处 {prior['report']}，"
+            f"当时判定 {prior.get('verdict')}；{'此后方案/问题定位的文本有改动' if changed else '文本未改动'}）\n"
+            + "\n".join(f"{i + 1}. {g}" for i, g in enumerate(prior["gaps"]))
+            + "\n对每一条到上面的证据里找对应内容，裁定 resolved（已解决：证据里能看到针对它的"
+              "修改）/ open（仍存在：原问题照旧，或看不到任何针对性修改）/ unverifiable"
+              "（证据节选里看不到相关段落，无法判定）。文本未改动的那几条，除非证据里明确写了"
+              "解决办法，否则一律 open。新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
+              "在 gaps 里，不得因为证据更新而略去。"
+        )
+        schema_gaps = ('"resolved": [{"gap": "上轮缺口原文或其序号", "status": "resolved|open|unverifiable", '
+                       '"note": "≤40字"}], ' + schema_gaps)
 
     system = (
         "你是课题库的启动审阅 agent。对下面这份课题启动包的证据做语义复审，"
@@ -168,10 +239,9 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         "verdict：pass（五维均 ≥4）/ weak（有 3 分项，给出补强建议，不阻塞）/ "
         "fail（有 ≤2 分的实质缺失，建议重研对应步骤）。"
         '只输出 JSON：{"verdict": "pass|weak|fail", "scores": {"问题清晰": n, "意义明确": n, '
-        '"对象具体": n, "方案可操作": n, "方法可复现": n}, "gaps": ["≤3条，每条说清缺什么"], '
-        '"reason": "≤80字"}'
+        '"对象具体": n, "方案可操作": n, "方法可复现": n}, ' + schema_gaps + '"reason": "≤80字"}'
     )
-    user = f"【课题】{topic_id}\n\n{evidence}"
+    user = f"【课题】{topic_id}\n\n{evidence}{carry}"
     try:
         if llm_fn is not None:
             verdict = llm_fn(system, user)
@@ -194,16 +264,51 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         if v not in ("pass", "weak", "fail"):
             raise RuntimeError(f"未知 verdict: {v!r}")
         scores = {k: int(verdict.get("scores", {}).get(k, 0)) for k in _DIMS}
-        gaps = [str(g)[:120] for g in (verdict.get("gaps") or [])][:3]
+        gaps = [str(g)[:160] for g in (verdict.get("gaps") or [])][:5]
+        resolved = _resolve_table(prior, verdict.get("resolved"))
+        # 「仍存在」与「节选里看不清」都算未解决：看不清不等于没问题，封顶并交回重研写明白
+        n_open = sum(1 for r in resolved if r["status"] in ("open", "unverifiable"))
+        if n_open:
+            # 上一轮点名的缺口仍未解决：裁决不得高于上一轮。pass 被判出来也不认——
+            # 满分而旧缺陷原样保留，正是 2026-11-30 那轮 23 包全 pass 的成因。
+            rank = {"fail": 0, "weak": 1, "pass": 2}
+            if prior.get("verdict") in rank and rank[v] > rank[prior["verdict"]]:
+                v = prior["verdict"]
+            elif v == "pass":
+                v = "weak"
         return {"topic_id": topic_id, "verdict": v, "scores": scores,
-                "gaps": gaps, "reason": str(verdict.get("reason", ""))[:120]}
+                "gaps": gaps, "reason": str(verdict.get("reason", ""))[:120],
+                "digest": digest, "prior_report": prior.get("report"),
+                "resolved": resolved}
     except Exception as exc:  # noqa: BLE001 —— 单包失败不阻塞整轮
         return {"topic_id": topic_id, "verdict": "unjudged", "reason": f"仲裁失败: {str(exc)[:80]}"}
 
 
+def _resolve_table(prior: Dict[str, Any], raw: Any) -> List[Dict[str, str]]:
+    """把判官对上轮缺口的裁定对回原缺口；没被裁到的条目按 open 算（不许悄悄漏掉）。"""
+    if not prior.get("gaps"):
+        return []
+    by_text: Dict[str, Dict[str, str]] = {}
+    for item in (raw if isinstance(raw, list) else []):
+        if not isinstance(item, dict):
+            continue
+        st = str(item.get("status", "")).lower()
+        if st not in ("resolved", "open", "unverifiable"):
+            st = "open"
+        by_text[str(item.get("gap", "")).strip()] = {"status": st, "note": str(item.get("note", ""))[:80]}
+    out = []
+    for i, g in enumerate(prior["gaps"]):
+        hit = by_text.get(g) or by_text.get(str(i + 1))
+        out.append({"gap": g, "status": hit["status"] if hit else "open",
+                    "note": hit["note"] if hit else "判官未裁定这条，按仍存在计"})
+    return out
+
+
 def arbitrate_all(topic_ids: Optional[List[str]] = None, llm_fn: Optional[Any] = None,
                   dry_run: bool = False, limit: Optional[int] = None) -> Dict[str, Any]:
-    """对 ready 包执行一轮仲裁；落盘 `_audit/arbiter-<日期>.json`（dry-run 不写）。
+    """对 ready 包执行一轮仲裁；落盘 `_audit/arbiter-<日期>T<时分秒>Z.json`（dry-run 不写、不覆盖）。
+
+    v8.0.200 带记忆：每包带上其最近一次仲裁的 gaps 作必查项；仍有 open 的旧缺口时裁决不高于上一轮。
 
     Returns:
         {ran, pass, weak, fail, unjudged, results: [...], report}
@@ -219,13 +324,26 @@ def arbitrate_all(topic_ids: Optional[List[str]] = None, llm_fn: Optional[Any] =
                "weak": sum(1 for r in results if r["verdict"] == "weak"),
                "fail": sum(1 for r in results if r["verdict"] == "fail"),
                "unjudged": sum(1 for r in results if r["verdict"] == "unjudged")}
-    report = {"at": _now(), "standard": "v8.0.191 具备开始做的完整信息（agent 语义复审）",
-              **summary, "results": results}
+    n_open = sum(1 for r in results for x in (r.get("resolved") or [])
+                 if x["status"] in ("open", "unverifiable"))
+    report = {"at": _now(), "standard": "具备开始做的完整信息（agent 语义复审）",
+              "arbiter_version": ARBITER_VERSION,
+              "prior_open": n_open, **summary, "results": results}
     if not dry_run and results:
-        path = _C.TOPICS_ROOT / "_audit" / f"arbiter-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.json"
-        path.parent.mkdir(parents=True, exist_ok=True)
+        # v8.0.200：文件名带时分秒，同日重跑不覆盖（此前按日期命名，11-29 的完整基线
+        # 被后来三次单包仲裁覆盖，只能从 git 历史恢复）。「最新」一份 = _report_paths() 的末项。
+        _audit_dir().mkdir(parents=True, exist_ok=True)
+        # 同一秒内连跑两轮（批量修复后紧跟复仲裁）时间戳相同：加序号，保证不覆盖。
+        # 文件名须保持字典序 = 时间序，_report_paths 才能按名字排出先后。
+        base = f"arbiter-{_stamp()}"
+        path = _audit_dir() / f"{base}.json"
+        n = 2
+        while path.exists():
+            path = _audit_dir() / f"{base}-{n:02d}.json"
+            n += 1
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {**summary, "results": results, "report": report if not dry_run else None}
+    return {**summary, "prior_open": n_open, "results": results,
+            "report": report if not dry_run else None}
 
 
 def _self_check() -> None:

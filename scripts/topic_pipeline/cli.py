@@ -27,7 +27,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -63,22 +63,77 @@ def _print_board() -> int:
     return 0
 
 
-def _repair_one(tid: str, dry_run: bool) -> int:
+def _repair_arbitral(tid: str, dry_run: bool, arb: Dict[str, Any],
+                     gap_repair, overview, snapshot) -> int:
+    """机械验收全过、仅有仲裁缺口时的修复（v8.0.200）：只为仲裁点名的内容重研方案分解。
+
+    auto_repair 在「机械验收全过」时没有可修的判据，会直接跳过——这里绕开 plan，
+    直接走一次 B3，把仍 open 的仲裁缺口写进提示词。归档 / 移回 / 失败语义与常规修复相同。
+    """
+    from . import deep_research
+    t0 = time.time()
+    extra = gap_repair.arbitral_note(tid, "scheme")
+    if dry_run:
+        print(f"○ (预览) {tid} 将为 {len(arb['open'])} 条仲裁缺口定向重研: scheme")
+        for g in arb["open"]:
+            print(f"    · {g[:110]}")
+        return 0
+    tdir = Path(state.topic_dir(tid) or "")
+    gap_repair.heal_orphan_archive(tdir)          # 上次被打断留下的空位先移回
+    stamp = state._now().replace("-", "").replace(":", "")
+    moved = gap_repair._archive(tdir, "scheme", stamp)
+    try:
+        res = deep_research.deep_dive(tid, steps=["scheme"], dry_run=False, note=extra,
+                                      usage_tag="仲裁修复")
+    except Exception as e:  # noqa: BLE001 —— 失败不打断，原稿移回
+        res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": ["scheme"]}
+    ok = "scheme" not in (res.get("gaps") or [])
+    if ok:
+        print(f"  ✓ 定向重研 scheme（仲裁缺口 {len(arb['open'])} 条），原稿已归档到 _attempts/")
+    else:
+        gap_repair._restore(tdir, moved)
+        print("  ✗ 定向重研 scheme（仲裁缺口），未产出，原稿已移回: " + str(res.get("error", ""))[:100])
+        return 1
+    assemble.assemble_report(tid)
+    v = acceptance.check_topic(tid, count_failures=False)["verdict"]
+    print(f"{'✓' if v['passed'] else '◐'} {tid} 仲裁修复后复检："
+          f"{'十一项全过，达标' if v['passed'] else '机械验收出现缺口'}（耗时 {round(time.time() - t0)} 秒）")
+    for r in v["results"]:
+        if not r["passed"]:
+            print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+    sc = snapshot.commit_topics([tid], f"topics: 仲裁缺口修复 {tid}", extra_paths=[overview.refresh_path()])
+    if sc.get("error"):
+        print(f"  ✗ 生产数据提交失败（产出不受影响，须人工补提交）: {sc['error'][:120]}")
+    return 0 if v["passed"] else 1
+
+
+def _repair_one(tid: str, dry_run: bool, arbitral: bool = False) -> int:
     """把一个不达标的启动包做成达标的（--repair <topic_id>）。
 
     流程：复检（不计次）→ 修复 → 重新组装 → 复检 → 提交 → 刷新总览。不受 needs_human /
     补齐次数限制（是人要修的）；阶段目录冲突仍会拦下。返回 0 = 达标（或预览成功）。
+
+    arbitral（v8.0.200）：机械验收已过、但语义仲裁点名了未解决缺口时，仍重研方案分解
+    （B3），把仲裁缺口写进重研提示词。仲裁缺口不进机械验收，所以常规 --repair 会在
+    「已达标」处直接返回，缺口永远没人改。
     """
     from . import gap_repair, overview, snapshot
     chk = acceptance.check_topic(tid, dry_run=dry_run, count_failures=False)
     if not chk.get("success"):
         print("✗", chk.get("error"))
         return 1
+    arb = gap_repair.arbitral_gaps(tid) if arbitral else {"open": []}
     if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
-        print(f"✓ {tid} 已达标（十一项全过），无需修复")
-        return 0
+        if not arbitral:
+            print(f"✓ {tid} 已达标（十一项全过），无需修复")
+            return 0
+        if not arb["open"]:
+            print(f"✓ {tid} 已达标（十一项全过），仲裁无未解决缺口")
+            return 0
+        return _repair_arbitral(tid, dry_run, arb, gap_repair, overview, snapshot)
     t0 = time.time()
-    rep = gap_repair.auto_repair(tid, dry_run=dry_run, force=True, verdict=chk["verdict"])
+    rep = gap_repair.auto_repair(tid, dry_run=dry_run, force=True, verdict=chk["verdict"],
+                                 extra_note=gap_repair.arbitral_note(tid, "scheme"))
     if rep.get("error"):
         print("✗", rep["error"])
         return 1
@@ -368,6 +423,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--repair", default="", metavar="TOPIC_ID|all",
                     help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；"
                          "all = 所有已产出且不达标的包逐个修，可重复执行；--dry-run 只看会做什么）")
+    ap.add_argument("--arbitral", action="store_true",
+                    help="配合 --repair <topic_id>：机械验收已过但语义仲裁点名了未解决缺口时，"
+                         "仍重研方案分解并把仲裁缺口写进提示词（v8.0.200）")
     ap.add_argument("--arbitrate", default="", metavar="TOPIC_ID|all",
                     help="ready 包的 agent 语义仲裁（v8.0.195）：按「具备开始做的完整信息」五维复审，"
                          "只写报告不改状态（处置由人定；all=全部 ready 包；--dry-run 不落盘）")
@@ -457,7 +515,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         # v8.0.168：把不达标的启动包做成达标的；v8.0.170：all = 批量（可重复执行）
         if args.repair == "all":
             return _repair_batch(args.dry_run)
-        return _repair_one(args.repair, args.dry_run)
+        return _repair_one(args.repair, args.dry_run, arbitral=args.arbitral)
 
     # ------------------------------------------------ agent 语义仲裁（ready 包复审）
     if args.arbitrate:
