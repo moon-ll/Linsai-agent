@@ -27,7 +27,7 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import acceptance, constants as _C, state
 
@@ -69,16 +69,31 @@ def _audit_dir() -> Path:
 
 
 def _stamp() -> str:
-    """报告文件名里的 UTC 时间戳（精确到秒；同日重跑不覆盖）。"""
+    """报告文件名里的 UTC 时间戳（精确到秒）。"""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
 
 
 def _report_paths() -> List[Path]:
-    """历次仲裁报告，按时间升序（arbiter-<日期>T<时分秒>Z.json；旧版 arbiter-<日期>.json 也认）。"""
+    """历次仲裁报告，按**记录的时间与轮次**升序：读文件里的 at / seq，不靠文件名排序。
+
+    同一秒内连跑多轮时文件名无法稳定表达先后（「-02」「.02」在字典序上都排到无序号的前面），
+    所以每份报告落盘时写一个单调递增的 seq；at 相同就比 seq。旧版 arbiter-<日期>.json
+    没有 seq，按 0 计、排在同一时刻的最前。损坏的文件 at 为空，排最前，读的时候会被跳过。
+    """
     d = _audit_dir()
     if not d.exists():
         return []
-    return sorted(p for p in d.glob("arbiter-*.json"))
+    keyed: List[Tuple[str, int, str, Path]] = []
+    for p in d.glob("arbiter-*.json"):
+        at, seq = "", 0
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            at, seq = str(data.get("at") or ""), int(data.get("seq") or 0)
+        except Exception:  # noqa: BLE001
+            pass
+        keyed.append((at, seq, p.name, p))
+    keyed.sort()
+    return [p for _, _, _, p in keyed]
 
 
 def _scheme_digest(tdir: Path) -> str:
@@ -93,20 +108,27 @@ def _scheme_digest(tdir: Path) -> str:
 
 
 def prior_findings(topic_id: str, tdir: Path) -> Dict[str, Any]:
-    """该包最近一次「带判定结果」的仲裁缺口（带记忆复审的输入）。
+    """该包最近一次「非 pass 且带缺口」的仲裁记录（带记忆复审的输入）。
 
     v8.0.200：此前每轮仲裁都从零打分，上一轮点名的缺口下一轮凭空消失——2026-11-30
     实测 key-transient 的「S7 循环验证」原样未改，却从 fail 升到 pass。现在把上轮
-    gaps 作为必查项带进证据，由判官逐条裁定。只沿用「针对当前这份文本」的缺口：
-    方案/问题定位的内容哈希变了，旧缺口可能是针对旧稿的，仍带进去但注明「文本已改」。
+    gaps 作为必查项带进证据，由判官逐条裁定。
+
+    只取判定为 weak / fail 的记录：pass 包也会带「补强建议」（基线 11 个 pass 包共 22 条，
+    如 eute4「K9/K10 待标定，属开工前例行补测」），那是建议不是缺口，不该封顶下一轮。
+
+    跳过作废的报告（voided=true）：判官给分与内容脱节的那种轮次不能当记忆——否则要么把
+    外围意见当缺口带进去，要么把错误的「已解决」当事实沿用。文件按名字排序 = 时间序。
     """
     for path in reversed(_report_paths()):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
+        if data.get("voided"):
+            continue
         for r in data.get("results", []):
-            if r.get("topic_id") == topic_id and r.get("gaps"):
+            if r.get("topic_id") == topic_id and r.get("gaps") and r.get("verdict") in ("weak", "fail"):
                 return {"report": path.name, "verdict": r.get("verdict"),
                         "digest": r.get("digest"), "gaps": r["gaps"],
                         "resolved": r.get("resolved")}
@@ -284,21 +306,51 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         return {"topic_id": topic_id, "verdict": "unjudged", "reason": f"仲裁失败: {str(exc)[:80]}"}
 
 
+def _norm_gap(s: str) -> str:
+    """缺口文本的归一化键：去空白与一切标点，只留字母数字与 CJK。
+
+    判官回写缺口时不会逐字照抄——2026-11-30 实测把「K9复位保真度与K10」写成「K9复位保真度与、K10」，
+    差一个顿号。按原文精确匹配会把判官已裁定的条目全判成「未裁定」。
+    """
+    return "".join(ch.lower() for ch in str(s or "") if ch.isalnum())
+
+
 def _resolve_table(prior: Dict[str, Any], raw: Any) -> List[Dict[str, str]]:
-    """把判官对上轮缺口的裁定对回原缺口；没被裁到的条目按 open 算（不许悄悄漏掉）。"""
+    """把判官对上轮缺口的裁定对回原缺口；没被裁到的条目按 open 算（不许悄悄漏掉）。
+
+    匹配顺序：归一化后全等 → 判官写的缺口是原缺口的子串或反之（判官常只摘半句）→ 序号。
+    """
     if not prior.get("gaps"):
         return []
-    by_text: Dict[str, Dict[str, str]] = {}
+    judged: List[Tuple[str, Dict[str, str]]] = []
     for item in (raw if isinstance(raw, list) else []):
         if not isinstance(item, dict):
             continue
         st = str(item.get("status", "")).lower()
         if st not in ("resolved", "open", "unverifiable"):
             st = "open"
-        by_text[str(item.get("gap", "")).strip()] = {"status": st, "note": str(item.get("note", ""))[:80]}
+        judged.append((str(item.get("gap", "")), {"status": st, "note": str(item.get("note", ""))[:80]}))
+
+    def match(i: int, gap: str) -> Optional[Dict[str, str]]:
+        key = _norm_gap(gap)
+        for text, hit in judged:
+            if _norm_gap(text) == key:
+                return hit
+        # 摘录：判官常只摘半句。片段须覆盖原缺口的 >=30% 且自身 >=6 个有效字符——
+        # 「S2」「判据」这种两三个字的短串不许当匹配（中文信息密度高，固定字符门槛不适用：
+        # 「无残差自由度」6 字是合理摘录，「S7」2 字不是）。
+        for text, hit in judged:
+            k = _norm_gap(text)
+            if len(k) >= 6 and len(k) >= 0.3 * len(key) and (k in key or key in k):
+                return hit
+        for text, hit in judged:          # 序号：判官写「缺口 1」「第1条」
+            if re.fullmatch(r"(?:缺口\s*|第\s*)?" + str(i + 1) + r"(?:\s*条)?", text.strip()):
+                return hit
+        return None
+
     out = []
     for i, g in enumerate(prior["gaps"]):
-        hit = by_text.get(g) or by_text.get(str(i + 1))
+        hit = match(i, g)
         out.append({"gap": g, "status": hit["status"] if hit else "open",
                     "note": hit["note"] if hit else "判官未裁定这条，按仍存在计"})
     return out
@@ -330,16 +382,23 @@ def arbitrate_all(topic_ids: Optional[List[str]] = None, llm_fn: Optional[Any] =
               "arbiter_version": ARBITER_VERSION,
               "prior_open": n_open, **summary, "results": results}
     if not dry_run and results:
-        # v8.0.200：文件名带时分秒，同日重跑不覆盖（此前按日期命名，11-29 的完整基线
-        # 被后来三次单包仲裁覆盖，只能从 git 历史恢复）。「最新」一份 = _report_paths() 的末项。
+        # 报告不覆盖、顺序不靠文件名（v8.0.200）：此前按日期命名，同日重跑互相覆盖，11-29 的
+        # 完整基线被三次单包仲裁盖掉，只能从 git 历史恢复。后来给文件名加时分秒 + 同秒序号，
+        # 又发现「同秒内的先后」没法用文件名字典序稳定表达（「-02」「.02」都会排到无序号的前面）。
+        # 所以顺序记在报告里：seq 取现有报告的最大值 + 1，_report_paths 按 (at, seq) 排。
+        existing = _report_paths()
+        seq = 1
+        for q in existing:
+            try:
+                seq = max(seq, int(json.loads(q.read_text(encoding="utf-8")).get("seq") or 0) + 1)
+            except Exception:  # noqa: BLE001
+                pass
+        report["seq"] = seq
         _audit_dir().mkdir(parents=True, exist_ok=True)
-        # 同一秒内连跑两轮（批量修复后紧跟复仲裁）时间戳相同：加序号，保证不覆盖。
-        # 文件名须保持字典序 = 时间序，_report_paths 才能按名字排出先后。
-        base = f"arbiter-{_stamp()}"
-        path = _audit_dir() / f"{base}.json"
+        path = _audit_dir() / f"arbiter-{_stamp()}-{seq:04d}.json"
         n = 2
-        while path.exists():
-            path = _audit_dir() / f"{base}-{n:02d}.json"
+        while path.exists():                      # 同一秒且 seq 也撞上（极少见）：再加后缀
+            path = _audit_dir() / f"arbiter-{_stamp()}-{seq:04d}.{n}.json"
             n += 1
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {**summary, "prior_open": n_open, "results": results,

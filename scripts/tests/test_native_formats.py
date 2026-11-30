@@ -1268,8 +1268,69 @@ class TestArbiterMemory(_FixtureBase):
         self.assertEqual(r["verdict"], "weak")
         self.assertEqual(r["resolved"][0]["status"], "open")
 
+    def test_judged_gap_matched_despite_rewording(self):
+        """判官回写缺口时改了标点 / 只摘半句 / 只写序号：都要对得上。
+
+        2026-11-30 首轮 v2 实跑：55 条裁定全被记成「判官未裁定」，因为判官把
+        「K9复位保真度与K10」写成「K9复位保真度与、K10」，精确匹配对不上。
+        """
+        tid = self._pkg("arb-match")
+        g1, g2, g3 = ("S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证",
+                      "恰为4点时无残差自由度，不能稳健检验唯一分解",
+                      "α 被用作扫描变量但未定义物理含义、单位与独立调控方式")
+        self._round(tid, lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                       "gaps": [g1, g2, g3], "reason": "多处缺口"})
+        r = self._round(tid, lambda s, u: {
+            "verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [], "reason": "已改",
+            "resolved": [
+                {"gap": "S7以S6前向引擎构造似然再与S6比较、属循环验证", "status": "resolved", "note": "标点不同"},   # 改标点
+                {"gap": "恰为4点时无残差自由度", "status": "resolved", "note": "只摘半句"},                           # 子串
+                {"gap": "缺口 3", "status": "unverifiable", "note": "只写序号"},                                    # 序号
+            ]})
+        self.assertEqual([x["status"] for x in r["resolved"]], ["resolved", "resolved", "unverifiable"], r["resolved"])
+        # 上一轮 fail：只要还有一条未解决（含「看不清」），裁决就停在 fail——看不清不等于没问题
+        self.assertEqual(r["verdict"], "fail", "仍有未解决条目：裁决不高于上一轮")
+        # 过短的片段不许当匹配：一条缺口写着「S7」，判官回「S2」不能算裁了它
+        table = arbiter._resolve_table({"gaps": ["S7 的方法缺闭环规则与参数来源"]},
+                                       [{"gap": "S2", "status": "resolved", "note": "x"}])
+        self.assertEqual(table[0]["status"], "open")
+
+    def test_pass_package_suggestions_are_not_memory(self):
+        """pass 包的「补强建议」不是缺口：下一轮不带着它复审，也不封顶。
+
+        2026-11-30 首轮 v2 实跑：11 个基线 pass 包因为带建议，全被压成 weak。
+        """
+        tid = self._pkg("arb-pass")
+        r1 = self._round(tid, lambda s, u: {
+            "verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
+            "gaps": ["K9 复位保真度待标定，属开工前例行补测"], "reason": "可开工"})
+        self.assertEqual(r1["verdict"], "pass")
+        seen = {}
+        def judge(system, user):
+            seen["carried"] = "必查项" in user
+            seen["schema"] = '"resolved"' in system
+            return {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [], "reason": "仍好"}
+        r2 = self._round(tid, judge)
+        self.assertFalse(seen["carried"], "pass 的建议不该成为下一轮的必查项")
+        self.assertFalse(seen["schema"])
+        self.assertEqual(r2["verdict"], "pass")
+        self.assertEqual(r2["resolved"], [])
+
+    def test_gap_after_pass_does_not_cap_either(self):
+        """包先 pass、之后被判出缺口再 later 修好：记忆从最近一次非 pass 判定起算。"""
+        tid = self._pkg("arb-later")
+        self._round(tid, lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
+                                       "gaps": ["早期建议"], "reason": "可开工"})
+        self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
+                                       "gaps": ["新出的实质缺口：ν(t) 无独立闭环"], "reason": "退步"})
+        r = self._round(tid, lambda s, u: {
+            "verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [], "reason": "已修",
+            "resolved": [{"gap": "ν(t) 无独立闭环", "status": "resolved", "note": "S7 已重构"}]})
+        self.assertEqual(r["verdict"], "pass")
+        self.assertEqual(len(r["resolved"]), 1, "只带最近一次非 pass 判定的缺口")
+
     def test_unverifiable_prior_gap_also_caps(self):
-        """判官说「节选里看不清」：不算解决，裁决不升。"""
+        """判官说「节选里看不清」：不算解决，裁决不升（上一轮 weak → 仍是 weak）。"""
         tid = self._pkg("arb-unv")
         self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
                                        "gaps": ["α 未定义物理含义"], "reason": "对象不清"})
@@ -1288,6 +1349,74 @@ class TestArbiterMemory(_FixtureBase):
             "resolved": [{"gap": "α 未定义物理含义", "status": "resolved", "note": "S2 已定义"}]})
         self.assertEqual(r["verdict"], "pass")
         self.assertEqual(r["resolved"][0]["status"], "resolved")
+
+    def test_report_order_is_by_recorded_time_not_filename(self):
+        """报告先后只看记录里的 at / seq，不看文件名。
+
+        v8.0.200 实做时先后踩了两次：同一秒多轮报告用「-02」「.02」做序号，在字典序上
+        都排到无序号那份的前面，「最新一份」取成了更早的一轮。
+        """
+        tid = self._pkg("arb-order")
+        audit = constants.TOPICS_ROOT / "_audit"
+        audit.mkdir(parents=True, exist_ok=True)
+        rows = [("arbiter-z9.json", "2026-11-29T00:57:20Z", None, "g-old"),
+                ("arbiter-m5.json", "2026-11-30T00:00:00Z", 1, "g-r1"),
+                ("arbiter-a1.json", "2026-11-30T00:00:00Z", 2, "g-r2"),
+                ("arbiter-c3.json", "2026-11-30T00:05:00Z", 4, "g-later")]
+        for name, at, seq, g in rows:
+            d = {"at": at, "results": [{"topic_id": tid, "verdict": "weak", "gaps": [g]}]}
+            if seq:
+                d["seq"] = seq
+            (audit / name).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        order = [json.loads(q.read_text(encoding="utf-8"))["results"][0]["gaps"][0]
+                 for q in arbiter._report_paths()]
+        self.assertEqual(order, ["g-old", "g-r1", "g-r2", "g-later"], "文件名乱序不影响先后")
+        self.assertEqual(arbiter.prior_findings(tid, self._tdir(tid))["gaps"], ["g-later"])
+
+    def test_same_second_runs_get_increasing_seq(self):
+        """同一秒连跑两轮：两份都留下，seq 递增，后一轮是最新。"""
+        tid = self._pkg("arb-seq")
+        mk = lambda g: (lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},  # noqa: E731
+                                      "gaps": [g], "reason": "r"})
+        a = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=mk("第一轮缺口"))
+        b = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=mk("第二轮缺口"))
+        self.assertEqual((a["report"]["seq"], b["report"]["seq"]), (1, 2))
+        self.assertEqual(len(arbiter._report_paths()), 2, "不得覆盖")
+        self.assertEqual(arbiter.prior_findings(tid, self._tdir(tid))["gaps"], ["第二轮缺口"])
+
+    def test_voided_report_is_not_memory(self):
+        """作废的报告不当记忆：给分与内容脱节的那一轮不能把缺口「洗掉」。
+
+        2026-11-30：23 全 pass 那轮作废后若仍被当 prior，key-transient 的基线缺口就没了。
+        """
+        tid = self._pkg("arb-void")
+        gap = "S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证"
+        self._round(tid, lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                       "gaps": [gap], "reason": "循环验证"})
+        # 一轮「全 pass、无缺口」的报告——事后作废
+        self._round(tid, lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
+                                       "gaps": [], "reason": "看着挺好"})
+        prior = arbiter.prior_findings(tid, self._tdir(tid))
+        # pass 记录不进记忆——所以起点仍是更早的 fail：被刷出一次 pass 不能把之前的缺口洗白
+        self.assertEqual(prior.get("gaps"), [gap], "一轮 pass 不清除更早的 fail 缺口")
+        last = arbiter._report_paths()[-1]
+        d = json.loads(last.read_text(encoding="utf-8"))
+        d["voided"] = True
+        last.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        # 再补一轮 weak，把基线往回推一格——作废的 pass 报告排在它之后
+        self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
+                                       "gaps": ["另一个实质缺口：ν(t) 无独立闭环"], "reason": "退步"})
+        bad = arbiter._report_paths()[-1]
+        d = json.loads(bad.read_text(encoding="utf-8"))
+        d["voided"] = True
+        bad.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        prior = arbiter.prior_findings(tid, self._tdir(tid))
+        self.assertEqual(prior.get("gaps"), [gap], "作废的 weak 报告须跳过，回到基线 fail 的缺口")
+        # 对照：不作废时，最近的 weak 记录才是起点
+        d["voided"] = False
+        bad.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        prior = arbiter.prior_findings(tid, self._tdir(tid))
+        self.assertEqual(prior.get("gaps"), ["另一个实质缺口：ν(t) 无独立闭环"])
 
     def test_reports_do_not_overwrite_and_record_digest(self):
         """同一秒内两轮报告并存（文件名带时间戳），各带方案内容哈希。"""
