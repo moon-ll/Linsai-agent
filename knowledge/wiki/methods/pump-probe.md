@@ -2,14 +2,14 @@
 title: "pump-probe"
 type: "methods"
 created: "2026-09-12T06:40:22Z"
-updated: "2026-11-21T05:25:12Z"
+updated: "2026-12-01T04:32:01Z"
 tags: ["方法学", "type/method"]
 related: ["1005.1253", "2010-1005_1253-electronic-correlations-in-double-ionization-of-atoms-in-pum", "2022-s41598-022-12348-5-attosecond-stable-dispersion-free-delay-line-for-easy-ultraf", "2024-2402.00783-element-specific-and-high-bandwidth-ferromagnetic-resonance", "2024-PMC10881040-compact-realization-of-all-attosecond-pump-probe-spectroscop", "2024-s41567-024-02640-8-ultrafast-high-harmonic-spectroscopy-of-solids", "2025-2501.05121-improving-signal-to-noise-ratios-in-pump-probe-spectroscopy", "2025-2504.03999-automated-polarization-rotation-for-multi-axis-rotational-an", "2025-s41467-025-62162-6-attosecond-spectroscopy-of-molecular-charge-transfer-uncover", "2026-2607_18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte", "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro", "2026-2609_20085-transient-high-harmonic-generation-from-solids-from-spectros", "2402.12764", "2405.17673", "2408.04136", "2412.02991", "2501.05121", "2504.03999", "2504.06130", "2507.12430", "2509.11722", "2511.14678", "2512.16014", "2601.09608", "2605.06233", "2607.18421", "2609.17500", "2609.20085", "2610.12136", "Berry曲率", "Dynamical many-body control of high harmonic generation in a Mott insulator", "ELI ALPS SYLOS Compact 高强度阿秒光源：紧凑几何下的毫焦级 XUV 阿秒脉冲串", "Electron-phonon-dominated charge-density-wave fluctuations in TiSe2 accessed by ultrafast nonequilibrium dynamics", "Mott转变", "R-WSe₂/MoSe₂ 异质双层中 1s–2p 层间激子超快跃迁的贝里曲率贡献", "TDSE", "arpes", "交变磁体", "光波电子学", "光致相变", "反钙钛矿非共线反铁磁体超快动力学中的磁性与光学贡献分离", "固体超快高次谐波光谱学", "圆二色性", "拓扑表面态", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "泵浦–探测实验中的磁光克尔效应：含时密度矩阵与广义线性响应框架", "泵浦探测", "相干声子", "相干控制", "自由电子激光", "谷极化", "超快自旋动力学", "阿秒脉冲串", "非线性光学", "高次谐波光谱学"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
-updated_at: "2026-11-21T01:35:34Z"
-settled_count: 49
+updated_at: "2026-12-01T04:32:01Z"
+settled_count: 51
 aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", "time-resolved reflectivity", "泵浦探测", "抽运探测", "泵浦-探测"]
 ---
 
@@ -17,7 +17,7 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 
 ## 原理
 
-泵浦脉冲（或驱动场）将样品激发到非平衡态，经可控延迟后由各类探测通道读取瞬态信号——涵盖飞秒瞬态光谱/显微衬度、TR-MOKE/法拉第磁光、瞬态HHG与固体表面HHG谱学、trSHG、THz-TDS、时间分辨EUV动量显微、激光-中子与MHz-UED耦合、XUV/X-FEL阿秒泵浦-探测等，在电子、自旋、晶格各自特征时间尺度上解耦多体相互作用、揭示瞬态相；固体表面HHG谱学的退相干印刻于谱roll-off、可在深亚波长尺度探测中程有序并延伸至声子零点运动等动态无序及液相阿秒量子动力学；新证据进一步扩展：超快透射电镜可将调制电子作为阿秒探针对材料超快动力学成像，超短脉冲序贯泵浦-探测可用相继超快脉冲对同一谷极化多次写入/改写、验证长寿命与可编程性（把泵浦-探测从单次读出推广为可编程时序操控），非晶硅中巨增强的阿秒隧穿电离（伴随增强退相干竞争）以强场HHG抽运-探测给出直接时域证据，且纳米图案化a-Si的非晶化调控机制CMOS兼容、指向光波电子学混合结构应用。
+泵浦脉冲（或驱动场）将样品激发到非平衡态，经可控延迟后由各类探测通道读取瞬态信号——涵盖飞秒瞬态光谱/显微衬度（含莫尔层间激子从皮秒到百皮秒的形成与局域化时序）、时间分辨近红外光学泵浦-探测（克服平带小能隙探测难题，读取魔角转角体系轨道磁化与关联态的超快弛豫）、TR-MOKE/法拉第磁光、TR-RA对称性通道分辨、瞬态HHG与固体表面HHG谱学、trSHG、多尺度时间分辨电子衍射/超快电子晶体学（将金属化时刻与特定原子运动时序对齐以确立电子-晶格耦合因果，读取相干声子与层间运动时间尺度）、THz-TDS、时间分辨EUV动量显微、激光-中子与MHz-UED耦合、XUV/X-FEL阿秒泵浦-探测、泵浦-光学激发与时间分辨电导/光学响应联测等，在电子、自旋、晶格各自特征时间尺度上解耦多体相互作用、揭示瞬态相；固体表面HHG谱学的退相干印刻于谱roll-off、可在深亚波长尺度探测中程有序并延伸至声子零点运动等动态无序及液相阿秒量子动力学；超快透射电镜可将调制电子作为阿秒探针对材料超快动力学成像，超短脉冲序贯泵浦-探测可对同一谷极化多次写入/改写、验证长寿命与可编程性，非晶硅中巨增强的阿秒隧穿电离（伴随增强退相干竞争）以强场HHG抽运-探测给出直接时域证据，纳米图案化a-Si的非晶化调控机制CMOS兼容、指向光波电子学混合结构应用。
 
 ## 参数表
 
@@ -25,6 +25,7 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 | --- | --- | --- |
 | CDW相关相干声子模频率 | 1.3 THz | 2024-2407.17015 |
 | 激光-中子泵浦探测的泵浦激光脉宽 | ns 脉冲 | 2023-2310.10540 |
+| 莫尔层间激子形成时序尺度（泵浦-探测显微光谱） | 皮秒至百皮秒 | 2021-2112.05011 |
 | HHG驱动波长（中红外OPA输出） | 3.6 µm | 2026-2511.14678 |
 | HHG驱动脉宽（FWHM） | 约50 fs | 2026-2511.14678 |
 | HHG泵浦激光系统重复频率 | 100 kHz | 2026-2511.14678 |
@@ -34,11 +35,10 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 | Ga离子注入注量范围 | 2×10¹²–4×10¹⁶ ions·cm⁻² | 2026-2511.14678 |
 | 临界剂量下预期Ga浓度 | 1.4×10¹⁹ cm⁻³（0.03%分数掺杂） | 2026-2511.14678 |
 | Si在3.6 µm处折射率 | n=3.4 | 2026-2511.14678 |
-| 可测HHG谱范围 | h5–h17（第19次及以上因空气/镜传输损耗不可测） | 2026-2511.14678 |
 
 ## 适用边界
 
-以瞬态可被逐发重复制备（可逆过程、shot-to-shot稳定）为前提，不可逆相变或累积损伤型动力学须改用单发探测架构；时间分辨下限受限于脉宽与泵浦-探测定时抖动；序贯泵浦-探测的可编程多次写入依赖谷极化等被控量的长寿命与相干保持；固体表面HHG阿秒隧穿电离增强以退相干加剧为代价（印刻于谱roll-off），其谱学解读须经退相干-中程有序映射建模且谐波探测范围受光学传输损耗限制（λ≤190 nm不可测）；其余边界沿用既有摘要：读出通道与序参量的映射须标定（克尔/法拉第、SHG不可默认线性），磁性/声学/热贡献须多通道分离，DAC高压、MHz-UED、激光-中子等联用各有源与样品恢复条件限制。
+以瞬态可被逐发重复制备（可逆过程、shot-to-shot稳定）为前提，不可逆相变或累积损伤型动力学须改用单发探测架构；时间分辨下限受限于脉宽与泵浦-探测定时抖动（皮秒—百皮秒尺度的激子形成等慢过程可用显微光谱通道覆盖，相干声子/层间运动则依赖衍射通道的时间尺度）；平带小能隙体系的探测须借助近红外时间分辨泵浦-探测通道克服常规能隙探测的困难；超快电子晶体学的电子-晶格耦合因果判定依赖于金属化时刻与原子运动时序的可分辨对齐（时间分辨率须优于两者时序差）；序贯泵浦-探测的可编程多次写入依赖谷极化等被控量的长寿命与相干保持；固体表面HHG阿秒隧穿电离增强以退相干加剧为代价（印刻于谱roll-off），其谱学解读须经退相干-中程有序映射建模且谐波探测范围受光学传输损耗限制（λ≤190 nm不可测）；其余边界沿用既有摘要：读出通道与序参量的映射须标定（克尔/法拉第、SHG不可默认线性），磁性/声学/热贡献须多通道分离，DAC高压、MHz-UED、激光-中子等联用各有源与样品恢复条件限制。
 
 ## 代表作
 
@@ -53,10 +53,6 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 
 ## 证据日志
 
-- 2026-11-08｜r126｜仅简报｜[paper:2025-2505.21211-large-strain-contribution-to-the-laser-driven-magnetization] 飞秒泵浦-探测技术：提供亚皮秒时间分辨，区分瞬态光学响应与延迟声学回波的不同时序。
-- 2026-11-08｜r126｜仅简报｜[paper:2026-2607.02224-ultrafast-demagnetization-governed-by-spin-fluctuations-in-c] 飞秒泵浦-探测磁化动力学测量（时域磁光克尔类技术）：分辨退磁时间常数随温度、通量、磁场的变化，直接给出'三者同向加速'的反常标度关系。
-- 2026-11-08｜r126｜仅简报｜[paper:2026-2606.11591-unveiling-orbital-mediated-ultrafast-demagnetization-in-rare] 飞秒泵浦-探测磁光（MOKE/法拉第）瞬态测量：分辨 RE-Co 与 RE-Fe 体系中单步亚皮秒与两步退磁的时间常数差异，建立 SOC 强度—退磁路径的对应关系。
-- 2026-11-08｜r126｜仅简报｜[paper:2026-2607.09413-unlocking-ultrafast-spin-dynamics-in-a-rare-earth-magnet] 飞秒泵浦-探测磁光光谱（时间分辨 MOKE/MCD）：以亚皮秒时间分辨追踪各亚晶格磁化的退磁与恢复过程，提取共振激发下被加速的退磁时间常数。
 - 2026-11-08｜r126｜仅简报｜[paper:2025-2511.13468-spin-accumulation-based-deep-moke-microscopy] 泵浦-探测超快时间分辨测量：在自旋累积的瞬态寿命窗口内采样，可获得自旋流注入与弛豫的时间动力学。
 - 2026-11-08｜r126｜仅简报｜[paper:2026-2601.07753-ultrafast-control-of-spin-order-by-linearly-polarized-light] 时间分辨磁光泵浦-探测：以亚皮秒时间分辨读取线偏振泵浦诱导的非共线反铁磁序变化
 - 2026-11-08｜r127｜仅简报｜[paper:2025-2507.12430-electron-phonon-dominated-charge-density-wave-fluctuations-i] 时间分辨EUV动量显微术（HHG极紫外泵浦-探测ARPES）：单次成像覆盖整个布里渊区，同步追踪背折叠带与CDW能隙的动量分辨超快演化。
@@ -83,6 +79,10 @@ aliases: ["pump-probe", "pump probe", "pumped-probe", "transient reflectivity", 
 - 2026-11-21｜r1｜仅简报｜[paper:2026-2610.36182-ultrafast-light-electron-modulation-for-free-elect] 超快透射电镜/泵浦探测技术：将调制电子作为阿秒探针实现材料超快动力学成像。
 - 2026-11-21｜r1｜仅简报｜[paper:2026-2611.23998-ultrafast-successive-control-and-electrical-detect] 超短脉冲序贯泵浦-探测（successive optical control）：用相继超快脉冲对同一谷极化进行多次写入/改写，验证长寿命与可编程性
 - 2026-11-21｜r1｜回原文｜[paper:2026-2511.14678-giant-enhancement-of-attosecond-tunnel-ionization-] 强场隧穿电离测量（阿秒瞬态/抽运探测）：提供非晶硅中隧穿电离率巨大增强的直接时域证据
+- 2026-11-30｜r1｜仅简报｜[paper:2021-2112.05011-formation-of-moiré-interlayer-excitons-in-space-and-time] 泵浦-探测显微光谱：提供皮秒至百皮秒尺度的激子形成时序，关联层间电荷转移与局域化过程
+- 2026-11-30｜r1｜仅简报｜[paper:2022-2206.08404-multi-scale-time-resolved-electron-diffraction-a-case-study] 泵浦-探测衍射动力学测量：给出光激发后相干声子与层间运动的基本时间尺度。
+- 2026-12-01｜r1｜仅简报｜[paper:2025-2503.21750-optical-control-of-orbital-magnetism-in-magic-angle-twisted] 时间分辨近红外光学泵浦-探测：克服平带小能隙探测难题，读取轨道磁化与关联态的超快弛豫动力学。
+- 2026-12-01｜r1｜仅简报｜[paper:2026-2609.05747-ultrafast-electron-crystallography-reveals-the-atomic-pathwa] 泵浦-探测光学激发与时间分辨电导/光学响应联测：将金属化时刻与特定原子运动时序对齐，确立电子-晶格耦合因果。
 
 <!-- /methods-settle:v1 -->
 
