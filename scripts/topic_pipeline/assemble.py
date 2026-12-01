@@ -75,7 +75,7 @@ def _background_text(tdir: Path, limit: int = 2600) -> Tuple[str, str]:
     return _BG_MISSING, ""
 
 
-def _roadmap_text(tdir: Path) -> str:
+def _roadmap_text(tdir: Path, limit: int = _ROADMAP_MAX_CHARS) -> str:
     """从 scheme.md 抽出「首月路线」节，供报告完整收录（v8.0.164）。
 
     报告是入口，方案节只是节选（3600 字符）；旧实现首月路线常落在截断线之后，
@@ -93,8 +93,8 @@ def _roadmap_text(tdir: Path) -> str:
     body = (rest[:nxt.start()] if nxt else rest).strip()
     if not body:
         return ""
-    if len(body) > _ROADMAP_MAX_CHARS:
-        body = body[:_ROADMAP_MAX_CHARS] + "\n\n……（节选，全文见 `03_scheme/scheme.md`）"
+    if len(body) > limit:
+        body = body[:limit] + "\n\n……（节选，全文见 `03_scheme/scheme.md`）"
     return f"### 首月路线\n\n{body}\n\n"
 
 
@@ -109,11 +109,64 @@ def _sentence_cut(text: str, limit: int) -> str:
     return cut.rstrip("，、") + "……（节选）"
 
 
+#: 阅读路线节选：每个组名起取多长的窗口、整节的开头保留多少。
+_ROUTE_LIMIT = 2600
+_ROUTE_WINDOW = 700
+_ROUTE_LEAD = 300
+_ANCHOR_RE = re.compile(r"\[ref:[^\]\|#]+\]|\[\[[^\]\|#]+\]\]")
+
+
+def _route_excerpt(body: str) -> str:
+    """启动阅读路线的节选：开头说明 + 以每个组名首次出现处为起点各取一段窗口。
+
+    **不解析结构。** 2026-12-01 连错三版后的结论：writer 怎么组织这一节没有定式——
+    `#### 背景入门` 小节、「**三组速览**：**背景入门**——」内联、`| 组别 |` 表格、
+    `#### 组一｜背景入门`、说明文字占前 80% 再列三组……按组切（只认段首）丢了 10 个包，
+    从头按句切（2600 字）丢了 14 个。唯一可靠的事实是：23 个包里三个组名都至少出现一次，
+    且组名出现处附近就是该组的文献。所以不认结构，只认组名：每个组名**首次**出现处往后
+    取 _ROUTE_WINDOW 字（到句边界），窗口之间可重叠不重复计；开头 _ROUTE_LEAD 字说明保留。
+    """
+    from . import acceptance as _acc
+    if len(body) <= _ROUTE_LIMIT:
+        return body
+    cuts: List[Tuple[int, int]] = [(0, min(_ROUTE_LEAD, len(body)))]
+    for pat in _acc.A7_GROUPS:
+        m = re.search(pat, body)
+        if not m:
+            continue
+        start = max(0, body.rfind("\n", 0, m.start()) + 1) if "\n" in body[:m.start()] else 0
+        end = min(len(body), m.start() + _ROUTE_WINDOW)
+        cuts.append((start, end))
+    cuts.sort()
+    merged: List[List[int]] = []
+    for a, b in cuts:
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    pieces, prev_end, listed = [], 0, set()
+    for a, b in merged:
+        seg = body[a:b]
+        if b < len(body) and not seg.rstrip().endswith(("。", "！", "？", "）", ")", "**", "|")):
+            seg = seg[:max(seg.rfind("。"), seg.rfind("\n"))] or seg
+        if a > prev_end:
+            pieces.append("……")
+        pieces.append(seg.strip())
+        prev_end = b
+    kept = "".join(pieces)
+    listed = set(_ANCHOR_RE.findall(kept))
+    extra = [a for a in dict.fromkeys(_ANCHOR_RE.findall(body)) if a not in listed]
+    if extra:
+        kept += "\n\n**其余启动文献**（分组与用途见 scheme.md）：" + "、".join(extra)
+    return kept + "\n\n> 全文见 `03_scheme/scheme.md`。"
+
+
 def _scheme_section(tdir: Path, keyword: str, limit: int = 1600) -> str:
     """scheme.md 里标题含 keyword 的节（节选进报告，v8.0.197——预期结果 / 启动阅读路线）。
 
     报告是学生读的入口；这两节与首月路线同待遇：方案里有则节选进报告，
     方案里没有则整段缺席（验收 A6/A7 如实挂缺口）。
+    「启动阅读路线」按组节选（_route_excerpt），三组必齐；其余节按字符截到句边界。
     """
     text = _read_or(tdir / "03_scheme" / "scheme.md", limit=200000)
     if "（产物缺失" in text[:20]:
@@ -123,9 +176,42 @@ def _scheme_section(tdir: Path, keyword: str, limit: int = 1600) -> str:
     body = body.strip()
     if not body:
         return ""
-    if len(body) > limit:
+    if keyword == "启动阅读路线":
+        if len(body) > _ROUTE_LIMIT:
+            body = _route_excerpt(body)
+    elif len(body) > limit:
         body = body[:limit].rsplit("。", 1)[0] + "。\n\n> 全文见 `03_scheme/scheme.md`。\n"
     return f"### {keyword}\n\n{body}\n\n"
+
+
+def _acc_route_body(tdir: Path) -> str:
+    """scheme.md 里启动阅读路线一节的源文（无则空串）。"""
+    from . import acceptance as _acc
+    text = _read_or(tdir / "03_scheme" / "scheme.md", limit=200000)
+    if "（产物缺失" in text[:20]:
+        return ""
+    return _acc._section_body(text, re.compile(r"^#{1,4}\s[^\n]*启动阅读路线[^\n]*\n", re.M)).strip()
+
+
+def _route_compact(body: str) -> str:
+    """报告超 G1 时的阅读路线：每组一行——组名 + 该组窗口内的文献锚点。
+
+    必须带组名（A7 按组名判）。2026-12-01 初版写成「首段 + 全部锚点」，不含组名，
+    凡被收缩的包一律判 A7 缺组。与 _route_excerpt 同一根锚：以组名首次出现处为起点取窗口。
+    """
+    from . import acceptance as _acc
+    out = []
+    for pat in _acc.A7_GROUPS:
+        m = re.search(pat, body)
+        if not m:
+            continue
+        window = body[m.start(): m.start() + 900]
+        anchors = list(dict.fromkeys(_ANCHOR_RE.findall(window)))
+        out.append(f"- {m.group(0)}：" + ("、".join(anchors) if anchors else "见 scheme.md"))
+    rest = [a for a in dict.fromkeys(_ANCHOR_RE.findall(body)) if not any(a in x for x in out)]
+    if rest:
+        out.append("- 其余启动文献：" + "、".join(rest))
+    return "\n".join(out) + "\n\n> 全文见 `03_scheme/scheme.md`。"
 
 
 def _gen_readme(tdir: Path, title: str) -> str:
@@ -371,7 +457,8 @@ def assemble_report(topic_id: str, dry_run: bool = False,
     prob = _read_or(tdir / "02_problem" / "problem.md", limit=2600)
     scheme = _read_or(tdir / "03_scheme" / "scheme.md", limit=3600)
 
-    def _render(bg_text: str, prob_text: str, scheme_text: str) -> str:
+    def _render(bg_text: str, prob_text: str, scheme_text: str, roadmap_text: str,
+                expected_text: str, route_text: str) -> str:
         return _REPORT_TEMPLATE_HEAD.format(
             title=fields.get("title") or rec.get("title", topic_id),
             topic_id=topic_id,
@@ -382,21 +469,49 @@ def assemble_report(topic_id: str, dry_run: bool = False,
             background=bg_text,
             problem_sec=prob_text,
             scheme=scheme_text,
-            roadmap=roadmap,
-            expected=expected,
-            reading_route=reading_route,
+            roadmap=roadmap_text,
+            expected=expected_text,
+            reading_route=route_text,
             references=_bib_summary(tdir),
         )
 
-    report = _render(bg, prob, scheme)
+    report = _render(bg, prob, scheme, roadmap, expected, reading_route)
     # G1 篇幅自适应：超限时按比例收缩三节再拼一次（确定性，保证 ≤ 上限）
     if len(report) > G1_REPORT_MAX_CHARS:
-        budget = G1_REPORT_MAX_CHARS - (len(report) - len(bg) - len(prob) - len(scheme)) - 200
-        budget = max(budget, 2400)
-        bg = _background_text(tdir, limit=int(budget * 0.30) or 800)[0]
-        prob = _read_or(tdir / "02_problem" / "problem.md", limit=int(budget * 0.30) or 800)
-        scheme = _read_or(tdir / "03_scheme" / "scheme.md", limit=int(budget * 0.40) or 1000)
-        report = _render(bg, prob, scheme)
+        # G1 自适应收缩（v8.0.203 重写）：把节的长度当预算问题解，而不是各节各压一次。
+        # 报告 = 固定部分（模板头尾、参考文献、关联区块）+ 可变六节。可变节各有自然上限：
+        #   背景 2600 / 问题定位 2600 / 方案 3600 / 首月路线 1800 / 预期结果 1600 / 阅读路线 2600
+        # 全部取自然上限会到一万多字，所以按「缩放档位」逐档收紧：每一档把各节上限乘以同一
+        # 系数，直到整份报告落进 G1。首月路线与阅读路线有保底形态（阅读路线的紧凑版带组名，
+        # A7 仍过），缩到最低档也能保证 A3（报告含首月路线）与 A6/A7 不丢。
+        #
+        # 此前的问题：首月路线与预期结果从不参与收缩，阅读路线预算一加大（1600 → 2600）
+        # 就把最大的包顶出上限（2026-12-01 ati-holography：首月路线 1703 + 预期结果 1415
+        # + 阅读路线 2543，背景/方案已压到几百字仍超）。
+        caps = {"bg": 2600, "prob": 2600, "scheme": 3600, "roadmap": _ROADMAP_MAX_CHARS,
+                "expected": 1600, "route": _ROUTE_LIMIT}
+        base_fixed = len(report) - len(bg) - len(prob) - len(scheme) - len(roadmap) \
+            - len(expected) - len(reading_route)
+        for scale in (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3):
+            bg_n = _background_text(tdir, limit=max(300, int(caps["bg"] * scale)))[0]
+            prob_n = _read_or(tdir / "02_problem" / "problem.md", limit=max(300, int(caps["prob"] * scale)))
+            scheme_n = _read_or(tdir / "03_scheme" / "scheme.md", limit=max(600, int(caps["scheme"] * scale)))
+            roadmap_n = _roadmap_text(tdir, limit=max(400, int(caps["roadmap"] * scale)))
+            expected_n = _scheme_section(tdir, "预期结果", limit=max(400, int(caps["expected"] * scale)))
+            src = _acc_route_body(tdir)
+            if scale <= 0.5 and src:
+                route_n = f"### 启动阅读路线\n\n{_route_compact(src)}\n\n"      # 保底形态：带组名
+            else:
+                route_n = _scheme_section(tdir, "启动阅读路线", limit=max(600, int(caps["route"] * scale)))
+            report_n = _render(bg_n, prob_n, scheme_n, roadmap_n, expected_n, route_n)
+            if len(re.sub(r"\s", "", report_n)) <= G1_REPORT_MAX_CHARS:
+                bg, prob, scheme, roadmap, expected, reading_route = bg_n, prob_n, scheme_n, roadmap_n, expected_n, route_n
+                report = report_n
+                break
+        else:
+            # 最低档仍超限：如实交出，由 G1 判据挂缺口，不假装达标
+            bg, prob, scheme, roadmap, expected, reading_route = bg_n, prob_n, scheme_n, roadmap_n, expected_n, route_n
+            report = report_n
     body_chars = len(report)
     over_limit = body_chars > G1_REPORT_MAX_CHARS
     if dry_run:

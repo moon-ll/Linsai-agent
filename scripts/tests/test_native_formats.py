@@ -1550,6 +1550,102 @@ class TestArbiterMemory(_FixtureBase):
         self.assertIn("无需修复", buf.getvalue())
 
 
+class TestRouteExcerpt(_FixtureBase):
+    """v8.0.203 阅读路线节选与 G1 收缩。2026-12-01 事故的回归。
+
+    事故经过：阅读路线源文 1700–6700 字、报告一律硬切到 1600，tdse-tddft 的「结果分析与对照」
+    排在后面被切掉 → A7 挂缺口（内容本来齐全）。修的时候连错三版、而且没先干跑就批量重组装，
+    22 份生产报告被改、达标 22 → 10。三版的错各不相同：
+      ① 按组切，只认「组名在段首」——23 个包里只有 8 个这么写，其余三组全丢；
+      ② 从头按句切——「结果分析」多在 60–77% 处，够不着；
+      ③ 节选对了，但 G1 收缩的紧凑版不带组名，凡被收缩的包一律 A7 挂。
+    结论写进 _route_excerpt 的 docstring：不解析结构，只认组名；改组装必须先在隔离副本上干跑。
+    """
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    def _pkg(self, slug: str, route_body: str, expected_body: str = "预期在 S2 观察到信号翻转，p < 0.05。" * 12) -> str:
+        # 同一用例里会注册多个课题：标题带上 slug，否则被注册门的去重拦下
+        tid = self._register(title=f"阅读路线夹具 {slug}", slug=slug)["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        text = sch.read_text(encoding="utf-8")
+        # 换掉夹具自带的两个节
+        text = re.sub(r"## 预期结果与成功图景[\s\S]*?(?=\n## )", "## 预期结果与成功图景\n\n" + expected_body + "\n", text, count=1)
+        text = re.sub(r"## 启动阅读路线[\s\S]*?(?=\n## )", "## 启动阅读路线\n\n" + route_body + "\n", text, count=1)
+        sch.write_text(text, encoding="utf-8")
+        assemble.assemble_report(tid)
+        return tid
+
+    @staticmethod
+    def _three_groups(sec: str) -> bool:
+        return all(re.search(g, sec) for g in acceptance.A7_GROUPS)
+
+    def _route_in_report(self, tid: str) -> str:
+        rep = (self._tdir(tid) / "topic-report.md").read_text(encoding="utf-8")
+        return acceptance._section_body(rep, re.compile(r"^#{1,4}\s[^\n]*启动阅读路线[^\n]*\n", re.M))
+
+    # 今天实测到的三种写法，各造一个长节（> _ROUTE_LIMIT），组名分布在不同位置
+    def test_inline_overview_style_keeps_all_groups(self):
+        """「**三组速览**：**背景入门**——…」内联 + 说明段占前半（ati-holography 式）。"""
+        body = ("先说明读法。" * 60 + "\n\n**三组速览**：**背景入门**——[ref:refA2026]；**方法与实现**——[ref:refB2026]；"
+                "**结果分析与对照**——[ref:refC2026]。\n\n" + "逐条展开。" * 200 + "\n\n**方法与实现**。详见 [ref:refB2026]。" + "细节。" * 80)
+        tid = self._pkg("route-inline", body)
+        sec = self._route_in_report(tid)
+        self.assertTrue(self._three_groups(sec), sec[:300])
+        self.assertIn("[ref:refC2026]", sec, "结果分析组的文献要在")
+
+    def test_subheading_style_keeps_all_groups(self):
+        """`#### 背景入门` 小节标题（floquet-quantum-geometry / houston 式），三组靠后。"""
+        body = ("导言。" * 80 + "\n\n#### 背景入门\n" + "背景。" * 100 + "[ref:refA2026]\n\n"
+                "#### 方法与实现\n" + "方法。" * 100 + "[ref:refB2026]\n\n#### 结果分析与对照\n" + "结果。" * 100 + "[ref:refC2026]")
+        tid = self._pkg("route-head", body)
+        self.assertTrue(self._three_groups(self._route_in_report(tid)))
+
+    def test_table_style_keeps_all_groups(self):
+        """`| 组别 |` 表格（attosecond-streaking 式）。"""
+        body = ("| 组别 | 启动文献 |\n|---|---|\n| 背景入门 | [ref:refA2026] |\n| 方法与实现 | [ref:refB2026] |\n"
+                "| 结果分析与对照 | [ref:refC2026] |\n\n" + "表后说明。" * 200)
+        tid = self._pkg("route-table", body)
+        self.assertTrue(self._three_groups(self._route_in_report(tid)))
+
+    def test_compact_form_under_g1_pressure_keeps_group_names(self):
+        """报告逼近 G1、必须收缩时：首月路线 / 预期结果 / 阅读路线一起缩，阅读路线的保底形态仍带组名。
+
+        2026-12-01：紧凑版初版不带组名，凡被收缩的包一律 A7 挂；首月路线与预期结果不参与收缩，
+        阅读路线预算一加大就把最大的包顶出上限。
+        """
+        big = "很长的首月路线内容，逐周排期。" * 120                 # 约 1800 字
+        body = "导言。" * 40 + "\n\n背景入门：" + "甲。" * 90 + "[ref:refA2026]\n\n方法与实现：" + "乙。" * 90 + \
+               "[ref:refB2026]\n\n结果分析与对照：" + "丙。" * 90 + "[ref:refC2026]"
+        tid = self._pkg("route-compact", body, expected_body="预期结果。" * 100)
+        sch = self._tdir(tid) / "03_scheme" / "scheme.md"
+        text = sch.read_text(encoding="utf-8")
+        text = re.sub(r"## 首月路线[\s\S]*?(?=\n## )", "## 首月路线\n\n" + big + "\n", text, count=1)
+        sch.write_text(text, encoding="utf-8")
+        assemble.assemble_report(tid)
+        rep = (self._tdir(tid) / "topic-report.md").read_text(encoding="utf-8")
+        chars = len(re.sub(r"\s", "", rep))
+        self.assertLessEqual(chars, acceptance.G1_REPORT_MAX_CHARS, f"报告 {chars} 字超 G1")
+        self.assertIn("首月路线", rep, "收缩后报告仍须含首月路线（A3）")
+        sec = self._route_in_report(tid)
+        self.assertTrue(self._three_groups(sec), "收缩后的阅读路线仍须带三个组名（A7）")
+        self.assertTrue(acceptance.check_a6(self._tdir(tid), rep)["passed"])
+        self.assertTrue(acceptance.check_a7(self._tdir(tid), rep)["passed"])
+
+    def test_source_with_all_groups_never_fails_a7_after_assembly(self):
+        """源文三组齐全的包，组装后 A7 必过——这是今天事故的直接形态（源文齐、报告缺）。"""
+        for slug, body in (
+            ("route-a", "说明。" * 90 + "\n\n背景入门 [ref:refA2026]\n\n" + "方法。" * 60 + "方法与实现 [ref:refB2026]\n\n" + "结果。" * 60 + "结果分析与对照 [ref:refC2026]"),
+            ("route-b", "背景入门 [ref:refA2026]\n\n" + "展开。" * 150 + "\n\n方法与实现 [ref:refB2026]\n\n结果分析 [ref:refC2026]"),
+        ):
+            tid = self._pkg(slug, body)
+            rep = (self._tdir(tid) / "topic-report.md").read_text(encoding="utf-8")
+            self.assertTrue(acceptance.check_a7(self._tdir(tid), rep)["passed"], slug)
+
+
 class TestManualRecheck(_FixtureBase):
     """人工复检（工作台按钮 / --check）不计补齐次数；自动复检照常升级到 needs_human。"""
 
