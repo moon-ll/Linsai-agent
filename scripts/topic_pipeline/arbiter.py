@@ -670,6 +670,27 @@ def arbitrate_all(topic_ids: Optional[List[str]] = None, llm_fn: Optional[Any] =
             "report": report if not dry_run else None}
 
 
+def latest_verdicts() -> Dict[str, Dict[str, Any]]:
+    """每个包最新一次有效仲裁（v8.0.207，供总览展示）：跳过作废的报告，按 (at, seq) 取最后一条。
+
+    Returns:
+        {topic_id: {"verdict": pass|weak|fail, "gaps": 缺口条数, "report": 文件名}}
+    """
+    out: Dict[str, Dict[str, Any]] = {}
+    for p in _report_paths():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if data.get("voided"):
+            continue
+        for r in data.get("results") or []:
+            if isinstance(r, dict) and r.get("topic_id") and r.get("verdict") in ("pass", "weak", "fail"):
+                out[r["topic_id"]] = {"verdict": r["verdict"], "gaps": len(r.get("gaps") or []),
+                                      "report": p.name}
+    return out
+
+
 def _self_check() -> None:
     """自检：证据组装截断 + 裁决解析 + 失败不阻塞。"""
     import tempfile

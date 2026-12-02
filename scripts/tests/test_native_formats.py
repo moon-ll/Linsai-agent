@@ -2153,6 +2153,44 @@ class TestForcedRepair(_FixtureBase):
 class TestOverview(_FixtureBase):
     """启动包总览：一页看清达标 / 不达标 / 在途；只读复判；落盘并随快照提交。"""
 
+    def test_arbitration_grade_column(self):
+        """v8.0.207：达标表带最新一次 agent 仲裁的等级；非 pass 的排前面；作废的报告不算。"""
+        from topic_pipeline import overview
+        ids = []
+        for slug in ("arb-a", "arb-b"):
+            tid = self._register(title=f"课题{slug}", problem="甲课题能否做成", slug=slug)["topic_id"]
+            deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+            assemble.assemble_report(tid)
+            acceptance.check_topic(tid, count_failures=False)          # 晋级 ready
+            ids.append(tid)
+        ids.sort()
+        pass_fn = lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},  # noqa: E731
+                                "gaps": [], "reason": "ok"}
+        weak_fn = lambda s, u: {"verdict": "weak", "scores": {k: 4 for k in arbiter._DIMS},  # noqa: E731
+                                "gaps": ["S2 判据的分母未写明"], "reason": "补强"}
+        arbiter.arbitrate_all(topic_ids=[ids[0]], llm_fn=pass_fn)
+        arbiter.arbitrate_all(topic_ids=[ids[1]], llm_fn=weak_fn)
+        d = overview.collect()
+        text = overview.render(d)
+        table = text.split("## 一、达标可用", 1)[1].split("## 二、", 1)[0]
+        self.assertLess(table.index(f"`{ids[1]}`"), table.index(f"`{ids[0]}`"), "仲裁非 pass 的排在达标表前面")
+        self.assertIn("| 方案 | 文献核实 | 仲裁 | 报告 |", text)
+        self.assertIn("◐ weak（1 条缺口）", text)
+        self.assertIn("✓ pass", text)
+        self.assertIn("仲裁：pass 1 / weak 1 / fail 0", text)
+        self.assertIn("A1–A7 + G1–G2 + H1–H2", text, "表头写现行验收规则")
+        # 作废 weak 那份报告 → 回到「未仲裁」
+        audit = constants.TOPICS_ROOT / "_audit"
+        hit = [p for p in audit.glob("arbiter-*.json")
+               if (json.loads(p.read_text(encoding="utf-8")).get("results") or [{}])[0].get("topic_id") == ids[1]]
+        self.assertEqual(len(hit), 1, hit)
+        rep = json.loads(hit[0].read_text(encoding="utf-8"))
+        rep.update(voided=True, voided_reason="测试作废")
+        hit[0].write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+        text2 = overview.render(overview.collect())
+        self.assertIn("—（未仲裁）", text2)
+        self.assertIn("仲裁：pass 1 / weak 0 / fail 0　（未仲裁 1）", text2)
+
     def test_render_counts_and_sections(self):
         from topic_pipeline import overview
         good = self._register(title="达标的课题甲", problem="甲课题能否做成", slug="ok-a")["topic_id"]

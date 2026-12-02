@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional
 
 from common import load_json, now_utc
 
-from . import acceptance, constants as _C, daily, deep_research, refcheck, snapshot, state
+from . import acceptance, arbiter, constants as _C, daily, deep_research, refcheck, snapshot, state
 
 OVERVIEW_NAME = "启动包总览.md"
 
@@ -240,6 +240,8 @@ def _discovery_totals(since_day: str) -> Dict[str, int]:
 def collect() -> Dict[str, Any]:
     """汇总当前所有启动包与在途候选（零 LLM，只读）。"""
     data = state.load_state()
+    # 每个包最新一次 agent 仲裁的等级（v8.0.207）：机械验收只查结构，能不能开工以仲裁为准
+    arb = arbiter.latest_verdicts()
     ready: List[Dict[str, Any]] = []
     for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "active"):
         rec = state.get_topic(data, tid) or {}
@@ -276,6 +278,7 @@ def collect() -> Dict[str, Any]:
             "scheme_native": not deep_research._scheme_is_migration_draft(tdir),
             # 参考文献核实（v8.0.171，--refcheck / 达标后自动）：一致 / 不一致 / 未核实
             "refcheck": refcheck.summary_line(refcheck.read_report(tdir).get("summary") or {}),
+            "arbitral": arb.get(tid) or {},
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
     disc = _latest_discovery()
@@ -304,34 +307,61 @@ def collect() -> Dict[str, Any]:
     }
 
 
+def _arb_cell(r: Dict[str, Any]) -> str:
+    """达标表的「仲裁」格：最新一次 agent 仲裁的等级与缺口条数。"""
+    a = r.get("arbitral") or {}
+    v, n = a.get("verdict"), int(a.get("gaps") or 0)
+    if v == "pass":
+        return "✓ pass"
+    if v in ("weak", "fail"):
+        icon = "◐" if v == "weak" else "✗"
+        return f"{icon} {v}（{n} 条缺口）" if n else f"{icon} {v}"
+    return "—（未仲裁）"
+
+
 def render(d: Dict[str, Any]) -> str:
     ready = d["ready"]
     ok = [r for r in ready if r["passed"]]
     bad = [r for r in ready if not r["passed"]]
+    # 达标表里仲裁非 pass 的排在前面：机械验收过了但判官点名了缺口，是最该先看的；未仲裁的居中
+    def _rank(r: Dict[str, Any]) -> int:
+        v = (r.get("arbitral") or {}).get("verdict")
+        return 0 if v in ("weak", "fail") else (2 if v == "pass" else 1)
+
+    ok.sort(key=lambda r: (_rank(r), r["topic_id"]))
     n_q, n_k, n_d = len(d["questions"]), len(d["kickoff"]), len(d["deferred"])
     cfg = d["config"]
     total_fix = sum(sum(_STEP_COST_MIN.get(f["code"], 0) for f in r["failed"]) for r in bad)
+    grades = [r for r in ready if (r.get("arbitral") or {}).get("verdict")]
+    if grades:
+        arb_line = "　｜　仲裁：pass {pass} / weak {weak} / fail {fail}　（未仲裁 {none}）".format(
+            **{k: sum(1 for r in ready if (r.get("arbitral") or {}).get("verdict") == k) for k in ("pass", "weak", "fail")},
+            none=len(ready) - len(grades))
+    else:
+        arb_line = ""
     lines = [
         "# 课题启动包总览",
         "",
-        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A4 + G1–G2）对每个已产出的包逐个复判，"
-        "复判是只读的，不改动任何状态。达标 = 十一项全过。路径相对项目根。",
+        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A7 + G1–G2 + H1–H2，共十一项）对每个"
+        "已产出的包逐个复判，复判是只读的，不改动任何状态。达标 = 十一项全过；「仲裁」列是 agent 语义复审"
+        "的最新等级（`--arbitrate`），点名的缺口用 `--repair <课题 ID> --arbitral` 修。路径相对项目根。",
         "",
         f"**达标可用 {len(ok)} 个**　｜　已产出、不达标 {len(bad)} 个"
         + (f"（做达标合计约 {total_fix} 分钟模型时间）" if total_fix else "")
-        + f"　｜　候选待深研 {n_q} 个　｜　深研中 / 待补 {n_k} 个　｜　问题发现顺延 {n_d} 个",
+        + f"　｜　候选待深研 {n_q} 个　｜　深研中 / 待补 {n_k} 个　｜　问题发现顺延 {n_d} 个" + arb_line,
         "",
         "## 一、达标可用",
         "",
     ]
     if ok:
-        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 报告 |",
-                 "|---|------|-----------|---------:|---------:|------|------|------|"]
+        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 仲裁 | 报告 |",
+                 "|---|------|-----------|---------:|---------:|------|------|------|------|"]
         for i, r in enumerate(ok, 1):
             rel = f"research_topics/{r['stage']}/{r['topic_id']}/topic-report.md"
             scheme = "v8 原生" if r["scheme_native"] else "v7 迁移稿"
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {_cell(r['problem'], 110)} | "
-                         f"{r['papers']} | {r['chars']} | {scheme} | {r['refcheck'] or '未核实'} | [报告]({rel}) |")
+                         f"{r['papers']} | {r['chars']} | {scheme} | {r['refcheck'] or '未核实'} | "
+                         f"{_arb_cell(r)} | [报告]({rel}) |")
     else:
         lines.append("（暂无）")
     lines += ["", "## 二、已产出、不达标", ""]
