@@ -1506,6 +1506,46 @@ class TestArbiterMemory(_FixtureBase):
         self.assertEqual(len(a["results"][0]["digest"]), 16)
         self.assertEqual(a["report"]["arbiter_version"], "v2")
 
+    def test_resolve_table_matches_paraphrased_rulings(self):
+        """v8.0.206：判官不带序号、用自己的话改写缺口——按词组重合度对回去。
+
+        文字取自 2026-12-03 的真实返回：判官的 reason 写着三条均已闭环，三条裁定却全被记成
+        「判官未裁定、按仍存在计」。
+        """
+        old = ["S5判据显式标注「（缺）」：迁移到rt-TDDFT的稳定性退化判定（K4b阈值见§六）在证据中未落地",
+               "具体体系/初态/哈密顿量与训练数据生成细节在证据中不可见（可能是节选截断，但需确认）",
+               "K2a参考基线斜率仍为[D-M]，依赖S2实验中标定，非开工前锁定"]
+        table = arbiter._resolve_table({"gaps": old}, [
+            {"gap": "S5判据显式标注（缺）：K4b稳定性退化判定阈值未落地", "status": "resolved", "note": "阈值已写"},
+            {"gap": "K2a参考基线斜率为[D-M]，未在开工前锁定", "status": "open", "note": "仍标待标定"},
+            {"gap": "具体体系/初态/哈密顿量与训练数据生成细节不可见", "status": "unverifiable", "note": "看不到"},
+            {"gap": "方案步骤为0步、判据口径表为空：需重研方案设计", "status": "open", "note": "新问题"}])
+        self.assertEqual([(x["status"], x["note"]) for x in table],
+                         [("resolved", "阈值已写"), ("unverifiable", "看不到"), ("open", "仍标待标定")])
+        # 与任何旧缺口都不相干的裁定不许硬对
+        lone = arbiter._resolve_table({"gaps": ["S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证"]},
+                                      [{"gap": "方案步骤为0步、判据口径表为空：需重研方案设计",
+                                        "status": "resolved", "note": "x"}])
+        self.assertEqual((lone[0]["status"], "判官未裁定" in lone[0]["note"]), ("open", True))
+
+    def test_fresh_gaps_reach_the_repair_prompt_after_old_ones_resolve(self):
+        """v8.0.206：旧缺口全解决、判官另点新缺口——新缺口必须进修复链。
+
+        新缺口只写在报告的 gaps 里、不在 resolved 表里；此前只取表里仍 open 的项，取出来是空的。
+        """
+        tid = self._pkg("arb-fresh")
+        old = "S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证"
+        self._round(tid, lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                       "gaps": [old], "reason": "循环验证"})
+        fresh = "K2a 参考基线斜率标 [D-M]，依赖 S2 实验中标定，非开工前锁定"
+        second = self._round(tid, lambda s, u: {
+            "verdict": "weak", "scores": {k: 4 for k in arbiter._DIMS}, "gaps": [fresh],
+            "resolved": [{"gap": "1", "status": "resolved", "note": "已改为独立验证"}], "reason": "旧缺口已闭环"})
+        self.assertEqual((second["verdict"], second["gaps"]), ("weak", [fresh]))
+        self.assertEqual([x["status"] for x in second["resolved"]], ["resolved"])
+        self.assertEqual(gap_repair.arbitral_gaps(tid)["open"], [fresh], "新缺口只在 gaps 里，此前被漏掉")
+        self.assertIn(fresh, gap_repair.arbitral_note(tid, "scheme"))
+
     def test_repair_carries_arbitral_gap_into_scheme_prompt(self):
         """机械验收全过的包：--repair --arbitral 仍重研 B3，仲裁缺口原文进提示词。"""
         from topic_pipeline import cli

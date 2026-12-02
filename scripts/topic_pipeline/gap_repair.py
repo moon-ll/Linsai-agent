@@ -180,12 +180,15 @@ def arbitral_gaps(topic_id: str) -> Dict[str, Any]:
     if not prior.get("gaps"):
         return {"open": []}
     table = prior.get("resolved") or []
-    if table:
-        # 带裁定的记录：只取仍 open 的（unverifiable 也带上——判官看不清，重研时顺手写明白）
-        open_gaps = [x["gap"] for x in table if x.get("status") in ("open", "unverifiable")]
-    else:
-        # v1 规则的旧报告：没有逐条裁定，全部视为待处理
-        open_gaps = list(prior["gaps"])
+    # v8.0.206：以报告的 gaps 为准。gaps = 仍未解决的旧缺口（沿用原文）+ 判官本轮新点的缺口；
+    # resolved 表只裁旧缺口，新缺口不进表。此前只取表里仍 open 的项——旧缺口全部解决、判官另点
+    # 新缺口的包取出来是空的：2026-12-02 实测 tdse-tddft（三条旧缺口已闭环、新点三条）的
+    # --arbitral 修复报「仲裁无未解决缺口」，新缺口永远没人修。
+    open_gaps: List[str] = []
+    for g in prior["gaps"]:
+        g = str(g or "").strip()
+        if g and g not in open_gaps:
+            open_gaps.append(g)
     return {"report": prior.get("report"), "verdict": prior.get("verdict"),
             "open": open_gaps, "resolved": table}
 

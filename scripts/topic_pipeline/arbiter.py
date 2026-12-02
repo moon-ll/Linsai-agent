@@ -555,7 +555,8 @@ def _same_gap(a: str, b: str) -> bool:
 def _resolve_table(prior: Dict[str, Any], raw: Any) -> List[Dict[str, str]]:
     """把判官对上轮缺口的裁定对回原缺口；没被裁到的条目按 open 算（不许悄悄漏掉）。
 
-    匹配顺序：归一化后全等 → 序号（判官常写「1. <改写的摘要>」）→ 摘录（只摘半句）。
+    匹配顺序：归一化后全等 → 序号（判官常写「1. <改写的摘要>」）→ 摘录（只摘半句）→
+    改写（词组重合度最高的一条，须过 _SAME_GAP_CONTAIN）。
     """
     if not prior.get("gaps"):
         return []
@@ -595,6 +596,20 @@ def _resolve_table(prior: Dict[str, Any], raw: Any) -> List[Dict[str, str]]:
             k = _norm_gap(text)
             if len(k) >= 6 and len(k) >= 0.3 * len(key) and (k in key or key in k):
                 return take(j)
+        # ④ 改写：判官既不带你给的序号，也不摘原文，只用自己的话把缺口再说一遍。
+        #    2026-12-03 实测四次真实调用：两次写「1. <原文>」（②接得住），两次纯改写——三条裁定
+        #    全落成「判官未裁定、按仍存在计」，而判官的 reason 明明写着三条都已闭环。
+        #    按词组重合度找最像的一条，判别线沿用 _SAME_GAP_CONTAIN（2026-12-03 实测这三对改写
+        #    为 0.83 / 0.95 / 0.78；错位配对 0.00，与同轮新缺口的重合度 0.00–0.04）。
+        best, best_score = None, 0.0
+        for j, (text, _hit) in enumerate(judged):
+            if j in used:
+                continue
+            score = _containment(gap, text)
+            if score > best_score:
+                best, best_score = j, score
+        if best is not None and best_score >= _SAME_GAP_CONTAIN:
+            return take(best)
         return None
 
     out = []
