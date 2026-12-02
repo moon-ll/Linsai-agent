@@ -2,9 +2,9 @@
 title: "以反幺正对称性关闭高次谐波偏振通道"
 type: "papers"
 created: "2026-11-04T04:52:53Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-02T13:44:28Z"
 tags: ["高次谐波生成", "偏振选择定则", "反幺正对称性", "SSH梯", "强场超快光学"]
-related: ["2610.41826", "SSH模型", "偏振分辨HHG", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑材料", "时变密度矩阵", "谐波通道抑制"]
+related: ["2610.41826", "SSH模型", "Switching off a high-harmonic polarization channel by anti-unitary symmetry", "偏振分辨HHG", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑材料", "时变密度矩阵", "谐波通道抑制"]
 source_raw: "2026-2610.41826-switching-off-a-high-harmonic-polarization-channel-by-anti-u.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -141,6 +141,7 @@ merged_from: ["wiki/papers/2610.41826.md"]
 
 - [[2610.41826]]
 - [[SSH模型]]
+- [[Switching off a high-harmonic polarization channel by anti-unitary symmetry]]
 - [[偏振分辨HHG]]
 - [[固体HHG]]
 - [[强场超快]]
