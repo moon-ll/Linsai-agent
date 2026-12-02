@@ -1518,6 +1518,7 @@ class TestArbiterMemory(_FixtureBase):
         note = gap_repair.arbitral_note(tid, "scheme")
         self.assertIn(gap, note, "仲裁缺口须进重研说明")
         self.assertIn("回到被点名的步骤正文里改", note)
+        self.assertIn("时间预算", note, "v8.0.204：定向修补要交代时间预算，不许拿整段时限去跑自写模拟")
         self.assertEqual(gap_repair.arbitral_note(tid, "problem"), "", "仲裁缺口只随方案步骤走")
 
         prompts = []
@@ -1707,6 +1708,48 @@ class TestHermesFuse(unittest.TestCase):
     def test_regression_entry_sets_the_fuse(self):
         src = (SCRIPTS / "self_test.py").read_text(encoding="utf-8")
         self.assertIn('os.environ["LINSAI_NO_HERMES"] = "1"', src, "self_test --module 须在入口置位保险丝")
+
+
+class TestHermesStallNotice(unittest.TestCase):
+    """v8.0.204：hermes 流式中断时以 returncode=0 回一句「流卡死」提示，不得当成功。
+
+    提示原文取自 2026-12-02 的真实会话（writer 修 berry-mnps3，深研途中合盖休眠）。
+    """
+
+    STALL = ("\n\n⚠ Stream stalled mid tool-call (execute_code); the action was not executed. "
+             "Ask me to retry if you want to continue.")
+
+    def _run_with_stdout(self, text, returncode=0):
+        done = subprocess.CompletedProcess(["hermes"], returncode, stdout=text, stderr="")
+        with mock.patch.dict(os.environ, {}, clear=False), \
+                mock.patch("topic_pipeline.write_guard.write_guard") as guard, \
+                mock.patch.object(hermes_runner, "_record") as record, \
+                mock.patch.object(hermes_runner.subprocess, "run", return_value=done) as run:
+            os.environ.pop("LINSAI_NO_HERMES", None)
+            res = hermes_runner.run_hermes("writer", "改方案", timeout=60, note="仲裁修复 scheme")
+        return res, record, run, guard
+
+    def test_stall_notice_is_failure_even_with_exit_zero(self):
+        res, record, run, guard = self._run_with_stdout(self.STALL)
+        run.assert_called_once()
+        guard.assert_called_once()
+        self.assertFalse(res["success"], "流卡死提示不是产物")
+        self.assertIn("Stream stalled mid tool-call", res["error"])
+        # _record(profile, elapsed, success, out_chars, in_chars, error, note=…)
+        self.assertIs(record.call_args.args[2], False, "账本须记失败")
+        self.assertIn("Stream stalled", record.call_args.args[5])
+
+    def test_normal_final_message_still_succeeds(self):
+        res, record, _, _ = self._run_with_stdout("✓ 已改写 03_scheme/scheme.md，三条缺口均在正文解决。")
+        self.assertTrue(res["success"])
+        self.assertIs(record.call_args.args[2], True)
+
+    def test_detect_signature_scope_unchanged(self):
+        self.assertEqual(hermes_runner.detect_api_error(self.STALL), "Stream stalled mid tool-call")
+        self.assertEqual(hermes_runner.detect_api_error(""), "")
+        self.assertEqual(hermes_runner.detect_api_error("✓ 方案已写完"), "")
+        # 既有口径不变：超过 2000 字符的输出不判错（防长文里引用错误信息误判）
+        self.assertEqual(hermes_runner.detect_api_error("方案全文" * 600 + self.STALL), "")
 
 
 class TestSnapshotExtraPaths(_GitRepoFixtureBase):

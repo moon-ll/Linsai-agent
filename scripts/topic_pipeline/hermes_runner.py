@@ -35,6 +35,13 @@ _API_ERROR_SIGNATURES = (
     "账户已欠费",
 )
 
+#: v8.0.204：流式输出中途断掉（2026-12-02 实测：深研途中合盖休眠）时 hermes 同样以 returncode=0
+#: 退出，只回一句「流卡死、动作未执行」。它不是产物，却不在上面的清单里，被当成了成功——
+#: 那次没造成损失只因为 agent 一个字都没写；若它在写完半个文件之后才断，半个文件会被当成写完。
+_STALL_SIGNATURES = (
+    "Stream stalled mid tool-call",
+)
+
 
 #: 测试进程保险丝（v8.0.167）：环境变量置位后 run_hermes 一律拒绝启动真实 agent。
 #: 由 self_test --module 在进程启动时设置。放在环境变量而不是「给测试里的模块对象打桩」，
@@ -53,7 +60,7 @@ def detect_api_error(output: str) -> str:
         return ""
     if len(output) > 2000:
         return ""
-    for sig in _API_ERROR_SIGNATURES:
+    for sig in _API_ERROR_SIGNATURES + _STALL_SIGNATURES:
         if sig in output:
             return sig
     return ""
