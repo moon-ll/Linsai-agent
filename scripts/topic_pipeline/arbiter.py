@@ -23,6 +23,7 @@ verdict：pass（五维达标）/ weak（有补强建议但不阻塞）/ fail（
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from datetime import datetime, timezone
@@ -36,6 +37,14 @@ _CUT = {"statement": 400, "meaning": 450, "object": 300, "criterion": 700, "meth
 #: 单包证据总上限（字符）——防长方案撑爆 prompt。判据段是可操作性的核心，给足预算；
 #: 2026-11-29 首轮实跑教训：判据 220 字句中硬切被 agent 当成「关键参数未钉死」（节选伪影）。
 _EVIDENCE_MAX = 8000
+#: v8.0.205：上一轮点名的缺口另附相关原文段的总预算（字符），加在 _EVIDENCE_MAX 之外。
+_GAP_CTX_MAX = 4500
+_GAP_CTX_PARA = 550
+#: 相关段落的入选线。打分 = 缺口与段落的 2-gram 包含率（只比汉字部分）+ 缺口里的标识符命中
+#: （按稀有度加权，每个至多 0.3）+ 缺口点名的步骤（+0.15）。2026-12-02 用 5 个包最近一轮的
+#: 15 条真实缺口校准：每条附 3 段共 45 段，36 段直接讲被点名的事，其余 9 段沾边（同节的风险条目、
+#: 里程碑、阅读路线清单），没有无关段落。
+_GAP_CTX_MIN = 0.10
 
 _DIMS = ("问题清晰", "意义明确", "对象具体", "方案可操作", "方法可复现")
 #: 判定规则版本号（写进报告）：规则变了，旧报告里的结论按新规则重判，不与新一轮混比。
@@ -161,8 +170,182 @@ def _refcheck_status(tdir: Path) -> str:
         return "未核实"
 
 
-def build_evidence(tdir: Path) -> str:
-    """组装单包仲裁证据（≤_EVIDENCE_MAX 字符）。"""
+_CRIT_MARK_RE = re.compile(r"判据|判为|判定|阈值|≤|≥|<\s*\d|>\s*\d|不劣于|不超过|至少")
+#: writer 自述「缺口 N 已在某处解决」的段落与「遗留项」类小节——不算证据（见 gap_context）。
+_SELF_REPORT_RE = re.compile(r"遗留项|仲裁.{0,6}回应|销项|缺口\s*\d+\s*[：:]\s*已在|已在.{0,12}解决")
+#: 方案开头的修改说明（课题 ID / 产出日期 /「本文件只写…」/「沿用…骨架，做五处改动」）：
+#: 它逐条复述被点名的缺口，按词面相关度永远排第一，却只是 writer 的改动清单。2026-12-02 实测
+#: berry / houston / floquet 三个包的全部缺口都被它占了头名。
+_PREAMBLE_RE = re.compile(r"课题\s*ID|本文件只写|产出日期|沿用.{0,80}骨架|阶段[：:]\s*B\d")
+_ASCII_ID_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]+(?:-[A-Za-z0-9]+)*")
+_TABLE_SEP_RE = re.compile(r"^\|?\s*:?-{2,}")
+
+
+def _criterion_sents(body: str) -> str:
+    """步骤没有单列「判据」字段时，取步骤内带判定 / 阈值字样的句子（保持原顺序）。
+
+    v8.0.205：tdse-tddft 的 S5 把判据写成「**K4b：稳定性退化阈值**。迁移成立的判据……」，
+    没有「判据」字段标题。此前证据里直接给判官一行「S5 判据：（缺）」——判官照着判了缺口，
+    2026-12-02 核对：23 个包 145 个步骤里有 2 步是这种写法（另一处 order-parameter S2）。
+    """
+    # step_blocks 把文末的里程碑 / 预期 / 遗留项都并进最后一个步骤；只取到下一个全文性小节之前
+    kept: List[str] = []
+    for ln in (body or "").splitlines():
+        if re.match(r"^#{1,2}\s", ln) and not acceptance._STEP_LINE_RE.match(ln):
+            break
+        kept.append(ln)
+    sents = [s.strip() for s in re.split(r"(?<=[。；])|\n", "\n".join(kept)) if s.strip()]
+    return " ".join(s for s in sents if _CRIT_MARK_RE.search(s))
+
+
+def _paragraphs(text: str) -> List[Tuple[str, str]]:
+    """方案 / 问题定位里的段落 → [(出处, 段落)]。出处是所在步骤号（S3）或最近的标题。
+
+    按空行切段；表格的每一行单独算一段（相关的那一行可能在一长张表的末尾）。
+    标题落在「遗留项」「对仲裁的回应」这类小节里的段落不收，writer 说自己改好了不是证据。
+    """
+    out: List[Tuple[str, str]] = []
+    head, label, skip = "", "", False
+    buf: List[str] = []
+
+    def flush() -> None:
+        nonlocal buf
+        if buf and not skip:
+            para = " ".join(buf).strip()
+            if len(para) >= 40 and not _PREAMBLE_RE.search(para[:160]):
+                out.append((label, para))
+        buf = []
+
+    for ln in (text or "").splitlines():
+        s = ln.strip()
+        if not s:
+            flush()
+            continue
+        if s.startswith("#"):
+            flush()
+            head = s.lstrip("#").strip()
+            m = acceptance._STEP_LINE_RE.match(s)
+            if m:
+                label = f"S{m.group(1)}"
+            elif head:
+                label = head[:24]
+            skip = bool(_SELF_REPORT_RE.search(head))
+            continue
+        if s.startswith("|"):
+            flush()
+            if skip or _TABLE_SEP_RE.match(s.lstrip("|")) or len(s) < 20:
+                continue
+            out.append((label, re.sub(r"\s+", " ", s)))
+            continue
+        buf.append(s)
+    flush()
+    return out
+
+
+_ID_STOP = {"md", "json", "bib", "py", "ref", "eq", "s", "t", "x", "p"}
+_STEP_ID_RE = re.compile(r"(?<![A-Za-z0-9])S(\d{1,2})(?!\d)")
+
+
+def _gap_ids(gap: str) -> set:
+    """缺口里有辨识力的标识符：带数字的（K4b、Raj2026ref2、C1.1④），或 ≥3 字符且含大写的（TDDFT、HERO）。
+
+    小写的普通英文词与文件扩展名不算：tmd-bic 的缺口带「problem.md」，而全方案的段落都在引用
+    这个文件名，按它加分等于人人有份。
+    """
+    out = set()
+    for t in _ASCII_ID_RE.findall(gap or ""):
+        if t.lower() in _ID_STOP:
+            continue
+        if re.search(r"\d", t) or (len(t) >= 3 and any(c.isupper() for c in t)):
+            out.add(t)
+    return out
+
+
+def _cjk_only(s: str) -> str:
+    """去掉 ASCII 词，只留汉字与数字——2-gram 只比这部分。
+
+    缺口里的英文词（problem.md 的 problem）会与所有引用同一文件的段落共享 2-gram，
+    把不相干的段落顶到前面。
+    """
+    return re.sub(r"[A-Za-z_]+", " ", s or "")
+
+
+def _relevance(gap: str, para: str, idf: Optional[Dict[str, float]] = None, label: str = "") -> float:
+    """缺口与段落的相关度（0 起，可超过 1）：
+
+    · 汉字部分的 2-gram 包含率——缺口的词组有多大比例出现在这一段里；
+    · 标识符命中，按稀有度加权（每个至多 0.3）：只在几段里出现的标识符才说明问题，
+      floquet-quantum-geometry 的缺口带 Raj2026ref2，而这个键在方案的 347 段里随处可见；
+    · 缺口点名的步骤（「S5 判据…」）里的段落 +0.15：仲裁要求 writer「回到被点名的步骤正文里改」。
+    """
+    score = _containment(_cjk_only(gap), _cjk_only(para))
+    ids = _gap_ids(gap)
+    if ids:
+        score += sum(0.3 * (idf or {}).get(t, 0.1) for t in ids if t in para)
+    steps = _STEP_ID_RE.findall(gap or "")
+    if steps and label.startswith("S") and label[1:] in steps:
+        score += 0.15
+    return score
+
+
+def gap_context(tdir: Path, gaps: List[str], budget: int = _GAP_CTX_MAX) -> str:
+    """上一轮点名的缺口 → 方案 / 问题定位里与它最相关的原文段（v8.0.205，带记忆复审的定向证据）。
+
+    证据按步骤节选，一份 80 KB 的方案判官只看得到 7000 字；找不到对应段落时只能裁
+    「证据里看不到」。2026-12-02 实测 tdse-tddft：旧缺口三条都已闭环，判官新点的三条里
+    「体系 / 初态 / 哈密顿量与训练数据生成细节不可见」是节选截断（判官自己也写了
+    「可能是节选截断，但需确认」），另一条是证据里的「S5 判据：（缺）」伪影——
+    它们都进了下一轮必查项，不改证据就永远过不了。必查项既然点名，就把最相关的原文段
+    一并交给判官裁定。
+
+    每条缺口取相关度最高的至多两段，全体贴着预算走；没有够相关的段落就不附——不拿无关段落充数。
+    """
+    gaps = [g for g in (gaps or []) if str(g or "").strip()]
+    if not gaps:
+        return ""
+    paras: List[Tuple[str, str, str]] = []  # (文件, 出处, 段落)
+    for rel, tag in (("03_scheme/scheme.md", "方案"), ("02_problem/problem.md", "问题定位")):
+        f = tdir / rel
+        if f.exists():
+            paras.extend((tag, label, p) for label, p in _paragraphs(f.read_text(encoding="utf-8")))
+    if not paras:
+        return ""
+    df: Dict[str, int] = {}
+    for _, _, p in paras:
+        for t in _gap_ids(p):
+            df[t] = df.get(t, 0) + 1
+    idf = {t: 1.0 / math.sqrt(n) for t, n in df.items()}
+    lines: List[str] = []
+    used: List[int] = []
+    left = budget
+    for i, g in enumerate(gaps, 1):
+        ranked = sorted(((-_relevance(g, p, idf, label), j) for j, (_, label, p) in enumerate(paras)))
+        picked: List[Tuple[str, str, str]] = []
+        for neg, j in ranked:
+            if -neg < _GAP_CTX_MIN or len(picked) >= 3:
+                break
+            if j in used:
+                continue
+            used.append(j)
+            picked.append(paras[j])
+        for tag, label, p in picked:
+            cut = _sentence_cut(re.sub(r"\s+", " ", p), min(_GAP_CTX_PARA, left))
+            if len(cut) < 20:
+                continue
+            lines.append(f"【缺口 {i} 相关原文｜{tag} {label}】{cut}")
+            left -= len(cut)
+            if left <= 200:
+                break
+        if left <= 200:
+            break
+    if not lines:
+        return ""
+    return ("\n\n【上一轮点名缺口的相关原文——按相关度自动检索，可能不全；裁定以这里的正文为准，"
+            "writer 在「遗留项」里的自述不算证据】\n" + "\n".join(lines))
+
+
+def build_evidence(tdir: Path, prior_gaps: Optional[List[str]] = None) -> str:
+    """组装单包仲裁证据（≤_EVIDENCE_MAX 字符；带上一轮缺口时另附 ≤_GAP_CTX_MAX 的相关原文）。"""
     prob = tdir / "02_problem" / "problem.md"
     sch = tdir / "03_scheme" / "scheme.md"
     ptext = prob.read_text(encoding="utf-8") if prob.exists() else ""
@@ -182,12 +365,17 @@ def build_evidence(tdir: Path) -> str:
     lines = [f"【方案步骤】共 {len(blocks)} 步：" + "；".join(f"S{k}" for k in blocks)]
     for k, body in blocks.items():
         crit = acceptance._field_segment(body, "判据")
+        crit_note = ""
+        if not crit.strip():
+            crit = _criterion_sents(body)
+            if crit.strip():
+                crit_note = "（本步未单列「判据」字段，以下取步骤内带判定 / 阈值字样的句子）"
         crit = _sentence_cut(re.sub(r"\s+", " ", crit).strip(), _CUT["criterion"])
         method = acceptance._field_segment(body, "方法")
         anchors = len(re.findall(r"\[ref:[^\]]+\]", method)) + len(re.findall(r"\[\[", method))
         method_head = _sentence_cut(re.sub(r"\s+", " ", method).strip(), _CUT["method"])
         lines.append(f"- S{k} 方法：{method_head or '（缺）'}（锚点 {anchors} 处）")
-        lines.append(f"  S{k} 判据：{crit or '（缺）'}")
+        lines.append(f"  S{k} 判据{crit_note}：{crit or '（缺）'}")
     calib = acceptance._section_body(stext, re.compile(r"^#{1,4}\s[^\n]*判据口径[^\n]*\n", re.M))
     calib_rows = [ln.strip() for ln in calib.splitlines()
                   if ln.strip().startswith("|") and re.search(r"\d", ln)]
@@ -211,7 +399,7 @@ def build_evidence(tdir: Path) -> str:
             pass
 
     text = "\n\n".join(parts)
-    return text[:_EVIDENCE_MAX]
+    return text[:_EVIDENCE_MAX] + gap_context(tdir, prior_gaps)
 
 
 def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool = False,
@@ -229,8 +417,8 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         if tdir_path is None:
             return {"topic_id": topic_id, "verdict": "unjudged", "reason": "课题目录不存在"}
         tdir = Path(tdir_path)
-    evidence = build_evidence(tdir)
     prior = prior_findings(topic_id, tdir) if tdir is not None else {}
+    evidence = build_evidence(tdir, prior.get("gaps"))
     digest = _scheme_digest(tdir)
 
     carry = ""
@@ -241,10 +429,10 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
             f"\n\n【上一轮仲裁点名的缺口——必查项，逐条裁定】（出处 {prior['report']}，"
             f"当时判定 {prior.get('verdict')}；{'此后方案/问题定位的文本有改动' if changed else '文本未改动'}）\n"
             + "\n".join(f"{i + 1}. {g}" for i, g in enumerate(prior["gaps"]))
-            + "\n对每一条到上面的证据里找对应内容，裁定 resolved（已解决：证据里能看到针对它的"
-              "修改）/ open（仍存在：原问题照旧，或看不到任何针对性修改）/ unverifiable"
-              "（证据节选里看不到相关段落，无法判定）。文本未改动的那几条，除非证据里明确写了"
-              "解决办法，否则一律 open。新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
+            + "\n对每一条到上面的证据里找对应内容（每条缺口另附了按相关度检索到的原文段），裁定 resolved"
+              "（已解决：证据里能看到针对它的修改）/ open（仍存在：原问题照旧，或看不到任何针对性修改）/ "
+              "unverifiable（证据与相关原文里都看不到相关段落，无法判定）。文本未改动的那几条，除非证据里"
+              "明确写了解决办法，否则一律 open。新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
               "在 gaps 里，不得因为证据更新而略去。"
         )
         schema_gaps = ('"resolved": [{"gap": "上轮缺口原文或其序号", "status": "resolved|open|unverifiable", '

@@ -1551,6 +1551,119 @@ class TestArbiterMemory(_FixtureBase):
         self.assertIn("无需修复", buf.getvalue())
 
 
+class TestArbiterEvidence(_FixtureBase):
+    """v8.0.205 仲裁证据：认得没单列「判据」字段的写法；上一轮点名的缺口附相关原文。
+
+    2026-12-02 实测 tdse-tddft：S5 的判据写成「**K4b：稳定性退化阈值**。……」没有「判据」字段，
+    证据里给了判官一行「S5 判据：（缺）」，判官照着判了缺口；另两条「证据里不可见」是节选截断。
+    三条都进了下一轮必查项——不改证据，这个包永远过不了。
+    """
+
+    SCHEME = (
+        "# 方案\n\n"
+        "> 课题 ID：general-x ｜ 阶段：B3 方案分解 ｜ 本文件只写 `03_scheme/scheme.md`\n"
+        "> 本轮按仲裁意见修补了 K4b 稳定性退化阈值的定义\n\n"
+        "## 一、S1：建模\n\n"
+        "**方法**。用紧束缚模型构造哈密顿量 [ref:Demo2026ref1]。\n\n"
+        "**输入**。晶格常数 a = 4.0 Å。\n\n"
+        "**输出**。能带表。\n\n"
+        "**判据**。带隙数值与文献相差 ≤ 5%。\n\n"
+        "## 二、S5：向 rt-TDDFT 层级的迁移\n\n"
+        "**方法**。迁移对象是约束结构，不是网络权重 [ref:Demo2026ref1]。\n\n"
+        "**输入**。S1 的参数化族。\n\n"
+        "**输出**。两层级 K1 验收对照表。\n\n"
+        "**K4b：稳定性退化阈值（本轮锁定的判定闭环）**。迁移成立的判据不能只说「两层级均出现"
+        "可量化稳定性退化」——必须写成数字。阈值：**Δ_degrad ≥ 0.5 且 bootstrap 95% 置信区间不包含 0** "
+        "方计为出现稳定性退化。\n\n"
+        "## 三、S7：收尾\n\n"
+        "**方法**。汇总前两步的结论，写成一份总结报告。\n\n"
+        "**输入**。S1 与 S5 的输出。\n\n"
+        "**输出**。一页总结报告。\n\n"
+        "## 九、里程碑\n\n"
+        "**首月路线**。第 1 周做 S1 定型；第 2 周跑 S5 的消融对照。\n\n"
+        "## 十、遗留项\n\n"
+        "- **缺口 1**：已在 S5 第 2 段解决，K4b 阈值写成 Δ_degrad ≥ 0.5。这是 writer 的自述，不能当证据。\n"
+    )
+    GAP = "S5判据显式标注「（缺）」：迁移到rt-TDDFT的稳定性退化判定（K4b阈值）在证据中未落地"
+
+    def _pkg(self, slug: str) -> str:
+        tid = self._register(slug=slug)["topic_id"]
+        d = Path(tstate.topic_dir(tid))
+        (d / "03_scheme").mkdir(parents=True, exist_ok=True)
+        (d / "03_scheme" / "scheme.md").write_text(self.SCHEME, encoding="utf-8")
+        (d / "02_problem").mkdir(parents=True, exist_ok=True)
+        (d / "02_problem" / "problem.md").write_text("# 问题定位\n\n## 一句话陈述\n\nX 是否成立？\n", encoding="utf-8")
+        return tid
+
+    @staticmethod
+    def _tdir(tid: str) -> Path:
+        return Path(tstate.topic_dir(tid))
+
+    @staticmethod
+    def _line(text: str, head: str) -> str:
+        hits = [ln for ln in text.splitlines() if ln.strip().startswith(head)]
+        return hits[0] if hits else ""
+
+    def test_step_without_criteria_field_shows_sentences_not_missing(self):
+        """没单列「判据」字段但正文里有判据：给出句子并说明来源，不再写「（缺）」。"""
+        tid = self._pkg("arb-ev-fallback")
+        ev = arbiter.build_evidence(self._tdir(tid))
+        s5 = self._line(ev, "S5 判据")
+        self.assertIn("本步未单列「判据」字段", s5)
+        self.assertIn("Δ_degrad ≥ 0.5", s5)
+        self.assertNotIn("（缺）", s5)
+        s1 = self._line(ev, "S1 判据")
+        self.assertIn("≤ 5%", s1)
+        self.assertNotIn("本步未单列", s1, "有「判据」字段的步骤写法不变")
+        # 连判定 / 阈值字样都没有的步骤，仍然如实写「（缺）」
+        self.assertTrue(self._line(ev, "S7 判据").strip().endswith("（缺）"))
+
+    def test_gap_context_retrieves_step_text_and_skips_self_report(self):
+        """必查缺口附上 S5 里写 K4b 的那段；修改说明与「遗留项」里的自述不附。"""
+        tid = self._pkg("arb-ev-ctx")
+        ctx = arbiter.gap_context(self._tdir(tid), [self.GAP])
+        body = ctx.split("\n", 1)[1]
+        self.assertIn("K4b：稳定性退化阈值", body, body)
+        self.assertIn("【缺口 1 相关原文｜方案 S5】", body)
+        self.assertNotIn("本轮按仲裁意见修补", body, "方案开头的修改说明只是 writer 的改动清单")
+        self.assertNotIn("已在 S5 第 2 段解决", body, "遗留项里的自述不是证据")
+
+    def test_gap_context_is_empty_without_related_text_or_gaps(self):
+        tid = self._pkg("arb-ev-empty")
+        self.assertEqual(arbiter.gap_context(self._tdir(tid), []), "")
+        self.assertEqual(arbiter.gap_context(self._tdir(tid), ["zzz 完全无关的词句 qqq"]), "",
+                         "没有够相关的段落就不附，不拿无关段落充数")
+
+    def test_evidence_budget_holds_with_many_gaps(self):
+        tid = self._pkg("arb-ev-budget")
+        base = arbiter.build_evidence(self._tdir(tid))
+        full = arbiter.build_evidence(self._tdir(tid), [f"S5 稳定性退化阈值 K4b 第 {i} 条" for i in range(8)])
+        self.assertEqual(arbiter.build_evidence(self._tdir(tid), None), base, "没有缺口时不附相关原文")
+        self.assertLessEqual(len(full), arbiter._EVIDENCE_MAX + arbiter._GAP_CTX_MAX + 200)
+        self.assertGreater(len(full), len(base))
+
+    def test_arbitrate_prompt_carries_context_for_prior_gaps(self):
+        """带记忆复审：上轮点名的缺口，本轮提示词里能看到针对它的原文。"""
+        tid = self._pkg("arb-ev-prompt")
+        first = arbiter.arbitrate_all(
+            topic_ids=[tid],
+            llm_fn=lambda s, u: {"verdict": "fail", "scores": {k: 2 for k in arbiter._DIMS},
+                                 "gaps": [self.GAP], "reason": "判据缺"})["results"][0]
+        self.assertEqual(first["verdict"], "fail")
+        seen = {}
+
+        def judge(system, user):
+            seen["ctx"] = "【缺口 1 相关原文｜方案 S5】" in user and "Δ_degrad ≥ 0.5" in user
+            return {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [],
+                    "resolved": [{"gap": "1", "status": "resolved", "note": "S5 已写阈值"}],
+                    "reason": "已补"}
+
+        second = arbiter.arbitrate_all(topic_ids=[tid], llm_fn=judge)["results"][0]
+        self.assertTrue(seen["ctx"], "必查缺口的相关原文须进提示词")
+        self.assertEqual(second["verdict"], "pass", second)
+        self.assertEqual([x["status"] for x in second["resolved"]], ["resolved"])
+
+
 class TestRouteExcerpt(_FixtureBase):
     """v8.0.203 阅读路线节选与 G1 收缩。2026-12-01 事故的回归。
 
