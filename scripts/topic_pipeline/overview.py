@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional
 
 from common import load_json, now_utc
 
-from . import acceptance, arbiter, constants as _C, daily, deep_research, refcheck, snapshot, state
+from . import acceptance, arbiter, constants as _C, daily, deep_research, gap_repair, refcheck, snapshot, state
 
 OVERVIEW_NAME = "启动包总览.md"
 
@@ -117,10 +117,11 @@ FIX_ACTION = {
     "H2": "重新组装（零 LLM）",
     "G1": "压缩报告篇幅",
     "G2": "内联知识库链接（零 LLM 修复链）",
+    "G3": "整理成主报告 + 补充材料（约 8 分钟）",
 }
-ALL_CODES = ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "G1", "G2", "H1", "H2")
+ALL_CODES = ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "G1", "G2", "G3", "H1", "H2")
 #: 2026-11-27 生产实测：B1 9.8 分钟、B2 11.2 分钟（修复存量包时 13.0 分钟）、B3 8.0 分钟
-_STEP_COST_MIN = {"A1": 10, "A2": 13, "A3": 8, "A5": 8, "A6": 8, "A7": 8}
+_STEP_COST_MIN = {"A1": 10, "A2": 13, "A3": 8, "A5": 8, "A6": 8, "A7": 8, "G3": 8}
 
 
 def _audit_dir() -> Path:
@@ -197,6 +198,10 @@ def _gap_brief(result: Dict[str, Any]) -> str:
         return "；".join(bits) or "参考文献不达标"
     if code == "G1":
         return f"报告 {ev.get('report_chars', '?')} 字，超出 8000 字上限"
+    if code == "G3":
+        return f"方案主报告 {ev.get('scheme_chars', '?')} 字，超出 8000 字上限（细节移入补充材料、冗余删除）"
+    if code == "仲裁":
+        return _cell(result.get("_brief") or "出口仲裁未通过", 90)
     if code == "G2":
         return "正文内联知识库链接不足 5 个或链接损坏"
     return _cell(result.get("name"), 60)
@@ -204,9 +209,10 @@ def _gap_brief(result: Dict[str, Any]) -> str:
 
 def _fix_action(failed: List[Dict[str, Any]]) -> str:
     codes = [r["code"] for r in failed if r["code"] in FIX_ACTION]
+    extra = [r["_action"] for r in failed if r.get("_action")]
     if not codes:
-        return ""
-    text = " + ".join(FIX_ACTION[c] for c in codes)
+        return "；".join(extra)
+    text = " + ".join(FIX_ACTION[c] for c in codes) + ("；" if extra else "") + "；".join(extra)
     if len(codes) < 2:
         return text                                   # 单项：动作里已带耗时
     minutes = sum(_STEP_COST_MIN[c] for c in codes if c in _STEP_COST_MIN)
@@ -240,7 +246,8 @@ def _discovery_totals(since_day: str) -> Dict[str, int]:
 def collect() -> Dict[str, Any]:
     """汇总当前所有启动包与在途候选（零 LLM，只读）。"""
     data = state.load_state()
-    # 每个包最新一次 agent 仲裁的等级（v8.0.207）：机械验收只查结构，能不能开工以仲裁为准
+    # 每个包最新一次 agent 仲裁的等级（v8.0.207）：机械验收只查结构，能不能开工以仲裁为准。
+    # v8.0.208：达标 = 十二项全过 + 出口仲裁 pass 且结论未过期（digest 与当前文本一致）
     arb = arbiter.latest_verdicts()
     ready: List[Dict[str, Any]] = []
     for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "active"):
@@ -254,6 +261,21 @@ def collect() -> Dict[str, Any]:
         failed = [r for r in v.get("results", []) if not r.get("passed")]
         if v.get("dir_issues"):
             failed = failed + [{"code": "目录", "name": "阶段目录一致性", "evidence": "；".join(v["dir_issues"])}]
+        a = arb.get(tid) or {}
+        fresh = bool(a.get("digest")) and a.get("digest") == arbiter._scheme_digest(tdir)
+        arb_ok = a.get("verdict") == "pass" and fresh
+        if v.get("passed") and not v.get("dir_issues") and not arb_ok:
+            # 机械全过而仲裁没放行：总览里算不达标，写清是哪一种、怎么修
+            if a.get("verdict") == "pass" and not fresh:
+                brief, action = "仲裁结论已过期（此后方案或问题定位改过，须复仲裁）", "复仲裁（--arbitrate，约 10 秒）"
+            elif not a:
+                brief, action = "还没过出口仲裁", "复仲裁（--arbitrate，约 10 秒）"
+            else:
+                brief = f"出口仲裁 {a.get('verdict')}（{a.get('gaps') or 0} 条缺口）"
+                action = "带意见重研方案（--repair，约 10 分钟）"
+            failed = failed + [{"code": "仲裁", "name": "出口仲裁", "evidence": {"verdict": a.get("verdict"),
+                                                                               "stale": bool(a) and not fresh},
+                                "_brief": brief, "_action": action}]
         papers = 0
         try:
             papers = len(acceptance._cited_refs(tdir)[0])
@@ -270,15 +292,18 @@ def collect() -> Dict[str, Any]:
             "topic_id": tid, "title": rec.get("title") or tid, "stage": rec.get("stage"),
             "source": rec.get("source") or "", "created_at": str(rec.get("created_at") or ""),
             "repaired": (tdir / "_attempts").is_dir(),
+            # 首检即过（v8.0.208）：状态里没有任何计过数的失败（验收不过 / 深研缺口）。此前按有没有
+            # _attempts/ 判断，后来的完善与补节也会留下归档——近 7 天 5 个新候选被算成 0 个首检即过
+            "first_pass": not (rec.get("gap_repair_counts") or {}),
             "needs_human": bool(rec.get("needs_human")),
-            "passed": bool(v.get("passed")) and not v.get("dir_issues"),
+            "passed": bool(v.get("passed")) and not v.get("dir_issues") and arb_ok,
             "failed": failed, "problem": _problem_line(tdir, rec), "papers": papers, "chars": chars,
             "related": rec.get("related") or [],
             # 方案是 v8 原生稿，还是从 v7 项目书映射来的迁移稿（多方向并列，未必对准新问题定位）
             "scheme_native": not deep_research._scheme_is_migration_draft(tdir),
             # 参考文献核实（v8.0.171，--refcheck / 达标后自动）：一致 / 不一致 / 未核实
             "refcheck": refcheck.summary_line(refcheck.read_report(tdir).get("summary") or {}),
-            "arbitral": arb.get(tid) or {},
+            "arbitral": dict(a, fresh=fresh),
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
     disc = _latest_discovery()
@@ -303,7 +328,9 @@ def collect() -> Dict[str, Any]:
         "discovery": {k: disc.get(k) for k in ("at", "window", "proposed", "quota_left")} if disc else {},
         "config": {"discovery_weekly_quota": int(cfg.get("discovery_weekly_quota", 3) or 3),
                    "daily_quota": int(cfg.get("daily_quota") or 1),
-                   "auto_repair": bool(cfg.get("auto_repair_enabled", True))},
+                   "auto_repair": bool(cfg.get("auto_repair_enabled", True)),
+                   "arbitral_gate": bool(cfg.get("arbitral_gate", True)),
+                   "arbitral_limit": gap_repair.arbitral_repair_limit()},
     }
 
 
@@ -312,7 +339,7 @@ def _arb_cell(r: Dict[str, Any]) -> str:
     a = r.get("arbitral") or {}
     v, n = a.get("verdict"), int(a.get("gaps") or 0)
     if v == "pass":
-        return "✓ pass"
+        return "✓ pass" if a.get("fresh", True) else "◐ pass（文本已改，待复仲裁）"
     if v in ("weak", "fail"):
         icon = "◐" if v == "weak" else "✗"
         return f"{icon} {v}（{n} 条缺口）" if n else f"{icon} {v}"
@@ -337,14 +364,19 @@ def render(d: Dict[str, Any]) -> str:
         arb_line = "　｜　仲裁：pass {pass} / weak {weak} / fail {fail}　（未仲裁 {none}）".format(
             **{k: sum(1 for r in ready if (r.get("arbitral") or {}).get("verdict") == k) for k in ("pass", "weak", "fail")},
             none=len(ready) - len(grades))
+        n_queue = sum(1 for r in ready if (r.get("arbitral") or {}).get("verdict") in ("weak", "fail"))
+        if n_queue:
+            arb_line += f"　｜　优化队列 {n_queue} 个（仲裁退回待改）"
     else:
         arb_line = ""
     lines = [
         "# 课题启动包总览",
         "",
-        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A7 + G1–G2 + H1–H2，共十一项）对每个"
-        "已产出的包逐个复判，复判是只读的，不改动任何状态。达标 = 十一项全过；「仲裁」列是 agent 语义复审"
-        "的最新等级（`--arbitrate`），点名的缺口用 `--repair <课题 ID> --arbitral` 修。路径相对项目根。",
+        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A7 + G1–G3 + H1–H2，共十二项）对每个"
+        "已产出的包逐个复判，复判是只读的，不改动任何状态。达标 = 十二项全过，且出口仲裁 pass、结论未过期"
+        "（v8.0.208：agent 仲裁是出口前的审核，只管仲裁；不过的随意见退回、进入优化队列，由自动优化带意见重研后再送审）；"
+        "「仲裁」列是 agent 语义复审的最新等级——"
+        "weak / fail 用 `--repair <课题 ID>` 带意见重研，过期的用 `--arbitrate <课题 ID>` 复仲裁。路径相对项目根。",
         "",
         f"**达标可用 {len(ok)} 个**　｜　已产出、不达标 {len(bad)} 个"
         + (f"（做达标合计约 {total_fix} 分钟模型时间）" if total_fix else "")
@@ -371,12 +403,12 @@ def render(d: Dict[str, Any]) -> str:
             codes = ",".join(str(f.get("code")) for f in r["failed"])
             gaps = "；".join(_gap_brief(f) for f in r["failed"])
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {codes} | {_cell(gaps, 90)} | {_cell(_fix_action(r['failed']), 60)} |")
-        lines += ["", f"修复命令（一次一个，约 13 分钟起）：`python3 scripts/topic_pipeline.py --repair <课题 ID>`；"
-                      "先看会做什么：加 `--dry-run`。"]
+        lines += ["", "修复命令：`python3 scripts/topic_pipeline.py --repair <课题 ID>`（修到出口放行为止：机械缺口 → "
+                      "定向重研，仲裁退回 → 带意见重研）；全部一次修完：`--repair all`；先看会做什么：加 `--dry-run`。"]
     else:
         lines.append("（暂无）")
     lines += ["", "## 三、在途", ""]
-    lines.append(f"- **候选待深研 {n_q} 个**（每天 1 个，先到先研）："
+    lines.append(f"- **候选待深研 {n_q} 个**（每天 {cfg['daily_quota']} 个；先续在途的、再开新候选）："
                  + ("；".join(f"{q['title']}（`{q['topic_id']}`）" for q in d["questions"]) or "无"))
     lines.append(f"- **深研中 / 待补缺口 {n_k} 个**："
                  + ("；".join(f"{k['title']}（`{k['topic_id']}`）" for k in d["kickoff"]) or "无"))
@@ -391,18 +423,21 @@ def render(d: Dict[str, Any]) -> str:
               f"- 深研：每天 {cfg['daily_quota']} 个（`daily_quota`；队列空则不跑）；单包约 30 分钟模型时间"
               "（背景调研约 10 + 问题定位约 11 + 方案分解约 8；2026-11-27 生产实测）",
               f"- 验收不过时自动修复：{'开' if cfg['auto_repair'] else '关'}（`auto_repair_enabled`）",
+              f"- 出口前 agent 仲裁门：{'开' if cfg.get('arbitral_gate', True) else '关'}（`arbitral_gate`）；"
+              f"不过的随意见退回、进入优化队列；自动流程每个包每次至多 1 轮（带意见重研 → 再送审），"
+              f"累计至多 {cfg.get('arbitral_limit', 3)} 次（`arbitral_repair_limit`），仍不过挂 needs_human",
               "", "## 五、近 7 天产出效率", ""]
     eff = d.get("eff") or {}
     if eff:
         since = eff.get("since", "")
         new_ok = [r for r in ready if r["passed"] and r.get("source") == "daily-discovery" and r.get("created_at", "") >= since]
-        first_pass = [r for r in new_ok if not r.get("repaired")]
+        first_pass = [r for r in new_ok if r.get("first_pass")]
         repaired_all = [r for r in ready if r["passed"] and r.get("repaired")]
         new_total = int(eff.get("new_candidates", 0) or 0)
         lines.append(f"- **新候选**注册 {new_total} 个 → 其中已达标 {len(new_ok)} 个"
                      f"（首检即过 {len(first_pass)} 个，自动修复后达标 {len(new_ok) - len(first_pass)} 个），"
                      f"其余 {max(0, new_total - len(new_ok))} 个在队列 / 深研中 / 不达标")
-        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后十一项全过的全部启动包）")
+        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后十二项全过且出口仲裁 pass 的全部启动包）")
         disc = eff.get("discovery") or {}
         proposed = int(disc.get("proposed", 0) or 0)
         registered = int(disc.get("registered", 0) or 0)
@@ -429,7 +464,7 @@ def render(d: Dict[str, Any]) -> str:
                         f"的记录——同一角色会被不同流程使用，账本里分不出来）" if unt["n"] else "")
                      + f"；失败 {fail} 次。文献链等直接 LLM 调用 {eff.get('llm_calls', 0)} 次 {eff.get('llm_minutes', 0):.0f} 分钟")
         lines += ["", "口径：模型时间取自计量账本 `memory/usage/step-usage-*.jsonl`（agent 耗时，不含其内部 token 用量）；"
-                      "新候选按注册时间计，首检即过 = 课题目录下没有 `_attempts/`。"]
+                      "新候选按注册时间计，首检即过 = 状态里没有任何计过数的失败（验收不过或深研缺口）。"]
     lines += ["", "---", "",
               "由 `python3 scripts/topic_pipeline.py --overview` 生成（零 LLM）；每日深研、问题发现、`--repair` 之后自动刷新。"]
     return "\n".join(lines) + "\n"

@@ -178,6 +178,20 @@ class _FixtureBase(unittest.TestCase):
 
         return runner
 
+    def _touch_scheme(self, tid: str, profile: str, mark: int) -> None:
+        """mock runner 每次写出同一份稿子；真实的重研会改文本——稿子没改（digest 相同）出口仲裁不复议，
+        所以 writer 跑完后补一行修改记录，模拟「按意见改了」。"""
+        if profile == "writer":
+            p = Path(tstate.topic_dir(tid)) / "03_scheme" / "scheme.md"
+            p.write_text(p.read_text(encoding="utf-8") + f"\n\n本轮修改记录（第 {mark} 次）：S7 已改为独立于 S6 的观测模型 + 留出验证。\n",
+                         encoding="utf-8")
+
+    def _arb_pass(self, tid: str, reply=None):
+        """给包记一次出口仲裁（缺省 pass）。v8.0.208 起达标 = 机械全过 + 出口仲裁 pass（结论未过期）。"""
+        fn = reply or (lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
+                                     "gaps": [], "reason": "可开工"})
+        return arbiter.arbitrate_all(topic_ids=[tid], llm_fn=fn)["results"][0]
+
     def _register(self, title="贝里曲率偶极谐波探测", slug="berry-dipole-probe", problem=None, **kw):
         return registration.register_question(
             title=title, problem=problem or "非中心对称固体中偶极贡献能否分离", source="test",
@@ -386,7 +400,9 @@ class TestGapRepair(_FixtureBase):
 
         def runner(profile, prompt, timeout=900):
             prompts.append((profile, prompt))
-            return base(profile, prompt, timeout)
+            r = base(profile, prompt, timeout)
+            self._touch_scheme(tid, profile, len(prompts))
+            return r
 
         res = gap_repair.auto_repair(tid, runner=runner)
         self.assertTrue(res["acted"], res)
@@ -1504,7 +1520,7 @@ class TestArbiterMemory(_FixtureBase):
         self.assertEqual(len(files), 2, f"重跑不得覆盖: {files}")
         self.assertEqual(a["results"][0]["digest"], b["results"][0]["digest"])
         self.assertEqual(len(a["results"][0]["digest"]), 16)
-        self.assertEqual(a["report"]["arbiter_version"], "v2")
+        self.assertEqual(a["report"]["arbiter_version"], "v3")
 
     def test_resolve_table_matches_paraphrased_rulings(self):
         """v8.0.206：判官不带序号、用自己的话改写缺口——按词组重合度对回去。
@@ -1557,7 +1573,7 @@ class TestArbiterMemory(_FixtureBase):
                                        "gaps": [gap], "reason": "循环验证"})
         note = gap_repair.arbitral_note(tid, "scheme")
         self.assertIn(gap, note, "仲裁缺口须进重研说明")
-        self.assertIn("回到被点名的步骤正文里改", note)
+        self.assertIn("到被点名的步骤正文里改", note)
         self.assertIn("时间预算", note, "v8.0.204：定向修补要交代时间预算，不许拿整段时限去跑自写模拟")
         self.assertEqual(gap_repair.arbitral_note(tid, "problem"), "", "仲裁缺口只随方案步骤走")
 
@@ -1572,8 +1588,9 @@ class TestArbiterMemory(_FixtureBase):
              contextlib.redirect_stdout(buf):
             rc = cli._repair_one(tid, dry_run=False, arbitral=True)
         self.assertEqual(rc, 0, buf.getvalue())
-        self.assertEqual([p for p in prompts if "语义仲裁点名的缺口" in p], prompts[-1:] and [prompts[-1]])
-        self.assertIn("✓ 定向重研 scheme", buf.getvalue())
+        self.assertEqual([p for p in prompts if "出口仲裁未通过" in p], prompts[-1:] and [prompts[-1]])
+        self.assertIn("≤ 8000 字", prompts[-1], "v8.0.208：退回重研也要守方案篇幅上限")
+        self.assertIn("✓ 带意见重研方案（第 1 次）", buf.getvalue())
         self.assertTrue(list((self._tdir(tid) / "_attempts").glob("*/03_scheme/scheme.md")), "原稿归档")
         self.assertTrue(acceptance.check_topic(tid, dry_run=True)["verdict"]["passed"], "修完仍须机械验收全过")
 
@@ -1629,6 +1646,10 @@ class TestArbiterEvidence(_FixtureBase):
     def _pkg(self, slug: str) -> str:
         tid = self._register(slug=slug)["topic_id"]
         d = Path(tstate.topic_dir(tid))
+        # v8.0.208：篇幅上限内的方案走全文形态；本类的用例验的是超限存量稿的节选形态，锁在节选
+        patcher = mock.patch.object(arbiter, "full_scheme_mode", return_value=False)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         (d / "03_scheme").mkdir(parents=True, exist_ok=True)
         (d / "03_scheme" / "scheme.md").write_text(self.SCHEME, encoding="utf-8")
         (d / "02_problem").mkdir(parents=True, exist_ok=True)
@@ -2137,7 +2158,7 @@ class TestForcedRepair(_FixtureBase):
             rc = cli.main(["--repair", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("十一项全过，达标", out)
+        self.assertIn("十二项全过", out)
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertFalse(rec.get("needs_human"), "达标后挂起标记清掉")
         self.assertEqual(rec.get("check_gaps"), [])
@@ -2154,7 +2175,8 @@ class TestOverview(_FixtureBase):
     """启动包总览：一页看清达标 / 不达标 / 在途；只读复判；落盘并随快照提交。"""
 
     def test_arbitration_grade_column(self):
-        """v8.0.207：达标表带最新一次 agent 仲裁的等级；非 pass 的排前面；作废的报告不算。"""
+        """v8.0.207：达标表带最新一次 agent 仲裁的等级；v8.0.208：机械全过而仲裁非 pass 的算不达标，
+        列在「不达标」表里并写清怎么修；文本改过的 pass 不再算达标；作废的报告不算。"""
         from topic_pipeline import overview
         ids = []
         for slug in ("arb-a", "arb-b"):
@@ -2164,22 +2186,27 @@ class TestOverview(_FixtureBase):
             acceptance.check_topic(tid, count_failures=False)          # 晋级 ready
             ids.append(tid)
         ids.sort()
-        pass_fn = lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},  # noqa: E731
-                                "gaps": [], "reason": "ok"}
         weak_fn = lambda s, u: {"verdict": "weak", "scores": {k: 4 for k in arbiter._DIMS},  # noqa: E731
                                 "gaps": ["S2 判据的分母未写明"], "reason": "补强"}
-        arbiter.arbitrate_all(topic_ids=[ids[0]], llm_fn=pass_fn)
-        arbiter.arbitrate_all(topic_ids=[ids[1]], llm_fn=weak_fn)
+        self._arb_pass(ids[0])
+        self._arb_pass(ids[1], weak_fn)
         d = overview.collect()
+        self.assertEqual([r["topic_id"] for r in d["ready"] if r["passed"]], [ids[0]], "机械全过 + 仲裁 pass 才算达标")
+        self.assertEqual([r["topic_id"] for r in d["ready"] if not r["passed"]], [ids[1]])
         text = overview.render(d)
         table = text.split("## 一、达标可用", 1)[1].split("## 二、", 1)[0]
-        self.assertLess(table.index(f"`{ids[1]}`"), table.index(f"`{ids[0]}`"), "仲裁非 pass 的排在达标表前面")
+        bad = text.split("## 二、已产出、不达标", 1)[1].split("## 三、", 1)[0]
+        self.assertIn(f"`{ids[0]}`", table)
         self.assertIn("| 方案 | 文献核实 | 仲裁 | 报告 |", text)
-        self.assertIn("◐ weak（1 条缺口）", text)
-        self.assertIn("✓ pass", text)
+        self.assertIn("✓ pass", table)
+        self.assertIn(f"`{ids[1]}`", bad, "仲裁 weak 的列在不达标表里")
+        self.assertIn("出口仲裁 weak（1 条缺口）", bad)
+        self.assertIn("带意见重研方案（--repair，约 10 分钟）", bad)
+        self.assertIn("**达标可用 1 个**", text)
+        self.assertIn("已产出、不达标 1 个", text)
         self.assertIn("仲裁：pass 1 / weak 1 / fail 0", text)
-        self.assertIn("A1–A7 + G1–G2 + H1–H2", text, "表头写现行验收规则")
-        # 作废 weak 那份报告 → 回到「未仲裁」
+        self.assertIn("A1–A7 + G1–G3 + H1–H2", text, "表头写现行验收规则")
+        # 作废 weak 那份报告 → 回到「未仲裁」：仍不算达标，修法变成复仲裁
         audit = constants.TOPICS_ROOT / "_audit"
         hit = [p for p in audit.glob("arbiter-*.json")
                if (json.loads(p.read_text(encoding="utf-8")).get("results") or [{}])[0].get("topic_id") == ids[1]]
@@ -2188,8 +2215,17 @@ class TestOverview(_FixtureBase):
         rep.update(voided=True, voided_reason="测试作废")
         hit[0].write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
         text2 = overview.render(overview.collect())
-        self.assertIn("—（未仲裁）", text2)
+        self.assertIn("还没过出口仲裁", text2, "没有有效仲裁记录的不算达标，写明还没过出口仲裁")
+        self.assertIn("复仲裁（--arbitrate，约 10 秒）", text2)
         self.assertIn("仲裁：pass 1 / weak 0 / fail 0　（未仲裁 1）", text2)
+        # 此后文本改过 → pass 的结论过期，不再算达标
+        sch = Path(tstate.topic_dir(ids[0])) / "03_scheme" / "scheme.md"
+        sch.write_text(sch.read_text(encoding="utf-8") + "\n## 遗留项\n\n- 无。\n", encoding="utf-8")
+        text3 = overview.render(overview.collect())
+        self.assertIn("**达标可用 0 个**", text3)
+        self.assertIn("仲裁结论已过期", text3)
+        self.assertEqual(overview._arb_cell({"arbitral": {"verdict": "pass", "fresh": False}}),
+                         "◐ pass（文本已改，待复仲裁）")
 
     def test_render_counts_and_sections(self):
         from topic_pipeline import overview
@@ -2197,6 +2233,7 @@ class TestOverview(_FixtureBase):
         deep_research.deep_dive(good, runner=self._mock_runner(good))
         assemble.assemble_report(good)
         acceptance.check_topic(good, count_failures=False)                 # 晋级 ready
+        self._arb_pass(good)                                                 # v8.0.208：达标 = 机械全过 + 仲裁 pass
         bad = self._register(title="带缺口的课题乙", problem="乙课题能否做成", slug="gap-b")["topic_id"]
         deep_research.deep_dive(bad, runner=self._mock_runner(bad))
         # ≥200 字节才被当作存在的文件；陈述不是问句、且没有新颖性对照
@@ -2346,7 +2383,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         self.assertIn("待修复的启动包 1 个", out)
         self.assertIn(bad, out)
         self.assertNotIn(f"定向重研", out.split(good)[0].split("\n", 1)[1] if good in out else "", "已达标的不会被重研")
-        self.assertIn("十一项全过，达标", out)
+        self.assertIn("十二项全过", out)
         self.assertFalse(tstate.get_topic(tstate.load_state(), bad)["needs_human"])
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -2527,6 +2564,7 @@ class TestOverviewEfficiency(_FixtureBase):
         deep_research.deep_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)
         acceptance.check_topic(tid, count_failures=False)
+        self._arb_pass(tid)                       # v8.0.208：达标 = 机械全过 + 出口仲裁 pass
         # 问题发现的统计取自审计记录（collect 会读 _audit/discovery-<日期>.json），所以放一份真实的
         import datetime as _dt
         audit = self.root / "_audit"
@@ -2701,6 +2739,7 @@ class TestRefcheck(_FixtureBase):
             rc = cli.main(["--refcheck", "all"])
         self.assertEqual(rc, 0, buf.getvalue())
         self.assertTrue((tdir / refcheck.REPORT_REL).exists(), "all 覆盖全部已产出的启动包")
+        self._arb_pass(tid)                       # v8.0.208：达标 = 机械全过 + 出口仲裁 pass
         text = overview.render(overview.collect())
         self.assertIn("一致 1/4（不一致 3）", text, "总览的达标表带文献核实")
 
@@ -3299,7 +3338,7 @@ class TestRefcheck(_FixtureBase):
                 rc = cli.main(["--refine", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("完善后复检：十一项全过，达标", out)
+        self.assertIn("完善后复检：十二项全过", out)
         tdir = Path(tstate.topic_dir(tid))              # 复检全过 → 已从 kickoff 晋级 ready，重新定位目录
         self.assertEqual([c[0] for c in calls[n_before:]], ["researcher", "writer"], "只重做 B1 与 B3，不动问题定位")
         self.assertIn("对准它", calls[n_before][1], "重研 B1 带对准新问题的说明")
@@ -3490,7 +3529,7 @@ class TestWriteGuard(_FixtureBase):
         self.assertEqual((manifest["profile"], manifest["note"]), ("writer", "深研 scheme"))
 
     def test_agent_prompts_state_the_write_boundary(self):
-        """提示词先把话说清楚：只写课题目录；觉得管线不对，写进产物的「遗留项」，不动手改。"""
+        """提示词先把话说清楚：只写课题目录；觉得管线不对，写进课题目录的 pipeline-notes.md（不进方案），不动手改。"""
         from topic_pipeline import card, deep_research, gap_repair
         tid = self._register()["topic_id"]
         tdir = Path(tstate.topic_dir(tid))
@@ -3498,7 +3537,509 @@ class TestWriteGuard(_FixtureBase):
         self.assertIn("【写入边界】只写课题目录", prompt)
         self.assertIn("不要动手改", prompt)
         self.assertIn("临时脚本写到系统临时目录", prompt)
-        self.assertIn("也不得改项目代码、脚本与配置", gap_repair.gap_note("scheme", {"evidence": {"A3": "存在缺判据的步骤"}}, tdir))
+        gn = gap_repair.gap_note("scheme", {"evidence": {"A3": "存在缺判据的步骤"}}, tdir)
+        self.assertIn("也不得改项目代码、脚本与配置", gn)
+        self.assertIn("pipeline-notes.md", gn)
+        self.assertIn("pipeline-notes.md", prompt, "管线观察有专门的去处，不占方案的篇幅")
+        self.assertNotIn("「遗留项」里写明", prompt)
+
+
+class TestExitGate(_FixtureBase):
+    """v8.0.208 出口前仲裁门 + 优化队列 + 方案主报告篇幅上限 + 撰写规范。
+
+    用户裁决 2026-12-03：「agent 仲裁作为出口前的审核，不达标则随意见退回，由自动优化继续修改。
+    方案整体不超过 8 千字。」此前仲裁只在人工 `--arbitrate` 时跑、不进每日流程；方案 2.8–6.7 万字（不含空白），
+    判官只看得到节选；`--repair --arbitral` 会拿早已解决的旧缺口去重研。
+    """
+
+    GAP = "S7 以 S6 前向引擎构造似然再与 S6 比较，属循环验证；改成独立于 S6 的观测模型 + 留出验证"
+
+    @staticmethod
+    def _pass(system, user, gaps=None, resolved=None):
+        out = {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": gaps or [],
+               "suggestions": [], "reason": "可开工"}
+        if resolved is not None:
+            out["resolved"] = resolved
+        return out
+
+    @staticmethod
+    def _weak(gap, resolved=None):
+        def fn(system, user):
+            out = {"verdict": "weak", "scores": {k: 3 if k == "方案可操作" else 5 for k in arbiter._DIMS},
+                   "gaps": [gap], "reason": "方案可操作有一处不满足"}
+            if resolved is not None:
+                out["resolved"] = resolved
+            return out
+        return fn
+
+    def _resolved(self, gap):
+        return [{"gap": gap, "status": "resolved", "note": "S7 已改成独立验证"}]
+
+    def _pkg(self, slug: str) -> str:
+        """机械全过、还在 kickoff 的包（每个 slug 一份，问题文本各不相同，过新颖性硬门）。"""
+        tid = self._register(title=f"出口门课题 {slug}", problem=f"{slug} 课题：能否用圆偏振太赫兹调控反铁磁畴",
+                             slug=slug)["topic_id"]
+        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        assemble.assemble_report(tid)
+        return tid
+
+    def _scheme(self, tid: str) -> Path:
+        return Path(tstate.topic_dir(tid)) / "03_scheme" / "scheme.md"
+
+    # ---------------------------------------------------------------- 出口门
+    def test_gate_pass_promotes_and_records_a_report(self):
+        tid = self._pkg("gate-pass")
+        seen = []
+
+        def judge(system, user):
+            seen.append((system, user))
+            return self._pass(system, user)
+        chk = acceptance.check_topic(tid, gate=True, llm_fn=judge)
+        self.assertTrue(chk["verdict"]["passed"] and chk["verdict"]["exit_passed"], chk)
+        self.assertEqual(chk["verdict"]["arbitration"]["verdict"], "pass")
+        self.assertNotIn("returned", chk)
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["stage"], "ready")
+        self.assertEqual((rec["arbitral_gaps"], rec["arbitration"]["verdict"]), ([], "pass"))
+        self.assertIn("出口仲裁 pass", (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8"))
+        reports = list((self.root / "_audit").glob("arbiter-*.json"))
+        self.assertEqual(len(reports), 1, "出口仲裁落报告——带记忆复审以它为准")
+        self.assertEqual(json.loads(reports[0].read_text(encoding="utf-8"))["arbiter_version"], "v3")
+        system, user = seen[0]
+        self.assertIn("出口审核 agent", system)
+        self.assertIn("【方案全文】", user, "限内的方案给判官看全文")
+        self.assertIn("【评分口径】", system)
+        self.assertIn("pass 才放行", system)
+
+    def test_gate_weak_returns_the_package_with_opinions(self):
+        tid = self._pkg("gate-weak")
+        chk = acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        self.assertTrue(chk["returned"] and not chk.get("held"), chk)
+        self.assertTrue(chk["verdict"]["passed"], "机械验收是过的")
+        self.assertFalse(chk["verdict"]["exit_passed"])
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["stage"], "kickoff", "不过仲裁不晋级")
+        self.assertEqual(rec["arbitral_gaps"], [self.GAP], "意见原样落状态")
+        self.assertEqual(rec["arbitration"]["verdict"], "weak")
+        self.assertFalse(rec.get("needs_human"))
+        card = (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8")
+        self.assertIn("出口仲裁 weak：退回修改（1 条意见）→ 进入优化队列", card)
+        self.assertTrue(rec.get("optimize_queued_at") and acceptance.in_opt_queue(tid), "退回 = 入优化队列")
+        kc = json.loads((Path(tstate.topic_dir(tid)) / "kickoff-check.json").read_text(encoding="utf-8"))
+        self.assertEqual(kc["arbitration"]["verdict"], "weak")
+        # 稿子没改过：再查一次沿用记录在案的退回结论，不重复调判官
+        seen2 = []
+        chk1 = acceptance.check_topic(tid, gate=True, llm_fn=lambda s, u: seen2.append(1) or self._pass(s, u))
+        self.assertEqual((seen2, chk1["returned"], chk1["verdict"]["arbitration"].get("recorded")), ([], True, True))
+        q = daily.queue_head(2)
+        self.assertEqual((q[0]["topic_id"], q[0]["why"]), (tid, "仲裁退回待修"), "被退回的包次日续修")
+        # 干跑：同样调判官，但不落盘、不写状态
+        tid2 = self._pkg("gate-dry")
+        chk2 = acceptance.check_topic(tid2, dry_run=True, gate=True, llm_fn=self._weak(self.GAP))
+        self.assertTrue(chk2["returned"] and chk2["dry_run"])
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid2).get("arbitral_gaps"), None, "dry-run 不写状态")
+
+    def test_gate_unjudged_holds_and_gate_off_keeps_old_behavior(self):
+        tid = self._pkg("gate-unj")
+        boom = lambda s, u: (_ for _ in ()).throw(RuntimeError("接口抖动"))   # noqa: E731
+        chk = acceptance.check_topic(tid, gate=True, llm_fn=boom)
+        self.assertTrue(chk["held"] and not chk.get("returned"), chk)
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["stage"], "kickoff", "未判不许带着没审的包晋级")
+        self.assertEqual(rec["arbitral_gaps"], [], "未判没有意见可修")
+        self.assertEqual(rec["arbitration"]["verdict"], "unjudged")
+        q = daily.queue_head(2)
+        self.assertEqual((q[0]["topic_id"], q[0]["why"]), (tid, "待出口仲裁"), "下次运行重试仲裁")
+        # 门关着：不调判官，机械全过即晋级（回归保险丝下的原行为）
+        tid2 = self._pkg("gate-off")
+        chk2 = acceptance.check_topic(tid2, gate=False, llm_fn=boom)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid2)["stage"], "ready")
+        self.assertNotIn("arbitration", chk2["verdict"])
+        self.assertTrue(chk2["verdict"]["exit_passed"])
+        tid3 = self._pkg("gate-fuse")
+        acceptance.check_topic(tid3, llm_fn=boom)                    # 夹具置位了 LINSAI_NO_LLM：缺省跳过
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid3)["stage"], "ready")
+        self.assertFalse(arbiter.exit_gate_on(None), "保险丝置位 → 门关")
+        self.assertTrue(arbiter.exit_gate_on(True), "显式打开优先")
+        with mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "", "LINSAI_NO_HERMES": ""}), \
+                mock.patch("common.load_json", return_value={"arbitral_gate": True}):
+            self.assertTrue(arbiter.exit_gate_on(None), "生产进程按配置，缺省开")
+        with mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "", "LINSAI_NO_HERMES": ""}), \
+                mock.patch("common.load_json", return_value={"arbitral_gate": False}):
+            self.assertFalse(arbiter.exit_gate_on(None), "配置可一键关")
+
+    # ---------------------------------------------------------------- 优化队列
+    def test_returned_package_is_queued_and_one_optimization_round_passes(self):
+        from topic_pipeline import exit_review
+        tid = self._pkg("loop-ok")
+        seen, prompts = [], []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append((profile, prompt))
+            r = base(profile, prompt, timeout)
+            self._touch_scheme(tid, profile, len(prompts))
+            return r
+
+        def judge(system, user):
+            seen.append(user)
+            if len(seen) == 1:
+                return self._weak(self.GAP)(system, user)
+            return self._pass(system, user, resolved=self._resolved(self.GAP))
+        chk = acceptance.check_topic(tid, gate=True, llm_fn=judge)
+        self.assertTrue(chk["returned"] and acceptance.in_opt_queue(tid))
+        chk, log = exit_review.fix_until_pass(tid, chk, runner=runner, gate=True, llm_fn=judge, count_failures=True)
+        self.assertTrue(chk["verdict"]["exit_passed"], chk)
+        self.assertFalse(chk["fix"]["queued"] or acceptance.in_opt_queue(tid), "放行 = 出队")
+        self.assertNotIn("optimize_queued_at", tstate.get_topic(tstate.load_state(), tid))
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
+        self.assertEqual([p for p, _ in prompts], ["writer"], "只重研方案分解，不动背景与问题定位")
+        note = prompts[0][1]
+        self.assertIn(self.GAP, note, "意见原文进重研提示词")
+        self.assertIn("出口仲裁未通过", note)
+        self.assertIn("≤ 8000 字", note, "退回重研也要守方案篇幅上限")
+        self.assertIn("最小必要修改", note)
+        self.assertEqual(len(log["arbitral"]), 1)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["arbitral_repair_counts"], 1)
+        self.assertTrue(list((Path(tstate.topic_dir(tid)) / "_attempts").glob("*/03_scheme/scheme.md")), "原稿归档")
+        self.assertIn("必查项", seen[1], "第二轮带着上一轮的意见逐条裁定")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["arbitral_gaps"], [], "放行后没有待修意见")
+
+    def test_loop_parks_the_package_when_opinions_survive_the_limit(self):
+        from topic_pipeline import exit_review
+        tid = self._pkg("loop-cap")
+        still = self._weak(self.GAP, resolved=[{"gap": self.GAP, "status": "open", "note": "原段落未改"}])
+        chk = acceptance.check_topic(tid, gate=True, llm_fn=still)
+        prompts = []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append(profile)
+            r = base(profile, prompt, timeout)
+            self._touch_scheme(tid, profile, len(prompts))
+            return r
+        with mock.patch.object(gap_repair, "arbitral_repair_limit", return_value=1):
+            chk, log = exit_review.fix_until_pass(tid, chk, runner=runner, gate=True, llm_fn=still, count_failures=True)
+            self.assertTrue(chk["returned"] and chk["fix"]["queued"], "本次 1 轮没过：留在优化队列")
+            self.assertFalse(log["exhausted"] or tstate.get_topic(tstate.load_state(), tid).get("needs_human"))
+            self.assertEqual(len(log["arbitral"]), 1, "自动流程每个包每次至多 1 轮")
+            chk, log = exit_review.fix_until_pass(tid, chk, runner=runner, gate=True, llm_fn=still, count_failures=True)
+        self.assertTrue(log["exhausted"] and chk["returned"])
+        self.assertEqual(prompts, ["writer"], "计次上限 1：只重研一次；下一次运行发现计满，不再重研")
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["stage"], "kickoff")
+        self.assertTrue(rec["needs_human"] and rec["arbitral_exhausted"], "修满仍不过 → 出队、等人裁决")
+        self.assertEqual(rec["arbitral_repair_counts"], 1)
+        self.assertFalse(acceptance.in_opt_queue(tid), "计满出队（意见仍留在状态里供人看）")
+        self.assertNotIn("optimize_queued_at", rec)
+        self.assertIn("needs_human", (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8"))
+        self.assertEqual([i for i in daily.queue_head(5) if i["topic_id"] == tid], [], "挂起后不再进每日队列")
+        # 一次机械缺口不许把「仲裁计次用满」的挂起清掉（needs_human 只置不清）
+        (Path(tstate.topic_dir(tid)) / "03_scheme" / "kb-methods-pack.md").unlink()
+        acceptance.check_topic(tid, count_failures=True)
+        self.assertTrue(tstate.get_topic(tstate.load_state(), tid)["needs_human"])
+        # 人要修的：--repair 不受计次约束，放行后清挂起
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        gap_repair.heal_orphan_archive(Path(tstate.topic_dir(tid)))
+        good = self._pass
+        with mock.patch.object(deep_research, "run_hermes", self._mock_runner(tid)), \
+                mock.patch.object(acceptance, "arbitrate_for_exit", side_effect=lambda topic_id, gate=None, llm_fn=None, dry_run=False: self._fake_arbitration(topic_id, good, self.GAP)), \
+                mock.patch.object(exit_review, "gate_on", return_value=True), \
+                mock.patch.object(snapshot, "commit_topics", return_value={"ok": True, "files": []}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rc = cli._repair_one(tid, dry_run=False)
+        self.assertEqual(rc, 0)
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["stage"], "ready")
+        self.assertFalse(rec["needs_human"] or rec.get("arbitral_exhausted"))
+
+    def _fake_arbitration(self, topic_id, reply, prior_gap):
+        """在保险丝置位的测试进程里跑一次「真」仲裁：落报告，第二轮起对旧缺口裁定已解决。"""
+        def judge(system, user):
+            out = reply(system, user)
+            if "必查项" in system + user and "resolved" not in out:
+                out["resolved"] = self._resolved(prior_gap)
+            return out
+        run = arbiter.arbitrate_all([topic_id], llm_fn=judge)
+        r = run["results"][0]
+        return {"verdict": r["verdict"], "scores": r["scores"], "gaps": r["gaps"], "reason": r["reason"],
+                "digest": r["digest"], "report": run["report_file"]}
+
+    def test_daily_runs_the_gate_and_the_loop(self):
+        tid = self._register(slug="daily-gate")["topic_id"]
+        seen, prompts = [], []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append(profile)
+            r = base(profile, prompt, timeout)
+            self._touch_scheme(tid, profile, len(prompts))
+            return r
+
+        def judge(system, user):
+            seen.append(1)
+            if len(seen) == 1:
+                return self._weak(self.GAP)(system, user)
+            return self._pass(system, user, resolved=self._resolved(self.GAP))
+        out = daily.run_daily(runner=runner, llm_fn=judge, gate=True)
+        r = out["results"][0]
+        self.assertTrue(r["check"]["passed"] and r["check"]["exit_passed"], r)
+        self.assertEqual(r["check"]["arbitration"]["verdict"], "pass")
+        self.assertIn("✓ 全过（仲裁退回 → 带意见重研 1 次 → 仲裁 pass）", out["summary"])
+        self.assertEqual(prompts, ["researcher", "analyst", "writer", "writer"])
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["arbitral_repair_counts"], 1)
+
+    def test_daily_continues_a_returned_package_before_new_candidates(self):
+        tid = self._pkg("cont-pending")
+        acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        other = self._register(title="另一个课题", problem="另一个课题：二维材料声子谱的第一性原理计算流程", slug="cont-new")
+        self.assertTrue(other["registered"], other)
+        prompts, seen = [], []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append(profile)
+            r = base(profile, prompt, timeout)
+            self._touch_scheme(tid, profile, len(prompts))
+            return r
+
+        def judge(system, user):
+            seen.append(1)
+            return self._pass(system, user, resolved=self._resolved(self.GAP))
+        out = daily.run_daily(runner=runner, llm_fn=judge, gate=True)
+        self.assertEqual(out["results"][0]["topic_id"], tid, "在途的排在新候选前面")
+        self.assertEqual(out["results"][0]["why"], "仲裁退回待修")
+        self.assertEqual(prompts, ["writer"], "三步产物齐全：不空跑深研")
+        self.assertEqual(len(seen), 1, "不对没改过的文本先仲裁一次")
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
+
+    def test_queue_continues_in_flight_packages_first(self):
+        tid = self._pkg("queue-pend")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"arbitral_gaps": ["意见"]})
+            tstate.save_state(d)
+        other = self._register(title="排队候选", problem="排队候选：能否用飞秒脉冲探测莫尔超晶格的能带重构", slug="queue-new")
+        q = daily.queue_head(2)
+        self.assertEqual([x["topic_id"] for x in q], [tid, other["topic_id"]])
+        self.assertEqual(q[0]["why"], "仲裁退回待修")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"arbitral_gaps": [], "deep_dive_gaps": ["background"]})
+            tstate.save_state(d)
+        self.assertEqual(daily.queue_head(1)[0]["why"], "深研缺口 background", "API 错误断在半路的包同样优先续研")
+
+    def test_daily_reports_agent_failure_instead_of_ok(self):
+        import contextlib
+        import io
+        from topic_pipeline import cli
+        tid = self._register(slug="api-dead")["topic_id"]
+
+        def runner(profile, prompt, timeout=900):
+            return {"success": False, "error": "API 错误特征命中: API call failed", "elapsed_s": 1.0}
+        out = daily.run_daily(runner=runner)
+        self.assertEqual(out["run_failed"][0]["topic_id"], tid)
+        self.assertIn("✗ 深研未产出: background", out["summary"])
+        buf = io.StringIO()
+        with mock.patch.object(daily, "run_daily", return_value=out), contextlib.redirect_stdout(buf):
+            rc = cli.main(["--daily"])
+        self.assertEqual(rc, 1, "agent 运行出错不得以 0 退出——此前 cron 状态显示 ok，产出是零")
+        self.assertIn("agent 运行出错", buf.getvalue())
+        self.assertEqual(daily.queue_head(3)[0]["topic_id"], tid, "失败的包第二天排在最前面续研")
+
+    # ---------------------------------------------------------------- 旧缺口漏洞
+    def test_arbitral_gaps_follow_the_latest_record_not_the_last_failure(self):
+        tid = self._pkg("latest")
+        self._arb_pass(tid, self._weak(self.GAP))
+        self.assertEqual(gap_repair.arbitral_gaps(tid)["open"], [self.GAP])
+        self._arb_pass(tid, lambda s, u: self._pass(s, u, resolved=self._resolved(self.GAP)))
+        self.assertEqual(gap_repair.arbitral_gaps(tid)["open"], [], "已 pass 的包没有待修意见")
+        self.assertEqual(gap_repair.arbitral_note(tid, "scheme"), "")
+
+    # ---------------------------------------------------------------- 方案篇幅上限
+    def test_g3_is_a_hard_limit_with_a_shrink_path(self):
+        from topic_pipeline import overview
+        tid = self._pkg("g3")
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        self.assertEqual(len(v["results"]), 12, "A1–A7 + G1–G3 + H1–H2")
+        self.assertEqual([r["code"] for r in v["results"] if not r["passed"]], [])
+        sch = self._scheme(tid)
+        sch.write_text(sch.read_text(encoding="utf-8") + "\n" + "推导细节。" * 2000, encoding="utf-8")   # 一万字
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        g3 = next(r for r in v["results"] if r["code"] == "G3")
+        self.assertFalse(g3["passed"])
+        self.assertIn("字 > 8000 字上限", g3["gaps"][0])
+        self.assertFalse(v["passed"])
+        tdir = Path(tstate.topic_dir(tid))
+        p = gap_repair.plan(tdir, {}, verdict={"results": v["results"]})
+        self.assertEqual(p["research"], ["scheme"], "超限 → 整理成主报告 + 补充材料")
+        arch = Path("/x/_attempts/T/03_scheme/scheme.md")
+        note = gap_repair.gap_note("scheme", p, tdir, archived_scheme=arch)
+        self.assertIn("去冗余，不是压字数", note)
+        self.assertIn(str(arch), note)
+        self.assertIn("不合并步骤、不删步骤、不删判据", note)
+        # 机械不过的包留在 kickoff；放进已产出后总览把它列进「不达标」并写清怎么修
+        tstate.transition(tid, "ready", "测试：放进已产出")
+        self._arb_pass(tid)
+        text = overview.render(overview.collect())
+        self.assertIn("字，超出 8000 字上限", text)
+        self.assertIn("整理成主报告 + 补充材料", text, "总览写清怎么修")
+        self.assertIn("细节移入补充材料", text)
+        self.assertEqual([r["code"] for r in overview.collect()["ready"][0]["failed"]], ["G3"])
+
+    def test_shrink_repair_brings_the_scheme_back_within_the_limit(self):
+        tid = self._pkg("g3-fix")
+        sch = self._scheme(tid)
+        sch.write_text(sch.read_text(encoding="utf-8") + "\n" + "推导细节。" * 2000, encoding="utf-8")
+        assemble.assemble_report(tid)
+        prompts = []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append(prompt)
+            return base(profile, prompt, timeout)
+        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
+        res = gap_repair.auto_repair(tid, runner=runner, force=True, verdict=v)
+        self.assertTrue(res["acted"], res)
+        self.assertEqual([(x["step"], x["codes"]) for x in res["research"]], [("scheme", "G3")])
+        self.assertIn("去冗余，不是压字数", prompts[0])
+        self.assertIn("_attempts/", prompts[0], "提示词指出归档的原稿")
+        supp = Path(tstate.topic_dir(tid)) / "03_scheme" / "scheme-supplement.md"
+        self.assertTrue(supp.exists(), "原稿全文转入补充材料（复制不删除）")
+        self.assertIn("推导细节。" * 50, supp.read_text(encoding="utf-8"), "补充材料保留原稿细节")
+        self.assertIn(str(supp), prompts[0], "提示词指出补充材料的位置")
+        self.assertIn("只做下面三件事", prompts[0])
+        self.assertIn("先把主报告的全部节写齐", prompts[0], "整理：先写齐，再按清单删")
+        self.assertIn("限时 40 分钟", prompts[0], "整理长方案比常规重研多 15 分钟")
+        self.assertIn("【现状——按这张表删】", prompts[0], "列出各节字数 / 预算，删起来有抓手")
+        table = prompts[0].split("按这张表删", 1)[1]
+        self.assertIn("前置要求 100", table[:900], "追加的推导细节落在最后一节（前置要求），清单点得到")
+        self.assertIn("（超 ", table, "写明超了多少")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]["passed"])
+        self.assertTrue(list((Path(tstate.topic_dir(tid)) / "_attempts").glob("*/03_scheme/scheme.md")), "超限的原稿归档，不删除")
+        self.assertIn("03_scheme/scheme-supplement.md", (Path(tstate.topic_dir(tid)) / "00_README.md").read_text(encoding="utf-8"), "README 的文件地图列出补充材料")
+        # 第二次整理：补充材料已在 → 不重写，只做修补（按清单删 / 补缺的节）
+        sch.write_text(sch.read_text(encoding="utf-8") + "\n" + "推导细节。" * 2000, encoding="utf-8")
+        assemble.assemble_report(tid)
+        prompts2 = []
+        v2 = acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]
+        res2 = gap_repair.auto_repair(tid, runner=lambda p, q, t=900: prompts2.append(q) or base(p, q, t),
+                                      force=True, verdict=v2)
+        self.assertTrue(res2["acted"], res2)
+        self.assertIn("只做修补", prompts2[0])
+        self.assertIn("【现状——按这张表删】", prompts2[0])
+        self.assertNotIn("只做下面三件事", prompts2[0])
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]["passed"])
+        self.assertTrue(arbiter.full_scheme_mode(Path(tstate.topic_dir(tid))), "压到限内 → 判官审全文")
+
+    # ---------------------------------------------------------------- 判官：全文 + 评分口径
+    def test_evidence_gives_the_judge_the_whole_scheme_within_the_limit(self):
+        tid = self._pkg("ev-full")
+        tdir = Path(tstate.topic_dir(tid))
+        ev = arbiter.build_evidence(tdir)
+        self.assertIn("【方案全文】", ev)
+        self.assertIn("【问题定位全文】", ev)
+        self.assertIn("## 前置要求", ev, "方案末尾的小节也在——节选形态下看不到")
+        self.assertNotIn("【方案步骤】", ev)
+        self.assertNotIn("（节选）", ev.split("【方案全文】", 1)[1])
+        self.assertEqual(arbiter.arbitrate_topic(tid, llm_fn=self._pass, dry_run=True)["mode"], "full")
+        self._scheme(tid).write_text(self._scheme(tid).read_text(encoding="utf-8") + "\n" + "推导细节。" * 2000, encoding="utf-8")
+        assemble.assemble_report(tid)
+        ev2 = arbiter.build_evidence(tdir)
+        self.assertIn("【方案步骤】", ev2, "超限的存量稿仍走节选形态")
+        self.assertLessEqual(len(ev2), arbiter._EVIDENCE_MAX + 200)
+        self.assertEqual(arbiter.arbitrate_topic(tid, llm_fn=self._pass, dry_run=True)["mode"], "excerpt")
+
+    def test_judge_sees_the_supplement_outline_not_its_full_text(self):
+        tid = self._pkg("ev-supp")
+        tdir = Path(tstate.topic_dir(tid))
+        self.assertNotIn("【补充材料目录】", arbiter.build_evidence(tdir), "没有补充材料就不附目录")
+        seen = []
+
+        def judge(system, user):
+            seen.append((system, user))
+            return self._pass(system, user)
+        supp = tdir / arbiter.SUPPLEMENT_REL
+        supp.write_text(
+            "# 方案补充材料\n\n## 七、参数溯源说明\n\nK11 的定义式。\n\n### S1 样品与基线参数表\n\n"
+            "| 参数 | 值 |\n\n```text\n## 代码块里的井号不是标题\n```\n\n## " + "很长的节名\n\n" + "细节。" * 50,
+            encoding="utf-8")
+        ev = arbiter.build_evidence(tdir)
+        self.assertIn("【补充材料目录】", ev)
+        self.assertIn("- 七、参数溯源说明 · 8 字", ev)
+        self.assertIn("  - S1 样品与基线参数表 · 19 字", ev, "子节缩进一级（代码块里的内容也计入字数）")
+        self.assertNotIn("不是标题", ev, "代码块里的井号不算标题")
+        self.assertNotIn("K11 的定义式", ev.split("【补充材料目录】", 1)[1], "只给目录，不给补充材料全文")
+        out = arbiter.arbitrate_topic(tid, llm_fn=judge, dry_run=True)
+        self.assertEqual((out["verdict"], out["mode"]), ("pass", "full"))
+        system, user = seen[0]
+        self.assertIn("【补充材料目录】", user)
+        self.assertIn("补充材料只给目录", system, "交代判官：细节指向补充材料不算缺失")
+        self.assertIn(arbiter.SUPPLEMENT_REL, ev)
+
+    def test_digest_covers_the_supplement(self):
+        tid = self._pkg("digest-supp")
+        tdir = Path(tstate.topic_dir(tid))
+        d0 = arbiter._scheme_digest(tdir)
+        supp = tdir / arbiter.SUPPLEMENT_REL
+        supp.write_text("# 方案补充材料\n\n## 七、参数溯源说明\n\nK11 的定义式。\n", encoding="utf-8")
+        d1 = arbiter._scheme_digest(tdir)
+        self.assertNotEqual(d0, d1, "有了补充材料：哈希要变")
+        supp.write_text(supp.read_text(encoding="utf-8") + "\n补充一行。\n", encoding="utf-8")
+        self.assertNotEqual(arbiter._scheme_digest(tdir), d1, "只改补充材料也算稿子改过——要重新送审")
+        supp.unlink()
+        self.assertEqual(arbiter._scheme_digest(tdir), d0, "没有补充材料时算法与此前一致")
+
+    def test_verdict_cannot_exceed_the_judges_own_scores(self):
+        tid = self._pkg("scores")
+        full = {k: 5 for k in arbiter._DIMS}
+        three = lambda s, u: {"verdict": "pass", "scores": {**full, "方法可复现": 3}, "gaps": [], "reason": "x"}   # noqa: E731
+        two = lambda s, u: {"verdict": "pass", "scores": {**full, "方案可操作": 2}, "gaps": [], "reason": "x"}   # noqa: E731
+        weak5 = lambda s, u: {"verdict": "weak", "scores": full, "gaps": ["建议"], "reason": "x"}   # noqa: E731
+        pass4 = lambda s, u: {"verdict": "pass", "scores": {k: 4 for k in arbiter._DIMS}, "gaps": [], "reason": "x"}   # noqa: E731
+        noscore = lambda s, u: {"verdict": "weak", "scores": {}, "gaps": ["x"], "reason": "x"}   # noqa: E731
+        run = lambda fn: arbiter.arbitrate_topic(tid, llm_fn=fn, dry_run=True)["verdict"]   # noqa: E731
+        self.assertEqual(run(three), "weak", "pass 的定义是五维均 ≥4")
+        self.assertEqual(run(two), "fail")
+        self.assertEqual(run(weak5), "weak", "只往下压，不往上抬")
+        self.assertEqual(run(pass4), "pass")
+        self.assertEqual(run(noscore), "weak", "分数缺失时不动 verdict")
+        long_gap = "意见" * 300
+        r = arbiter.arbitrate_topic(tid, llm_fn=self._weak(long_gap), dry_run=True)
+        self.assertGreater(len(r["gaps"][0]), 160, "意见要写清位置 / 缺什么 / 怎么算解决，160 字不够")
+        self.assertLessEqual(len(r["gaps"][0]), arbiter._GAP_MAX)
+
+    def test_writer_and_judge_share_the_writing_standard(self):
+        tid = self._register(slug="standard")["topic_id"]
+        tdir = Path(tstate.topic_dir(tid))
+        p = deep_research._prompt("scheme", tdir, {"title": "t", "problem": "p"})
+        for s in ("【启动包撰写规范", "≤ 8000 字", "## 判据口径表", "闭环不循环", "【篇幅是结果，不是目标】",
+                  "方案字数(不含空白)", "## 预期结果与成功图景", "### 结果分析与对照"):
+            self.assertIn(s, p, s)
+        self.assertNotIn("质量递进链", p, "v7 多轮优化环的技能节不再注入")
+        p2 = deep_research._prompt("problem", tdir, {"title": "t", "problem": "p"})
+        self.assertIn("【问题定位撰写规范", p2)
+        self.assertIn("≤ 3000 字", p2)
+        self.assertIn("先读背景材料", p2)
+        seen = []
+        arbiter.arbitrate_topic(tid, llm_fn=lambda s, u: seen.append(s) or self._pass(s, u), dry_run=True)
+        system = seen[0]
+        for s in ("出口审核 agent", "【评分口径】", "【不算缺陷", "【算缺陷】", "【意见的写法】", "suggestions", "循环验证"):
+            self.assertIn(s, system, s)
+        # 字数不是目的：判官有「规范简洁」一维，审的是冗余内容与写作风格
+        self.assertIn("规范简洁", system)
+        self.assertIn("推导过程与公式细节", system, "冗余清单进判官口径")
+        self.assertIn("不是字数", system)
+        self.assertIn('"规范简洁": n', system, "输出格式的分数含第六维")
+        self.assertEqual(len(arbiter._DIMS), 6)
+        self.assertIn("篇幅是结果", p)
+        self.assertIn("不写什么：冗余内容", p)
 
 
 if __name__ == "__main__":

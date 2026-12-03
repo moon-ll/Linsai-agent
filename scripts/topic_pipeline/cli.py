@@ -6,9 +6,9 @@
     python3 scripts/topic_pipeline.py --daily                     # 每日深研 worker
     python3 scripts/topic_pipeline.py --deep-dive <topic_id>      # 手动深研
     python3 scripts/topic_pipeline.py --assemble <topic_id>       # 手动组装
-    python3 scripts/topic_pipeline.py --check <topic_id>          # 验收自检
+    python3 scripts/topic_pipeline.py --check <topic_id>          # 验收自检（kickoff 包全过后过出口仲裁，pass 才晋级）
     python3 scripts/topic_pipeline.py --check-all                 # 全量自检（人工复检，不计补齐次数）
-    python3 scripts/topic_pipeline.py --repair <topic_id> [--dry-run]  # 把不达标的启动包修达标（人工触发）
+    python3 scripts/topic_pipeline.py --repair <topic_id>|all [--dry-run]  # 修到出口放行：机械缺口 → 定向重研；仲裁退回 → 带意见重研
     python3 scripts/topic_pipeline.py --overview [--dry-run]     # 启动包总览：达标 / 不达标 / 在途
     python3 scripts/topic_pipeline.py --refcheck <topic_id>|all   # 参考文献核实（只查不改）
     python3 scripts/topic_pipeline.py --discover [--dry-run]     # 每日问题发现（cron 入口）
@@ -27,7 +27,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -63,126 +63,157 @@ def _print_board() -> int:
     return 0
 
 
-def _repair_arbitral(tid: str, dry_run: bool, arb: Dict[str, Any],
-                     gap_repair, overview, snapshot) -> int:
-    """机械验收全过、仅有仲裁缺口时的修复（v8.0.200）：只为仲裁点名的内容重研方案分解。
+def _print_arbitration(v: Dict[str, Any], indent: str = "  ") -> None:
+    """打印一次出口仲裁的结论与意见。"""
+    arb = v.get("arbitration") or {}
+    if not arb:
+        return
+    mark = {"pass": "✓", "weak": "◐", "fail": "✗", "unjudged": "○"}.get(arb.get("verdict"), "○")
+    scores = arb.get("scores") or {}
+    line = f"{indent}{mark} 出口仲裁 {arb.get('verdict')}"
+    if scores:
+        line += "（" + " / ".join(f"{k} {s}" for k, s in scores.items()) + "）"
+    if arb.get("reason"):
+        line += f"  {str(arb['reason'])[:90]}"
+    print(line)
+    for g in arb.get("gaps") or []:
+        print(f"{indent}    · {str(g)[:170]}")
 
-    auto_repair 在「机械验收全过」时没有可修的判据，会直接跳过——这里绕开 plan，
-    直接走一次 B3，把仍 open 的仲裁缺口写进提示词。归档 / 移回 / 失败语义与常规修复相同。
+
+def _print_fix_log(tid: str, log: Dict[str, Any], v: Dict[str, Any], dry_run: bool) -> None:
+    """打印一次修复的日志：机械修复（定向重研 / 零 LLM 链 / 补条目）与优化队列的带意见重研方案。"""
+    v = v or {}
+    for rep in log["mechanical"]:
+        p = rep.get("plan") or {}
+        if dry_run:
+            print(f"○ (预览) {tid} 机械缺口将定向重研: {','.join(p.get('research') or []) or '无'}"
+                  f"｜ 零 LLM 修复链: {'是' if p.get('zero_llm') else '否'}"
+                  f"｜ 补缺失条目: {'如有悬空引用' if p.get('missing_entries') else '否'}")
+            for r in v.get("results", []):
+                if not r.get("passed"):
+                    print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+            if rep.get("skipped"):
+                print("  ○", rep["skipped"])
+        for r in rep.get("research") or []:
+            print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
+                  + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
+        if rep.get("zero_llm"):
+            print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
+        fill = rep.get("missing_entries")
+        if fill:
+            if fill.get("added"):
+                print(f"  ✓ 补缺失条目 {len(fill['added'])} 个: {', '.join(fill['added'])[:120]}")
+            if fill.get("downgraded"):
+                print(f"  ◐ {len(fill['downgraded'])} 处引用核实不到，改为文字标注: {', '.join(fill['downgraded'])[:120]}")
+            if fill.get("error"):
+                print(f"  ✗ 补缺失条目未完成: {fill['error']}")
+        if rep.get("error"):
+            print("  ✗", rep["error"])
+    for res in log["arbitral"]:
+        if res.get("dry_run"):
+            print(f"  ○ (预览) 将为 {len(res.get('opinions') or [])} 条仲裁意见重研方案")
+            for g in res.get("opinions") or []:
+                print(f"      · {str(g)[:150]}")
+            continue
+        if res.get("nothing"):
+            continue
+        print(f"  {'✓' if res.get('ok') else '✗'} 带意见重研方案（第 {res.get('round')} 次）"
+              + ("，原稿已归档到 _attempts/" if res.get("ok") else "，未产出，原稿已移回: " + str(res.get("error", ""))[:80]))
+
+
+def _repair_one(tid: str, dry_run: bool, arbitral: bool = False, optimize_rounds: Optional[int] = None) -> int:
+    """把一个启动包做成达标（--repair <topic_id>）：机械缺口修到机械全过，再清空该包的优化队列。
+
+    机械缺口 → 定向重研 / 零 LLM 链；机械全过 → 送审（判官只判）；被退回 → 入优化队列 →
+    带意见重研方案 → 重组装 → 复检 → 再送审，至多 arbitral_repair_limit 轮（v8.0.208，
+    exit_review.fix_until_pass）。已在 ready 的包，文本改过或仲裁不是 pass 的，也会送审并接着修。
+    不受 needs_human / 补齐次数限制（是人要修的）；阶段目录冲突仍会拦下。
+    返回 0 = 出口放行（机械全过 + 仲裁 pass；或预览成功）。
+    optimize_rounds：本次至多几轮优化（缺省清空队列，上限 arbitral_repair_limit）；批量过一遍时设 1，
+    被退回的留给下一次 --repair。
+
+    arbitral：v8.0.200 的开关。v8.0.208 起修复一律处理仲裁退回，参数只为兼容旧调用保留。
     """
-    from . import deep_research
-    t0 = time.time()
-    extra = gap_repair.arbitral_note(tid, "scheme")
-    if dry_run:
-        print(f"○ (预览) {tid} 将为 {len(arb['open'])} 条仲裁缺口定向重研: scheme")
-        for g in arb["open"]:
-            print(f"    · {g[:110]}")
-        return 0
-    tdir = Path(state.topic_dir(tid) or "")
-    gap_repair.heal_orphan_archive(tdir)          # 上次被打断留下的空位先移回
-    stamp = state._now().replace("-", "").replace(":", "")
-    moved = gap_repair._archive(tdir, "scheme", stamp)
-    try:
-        res = deep_research.deep_dive(tid, steps=["scheme"], dry_run=False, note=extra,
-                                      usage_tag="仲裁修复")
-    except Exception as e:  # noqa: BLE001 —— 失败不打断，原稿移回
-        res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": ["scheme"]}
-    ok = "scheme" not in (res.get("gaps") or [])
-    if ok:
-        print(f"  ✓ 定向重研 scheme（仲裁缺口 {len(arb['open'])} 条），原稿已归档到 _attempts/")
-    else:
-        gap_repair._restore(tdir, moved)
-        print("  ✗ 定向重研 scheme（仲裁缺口），未产出，原稿已移回: " + str(res.get("error", ""))[:100])
-        return 1
-    assemble.assemble_report(tid)
-    v = acceptance.check_topic(tid, count_failures=False)["verdict"]
-    print(f"{'✓' if v['passed'] else '◐'} {tid} 仲裁修复后复检："
-          f"{'十一项全过，达标' if v['passed'] else '机械验收出现缺口'}（耗时 {round(time.time() - t0)} 秒）")
-    for r in v["results"]:
-        if not r["passed"]:
-            print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
-    sc = snapshot.commit_topics([tid], f"topics: 仲裁缺口修复 {tid}", extra_paths=[overview.refresh_path()])
-    if sc.get("error"):
-        print(f"  ✗ 生产数据提交失败（产出不受影响，须人工补提交）: {sc['error'][:120]}")
-    return 0 if v["passed"] else 1
-
-
-def _repair_one(tid: str, dry_run: bool, arbitral: bool = False) -> int:
-    """把一个不达标的启动包做成达标的（--repair <topic_id>）。
-
-    流程：复检（不计次）→ 修复 → 重新组装 → 复检 → 提交 → 刷新总览。不受 needs_human /
-    补齐次数限制（是人要修的）；阶段目录冲突仍会拦下。返回 0 = 达标（或预览成功）。
-
-    arbitral（v8.0.200）：机械验收已过、但语义仲裁点名了未解决缺口时，仍重研方案分解
-    （B3），把仲裁缺口写进重研提示词。仲裁缺口不进机械验收，所以常规 --repair 会在
-    「已达标」处直接返回，缺口永远没人改。
-    """
-    from . import gap_repair, overview, snapshot
+    from . import exit_review, gap_repair, overview, snapshot
     chk = acceptance.check_topic(tid, dry_run=dry_run, count_failures=False)
     if not chk.get("success"):
         print("✗", chk.get("error"))
         return 1
-    arb = gap_repair.arbitral_gaps(tid) if arbitral else {"open": []}
-    if chk["verdict"].get("passed") and not chk["verdict"].get("dir_issues"):
-        if not arbitral:
-            print(f"✓ {tid} 已达标（十一项全过），无需修复")
-            return 0
-        if not arb["open"]:
-            print(f"✓ {tid} 已达标（十一项全过），仲裁无未解决缺口")
-            return 0
-        return _repair_arbitral(tid, dry_run, arb, gap_repair, overview, snapshot)
     t0 = time.time()
-    rep = gap_repair.auto_repair(tid, dry_run=dry_run, force=True, verdict=chk["verdict"],
-                                 extra_note=gap_repair.arbitral_note(tid, "scheme"))
-    if rep.get("error"):
-        print("✗", rep["error"])
-        return 1
-    if rep.get("skipped"):
-        print("○", rep["skipped"])
-        return 1
-    p = rep["plan"]
+    chk, log = exit_review.fix_until_pass(tid, chk, dry_run=dry_run, force=True,
+                                          count_failures=False, usage_tag="修复",
+                                          optimize_rounds=optimize_rounds)
+    v = chk.get("verdict") or {}
+    _print_fix_log(tid, log, v, dry_run)
     if dry_run:
-        print(f"○ (预览) {tid} 将定向重研: {','.join(p['research']) or '无'}"
-              f"｜ 零 LLM 修复链: {'是' if p['zero_llm'] else '否'}"
-              f"｜ 补缺失条目: {'如有悬空引用' if p.get('missing_entries') else '否'}")
-        for r in chk["verdict"]["results"]:
-            if not r["passed"]:
-                print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
+        if not log["mechanical"] and not log["arbitral"]:
+            print(f"○ (预览) {tid} 无需修复" if v.get("passed") else f"○ (预览) {tid} 没有可自动修复的缺口")
         return 0
-    for r in rep["research"]:
-        print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
-              + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
-    if rep.get("zero_llm"):
-        print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
-    fill = rep.get("missing_entries")
-    if fill:
-        if fill["added"]:
-            print(f"  ✓ 补缺失条目 {len(fill['added'])} 个: {', '.join(fill['added'])[:120]}")
-        if fill["downgraded"]:
-            print(f"  ◐ {len(fill['downgraded'])} 处引用核实不到，改为文字标注: {', '.join(fill['downgraded'])[:120]}")
-        if fill["error"]:
-            print(f"  ✗ 补缺失条目未完成: {fill['error']}")
-    if not rep.get("acted"):
-        print("✗ 修复未产生任何改动")
-        return 1
-    assemble.assemble_report(tid)
-    chk = acceptance.check_topic(tid, count_failures=False)
-    v = chk["verdict"]
-    if v["passed"]:
-        from . import refcheck
-        refcheck.run_after_pass(tid)            # 顺带核实文献（失败不影响修复结果）
-    print(f"{'✓' if v['passed'] else '◐'} {tid} 修复后复检：{'十一项全过，达标' if v['passed'] else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
-          f"（耗时 {round(time.time() - t0)} 秒）")
-    for r in v["results"]:
-        if not r["passed"]:
+    _print_arbitration(v)
+    if chk.get("returned"):
+        n = len(log["arbitral"])
+        print(f"◐ {tid} 出口仲裁 {('arbitration' in v) and v['arbitration'].get('verdict')}：退回修改"
+              f"（{len((v.get('arbitration') or {}).get('gaps') or [])} 条意见；本次带意见重研 {n} 次）"
+              f"→ 留在优化队列（已重研 {gap_repair.arbitral_rounds(tid)} 次，自动流程上限 "
+              f"{gap_repair.arbitral_repair_limit()} 次）（耗时 {round(time.time() - t0)} 秒）")
+    elif chk.get("held"):
+        print(f"◐ {tid} 出口仲裁未判（{str((v.get('arbitration') or {}).get('reason', ''))[:80]}）：暂不放行，稍后重试")
+    elif v.get("passed") and not log["mechanical"] and not log["arbitral"]:
+        print(f"✓ {tid} 已达标（十二项全过，出口仲裁 pass），无需修复")
+        return 0
+    elif v.get("passed"):
+        if "arbitration" in v:
+            from . import refcheck
+            refcheck.run_after_pass(tid)        # 顺带核实文献（失败不影响修复结果）
+        print(f"✓ {tid} 达标：十二项全过，出口仲裁 pass（耗时 {round(time.time() - t0)} 秒）")
+    else:
+        bad = [r for r in v.get("results", []) if not r.get("passed")]
+        print(f"◐ {tid} 修复后复检：{len(bad)} 项仍未过（耗时 {round(time.time() - t0)} 秒）")
+        for r in bad:
             print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
-    sc = snapshot.commit_topics([tid], f"topics: 缺口修复 {tid}（{'达标' if v['passed'] else '仍有缺口'}）",
-                                 extra_paths=[p for p in (overview.refresh_path(),) if p])
+    passed = bool(v.get("exit_passed")) and not chk.get("returned") and not chk.get("held")
+    sc = snapshot.commit_topics([tid], f"topics: 缺口修复 {tid}（{'达标' if passed else '仍未放行'}）",
+                                extra_paths=[q for q in (overview.refresh_path(),) if q])
     if sc.get("commit"):
         print(f"  ✓ 生产数据已提交 {sc['commit']}")
     elif sc.get("error"):
         print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
-    return 0 if v["passed"] else 1
+    return 0 if passed else 1
+
+
+def _repair_targets() -> List[Tuple[str, List[str]]]:
+    """--repair all 的对象：ready / kickoff 里还没出口放行的包，返回 [(课题, 原因…)]。
+
+    机械有缺口的；已在 ready 而仲裁不是「未过期的 pass」的（没仲裁过 / weak / fail / 此后文本改过）。
+    目标选择不调判官（check 传 gate=False，仲裁只看报告）。深研进行中的不动。
+    """
+    from . import arbiter, exit_review
+    targets: List[Tuple[str, List[str]]] = []
+    data = state.load_state()
+    gate = exit_review.gate_on(None)
+    for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "kickoff"):
+        if deep_research.deep_dive_in_progress(tid):
+            continue
+        rec_dir = state.topic_dir(tid)
+        if not rec_dir:
+            continue
+        chk = acceptance.check_topic(tid, dry_run=True, gate=False)
+        v = chk.get("verdict") or {}
+        if not chk.get("success") or v.get("dir_issues"):
+            continue
+        why: List[str] = []
+        if not v.get("passed"):
+            why.append("机械缺口 " + ",".join(str(r["code"]) for r in v.get("results", []) if not r.get("passed")))
+        if gate and (state.get_topic(data, tid) or {}).get("stage") == "ready":
+            rec = arbiter.latest_record(tid)
+            fresh_pass = bool(rec) and rec.get("verdict") == "pass" and \
+                rec.get("digest") == arbiter._scheme_digest(Path(rec_dir))
+            if not fresh_pass:
+                why.append("仲裁 " + ("未仲裁" if not rec else
+                                      ("结论已过期（文本改过）" if rec.get("verdict") == "pass" else rec.get("verdict"))))
+        if why:
+            targets.append((tid, why))
+    return targets
 
 
 def _refcheck(ids: List[str], dry_run: bool, fix: bool = False) -> int:
@@ -307,24 +338,28 @@ def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
         print("✗ 完善未产生任何改动")
         return 1
     assemble.assemble_report(tid)
+    # v8.0.208：完善改了文本，仲裁结论随之过期——统一走回路：机械有缺口先兜底修，再复仲裁；
+    # 被退回就带意见重研（force：人要修的）
+    from . import exit_review
     chk = acceptance.check_topic(tid, count_failures=False)
-    v = chk["verdict"]
-    if not v["passed"]:
-        print("  ◐ 完善后复检有缺口，走常规修复兜底")
-        _repair_one(tid, False)
-        v = acceptance.check_topic(tid, dry_run=True)["verdict"]
-    else:
-        refcheck.run_after_pass(tid)
+    chk, flog = exit_review.fix_until_pass(tid, chk, force=True, count_failures=False, usage_tag="修复")
+    v = chk.get("verdict") or {}
+    _print_fix_log(tid, flog, v, dry_run=False)
+    _print_arbitration(v)
     deep_research._clear_running(tid)
-    passed = bool(v.get("passed"))
+    passed = bool(v.get("exit_passed")) and not chk.get("returned") and not chk.get("held")
+    if passed:
+        refcheck.run_after_pass(tid)
     # 要重做的步骤里有没有没产出的（原稿已移回）：验收照过是因为旧稿结构上仍然达标，不等于完善做完了
     undone = [r["step"] for r in rep.get("research", []) if not r.get("ok")]
-    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'十一项全过，达标' if passed else str(len([r for r in v['results'] if not r['passed']])) + ' 项仍未过'}"
+    arb_state = ("，出口仲裁 pass" if "arbitration" in v else "") if passed else \
+        ("，出口仲裁退回" if chk.get("returned") else ("，出口仲裁未判" if chk.get("held") else ""))
+    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'十二项全过' + arb_state if v.get('passed') else str(len([r for r in v.get('results', []) if not r.get('passed')])) + ' 项仍未过'}"
           f"（耗时 {round(time.time() - t0)} 秒）")
     if undone:
         print(f"  ◐ 完善未完成：{'+'.join(undone)} 重研未产出，原稿已移回（验收能过是因为旧稿仍在）"
               f"——重新执行 --refine {tid} --steps {','.join(undone)}")
-    state_text = ("达标" if passed else "仍有缺口") + (f"，{'+'.join(undone)} 未重做" if undone else "")
+    state_text = ("达标" if passed else "未放行") + (f"，{'+'.join(undone)} 未重做" if undone else "")
     sc = snapshot.commit_topics([tid], f"topics: 完善（对准新问题定位重做 {'+'.join(want)}）{tid}（{state_text}）",
                                 extra_paths=[p for p in (overview.refresh_path(),) if p])
     if sc.get("commit"):
@@ -361,29 +396,21 @@ def _refine_batch(steps: List[str], dry_run: bool) -> int:
     return 0
 
 
-def _repair_batch(dry_run: bool) -> int:
-    """--repair all：把所有「已产出、不达标」的启动包逐个修达标。
+def _repair_batch(dry_run: bool, optimize_rounds: Optional[int] = None) -> int:
+    """--repair all：把所有「还没出口放行」的包逐个修到达标。
 
-    可重复执行：已达标的自动跳过（_repair_one 会报「已达标」）。连续失败 2 个即停——
+    可重复执行：已放行的自动跳过（不出现在待修复清单里）。连续失败 2 个即停——
     多半是 API 额度 / 配置类的外部故障，继续跑只会白白耗时；排查后重新执行即可，已完成的不会重做。
     深研进行中的课题不动（人工触发，见 deep_dive_in_progress）。
     """
-    targets = []
-    data = state.load_state()
-    for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "kickoff"):
-        if deep_research.deep_dive_in_progress(tid):
-            continue
-        chk = acceptance.check_topic(tid, dry_run=True)
-        v = chk.get("verdict") or {}
-        if chk.get("success") and not v.get("passed") and not v.get("dir_issues"):
-            targets.append(tid)
+    targets = _repair_targets()
     print(f"{'○ (预览)' if dry_run else '✓'} 待修复的启动包 {len(targets)} 个")
-    for tid in targets:
-        print(f"  - {tid}")
+    for tid, why in targets:
+        print(f"  - {tid}  {'；'.join(why)}")
     streak = 0
-    for i, tid in enumerate(targets, 1):
+    for i, (tid, _why) in enumerate(targets, 1):
         print(f"[{i}/{len(targets)}] {tid}")
-        rc = _repair_one(tid, dry_run)
+        rc = _repair_one(tid, dry_run, optimize_rounds=optimize_rounds)
         streak = streak + 1 if rc != 0 else 0
         if not dry_run and streak >= 2:
             print("✗ 连续 2 个修复失败，停止批处理（排查后重新执行 --repair all，已完成的不会重做）")
@@ -421,14 +448,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="完善已达标的 v7 迁移课题：对准新问题定位重做背景调研与方案分解（all=全部仍是 v7 旧稿的达标包；"
                          "--steps background,scheme 可选，默认两步；--dry-run 只看会做什么）")
     ap.add_argument("--repair", default="", metavar="TOPIC_ID|all",
-                    help="人工触发的缺口修复：把不达标的启动包做成达标的（不受挂起标记 / 次数限制；"
-                         "all = 所有已产出且不达标的包逐个修，可重复执行；--dry-run 只看会做什么）")
+                    help="修到出口放行：机械缺口 → 定向重研 / 零 LLM 链，仲裁退回 → 带意见重研方案"
+                         "（不受挂起标记 / 次数限制；all = 所有还没放行的包逐个修，可重复执行；--dry-run 只看会做什么）")
     ap.add_argument("--arbitral", action="store_true",
-                    help="配合 --repair <topic_id>：机械验收已过但语义仲裁点名了未解决缺口时，"
-                         "仍重研方案分解并把仲裁缺口写进提示词（v8.0.200）")
+                    help="（兼容保留）v8.0.208 起 --repair 一律处理出口仲裁退回：带意见重研方案分解")
     ap.add_argument("--arbitrate", default="", metavar="TOPIC_ID|all",
-                    help="ready 包的 agent 语义仲裁（v8.0.195）：按「具备开始做的完整信息」五维复审，"
-                         "只写报告不改状态（处置由人定；all=全部 ready 包；--dry-run 不落盘）")
+                    help="对已晋级的包复仲裁（v8.0.195；出口门另在验收自检里自动过）：按「具备开始做的完整信息」"
+                         "六维复审（含「规范简洁」），只写报告不改状态（处置由人定；all=全部 ready 包；--dry-run 不落盘）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
     ap.add_argument("--reject", default="", metavar="TOPIC_ID")
     ap.add_argument("--reject-reason", default="")
@@ -438,6 +464,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--setup-cron", action="store_true")
     ap.add_argument("--teardown-cron", action="store_true")
+    ap.add_argument("--optimize-rounds", type=int, default=None, metavar="N",
+                    help="配合 --repair：本次每个包至多几轮优化（带意见重研 → 再送审）；缺省清空该包的队列（上限 arbitral_repair_limit）")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-check", action="store_true")
     args = ap.parse_args(argv)
@@ -477,7 +505,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif sc.get("error"):
             print(f"  ✗ 生产数据未提交（深研产出不受影响，须人工补提交）: {sc['error']}")
             return 1
-        return 0
+        # v8.0.208：agent 运行出错（API 错误 / 超时）如实报失败。此前这种日子以 0 退出，cron 状态
+        # 显示 ok，产出却是零（2026-12-01/02 两次深研都死在背景调研）。
+        for f in res.get("run_failed") or []:
+            print(f"  ✗ agent 运行出错 {f['topic_id']}: {f['error'][:100]}（当天配额已占用，下次运行续研）")
+        return 1 if res.get("run_failed") else 0
 
     # ------------------------------------------------ 参考文献核实
     if args.refcheck:
@@ -514,8 +546,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.repair:
         # v8.0.168：把不达标的启动包做成达标的；v8.0.170：all = 批量（可重复执行）
         if args.repair == "all":
-            return _repair_batch(args.dry_run)
-        return _repair_one(args.repair, args.dry_run, arbitral=args.arbitral)
+            return _repair_batch(args.dry_run, optimize_rounds=args.optimize_rounds)
+        return _repair_one(args.repair, args.dry_run, arbitral=args.arbitral,
+                           optimize_rounds=args.optimize_rounds)
 
     # ------------------------------------------------ agent 语义仲裁（ready 包复审）
     if args.arbitrate:
@@ -565,13 +598,21 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("✗", res.get("error"))
             return 1
         v = res["verdict"]
-        icon = "✓" if v["passed"] else "✗"
-        print(f"{icon} {args.check} 验收自检：{'全过' if v['passed'] else str(len(v['gaps'])) + ' 项缺口'}")
+        icon = "✓" if v.get("exit_passed", v["passed"]) else "✗"
+        print(f"{icon} {args.check} 验收自检：{'全过' if v['passed'] else str(len(v['gaps'])) + ' 项缺口'}"
+              "（A1–A7 + G1–G3 + H1–H2，共十二项）")
         for r in v["results"]:
             print(f"  {'✓' if r['passed'] else '✗'} {r['code']} {r['name']}  {r['evidence']}")
         if v["gaps"]:
             print("  缺口:", "；".join(v["gaps"]))
-        return 0 if v["passed"] else 1
+        _print_arbitration(v)
+        if res.get("returned"):
+            print(f"  ◐ 机械全过，出口仲裁退回：意见已记入状态，每日 worker 或 --repair {args.check} 会带意见重研方案")
+        elif res.get("held"):
+            print("  ○ 出口仲裁未判：暂不晋级，下次运行重试")
+        elif v["passed"] and v.get("exit_passed"):
+            print("  ✓ 出口放行（机械全过" + ("，出口仲裁 pass）" if "arbitration" in v else "）"))
+        return 0 if v.get("exit_passed", v["passed"]) else 1
     if args.relate:
         # v8.0.164：课题间关联（共享参考文献 / 知识库页），零 LLM
         from . import related
@@ -628,7 +669,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         ids = state.list_by_stage(data, "kickoff") + state.list_by_stage(data, "ready")
         rc = 0
         for tid in ids:
-            if acceptance.check_topic(tid, count_failures=False).get("verdict", {}).get("passed"):
+            res = acceptance.check_topic(tid, count_failures=False)
+            if res.get("returned"):
+                print(f"◐ {tid} 机械全过，出口仲裁退回")
+                rc = 1
+            elif res.get("held"):
+                print(f"○ {tid} 出口仲裁未判")
+                rc = 1
+            elif res.get("verdict", {}).get("passed"):
                 print(f"✓ {tid}")
             else:
                 print(f"◐ {tid} 有缺口")

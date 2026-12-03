@@ -1,9 +1,16 @@
 # -*- coding: utf-8 -*-
-"""课题启动包管线（v8）——验收自检（A1-A7 + G1-G2 + H1-H2，零 LLM）。
+"""课题启动包管线（v8）——验收自检（A1-A7 + G1-G3 + H1-H2，零 LLM）。
 
-十一项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 自动晋级
-ready；不过 → 缺口清单写回课题卡与状态，同缺口补 2 次仍不过 → needs_human
-挂起等人裁决。
+十二项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 出口仲裁 →
+晋级 ready；机械不过 → 缺口清单写回课题卡与状态，同缺口补 2 次仍不过 →
+needs_human 挂起等人裁决。
+
+出口前仲裁门（v8.0.208，用户裁决 2026-12-03「agent 仲裁作为出口前的审核，不达标则随意见
+退回，由自动优化继续修改」）：机械全过、目录一致、还在 kickoff 的包，晋级前过一次 agent
+仲裁（arbiter）；pass 才晋级，weak / fail 退回——意见落状态 arbitral_gaps，由
+exit_review.fix_until_pass 带意见重研方案；未判（接口不可用）暂不晋级，下次运行重试。
+门在 workbench.json 的 arbitral_gate（缺省开）；回归保险丝（LINSAI_NO_LLM / LINSAI_NO_HERMES）
+置位时跳过，回归用例保持「机械全过即晋级」。
 
 v8.0.191 收紧（用户裁决：达标 = 具备开始做的完整信息）：A2 增查意义节与
 研究对象锁定；A3 增查每步方法/输入/输出要素与判据量化；新增 A5 方法完整
@@ -35,6 +42,7 @@ from .constants import (
     A7_GROUPS,
     A3_MIN_STEPS,
     A4_MIN_CITED_RATIO,
+    G3_SCHEME_MAX_CHARS,
     GAP_REPAIR_LIMIT,
     G1_REPORT_MAX_CHARS,
     G2_MIN_WIKILINKS,
@@ -790,8 +798,151 @@ def check_g2(rec: Dict[str, Any], report_text: str, tdir: Path = None) -> Dict[s
     }
 
 
-def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = True) -> Dict[str, Any]:
-    """对单个课题执行十一项验收自检；全过自动晋级 ready。
+def check_g3(tdir: Path) -> Dict[str, Any]:
+    """G3 方案篇幅（v8.0.208）：03_scheme/scheme.md（方案主报告，不含空白）≤ G3_SCHEME_MAX_CHARS。
+
+    用户裁决 2026-12-03「方案整体不超过 8 千字」，并明确「字数压缩不是目的，目的是去掉冗余内容，
+    规范内容和写作风格」「整体结构可以由主报告 + 补充材料构成」——scheme.md 是主报告，放不下的细节
+    进补充材料（03_scheme/scheme-supplement.md），冗余内容删除；去冗余由撰写规范（writing_standard）
+    与出口仲裁的「规范简洁」一维负责，这里只兜底。口径与 G1 一致（去空白后的字符数）。
+    方案缺失由 A3 报缺口，这里不重复报。
+    """
+    scheme = tdir / "03_scheme" / "scheme.md"
+    if not scheme.exists():
+        return {"code": "G3", "name": "方案篇幅", "passed": True,
+                "evidence": {"scheme_md": False, "scheme_chars": 0, "limit": G3_SCHEME_MAX_CHARS},
+                "gaps": []}
+    chars = len(re.sub(r"\s", "", scheme.read_text(encoding="utf-8")))
+    passed = chars <= G3_SCHEME_MAX_CHARS
+    return {
+        "code": "G3", "name": "方案篇幅", "passed": passed,
+        "evidence": {"scheme_md": True, "scheme_chars": chars, "limit": G3_SCHEME_MAX_CHARS},
+        "gaps": [f"方案主报告 {chars} 字 > {G3_SCHEME_MAX_CHARS} 字上限（03_scheme/scheme.md，不含空白）："
+                 "整理成主报告 + 补充材料——细节移入 03_scheme/scheme-supplement.md，冗余内容删除"
+                 ] if not passed else [],
+    }
+
+
+def recorded_arbitration(topic_id: str) -> Optional[Dict[str, Any]]:
+    """记录在案的退回结论（判官只判改过的稿子）：最新一次有效仲裁是 weak / fail、且方案与问题定位
+    此后没改过（digest 一致）时，沿用它的意见，不再调判官。要重新审，用 `--arbitrate <id>`。
+    """
+    from . import arbiter
+    try:
+        rec = arbiter.latest_record(topic_id)
+        tdir = state.topic_dir(topic_id)
+        if not rec or rec.get("verdict") not in ("weak", "fail") or not tdir:
+            return None
+        if not rec.get("digest") or rec.get("digest") != arbiter._scheme_digest(Path(tdir)):
+            return None
+    except Exception:  # noqa: BLE001 —— 读不到记录就照常送审
+        return None
+    return {"verdict": str(rec["verdict"]), "scores": rec.get("scores") or {},
+            "gaps": [str(g) for g in (rec.get("gaps") or [])], "reason": str(rec.get("reason") or "")[:120],
+            "digest": rec.get("digest"), "report": rec.get("report", ""), "recorded": True}
+
+
+def arbitrate_for_exit(topic_id: str, gate: Optional[bool] = None, llm_fn: Optional[Any] = None,
+                       dry_run: bool = False) -> Optional[Dict[str, Any]]:
+    """跑一次出口仲裁（v8.0.208）。门关着——显式 gate=False、回归保险丝置位、配置关闭——返回 None。
+
+    仲裁自身出错按「未判」处理：不许带着没审的包晋级。结论随 arbitrate_all 落报告
+    （_audit/arbiter-*.json，带记忆复审以它为准）。稿子没改过时沿用记录在案的退回结论。
+    """
+    from . import arbiter
+    if not arbiter.exit_gate_on(gate):
+        return None
+    if not dry_run:
+        cached = recorded_arbitration(topic_id)
+        if cached is not None:
+            return cached
+    report_file = ""
+    try:
+        run = arbiter.arbitrate_all([topic_id], llm_fn=llm_fn, dry_run=dry_run)
+        r = (run.get("results") or [{}])[0]
+        report_file = str(run.get("report_file") or "")
+    except Exception as e:  # noqa: BLE001
+        r = {"verdict": "unjudged", "reason": f"仲裁失败: {type(e).__name__}: {e}"}
+    return {"verdict": str(r.get("verdict") or "unjudged"), "scores": r.get("scores") or {},
+            "gaps": [str(g) for g in (r.get("gaps") or [])], "reason": str(r.get("reason") or "")[:120],
+            "digest": r.get("digest"), "report": report_file}
+
+
+def _mark_arbitration(chk: Dict[str, Any], verdict: Dict[str, Any],
+                      arbitration: Optional[Dict[str, Any]]) -> None:
+    """把仲裁结论挂到自检结果上。
+
+    exit_passed：出口放行（机械全过且仲裁 pass；门关着时等于机械全过）。
+    returned：仲裁 weak / fail，退回修改。held：未判，暂不晋级。
+    """
+    if arbitration is None:
+        chk.pop("returned", None)
+        chk.pop("held", None)
+        verdict["exit_passed"] = bool(verdict.get("passed"))
+        return
+    verdict["arbitration"] = arbitration
+    ok = arbitration.get("verdict") == "pass"
+    verdict["exit_passed"] = bool(verdict.get("passed")) and ok
+    chk["returned"] = bool(verdict.get("passed")) and not ok and arbitration.get("verdict") in ("weak", "fail")
+    chk["held"] = bool(verdict.get("passed")) and not ok and not chk["returned"]
+
+
+def in_opt_queue(topic_id: str) -> bool:
+    """该包是否在优化队列里：判官退回、意见还没改，且没有因计次用满而出队（arbitral_exhausted）。"""
+    from . import gap_repair
+    if not gap_repair.arbitral_gaps(topic_id).get("open"):
+        return False
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    return not rec.get("arbitral_exhausted")
+
+
+def record_arbitration(topic_id: str, arbitration: Dict[str, Any]) -> None:
+    """出口仲裁结论落状态（v8.0.208）。判官只判：退回 = 入优化队列，pass = 出队。
+
+    队列成员 = 状态里有待处理的意见（arbitral_gaps）；optimize_queued_at 记入队时间。
+    优化环节（exit_review.fix_until_pass）带意见重研后再送审。课题卡记一行事件
+    （沿用记录在案的结论且已在队列里的，不重复记）。
+    """
+    v = arbitration.get("verdict")
+    gaps = [str(g) for g in (arbitration.get("gaps") or [])]
+    returned = v in ("weak", "fail")
+    already = False
+    with state.state_lock():
+        data = state.load_state()
+        rec = state.upsert_topic(data, topic_id, {
+            "arbitration": {"verdict": v, "at": state._now(), "reason": arbitration.get("reason", ""),
+                            "report": arbitration.get("report", ""), "digest": arbitration.get("digest")},
+            "arbitral_gaps": gaps if returned else [],
+        })
+        if returned:
+            already = bool(rec.get("optimize_queued_at")) and bool(arbitration.get("recorded"))
+            rec.setdefault("optimize_queued_at", state._now())
+        else:
+            rec.pop("optimize_queued_at", None)
+        state.save_state(data)
+    tdir = state.topic_dir(topic_id)
+    if not tdir or already:
+        return
+    if v == "pass":
+        msg = "出口仲裁 pass"
+    elif returned:
+        msg = f"出口仲裁 {v}：退回修改（{len(gaps)} 条意见）→ 进入优化队列"
+    else:
+        msg = f"出口仲裁未判（{str(arbitration.get('reason', ''))[:60]}）：暂不晋级，下次运行重试"
+    append_card_event(Path(tdir) / "topic-card.md", f"{state._now()} {msg}")
+
+
+def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = True,
+                gate: Optional[bool] = None, llm_fn: Optional[Any] = None) -> Dict[str, Any]:
+    """对单个课题执行十二项验收自检；机械全过 → 出口仲裁 → pass 晋级 ready。
+
+    Args:
+        gate: 出口仲裁门。缺省按配置与保险丝（arbiter.exit_gate_on）；显式 True / False 用于测试与
+            需要确定行为的调用方。门开着时机械全过的 kickoff 包要过 arbiter 才晋级。
+        llm_fn: 仲裁判官的注入点（测试用）；缺省走 llm_gateway。
+
+    返回值在 verdict 之外带：returned（仲裁退回，意见在 verdict.arbitration.gaps）、
+    held（未判，暂不晋级）；verdict.exit_passed = 出口放行。
 
     v8.0.167：人工复检（count_failures=False）撞上正在进行的深研时只做预览——不落盘、不晋级、
     不搬目录。2026-11-27 实况：B3 还在跑，工作台上的「组装 + 验收自检」把课题晋级到 ready/，
@@ -800,7 +951,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
     if not dry_run and not count_failures:
         from . import deep_research
         if deep_research.deep_dive_in_progress(topic_id):
-            out = check_topic(topic_id, dry_run=True, count_failures=False)
+            out = check_topic(topic_id, dry_run=True, count_failures=False, gate=gate, llm_fn=llm_fn)
             out["deep_dive_running"] = True
             out["preview_only"] = "深研进行中：人工复检仅预览，不晋级、不落盘"
             return out
@@ -834,6 +985,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         check_a7(tdir, report_text),
         check_g1(report_chars),
         check_g2(rec, report_text, tdir),
+        check_g3(tdir),
         check_h1(tdir),
         check_h2(tdir),
     ]
@@ -853,8 +1005,16 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
     if dir_issues:
         verdict["dir_issues"] = dir_issues
 
+    # v8.0.208 出口前仲裁门：机械全过、目录一致、还在 kickoff 的包，晋级前过一次 agent 仲裁
+    arbitration = None
+    if verdict["passed"] and not dir_issues and stage == "kickoff":
+        arbitration = arbitrate_for_exit(topic_id, gate=gate, llm_fn=llm_fn, dry_run=dry_run)
+    out: Dict[str, Any] = {"success": True, "topic_id": topic_id, "verdict": verdict}
+    _mark_arbitration(out, verdict, arbitration)
+
     if dry_run:
-        return {"success": True, "dry_run": True, "verdict": verdict}
+        out["dry_run"] = True
+        return out
 
     # 自检结果落盘
     (tdir / "kickoff-check.json").write_text(
@@ -866,6 +1026,11 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
                           f"{state._now()} 阶段目录不一致，已挂 needs_human（须人工合并）: {'；'.join(dir_issues)}")
         return {"success": False, "topic_id": topic_id, "error": "；".join(dir_issues),
                 "stage_dir_conflict": True, "verdict": verdict}
+    if out.get("returned") or out.get("held"):
+        # v8.0.208：仲裁没放行——不晋级、不清挂起标记。意见落状态 arbitral_gaps，等自动优化回路
+        # （exit_review.fix_until_pass）或下一次运行；未判的没有意见可修，只等重试。
+        record_arbitration(topic_id, arbitration)
+        return out
     if verdict["passed"]:
         # v8.0.15：过检清零缺口标记对任意阶段生效——ready/active 课题复检全过时
         # 同样清残留（bsv 实例：晋级前已 in ready，旧 check_gaps 长期残留与
@@ -874,9 +1039,11 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
             data = state.load_state()
             state.upsert_topic(data, topic_id,
                                {"deep_dive_gaps": [], "check_gaps": [], "needs_human": False,
-                                "stage_dir_conflict": []})
+                                "arbitral_exhausted": False, "stage_dir_conflict": []})
             state.save_state(data)
     if verdict["passed"] and stage in ("kickoff",):
+        if arbitration is not None:
+            record_arbitration(topic_id, arbitration)
         # v8.0.1：transition 统一入口（状态 + 目录搬移一致；check 文件已落盘随目录走）
         try:
             moved = state.transition(topic_id, "ready", "验收自检全过，启动包就绪")
@@ -893,7 +1060,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         # count_failures=False：人工复检（工作台「验收自检」按钮 / 命令行 --check）。只回写缺口
         # 清单供人看，不累计「补齐次数」、不改挂起标记——那个上限约束的是自动修复的尝试次数。
         # v8.0.167 背景：2026-11-27 深研进行中，工作台按钮被点了数次，每次都对一个做了一半的包
-        # 计一次失败，几秒钟内就把课题挂成 needs_human，次日的 worker 随即跳过它。
+        # 计一次失败，几秒钟就把课题挂成 needs_human，次日的 worker 随即跳过它。
         if not count_failures:
             with state.state_lock():
                 data = state.load_state()
@@ -906,7 +1073,9 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         bumped = dict(counters)
         for g in all_gaps:
             bumped[g] = bumped.get(g, 0) + 1
-        needs_human = any(c > GAP_REPAIR_LIMIT for c in bumped.values())
+        # needs_human 在这里只置不清（v8.0.208，与 deep_research 同一口径）：此前按计数重算，
+        # 一次机械缺口会把因仲裁退回计次用满、阶段目录冲突等原因挂起的课题悄悄解除挂起。
+        needs_human = bool(rec.get("needs_human")) or any(c > GAP_REPAIR_LIMIT for c in bumped.values())
         with state.state_lock():
             data = state.load_state()
             state.upsert_topic(data, topic_id, {

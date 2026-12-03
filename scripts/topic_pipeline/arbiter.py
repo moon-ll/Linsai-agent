@@ -1,22 +1,29 @@
 # -*- coding: utf-8 -*-
-"""课题启动包管线（v8）——ready 包的 agent 语义仲裁（v8.0.195）。
+"""课题启动包管线（v8）——ready 包的 agent 语义仲裁（v8.0.195）；v8.0.208 起兼作出口门。
 
-定位：验收七项（A1-A5 + G1-G2）是零 LLM 可查证的**形式门**；本模块把「达标 = 具备
-开始做的完整信息」的**语义维度**交给 agent 复审——问题准确清晰、意义明确、研究对象
-具体、方案可操作、方法完整可复现（用户裁决 2026-11-29：关键判断不能只靠机械指标，
-引入对应 agent 执行）。每轮标准升级后可对存量 ready 包重跑。
+定位：验收十二项（A1-A7 + G1-G3 + H1-H2）是零 LLM 可查证的**形式门**；本模块把「达标 = 具备
+开始做的完整信息」的**语义维度**交给 agent 复审——问题准确清晰、意义明确、研究对象具体、
+方案可操作、方法完整可复现（用户裁决 2026-11-29：关键判断不能只靠机械指标，引入对应 agent
+执行）。评分口径与 writer 的撰写规范同源（writing_standard.judge_rubric）。每轮标准升级后可对
+存量 ready 包重跑。
 
-仲裁是**建议性的**：只写报告（`research_topics/_audit/arbiter-<日期>.json`），不改课题
-状态、不晋级、不挂起、不触发修复——处置（--repair / --refine / 放行）由人决定。
+两种用法：
+· 出口门（v8.0.208，用户裁决「agent 仲裁作为出口前的审核，不达标则随意见退回，由自动优化
+  继续修改」）：acceptance.check_topic 在机械全过的 kickoff 包晋级前调用——pass 才晋级，
+  weak / fail 退回，意见落状态 arbitral_gaps，由 exit_review.fix_until_pass 带意见重研方案；
+  未判暂不晋级。
+· 存量复审（`--arbitrate`，建议性）：只写报告（`research_topics/_audit/arbiter-*.json`），
+  不改课题状态、不晋级、不挂起、不触发修复。
 
-证据组装（每包 ≤~4KB，方案全文不进 prompt）：一句话陈述、意义节、对象/范围、步骤
-标题清单、每步判据行、方法锚点计数、判据口径表行数、验收 A4/A5 证据、文献核实状态。
+证据：问题定位在建议篇幅内给全文，否则给陈述 / 意义 / 对象的节选；方案在篇幅上限内
+（G3）给**全文**，判官审全文；超限的存量稿给按步骤截的节选（≤8000 字）。带记忆复审时，
+上一轮点名的缺口逐条裁定 resolved / open / unverifiable，仍未解决的旧缺口封顶裁决。
 
-verdict：pass（五维达标）/ weak（有补强建议但不阻塞）/ fail（语义维度实质缺失，
-建议 --repair）；LLM 失败记「未判」，不阻塞整轮。回归保险丝 LINSAI_NO_LLM。
+verdict：pass（六维均 ≥4）/ weak（有 3 分项）/ fail（有 ≤2 分的实质缺失）；LLM 失败记
+「未判」，不阻塞整轮。回归保险丝 LINSAI_NO_LLM / LINSAI_NO_HERMES。
 
 用法示例：
-    python3 scripts/topic_pipeline.py --arbitrate all            # 全部 ready 包
+    python3 scripts/topic_pipeline.py --arbitrate all            # 全部 ready 包（只写报告）
     python3 scripts/topic_pipeline.py --arbitrate <topic_id>     # 单包
     cd scripts && python3 -m topic_pipeline.arbiter              # 自检
 """
@@ -31,29 +38,69 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import acceptance, constants as _C, state
+from .writing_standard import PROBLEM_MAX_CHARS, SUPPLEMENT_REL, judge_rubric
 
 #: 证据里每段的截断长度（字符）
 _CUT = {"statement": 400, "meaning": 450, "object": 300, "criterion": 700, "method": 220, "calib": 1600}
-#: 单包证据总上限（字符）——防长方案撑爆 prompt。判据段是可操作性的核心，给足预算；
+#: 节选式证据的单包总上限（字符）——防长方案撑爆 prompt。判据段是可操作性的核心，给足预算；
 #: 2026-11-29 首轮实跑教训：判据 220 字句中硬切被 agent 当成「关键参数未钉死」（节选伪影）。
 _EVIDENCE_MAX = 8000
 #: v8.0.205：上一轮点名的缺口另附相关原文段的总预算（字符），加在 _EVIDENCE_MAX 之外。
+#: 只在节选式证据下使用——方案全文入证时判官自己就看得到全文。
 _GAP_CTX_MAX = 4500
 _GAP_CTX_PARA = 550
+#: 一条意见（gap）的保留长度（字符）。v8.0.208 起意见要写清位置 / 缺什么 / 怎么算解决，160 字不够
+_GAP_MAX = 400
 #: 相关段落的入选线。打分 = 缺口与段落的 2-gram 包含率（只比汉字部分）+ 缺口里的标识符命中
 #: （按稀有度加权，每个至多 0.3）+ 缺口点名的步骤（+0.15）。2026-12-02 用 5 个包最近一轮的
 #: 15 条真实缺口校准：每条附 3 段共 45 段，36 段直接讲被点名的事，其余 9 段沾边（同节的风险条目、
 #: 里程碑、阅读路线清单），没有无关段落。
 _GAP_CTX_MIN = 0.10
 
-_DIMS = ("问题清晰", "意义明确", "对象具体", "方案可操作", "方法可复现")
+#: 六个维度（v8.0.208 加「规范简洁」：用户裁决「字数压缩不是目的，目的是去掉冗余内容，规范内容和
+#: 写作风格」）。前五维出自用户裁决 2026-11-29（v8.0.191）。
+_DIMS = ("问题清晰", "意义明确", "对象具体", "方案可操作", "方法可复现", "规范简洁")
 #: 判定规则版本号（写进报告）：规则变了，旧报告里的结论按新规则重判，不与新一轮混比。
-#:   v1 = 纯打分；v2 = 带记忆复审（上轮 gaps 必查，未解决的旧缺口封顶裁决）
-ARBITER_VERSION = "v2"
+#:   v1 = 纯打分；v2 = 带记忆复审（上轮 gaps 必查，未解决的旧缺口封顶裁决）；
+#:   v3 = 出口门 + 评分口径与撰写规范同源（writing_standard.judge_rubric）+ 方案限内审全文
+ARBITER_VERSION = "v3"
 
 
 def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def exit_gate_on(gate: Optional[bool] = None) -> bool:
+    """出口前仲裁门是否生效（v8.0.208）：显式参数 > 回归保险丝（置位即跳过）> workbench.json 的
+    arbitral_gate（缺省开）。
+
+    保险丝置位时跳过：回归用例保持「机械全过即晋级」的原行为，测试进程零 LLM——与 sem_dedup
+    同一条纪律（夹具自己置位 LINSAI_NO_LLM，不靠入口）。生产进程不置位。
+    """
+    if gate is not None:
+        return bool(gate)
+    if os.environ.get("LINSAI_NO_LLM") or os.environ.get("LINSAI_NO_HERMES"):
+        return False
+    try:
+        from common import load_json
+        cfg = load_json(_C.PROJECT_ROOT / "memory" / "config" / "workbench.json", default={}) or {}
+        return bool(cfg.get("arbitral_gate", True))
+    except Exception:  # noqa: BLE001 —— 配置读不到按开着处理：宁可多审一次，不可漏审
+        return True
+
+
+def _nonspace(text: str) -> int:
+    return len(re.sub(r"\s", "", text or ""))
+
+
+def scheme_chars(tdir: Path) -> int:
+    f = tdir / "03_scheme" / "scheme.md"
+    return _nonspace(f.read_text(encoding="utf-8")) if f.exists() else 0
+
+
+def full_scheme_mode(tdir: Path) -> bool:
+    """方案在篇幅上限（G3）内 → 证据直接给方案全文，判官审全文；超限的存量稿走节选。"""
+    return 0 < scheme_chars(tdir) <= _C.G3_SCHEME_MAX_CHARS
 
 
 def _section(text: str, head_re: "re.Pattern[str]", limit: int) -> str:
@@ -106,14 +153,52 @@ def _report_paths() -> List[Path]:
 
 
 def _scheme_digest(tdir: Path) -> str:
-    """方案与问题定位两份文件的内容哈希——报告里记下它，任何一轮都能对回当时的文本。"""
+    """方案与问题定位的内容哈希——报告里记下它，任何一轮都能对回当时的文本。
+
+    补充材料存在时一并计入（v8.0.208）：只改了补充材料的修补也算「稿子改过」，要重新送审；
+    没有补充材料的包算法不变，与此前记录里的哈希对得上。
+    """
     import hashlib
     h = hashlib.sha256()
-    for rel in ("02_problem/problem.md", "03_scheme/scheme.md"):
+    rels = ["02_problem/problem.md", "03_scheme/scheme.md"]
+    if (tdir / SUPPLEMENT_REL).exists():
+        rels.append(SUPPLEMENT_REL)
+    for rel in rels:
         f = tdir / rel
         h.update(rel.encode("utf-8"))
         h.update(f.read_bytes() if f.exists() else b"")
     return h.hexdigest()[:16]
+
+
+def supplement_outline(tdir: Path, max_items: int = 60) -> str:
+    """补充材料的目录：只列小节标题与字数（零 LLM）。
+
+    方案 = 主报告 + 补充材料：判官审主报告全文，补充材料只给目录——核得出主报告里
+    「详见补充材料 §X」指向得到不到，又不必读上万字的全文。没有补充材料时返回空串。
+    """
+    f = tdir / SUPPLEMENT_REL
+    if not f.exists():
+        return ""
+    text = f.read_text(encoding="utf-8")
+    heads: List[Tuple[int, str, int]] = []
+    in_code = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        m = None if in_code else re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+        if m:
+            heads.append((len(m.group(1)), m.group(2), 0))
+        elif heads:
+            heads[-1] = (heads[-1][0], heads[-1][1], heads[-1][2] + _nonspace(line))
+    if not heads:
+        return (f"【补充材料目录】（{SUPPLEMENT_REL}，{_nonspace(text)} 字；没有小节标题）")
+    lines = [f"【补充材料目录】（{SUPPLEMENT_REL}，{_nonspace(text)} 字；只列小节与字数，判官不审其全文）"]
+    for level, title, chars in heads[:max_items]:
+        lines.append(f"{'  ' * max(level - 1, 0)}- {title} · {chars} 字")
+    if len(heads) > max_items:
+        lines.append(f"……（共 {len(heads)} 节，只列前 {max_items} 节）")
+    return "\n".join(lines)
 
 
 def prior_findings(topic_id: str, tdir: Path) -> Dict[str, Any]:
@@ -142,6 +227,27 @@ def prior_findings(topic_id: str, tdir: Path) -> Dict[str, Any]:
                         "digest": r.get("digest"), "gaps": r["gaps"],
                         "resolved": r.get("resolved")}
     return {}
+
+
+def latest_record(topic_id: str) -> Optional[Dict[str, Any]]:
+    """该包最新一次有效仲裁记录（v8.0.208）：跳过作废的报告，按 (at, seq) 取最后一条。
+
+    与 prior_findings 的区别：那个只找最近一次 weak / fail（带记忆复审的输入），会越过之后的
+    pass；这个取的是「现在算数的那一次」——已 pass 的包不再有未解决缺口。记录里附 report 文件名。
+    """
+    hit: Optional[Dict[str, Any]] = None
+    for path in _report_paths():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if data.get("voided"):
+            continue
+        for r in data.get("results") or []:
+            if isinstance(r, dict) and r.get("topic_id") == topic_id and r.get("verdict") in ("pass", "weak", "fail"):
+                hit = dict(r)
+                hit["report"] = path.name
+    return hit
 
 
 def _llm_enabled() -> bool:
@@ -344,22 +450,46 @@ def gap_context(tdir: Path, gaps: List[str], budget: int = _GAP_CTX_MAX) -> str:
             "writer 在「遗留项」里的自述不算证据】\n" + "\n".join(lines))
 
 
+def _acceptance_line(tdir: Path) -> str:
+    """验收 A4/A5 证据与文献核实状态一行；没有自检记录返回空串。"""
+    chk = tdir / "kickoff-check.json"
+    if not chk.exists():
+        return ""
+    try:
+        v = json.loads(chk.read_text(encoding="utf-8"))
+        ev = {r.get("code"): r.get("evidence", {}) for r in v.get("results", []) if isinstance(r, dict)}
+        a4 = ev.get("A4", {}) or {}
+        a5 = ev.get("A5", {}) or {}
+        return (f"【验收证据】A4 引用覆盖率 {a4.get('cited_ratio')}｜A5 已锚定步骤 "
+                f"{a5.get('anchored_steps')}/{a5.get('steps')}｜文献核实 {_refcheck_status(tdir)}")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def build_evidence(tdir: Path, prior_gaps: Optional[List[str]] = None) -> str:
-    """组装单包仲裁证据（≤_EVIDENCE_MAX 字符；带上一轮缺口时另附 ≤_GAP_CTX_MAX 的相关原文）。"""
+    """组装单包仲裁证据（v8.0.208 两种形态）。
+
+    · 方案在篇幅上限内（full_scheme_mode）：陈述 / 意义 / 对象的要点 + 问题定位全文（建议篇幅内）
+      + 方案**全文** + 补充材料目录（只列小节）+ 验收证据。判官审主报告全文，不附相关原文段。
+    · 超限的存量稿：节选式证据（≤_EVIDENCE_MAX）；带上一轮缺口时另附 ≤_GAP_CTX_MAX 的相关原文。
+    """
     prob = tdir / "02_problem" / "problem.md"
     sch = tdir / "03_scheme" / "scheme.md"
     ptext = prob.read_text(encoding="utf-8") if prob.exists() else ""
     stext = sch.read_text(encoding="utf-8") if sch.exists() else ""
 
-    parts: List[str] = []
-    stmt = _section(ptext, acceptance._STATEMENT_HEAD, _CUT["statement"])
-    parts.append(f"【问题一句话陈述】{stmt or '（缺）'}")
-    meaning = _section(ptext, acceptance._MEANING_HEAD, _CUT["meaning"])
-    parts.append(f"【为什么是这个问题（意义）】{meaning or '（缺）'}")
-    obj = _section(ptext, acceptance._OBJECT_HEAD, _CUT["object"])
-    if not obj:
-        obj = _section(ptext, acceptance._STATEMENT_HEAD, _CUT["object"])
-    parts.append(f"【研究对象/判定路径】{obj or '（缺）'}")
+    parts = _head_parts(ptext)
+    acc = _acceptance_line(tdir)
+    if full_scheme_mode(tdir):
+        if 0 < _nonspace(ptext) <= PROBLEM_MAX_CHARS:
+            parts.append(f"【问题定位全文】（{_nonspace(ptext)} 字，未节选）\n{ptext.strip()}")
+        parts.append(f"【方案全文】（{scheme_chars(tdir)} 字，未节选）\n{stext.strip()}")
+        outline = supplement_outline(tdir)
+        if outline:
+            parts.append(outline)
+        if acc:
+            parts.append(acc)
+        return "\n\n".join(parts)
 
     blocks = acceptance.step_blocks(stext) if stext else {}
     lines = [f"【方案步骤】共 {len(blocks)} 步：" + "；".join(f"S{k}" for k in blocks)]
@@ -385,71 +515,79 @@ def build_evidence(tdir: Path, prior_gaps: Optional[List[str]] = None) -> str:
     else:
         lines.append("【判据口径表】无")
     parts.append("\n".join(lines))
+    if acc:
+        parts.append(acc)
+    return "\n\n".join(parts)[:_EVIDENCE_MAX] + gap_context(tdir, prior_gaps)
 
-    chk = tdir / "kickoff-check.json"
-    if chk.exists():
-        try:
-            v = json.loads(chk.read_text(encoding="utf-8"))
-            ev = {r.get("code"): r.get("evidence", {}) for r in v.get("results", []) if isinstance(r, dict)}
-            a4 = ev.get("A4", {})
-            a5 = ev.get("A5", {})
-            parts.append(f"【验收证据】A4 引用覆盖率 {a4.get('cited_ratio')}｜A5 已锚定步骤 "
-                         f"{a5.get('anchored_steps')}/{a5.get('steps')}｜文献核实 {_refcheck_status(tdir)}")
-        except Exception:  # noqa: BLE001
-            pass
 
-    text = "\n\n".join(parts)
-    return text[:_EVIDENCE_MAX] + gap_context(tdir, prior_gaps)
-
+def _head_parts(ptext: str) -> List[str]:
+    """陈述 / 意义 / 对象三个要点（两种形态都带：判官先看到锚点，再看全文）。"""
+    parts: List[str] = []
+    stmt = _section(ptext, acceptance._STATEMENT_HEAD, _CUT["statement"])
+    parts.append(f"【问题一句话陈述】{stmt or '（缺）'}")
+    meaning = _section(ptext, acceptance._MEANING_HEAD, _CUT["meaning"])
+    parts.append(f"【为什么是这个问题（意义）】{meaning or '（缺）'}")
+    obj = _section(ptext, acceptance._OBJECT_HEAD, _CUT["object"])
+    if not obj:
+        obj = _section(ptext, acceptance._STATEMENT_HEAD, _CUT["object"])
+    parts.append(f"【研究对象/判定路径】{obj or '（缺）'}")
+    return parts
 
 def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool = False,
                     tdir: Optional[Path] = None) -> Dict[str, Any]:
-    """对单个 ready 包执行 agent 语义仲裁。
+    """对单个包执行 agent 语义仲裁（出口门与存量复审共用）。
 
     Args:
         tdir: 直接指定课题目录（自检/测试用）；缺省从状态总线定位。
 
     Returns:
-        {topic_id, verdict: pass|weak|fail|unjudged, scores, gaps, reason}
+        {topic_id, verdict: pass|weak|fail|unjudged, scores, gaps, suggestions, reason, digest,
+         prior_report, resolved, mode: full|excerpt}
+        gaps 是退回修改的「意见」：仍未解决的旧缺口（沿用原文）+ 判官本轮新点的；不阻塞的改进在 suggestions。
     """
     if tdir is None:
         tdir_path = state.topic_dir(topic_id)
         if tdir_path is None:
             return {"topic_id": topic_id, "verdict": "unjudged", "reason": "课题目录不存在"}
         tdir = Path(tdir_path)
+    full = full_scheme_mode(tdir)
     prior = prior_findings(topic_id, tdir) if tdir is not None else {}
-    evidence = build_evidence(tdir, prior.get("gaps"))
+    evidence = build_evidence(tdir, None if full else prior.get("gaps"))
     digest = _scheme_digest(tdir)
 
     carry = ""
-    schema_gaps = '"gaps": ["≤3条，每条说清缺什么"], '
+    schema_gaps = ('"gaps": ["导致某一维不到 4 分的问题，≤3条，每条写清位置 / 缺什么 / 怎么算解决"], '
+                   '"suggestions": ["不阻塞开工的改进，没有就给 []"], ')
     if prior.get("gaps"):
         changed = bool(prior.get("digest")) and prior["digest"] != digest
+        where = ("到方案全文里找对应内容" if full
+                 else "到上面的证据里找对应内容（每条缺口另附了按相关度检索到的原文段）")
         carry = (
             f"\n\n【上一轮仲裁点名的缺口——必查项，逐条裁定】（出处 {prior['report']}，"
             f"当时判定 {prior.get('verdict')}；{'此后方案/问题定位的文本有改动' if changed else '文本未改动'}）\n"
             + "\n".join(f"{i + 1}. {g}" for i, g in enumerate(prior["gaps"]))
-            + "\n对每一条到上面的证据里找对应内容（每条缺口另附了按相关度检索到的原文段），裁定 resolved"
-              "（已解决：证据里能看到针对它的修改）/ open（仍存在：原问题照旧，或看不到任何针对性修改）/ "
-              "unverifiable（证据与相关原文里都看不到相关段落，无法判定）。文本未改动的那几条，除非证据里"
-              "明确写了解决办法，否则一律 open。新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
-              "在 gaps 里，不得因为证据更新而略去。"
+            + f"\n对每一条{where}，裁定 resolved"
+            "（已解决：能看到针对它的修改）/ open（仍存在：原问题照旧，或看不到任何针对性修改）/ "
+            "unverifiable（证据里都找不到相关段落，无法判定）。文本未改动的那几条，除非证据里"
+            "明确写了解决办法，否则一律 open。新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
+            "在 gaps 里，不得因为证据更新而略去。"
         )
         schema_gaps = ('"resolved": [{"gap": "上轮缺口原文或其序号", "status": "resolved|open|unverifiable", '
                        '"note": "≤40字"}], ' + schema_gaps)
 
+    note = ("方案主报告全文完整给出（未节选）——主报告里的实质缺失都要指出；细节放进补充材料、"
+            "主报告一句指向是规范做法，不算缺失（补充材料只给目录：指向不到的小节才算）。" if full else
+            "证据是节选——只判证据里可见的实质缺失。")
     system = (
-        "你是课题库的启动审阅 agent。对下面这份课题启动包的证据做语义复审，"
-        "判定它是否「具备开始做的完整信息」。五维标准各 1-5 分："
-        "问题清晰（可判定、单一具体）、意义明确（现状空白与价值说清了）、对象具体"
-        "（体系/材料/观测量钉死了）、方案可操作（步骤能开工、判据可判定）、方法可复现"
-        "（方法有出处、参数有依据）。机械验收（文献量/引用可解析等）已另行通过，"
-        "你只判语义质量。注意：证据是节选——长段可能在句中截断（以「……（节选）」标记），"
-        "截断本身不算缺陷；只判证据里可见的实质缺失（缺定义、缺参数来源、缺闭环规则）。"
-        "verdict：pass（五维均 ≥4）/ weak（有 3 分项，给出补强建议，不阻塞）/ "
-        "fail（有 ≤2 分的实质缺失，建议重研对应步骤）。"
-        '只输出 JSON：{"verdict": "pass|weak|fail", "scores": {"问题清晰": n, "意义明确": n, '
-        '"对象具体": n, "方案可操作": n, "方法可复现": n}, ' + schema_gaps + '"reason": "≤80字"}'
+        "你是课题启动包的出口审核 agent。对下面这份课题启动包的证据做语义复审，"
+        "判定它是否「具备开始做的完整信息」。六维标准各 1-5 分：问题清晰、意义明确、对象具体、"
+        "方案可操作、方法可复现、规范简洁。机械验收（文献量 / 引用可解析 / 篇幅等）已另行通过，"
+        "你只判语义质量与规范。"
+        f"注意：{note}问题定位的节选以「……（节选）」标记，截断本身不算缺陷。\n"
+        + judge_rubric() + "\n"
+        "verdict：pass（六维均 ≥4）/ weak（有 3 分项）/ fail（有 ≤2 分）。\n"
+        '只输出 JSON：{"verdict": "pass|weak|fail", "scores": {'
+        + ", ".join(f'"{k}": n' for k in _DIMS) + '}, ' + schema_gaps + '"reason": "≤80字"}'
     )
     user = f"【课题】{topic_id}\n\n{evidence}{carry}"
     try:
@@ -474,6 +612,15 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         if v not in ("pass", "weak", "fail"):
             raise RuntimeError(f"未知 verdict: {v!r}")
         scores = {k: int(verdict.get("scores", {}).get(k, 0)) for k in _DIMS}
+        # 判官自报的 verdict 不得高于它自己给的分数（v8.0.208）：pass 的定义是六维均 ≥4。
+        # 只往下压、不往上抬；分数缺失（全 0）时不动 verdict。2026-12-03 复核 26 份有效报告，
+        # 没有出现过 verdict 高于分数的情况——这是道保险，不是补丁。
+        if all(scores.values()):
+            low = min(scores.values())
+            if low <= 2:
+                v = "fail"
+            elif low == 3 and v == "pass":
+                v = "weak"
         resolved = _resolve_table(prior, verdict.get("resolved"))
         # 进下一轮记忆的 gaps：仍未解决的旧缺口**沿用原文**，不被判官每轮的重述替换。
         # 判官每轮都用自己的话再说一遍，几轮下来一条具体、带出处的批评会被稀释成
@@ -482,7 +629,7 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         carried = [x["gap"] for x in resolved if x["status"] in ("open", "unverifiable")]
         fresh = []
         for g in (verdict.get("gaps") or []):
-            g = str(g)[:160]
+            g = str(g)[:_GAP_MAX]
             if not g:
                 continue
             # 是某条旧缺口的重述，或与本轮已收的另一条新缺口重复：不收
@@ -502,8 +649,9 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
                 v = "weak"
         return {"topic_id": topic_id, "verdict": v, "scores": scores,
                 "gaps": gaps, "reason": str(verdict.get("reason", ""))[:120],
+                "suggestions": [str(s)[:200] for s in (verdict.get("suggestions") or []) if str(s).strip()][:5],
                 "digest": digest, "prior_report": prior.get("report"),
-                "resolved": resolved}
+                "resolved": resolved, "mode": "full" if full else "excerpt"}
     except Exception as exc:  # noqa: BLE001 —— 单包失败不阻塞整轮
         return {"topic_id": topic_id, "verdict": "unjudged", "reason": f"仲裁失败: {str(exc)[:80]}"}
 
@@ -628,7 +776,7 @@ def arbitrate_all(topic_ids: Optional[List[str]] = None, llm_fn: Optional[Any] =
     v8.0.200 带记忆：每包带上其最近一次仲裁的 gaps 作必查项；仍有 open 的旧缺口时裁决不高于上一轮。
 
     Returns:
-        {ran, pass, weak, fail, unjudged, results: [...], report}
+    {ran, pass, weak, fail, unjudged, results: [...], report, report_file}
     """
     if topic_ids is None:
         root = _C.TOPICS_ROOT / "ready"
@@ -667,14 +815,18 @@ def arbitrate_all(topic_ids: Optional[List[str]] = None, llm_fn: Optional[Any] =
             n += 1
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {**summary, "prior_open": n_open, "results": results,
-            "report": report if not dry_run else None}
+            "report": report if not dry_run else None,
+            "report_file": path.name if (not dry_run and results) else ""}
 
 
 def latest_verdicts() -> Dict[str, Dict[str, Any]]:
     """每个包最新一次有效仲裁（v8.0.207，供总览展示）：跳过作废的报告，按 (at, seq) 取最后一条。
 
+    v8.0.208：带 digest（仲裁时方案与问题定位的内容哈希）与 at——总览据此判断结论是否过期
+    （此后文本改过就要复仲裁）。
+
     Returns:
-        {topic_id: {"verdict": pass|weak|fail, "gaps": 缺口条数, "report": 文件名}}
+        {topic_id: {"verdict": pass|weak|fail, "gaps": 缺口条数, "report": 文件名, "digest": …, "at": …}}
     """
     out: Dict[str, Dict[str, Any]] = {}
     for p in _report_paths():
@@ -687,7 +839,8 @@ def latest_verdicts() -> Dict[str, Dict[str, Any]]:
         for r in data.get("results") or []:
             if isinstance(r, dict) and r.get("topic_id") and r.get("verdict") in ("pass", "weak", "fail"):
                 out[r["topic_id"]] = {"verdict": r["verdict"], "gaps": len(r.get("gaps") or []),
-                                      "report": p.name}
+                                      "report": p.name, "digest": r.get("digest"),
+                                      "at": data.get("at") or "", "reason": r.get("reason") or ""}
     return out
 
 

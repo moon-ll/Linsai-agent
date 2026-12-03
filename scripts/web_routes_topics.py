@@ -113,7 +113,8 @@ class TopicsRoutesMixin:
                 "card": card,
                 "record": {k: rec.get(k) for k in
                            ("title", "problem", "source", "related", "migrated_from",
-                            "needs_human", "deep_dive_gaps", "gap_repair_counts", "stage_history")},
+                            "needs_human", "deep_dive_gaps", "gap_repair_counts", "stage_history",
+                            "arbitral_gaps", "arbitration", "arbitral_repair_counts")},
                 "report": report,
                 "report_chars": len(report),
                 "check": check,
@@ -240,7 +241,7 @@ class TopicsRoutesMixin:
             self._send_json({"success": False, "error": str(e)}, status=500)
 
     def _topics_check(self, parsed, body=None):
-        """运行验收自检（全过自动晋级 ready；不过只展示缺口——人工复检不计补齐次数）。"""
+        """运行验收自检（机械全过的 kickoff 包再过出口仲裁，pass 才晋级；不过只展示缺口与仲裁意见——人工复检不计补齐次数）。"""
         tid = _topic_id_from_path(parsed)
         try:
             from topic_pipeline import acceptance

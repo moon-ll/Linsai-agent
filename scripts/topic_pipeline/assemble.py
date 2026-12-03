@@ -161,19 +161,40 @@ def _route_excerpt(body: str) -> str:
     return kept + "\n\n> 全文见 `03_scheme/scheme.md`。"
 
 
+def _demote_headings(body: str, min_level: int = 4) -> str:
+    """节选进报告的节文里的小标题一律降到 #### 及以下（代码块内不动）。
+
+    报告把这一节挂在 `### <节名>` 下。方案里的小标题若也是 ###（v8.0.208 撰写规范的写法：
+    `## 启动阅读路线` 下 `### 背景入门`），进了报告就和节名平级——验收 A7 取到「同级或更高级
+    标题」为止，节文被截成空。2026-12-03 试压：方案按规范重写，报告却缺「启动阅读路线」节。
+    """
+    out: List[str] = []
+    in_fence = False
+    for line in body.split("\n"):
+        s = line.lstrip()
+        if s.startswith("```") or s.startswith("~~~"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        m = re.match(r"^(#{1,6})(\s)", line) if not in_fence else None
+        out.append("#" * max(len(m.group(1)), min_level) + line[len(m.group(1)):] if m else line)
+    return "\n".join(out)
+
+
 def _scheme_section(tdir: Path, keyword: str, limit: int = 1600) -> str:
     """scheme.md 里标题含 keyword 的节（节选进报告，v8.0.197——预期结果 / 启动阅读路线）。
 
     报告是学生读的入口；这两节与首月路线同待遇：方案里有则节选进报告，
     方案里没有则整段缺席（验收 A6/A7 如实挂缺口）。
     「启动阅读路线」按组节选（_route_excerpt），三组必齐；其余节按字符截到句边界。
+    节文里的小标题先降级（_demote_headings），免得在报告里与节名平级。
     """
     text = _read_or(tdir / "03_scheme" / "scheme.md", limit=200000)
     if "（产物缺失" in text[:20]:
         return ""
     from . import acceptance as _acc
     body = _acc._section_body(text, re.compile(rf"^#{{1,4}}\s[^\n]*{keyword}[^\n]*\n", re.M))
-    body = body.strip()
+    body = _demote_headings(body.strip())
     if not body:
         return ""
     if keyword == "启动阅读路线":
@@ -246,6 +267,9 @@ def _gen_readme(tdir: Path, title: str) -> str:
         ("04_references/references.bib", "文献库（每条带 source 溯源）"),
         ("03_scheme/kb-methods-pack.md", "知识库方法素材包（方法卡 = 参数表 + 代表作）"),
     ]
+    if (tdir / "03_scheme" / "scheme-supplement.md").exists():
+        rows.append(("03_scheme/scheme-supplement.md",
+                     "方案补充材料：主报告放不下的细节（推导 / 参数全表 / 文献详解 / 完整对照表）"))
     filemap = "\n".join(f"- `{p}`——{d}" for p, d in rows)
     return (
         f"# 课题启动包说明：{title}\n\n"

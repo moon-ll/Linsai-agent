@@ -38,14 +38,15 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from . import constants as _C, state
 from .card import append_card_event
-from .constants import GAP_REPAIR_LIMIT
+from .constants import ARBITRAL_REPAIR_LIMIT, GAP_REPAIR_LIMIT
+from .writing_standard import LIMIT_RULE, budget_report, rewrite_note
 
 #: legacy 域目录名（相对项目根）——测试里在临时根下造一个，用来验证越界写入回滚
 LEGACY_DIRNAME = "research_proposals"
 
 #: 验收判据 → 负责的深研步骤（内容类缺口走定向重研）
 CODE_STEP = {"A1": "background", "A2": "problem", "A3": "scheme", "A5": "scheme",
-             "A6": "scheme", "A7": "scheme"}
+             "A6": "scheme", "A7": "scheme", "G3": "scheme"}
 #: 定向重研时归档的产物（相对课题目录）。**不含 references.bib**——文献库是 B1 / B3
 #: 累积写入的，归档掉会让 B2 / B3 的正文引用全部悬空。
 RESEARCH_TARGETS = {
@@ -83,6 +84,8 @@ FIX_GUIDE = {
     "A7": "03_scheme/scheme.md 末尾须有「启动阅读路线」节：按「背景入门 / 方法与实现 / 结果分析与"
          "对照」三组列启动文献（各组 ≥2 条 [ref:bib 键]；理论课题以数值模拟方法为主，实验仅作为"
          "后续计划并注明）——会被组装节选进报告。",
+    "G3": "03_scheme/scheme.md 是方案主报告，全文（不含空白）须 ≤ 8000 字——超出的是放不下的细节与冗余："
+          "细节移入补充材料 03_scheme/scheme-supplement.md（管线已把原稿全文转入），冗余删除，见下方说明。",
     "H1": "00_README.md 由 B4 组装生成（说明文档：阅读顺序/前置要求/文件地图）——重新组装即可。",
     "H2": "agent-brief.md 由 B4 组装生成（逐步执行指令：目标/输入/完成标准/依据/输出）——重新组装即可。",
 }
@@ -144,57 +147,106 @@ REFINE_NOTE = (
     "【本次是对已达标启动包的完善】问题定位（02_problem/problem.md）已按 v8 重写为单一可判定的问句，"
     "并附有新颖性对照与判据表。重做时必须对准它：每一段调研、每一个步骤都要服务于这个问句与它的判据；"
     "旧稿里与该问句无关的方向不要保留。仍可沿用的旧数值与旧判据可以吸收，但要重新组织到新问题的脉络里。"
+    "\n" + LIMIT_RULE
 )
 
 
-def gap_note(step: str, p: Dict[str, Any], tdir: Path, extra: str = "") -> str:
-    """定向重研时追加到该步 prompt 的缺口说明：逐条列出未通过的原因与要改写的绝对路径。"""
+def gap_note(step: str, p: Dict[str, Any], tdir: Path, extra: str = "",
+             archived_scheme: Optional[Path] = None,
+             supplement: Optional[Path] = None, trim: bool = False) -> str:
+    """定向重研时追加到该步 prompt 的缺口说明：逐条列出未通过的原因与要改写的绝对路径。
+
+    archived_scheme / supplement（v8.0.208）：G3 超限时原稿先归档、全文转入补充材料
+    （ensure_supplement），提示词让 writer 只写方案主报告、顺手清补充材料里的冗余。
+    篇幅规则（LIMIT_RULE）随撰写规范 scheme_standard() 进每份方案提示词（含自检命令），这里不再重复。
+    trim：补充材料上一轮已建好，这一稿只删不写（见 writing_standard.rewrite_note）。
+    """
     lines = ["【上次验收未通过的缺口——本次重研必须逐条解决，否则仍不通过】"]
+    show_rewrite = False
     for code, ev in p["evidence"].items():
         if CODE_STEP.get(code) == step:
             lines.append(f"· {code} 未通过：{ev}")
             lines.append(f"  改法：{FIX_GUIDE.get(code, '')}")
+            show_rewrite = show_rewrite or (archived_scheme is not None and (code == "G3" or trim))
+    if show_rewrite:
+        # 缺口列完再说怎么改：整理说明与清单每份提示词只出现一次（A3 / A5 / A6 / A7 都归方案步骤）
+        from .writing_standard import SUPPLEMENT_REL
+        lines.append(rewrite_note(archived_scheme, supplement or (tdir / SUPPLEMENT_REL), trim=trim).rstrip())
+        # 当前稿各节的字数 / 预算清单（归档前读不到就读原位的那份）：writer 按「哪一节超了多少」删
+        cur = next((q for q in (archived_scheme, tdir / "03_scheme" / "scheme.md") if q.exists()), None)
+        if cur is not None:
+            rep = budget_report(cur.read_text(encoding="utf-8"))
+            if rep:
+                lines.append(rep)
     if extra:
         lines.append(extra)
-    targets = "、".join(str(tdir / rel) for rel in RESEARCH_TARGETS[step])
-    lines.append(f"只改写以下文件（绝对路径）：{targets}。不得写入 research_proposals/（v7 遗留只读域）；也不得改项目代码、脚本与配置——觉得管线哪里不对，写进产物的「遗留项」，不要动手改。")
+    targets = [tdir / rel for rel in RESEARCH_TARGETS[step]]
+    if step == "scheme" and supplement is not None:
+        targets.append(supplement)
+    lines.append(f"只改写以下文件（绝对路径）：{'、'.join(map(str, targets))}。不得写入 research_proposals/（v7 遗留只读域）；也不得改项目代码、脚本与配置——觉得管线哪里不对，写进课题目录下的 `pipeline-notes.md`（不要写进方案或补充材料），不要动手改。")
     return "\n".join(lines) + "\n"
 
 
-def arbitral_gaps(topic_id: str) -> Dict[str, Any]:
-    """该包最近一次仲裁里仍未解决的缺口（v8.0.200）。
+def ensure_supplement(tdir: Path, stamp: str) -> Tuple[Optional[Path], bool]:
+    """方案主报告超限（G3）时，把原稿全文转入补充材料 `03_scheme/scheme-supplement.md`。
 
-    仲裁（arbiter）是语义复审，点名的缺口不进机械验收；此前没有任何环节把它们交回重研——
-    2026-11-30 实测：仲裁判 fail 的包，修复轮只按 A6/A7 追加了三节新内容，被点名的
-    旧步骤缺陷原样保留，仲裁再跑一轮却给了 pass。这里把仍 open 的缺口取出来，
-    由 arbitral_note() 写进 B3 的重研提示词。
+    返回 (补充材料路径, 本次是否新建)。已有补充材料的不动——它可能是上一轮整理过的。
+    原稿本身仍按老规矩归档到 _attempts/（复制不删除）。
+    """
+    from .writing_standard import SUPPLEMENT_REL
+    scheme = tdir / "03_scheme" / "scheme.md"
+    supp = tdir / SUPPLEMENT_REL
+    if supp.exists():
+        return supp, False
+    if not scheme.exists():
+        return None, False
+    head = (
+        "# 方案补充材料\n\n"
+        "> 方案主报告（`scheme.md`）的补充材料：推导、参数全表、文献详解、完整对照表等细节。"
+        f"由 v8.0.208 的整理从原方案全文转入（归档 `_attempts/{stamp}/03_scheme/scheme.md`）。\n"
+        "> 主报告里的「详见补充材料 §小节」指本文的对应小节。\n\n---\n\n"
+    )
+    _write_atomic(supp, head + scheme.read_text(encoding="utf-8"))
+    return supp, True
+
+
+def arbitral_gaps(topic_id: str) -> Dict[str, Any]:
+    """该包当前仍未解决的仲裁意见（v8.0.200；v8.0.208 改以最新一次有效仲裁为准）。
+
+    仲裁点名的缺口不进机械验收，由这里取出来、arbitral_note() 写进 B3 的重研提示词。
+    报告的 gaps = 仍未解决的旧缺口（沿用原文）+ 判官本轮新点的缺口（v8.0.206）。
+
+    v8.0.208 修漏洞：此前用 prior_findings——它找的是最近一次 weak / fail，会越过之后的 pass。
+    2026-12-03 实测：11 个由 weak/fail 升到 pass 的包，`--repair --arbitral --dry-run` 都还报
+    「将为 N 条仲裁缺口定向重研」，那几条早在后续报告里裁定解决了。现在看最新一次：已 pass 就没有
+    待修意见；最新一次非 pass 的，意见原样交回。
 
     Returns:
-        {report, verdict, open: [缺口...], resolved: [...]}；没有未解决缺口时 open 为空。
+        {report, verdict, open: [意见...], resolved: [...]}；没有未解决意见时 open 为空。
     """
     try:
         from . import arbiter
-        prior = arbiter.prior_findings(topic_id, Path(state.topic_dir(topic_id) or ""))
+        rec = arbiter.latest_record(topic_id)
     except Exception:  # noqa: BLE001 —— 仲裁记录读不到不影响修复
         return {"open": []}
-    if not prior.get("gaps"):
+    if not rec or rec.get("verdict") == "pass":
         return {"open": []}
-    table = prior.get("resolved") or []
-    # v8.0.206：以报告的 gaps 为准。gaps = 仍未解决的旧缺口（沿用原文）+ 判官本轮新点的缺口；
-    # resolved 表只裁旧缺口，新缺口不进表。此前只取表里仍 open 的项——旧缺口全部解决、判官另点
-    # 新缺口的包取出来是空的：2026-12-02 实测 tdse-tddft（三条旧缺口已闭环、新点三条）的
-    # --arbitral 修复报「仲裁无未解决缺口」，新缺口永远没人修。
     open_gaps: List[str] = []
-    for g in prior["gaps"]:
+    for g in rec.get("gaps") or []:
         g = str(g or "").strip()
         if g and g not in open_gaps:
             open_gaps.append(g)
-    return {"report": prior.get("report"), "verdict": prior.get("verdict"),
-            "open": open_gaps, "resolved": table}
+    return {"report": rec.get("report"), "verdict": rec.get("verdict"),
+            "open": open_gaps, "resolved": rec.get("resolved") or []}
 
 
 def arbitral_note(topic_id: str, step: str) -> str:
-    """仲裁缺口 → B3 重研提示词的追加说明（方案类缺口只随 scheme 步骤走）。"""
+    """出口仲裁退回的意见 → B3 重研提示词的追加说明（方案类意见只随 scheme 步骤走）。
+
+    完善规范（v8.0.208）：改在被点名的地方、最小必要修改、改完仍守篇幅、每条意见的处置留痕。
+    此前说明里写着「上一次重研只是追加了新章节，这些旧步骤里的缺陷原样保留」——那是 2026-11-30
+    一次实况的描述，不是每次都成立；现在的说法对每一轮都成立。
+    """
     if step != "scheme":
         return ""
     info = arbitral_gaps(topic_id)
@@ -202,17 +254,17 @@ def arbitral_note(topic_id: str, step: str) -> str:
         return ""
     lines = [
         "",
-        "【语义仲裁点名的缺口——本次重研必须逐条改掉，不是另起一节回应】",
-        f"（出处 {info.get('report')}，当时判定 {info.get('verdict')}。"
-        "上一次重研只是追加了新章节，这些旧步骤里的缺陷原样保留，仲裁再次点名）：",
+        "【出口仲裁未通过——退回修改】上一稿在出口审核中被判 "
+        f"{info.get('verdict')}（出处 {info.get('report')}），意见如下，须逐条改在正文里：",
     ]
     for i, g in enumerate(info["open"]):
-        lines.append(f"· 缺口 {i + 1}：{g}")
+        lines.append(f"· 意见 {i + 1}：{g}")
     lines.append(
-        "做法：回到被点名的步骤正文里改——补上缺失的定义 / 可识别性检验 / 独立验证 / 闭环规则，"
-        "改写原有的判据与公式，使缺口不复存在。不要只在文末新增「对仲裁意见的回应」一节，"
-        "也不要只把原话复述一遍；每条缺口在正文里改完后，在产物末尾的「遗留项」里用一行写明"
-        "「缺口 N：已在 Sx 第几段解决，解决办法是……」，便于复核。")
+        "做法：① 到被点名的步骤正文里改——补定义、补出处、补判据的失败分支、把循环验证改成独立验证、"
+        "把没钉死的对象钉死；不要另起一节回应，也不要只把意见复述一遍。"
+        "② 最小必要修改：没被点名的步骤与阈值不动。"
+        "③ 每条意见在课题目录的 `pipeline-notes.md` 里用一行写明「意见 N：已在 Sx 改为……」，便于复核"
+        "（审核以正文为准，自述不算证据；不写进方案）。④ 改完仍守撰写规范与篇幅上限（见下方规范）。")
     # v8.0.204：floquet 的可识别性缺口让 writer 自己写了六个模拟脚本逐个跑（单次 4–6 分钟），
     # 25 分钟的时限用完，方案一个字没写。提案阶段要的是可执行的判据与出处，不是校准好的数值。
     lines.append(
@@ -220,6 +272,70 @@ def arbitral_note(topic_id: str, step: str) -> str:
         "判据要的数值优先取文献基准或解析估计并写明出处；确需数值核对时只做一两分钟量级的检查，"
         "不要为校准数值自己成套地跑模拟实验。")
     return "\n".join(lines) + "\n"
+
+
+def arbitral_repair_limit() -> int:
+    """带意见重研方案的累计次数上限：workbench.json 的 arbitral_repair_limit，缺省 ARBITRAL_REPAIR_LIMIT。"""
+    try:
+        from common import load_json
+        cfg = load_json(_C.PROJECT_ROOT / "memory" / "config" / "workbench.json", default={}) or {}
+        return max(1, int(cfg.get("arbitral_repair_limit", ARBITRAL_REPAIR_LIMIT)))
+    except Exception:  # noqa: BLE001
+        return ARBITRAL_REPAIR_LIMIT
+
+
+def arbitral_rounds(topic_id: str) -> int:
+    """该包累计带意见重研方案的次数。"""
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    try:
+        return int(rec.get("arbitral_repair_counts") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[str, Any]:
+    """出口仲裁退回后的一轮修复（v8.0.208；由 v8.0.200 的 `--repair --arbitral` 演化）：带意见重研方案分解。
+
+    原稿归档到 _attempts/<时间戳>/（不删除）；重研没产出就把原稿移回。只做这一轮——复检与复仲裁
+    由 exit_review.fix_until_pass 负责。计次（arbitral_repair_counts）在这里累加。
+
+    Returns:
+        {ok, dry_run?, nothing?, archived, restored, error, round}
+    """
+    from . import deep_research
+    rec_dir = state.topic_dir(topic_id)
+    if rec_dir is None:
+        return {"ok": False, "error": f"课题不存在或目录缺失: {topic_id}"}
+    tdir = Path(rec_dir)
+    note = arbitral_note(topic_id, "scheme")
+    if not note:
+        return {"ok": False, "nothing": True, "error": "没有未解决的仲裁意见"}
+    info = arbitral_gaps(topic_id)
+    if dry_run:
+        return {"ok": True, "dry_run": True, "opinions": info["open"]}
+    healed = heal_orphan_archive(tdir)             # 上次被打断留下的空位先移回
+    stamp = state._now().replace("-", "").replace(":", "")
+    moved = _archive(tdir, "scheme", stamp)
+    try:
+        res = deep_research.deep_dive(topic_id, steps=["scheme"], dry_run=False, runner=runner,
+                                      note=note, usage_tag="仲裁修复")
+    except Exception as e:  # noqa: BLE001 —— 失败不打断，原稿移回
+        res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": ["scheme"]}
+    ok = "scheme" not in (res.get("gaps") or [])
+    restored = _restore(tdir, moved) if not ok else []
+    if restored:
+        _clear_dive_gap(topic_id, "scheme")
+    n = arbitral_rounds(topic_id) + 1
+    with state.state_lock():
+        data = state.load_state()
+        state.upsert_topic(data, topic_id, {"arbitral_repair_counts": n})
+        state.save_state(data)
+    append_card_event(
+        tdir / "topic-card.md",
+        f"{state._now()} 仲裁退回 → 带意见重研方案分解（第 {n} 次，"
+        f"{len(info['open'])} 条意见，当时判定 {info.get('verdict')}）"
+        + ("（✓ 方案已更新，原稿归档 _attempts/）" if ok else "（✗ 重研未产出，原稿已移回）"))
+    return {"ok": ok, "archived": moved, "restored": restored, "error": _run_error(res)[:200], "round": n}
 
 
 def _archive(tdir: Path, step: str, stamp: str) -> List[Dict[str, str]]:
@@ -561,11 +677,26 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
     merged_all: List[str] = []
     for step in p["research"]:
         bib_backup = _backup_bib(tdir, stamp) if step == "background" else None
+        # G3 超限：原稿马上归档到这里，提示词让 writer 在原稿上去冗余重写（v8.0.208）
+        archived = (tdir / "_attempts" / stamp / "03_scheme" / "scheme.md"
+                    if step == "scheme" and (tdir / "03_scheme" / "scheme.md").exists() else None)
+        # G3 超限：原稿全文先转入补充材料，再归档；提示词让 writer 只写方案主报告（v8.0.208）
+        # G3 超限，或这个包已经整理过（补充材料已在）而方案又要修：都按「主报告 + 补充材料」的口径来
+        supplement, created_supp = (None, False)
+        if step == "scheme" and (tdir / "03_scheme" / "scheme.md").exists():
+            from .writing_standard import SUPPLEMENT_REL
+            if "G3" in p["evidence"] or (tdir / SUPPLEMENT_REL).exists():
+                supplement, created_supp = ensure_supplement(tdir, stamp)
         moved = _archive(tdir, step, stamp)
         try:
             res = deep_research.deep_dive(topic_id, steps=[step], dry_run=False, runner=runner,
-                                          note=gap_note(step, p, tdir, extra_note),
-                                          usage_tag=usage_tag or None)
+                                          note=gap_note(step, p, tdir, extra_note, archived_scheme=archived,
+                                                        supplement=supplement,
+                                                        # 补充材料上一轮已建好 → 这一稿只差篇幅：只删不写
+                                                        trim=(supplement is not None and not created_supp)),
+                                          usage_tag=usage_tag or None,
+                                          # 整理长方案（主报告 + 补充材料）比常规重研多 15 分钟
+                                          timeout=_C.SCHEME_RESTRUCTURE_TIMEOUT_S if supplement is not None else None)
         except Exception as e:  # noqa: BLE001 —— 修复失败不得打断主流程
             res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": [step]}
         ok = step not in (res.get("gaps") or [])
@@ -574,6 +705,8 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
             restored = _restore(tdir, moved)
             if restored:
                 _clear_dive_gap(topic_id, step)
+            if created_supp and supplement is not None and supplement.exists():
+                supplement.unlink()          # 这次新建的补充材料随失败一起撤掉（原稿已移回）
         merged = merge_cited_bib_entries(tdir, bib_backup) if (ok and step == "background") else []
         merged_all.extend(merged)
         pruned: List[str] = []

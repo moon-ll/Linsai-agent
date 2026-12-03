@@ -75,7 +75,10 @@ def _restore_from_head(repo: Path, rel: str) -> bool:
 
 
 def _rollback(repo: Path, changes: Dict[str, str], profile: str, note: str) -> Dict[str, Any]:
-    stamp = (now_utc() or "").replace("-", "").replace(":", "")
+    # 时间戳只取一次：目录名与 manifest 的 at 必须一致（此前各取一次，跨秒时对不上——
+    # 2026-12-03 机器负载高时回归用例偶发读不到留底文件）
+    at = now_utc() or ""
+    stamp = at.replace("-", "").replace(":", "")
     dest = _C.TOPICS_ROOT / "_audit" / "overflow-writes" / stamp
     hold = (_C.TOPICS_ROOT / "_audit" / HOLD_NAME).exists()
     files = []
@@ -100,7 +103,7 @@ def _rollback(repo: Path, changes: Dict[str, str], profile: str, note: str) -> D
         except OSError as e:
             item["action"] = f"处理失败: {e}"
         files.append(item)
-    manifest = {"at": now_utc(), "profile": profile, "note": note, "dev_hold": hold, "files": files}
+    manifest = {"at": at, "profile": profile, "note": note, "dev_hold": hold, "files": files}
     try:
         dest.mkdir(parents=True, exist_ok=True)
         save_json(dest / "manifest.json", manifest)

@@ -25,10 +25,14 @@ from .constants import (
     STEP_TIMEOUTS,
 )
 from .hermes_runner import run_hermes
+from .writing_standard import problem_standard, scheme_standard
 
 # skill 注入节前缀（fail-open：skill 缺失时注入块为空，prompt 仍完整可用）
 # v8.0.1 校正：前缀须含 SKILL.md 节标题的中文序号（extract_section 匹配 "## <prefix>"）。
 # 2026-11-17 全量验证发现旧前缀全部未命中（fail-open 掩盖，注入块静默为空）。
+# v8.0.208：方案步不再注入 research-proposal 的「五、质量递进链」——那一节讲的是 v7 的
+# 「设想 → 优化轮（writer-critic 对抗）→ 人工验收」多轮优化环，与 v8 单遍深研 + 出口审核不是一回事，
+# 注入进去只会把 writer 往项目书式的篇幅上带。撰写规范改由 writing_standard.scheme_standard 给出。
 _SKILL_INJECTIONS = {
     "background": [
         ("literature-reading", ["一、五维笔记", "四、通用纪律"]),
@@ -37,7 +41,7 @@ _SKILL_INJECTIONS = {
         ("research-proposal", ["〇、产出定位", "一、操作性五问"]),
     ],
     "scheme": [
-        ("research-proposal", ["二、方案六要素模板", "五、质量递进链"]),
+        ("research-proposal", ["二、方案六要素模板"]),
         ("method-manual", ["二、判据口径表", "三、参数溯源"]),
     ],
 }
@@ -104,6 +108,12 @@ def _existing_topics_hint(tdir: Path) -> str:
     return "\n".join(rows)
 
 
+def _is_restructure(note: Optional[str]) -> bool:
+    """这份附言是不是「把长方案整理成主报告 + 补充材料」（首次整理，或整理过之后的只做修补）。"""
+    n = note or ""
+    return "【整理成主报告" in n or "【只做修补" in n
+
+
 def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] = None) -> str:
     """构造深研派活 prompt（中文自然语言，产物契约明确）。
 
@@ -121,7 +131,9 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
         f"池中无记录不得写入，禁止凭记忆杜撰文献与数值。\n"
         f"课题卡：{tdir / 'topic-card.md'}（先读）\n"
         f"【写入边界】只写课题目录 {tdir} 里的文件。项目代码、脚本、配置、知识库一律不改——觉得管线哪里不对，"
-        f"在产物末尾「遗留项」里写明，不要动手改（改了会被护栏回滚并留档）。临时脚本写到系统临时目录，不要放进项目目录。\n"
+        # v8.0.208：管线观察不进方案——此前让写进「遗留项」，writer 把核实文献的备注写进去，篇幅随之超限
+        f"写进课题目录下的 `pipeline-notes.md`（不要写进方案或补充材料），不要动手改（改了会被护栏回滚并留档）。"
+        f"临时脚本写到系统临时目录，不要放进项目目录。\n"
     )
     if note:
         common_head += "\n" + note.rstrip() + "\n\n"
@@ -131,7 +143,8 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
             "① 领域地图：该问题所在方向的现状脉络（≥4 段，每段带文献锚点 [ref:N]）；\n"
             "② 核心文献组：≥8 篇关键文献（含 ≥3 篇近 24 个月），每篇给出：出处、"
             "与本问题的关系一句话、关键数值/结论（原样保留并注明出处）；\n"
-            "③ 知识库关联：列出可关联的 [[知识库页]]（检索 knowledge/wiki/）；\n"
+            "③ 核心文献组与知识库关联是方案与学生的素材来源：方案里的阈值与方法出处会指向这里，"
+            "关键数值与参数要原样保留并注明出处；\n"
             # v8.0.167：写法与 citations / acceptance 实际认的格式逐条对应——2026-11-27 首个真实
             # 深研包按旧写法产出了 163 个 [ref:N] 与逐条定义行，却没有任何机制建立 N→bib 键的对应
             "④ 检索到的文献条目同步写入 04_references/references.bib：每个条目含 "
@@ -148,47 +161,35 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
         return common_head + (
             f"任务（B2 问题定位）：先读背景材料（绝对路径）：{_bg_hint(tdir)}；"
             f"产出 {tdir / '02_problem' / 'problem.md'}——\n"
+            # v8.0.208：结构、预算与质量要求由撰写规范给出（与仲裁评分口径同源）
+            + problem_standard()
             # v8.0.164：写法与验收口径 A2 逐条对应——陈述须是可判定的问句，
             # 新颖性对照须是有标题、有条目的实质对照（只写「待深研补齐」不算）
-            "① 问题一句话陈述：写成**一个可判定的问句**（含「能否 / 是否 / 如何 / 有无」等"
-            "疑问词或问号），单一、具体、可检验，禁止罗列多个问题，禁止写成领域综述；"
-            "小节标题含「问题一句话陈述」；陈述节须附「判定性说明」——答案有哪些分支"
-            "（如三值答案）、各分支由什么观测区分，把问题钉到具体的研究对象与观测量上；\n"
-            "② 为什么是这个问题（现状与空白，≤5 段，带文献锚点）——这一节是课题的意义所在，"
-            "须说清现状、空白与为什么值得做；紧随其后给「研究对象与范围」小节：对象体系/材料样品、"
-            "观测量、范围边界（不做什么），研究对象须具体到可开工；\n"
-            "③ 新颖性对照：小节标题含「新颖性对照」或「差异点」，逐条编号（1. 2. 3. …）列出与"
-            "既有工作 / 既有课题（本库 research_topics/ 下的其它课题）的实质差异（≥3 条，每条说清"
-            "对方做了什么、本课题不同在哪）；只写「待深研补齐」不算对照；\n"
-            "④ 可检验判据：给出 3-5 条判据，每条标注 [V]（已核实外部文献）/ "
-            "[P]（自设阈值，说明理由）/ [D]（需预研标定）。\n"
-            "⑤ 引用写法：正文用 [ref:<bib 键>] 引用 04_references/references.bib 的条目；若另用标签"
-            "（如 [R1]），须在文末给出「引用索引」表：| [R1] | 文献 | bib 键 | 用到的关键事实 |。\n"
+            + "⑥ 引用写法：正文用 [ref:<bib 键>] 引用 04_references/references.bib 的条目；若另用标签"
+            "（如 [R1]），须在文末给出「引用索引」表：| [R1] | 文献 | bib 键 | 用到的关键事实 |。"
+            "池中无记录的文献不得写入。\n"
             "\n【本库既有课题清单】（新颖性对照须挑出最近的几个逐一对照；不必再逐个打开课题目录）\n"
             + _existing_topics_hint(tdir) + "\n"
             + _skill_block("problem")
         )
     if step == "scheme":
         return common_head + (
-            "任务（B3 方案分解）：先读 02_problem/problem.md，产出 03_scheme/scheme.md——\n"
-            "① 步骤分解 S1..Sn（n≥3）：每步含 方法 / 输入 / 输出 / 判据 / 预计工作量；"
-            "每步的「方法」须带文献锚点——[ref:bib 键]（references.bib 条目）或 "
-            "[[知识库方法页]]，方法要有可查证的出处才能复现；「判据」须量化：数值 + "
-            "比较/显著性标记（如 p<0.05、≥90%、3σ），或引用判据口径表的量化行；\n"
-            "② 里程碑 M1..Mk 与首月路线（先做什么、需要什么准备）；\n"
-            "③ 风险与备选路线：每个关键步骤一条 fallback；\n"
-            "④ 方法学素材：检索 knowledge/wiki/methods/ 与论文方法卡，"
-            "把可用方法的参数（含单位与出处）写进对应步骤（参数溯源纪律）。\n"
-            # v8.0.197：读者=学生+辅助 agent——预期结果 / 启动阅读路线 / 前置要求三节
-            "⑤ 预期结果与成功图景：写清每步预期观察到什么信号/数值范围（含量化预期），"
-            "成功与失败分别长什么样——学生拿实际结果对照；\n"
-            "⑥ 启动阅读路线（scheme.md 末尾一节）：按「背景入门 / 方法与实现 / 结果分析与对照」"
-            "三组列出启动文献（每组 ≥2 条，用 [ref:bib 键]）；理论课题以数值模拟方法为主，"
-            "实验仅作为后续计划并在组内单独注明；\n"
-            "⑦ 前置要求：学生开工前需要的知识背景（哪几篇方法文献先读）与工具/环境"
-            "（计算套件、计算资源、样品等）——会被转录进 00_README.md。\n"
+            "任务（B3 方案分解）：先读 02_problem/problem.md 与 01_background/ 的领域地图，"
+            f"产出 {tdir / '03_scheme' / 'scheme.md'}。\n"
+            # v8.0.208：按启动包撰写规范写（结构 / 篇幅预算 / 质量规范 / 自检），与仲裁评分口径同源。
+            # 此前只列七条内容要求、没有篇幅，2026-12-03 实测 23 个包的方案 2.8–6.7 万字（不含空白）。
+            + scheme_standard(tdir, restructure=_is_restructure(note))
+            + "方法学素材：检索 knowledge/wiki/methods/ 与论文方法卡——方案的参数出处指向它们"
+            "（[[方法页]]），参数表不抄进方案。\n"
             "同步更新 04_references/references.bib（新增引用的条目含 source = {…} 溯源字段；"
             "bib 只登记论文，库内方法页 / 概念页在正文用 [[methods/…]] 等链接引用即可）。\n"
+            "技能材料里的样例讲的是要素齐备，不是篇幅——篇幅以本规范的预算为准。\n"
+            + (("【时间预算】本次限时 40 分钟（把长方案整理成主报告 + 补充材料，比常规重研多 15 分钟）："
+                "先把主报告的全部节写齐（可以先超预算），再照【现状】清单把超预算的节删到预算内，每删完一节"
+                "数一次；不要在没写齐之前反复打磨某一步，也不要为校准数值跑模拟。\n") if _is_restructure(note) else
+               ("【时间预算】本步限时 25 分钟：第 10 分钟前先写出完整骨架（各节标题 + 每步五要素）并落盘，"
+                "再补内容。提案阶段要的是可执行的判据与出处，不是校准好的数值——阈值取文献基准或解析估计"
+                "并写明出处；确需数值核对只做一两分钟量级的检查，不要为校准阈值自己成套地跑模拟实验。\n"))
             + _skill_block("scheme")
         )
     raise ValueError(f"未知深研步骤: {step}")
@@ -375,8 +376,12 @@ def deep_dive(
     runner=None,
     note: Optional[str] = None,
     usage_tag: Optional[str] = None,
+    timeout: Optional[int] = None,
 ) -> Dict[str, Any]:
     """对指定课题执行单遍深研（默认 B1→B2→B3 顺序，跳过已完成步骤）。
+
+    Args:
+        timeout: 本步的硬超时（秒）；缺省按 STEP_TIMEOUTS。整理长方案（主报告 + 补充材料）时调用方放宽。
 
     Args:
         runner: 可注入的 hermes 执行函数（测试用 mock）；默认 run_hermes
@@ -413,14 +418,15 @@ def deep_dive(
     if not dry_run:
         _set_running(topic_id, os.getpid())
     try:
-        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note, usage_tag)
+        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note, usage_tag, timeout)
     finally:
         if not dry_run:
             _clear_running(topic_id)
 
 
 def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[str],
-                dry_run: bool, runner, note: Optional[str], usage_tag: Optional[str] = None) -> Dict[str, Any]:
+                dry_run: bool, runner, note: Optional[str], usage_tag: Optional[str] = None,
+                timeout: Optional[int] = None) -> Dict[str, Any]:
     run_log: List[Dict[str, Any]] = []
     gaps: List[str] = []
     for step in steps:
@@ -440,7 +446,7 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
         profile = STEP_PROFILE_MAP[step]
         prompt = _prompt(step, tdir, fields, note)
         # 用途标记进计量账本：「修复」= 带缺口说明的定向重研，「深研」= 其余，「完善」= 调用方指定（--refine）
-        res = _call_runner(runner, profile, prompt, STEP_TIMEOUTS.get(step, 900),
+        res = _call_runner(runner, profile, prompt, timeout or STEP_TIMEOUTS.get(step, 900),
                            f"{usage_tag or ('修复' if note else '深研')} {step}")
         # v8.0.167：步骤执行期间目录可能已被搬走（工作台复检晋级 / 人工归档）——按状态重新定位；
         # 搬走了就到此为止，不判缺口、不往旧路径写任何东西

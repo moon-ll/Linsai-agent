@@ -6,10 +6,12 @@ registration/migration 均经 _C 动态读取），handler 用 stub self 捕获 
 不经 HTTP 子进程。覆盖：看板/详情/自检/启动/否决/归档 + 阶段即目录不变量 +
 参数校验（否决缺 reason 400、未知课题 404、非法阶段流转 400）。
 """
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 from types import SimpleNamespace
 
 SCRIPTS = Path(__file__).resolve().parent.parent
@@ -54,6 +56,11 @@ class TestWebRoutesTopics(unittest.TestCase):
         constants.TOPICS_ROOT = self.root
         self.h = _StubHandler()
         self.addCleanup(self._teardown)
+        # v8.0.208：验收自检带出口仲裁门（LLM）。回归进程零 LLM——直接 python -m unittest 跑时
+        # self_test 入口的保险丝不生效，夹具自己隔离。
+        env = mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "1", "LINSAI_NO_HERMES": "1"})
+        env.start()
+        self.addCleanup(env.stop)
 
     def _teardown(self):
         constants.TOPICS_ROOT = self._orig

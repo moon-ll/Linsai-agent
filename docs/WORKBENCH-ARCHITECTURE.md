@@ -60,7 +60,10 @@
     B4 启动包集成（机械组装，零 LLM）：references 核验 + 素材包挂载 → topic-report.md
 
 【C 验收自检】（零 LLM 结构自检；A2 新颖性用确定性相似度算法）
-  A1-A5 + G1-G2 七项判据 → 通过 → ready/
+  A1-A7 + G1-G3 + H1-H2 十二项判据 → 不过 → 自动修复（定向重研 / 零 LLM 链）→ 重组装 → 复检
+  机械全过 → 【出口仲裁】（agent，v8.0.208，只管仲裁）六维复审 → pass 晋级 ready/
+                                      → weak / fail 随意见退回 → 入优化队列 → 带意见重研方案 → 复检 → 再送审（计满 3 轮 → needs_human）
+  （规范全文：docs/PACKAGE-STANDARD.md）
 
 ──── 以下由人主导 ────
 
@@ -76,7 +79,7 @@
 |------|------|------|---------|
 | `questions` | `research_topics/questions/` | 问题候选，等待深研 | 每日问题发现（lc-topic-discover，v8.0.166）/ 每日输入链 new 动作 / 人工 `--register` |
 | `kickoff` | `research_topics/kickoff/` | 深研进行中 | `--deep-dive`（B1→B4 顺序执行） |
-| `ready` | `research_topics/ready/` | 启动包完成，待人工启动 | 自检通过自动晋级 |
+| `ready` | `research_topics/ready/` | 启动包完成，待人工启动 | 机械十二项全过 + 出口仲裁 pass 自动晋级（v8.0.208） |
 | `active` | `research_topics/active/` | 人工已启动，正式研究中 | 用户一键启动 / `--activate` |
 | `archive` | `research_topics/archive/` | 收尾归档 | 用户 `--archive` |
 | （否决） | `research_topics/_rejected-questions/` | 被否决的问题候选台账 | 用户 `--reject` |
@@ -85,6 +88,11 @@
 - **深研环没有"轮次"**：每个课题一次单遍深研，不做多轮迭代优化。自检不过 → 自动修复
   （v8.0.167：内容缺口只重研失败的那一步、引用 / 链接缺口走零 LLM 链）→ 重新组装 → 复检；
   同一缺口补 2 次仍不过即挂起等人裁决。只有自动流程的复检才计补齐次数，人工复检不计。
+  **出口仲裁是放行门**（v8.0.208，用户裁决 2026-12-03）：机械全过之后由 agent 判官做六维复审
+  （问题清晰 / 意义明确 / 对象具体 / 方案可操作 / 方法可复现 / 规范简洁）。判官只管仲裁，不达标随意见退回、
+  进入优化队列；优化环节带意见重研方案、重组装、再送审（`topic_pipeline/exit_review.py`，每日 worker 每个包
+  每次 1 轮，`--repair` 一次清空），累计 3 轮仍退回挂起等人裁决。撰写 / 完善 / 仲裁三处口径同源于
+  `topic_pipeline/writing_standard.py`。方案 = 主报告 `scheme.md`（≤8000 字）+ 补充材料 `scheme-supplement.md`。
 - **A2 新颖性对照是硬门**：与既有课题（全阶段）确定性相似度 ≥0.50 的问题不进 kickoff。
 - **人不批准不启动**：ready → active 只能由用户触发（工作台按钮 / CLI / 会话指令）。
 
@@ -107,7 +115,7 @@ research_topics/
 │       │   └── kb-methods-pack.md ← 方法素材包（复用 kb_methods_pack）
 │       ├── 04_references/        ← B4 产物：references.bib + 核验记录 sources.json
 │       ├── topic-report.md       ← 课题报告（整合产出，正文 ≤ 8000 字）
-│       └── kickoff-check.json    ← 验收自检结果（七项判据逐项证据）
+│       └── kickoff-check.json    ← 验收自检结果（十二项判据逐项证据）
 ├── ready/  active/  archive/     ← 同结构，阶段不同
 └── _rejected-questions/          ← 否决台账
 ```
@@ -148,8 +156,10 @@ research_topics/
 
 ## 4. 课题启动包验收标准（v8 质量门）
 
-四条硬标准 + 两条全局约束。自检脚本 `topic_pipeline.py --check <id>` 零 LLM 逐项取证，
-结果落 `kickoff-check.json`；全过 → 自动晋级 ready。
+两道门（v8.0.208 起）：**机械十二项**（零 LLM，查形式与数量）→ **出口仲裁**（agent，审语义质量与规范）。
+自检脚本 `topic_pipeline.py --check <id>` 零 LLM 逐项取证，结果落 `kickoff-check.json`；
+机械全过且仲裁 pass → 自动晋级 ready。完整判据表、撰写规范、仲裁标准见总报告 `docs/PACKAGE-STANDARD.md`；
+下表是机械判据的摘要（A6 / A7 / H1 / H2 见 AGENTS.md 的判据表）。
 
 | 编号 | 标准 | 判据（零 LLM 可查证部分） |
 |------|------|--------------------------|
@@ -160,9 +170,20 @@ research_topics/
 | **A5** | 方法完整可复现 | 每个步骤节的「方法」须带**文献锚点**——[ref:bib 键] 或 [[实存知识库方法页]]，锚点悬空不算（v8.0.191 新增）；「完整描述」的载体 = 经 refcheck 核实的文献原文 + KB 方法卡（参数表蒸馏）；kb-pack 存在性由 A3 把关 |
 | **G1** | 篇幅约束 | topic-report.md 正文 ≤ 8000 字（课题报告 ≠ 项目书，防庞杂） |
 | **G2** | 关联明确 | topic-card 头域 related 字段存在（空列表须显式声明无关联）；**正文**内 [[wikilink]] ≥ 5（v8.0.159 加严：只认课题正文内联链接，剔除「知识库关联（G2 补齐）」凑数附录段）；正文无切坏的链接（v8.0.164） |
+| **G3** | 方案主报告篇幅 | `03_scheme/scheme.md` 不含空白 ≤ 8000 字（v8.0.208）。方案 = 主报告 + 补充材料：放不下的细节进 `03_scheme/scheme-supplement.md`，主报告一句指向。超限 → 管线把原稿全文转入补充材料并归档，writer 只写主报告（`gap_repair.ensure_supplement` + `writing_standard.rewrite_note`） |
 
 补齐机制（v8.0.167 做实）：自检不过 → 每日 worker 当场自动修复（见 §4.2 的 R6 与零 LLM 链）→ 重新组装 →
 复检；同一缺口补 2 次仍不过 → 状态挂 `needs_human`，进工作台待办（等人裁决，不自动重试）。
+
+出口仲裁与优化队列（v8.0.208，`acceptance.check_topic` 的门 + `exit_review.fix_until_pass`）：机械全过、
+目录一致、仍在 kickoff 的包，晋级前由判官（glm，经 `llm_gateway`）按 `writing_standard.judge_rubric()` 六维打分；
+pass → 晋级；weak / fail → 退回：意见落状态 `arbitral_gaps`、记入队时间与课题卡事件，包进入优化队列。优化环节
+（每日 worker 每个包每次 1 轮，`--repair` 一次清空）带意见重研方案（`gap_repair.arbitral_repair`）→ 重组装 → 复检
+→ 再送审；稿子没改过（内容哈希没变）沿用记录在案的结论、不重复调判官；累计 `arbitral_repair_limit`（缺省 3）轮
+仍退回 → 出队、`needs_human` + `arbitral_exhausted`。接口不可用（未判）→ 暂不晋级，下次运行重试。
+开关 `workbench.json` 的 `arbitral_gate`（缺省开）。
+每日 worker 的队列在途优先（深研缺口 / 验收缺口 / 仲裁退回 / 待出口仲裁的包排在新候选前），
+agent 出错时 `--daily` 非 0 退出。总览的「达标」= 机械十二项全过 ∧ 仲裁 pass ∧ 结论未过期（仲裁后正文没改过）。
 **只有自动流程的复检才计补齐次数**：工作台「验收自检」按钮与命令行 `--check` 是人工复检，不过时只回写
 缺口清单供人看，不计数、不改挂起标记。（2026-11-27：深研进行中按钮被点约十次，几秒钟就把一个做了一半的
 包挂成了 `needs_human`。）此前文档写的是「由下一次深研补齐」，实现上并不成立——下一次深研只补**缺失的产物**，

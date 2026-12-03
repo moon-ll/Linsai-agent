@@ -129,6 +129,19 @@ async function _wbShowDetail(tid) {
         html += `<div style="font-size:.78rem;color:var(--warning-color);margin-bottom:8px;">缺口：${escapeHtml(check.gaps.join('；'))}</div>`;
       }
     }
+    // v8.0.208：出口仲裁结论（kickoff 包机械全过后过 agent 仲裁，pass 才晋级）
+    const arb = check.arbitration || {};
+    if (arb.verdict) {
+      const arbOk = arb.verdict === 'pass';
+      const arbIcon = { pass: '✓', weak: '◐', fail: '✗', unjudged: '○' }[arb.verdict] || '○';
+      html += `<div style="font-size:.8rem;font-weight:600;color:${arbOk ? 'var(--success-color)' : 'var(--warning-color)'};margin-bottom:6px;">${arbIcon} 出口仲裁 ${escapeHtml(arb.verdict)}${arb.reason ? ' · ' + escapeHtml(arb.reason) : ''}</div>`;
+      (arb.gaps || []).forEach(g => {
+        html += `<div style="font-size:.78rem;color:var(--text-secondary);">· ${escapeHtml(g)}</div>`;
+      });
+      if (!arbOk && arb.verdict !== 'unjudged') {
+        html += `<div style="font-size:.75rem;color:var(--text-tertiary);margin-top:4px;">机械全过、仲裁未放行：每日 worker 或 --repair 会带着这些意见重研方案。</div>`;
+      }
+    }
     if (rec.needs_human) {
       html += `<div style="font-size:.8rem;color:var(--warning-color);margin-bottom:8px;">⚠ 多次补齐未果，等待人工裁决。</div>`;
     }
