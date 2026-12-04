@@ -1633,6 +1633,14 @@ class TestArbiterMemory(_FixtureBase):
         self.assertIn("到被点名的步骤正文里改", note)
         self.assertIn("时间预算", note, "v8.0.204：定向修补要交代时间预算，不许拿整段时限去跑自写模拟")
         self.assertEqual(gap_repair.arbitral_note(tid, "problem"), "", "仲裁缺口只随方案步骤走")
+        # v9.0.2：带意见重研必须交代篇幅——各节预算表 + 硬上限 + 去处
+        # （2026-12-04 夜里实测：不带这两样，writer 改完从 11,224 字变成 12,386 字，G3 照样不过）
+        self.assertIn("【现状——按这张表删】", note, "附各节字数 / 预算 / 超出多少")
+        self.assertIn("判据口径表", note, "表里逐节列出字数与预算")
+        self.assertIn("【硬上限】", note)
+        self.assertIn(str(constants.G3_SCHEME_MAX_CHARS), note, "写明主报告硬上限")
+        self.assertIn("scheme-supplement.md", note, "细节的去处：补充材料")
+        self.assertIn("不删步骤、判据、阈值与出处", note)
 
         prompts = []
         base = self._mock_runner(tid)

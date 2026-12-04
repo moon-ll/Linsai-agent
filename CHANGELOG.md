@@ -1,5 +1,11 @@
 # 变更记录
 
+## v9.0.4 - 2026-12-05 带意见重研要交代篇幅：附各节预算表 + 硬上限 + 去处
+- 实测（2026-12-04 夜里的存量批量）：带意见重研（`gap_repair.arbitral_repair` → `arbitral_note`）只说「改完仍守篇幅上限」，却没给 writer 各节字数 / 预算 / 超出多少，也没说硬上限是多少、去处是哪里——writer 改完 key-transient 的方案从 11,224 字变成 12,386 字，G3 照样不过（那一轮白跑）。
+- 修复：`arbitral_note` 附上零 LLM 的「现状——按这张表删」清单（各节字数 / 预算 / 超出多少）与「硬上限」段（主报告 ≤8000 字、细节进 `03_scheme/scheme-supplement.md`、主报告一句指向、删冗余不删步骤判据阈值出处）。自动修复链的 G3 路径本来就带这两样（v8.0.208），意见路径此前漏了。
+- 附带教训：这次的改动一度被越界写入护栏回滚——上一轮提交后删了 `research_topics/_audit/dev-hold`，agent 运行期间的 `scripts/` 改动被当成越界写入还原（留底在 `_audit/overflow-writes/20261204T162510Z/`）。按纪律：改生产代码期间先建回 dev-hold，提交后再删。
+- 验证：`TestArbiterMemory` / `TestGapRepair` / `TestExitGate` 52/52 通过。
+
 ## v9.0.3 - 2026-12-04 四个不达标 ready 包的机械修复完成（复仲裁待 LLM 配额恢复）
 - `general-bichromatic-light-20261128`：重研稿把四臂独立实测消融、`F(b,φ,手性)→θ` 全网格映射与去冗余落到
   S4–S7，方案 7,125 字，机械十二项全过。

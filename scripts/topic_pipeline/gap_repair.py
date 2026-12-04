@@ -253,6 +253,11 @@ def arbitral_note(topic_id: str, step: str) -> str:
     完善规范（v8.0.208）：改在被点名的地方、最小必要修改、改完仍守篇幅、每条意见的处置留痕。
     此前说明里写着「上一次重研只是追加了新章节，这些旧步骤里的缺陷原样保留」——那是 2026-11-30
     一次实况的描述，不是每次都成立；现在的说法对每一轮都成立。
+
+    v9.0.2（2026-12-05）：附上「现状」清单与篇幅上限。2026-12-04 夜里实测：带意见重研不带各节预算表，
+    writer 不知道哪一节超了多少、也不知道硬上限是 8000 字——key-transient 改完从 11,224 字变成 12,386 字，
+    G3 照样不过。补两样：① 当前稿各节字数 / 预算 / 超出多少（零 LLM 的 budget_report）；
+    ② 硬上限与去处：细节移进补充材料，主报告一句指向。
     """
     if step != "scheme":
         return ""
@@ -272,6 +277,20 @@ def arbitral_note(topic_id: str, step: str) -> str:
         "② 最小必要修改：没被点名的步骤与阈值不动。"
         "③ 每条意见在课题目录的 `pipeline-notes.md` 里用一行写明「意见 N：已在 Sx 改为……」，便于复核"
         "（审核以正文为准，自述不算证据；不写进方案）。④ 改完仍守撰写规范与篇幅上限（见下方规范）。")
+    # v9.0.2：附上「现状」清单 + 硬上限与去处（见 docstring）
+    tdir = state.topic_dir(topic_id)
+    if tdir:
+        scheme = Path(tdir) / "03_scheme" / "scheme.md"
+        if scheme.exists():
+            rep = budget_report(scheme.read_text(encoding="utf-8"))
+            if rep:
+                lines.append(rep)
+    lines.append(
+        f"【硬上限】方案主报告 `03_scheme/scheme.md` 不含空白 ≤ {_C.G3_SCHEME_MAX_CHARS} 字（上限是兜底，"
+        "不是写作目标）：写超了就是不过，别指望下一轮再删。细节（推导、参数全表、文献详解、完整对照表）"
+        "写进补充材料 `03_scheme/scheme-supplement.md`（已存在就直接往里放），主报告用一句"
+        "「详见补充材料 §小节」指向；主报告只留做法、判据、输入输出与工作量。删冗余（背景复述、"
+        "回应式段落、修改说明、自检记录、同一阈值多处重抄），不删步骤、判据、阈值与出处。")
     # v8.0.204：floquet 的可识别性缺口让 writer 自己写了六个模拟脚本逐个跑（单次 4–6 分钟），
     # 25 分钟的时限用完，方案一个字没写。提案阶段要的是可执行的判据与出处，不是校准好的数值。
     lines.append(
