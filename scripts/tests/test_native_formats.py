@@ -2965,6 +2965,27 @@ class TestRefcheck(_FixtureBase):
         # 修复链里也带这一步
         self.assertTrue(any(st.get("step") == "R1.5_unwrap_topic_id_refs" for st in rp.repair_topic(tdir, do_reassemble=False)["steps"]))
 
+    def test_criterion_ids_and_symbols_written_as_reference_are_unwrapped(self):
+        """writer 把判据编号与符号包成引用标记（`[ref:K6]`、`[ref:U]`）——不是文献，A4 却判悬空引用。
+        数字序号归一链修不了这种写法，零 LLM 链要专门还原（2026-12-05 实测 attosecond-light-field）。"""
+        from topic_pipeline import repair as rp
+        tid = self._register()["topic_id"]
+        _legacy_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        sch = tdir / "03_scheme" / "scheme.md"
+        sch.write_text(
+            "## 判据口径表\n\n| K6 | 判据六 | ≤10% | [V] |\n\n## S1 步骤\n\n"
+            "耦合强度为 [ref:U]，判据见 [ref:K6]，文献 [ref:refA2026]，编号 [ref:26]。\n",
+            encoding="utf-8")
+        changed = citations.unwrap_nonref_markers(tdir)
+        self.assertIn("03_scheme/scheme.md", changed)
+        text = sch.read_text(encoding="utf-8")
+        self.assertIn("耦合强度为 U，", text, "单字母是符号，还原成裸文本")
+        self.assertIn("判据见 K6，", text, "口径表里定义过的编号，还原成裸文本")
+        self.assertIn("[ref:refA2026]", text, "真引用不动")
+        self.assertIn("[ref:26]", text, "数字序号归 R1 处理，不在这里动")
+        self.assertTrue(any(st.get("step") == "R1.6_unwrap_nonref_markers" for st in rp.repair_topic(tdir, do_reassemble=False)["steps"]))
+
     def test_orphan_closing_brackets_are_removed_by_zero_llm_chain(self):
         """LLM 写坏括号留下的残片（`[[A]]谐波产生]]生：……]]`）由零 LLM 修复链删掉孤立的 `]]`
         （2026-11-28 实测 keldysh：B2 引用课题标题时写坏，报告节选边界一移就被 G2 判成坏链接）。"""

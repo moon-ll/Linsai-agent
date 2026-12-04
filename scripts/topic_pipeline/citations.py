@@ -674,6 +674,78 @@ def unwrap_topic_id_refs(tdir: Path, topic_ids: Optional[Sequence[str]] = None) 
     return changed
 
 
+def unwrap_nonref_markers(tdir: Path, bib_keys: Optional[Sequence[str]] = None) -> List[str]:
+    """把正文里「明显不是文献」的 `[ref:X]` 还原成裸文本（零 LLM，落盘）。
+
+    2026-12-05 实测（attosecond-light-field）：writer 把判据编号与符号也包成引用标记——
+    `[ref:K6]`、`[ref:U]`。它们不是文献，A4 却按「引用了 bib 中不存在的键」判不过，
+    而零 LLM 的引用归一链只认数字序号 `[ref:N]`，修不了这种写法 → 那一轮重研白跑。
+
+    判「不是文献」的两条依据（都可核对，不猜）：
+    ① X 在本包的判据口径表 / 步骤标题里被定义过（如 `| K6 |`、`## S3`）→ 它是本包内部的编号；
+    ② X 是单字母或短符号（U、E、ξ、Δω_n 这类）且不在 bib 键表里 → 它是符号。
+    两条都不满足就原样保留（宁可留着悬空，也别误删真引用）。
+    """
+    if bib_keys is None:
+        bib_keys = bib_keys_in_topic(tdir)
+    keys = {str(k) for k in (bib_keys or [])}
+    defined = _internal_ids(tdir)
+    changed: List[str] = []
+    for p in body_files(tdir):
+        try:
+            old = p.read_text(encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            continue
+        if "[ref:" not in old:
+            continue
+
+        def _sub(m: "re.Match[str]") -> str:
+            x = m.group(1)
+            if x in keys:                      # 真引用，不动
+                return m.group(0)
+            if x in defined:                    # 本包内部编号（判据 / 步骤）
+                return x
+            if len(x) <= 3 and not x.isdigit():  # 短符号（U、E、ξ…）
+                return x
+            return m.group(0)
+
+        new = re.sub(r"\[ref:([^\]\s]+)\]", _sub, old)
+        if new != old:
+            p.write_text(new, encoding="utf-8")
+            changed.append(str(p.relative_to(tdir)) if p.is_relative_to(tdir) else str(p))
+    return changed
+
+
+def _internal_ids(tdir: Path) -> set:
+    """本包内部定义的编号：判据口径表里的编号（K6 / C3 …）与步骤号（S1 …）。"""
+    ids = set()
+    for p in body_files(tdir):
+        try:
+            text = p.read_text(encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            continue
+        for m in re.finditer(r"^\|\s*([A-Z]\d{1,3})\s*\|", text, re.M):   # | K6 | …
+            ids.add(m.group(1))
+        for m in re.finditer(r"^#{2,4}\s*(?:[一二三四五六七八九十]+、)?\s*([A-Z]\d{1,3})\b", text, re.M):
+            ids.add(m.group(1))
+    return ids
+
+
+def bib_keys_in_topic(tdir: Path) -> List[str]:
+    """本包文献库的条目键（references.bib）。"""
+    bib = tdir / "04_references" / "references.bib"
+    keys: List[str] = []
+    if not bib.exists():
+        return keys
+    try:
+        text = bib.read_text(encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        return keys
+    for m in re.finditer(r"@\w+\s*\{\s*([^,\s]+)\s*,", text):
+        keys.append(m.group(1))
+    return keys
+
+
 # ---------------------------------------------------------------------------
 # 引用键归一（B4 组装期）
 # ---------------------------------------------------------------------------

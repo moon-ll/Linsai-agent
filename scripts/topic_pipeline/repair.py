@@ -155,6 +155,11 @@ def repair_topic(tdir: Path, project_root: Optional[Path] = None,
     unwrapped = citations.unwrap_topic_id_refs(tdir)
     report["steps"].append({"step": "R1.5_unwrap_topic_id_refs", "changed": unwrapped})
 
+    # R1.6 判据编号 / 符号不是文献：`[ref:K6]`、`[ref:U]` → 裸文本
+    # （2026-12-05 实测：writer 把内部编号与符号包成引用标记，A4 判悬空引用；数字序号归一修不了这种写法）
+    nonref = citations.unwrap_nonref_markers(tdir)
+    report["steps"].append({"step": "R1.6_unwrap_nonref_markers", "changed": nonref})
+
     # R2 附录剥离
     stripped = strip_appendix_from_files(tdir)
     report["steps"].append({"step": "R2_appendix_strip", "changed": stripped})
