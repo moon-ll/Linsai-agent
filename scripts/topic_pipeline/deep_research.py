@@ -212,6 +212,12 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
         return common_head + (
             "任务（B3 方案分解）：先读 02_problem/problem.md 与 01_background/ 的领域地图，"
             f"产出 {tdir / '03_scheme' / 'scheme.md'}。\n"
+            # v9.0.5：只有文献才写 [ref:…]。2026-12-05 实测：writer 把判据编号与符号也包成引用标记
+            # （[ref:K6]、[ref:U]、[ref:26]），验收按悬空引用判 A4 不过——那一轮重研白跑。
+            "【引用只给文献】[ref:…] 只用来指 04_references/references.bib 里的条目。"
+            "判据编号（K1、K6、C3、阈值编号）与符号（U、E、ξ、Δω_n）不是文献，不要写成 [ref:K6]、"
+            "[ref:U] 这类标记——直接写 K6、U 即可。数字角标（如 [26]）只有在文末的编号文献表里有"
+            "对应条目时才能用。\n"
             # v8.0.208：按启动包撰写规范写（结构 / 篇幅预算 / 质量规范 / 自检），与仲裁评分口径同源。
             # 此前只列七条内容要求、没有篇幅，2026-12-03 实测 23 个包的方案 2.8–6.7 万字（不含空白）。
             + scheme_standard(tdir, restructure=_is_restructure(note))

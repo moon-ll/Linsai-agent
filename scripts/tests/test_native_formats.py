@@ -3619,6 +3619,10 @@ class TestWriteGuard(_FixtureBase):
         self.assertIn("pipeline-notes.md", gn)
         self.assertIn("pipeline-notes.md", prompt, "管线观察有专门的去处，不占方案的篇幅")
         self.assertNotIn("「遗留项」里写明", prompt)
+        # v9.0.5：[ref:…] 只给文献——判据编号与符号包成引用标记会被判悬空引用
+        self.assertIn("【引用只给文献】", prompt)
+        self.assertIn("不要写成 [ref:K6]", prompt)
+        self.assertIn("判据编号", prompt)
 
 
 class TestExitGate(_FixtureBase):
