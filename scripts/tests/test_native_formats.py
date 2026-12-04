@@ -56,6 +56,16 @@ from topic_pipeline import (  # noqa: E402
     state as tstate,
 )
 
+# v9 起 deep_dive 的默认步骤扩到 B1–B5（新增 report / supplement）。本文件的 mock runner
+# 只写 B1–B3 产物，历史门限用例显式锁定前三步：它们验的是 A1–A7 / G1–G3 / H1–H2 与
+# 修复链，不是新交付；新交付自身由 test_topic_pipeline / test_delivery_review 覆盖。
+_LEGACY_DIVE_STEPS = ["background", "problem", "scheme"]
+
+
+def _legacy_dive(tid, **kwargs):
+    kwargs.setdefault("steps", _LEGACY_DIVE_STEPS)
+    return deep_research.deep_dive(tid, **kwargs)
+
 
 class _FixtureBase(unittest.TestCase):
     """公共夹具：临时数据域 + 迁移 LEGACY_ROOT 打桩 + 写产物型 mock runner。
@@ -151,6 +161,16 @@ class _FixtureBase(unittest.TestCase):
                     "## 可检验判据\n\n- [V] 谐波圆二色性符号翻转\n- [P] 判据阈值 0.1\n- [D] 待标定\n",
                     encoding="utf-8")
             elif profile == "writer":
+                # v9：B4/B5 也走 writer profile。默认深研五步时按提示词标记写两份新交付，
+                # 否则每日/出口链会因缺 research-report.md 误报「深研有缺口」。
+                if "B4 主报告撰写" in prompt:
+                    (tdir / "research-report.md").write_text(
+                        "# 课题主报告\n\n## 立项依据\n" + "论证内容。" * 120 + "\n", encoding="utf-8")
+                    return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
+                if "B5 补充材料撰写" in prompt:
+                    (tdir / "research-report-supplement.md").write_text(
+                        "# 补充材料\n\n## 理论基座\n" + "方法公式与实现步骤。" * 120 + "\n", encoding="utf-8")
+                    return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
                 sc.mkdir(parents=True, exist_ok=True)
                 ref.mkdir(parents=True, exist_ok=True)
                 (sc / "scheme.md").write_text(
@@ -237,7 +257,7 @@ class TestGapRepair(_FixtureBase):
     def _package(self, runner=None) -> str:
         """注册 → 单遍深研（mock runner，产物满足验收口径）→ 返回 topic_id（已在 kickoff）。"""
         tid = self._register()["topic_id"]
-        res = deep_research.deep_dive(tid, runner=runner or self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=runner or self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         return tid
 
@@ -298,8 +318,8 @@ class TestGapRepair(_FixtureBase):
             seen.append(note)
             return base(profile, prompt, timeout)
         with mock.patch.object(deep_research, "run_hermes", spy_runner):
-            deep_research.deep_dive(tid, steps=["background"], note="【缺口】背景不足", usage_tag="完善")
-            deep_research.deep_dive(tid, steps=["problem"], note="【缺口】陈述不是问句")
+            _legacy_dive(tid, steps=["background"], note="【缺口】背景不足", usage_tag="完善")
+            _legacy_dive(tid, steps=["problem"], note="【缺口】陈述不是问句")
         self.assertEqual(seen, ["完善 background", "修复 problem"])
 
     def test_dangling_real_keys_are_filled_or_downgraded(self):
@@ -556,7 +576,7 @@ class TestDailyAutoRepair(_FixtureBase):
         rep = r.get("repair")
         self.assertTrue(rep and rep["acted"], rep)
         self.assertIn(("problem", True), [(x["step"], x["ok"]) for x in rep["research"]], rep)
-        self.assertEqual(runner.profiles, ["researcher", "analyst", "writer", "analyst"],
+        self.assertEqual(runner.profiles, ["researcher", "analyst", "writer", "writer", "writer", "analyst"],
                          "首轮三步 + 只重研失败的那一步")
         self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready", "复检全过须晋级")
         report = (Path(tstate.topic_dir(tid)) / "topic-report.md").read_text(encoding="utf-8")
@@ -580,7 +600,7 @@ class TestDailyAutoRepair(_FixtureBase):
             out = daily.run_daily(runner=runner)
         r = out["results"][0]
         self.assertFalse(r["check"]["passed"])
-        self.assertEqual(runner.profiles, ["researcher", "analyst", "writer"], "开关关闭时不重研")
+        self.assertEqual(runner.profiles, ["researcher", "analyst", "writer", "writer", "writer"], "开关关闭时不重研")
 
     def test_repair_exception_never_breaks_the_daily_run(self):
         tid = self._register()["topic_id"]
@@ -769,7 +789,7 @@ class TestAcceptanceNativeFormats(_FixtureBase):
 
     def _package(self) -> str:
         tid = self._register()["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         return tid
 
@@ -934,7 +954,7 @@ class TestOperationalAcceptance(_FixtureBase):
 
     def _package(self) -> str:
         tid = self._register()["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         return tid
 
@@ -1146,7 +1166,7 @@ class TestArbiter(_FixtureBase):
 
     def _pkg(self) -> str:
         tid = self._register()["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         return tid
 
@@ -1204,7 +1224,7 @@ class TestHandoffDocs(_FixtureBase):
 
     def _pkg(self) -> str:
         tid = self._register()["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         return tid
 
@@ -1278,7 +1298,7 @@ class TestArbiterMemory(_FixtureBase):
 
     def _pkg(self, slug: str) -> str:
         tid = self._register(slug=slug)["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         return tid
 
@@ -1424,7 +1444,7 @@ class TestArbiterMemory(_FixtureBase):
         tid = self._pkg("arb-pass")
         r1 = self._round(tid, lambda s, u: {
             "verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
-            "gaps": ["K9 复位保真度待标定，属开工前例行补测"], "reason": "可开工"})
+            "gaps": [], "suggestions": ["K9 复位保真度待标定，属开工前例行补测"], "reason": "可开工"})
         self.assertEqual(r1["verdict"], "pass")
         seen = {}
         def judge(system, user):
@@ -1441,7 +1461,7 @@ class TestArbiterMemory(_FixtureBase):
         """包先 pass、之后被判出缺口再 later 修好：记忆从最近一次非 pass 判定起算。"""
         tid = self._pkg("arb-later")
         self._round(tid, lambda s, u: {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS},
-                                       "gaps": ["早期建议"], "reason": "可开工"})
+                                       "gaps": [], "suggestions": ["早期建议"], "reason": "可开工"})
         self._round(tid, lambda s, u: {"verdict": "weak", "scores": {k: 3 for k in arbiter._DIMS},
                                        "gaps": ["新出的实质缺口：ν(t) 无独立闭环"], "reason": "退步"})
         r = self._round(tid, lambda s, u: {
@@ -1618,7 +1638,9 @@ class TestArbiterMemory(_FixtureBase):
         base = self._mock_runner(tid)
         def runner(profile, prompt, timeout=900):
             prompts.append(prompt)
-            return base(profile, prompt, timeout)
+            r = base(profile, prompt, timeout)
+            self._touch_scheme(tid, profile, len(prompts))
+            return r
         buf = io.StringIO()
         with mock.patch.object(deep_research, "run_hermes", side_effect=runner), \
              mock.patch.object(snapshot, "commit_topics", return_value={"ok": True, "files": []}), \
@@ -1781,7 +1803,7 @@ class TestRouteExcerpt(_FixtureBase):
     def _pkg(self, slug: str, route_body: str, expected_body: str = "预期在 S2 观察到信号翻转，p < 0.05。" * 12) -> str:
         # 同一用例里会注册多个课题：标题带上 slug，否则被注册门的去重拦下
         tid = self._register(title=f"阅读路线夹具 {slug}", slug=slug)["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         sch = self._tdir(tid) / "03_scheme" / "scheme.md"
         text = sch.read_text(encoding="utf-8")
         # 换掉夹具自带的两个节
@@ -1863,7 +1885,7 @@ class TestManualRecheck(_FixtureBase):
 
     def _broken(self) -> str:
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         tdir = Path(tstate.topic_dir(tid))
         (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
         assemble.assemble_report(tid)
@@ -1888,7 +1910,7 @@ class TestManualRecheck(_FixtureBase):
 
     def test_manual_recheck_that_passes_still_promotes(self):
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)                # 与每日流程一致：先组装再自检
         out = acceptance.check_topic(tid, count_failures=False)
         self.assertTrue(out["verdict"]["passed"], out)
@@ -1916,9 +1938,16 @@ class TestHermesFuse(unittest.TestCase):
             self.assertFalse(hermes_runner.hermes_disabled_by_env(), "空白视同未置位")
             run.assert_not_called()
 
-    def test_regression_entry_sets_the_fuse(self):
+    def test_regression_entry_sets_the_fuses(self):
         src = (SCRIPTS / "self_test.py").read_text(encoding="utf-8")
-        self.assertIn('os.environ["LINSAI_NO_HERMES"] = "1"', src, "self_test --module 须在入口置位保险丝")
+        self.assertIn('os.environ["LINSAI_NO_HERMES"] = "1"', src, "self_test --module 须置位 hermes 保险丝")
+        self.assertIn('os.environ["LINSAI_NO_LLM"] = "1"', src, "self_test --module 须置位 LLM 保险丝")
+
+    def test_module_load_failure_is_counted_as_failed(self):
+        import self_test
+        suite = self_test._load_failure_suite("test_broken", RuntimeError("boom"))
+        self.assertEqual(suite.summary()["failed"], 1)
+        self.assertIn("boom", suite.summary()["results"][0].msg)
 
 
 class TestHermesStallNotice(unittest.TestCase):
@@ -2032,7 +2061,7 @@ class TestDeepDiveConcurrency(_FixtureBase):
             tstate.transition(tid, "ready", "测试：深研进行中被搬走")
             return res                                         # 返回时目录已不在原处
 
-        out = deep_research.deep_dive(tid, runner=runner)
+        out = _legacy_dive(tid, runner=runner)
         self.assertTrue(out["success"], out)
         self.assertEqual(out["gaps"], [], "目录被搬走不是深研缺口")
         self.assertIn("relocated", out, out)
@@ -2051,14 +2080,14 @@ class TestDeepDiveConcurrency(_FixtureBase):
             seen[profile] = deep_research.deep_dive_in_progress(tid)
             return self._mock_runner(tid)(profile, prompt, timeout)
 
-        deep_research.deep_dive(tid, runner=runner)
+        _legacy_dive(tid, runner=runner)
         self.assertEqual(seen, {"researcher": True, "analyst": True, "writer": True}, "三步期间都算进行中")
         self.assertFalse(deep_research.deep_dive_in_progress(tid), "结束后不再算进行中")
         self.assertFalse(tstate.get_topic(tstate.load_state(), tid).get("deep_dive_running"))
 
     def _passing_package(self) -> str:
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)
         return tid
 
@@ -2131,7 +2160,7 @@ class TestForcedRepair(_FixtureBase):
 
     def _broken_with_counts(self, **flags) -> str:
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         tdir = Path(tstate.topic_dir(tid))
         (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
         assemble.assemble_report(tid)
@@ -2173,7 +2202,7 @@ class TestForcedRepair(_FixtureBase):
             d = tstate.load_state()
             tstate.upsert_topic(d, tid, {"needs_human": True, "stage_dir_conflict": ["x"], "check_gaps": ["x"]})
             tstate.save_state(d)
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertTrue(rec["needs_human"], "目录冲突的挂起不得被深研解除")
 
@@ -2218,7 +2247,7 @@ class TestOverview(_FixtureBase):
         ids = []
         for slug in ("arb-a", "arb-b"):
             tid = self._register(title=f"课题{slug}", problem="甲课题能否做成", slug=slug)["topic_id"]
-            deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+            _legacy_dive(tid, runner=self._mock_runner(tid))
             assemble.assemble_report(tid)
             acceptance.check_topic(tid, count_failures=False)          # 晋级 ready
             ids.append(tid)
@@ -2267,12 +2296,12 @@ class TestOverview(_FixtureBase):
     def test_render_counts_and_sections(self):
         from topic_pipeline import overview
         good = self._register(title="达标的课题甲", problem="甲课题能否做成", slug="ok-a")["topic_id"]
-        deep_research.deep_dive(good, runner=self._mock_runner(good))
+        _legacy_dive(good, runner=self._mock_runner(good))
         assemble.assemble_report(good)
         acceptance.check_topic(good, count_failures=False)                 # 晋级 ready
         self._arb_pass(good)                                                 # v8.0.208：达标 = 机械全过 + 仲裁 pass
         bad = self._register(title="带缺口的课题乙", problem="乙课题能否做成", slug="gap-b")["topic_id"]
-        deep_research.deep_dive(bad, runner=self._mock_runner(bad))
+        _legacy_dive(bad, runner=self._mock_runner(bad))
         # ≥200 字节才被当作存在的文件；陈述不是问句、且没有新颖性对照
         Path(tstate.topic_dir(bad), "02_problem", "problem.md").write_text(
             BAD_PROBLEM + "\n" + "本课题综述贝里曲率偶极在非线性霍尔效应中的作用与现有结果。" * 4, encoding="utf-8")
@@ -2356,7 +2385,7 @@ class TestProblemSync(_FixtureBase):
 
     def test_b2_syncs_card_and_state_problem(self):
         tid = self._register(title="同步测试课题", problem="注册时写下的旧问题文本，能否做成", slug="sync-a")["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         rec = tstate.get_topic(tstate.load_state(), tid)
         card = (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8")
@@ -2391,7 +2420,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
 
     def _broken(self, slug: str) -> str:
         tid = self._register(title=f"待修课题 {slug}", problem=f"{slug} 课题：能否用圆偏振太赫兹调控反铁磁畴", slug=slug)["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         tdir = Path(tstate.topic_dir(tid))
         (tdir / "02_problem" / "problem.md").write_text(
             BAD_PROBLEM + "\n" + "本课题综述贝里曲率偶极在非线性霍尔效应中的作用与现有结果。" * 4, encoding="utf-8")
@@ -2401,7 +2430,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
 
     def _valid(self, slug: str) -> str:
         tid = self._register(title=f"达标课题 {slug}", problem=f"{slug} 课题：二维材料声子谱的第一性原理计算流程", slug=slug)["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)
         acceptance.check_topic(tid, count_failures=False)
         return tid
@@ -2452,7 +2481,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         （2026-11-28 实测 keldysh：7 个键悬空）。修复前给文献库留底，修复后把仍被引用的旧条目合并回来。"""
         tid = self._register()["topic_id"]
         base = self._mock_runner(tid)
-        deep_research.deep_dive(tid, runner=base)
+        _legacy_dive(tid, runner=base)
         tdir = Path(tstate.topic_dir(tid))
         bib = tdir / "04_references" / "references.bib"
         bib.write_text(bib.read_text(encoding="utf-8") + (
@@ -2487,7 +2516,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         否则 A4 的被引用比例会被拉低。新文献地图 / 新方案仍引用的条目保留。"""
         tid = self._register()["topic_id"]
         base = self._mock_runner(tid)
-        deep_research.deep_dive(tid, runner=base)
+        _legacy_dive(tid, runner=base)
         tdir = Path(tstate.topic_dir(tid))
         bib = tdir / "04_references" / "references.bib"
         bib.write_text(bib.read_text(encoding="utf-8") + (
@@ -2598,7 +2627,7 @@ class TestOverviewEfficiency(_FixtureBase):
             d = tstate.load_state()
             tstate.upsert_topic(d, tid, {"source": "daily-discovery"})
             tstate.save_state(d)
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)
         acceptance.check_topic(tid, count_failures=False)
         self._arb_pass(tid)                       # v8.0.208：达标 = 机械全过 + 出口仲裁 pass
@@ -2747,7 +2776,7 @@ class TestRefcheck(_FixtureBase):
         import io
         from topic_pipeline import cli, overview, refcheck
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)
         self.assertTrue(acceptance.check_topic(tid, count_failures=False)["verdict"]["passed"])
         tdir = Path(tstate.topic_dir(tid))
@@ -2912,7 +2941,7 @@ class TestRefcheck(_FixtureBase):
         from topic_pipeline import repair as rp
         other = self._register(title="被对照的既有课题", problem="被对照课题：能否用圆偏振太赫兹读出反铁磁畴", slug="cmp-other")["topic_id"]
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         tdir = Path(tstate.topic_dir(tid))
         prob = tdir / "02_problem" / "problem.md"
         prob.write_text(prob.read_text(encoding="utf-8") + f"\n与本库课题对照 [ref:{other}]，另见不存在的键 [ref:GhostKey2020]。\n", encoding="utf-8")
@@ -2941,7 +2970,7 @@ class TestRefcheck(_FixtureBase):
         unclosed, n1 = wikilinks.fix_malformed_links("没闭合的 [[A 不是它的错：不猜边界")
         self.assertEqual((unclosed, n1), ("没闭合的 [[A 不是它的错：不猜边界", 0))
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         tdir = Path(tstate.topic_dir(tid))
         prob = tdir / "02_problem" / "problem.md"
         prob.write_text(prob.read_text(encoding="utf-8") + "\n残片 [[知识页0]]谐波产生]]生：……探测]]\n", encoding="utf-8")
@@ -3273,7 +3302,7 @@ class TestRefcheck(_FixtureBase):
         判「同一篇」须标识符相同且标题相同；没被引用的重复、标题不同的（标识符错了）都不动。"""
         from topic_pipeline import cli, dedupe, refcheck
         tid = self._register()["topic_id"]
-        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        _legacy_dive(tid, runner=self._mock_runner(tid))
         assemble.assemble_report(tid)
         tdir = Path(tstate.topic_dir(tid))
         bib = tdir / "04_references" / "references.bib"
@@ -3356,7 +3385,7 @@ class TestRefcheck(_FixtureBase):
             return base(profile, prompt, timeout)
 
         with mock.patch.object(deep_research, "run_hermes", runner):
-            deep_research.deep_dive(tid, runner=runner)
+            _legacy_dive(tid, runner=runner)
             tdir = Path(tstate.topic_dir(tid))
             (tdir / "03_scheme" / "scheme-source.md").write_text("v7 原稿留存", encoding="utf-8")   # 标记为迁移稿
             self.assertTrue(deep_research._scheme_is_migration_draft(tdir))
@@ -3619,7 +3648,7 @@ class TestExitGate(_FixtureBase):
         """机械全过、还在 kickoff 的包（每个 slug 一份，问题文本各不相同，过新颖性硬门）。"""
         tid = self._register(title=f"出口门课题 {slug}", problem=f"{slug} 课题：能否用圆偏振太赫兹调控反铁磁畴",
                              slug=slug)["topic_id"]
-        res = deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
         self.assertFalse(res["gaps"], res)
         assemble.assemble_report(tid)
         return tid
@@ -3647,7 +3676,7 @@ class TestExitGate(_FixtureBase):
         self.assertEqual(len(reports), 1, "出口仲裁落报告——带记忆复审以它为准")
         self.assertEqual(json.loads(reports[0].read_text(encoding="utf-8"))["arbiter_version"], "v3")
         system, user = seen[0]
-        self.assertIn("出口审核 agent", system)
+        self.assertIn("出口验收 agent（唯一评判 agent）", system)
         self.assertIn("【方案全文】", user, "限内的方案给判官看全文")
         self.assertIn("【评分口径】", system)
         self.assertIn("pass 才放行", system)
@@ -3685,11 +3714,15 @@ class TestExitGate(_FixtureBase):
         tid = self._pkg("gate-pass-reuse")
         seen = []
         first = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._pass(s, u))
+        acceptance.record_arbitration(tid, first)
         self.assertEqual((seen, first["verdict"], first.get("recorded")), ([1], "pass", None))
         second = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._weak(self.GAP)(s, u))
         self.assertEqual((seen, second["verdict"], second.get("recorded")), ([1], "pass", True), "稿子没改过 → 不调判官，沿用 pass")
         # 状态被一次「未判」覆盖之后（2026-12-03 夜里限流的情形），沿用的仍是记录在案的 pass
         acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": "所有 Provider 均失败"})
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["arbitration"]["verdict"], "pass", "未判不得覆盖已确认 pass")
+        self.assertEqual(rec["last_arbitration_attempt"]["verdict"], "unjudged")
         third = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._weak(self.GAP)(s, u))
         self.assertEqual((seen, third["verdict"]), ([1], "pass"))
         # 文本改了 → digest 变了 → 照常送审
@@ -3704,8 +3737,9 @@ class TestExitGate(_FixtureBase):
         self.assertTrue(chk["held"] and not chk.get("returned"), chk)
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertEqual(rec["stage"], "kickoff", "未判不许带着没审的包晋级")
-        self.assertEqual(rec["arbitral_gaps"], [], "未判没有意见可修")
-        self.assertEqual(rec["arbitration"]["verdict"], "unjudged")
+        self.assertNotIn("arbitration", rec, "未判只记尝试，不覆盖已确认语义结论")
+        self.assertEqual(rec.get("arbitral_gaps", []), [], "未判没有意见可修")
+        self.assertEqual(rec["last_arbitration_attempt"]["verdict"], "unjudged")
         q = daily.queue_head(2)
         self.assertEqual((q[0]["topic_id"], q[0]["why"]), (tid, "待出口仲裁"), "下次运行重试仲裁")
         # 门关着：不调判官，机械全过即晋级（回归保险丝下的原行为）
@@ -3725,6 +3759,72 @@ class TestExitGate(_FixtureBase):
         with mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "", "LINSAI_NO_HERMES": ""}), \
                 mock.patch("common.load_json", return_value={"arbitral_gate": False}):
             self.assertFalse(arbiter.exit_gate_on(None), "配置可一键关")
+
+    def test_unjudged_preserves_existing_weak_state_and_queue(self):
+        tid = self._pkg("gate-unj-preserve")
+        acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        with tstate.state_lock():
+            data = tstate.load_state()
+            tstate.upsert_topic(data, tid, {"arbitral_repair_counts": 2})
+            tstate.save_state(data)
+        before = tstate.get_topic(tstate.load_state(), tid)
+        acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": "HTTP 429"})
+        after = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(after["arbitration"], before["arbitration"])
+        self.assertEqual(after["arbitral_gaps"], before["arbitral_gaps"])
+        self.assertEqual(after["optimize_queued_at"], before["optimize_queued_at"])
+        self.assertEqual(after["arbitral_repair_counts"], 2)
+        self.assertEqual(after["last_arbitration_attempt"]["verdict"], "unjudged")
+        self.assertEqual(daily.queue_head(1)[0]["why"], "仲裁退回待修")
+
+    def test_transient_repair_failure_does_not_consume_a_round(self):
+        tid = self._pkg("gate-transient")
+        acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        scheme = self._scheme(tid)
+        original = scheme.read_text(encoding="utf-8")
+        calls = []
+        def runner(profile, prompt, timeout=900):
+            calls.append(profile)
+            return {"success": False, "error": "API 错误特征命中: HTTP 429", "elapsed_s": 0.1}
+        res = gap_repair.arbitral_repair(tid, runner=runner)
+        self.assertFalse(res["ok"])
+        self.assertTrue(res["transient"] and not res["counted"], res)
+        self.assertEqual(calls, ["writer"])
+        self.assertEqual(scheme.read_text(encoding="utf-8"), original, "原稿移回")
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["arbitral_repair_counts"], 0)
+        self.assertEqual(rec["arbitral_gaps"], [self.GAP])
+        self.assertTrue(rec.get("optimize_queued_at"))
+
+    def test_unchanged_repair_is_not_counted_or_repeated(self):
+        tid = self._pkg("gate-unchanged")
+        acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        scheme = self._scheme(tid)
+        original = scheme.read_text(encoding="utf-8")
+        def runner(profile, prompt, timeout=900):
+            scheme.write_text(original, encoding="utf-8")
+            return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
+        first = gap_repair.arbitral_repair(tid, runner=runner)
+        self.assertTrue(first["unchanged"] and not first["counted"], first)
+        self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["arbitral_repair_counts"], 0)
+        calls = []
+        def must_not_run(profile, prompt, timeout=900):
+            calls.append(profile)
+            raise AssertionError("同一文本不应重复调用 agent")
+        second = gap_repair.arbitral_repair(tid, runner=must_not_run)
+        self.assertTrue(second["unchanged"] and second["nothing"], second)
+        self.assertEqual(calls, [])
+
+    def test_exit_review_stops_when_repair_leaves_digest_unchanged(self):
+        from topic_pipeline import exit_review
+        tid = self._pkg("gate-exit-unchanged")
+        chk = acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        judge = mock.Mock(side_effect=AssertionError("文本未变化不得重复送审"))
+        with mock.patch.object(gap_repair, "arbitral_repair", return_value={"ok": True, "counted": True}):
+            chk, log = exit_review.fix_until_pass(tid, chk, gate=True, llm_fn=judge)
+        self.assertTrue(log["arbitral"][0]["unchanged"], log)
+        judge.assert_not_called()
+        self.assertTrue(chk["returned"])
 
     # ---------------------------------------------------------------- 优化队列
     def test_returned_package_is_queued_and_one_optimization_round_passes(self):
@@ -3846,7 +3946,7 @@ class TestExitGate(_FixtureBase):
         self.assertTrue(r["check"]["passed"] and r["check"]["exit_passed"], r)
         self.assertEqual(r["check"]["arbitration"]["verdict"], "pass")
         self.assertIn("✓ 全过（仲裁退回 → 带意见重研 1 次 → 仲裁 pass）", out["summary"])
-        self.assertEqual(prompts, ["researcher", "analyst", "writer", "writer"])
+        self.assertEqual(prompts, ["researcher", "analyst", "writer", "writer", "writer", "writer"])
         self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
         self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["arbitral_repair_counts"], 1)
 
@@ -4087,7 +4187,7 @@ class TestExitGate(_FixtureBase):
         seen = []
         arbiter.arbitrate_topic(tid, llm_fn=lambda s, u: seen.append(s) or self._pass(s, u), dry_run=True)
         system = seen[0]
-        for s in ("出口审核 agent", "【评分口径】", "【不算缺陷", "【算缺陷】", "【意见的写法】", "suggestions", "循环验证"):
+        for s in ("出口验收 agent（唯一评判 agent）", "【评分口径】", "【不算缺陷", "【算缺陷】", "【意见的写法】", "suggestions", "循环验证"):
             self.assertIn(s, system, s)
         # 字数不是目的：判官有「规范简洁」一维，审的是冗余内容与写作风格
         self.assertIn("规范简洁", system)

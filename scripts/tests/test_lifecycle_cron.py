@@ -70,7 +70,7 @@ class LifecycleCronTests(TestSuite):
         prop_dir = controller.root / status / pid
         prop_dir.mkdir(parents=True, exist_ok=True)
         (prop_dir / "00_proposal-brief.md").write_text(f"# {pid}\n\ntest proposal", encoding="utf-8")
-        (prop_dir / "04_proposal").mkdir(exist_ok=True)
+        (prop_dir / "04_proposal").mkdir(parents=True, exist_ok=True)
         (prop_dir / "04_proposal" / "proposal-draft.md").write_text("# draft\n", encoding="utf-8")
 
     def _test_checkpoint_generation(self):

@@ -258,8 +258,21 @@ def _gen_readme(tdir: Path, title: str) -> str:
         prereq = ("（机械抽取自各步骤「输入」与方案引用的知识库页；知识背景的入门文献见报告"
                   "「启动阅读路线」的背景组）\n\n**工具与环境**：\n" + "\n".join(inputs[:8])
                   + ("\n\n**涉及的方法页**：" + "、".join(pages[:12]) if pages else ""))
-    rows = [
-        ("topic-report.md", "课题全貌：问题、意义、创新点、方案分解、首月路线、阅读路线（从这里开始读）"),
+    # v9 整合（用户裁决 2026-12-04）：产出分两层——面向交付的最终产物（主报告 + 补充材料）
+    # 与工作台流程件（机器入口 + 深研素材）。文件地图按层分组，不再平铺重复标注。
+    delivery_rows: List[tuple] = []
+    pipeline_rows: List[tuple] = []
+    reading: List[str] = []
+    if (tdir / "research-report.md").exists():
+        delivery_rows.append(("research-report.md",
+                              "课题主报告：申请书体连续论证——做什么/为什么/什么思路/什么产出"))
+        reading.append("1. `research-report.md`——课题主报告，申请书体连贯论证（先读）；")
+    if (tdir / "research-report-supplement.md").exists():
+        delivery_rows.append(("research-report-supplement.md",
+                              "补充材料：完备理论基座 + 方法原理/公式/实现/操作 + 实施条件（照此执行）"))
+        reading.append("2. `research-report-supplement.md`——方法与理论全貌，据此开展研究；")
+    pipeline_rows += [
+        ("topic-report.md", "B4 机械组装的整合视图（问题/意义/方案/阅读路线节选；机械初筛的载体）"),
         ("02_problem/problem.md", "问题定位：一句话陈述、判定性说明、新颖性对照、可检验判据"),
         ("01_background/literature-map.md", "领域地图与编号文献表（含逐条溯源）"),
         ("03_scheme/scheme.md", "分步方案：每步方法/输入/输出/判据/预计工作量 + 判据口径表"),
@@ -267,21 +280,35 @@ def _gen_readme(tdir: Path, title: str) -> str:
         ("04_references/references.bib", "文献库（每条带 source 溯源）"),
         ("03_scheme/kb-methods-pack.md", "知识库方法素材包（方法卡 = 参数表 + 代表作）"),
     ]
+    if not reading:
+        reading.append("1. `topic-report.md`——课题全貌与启动要点（主报告尚未产出时先读）；")
+    base = len(reading)
+    reading += [
+        f"{base + 1}. `02_problem/problem.md`——问题怎么判定、判据口径是什么；",
+        f"{base + 2}. `01_background/literature-map.md`——领域现状与背景文献；",
+        f"{base + 3}. `03_scheme/scheme.md`——具体怎么开展、每步怎么判定完成；",
+        f"{base + 4}. `agent-brief.md`——辅助 agent 按此逐步执行；",
+        f"{base + 5}. `04_references/references.bib`——按阅读路线分类查阅。",
+    ]
     if (tdir / "03_scheme" / "scheme-supplement.md").exists():
-        rows.append(("03_scheme/scheme-supplement.md",
-                     "方案补充材料：主报告放不下的细节（推导 / 参数全表 / 文献详解 / 完整对照表）"))
-    filemap = "\n".join(f"- `{p}`——{d}" for p, d in rows)
+        pipeline_rows.append(("03_scheme/scheme-supplement.md",
+                              "方案原稿归档（G3 整理前全文 / 推导 / 参数全表；不再作为独立交付）"))
+    parts = []
+    if delivery_rows:
+        parts.append("### 面向交付（最终产物）\n\n"
+                     + "\n".join(f"- `{p}`——{d}" for p, d in delivery_rows))
+    parts.append("### 工作台流程件（机械初筛与深研素材）\n\n"
+                 + "\n".join(f"- `{p}`——{d}" for p, d in pipeline_rows))
+    filemap = "\n\n".join(parts)
     return (
         f"# 课题启动包说明：{title}\n\n"
-        "> 本包面向接手课题的学生与辅助 agent。细节未必完备，但每处需要细节的位置都给出了"
-        "素材出处（文献锚点 / 知识库方法页 / 判据口径表）——顺锚点即可取到完整细节。\n\n"
-        "## 阅读顺序\n\n"
-        "1. `topic-report.md`——课题全貌与启动要点（先读）；\n"
-        "2. `02_problem/problem.md`——问题怎么判定、判据口径是什么；\n"
-        "3. `01_background/literature-map.md`——领域现状与背景文献；\n"
-        "4. `03_scheme/scheme.md`——具体怎么开展、每步怎么判定完成；\n"
-        "5. `agent-brief.md`——辅助 agent 按此逐步执行；\n"
-        "6. `04_references/references.bib`——按阅读路线分类查阅。\n\n"
+        "> 本包面向接手课题的学生与辅助 agent。产出分两层：`research-report.md` + "
+        "`research-report-supplement.md` 是面向交付的最终产物，按阅读顺序即可开工；"
+        "其余是工作台流程件——机械初筛（零 LLM 十二项）与深研素材都在这里，"
+        "每处需要细节的位置给出素材出处（文献锚点 / 知识库方法页 / 判据口径表）。\n\n"
+        "**审核分工**：机械初筛由零 LLM 门禁完成；语义评判由唯一出口 agent 完成——"
+        "有新交付时一次联审启动包与两份交付全文，无交付的存量包按原六维评判。\n\n"
+        "## 阅读顺序\n\n" + "\n".join(reading) + "\n\n"
         "## 前置要求\n\n" + prereq.strip() + "\n\n"
         "## 包内文件地图\n\n" + filemap + "\n"
     )

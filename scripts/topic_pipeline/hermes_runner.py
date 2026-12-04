@@ -66,6 +66,15 @@ def detect_api_error(output: str) -> str:
     return ""
 
 
+def is_transient_error(error: str) -> bool:
+    """接口限流、配额、超时、断网等暂时性失败；不应消耗内容修复轮次。"""
+    text = str(error or "")
+    low = text.lower()
+    return bool(detect_api_error(text)) or any(
+        sig in low for sig in ("timeout", "timed out", "connection", "nameResolution", "offline", "超时", "断网")
+    )
+
+
 def run_hermes(profile: str, prompt: str, timeout: int = 900, note: str = "") -> Dict[str, Any]:
     """执行一次 hermes oneshot（agent loop 自主执行），入账 step_usage。
 

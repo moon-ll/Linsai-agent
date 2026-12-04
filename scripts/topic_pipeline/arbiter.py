@@ -38,7 +38,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import acceptance, constants as _C, state
-from .writing_standard import PROBLEM_MAX_CHARS, SUPPLEMENT_REL, judge_rubric
+from .writing_standard import (
+    MAIN_REPORT_REL, MAIN_SUPPLEMENT_REL, PROBLEM_MAX_CHARS, SUPPLEMENT_REL,
+    judge_rubric, unified_review_addendum,
+)
 
 #: 证据里每段的截断长度（字符）
 _CUT = {"statement": 400, "meaning": 450, "object": 300, "criterion": 700, "method": 220, "calib": 1600}
@@ -140,7 +143,9 @@ def _report_paths() -> List[Path]:
     if not d.exists():
         return []
     keyed: List[Tuple[str, int, str, Path]] = []
-    for p in d.glob("arbiter-*.json"):
+    # v9 合并验收：历史的 delivery-*.json 也纳入同一条时间线（同一道判官的结论，不另起炉灶）。
+    paths = list(d.glob("arbiter-*.json")) + list(d.glob("delivery-*.json"))
+    for p in paths:
         at, seq = "", 0
         try:
             data = json.loads(p.read_text(encoding="utf-8"))
@@ -152,17 +157,27 @@ def _report_paths() -> List[Path]:
     return [p for _, _, _, p in keyed]
 
 
-def _scheme_digest(tdir: Path) -> str:
-    """方案与问题定位的内容哈希——报告里记下它，任何一轮都能对回当时的文本。
+def has_delivery(tdir: Path) -> bool:
+    """包内是否具备两份最终交付（主报告 + 补充材料）。联审模式与 digest 都据此判定。"""
+    return all((tdir / rel).exists() and (tdir / rel).stat().st_size >= 50
+               for rel in (MAIN_REPORT_REL, MAIN_SUPPLEMENT_REL))
 
-    补充材料存在时一并计入（v8.0.208）：只改了补充材料的修补也算「稿子改过」，要重新送审；
-    没有补充材料的包算法不变，与此前记录里的哈希对得上。
+
+def _scheme_digest(tdir: Path) -> str:
+    """联审内容哈希——报告里记下它，任何一轮都能对回当时的文本。
+
+    单一的出口哈希（v9 合并验收）：覆盖问题定位 + 方案 + 补充材料目录 + 两份最终交付。
+    两份最终交付都在时一并计入——改了主报告或补充材料也算「稿子改过」，要重新联审；
+    存量包没有这两份文件，哈希算法与记录里的旧值逐字节一致（零迁移）。
     """
     import hashlib
     h = hashlib.sha256()
     rels = ["02_problem/problem.md", "03_scheme/scheme.md"]
     if (tdir / SUPPLEMENT_REL).exists():
         rels.append(SUPPLEMENT_REL)
+    if has_delivery(tdir):
+        rels.append(MAIN_REPORT_REL)
+        rels.append(MAIN_SUPPLEMENT_REL)
     for rel in rels:
         f = tdir / rel
         h.update(rel.encode("utf-8"))
@@ -489,35 +504,45 @@ def build_evidence(tdir: Path, prior_gaps: Optional[List[str]] = None) -> str:
             parts.append(outline)
         if acc:
             parts.append(acc)
-        return "\n\n".join(parts)
-
-    blocks = acceptance.step_blocks(stext) if stext else {}
-    lines = [f"【方案步骤】共 {len(blocks)} 步：" + "；".join(f"S{k}" for k in blocks)]
-    for k, body in blocks.items():
-        crit = acceptance._field_segment(body, "判据")
-        crit_note = ""
-        if not crit.strip():
-            crit = _criterion_sents(body)
-            if crit.strip():
-                crit_note = "（本步未单列「判据」字段，以下取步骤内带判定 / 阈值字样的句子）"
-        crit = _sentence_cut(re.sub(r"\s+", " ", crit).strip(), _CUT["criterion"])
-        method = acceptance._field_segment(body, "方法")
-        anchors = len(re.findall(r"\[ref:[^\]]+\]", method)) + len(re.findall(r"\[\[", method))
-        method_head = _sentence_cut(re.sub(r"\s+", " ", method).strip(), _CUT["method"])
-        lines.append(f"- S{k} 方法：{method_head or '（缺）'}（锚点 {anchors} 处）")
-        lines.append(f"  S{k} 判据{crit_note}：{crit or '（缺）'}")
-    calib = acceptance._section_body(stext, re.compile(r"^#{1,4}\s[^\n]*判据口径[^\n]*\n", re.M))
-    calib_rows = [ln.strip() for ln in calib.splitlines()
-                  if ln.strip().startswith("|") and re.search(r"\d", ln)]
-    if calib_rows:
-        lines.append(f"【判据口径表】量化行 {len(calib_rows)} 行（共享判据源，步骤可引用）：")
-        lines.append(_sentence_cut("\n  ".join(calib_rows), _CUT["calib"]))
+        body = "\n\n".join(parts)
     else:
-        lines.append("【判据口径表】无")
-    parts.append("\n".join(lines))
-    if acc:
-        parts.append(acc)
-    return "\n\n".join(parts)[:_EVIDENCE_MAX] + gap_context(tdir, prior_gaps)
+        blocks = acceptance.step_blocks(stext) if stext else {}
+        lines = [f"【方案步骤】共 {len(blocks)} 步：" + "；".join(f"S{k}" for k in blocks)]
+        for k, b in blocks.items():
+            crit = acceptance._field_segment(b, "判据")
+            crit_note = ""
+            if not crit.strip():
+                crit = _criterion_sents(b)
+                if crit.strip():
+                    crit_note = "（本步未单列「判据」字段，以下取步骤内带判定 / 阈值字样的句子）"
+            crit = _sentence_cut(re.sub(r"\s+", " ", crit).strip(), _CUT["criterion"])
+            method = acceptance._field_segment(b, "方法")
+            anchors = len(re.findall(r"\[ref:[^\]]+\]", method)) + len(re.findall(r"\[\[", method))
+            method_head = _sentence_cut(re.sub(r"\s+", " ", method).strip(), _CUT["method"])
+            lines.append(f"- S{k} 方法：{method_head or '（缺）'}（锚点 {anchors} 处）")
+            lines.append(f"  S{k} 判据{crit_note}：{crit or '（缺）'}")
+        calib = acceptance._section_body(stext, re.compile(r"^#{1,4}\s[^\n]*判据口径[^\n]*\n", re.M))
+        calib_rows = [ln.strip() for ln in calib.splitlines()
+                      if ln.strip().startswith("|") and re.search(r"\d", ln)]
+        if calib_rows:
+            lines.append(f"【判据口径表】量化行 {len(calib_rows)} 行（共享判据源，步骤可引用）：")
+            lines.append(_sentence_cut("\n  ".join(calib_rows), _CUT["calib"]))
+        else:
+            lines.append("【判据口径表】无")
+        parts.append("\n".join(lines))
+        if acc:
+            parts.append(acc)
+        # 老对象证据节选 + 上轮缺口原文（只作用于启动包证据，不切断联审全文）
+        body = "\n\n".join(parts)[:_EVIDENCE_MAX] + gap_context(tdir, prior_gaps)
+
+    # v9 联审：两份最终交付全文无条件附上（「只给名字」的缺陷常藏在中段，不可节选）。
+    # 独立于 full_scheme_mode 与 _EVIDENCE_MAX——交付本身必须全文审，不参与老对象证据的截断。
+    if has_delivery(tdir):
+        for rel, label in ((MAIN_REPORT_REL, "主报告"), (MAIN_SUPPLEMENT_REL, "补充材料")):
+            f = tdir / rel
+            text = f.read_text(encoding="utf-8") if f.exists() else ""
+            body += f"\n\n【{label} {rel}】（{_nonspace(text)} 字，全文未节选）\n{text.strip()}"
+    return body
 
 
 def _head_parts(ptext: str) -> List[str]:
@@ -575,16 +600,17 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         schema_gaps = ('"resolved": [{"gap": "上轮缺口原文或其序号", "status": "resolved|open|unverifiable", '
                        '"note": "≤40字"}], ' + schema_gaps)
 
+    joint = has_delivery(tdir)                      # v9 联审：有最终交付就一并评判，同一道 agent
     note = ("方案主报告全文完整给出（未节选）——主报告里的实质缺失都要指出；细节放进补充材料、"
             "主报告一句指向是规范做法，不算缺失（补充材料只给目录：指向不到的小节才算）。" if full else
             "证据是节选——只判证据里可见的实质缺失。")
     system = (
-        "你是课题启动包的出口审核 agent。对下面这份课题启动包的证据做语义复审，"
-        "判定它是否「具备开始做的完整信息」。六维标准各 1-5 分：问题清晰、意义明确、对象具体、"
-        "方案可操作、方法可复现、规范简洁。机械验收（文献量 / 引用可解析 / 篇幅等）已另行通过，"
-        "你只判语义质量与规范。"
+        "你是课题的出口验收 agent（唯一评判 agent）。机械初筛（文献量 / 引用可解析 / 篇幅 / "
+        "步骤要素等十二项）已由零 LLM 门禁另行通过，你只做语义评判。"
+        "六维标准各 1-5 分：问题清晰、意义明确、对象具体、方案可操作、方法可复现、规范简洁。"
         f"注意：{note}问题定位的节选以「……（节选）」标记，截断本身不算缺陷。\n"
-        + judge_rubric() + "\n"
+        + judge_rubric()
+        + (unified_review_addendum() if joint else "") + "\n"
         "verdict：pass（六维均 ≥4）/ weak（有 3 分项）/ fail（有 ≤2 分）。\n"
         '只输出 JSON：{"verdict": "pass|weak|fail", "scores": {'
         + ", ".join(f'"{k}": n' for k in _DIMS) + '}, ' + schema_gaps + '"reason": "≤80字"}'
@@ -637,6 +663,10 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
                 continue
             fresh.append(g)
         gaps = (carried + fresh)[:5]
+        # v9 合并验收：gaps 是「导致不满 4 分的问题」——pass 不允许带未解决缺口，
+        # 判官自报 pass 却列了缺口时压成 weak（沿用交付验收的诚实性约束，只会更保守）。
+        if v == "pass" and gaps:
+            v = "weak"
         # 「仍存在」与「节选里看不清」都算未解决：看不清不等于没问题，封顶并交回重研写明白
         n_open = sum(1 for r in resolved if r["status"] in ("open", "unverifiable"))
         if n_open:

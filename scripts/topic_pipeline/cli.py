@@ -430,7 +430,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--force", action="store_true", help="跳过新颖性硬门（慎用）")
     ap.add_argument("--daily", action="store_true", help="每日深研 worker")
     ap.add_argument("--deep-dive", default="", metavar="TOPIC_ID")
-    ap.add_argument("--steps", default="", help="深研步骤子集，逗号分隔（background,problem,scheme）")
+    ap.add_argument("--steps", default="", help="深研步骤子集，逗号分隔（background,problem,scheme,report,supplement）")
     ap.add_argument("--assemble", default="", metavar="TOPIC_ID")
     ap.add_argument("--check", default="", metavar="TOPIC_ID")
     ap.add_argument("--check-all", action="store_true")
@@ -453,8 +453,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--arbitral", action="store_true",
                     help="（兼容保留）v8.0.208 起 --repair 一律处理出口仲裁退回：带意见重研方案分解")
     ap.add_argument("--arbitrate", default="", metavar="TOPIC_ID|all",
-                    help="对已晋级的包复仲裁（v8.0.195；出口门另在验收自检里自动过）：按「具备开始做的完整信息」"
-                         "六维复审（含「规范简洁」），只写报告不改状态（处置由人定；all=全部 ready 包；--dry-run 不落盘）")
+                    help="唯一出口 agent 的语义评判（机械十二项初筛另在验收自检里自动过）："
+                         "无新交付的存量包按老六维「具备开始做的完整信息」复审；有新交付的包一次联审"
+                         "启动包 + 主报告 + 补充材料全文。只写报告不改状态（all=全部 ready 包；--dry-run 仍调判官但不落盘）")
+    ap.add_argument("--delivery-review", default="", metavar="TOPIC_ID|all",
+                    help="（兼容别名，v9 并入 --arbitrate）只看有新交付的包跑同一道出口 agent 的联审视角："
+                         "主报告申请书体 + 补充材料实质理论方法映射进老六维，单一报告落盘；--dry-run 早退不烧 LLM")
+    ap.add_argument("--delivery-repair", default="", metavar="TOPIC_ID",
+                    help="新交付验收退回后定向重研：按 delivery-*.json 的意见重做 report/supplement 两步"
+                         "（--dry-run 只看意见；配合 --optimize-rounds 限轮）")
     ap.add_argument("--activate", default="", metavar="TOPIC_ID", help="人工启动 ready→active")
     ap.add_argument("--reject", default="", metavar="TOPIC_ID")
     ap.add_argument("--reject-reason", default="")
@@ -565,6 +572,47 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not args.dry_run:
             print("  报告：research_topics/_audit/arbiter-<日期>.json")
         return 0
+
+    # ------------------------------------------------ 新交付验收 agent（v9）
+    if args.delivery_review:
+        from topic_pipeline import delivery_review
+        ids = None if args.delivery_review == "all" else [args.delivery_review]
+        res = delivery_review.review_all(topic_ids=ids, dry_run=args.dry_run)
+        print(f"新交付验收：{res['ran']} 包 ｜ pass {res['pass']} ｜ weak {res['weak']} ｜ "
+              f"fail {res['fail']} ｜ 未判 {res['unjudged']}")
+        for r in res["results"]:
+            mark = {"pass": "✓", "weak": "◐", "fail": "✗", "unjudged": "○"}.get(r["verdict"], "○")
+            print(f"  {mark} {r['topic_id']}  {r.get('reason', '')[:70]}")
+        if not args.dry_run and res.get("report_file"):
+            print(f"  报告：research_topics/_audit/{res['report_file']}")
+        return 0
+
+    if args.delivery_repair:
+        from topic_pipeline import delivery_review
+        tid = args.delivery_repair
+        d = state.topic_dir(tid)
+        if d is None:
+            print("✗ 课题不存在或目录缺失")
+            return 1
+        rec = delivery_review.latest_record(tid)
+        if not rec or rec.get("verdict") == "pass":
+            print(f"· {tid} 无待修的验收意见（最新为 "
+                  f"{rec.get('verdict') if rec else '未验收'}）")
+            return 0
+        gaps = rec.get("gaps") or []
+        print(f"· {tid} 验收 {rec.get('verdict')}（{rec.get('report')}），{len(gaps)} 条意见：")
+        for i, g in enumerate(gaps, 1):
+            print(f"    {i}. {g}")
+        if args.dry_run:
+            print("  --dry-run：未重研")
+            return 0
+        # 定向重研 report / supplement 两步（归档旧稿 → 带意见重研 → 失败移回）
+        from topic_pipeline import gap_repair
+        res = gap_repair.delivery_repair(tid, dry_run=False, gaps=gaps)
+        outcome = "✓ 已更新" if res.get("ok") else "✗ " + (res.get("error") or "未产出")
+        print(f"  重研：{outcome} ｜ 归档 {len(res.get('archived') or [])} 份 ｜ "
+              f"重验：--delivery-review {tid}")
+        return 0 if res.get("ok") else 1
 
     # ------------------------------------------------ 深研
     if args.deep_dive:

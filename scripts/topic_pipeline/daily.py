@@ -60,7 +60,8 @@ def queue_head(limit: int) -> List[Dict[str, Any]]:
         if rec.get("needs_human"):
             continue
         arb_pending = (rec.get("arbitral_gaps") or []) or \
-            (rec.get("arbitration") or {}).get("verdict") == "unjudged"
+            (rec.get("arbitration") or {}).get("verdict") == "unjudged" or \
+            (rec.get("last_arbitration_attempt") or {}).get("verdict") == "unjudged"
         if rec.get("deep_dive_gaps"):
             why = "深研缺口 " + ",".join(rec["deep_dive_gaps"])
         elif rec.get("check_gaps"):

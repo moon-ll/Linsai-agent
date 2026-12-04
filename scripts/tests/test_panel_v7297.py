@@ -60,7 +60,7 @@ class PanelV7297Tests(TestSuite):
         self.assert_true("engine 执行器默认", pr._executor_config() in ("engine", "hermes"))
         # 非法值回退 engine
         pr.EXECUTOR_CONFIG_PATH = self.tmp_root / "bad.json"
-        self.tmp_root.mkdir(exist_ok=True)
+        self.tmp_root.mkdir(parents=True, exist_ok=True)
         pr.EXECUTOR_CONFIG_PATH.write_text('{"executor": "kimi"}', encoding="utf-8")
         self.assert_true("非法执行器值回退 engine", pr._executor_config() == "engine")
         # hermes 显式开启

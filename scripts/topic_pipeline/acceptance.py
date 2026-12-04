@@ -910,18 +910,22 @@ def record_arbitration(topic_id: str, arbitration: Dict[str, Any]) -> None:
     v = arbitration.get("verdict")
     gaps = [str(g) for g in (arbitration.get("gaps") or [])]
     returned = v in ("weak", "fail")
+    attempt = {"verdict": v, "at": state._now(), "reason": arbitration.get("reason", ""),
+               "report": arbitration.get("report", ""), "digest": arbitration.get("digest")}
     already = False
     with state.state_lock():
         data = state.load_state()
-        rec = state.upsert_topic(data, topic_id, {
-            "arbitration": {"verdict": v, "at": state._now(), "reason": arbitration.get("reason", ""),
-                            "report": arbitration.get("report", ""), "digest": arbitration.get("digest")},
-            "arbitral_gaps": gaps if returned else [],
-        })
+        rec = state.upsert_topic(data, topic_id, {"last_arbitration_attempt": attempt})
+        if v != "unjudged":
+            rec["arbitration"] = attempt
+            if returned:
+                rec["arbitral_gaps"] = gaps
+            else:
+                rec["arbitral_gaps"] = []
         if returned:
             already = bool(rec.get("optimize_queued_at")) and bool(arbitration.get("recorded"))
             rec.setdefault("optimize_queued_at", state._now())
-        else:
+        elif v != "unjudged":
             rec.pop("optimize_queued_at", None)
         state.save_state(data)
     tdir = state.topic_dir(topic_id)

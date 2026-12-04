@@ -25,7 +25,12 @@ from .constants import (
     STEP_TIMEOUTS,
 )
 from .hermes_runner import run_hermes
-from .writing_standard import problem_standard, scheme_standard
+from .writing_standard import (
+    main_report_standard,
+    problem_standard,
+    scheme_standard,
+    supplement_standard,
+)
 
 # skill 注入节前缀（fail-open：skill 缺失时注入块为空，prompt 仍完整可用）
 # v8.0.1 校正：前缀须含 SKILL.md 节标题的中文序号（extract_section 匹配 "## <prefix>"）。
@@ -159,6 +164,34 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
             "【时间预算】本步限时 30 分钟：先完成检索骨架并尽早把 literature-map.md 与 references.bib "
             "落盘（先写后补），避免超时零产物。\n"
             + _skill_block("background")
+        )
+    if step == "report":
+        # v8.0.209：主报告是面向交付的申请书体文档，common_head 里「不写申请书式篇幅」
+        # 针对的是 B1–B3 的启动包机器件，对本步不适用——这里显式豁免。
+        return common_head + (
+            "【本步豁免】上面的「不写申请书式篇幅 / 不做项目书」纪律针对 B1–B3 机器件；"
+            "本步是面向学生与用户的最终交付主报告，按申请书文体写连续论证。" 
+            "「申请人无关」（不写研究基础/工作条件/团队/经费）与「引用真实可溯源」仍然适用。\n"
+            "任务（B4 主报告撰写）：先读 02_problem/problem.md、01_background/literature-map.md、"
+            f"03_scheme/scheme.md、04_references/references.bib，产出 {tdir / 'research-report.md'}。\n"
+            + main_report_standard()
+            + "先读 references/nsfc-templates/ 下三份获资助项目书（原创探索/青年/面上）体会论证文风——"
+            "文献是论证中的佐证，按物理逻辑推进而不是按论文排列；正文用长段落，"
+            "不写双层小标题与大量表格。\n"
+            "技能材料里的样例讲的是要素齐备，文体以本规范与锚点项目书为准。\n"
+            + _skill_block("scheme")
+        )
+    if step == "supplement":
+        return common_head + (
+            "任务（B5 补充材料撰写）：先读 02_problem/problem.md、01_background/literature-map.md、"
+            f"03_scheme/scheme.md、03_scheme/scheme-supplement.md、03_scheme/kb-methods-pack.md、"
+            f"04_references/references.bib，以及主报告 {tdir / 'research-report.md'}（沿用其文献编号），"
+            f"产出 {tdir / 'research-report-supplement.md'}。\n"
+            + supplement_standard()
+            + "方法素材：检索 knowledge/wiki/methods/ 与论文方法卡，把方法的实质内容"
+            "（定义、公式、模型构造、物理内涵）写进文档——[[方法页]] 只作口径与出处，"
+            "不能替代正文里的公式与推导；检索池与知识库里没有的数值如实标「待补核」，不得编造。\n"
+            + _skill_block("scheme")
         )
     if step == "problem":
         return common_head + (

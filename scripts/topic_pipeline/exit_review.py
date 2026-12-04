@@ -160,11 +160,17 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
             log["exhausted"] = True
             _mark_exhausted(topic_id, n)
             break
+        from . import arbiter
+        before_digest = arbiter._scheme_digest(Path(state.topic_dir(topic_id)))
         res = gap_repair.arbitral_repair(topic_id, runner=runner)
+        after_digest = arbiter._scheme_digest(Path(state.topic_dir(topic_id)))
+        if res.get("ok") and before_digest == after_digest:
+            res = {**res, "ok": False, "unchanged": True, "counted": False,
+                   "error": res.get("error") or "重研未改变方案内容"}
         log["arbitral"].append(res)
         rounds += 1
         if not res.get("ok"):
-            break                           # 重研未产出，原稿已移回：下次再试
+            break                           # 未产出、暂时性接口失败或文本未变化：不重复组装/送审
         assemble.assemble_report(topic_id)
         chk = _judge(_check())              # 复检 → 再送审；仍退回则留在队列（计次已加）
     log["queued"] = bool(chk.get("returned"))

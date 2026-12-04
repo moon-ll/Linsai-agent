@@ -64,7 +64,7 @@ class TokenRedundancyFixTests(TestSuite):
         c.transition(pid, "optimizing")
         prop_dir = c.root / "optimizing" / pid
         prop_dir.mkdir(parents=True, exist_ok=True)
-        (prop_dir / "04_proposal").mkdir(exist_ok=True)
+        (prop_dir / "04_proposal").mkdir(parents=True, exist_ok=True)
         (prop_dir / "04_proposal" / "proposal-draft.md").write_text("# draft\n", encoding="utf-8")
         return c, prop_dir
 

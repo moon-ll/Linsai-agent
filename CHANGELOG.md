@@ -1,5 +1,73 @@
 # 变更记录
 
+## v9.0.1 - 2026-12-04 验收合并：机械十二项 = 初筛，唯一出口 agent = 评判（两道判官并成一道）
+用户裁决 2026-12-04：「机械审核初筛、agent 审核评判」——审核分两层，评判只能有一道 agent。
+原先 `delivery_review` 是与 `arbiter` 并列的第二道 LLM 判官：各自落盘、各自 digest、各自记状态，
+同一个包被两个判官各看一遍，两边的结论还能互相矛盾。现在评判全部收敛到 `arbiter`。
+
+- **`delivery_review.py` 降为薄兼容壳**（134 行）：旧函数名（`has_delivery` / `arbitrate_delivery` /
+  `review_all` / `delivery_digest` / `latest_record`）全部 re-export 到 `arbiter`，不含独立评判逻辑，
+  不再单独落盘报告；CLI 与既有测试的调用不变（`--delivery-review` / `--delivery-repair` 保留）。
+- **联审（v9.0.0 的新交付在场时）**：证据在启动包老对象之外追加 `research-report.md` +
+  `research-report-supplement.md` **全文**（不节选——「理论只给名字」的缺陷常藏在中段）；
+  提示词追加 `writing_standard.unified_review_addendum()`，把新交付关注点映射进老六维：
+  理论只给名字 → 方法可复现；申请书体 / 内部编号 / 年度计划 / 表格堆砌 → 规范简洁；
+  立项论证与预期结果 → 方案可操作 + 问题清晰 / 意义明确；引用诚实并入审核。
+  仍是**同一套六维、同一份报告、同一个判官**——不是第二道 agent。
+- **统一 digest**（`arbiter._scheme_digest`）：覆盖问题定位 + 方案 + 补充材料 + 两份最终交付（存在时）。
+  任一文件改动都使上次结论过期、触发重审；**存量包没有这两份文件，哈希算法与旧记录逐字节一致**（零迁移）。
+- **报告落盘**：`research_topics/_audit/arbiter-<日期>T<时分秒>Z.json`；历史的 `delivery-*.json`
+  仍读入同一条时间线（同一道判官的结论，不另起炉灶）。
+- **命令**：`--delivery-review <id|all>`（兼容别名，只看有新交付的包跑联审视角；`--dry-run` 早退不烧 LLM）、
+  `--delivery-repair <id>`（带意见定向重研 report / supplement：旧稿归档 `_attempts/`、失败移回）。
+- **自动回路与交付件的分流**：优化队列里的一轮仍是「带意见重研方案 → 重组装 → 复检 → 再送审」
+  （`gap_repair.arbitral_repair` 针对 scheme）；针对两份新交付的意见走 `--delivery-repair`。
+  两者共用同一道判官的结论与同一份报告——见 `docs/PACKAGE-STANDARD.md` §九的已知边界。
+- **实测（样板包 `general-ati-holography-solid-20261122`，v9 联审看两份交付全文）**：判官判 **fail**
+  （模型反演形成循环验证、跨材料比较无法同源归一化、主报告内部重复与结构冗余）——同一包在 v8
+  「只看方案节选」时是 pass。联审确实在审全文，退回意见也确实指向实质问题。
+
+验证：新增 `scripts/tests/test_delivery_review.py`（11 例：digest 覆盖两份交付 / 存量包 digest 不变 /
+证据是全文不是节选 / verdict 压分 / 联审补充口径 / 一道 agent / dry-run 零 LLM 调用 /
+只审有交付的包 / 报告落盘与最新记录 / 定向重研目标 / 归档与移回往返）；
+`self_test --module` **3994/3994 全量通过**（621 秒）。
+
+## v9.0.0 - 2026-12-04 新交付：面向学生与用户的最终交付 = 申请书体主报告 + 完备方法学补充材料
+用户裁决 2026-12-04：启动包的最终交付不再是机械组装的整合视图，而是两份给人读的文档——
+`research-report.md`（申请书体主报告：做什么 / 为什么做 / 什么思路 / 什么产出）+
+`research-report-supplement.md`（完备方法学文档：怎么做 / 用什么方法 / 理论是什么 / 公式怎么推 /
+模型怎么构造）。机器入口（`topic-report.md` / `03_scheme/scheme.md` / `scheme-supplement.md`）
+降为流程件——仍供机械初筛与深研内部使用，不再算独立交付。
+
+- **撰写规范同源**（`writing_standard.main_report_standard()` / `supplement_standard()`）：
+  主报告按申请书提纲五节写连续论证（立项依据与研究意义 / 研究内容与目标 / 研究方案与可行性 /
+  特色与创新点 / 预期研究结果），长段落推进、文献作论证佐证而非段落骨架；不写年度研究计划、
+  不写申请人相关内容（研究基础 / 工作条件 / 团队 / 经费）、不写内部编号 S1/K1/J1 与 [V]/[P]/[D] 标签；
+  字数不设硬上限（每句话须承载论证 / 事实 / 判据 / 出处之一）。补充材料承担理论基座、方法原理、
+  公式、模型构造、物理内涵与实施条件，`[[方法页]]` 只作口径与出处，不能替代正文里的公式与推导；
+  检索池与知识库里没有的数值如实标「待补核」，不得编造。
+- **深研链加两步**：`STEP_PROFILE_MAP` / `STEP_ARTIFACTS` / `STEP_TIMEOUTS` 增加 `report`（writer，
+  2400 秒）与 `supplement`（writer，2700 秒）；B4 显式豁免「不写申请书式篇幅」纪律（那条针对 B1–B3 机器件），
+  并要求先读 `references/nsfc-templates/` 下三份获资助项目书体会论证文风。
+- **组装**：`00_README.md` 的文件地图分「主交付 / 流程件」两组，不再平铺重复标注；阅读顺序先读主报告。
+- **判定标准**：新交付不设独立晋级门——缺新交付不阻塞机械晋级（限流期不停摆）；
+  有新交付时出口判官才走联审视角（v9.0.1）。
+
+## v8.0.211 - 2026-12-04 健康检查修复：dry-run 不烧判官、v9 夹具对齐、样板 README 同步
+- `delivery_review.review_all(dry_run=True)` 不再透传到 `arbiter.arbitrate_topic` 的历史 dry-run 契约（会真调判官、只是不落盘），改为逐个走兼容壳的早退分支；测试加判官 spy 断言零调用。
+- `test_native_formats` 的 `deep_dive` 夹具显式锁定 B1–B3 三步：v9 起默认步骤扩到 B1–B5，mock runner 只写前三步产物，导致 87 项历史门限用例误报缺口；新交付本身仍由 `test_topic_pipeline` / `test_delivery_review` 覆盖。
+- mock runner 补写 B4/B5 产物并在步骤序列断言中纳入五步；pass 包的非阻塞意见改用 `suggestions` 字段（v9 起 `gaps` 会把 pass 压成 weak）；出口提示词断言改为唯一评判 agent 的新措辞。
+- 六个历史测试夹具的 `mkdir(exist_ok=True)` 补上 `parents=True`，绕开沙箱 mkdir 代理对 exist_ok 的误判（目录已被生产侧自动初始化时不再抛 FileExistsError）。
+- 样板包 `general-ati-holography-solid-20261122/00_README.md` 按 `assemble._gen_readme` 重生成，恢复两层文件地图与新交付阅读顺序；机械十二项复检全过。
+- 验证：`test_delivery_review` 11/11 且零 LLM 日志；四组失败类 60/60；版本单调性 4/4。
+
+## v8.0.210 - 2026-12-04 仲裁失败路径修复：未判不清状态、限流不计轮次、同文本不重复重研
+- `record_arbitration` 将 `unjudged` 记为独立尝试，不再覆盖已确认的 pass / weak / fail、优化队列与修复计数；每日队列继续识别待仲裁包。
+- `arbitral_repair` 复用 API 错误特征识别限流、超时与断网，暂时性失败不消耗 `arbitral_repair_counts`；重研前后方案 digest 不变时停止，且同一文本不重复启动 agent。
+- `exit_review` 增加 digest 兜底，重研未改变文本时不重复组装、不重复送审。
+- `self_test` 入口同时置位 `LINSAI_NO_HERMES` 与 `LINSAI_NO_LLM`；测试模块加载失败计入失败报告，避免假阳性。
+- 验证：针对性回归 44/44；`self_test --module` 全量 3983/3983。
+
 ## v8.0.209 - 2026-12-04 批量整理暴露的三处修复：并发临时脚本撞车、已 pass 被重审成「未判」、失败提示不实
 背景：v8.0.208 的存量批量整理（两路并行 `--repair`）在 2026-12-03 夜里停摆——13:23 合盖睡眠 3 小时 20 分，
 17:35–20:20 断网 2 小时 40 分，22:50 起全部模型接口限流（glm 429、minimax 429 / 超时、claude 超时）。

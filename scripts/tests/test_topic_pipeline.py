@@ -108,6 +108,20 @@ class TopicPipelineBase(unittest.TestCase):
                     "3. 差异三：以谐波圆二色性符号翻转为判据，判据口径不同。\n\n"
                     "## 可检验判据\n\n- [V] 谐波圆二色性符号翻转\n- [P] 判据阈值 0.1\n- [D] 待标定\n",
                     encoding="utf-8")
+            elif profile == "writer" and "B5 补充材料撰写" in prompt:
+                # v8.0.209 新增交付步骤 B5：补充材料（完备理论与方法）
+                (tdir / "research-report-supplement.md").write_text(
+                    "# 研究方法与实施指南\n\n"
+                    "## 第一部分 理论基座\n\n作用量 S(p,t,t′) 与鞍点方程 ∂S/∂t′=0。\n\n"
+                    "## 第二部分 各方法\n\n每个方法按原理—公式—实现—操作展开。\n" * 3,
+                    encoding="utf-8")
+            elif profile == "writer" and "B4 主报告撰写" in prompt:
+                # v8.0.209 新增交付步骤 B4：主报告（申请书体）
+                (tdir / "research-report.md").write_text(
+                    "# 课题主报告\n\n（一）立项依据\n\n领域现状与空白。\n"
+                    "（二）研究内容与目标\n\n（三）研究方案\n\n（四）特色与创新\n\n"
+                    "（五)预期研究结果\n" * 3,
+                    encoding="utf-8")
             elif profile == "writer":
                 sc.mkdir(parents=True, exist_ok=True)
                 ref.mkdir(parents=True, exist_ok=True)
@@ -219,9 +233,9 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         self.assertTrue(dive2["success"])
         skipped = [s for s in dive2["steps_run"] if s.get("skipped")]
         self.assertEqual(len(skipped), 0)  # background 失败无产物，不跳过
-        # 但 background 之后 problem/scheme 尚未跑，dive2 应续跑完
+        # 但 background 之后其余步骤尚未跑，dive2 应续跑完（v8.0.209 含主报告/补充材料）
         self.assertEqual([s["step"] for s in dive2["steps_run"]],
-                         ["background", "problem", "scheme"])
+                         ["background", "problem", "scheme", "report", "supplement"])
 
     def test_timeout_with_verified_artifact_not_a_gap(self):
         """v8.0.6 任务1反向用例：runner 超时但产物过验 → 不计缺口、继续下一步。
@@ -250,7 +264,7 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         self.assertEqual(dive["gaps"], [], "产物过验的超时步不得计入缺口")
         self.assertTrue(dive["success"])
         steps = [s["step"] for s in dive["steps_run"]]
-        self.assertEqual(steps, ["background", "problem", "scheme"],
+        self.assertEqual(steps, ["background", "problem", "scheme", "report", "supplement"],
                          "background 过验后必须继续执行后续步骤")
         note = dive["steps_run"][0].get("note", "")
         self.assertIn("产物已过验", note)
@@ -258,10 +272,10 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         data = tstate.load_state()
         self.assertNotIn("background", data["topics"][tid].get("gap_repair_counts", {}))
         self.assertFalse(data["topics"][tid].get("needs_human", False))
-        # 重跑不重复执行已过验的步（产物存在即跳过）
+        # 重跑不重复执行已过验的步（产物存在即跳过；v8.0.209 五步产物齐全）
         dive2 = deep_research.deep_dive(tid, runner=timeout_runner)
         self.assertEqual([s["step"] for s in dive2["steps_run"] if s.get("skipped")],
-                         ["background", "problem", "scheme"])
+                         ["background", "problem", "scheme", "report", "supplement"])
         self.assertEqual(bg_called["n"], 1)
 
     def test_migration_draft_scheme_forces_rewrite(self):

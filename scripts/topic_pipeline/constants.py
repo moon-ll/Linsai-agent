@@ -83,11 +83,16 @@ GAP_REPAIR_LIMIT = 2
 # 每日深研配额（memory/config/workbench.json 可覆盖）
 DEFAULT_DAILY_QUOTA = 1
 
-# 深研各步 hermes profile 映射（B1 背景调研 / B2 问题定位 / B3 方案分解）
+# 深研各步 hermes profile 映射（B1 背景调研 / B2 问题定位 / B3 方案分解 /
+# B4 主报告撰写 / B5 补充材料撰写）
+# v8.0.209（用户裁决 2026-12-04）：主报告+补充材料是与机器入口并列的最终交付物，
+# 由 writer 撰写（申请书体与完整方法学文档都是写作任务），追加在 scheme 之后。
 STEP_PROFILE_MAP = {
     "background": "researcher",
     "problem": "analyst",
     "scheme": "writer",
+    "report": "writer",
+    "supplement": "writer",
 }
 
 # 深研步骤 → 预期产物（相对课题目录）
@@ -95,6 +100,8 @@ STEP_ARTIFACTS = {
     "background": ["01_background/literature-map.md"],
     "problem": ["02_problem/problem.md"],
     "scheme": ["03_scheme/scheme.md", "04_references/references.bib"],
+    "report": ["research-report.md"],
+    "supplement": ["research-report-supplement.md"],
 }
 
 # hermes 单步超时（秒）——v8.0.2 按步差异化：首跑实测 B1（检索+领域地图+bib）
@@ -104,6 +111,9 @@ STEP_TIMEOUTS = {
     "background": 1800,
     "problem": 1200,
     "scheme": 1500,
+    # 主报告的申请书体连续论证 + 补充材料的完备理论方法文档，均为长文档，给足预算
+    "report": 2400,
+    "supplement": 2700,
 }
 # v8.0.208：把存量长方案整理成「主报告 + 补充材料」的一次 agent 运行——比常规方案重研多 15 分钟。
 # 2026-12-03 试压：25 分钟只够把步骤写齐、来不及补其余各节，下一轮又得重来

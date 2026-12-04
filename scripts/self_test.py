@@ -48,12 +48,20 @@ if str(_TESTS_DIR) not in sys.path:
 # v8.0.167：回归进程保险丝——任何用例都不得启动真实 hermes agent。置于环境变量，
 # 与各测试模块 del sys.modules 重载造成的对象新旧无关（见 topic_pipeline/hermes_runner.NO_HERMES_ENV）。
 os.environ["LINSAI_NO_HERMES"] = "1"
+os.environ["LINSAI_NO_LLM"] = "1"
 # v8.0.167：回归进程用独立的锁目录——每日深研的跨进程互斥锁（topic-daily）若与真实的 cron
 # worker / 工作台共用 /tmp 下的同一锁文件，回归撞上真实运行时用例会被判「已在运行」而失败。
 os.environ.setdefault("LINSAI_LOCK_DIR", tempfile.mkdtemp(prefix="linsai-selftest-locks-"))
 
 import test_runner
-from test_runner import TestSuite
+from test_runner import TestResult, TestSuite
+
+
+def _load_failure_suite(module_name: str, error: Exception) -> TestSuite:
+    """测试模块加载失败必须进入报告，不能只打印警告后继续。"""
+    suite = TestSuite(f"{module_name}（加载失败）")
+    suite.results.append(TestResult("模块加载", False, 0.0, f"{type(error).__name__}: {error}"))
+    return suite
 
 
 def _run_selected(filters: List[str]) -> List[TestSuite]:
@@ -98,6 +106,7 @@ def _run_selected(filters: List[str]) -> List[TestSuite]:
                 mod = importlib.import_module(mod_name)
             except Exception as e:
                 print(f"⚠ 无法加载 {mod_name}: {e}")
+                suites.append(_load_failure_suite(mod_name, e))
                 continue
             # v7.3.52（BUG-48）：iter_suite_factories 同时产出 TestSuite
             # 子类与 unittest.TestCase 子类——后者此前永不被收集，断言数
@@ -203,8 +212,9 @@ def run_tests(filters: Optional[List[str]] = None, web_ci: bool = False) -> Dict
                 continue
             try:
                 mod = importlib.import_module(mod_name)
-            except Exception as e:  # noqa: BLE001 —— 隐式吞掉会让 14+ 套件永远不跑（v7.2.25）
+            except Exception as e:  # noqa: BLE001 —— 加载失败必须计为失败
                 print(f"⚠ 加载测试模块 {mod_name} 失败: {type(e).__name__}: {str(e)[:200]}")
+                suites.append(_load_failure_suite(mod_name, e))
                 continue
             # v7.3.52（BUG-48）：iter_suite_factories 同时产出 TestSuite
             # 子类与 unittest.TestCase 子类（后者此前永不被收集）。

@@ -39,7 +39,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from . import constants as _C, state
 from .card import append_card_event
 from .constants import ARBITRAL_REPAIR_LIMIT, GAP_REPAIR_LIMIT
-from .writing_standard import LIMIT_RULE, budget_report, rewrite_note
+from .writing_standard import (LIMIT_RULE, MAIN_REPORT_REL, MAIN_SUPPLEMENT_REL,
+                               budget_report, rewrite_note)
 
 #: legacy 域目录名（相对项目根）——测试里在临时根下造一个，用来验证越界写入回滚
 LEGACY_DIRNAME = "research_proposals"
@@ -53,6 +54,9 @@ RESEARCH_TARGETS = {
     "background": ["01_background/literature-map.md"],
     "problem": ["02_problem/problem.md"],
     "scheme": ["03_scheme/scheme.md"],
+    # v9：新交付两步也纳入归档/自愈表——深研产物存在即跳过，修复前须先把旧稿移走
+    "report": [MAIN_REPORT_REL],
+    "supplement": [MAIN_SUPPLEMENT_REL],
 }
 #: 引用 / 链接类缺口 → 零 LLM 修复链
 ZERO_LLM_CODES = ("A4", "G2", "H1", "H2")
@@ -300,12 +304,13 @@ def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[s
     """出口仲裁退回后的一轮修复（v8.0.208；由 v8.0.200 的 `--repair --arbitral` 演化）：带意见重研方案分解。
 
     原稿归档到 _attempts/<时间戳>/（不删除）；重研没产出就把原稿移回。只做这一轮——复检与复仲裁
-    由 exit_review.fix_until_pass 负责。计次（arbitral_repair_counts）在这里累加。
+    由 exit_review.fix_until_pass 负责。接口限流/超时/断网与文本未变化不消耗修复轮次。
 
     Returns:
-        {ok, dry_run?, nothing?, archived, restored, error, round}
+        {ok, dry_run?, nothing?, unchanged?, transient?, counted?, archived, restored, error, round}
     """
-    from . import deep_research
+    from . import arbiter, deep_research
+    from .hermes_runner import is_transient_error
     rec_dir = state.topic_dir(topic_id)
     if rec_dir is None:
         return {"ok": False, "error": f"课题不存在或目录缺失: {topic_id}"}
@@ -316,6 +321,12 @@ def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[s
     info = arbitral_gaps(topic_id)
     if dry_run:
         return {"ok": True, "dry_run": True, "opinions": info["open"]}
+    before_digest = arbiter._scheme_digest(tdir)
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    if (rec.get("arbitral_repair_last_digest") == before_digest
+            and rec.get("arbitral_repair_last_result") == "unchanged"):
+        return {"ok": False, "nothing": True, "unchanged": True, "counted": False,
+                "error": "同一文本上次重研未产生变化，未重复调用 agent"}
     healed = heal_orphan_archive(tdir)             # 上次被打断留下的空位先移回
     stamp = state._now().replace("-", "").replace(":", "")
     moved = _archive(tdir, "scheme", stamp)
@@ -325,20 +336,39 @@ def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[s
     except Exception as e:  # noqa: BLE001 —— 失败不打断，原稿移回
         res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": ["scheme"]}
     ok = "scheme" not in (res.get("gaps") or [])
+    error = _run_error(res)
+    transient = not ok and is_transient_error(error)
     restored = _restore(tdir, moved) if not ok else []
     if restored:
         _clear_dive_gap(topic_id, "scheme")
-    n = arbitral_rounds(topic_id) + 1
+    after_digest = arbiter._scheme_digest(tdir)
+    unchanged = ok and after_digest == before_digest
+    counted = not transient and not unchanged
+    n = arbitral_rounds(topic_id) + (1 if counted else 0)
+    last_result = ("unchanged" if unchanged else "transient" if transient
+                   else "changed" if ok else "failed")
     with state.state_lock():
         data = state.load_state()
-        state.upsert_topic(data, topic_id, {"arbitral_repair_counts": n})
+        state.upsert_topic(data, topic_id, {
+            "arbitral_repair_counts": n,
+            "arbitral_repair_last_digest": after_digest,
+            "arbitral_repair_last_result": last_result,
+        })
         state.save_state(data)
+    if unchanged:
+        outcome = "✗ 重研未改变方案内容，未计修复轮次"
+    elif transient:
+        outcome = "✗ 暂时性接口失败，未计修复轮次，恢复后重试"
+    elif ok:
+        outcome = "✓ 方案已更新，原稿归档 _attempts/"
+    else:
+        outcome = "✗ 重研未产出，原稿已移回"
     append_card_event(
         tdir / "topic-card.md",
         f"{state._now()} 仲裁退回 → 带意见重研方案分解（第 {n} 次，"
-        f"{len(info['open'])} 条意见，当时判定 {info.get('verdict')}）"
-        + ("（✓ 方案已更新，原稿归档 _attempts/）" if ok else "（✗ 重研未产出，原稿已移回）"))
-    return {"ok": ok, "archived": moved, "restored": restored, "error": _run_error(res)[:200], "round": n}
+        f"{len(info['open'])} 条意见，当时判定 {info.get('verdict')}）（{outcome}）")
+    return {"ok": ok and not unchanged, "archived": moved, "restored": restored, "error": error[:200],
+            "round": n, "counted": counted, "transient": transient, "unchanged": unchanged}
 
 
 def _archive(tdir: Path, step: str, stamp: str) -> List[Dict[str, str]]:
@@ -409,6 +439,75 @@ def heal_orphan_archive(tdir: Path) -> List[str]:
             os.replace(cands[-1], dst)
             back.append(rel)
     return back
+
+
+def delivery_repair(topic_id: str, dry_run: bool = False, runner=None,
+                    gaps: Optional[List[str]] = None) -> Dict[str, Any]:
+    """新交付验收退回后的一轮定向重研（v9）：把验收意见写进 B4/B5 的 prompt 重做两份交付。
+
+    与 arbitral_repair 对称，但对象是 research-report.md + research-report-supplement.md：
+    先把两份旧稿归档到 _attempts/（深研产物存在即跳过，不归档就不会重写）→ 带意见重研
+    report / supplement 两步 → 没产出则移回原稿。只做这一轮——复验由 CLI --delivery-review 负责。
+
+    Args:
+        gaps: 验收意见；缺省从最新一次 delivery-*.json 取。
+
+    Returns:
+        {ok, dry_run?, nothing?, unchanged?, transient?, archived, restored, error, digest}
+    """
+    from . import deep_research, delivery_review
+    from .hermes_runner import is_transient_error
+    rec_dir = state.topic_dir(topic_id)
+    if rec_dir is None:
+        return {"ok": False, "error": f"课题不存在或目录缺失: {topic_id}"}
+    tdir = Path(rec_dir)
+    if gaps is None:
+        rec = delivery_review.latest_record(topic_id)
+        if not rec or rec.get("verdict") == "pass":
+            return {"ok": False, "nothing": True, "error": "没有未解决的新交付验收意见"}
+        gaps = rec.get("gaps") or []
+    if not gaps:
+        return {"ok": False, "nothing": True, "error": "验收记录没有给出具体意见"}
+    if dry_run:
+        return {"ok": True, "dry_run": True, "opinions": list(gaps)}
+
+    healed = heal_orphan_archive(tdir)
+    stamp = state._now().replace("-", "").replace(":", "")
+    moved: List[Dict[str, str]] = []
+    for step in ("report", "supplement"):
+        moved.extend(_archive(tdir, step, stamp))
+    note = (
+        "\n\n【新交付出口验收未通过——退回修改】上一稿在最终交付验收中被判未通过，"
+        "意见如下，须逐条改在对应文件正文里：\n"
+        + "\n".join(f"· 意见 {i + 1}：{g}" for i, g in enumerate(gaps))
+        + "\n做法：① 到被点名的文件与小节里改，不要另起一节回应或只复述意见。"
+        "② 主报告守申请书体（不写年度计划/申请人相关内容/内部编号，细节指向补充材料）；"
+        "补充材料守「不许只给名字」铁律——每个理论对象与方法都给定义、公式、构造与物理内涵。"
+        "③ 参考文末的规范逐条对照；④ 改完仍守引用一致（无悬空、无漏引）。"
+    )
+    before = delivery_review.delivery_digest(tdir)
+    try:
+        res = deep_research.deep_dive(topic_id, steps=["report", "supplement"],
+                                      dry_run=False, runner=runner,
+                                      note=note, usage_tag="交付验收修复")
+    except Exception as e:  # noqa: BLE001 —— 失败不打断，原稿移回
+        res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": ["report", "supplement"]}
+    ok = not any(s in ("report", "supplement") for s in (res.get("gaps") or []))
+    error = _run_error(res)
+    transient = not ok and is_transient_error(error)
+    restored = _restore(tdir, moved) if not ok else []
+    after = delivery_review.delivery_digest(tdir)
+    unchanged = ok and after == before
+    outcome = ("✗ 重研未改变交付内容" if unchanged else
+               "✗ 暂时性接口失败，恢复后重试" if transient else
+               "✓ 交付已更新，原稿归档 _attempts/" if ok else
+               "✗ 重研未产出，原稿已移回")
+    append_card_event(
+        tdir / "topic-card.md",
+        f"{state._now()} 新交付验收退回 → 带意见重研主报告与补充材料（{len(gaps)} 条意见）（{outcome}）")
+    return {"ok": ok and not unchanged, "archived": moved, "restored": restored,
+            "error": error[:200], "digest": after, "counted": not transient and not unchanged,
+            "transient": transient, "unchanged": unchanged, "healed": healed}
 
 
 def _backup_bib(tdir: Path, stamp: str) -> Optional[Path]:
