@@ -443,6 +443,27 @@ class TestGapRepair(_FixtureBase):
         self.assertNotIn("problem", self._rec(tid).get("deep_dive_gaps") or [], "原稿已移回，不再算深研缺口")
         self.assertIn("✗ 重研未产出，原稿已移回", (tdir / "topic-card.md").read_text(encoding="utf-8"))
 
+    def test_reresearch_without_output_but_with_a_draft_reports_it_honestly(self):
+        """agent 写到一半断了：原位留着草稿、原稿在 _attempts/——不许再说「原稿已移回」（v8.0.209）。"""
+        tid = self._package()
+        tdir = self._tdir(tid)
+        (tdir / "02_problem" / "problem.md").write_text(BAD_PROBLEM, encoding="utf-8")
+        self._write_verdict(tid, [("A2", "陈述不是问句")])
+
+        def runner(profile, prompt, timeout=900):
+            (tdir / "02_problem" / "problem.md").write_text("写到一半的草稿", encoding="utf-8")
+            return {"success": False, "error": "API call failed", "elapsed_s": 1}
+
+        res = gap_repair.auto_repair(tid, runner=runner)
+        self.assertFalse(res["acted"], res)
+        r = res["research"][0]
+        self.assertEqual((r["ok"], r["restored"], r["left_draft"]), (False, [], ["02_problem/problem.md"]))
+        self.assertEqual((tdir / "02_problem" / "problem.md").read_text(encoding="utf-8"), "写到一半的草稿", "草稿留着，下次从它续做")
+        self.assertEqual((tdir / r["archived"][0]["to"]).read_text(encoding="utf-8"), BAD_PROBLEM, "原稿在归档里")
+        card_text = (tdir / "topic-card.md").read_text(encoding="utf-8")
+        self.assertIn("原位留下未完成的草稿", card_text)
+        self.assertNotIn("✗ 重研未产出，原稿已移回", card_text)
+
     def test_exhausted_and_needs_human_gaps_are_left_to_human(self):
         tid = self._package()
         self._write_verdict(tid, [("A2", "陈述不是问句")])
@@ -1226,6 +1247,22 @@ class TestHandoffDocs(_FixtureBase):
         a6 = acceptance.check_a6(self._tdir(tid), rep)
         self.assertFalse(a6["passed"])
         self.assertTrue(any("预期结果" in g for g in a6["gaps"]))
+
+    def test_a6_reports_a_gap_when_expected_is_long_but_not_quantified(self):
+        """预期结果够长但没有量化：报 A6 缺口，不许崩（v8.0.209 修 NameError——自 v8.0.197 起一直漏导常量）。"""
+        tid = self._pkg()
+        tdir = self._tdir(tid)
+        long_plain = "预期能分离出两个通道的贡献，并给出可重复的判读流程，供后续实验对照。" * 12
+        self.assertGreaterEqual(len(re.sub(r"\s", "", long_plain)), 300)
+        report = "# 课题报告\n\n## 二、背景调研摘要\n\n摘要。\n\n## 四、方案分解\n\n### 预期结果与成功图景\n\n" + long_plain + "\n"
+        a6 = acceptance.check_a6(tdir, report)
+        self.assertFalse(a6["passed"], a6)
+        self.assertEqual((a6["evidence"]["quantified"], a6["gaps"]), (False, ["「预期结果」缺量化预期（数字与比较/显著性标记）"]))
+        # 整个验收自检也照常跑完：A6 是一条缺口，不是异常
+        (tdir / "topic-report.md").write_text(report, encoding="utf-8")
+        chk = acceptance.check_topic(tid, gate=False, count_failures=False)
+        self.assertFalse(chk["verdict"]["passed"])
+        self.assertTrue(any("缺量化预期" in g for g in chk["verdict"]["gaps"]), chk["verdict"]["gaps"])
 
 
 class TestArbiterMemory(_FixtureBase):
@@ -3537,8 +3574,11 @@ class TestWriteGuard(_FixtureBase):
         self.assertIn("【写入边界】只写课题目录", prompt)
         self.assertIn("不要动手改", prompt)
         self.assertIn("临时脚本写到系统临时目录", prompt)
+        self.assertIn(f"/tmp/{tid}-trim.py", prompt, "临时脚本名带课题 ID 前缀：并发时不撞车")
+        self.assertIn("不要用 `trim.py` 这类通用名", prompt)
         gn = gap_repair.gap_note("scheme", {"evidence": {"A3": "存在缺判据的步骤"}}, tdir)
         self.assertIn("也不得改项目代码、脚本与配置", gn)
+        self.assertIn(f"/tmp/{tid}-trim.py", gn, "修复附言同样交代")
         self.assertIn("pipeline-notes.md", gn)
         self.assertIn("pipeline-notes.md", prompt, "管线观察有专门的去处，不占方案的篇幅")
         self.assertNotIn("「遗留项」里写明", prompt)
@@ -3639,6 +3679,23 @@ class TestExitGate(_FixtureBase):
         chk2 = acceptance.check_topic(tid2, dry_run=True, gate=True, llm_fn=self._weak(self.GAP))
         self.assertTrue(chk2["returned"] and chk2["dry_run"])
         self.assertEqual(tstate.get_topic(tstate.load_state(), tid2).get("arbitral_gaps"), None, "dry-run 不写状态")
+
+    def test_recorded_pass_is_reused_so_a_transient_judge_failure_cannot_downgrade_it(self):
+        """已 pass 且文本未改：不重审；接口偶发失败也不许把「达标」写成「未判」（v8.0.209）。"""
+        tid = self._pkg("gate-pass-reuse")
+        seen = []
+        first = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._pass(s, u))
+        self.assertEqual((seen, first["verdict"], first.get("recorded")), ([1], "pass", None))
+        second = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._weak(self.GAP)(s, u))
+        self.assertEqual((seen, second["verdict"], second.get("recorded")), ([1], "pass", True), "稿子没改过 → 不调判官，沿用 pass")
+        # 状态被一次「未判」覆盖之后（2026-12-03 夜里限流的情形），沿用的仍是记录在案的 pass
+        acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": "所有 Provider 均失败"})
+        third = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._weak(self.GAP)(s, u))
+        self.assertEqual((seen, third["verdict"]), ([1], "pass"))
+        # 文本改了 → digest 变了 → 照常送审
+        self._touch_scheme(tid, "writer", 1)
+        fourth = acceptance.arbitrate_for_exit(tid, gate=True, llm_fn=lambda s, u: seen.append(1) or self._weak(self.GAP)(s, u))
+        self.assertEqual((seen, fourth["verdict"]), ([1, 1], "weak"))
 
     def test_gate_unjudged_holds_and_gate_off_keeps_old_behavior(self):
         tid = self._pkg("gate-unj")

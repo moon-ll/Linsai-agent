@@ -38,6 +38,7 @@ from .constants import (
     A2_OBJECT_MIN_CHARS,
     A3_CALIB_MIN_ROWS,
     A6_EXPECTED_MIN_CHARS,
+    A6_QUANT_REQUIRED,
     A7_MIN_ROUTE_REFS,
     A7_GROUPS,
     A3_MIN_STEPS,
@@ -824,14 +825,17 @@ def check_g3(tdir: Path) -> Dict[str, Any]:
 
 
 def recorded_arbitration(topic_id: str) -> Optional[Dict[str, Any]]:
-    """记录在案的退回结论（判官只判改过的稿子）：最新一次有效仲裁是 weak / fail、且方案与问题定位
-    此后没改过（digest 一致）时，沿用它的意见，不再调判官。要重新审，用 `--arbitrate <id>`。
+    """记录在案的结论（判官只判改过的稿子）：最新一次有效仲裁是 pass / weak / fail、且方案（主报告 +
+    补充材料）与问题定位此后没改过（digest 一致）时，沿用它，不再调判官。要重新审，用 `--arbitrate <id>`。
+
+    v8.0.209：pass 也沿用——2026-12-03 夜里接口限流，一个已 pass、文本未改的包被重新送审，
+    判官调用失败后状态被写成「未判」，已达标变成了不达标。判官看到的东西与上次一样，结论就不该变。
     """
     from . import arbiter
     try:
         rec = arbiter.latest_record(topic_id)
         tdir = state.topic_dir(topic_id)
-        if not rec or rec.get("verdict") not in ("weak", "fail") or not tdir:
+        if not rec or rec.get("verdict") not in ("pass", "weak", "fail") or not tdir:
             return None
         if not rec.get("digest") or rec.get("digest") != arbiter._scheme_digest(Path(tdir)):
             return None
@@ -847,7 +851,7 @@ def arbitrate_for_exit(topic_id: str, gate: Optional[bool] = None, llm_fn: Optio
     """跑一次出口仲裁（v8.0.208）。门关着——显式 gate=False、回归保险丝置位、配置关闭——返回 None。
 
     仲裁自身出错按「未判」处理：不许带着没审的包晋级。结论随 arbitrate_all 落报告
-    （_audit/arbiter-*.json，带记忆复审以它为准）。稿子没改过时沿用记录在案的退回结论。
+    （_audit/arbiter-*.json，带记忆复审以它为准）。稿子没改过时沿用记录在案的结论（pass / weak / fail）。
     """
     from . import arbiter
     if not arbiter.exit_gate_on(gate):

@@ -133,7 +133,10 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
         f"【写入边界】只写课题目录 {tdir} 里的文件。项目代码、脚本、配置、知识库一律不改——觉得管线哪里不对，"
         # v8.0.208：管线观察不进方案——此前让写进「遗留项」，writer 把核实文献的备注写进去，篇幅随之超限
         f"写进课题目录下的 `pipeline-notes.md`（不要写进方案或补充材料），不要动手改（改了会被护栏回滚并留档）。"
-        f"临时脚本写到系统临时目录，不要放进项目目录。\n"
+        # v8.0.209：并发时两个 agent 在系统临时目录用同样的通用名写脚本，执行到对方的脚本就改坏了对方的课题
+        # （2026-12-03 实际发生：houston 的 agent 跑了 berry-mnps3 的 agent 留下的 /tmp/trim8.py）
+        f"临时脚本写到系统临时目录、不要放进项目目录，文件名必须带课题 ID 前缀（如 `/tmp/{tdir.name}-trim.py`），"
+        f"不要用 `trim.py` 这类通用名；执行前先确认脚本是你自己写的。\n"
     )
     if note:
         common_head += "\n" + note.rstrip() + "\n\n"

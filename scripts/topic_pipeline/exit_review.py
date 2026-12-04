@@ -15,7 +15,7 @@
     daily._run_daily              → 每个包每次运行至多 1 轮优化（在每日配额内）
     cli._repair_one / _refine_one → 一次把该包的队列清空（至多 arbitral_repair_limit 轮）
 机械缺口（①）仍是「修 → 重组装 → 复检」的循环，至多 MAX_CYCLES 轮——那不是仲裁的事。
-稿子没改过时沿用记录在案的退回结论（acceptance.recorded_arbitration），不重复调判官。
+稿子没改过时沿用记录在案的结论（acceptance.recorded_arbitration），不重复调判官。
 
 门关着（回归保险丝 / workbench.json 的 arbitral_gate=false）时没有判官可依赖：只把记录在案的
 未解决意见修一轮就停，不复仲裁——下一轮由人用 `--arbitrate` 复核。

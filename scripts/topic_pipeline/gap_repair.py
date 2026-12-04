@@ -184,6 +184,9 @@ def gap_note(step: str, p: Dict[str, Any], tdir: Path, extra: str = "",
     if step == "scheme" and supplement is not None:
         targets.append(supplement)
     lines.append(f"只改写以下文件（绝对路径）：{'、'.join(map(str, targets))}。不得写入 research_proposals/（v7 遗留只读域）；也不得改项目代码、脚本与配置——觉得管线哪里不对，写进课题目录下的 `pipeline-notes.md`（不要写进方案或补充材料），不要动手改。")
+    # v8.0.209：并发时通用名的临时脚本会撞车（2026-12-03：houston 的 agent 执行了 berry-mnps3 的 /tmp/trim8.py）
+    lines.append(f"临时脚本写到系统临时目录、不要放进项目目录，文件名必须带课题 ID 前缀（如 `/tmp/{tdir.name}-trim.py`），"
+                 f"不要用 `trim.py` 这类通用名；执行前先确认脚本是你自己写的。")
     return "\n".join(lines) + "\n"
 
 
@@ -701,10 +704,14 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
             res = {"success": False, "error": f"{type(e).__name__}: {e}", "gaps": [step]}
         ok = step not in (res.get("gaps") or [])
         restored: List[str] = []
+        left_draft: List[str] = []
         if not ok:
             restored = _restore(tdir, moved)
             if restored:
                 _clear_dive_gap(topic_id, step)
+            else:
+                # 原位已有 agent 写到一半的草稿 → 原稿留在 _attempts/（与补充材料）不动；如实记一笔
+                left_draft = [m["from"] for m in moved if (tdir / m["from"]).exists()]
             if created_supp and supplement is not None and supplement.exists():
                 supplement.unlink()          # 这次新建的补充材料随失败一起撤掉（原稿已移回）
         merged = merge_cited_bib_entries(tdir, bib_backup) if (ok and step == "background") else []
@@ -715,13 +722,15 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
             pruned = prune_uncited_entries(tdir, merged_all)
         codes = "/".join(c for c in p["evidence"] if CODE_STEP.get(c) == step)
         out["research"].append({"step": step, "codes": codes, "ok": ok, "archived": moved,
-                                "restored": restored, "error": _run_error(res)[:200], "bib_merged": merged,
-                                "bib_pruned": pruned})
+                                "restored": restored, "left_draft": left_draft, "error": _run_error(res)[:200],
+                                "bib_merged": merged, "bib_pruned": pruned})
         append_card_event(
             card, f"{state._now()} 缺口自动修复：{codes} → 定向重研 {_STEP_LABEL[step]}"
                   + ("（✓ 产物已更新，原稿归档 _attempts/" + (f"；文献库合并回 {len(merged)} 个仍被引用的旧条目" if merged else "")
                      + (f"；移出 {len(pruned)} 个已无人引用的旧条目" if pruned else "") + "）"
-                     if ok else "（✗ 重研未产出，原稿已移回）"))
+                     if ok else ("（✗ 重研未产出，原稿已移回）" if restored else
+                                 f"（✗ 重研未产出：原位留下未完成的草稿 {'、'.join(left_draft)}，原稿在 _attempts/"
+                                 + ("与补充材料" if (supplement is not None and supplement.exists()) else "") + "，下次从草稿续做）")))
         out["acted"] = out["acted"] or ok
 
     legacy_diff = repair._legacy_diff(legacy_before, root)
