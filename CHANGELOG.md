@@ -1,5 +1,25 @@
 # 变更记录
 
+## v9.0.3 - 2026-12-04 四个不达标 ready 包的机械修复完成（复仲裁待 LLM 配额恢复）
+- `general-bichromatic-light-20261128`：重研稿把四臂独立实测消融、`F(b,φ,手性)→θ` 全网格映射与去冗余落到
+  S4–S7，方案 7,125 字，机械十二项全过。
+- `general-houston-kronig-penney-landau-zener-20261004`：S1–S7 判据段、首月路线与预期结果改为只引 C 编号，
+  阈值只留口径表，方案 7,564 字，机械十二项全过。
+- `key-transient-quantum-phase-optical-20260726`：自动重研稿未达标（12,386 字、判据仅 4 条），弃用并从
+  `_attempts/` 取回原稿，为 S1/S2/S3/S5/S6/S7/S8 补 7 条只引 K 编号的判据，方案 7,582 字，机械十二项全过。
+- `general-ati-holography-solid-20261122`：首轮实机采集纳入执行范围，同源平台统一到同一片 α-quartz
+  （Cu(111) / MgO 不进比值），双色位移改由光场矢量势独立预测，M2 仅作反演后正演参照；补充材料补全表面势
+  边界条件、相移与权重求解、SBE Berry 项及降级规则；方案 7,953 字，机械十二项全过。
+- **未放行**：唯一出口 agent 的复仲裁被 glm/minimax 429 与 claude 超时阻断，四包最新有效结论仍是旧 weak/fail
+  且 digest 已过期；总览如实保留 4 个不达标，不伪造 pass。待 provider 配额恢复后逐个复仲裁。
+
+## v9.0.2 - 2026-12-04 总览交付可见 + `--check-all` 纯只读
+- 启动包总览的达标 / 不达标表统一加「交付」列：有新交付时优先给 `[主报告]` / `[补充材料]` 链接，并保留 `[工作台件]` 入口；
+  存量包没有新交付时仍只显示 `[报告]`，链接口径与 `00_README.md` 的两层文件地图一致。
+- `--check-all` 改为 `dry_run=True, count_failures=False, gate=False`：纯机械初筛，零 LLM、
+  不写 `kickoff-check.json`、不改状态、不晋级；出口仲裁等级继续只在总览与 `arbiter` 报告里看。
+- 验证：`overview` 自检、新增总览交付链接用例、`test_topic_pipeline` 只读机械初筛用例。
+
 ## v9.0.1 - 2026-12-04 验收合并：机械十二项 = 初筛，唯一出口 agent = 评判（两道判官并成一道）
 用户裁决 2026-12-04：「机械审核初筛、agent 审核评判」——审核分两层，评判只能有一道 agent。
 原先 `delivery_review` 是与 `arbiter` 并列的第二道 LLM 判官：各自落盘、各自 digest、各自记状态，
@@ -63,7 +83,7 @@
 - mock runner 补写 B4/B5 产物并在步骤序列断言中纳入五步；pass 包的非阻塞意见改用 `suggestions` 字段（v9 起 `gaps` 会把 pass 压成 weak）；出口提示词断言改为唯一评判 agent 的新措辞。
 - 六个历史测试夹具的 `mkdir(exist_ok=True)` 补上 `parents=True`，绕开沙箱 mkdir 代理对 exist_ok 的误判（目录已被生产侧自动初始化时不再抛 FileExistsError）。
 - 样板包 `general-ati-holography-solid-20261122/00_README.md` 按 `assemble._gen_readme` 重生成，恢复两层文件地图与新交付阅读顺序；机械十二项复检全过。
-- 验证：`test_delivery_review` 11/11 且零 LLM 日志；四组失败类 60/60；版本单调性 4/4。
+- 验证：`test_delivery_review` 11/11 且零 LLM 日志；四组失败类 60/60；版本单调性 4/4；`self_test --module` 3994/3994。
 
 ## v8.0.210 - 2026-12-04 仲裁失败路径修复：未判不清状态、限流不计轮次、同文本不重复重研
 - `record_arbitration` 将 `unjudged` 记为独立尝试，不再覆盖已确认的 pass / weak / fail、优化队列与修复计数；每日队列继续识别待仲裁包。
