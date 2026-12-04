@@ -52,6 +52,10 @@
 - **组装**：`00_README.md` 的文件地图分「主交付 / 流程件」两组，不再平铺重复标注；阅读顺序先读主报告。
 - **判定标准**：新交付不设独立晋级门——缺新交付不阻塞机械晋级（限流期不停摆）；
   有新交付时出口判官才走联审视角（v9.0.1）。
+- **成本含义（据实记）**：深研默认步骤扩到 B1–B5（`steps = steps or list(STEP_PROFILE_MAP.keys())`）——
+  每日 worker 的单包模型时间从约 30 分钟升到约 2 小时（report 限时 2400 秒、supplement 限时 2700 秒，
+  加上 B1–B3 的 10 + 11 + 8 分钟）；每日配额仍是 1 个包/天，处理能力不变但单包更重。
+  开关：不需要新交付的流程（如存量包整理）显式传 `--steps background,problem,scheme` 即可不写两份文档。
 
 ## v8.0.211 - 2026-12-04 健康检查修复：dry-run 不烧判官、v9 夹具对齐、样板 README 同步
 - `delivery_review.review_all(dry_run=True)` 不再透传到 `arbiter.arbitrate_topic` 的历史 dry-run 契约（会真调判官、只是不落盘），改为逐个走兼容壳的早退分支；测试加判官 spy 断言零调用。
