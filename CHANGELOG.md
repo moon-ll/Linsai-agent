@@ -1,5 +1,16 @@
 # 变更记录
 
+## v9.0.7 - 2026-12-05 治理闭环：ready 返工进队列 + 监控补仲裁盲区 + 失败升级 + per-topic 锁
+- 现场（2026-12-04 夜）：4 个 ready 包机械十二项全过、仲裁 digest 全过期、多次未判，监控却报「✓ 全部正常」，包卡在 ready 放不了行——四个 cron 只把新候选推过生产线，不把异常推回修复链。
+- 用户裁决 2026-12-05「五项全做；允许重新深研；挂起等人；per-topic 锁」，五处落地：
+  ① `daily.queue_head(limit, ready_limit)` 追加 ready 未放行包（单列配额 `ready_rework_quota=1`，不占新候选吞吐），只认明确返工信号（机械缺口/仲裁退回/weak-fail/结论过期/未判待重试），走完整深研路径不走 carried 捷径；
+  ② `workbench_monitor.check_arbitration_health()` 补三项检查（仲裁 verdict/digest 新鲜度、主报告+补充材料齐备、优化队列积压），`run_monitor` 报告分组，退出码恒 0；
+  ③ `acceptance.record_arbitration` 加 `unjudged_streak`，连续 N 次（`unjudged_streak_limit=3`）未判 → needs_human 等人裁决，判出真实结论即清零；
+  ④ `state.topic_lock(tid)` + daily/cli 双端持锁：同一课题的 cron worker 与 `--repair` 互斥，不同课题可并行；
+  ⑤ `memory/config/workbench.json` 加 `ready_rework_quota` / `unjudged_streak_limit` 两个可调项。
+- 验证：新增 15 个用例（返工队列 6 + 监控 7 + 未判升级 2），`test_topic_pipeline` / `TestExitGate` / `TestDailyAutoRepair` / `test_workbench_monitor` 全绿。
+- 工程注记：本轮在原仓库遭遇并行会话覆盖（30 分钟 6 次提交 + agent 越界护栏回滚 scripts 改动），改在隔离副本 `LinSai-CoPilot-v9work` 完成；回主仓库前须确认无并行会话。
+
 ## v9.0.6 - 2026-12-05 零 LLM 修复链新增 R1.6：判据编号 / 符号不是文献，还原成裸文本
 - 实测（2026-12-05 00:50，attosecond-light-field）：writer 把判据编号与符号包成引用标记（`[ref:K6]`、`[ref:U]`、`[ref:26]`），A4 判悬空引用；而零 LLM 的引用归一链只认数字序号 `[ref:N]`，修不了这种写法 → 那一轮重研白跑（v9.0.5 只改了提示词，A4 缺口走零 LLM 链、不重研，提示词那条够不着）。
 - 修复：`citations.unwrap_nonref_markers` —— `[ref:X]` 在下列任一情形下还原成裸文本：

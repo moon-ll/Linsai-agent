@@ -1256,6 +1256,166 @@ class TestWeekendBridgeSnapshot(_GitRepoTopicBase):
         self.assertEqual(self._pending(), "")
 
 
+class TestReadyReworkAndTopicLock(TopicPipelineBase):
+    """v9.0.4：ready 返工进队列 + 单列配额 + per-topic 写入锁。"""
+
+    def _to_ready(self, slug="rework-ready"):
+        tid = self._register(slug=slug)["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"])
+        return tid
+
+    def test_ready_fresh_pass_not_queued(self):
+        tid = self._to_ready()
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts",
+                        return_value={tid: {"verdict": "pass", "digest": "same"}}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value="same"):
+            q = daily.queue_head(1, ready_limit=1)
+        self.assertEqual(q, [], "无返工信号的 ready 包不进队列")
+
+    def test_ready_arbitral_gaps_queued_as_rework(self):
+        tid = self._to_ready("rework-gaps")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"arbitral_gaps": ["改方法"]})
+            tstate.save_state(d)
+        q = daily.queue_head(1, ready_limit=1)
+        self.assertEqual([x["topic_id"] for x in q], [tid])
+        self.assertTrue(q[0].get("rework"))
+        self.assertIn("返工", q[0]["why"])
+
+    def test_ready_default_ready_limit_zero_keeps_old_behavior(self):
+        """缺省 ready_limit=0：历史调用方（含旧测试）不受影响。"""
+        tid = self._to_ready("rework-off")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"arbitral_gaps": ["改方法"]})
+            tstate.save_state(d)
+        self.assertEqual(daily.queue_head(1), [])
+
+    def test_ready_limit_is_separate_from_new_candidate_quota(self):
+        """ready 返工配额与 daily_quota 分开：一个候选 + 一个返工同时进队。"""
+        rework = self._to_ready("rework-sep")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, rework, {"arbitral_gaps": ["改方法"]})
+            tstate.save_state(d)
+        fresh = self._register(slug="rework-new")["topic_id"]
+        batch = daily.queue_head(1, ready_limit=1)
+        ids = [x["topic_id"] for x in batch]
+        self.assertIn(fresh, ids, "新候选占 daily_quota")
+        self.assertIn(rework, ids, "返工占单列配额，不与之争抢")
+
+    def test_topic_lock_serializes_same_id_and_allows_other_id(self):
+        """同一课题锁互斥、不同课题互不阻塞（per-topic 的核心契约）。"""
+        a = tstate.topic_lock("general-a-20260101", blocking=False)
+        b2 = tstate.topic_lock("general-b-20260101", blocking=False)
+        b2.__enter__()
+        try:
+            a.__enter__()
+            try:
+                with self.assertRaises(TimeoutError):
+                    dup = tstate.topic_lock("general-a-20260101", blocking=False)
+                    dup.__enter__()
+            finally:
+                a.__exit__(None, None, None)
+        finally:
+            b2.__exit__(None, None, None)
+
+    def test_daily_uses_per_topic_lock(self):
+        """run_daily 处理每个包时持 per-topic 锁（锁忙则跳过该包）。"""
+        tid = self._register(slug="rework-lock")["topic_id"]
+        seen = []
+        orig = tstate.topic_lock
+
+        def spy(topic_id, blocking=True):
+            seen.append((topic_id, blocking))
+            return orig(topic_id, blocking=blocking)
+
+        with mock.patch.object(tstate, "topic_lock", side_effect=spy):
+            daily.run_daily(runner=self._mock_runner(tid), gate=False)
+        self.assertTrue(any(t == tid and b is False for t, b in seen), seen)
+
+
+class TestReadyReworkAndTopicLock(TopicPipelineBase):
+    """v9.0.4：ready 返工进队列 + 单列配额 + per-topic 写入锁。"""
+
+    def _to_ready(self, slug="rework-ready"):
+        tid = self._register(slug=slug)["topic_id"]
+        deep_research.deep_dive(tid, runner=self._mock_runner(tid))
+        assemble.assemble_report(tid)
+        chk = acceptance.check_topic(tid)
+        self.assertTrue(chk["verdict"]["passed"])
+        return tid
+
+    def test_ready_fresh_pass_not_queued(self):
+        tid = self._to_ready()
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts",
+                        return_value={tid: {"verdict": "pass", "digest": "same"}}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value="same"):
+            q = daily.queue_head(1, ready_limit=1)
+        self.assertEqual(q, [], "无返工信号的 ready 包不进队列")
+
+    def test_ready_arbitral_gaps_queued_as_rework(self):
+        tid = self._to_ready("rework-gaps")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"arbitral_gaps": ["改方法"]})
+            tstate.save_state(d)
+        q = daily.queue_head(1, ready_limit=1)
+        self.assertEqual([x["topic_id"] for x in q], [tid])
+        self.assertTrue(q[0].get("rework"))
+        self.assertIn("返工", q[0]["why"])
+
+    def test_ready_default_ready_limit_zero_keeps_old_behavior(self):
+        tid = self._to_ready("rework-off")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"arbitral_gaps": ["改方法"]})
+            tstate.save_state(d)
+        self.assertEqual(daily.queue_head(1), [])
+
+    def test_ready_limit_is_separate_from_new_candidate_quota(self):
+        rework = self._to_ready("rework-sep")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, rework, {"arbitral_gaps": ["改方法"]})
+            tstate.save_state(d)
+        fresh = self._register(slug="rework-new", title="新候选", problem="新候选：能否用飞秒脉冲探测莫尔超晶格能带重构")["topic_id"]
+        batch = daily.queue_head(1, ready_limit=1)
+        ids = [x["topic_id"] for x in batch]
+        self.assertIn(fresh, ids, "新候选占 daily_quota")
+        self.assertIn(rework, ids, "返工占单列配额")
+
+    def test_topic_lock_serializes_same_id(self):
+        a = tstate.topic_lock("general-a-20260101", blocking=False)
+        b = tstate.topic_lock("general-b-20260101", blocking=False)
+        b.__enter__()
+        try:
+            a.__enter__()
+            try:
+                with self.assertRaises(TimeoutError):
+                    dup = tstate.topic_lock("general-a-20260101", blocking=False)
+                    dup.__enter__()
+            finally:
+                a.__exit__(None, None, None)
+        finally:
+            b.__exit__(None, None, None)
+
+    def test_daily_uses_per_topic_lock(self):
+        tid = self._register(slug="rework-lock")["topic_id"]
+        seen = []
+        orig = tstate.topic_lock
+        def spy(topic_id, blocking=True):
+            seen.append((topic_id, blocking))
+            return orig(topic_id, blocking=blocking)
+        with mock.patch.object(tstate, "topic_lock", side_effect=spy):
+            daily.run_daily(runner=self._mock_runner(tid), gate=False)
+        self.assertTrue(any(t == tid and b is False for t, b in seen), seen)
+
+
 if __name__ == "__main__":
     unittest.main()
 

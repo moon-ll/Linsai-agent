@@ -49,6 +49,7 @@ from .constants import (
     G2_MIN_WIKILINKS,
     PROJECT_ROOT,
     STAGES,
+    UNJUDGED_STREAK_LIMIT,
 )
 
 # 近 24 个月判定：文件名/锚点中的年份 >= 当前年 - 2
@@ -913,9 +914,27 @@ def record_arbitration(topic_id: str, arbitration: Dict[str, Any]) -> None:
     attempt = {"verdict": v, "at": state._now(), "reason": arbitration.get("reason", ""),
                "report": arbitration.get("report", ""), "digest": arbitration.get("digest")}
     already = False
+    exhausted_unjudged = False
     with state.state_lock():
         data = state.load_state()
         rec = state.upsert_topic(data, topic_id, {"last_arbitration_attempt": attempt})
+        # v9.0.4（用户裁决「挂起等人」）：连续未判累计到上限即 needs_human，判出真实结论即清零
+        if v == "unjudged":
+            streak = int(rec.get("unjudged_streak") or 0) + 1
+            rec["unjudged_streak"] = streak
+            limit = int(UNJUDGED_STREAK_LIMIT)
+            try:
+                from .daily import _config as _daily_config
+                limit = int(_daily_config().get("unjudged_streak_limit") or limit)
+            except Exception:  # noqa: BLE001
+                pass
+            if streak >= limit:
+                rec["needs_human"] = True
+                rec["unjudged_exhausted"] = True
+                exhausted_unjudged = True
+        else:
+            rec["unjudged_streak"] = 0
+            rec.pop("unjudged_exhausted", None)
         if v != "unjudged":
             rec["arbitration"] = attempt
             if returned:
@@ -937,6 +956,10 @@ def record_arbitration(topic_id: str, arbitration: Dict[str, Any]) -> None:
         msg = f"出口仲裁 {v}：退回修改（{len(gaps)} 条意见）→ 进入优化队列"
     else:
         msg = f"出口仲裁未判（{str(arbitration.get('reason', ''))[:60]}）：暂不晋级，下次运行重试"
+        if exhausted_unjudged:
+            msg = (f"出口仲裁连续 {int(rec.get('unjudged_streak') or 0)} 次未判"
+                   f"（{str(arbitration.get('reason', ''))[:60]}）→ needs_human（等人裁决；"
+                   f"配额恢复后人工 --repair {topic_id}）")
     append_card_event(Path(tdir) / "topic-card.md", f"{state._now()} {msg}")
 
 

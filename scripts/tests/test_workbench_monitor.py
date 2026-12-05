@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent
@@ -26,8 +27,10 @@ from topic_pipeline import constants as tconstants  # noqa: E402
 from workbench_monitor import (  # noqa: E402
     BACKUP_CRITICAL_HOURS,
     BACKUP_WARN_HOURS,
+    check_arbitration_health,
     check_backups,
     check_topics,
+    run_monitor,
 )
 
 
@@ -155,6 +158,108 @@ class TestStageDirConsistency(unittest.TestCase):
         self.assertEqual(issues[0]["severity"], "medium")
         self.assertIn("孤儿课题目录", issues[0]["issue"])
         self.assertIn("ready/general-orphan-20260101", issues[0]["issue"])
+
+
+class TestArbitrationHealth(unittest.TestCase):
+    """v9.0.4 check_arbitration_health：仲裁新鲜度 / 新交付齐备 / 优化队列积压。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name) / "research_topics"
+        self.root.mkdir(parents=True)
+        self._orig = tconstants.TOPICS_ROOT
+        tconstants.TOPICS_ROOT = self.root
+        self.addCleanup(self._teardown)
+
+    def _teardown(self):
+        tconstants.TOPICS_ROOT = self._orig
+        self._tmp.cleanup()
+
+    def _write_state(self, **topics):
+        (self.root / "_topics.json").write_text(
+            json.dumps({"topics": topics, "rejected": {}}, ensure_ascii=False), encoding="utf-8")
+
+    def _make_ready(self, tid, main=True, sup=True):
+        d = self.root / "ready" / tid
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "topic-card.md").write_text("# 卡\n", encoding="utf-8")
+        if main:
+            (d / "research-report.md").write_text("# 报告\n", encoding="utf-8")
+        if sup:
+            (d / "research-report-supplement.md").write_text("# 补充\n", encoding="utf-8")
+        (d / "03_scheme").mkdir(exist_ok=True)
+        (d / "03_scheme" / "scheme.md").write_text("# 方案\n", encoding="utf-8")
+        return d
+
+    def test_fresh_pass_ready_is_healthy(self):
+        tid = "general-healthy-20260101"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._make_ready(tid)
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts",
+                        return_value={tid: {"verdict": "pass", "digest": "abc"}}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value="abc"):
+            self.assertEqual(check_arbitration_health(), [])
+
+    def test_stale_verdict_flagged(self):
+        tid = "general-stale-20260101"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._make_ready(tid)
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts",
+                        return_value={tid: {"verdict": "pass", "digest": "old"}}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value="new"):
+            issues = check_arbitration_health()
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0]["group"], "arbitration")
+        self.assertIn("过期", issues[0]["issue"])
+
+    def test_weak_verdict_flagged(self):
+        tid = "general-weak-20260101"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._make_ready(tid)
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts",
+                        return_value={tid: {"verdict": "weak", "digest": "abc"}}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value="abc"):
+            issues = check_arbitration_health()
+        self.assertTrue(any(i["group"] == "arbitration" for i in issues))
+
+    def test_missing_supplement_flagged(self):
+        tid = "general-nosup-20260101"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._make_ready(tid, sup=False)
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts", return_value={}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value=""):
+            issues = check_arbitration_health()
+        self.assertTrue(any(i["group"] == "delivery" and "补充材料" in i["issue"] for i in issues))
+
+    def test_legacy_ready_without_new_delivery_not_flagged(self):
+        tid = "general-legacy-20260101"
+        self._write_state(**{tid: {"stage": "ready"}})
+        self._make_ready(tid, main=False, sup=False)
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts", return_value={}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value=""):
+            self.assertEqual(check_arbitration_health(), [])
+
+    def test_optimize_queue_flagged(self):
+        tid = "general-queued-20260101"
+        self._write_state(**{tid: {"stage": "ready", "arbitral_gaps": ["意见"]}})
+        self._make_ready(tid)
+        with mock.patch("topic_pipeline.arbiter.latest_verdicts", return_value={}), \
+                mock.patch("topic_pipeline.arbiter._scheme_digest", return_value=""):
+            issues = check_arbitration_health()
+        self.assertTrue(any(i["group"] == "queue" for i in issues))
+
+    def test_run_monitor_groups_and_exit_semantics(self):
+        import workbench_monitor as wm
+        with mock.patch.object(wm, "check_arbitration_health",
+                               return_value=[{"issue": "x", "severity": "medium", "group": "arbitration"}]), \
+                mock.patch.object(wm, "check_crons", return_value=[]), \
+                mock.patch.object(wm, "check_topics", return_value=[]), \
+                mock.patch.object(wm, "check_backups", return_value=[]), \
+                mock.patch.object(wm, "check_kb", return_value=[]):
+            report = wm.run_monitor(dry_run=True)
+        self.assertFalse(report["ok"])
+        self.assertIn("arbitration", report["groups"])
+        self.assertEqual(report["groups"]["arbitration"][0]["issue"], "x")
 
 
 if __name__ == "__main__":

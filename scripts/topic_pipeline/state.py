@@ -31,6 +31,16 @@ def state_lock():  # noqa: ANN201
     return file_lock("topic-pipeline")
 
 
+def topic_lock(topic_id: str, blocking: bool = True):  # noqa: ANN201
+    """单课题写入锁（v9.0.4）：同一课题的每日 worker 与 --repair 互斥，不同课题可并行。
+
+    lock_name 做 slug 化，避免课题 ID 里的特殊字符进入锁文件名。
+    """
+    import re as _re
+    safe = _re.sub(r"[^A-Za-z0-9_-]", "_", str(topic_id))[:96]
+    return file_lock(f"topic-{safe}", blocking=blocking)
+
+
 def _state_file():
     """状态文件路径（动态取 TOPICS_ROOT，测试可重定向）。"""
     return _C.TOPICS_ROOT / "_topics.json"

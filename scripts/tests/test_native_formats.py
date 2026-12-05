@@ -3810,6 +3810,30 @@ class TestExitGate(_FixtureBase):
         self.assertEqual(after["last_arbitration_attempt"]["verdict"], "unjudged")
         self.assertEqual(daily.queue_head(1)[0]["why"], "仲裁退回待修")
 
+    def test_unjudged_streak_escalates_to_needs_human(self):
+        """v9.0.4 用户裁决「挂起等人」：连续 N 次未判 → needs_human，不再空耗配额。"""
+        tid = self._pkg("gate-unj-streak")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"unjudged_streak": 2})
+            tstate.save_state(d)
+        acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": "HTTP 429"})
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["unjudged_streak"], 3)
+        self.assertTrue(rec["needs_human"], "连续 3 次未判须挂起等人")
+        self.assertTrue(rec.get("unjudged_exhausted"))
+
+    def test_unjudged_streak_resets_on_real_verdict(self):
+        tid = self._pkg("gate-unj-reset")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"unjudged_streak": 2, "needs_human": True})
+            tstate.save_state(d)
+        acceptance.record_arbitration(tid, {"verdict": "pass", "digest": "x"})
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec["unjudged_streak"], 0)
+        self.assertNotIn("unjudged_exhausted", rec)
+
     def test_transient_repair_failure_does_not_consume_a_round(self):
         tid = self._pkg("gate-transient")
         acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))

@@ -80,8 +80,15 @@ ARBITRAL_REPAIR_LIMIT = 3
 # 同一缺口补齐次数上限：补 2 次仍不过 → needs_human 挂起等人裁决
 GAP_REPAIR_LIMIT = 2
 
+# v9.0.4：连续仲裁未判（provider 限流 / 坏 JSON / 超时）次数上限。
+# 达到即挂 needs_human 等人裁决——避免三连撞限流空耗配额（用户裁决 2026-12-05「挂起等人」）。
+UNJUDGED_STREAK_LIMIT = 3
+
 # 每日深研配额（memory/config/workbench.json 可覆盖）
 DEFAULT_DAILY_QUOTA = 1
+# v9.0.4：ready 返工单列配额——在 daily_quota 之外额外处理已 ready 但未出口放行的包，
+# 不挤占新候选吞吐。缺省 1；设 0 关闭。
+DEFAULT_READY_REWORK_QUOTA = 1
 
 # 深研各步 hermes profile 映射（B1 背景调研 / B2 问题定位 / B3 方案分解 /
 # B4 主报告撰写 / B5 补充材料撰写）

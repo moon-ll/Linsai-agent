@@ -8,8 +8,9 @@
    阶段目录一致性（状态阶段 = 目录位置、无跨阶段副本、启动包有报告、无孤儿目录）；
 ③ 备份新鲜度：每日 auto 备份包产物级校验（cron 对账只看 job 存在性，
    11-14/11-16 两天缺包未被发现的盲区由此补上）；
-④ KB 告警：复用 health_sensor 的知识库告警（fail-open）。
-结果写 memory/workbench-monitor.json，异常打印 ⚠。
+④ KB 告警：复用 health_sensor 的知识库告警（fail-open）；
+⑤ 出口健康（v9.0.4）：ready 包仲裁结论/摘要新鲜度、主报告+补充材料齐备、优化队列积压。
+结果写 memory/workbench-monitor.json，异常打印 ⚠；退出码恒 0（告警 ≠ 崩溃）。
 
 用法示例：
     python3 scripts/workbench_monitor.py [--dry-run]
@@ -115,6 +116,49 @@ def check_topics() -> List[Dict[str, Any]]:
     return issues
 
 
+def check_arbitration_health() -> List[Dict[str, Any]]:
+    """ready 包出口健康（v9.0.4）：仲裁结论新鲜度 + 新交付齐备 + 优化队列积压。
+
+    2026-12-04 现场：4 个 ready 包机械全过、仲裁 digest 全过期、多次未判，
+    而监控只查 cron / kickoff 停滞 / needs_human / 目录 / 备份 / KB，报「✓ 全部正常」。
+    本检查补齐这三项，只读状态与报告文件、零 LLM、不写盘。
+    """
+    from topic_pipeline import arbiter, state as tstate
+    data = tstate.load_state()
+    topics = data.get("topics") or {}
+    verdicts = arbiter.latest_verdicts()
+    issues: List[Dict[str, Any]] = []
+    stale: List[str] = []
+    missing_delivery: List[str] = []
+    queued: List[str] = []
+    for tid, rec in topics.items():
+        if not isinstance(rec, dict) or rec.get("stage") != "ready":
+            continue
+        tdir = tstate.topic_dir(tid)
+        if tdir is None:
+            continue
+        if rec.get("arbitral_gaps"):
+            queued.append(tid)
+        a = verdicts.get(tid) or {}
+        fresh = bool(a.get("digest")) and a.get("digest") == arbiter._scheme_digest(tdir)
+        if a.get("verdict") in ("weak", "fail") or (a.get("verdict") == "pass" and not fresh):
+            stale.append(f"{tid}({a.get('verdict')}{'·过期' if not fresh else ''})")
+        has_main = (tdir / "research-report.md").is_file()
+        has_sup = (tdir / "research-report-supplement.md").is_file()
+        if has_main != has_sup:
+            missing_delivery.append(f"{tid}(缺{'补充材料' if has_main else '主报告'})")
+    if stale:
+        issues.append({"issue": f"ready 包仲裁未放行/结论过期 {len(stale)} 个: {','.join(stale[:6])}",
+                       "severity": "medium", "group": "arbitration"})
+    if missing_delivery:
+        issues.append({"issue": f"ready 包新交付不齐 {len(missing_delivery)} 个: {','.join(missing_delivery[:6])}",
+                       "severity": "medium", "group": "delivery"})
+    if queued:
+        issues.append({"issue": f"优化队列积压 {len(queued)} 个: {','.join(queued[:6])}",
+                       "severity": "medium", "group": "queue"})
+    return issues
+
+
 def check_kb() -> List[Dict[str, Any]]:
     """KB 告警复用（fail-open：health_sensor 不可用只警告不阻塞）。"""
     try:
@@ -154,11 +198,26 @@ def check_backups(backups_dir: Path | None = None) -> List[Dict[str, Any]]:
 
 
 def run_monitor(dry_run: bool = False) -> Dict[str, Any]:
-    issues = check_crons() + check_topics() + check_backups() + check_kb()
+    # v9.0.4：五类原有检查 + 仲裁/交付/队列三项；旧检查未带 group 的按来源归组
+    grouped = [
+        ("cron", check_crons()),
+        ("topics", check_topics()),
+        ("backup", check_backups()),
+        ("arbitration_delivery_queue", check_arbitration_health()),
+        ("kb", check_kb()),
+    ]
+    issues: List[Dict[str, Any]] = []
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for source, batch in grouped:
+        for i in batch:
+            i.setdefault("group", source)
+            issues.append(i)
+            groups.setdefault(i["group"], []).append(i)
     report = {
         "checked_at": _now(),
         "ok": not issues,
         "issues": issues,
+        "groups": groups,
         "summary": "✓ 全部正常" if not issues else "；".join(i["issue"] for i in issues[:8]),
     }
     if not dry_run:
@@ -174,6 +233,7 @@ def main() -> int:
     if args.self_check:
         assert V8_CRON_EXPECTED and KICKOFF_STALL_DAYS > 0
         assert 0 < BACKUP_WARN_HOURS < BACKUP_CRITICAL_HOURS
+        assert callable(check_arbitration_health)
         print("✓ workbench_monitor 自检通过")
         return 0
     report = run_monitor(dry_run=args.dry_run)

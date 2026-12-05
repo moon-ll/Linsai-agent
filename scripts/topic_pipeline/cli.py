@@ -133,7 +133,26 @@ def _repair_one(tid: str, dry_run: bool, arbitral: bool = False, optimize_rounds
     被退回的留给下一次 --repair。
 
     arbitral：v8.0.200 的开关。v8.0.208 起修复一律处理仲裁退回，参数只为兼容旧调用保留。
+
+    v9.0.4：持 per-topic 锁，与每日 worker 撞同一包时互斥；拿不到锁温和退出，不重复写稿。
     """
+    if dry_run:
+        return _repair_one_body(tid, dry_run, arbitral, optimize_rounds)
+    try:
+        guard = state.topic_lock(tid, blocking=False)
+        guard.__enter__()
+    except TimeoutError:
+        print(f"◐ {tid} 正被另一进程修复（per-topic 锁忙），本次跳过，稍后重试")
+        return 1
+    try:
+        return _repair_one_body(tid, dry_run, arbitral, optimize_rounds)
+    finally:
+        guard.__exit__(None, None, None)
+
+
+def _repair_one_body(tid: str, dry_run: bool, arbitral: bool = False,
+                     optimize_rounds: Optional[int] = None) -> int:
+    """_repair_one 的实体（持锁由调用方负责）。"""
     from . import exit_review, gap_repair, overview, snapshot
     chk = acceptance.check_topic(tid, dry_run=dry_run, count_failures=False)
     if not chk.get("success"):
