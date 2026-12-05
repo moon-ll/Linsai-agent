@@ -171,10 +171,12 @@ def _repair_one_body(tid: str, dry_run: bool, arbitral: bool = False,
     _print_arbitration(v)
     if chk.get("returned"):
         n = len(log["arbitral"])
+        extra = "　⚠ 本轮改稿后判官给出的是同一组意见（无进展），已挂 needs_human 等人裁决" \
+            if (chk.get("fix") or {}).get("no_progress") else ""
         print(f"◐ {tid} 出口仲裁 {('arbitration' in v) and v['arbitration'].get('verdict')}：退回修改"
               f"（{len((v.get('arbitration') or {}).get('gaps') or [])} 条意见；本次带意见重研 {n} 次）"
               f"→ 留在优化队列（已重研 {gap_repair.arbitral_rounds(tid)} 次，自动流程上限 "
-              f"{gap_repair.arbitral_repair_limit()} 次）（耗时 {round(time.time() - t0)} 秒）")
+              f"{gap_repair.arbitral_repair_limit()} 次）（耗时 {round(time.time() - t0)} 秒）{extra}")
     elif chk.get("held"):
         print(f"◐ {tid} 出口仲裁未判（{str((v.get('arbitration') or {}).get('reason', ''))[:80]}）：暂不放行，稍后重试")
     elif v.get("passed") and not log["mechanical"] and not log["arbitral"]:

@@ -25,6 +25,7 @@
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
@@ -161,6 +162,9 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
             _mark_exhausted(topic_id, n)
             break
         from . import arbiter
+        # v9.0.14：同一组意见连修不闭合 → 无进展，交人裁决（实测：houston 连修 9 轮，判官给的是同一组
+        # 「重复冗余」意见；每一轮都在烧 15–25 分钟模型时间，却从来没靠近过放行）。
+        prev_gaps = _gap_set(chk)
         before_digest = arbiter._scheme_digest(Path(state.topic_dir(topic_id)))
         res = gap_repair.arbitral_repair(topic_id, runner=runner)
         after_digest = arbiter._scheme_digest(Path(state.topic_dir(topic_id)))
@@ -173,12 +177,45 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
             break                           # 未产出、暂时性接口失败或文本未变化：不重复组装/送审
         assemble.assemble_report(topic_id)
         chk = _judge(_check())              # 复检 → 再送审；仍退回则留在队列（计次已加）
+        # 复审后仍是同一组意见 → 这一轮没有进展，别再自动重研了
+        if chk.get("returned") and prev_gaps and _gap_set(chk) == prev_gaps:
+            log["no_progress"] = True
+            if rounds < budget:
+                # 还有预算但改不动了 → 交人裁决，别把预算烧光
+                # （实测：houston 连修 9 轮，判官给的是同一组「重复冗余」意见，每轮烧 15–25 分钟）
+                _mark_no_progress(topic_id, n + 1)
+            break
     log["queued"] = bool(chk.get("returned"))
     chk["fix"] = {"mechanical": len(log["mechanical"]),
                   "arbitral": [{k: r.get(k) for k in ("ok", "round", "error", "dry_run", "nothing") if r.get(k) is not None}
                                for r in log["arbitral"]],
-                  "exhausted": log["exhausted"], "cycles": log["cycles"], "queued": log["queued"]}
+                  "exhausted": log["exhausted"], "cycles": log["cycles"], "queued": log["queued"],
+                  "no_progress": log.get("no_progress", False)}
     return chk, log
+
+
+def _gap_set(chk: Dict[str, Any]) -> set:
+    """自检结果里「本轮仍未解决的意见」集合（归一化后可比）。"""
+    gaps = ((chk.get("verdict") or {}).get("arbitration") or {}).get("gaps") or []
+    return {re.sub(r"\s+", "", str(g))[:120] for g in gaps}
+
+
+def _mark_no_progress(topic_id: str, rounds: int) -> None:
+    """同一组意见连修不闭合 → 记一笔「无进展」并挂 needs_human 等人裁决。
+
+    实测（houston 2026-12-06）：判官连 9 轮给的是同一组「重复冗余」意见，而客观上方案已清
+    （阈值只剩在判据口径表、跨节重复句 1 句）——是判官锚定在上一轮的措辞上。修法在判官提示词
+    （v9.0.13：改稿后必须逐条重新核对）；这里是兜底：同一组意见再修也不动，就交人。
+    """
+    with state.state_lock():
+        data = state.load_state()
+        state.upsert_topic(data, topic_id, {"needs_human": True, "no_progress_rounds": rounds})
+        state.save_state(data)
+    tdir = state.topic_dir(topic_id)
+    if tdir:
+        append_card_event(Path(tdir) / "topic-card.md",
+                          f"{state._now()} 同一组仲裁意见连修 {rounds} 轮仍未闭合 → 无进展，"
+                          "挂 needs_human 等人裁决（不再自动重研）")
 
 
 def _self_check() -> None:
