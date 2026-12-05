@@ -587,14 +587,25 @@ def arbitrate_topic(topic_id: str, llm_fn: Optional[Any] = None, dry_run: bool =
         changed = bool(prior.get("digest")) and prior["digest"] != digest
         where = ("到方案全文里找对应内容" if full
                  else "到上面的证据里找对应内容（每条缺口另附了按相关度检索到的原文段）")
+        # v9.0.13：文本改过就要重新核对，别照抄上一轮的描述。
+        # 实测（houston 2026-12-06）：连修 9 轮后判官仍把上一轮的缺口原文（"再次抄写C1—C14阈值"）
+        # 照抄进 gaps——而客观上阈值只剩在判据口径表里。上一轮缺口是必查项，但它是「要核的问题」，
+        # 不是「已核的结论」；改了稿就必须对着当前文本重新核一遍。
+        recheck = (
+            "**本轮文本已经改过**（内容哈希变了）——逐条对着当前文本重新核对：改过的地方裁 resolved，"
+            "只有当前文本里确实还在的问题才裁 open。上一轮那几条的描述是「要核的问题」，不是结论，"
+            "不要照抄它的措辞。" if changed else
+            "**本轮文本未改动**——上一轮的问题原样还在，除非证据里明确写了解决办法，否则一律 open。"
+        )
         carry = (
             f"\n\n【上一轮仲裁点名的缺口——必查项，逐条裁定】（出处 {prior['report']}，"
             f"当时判定 {prior.get('verdict')}；{'此后方案/问题定位的文本有改动' if changed else '文本未改动'}）\n"
             + "\n".join(f"{i + 1}. {g}" for i, g in enumerate(prior["gaps"]))
             + f"\n对每一条{where}，裁定 resolved"
             "（已解决：能看到针对它的修改）/ open（仍存在：原问题照旧，或看不到任何针对性修改）/ "
-            "unverifiable（证据里都找不到相关段落，无法判定）。文本未改动的那几条，除非证据里"
-            "明确写了解决办法，否则一律 open。新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
+            "unverifiable（证据里都找不到相关段落，无法判定）。"
+            + recheck +
+            "新发现的缺口照常写进 gaps；仍 open 的旧缺口必须原样保留"
             "在 gaps 里，不得因为证据更新而略去。"
         )
         schema_gaps = ('"resolved": [{"gap": "上轮缺口原文或其序号", "status": "resolved|open|unverifiable", '
