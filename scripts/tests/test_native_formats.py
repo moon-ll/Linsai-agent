@@ -1635,6 +1635,12 @@ class TestArbiterMemory(_FixtureBase):
         self.assertEqual(gap_repair.arbitral_note(tid, "problem"), "", "仲裁缺口只随方案步骤走")
         # v9.0.2：带意见重研必须交代篇幅——各节预算表 + 硬上限 + 去处
         # （2026-12-04 夜里实测：不带这两样，writer 改完从 11,224 字变成 12,386 字，G3 照样不过）
+        # v9.0.8：writer 要在原稿上改——原稿被归档后得告诉它在哪（houston 连修 6 轮冗余没关的根因）
+        note2 = gap_repair.arbitral_note(tid, "scheme",
+                                          archived_scheme=Path("/tmp/_attempts/20260101T000000Z/03_scheme/scheme.md"))
+        self.assertIn("【上一稿在这里】", note2)
+        self.assertIn("/tmp/_attempts/20260101T000000Z/03_scheme/scheme.md", note2, "原稿路径要写全")
+        self.assertIn("不要重写", note2)
         self.assertIn("【现状——按这张表删】", note, "附各节字数 / 预算 / 超出多少")
         self.assertIn("判据口径表", note, "表里逐节列出字数与预算")
         self.assertIn("【硬上限】", note)

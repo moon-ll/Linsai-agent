@@ -247,7 +247,7 @@ def arbitral_gaps(topic_id: str) -> Dict[str, Any]:
             "open": open_gaps, "resolved": rec.get("resolved") or []}
 
 
-def arbitral_note(topic_id: str, step: str) -> str:
+def arbitral_note(topic_id: str, step: str, archived_scheme: Optional[Path] = None) -> str:
     """出口仲裁退回的意见 → B3 重研提示词的追加说明（方案类意见只随 scheme 步骤走）。
 
     完善规范（v8.0.208）：改在被点名的地方、最小必要修改、改完仍守篇幅、每条意见的处置留痕。
@@ -258,6 +258,10 @@ def arbitral_note(topic_id: str, step: str) -> str:
     writer 不知道哪一节超了多少、也不知道硬上限是 8000 字——key-transient 改完从 11,224 字变成 12,386 字，
     G3 照样不过。补两样：① 当前稿各节字数 / 预算 / 超出多少（零 LLM 的 budget_report）；
     ② 硬上限与去处：细节移进补充材料，主报告一句指向。
+
+    v9.0.8（2026-12-05）：交代原稿在哪。实测：带意见重研时原稿被移进 `_attempts/`，提示词却没说它在哪，
+    writer 看不到上一稿 → 只能整篇重写 → 「最小必要修改」做不到，重抄的阈值与步骤又回来了
+    （houston 连修 6 轮，冗余缺口始终没关）。现在明确告诉它：在归档的原稿上改，别重写整篇。
     """
     if step != "scheme":
         return ""
@@ -277,6 +281,13 @@ def arbitral_note(topic_id: str, step: str) -> str:
         "② 最小必要修改：没被点名的步骤与阈值不动。"
         "③ 每条意见在课题目录的 `pipeline-notes.md` 里用一行写明「意见 N：已在 Sx 改为……」，便于复核"
         "（审核以正文为准，自述不算证据；不写进方案）。④ 改完仍守撰写规范与篇幅上限（见下方规范）。")
+    # v9.0.8：原稿在哪——writer 要在原稿上改，不是整篇重写
+    if archived_scheme is not None:
+        lines.append(
+            f"【上一稿在这里】原稿已归档到 `{archived_scheme}`——先读它，在它基础上改："
+            "只动被判官点名的地方，其余原样保留（步骤、判据、阈值、出处、表格都不要重写）。"
+            "整篇重写会把没被点名的问题重新写回来（2026-12-05 实测：houston 连修 6 轮，"
+            "被判「重复抄写阈值」的两处始终没关）。")
     # v9.0.2：附上「现状」清单 + 硬上限与去处（见 docstring）
     tdir = state.topic_dir(topic_id)
     if tdir:
@@ -334,7 +345,8 @@ def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[s
     if rec_dir is None:
         return {"ok": False, "error": f"课题不存在或目录缺失: {topic_id}"}
     tdir = Path(rec_dir)
-    note = arbitral_note(topic_id, "scheme")
+    stamp = state._now().replace("-", "").replace(":", "")
+    note = arbitral_note(topic_id, "scheme", archived_scheme=tdir / "_attempts" / stamp / "03_scheme" / "scheme.md")
     if not note:
         return {"ok": False, "nothing": True, "error": "没有未解决的仲裁意见"}
     info = arbitral_gaps(topic_id)
@@ -347,7 +359,6 @@ def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[s
         return {"ok": False, "nothing": True, "unchanged": True, "counted": False,
                 "error": "同一文本上次重研未产生变化，未重复调用 agent"}
     healed = heal_orphan_archive(tdir)             # 上次被打断留下的空位先移回
-    stamp = state._now().replace("-", "").replace(":", "")
     moved = _archive(tdir, "scheme", stamp)
     try:
         res = deep_research.deep_dive(topic_id, steps=["scheme"], dry_run=False, runner=runner,
