@@ -282,14 +282,16 @@ def arbitral_note(topic_id: str, step: str, archived_scheme: Optional[Path] = No
         "③ 每条意见在课题目录的 `pipeline-notes.md` 里用一行写明「意见 N：已在 Sx 改为……」，便于复核"
         "（审核以正文为准，自述不算证据；不写进方案）。④ 改完仍守撰写规范与篇幅上限（见下方规范）。")
     # v9.0.8：原稿在哪——writer 要在原稿上改，不是整篇重写
-    if archived_scheme is not None:
+    # （原稿此刻还在 03_scheme/scheme.md，归档发生在重研之前；没有原稿就不指路）
+    tdir = state.topic_dir(topic_id)
+    has_scheme = bool(tdir) and (Path(tdir) / "03_scheme" / "scheme.md").exists()
+    if archived_scheme is not None and has_scheme:
         lines.append(
             f"【上一稿在这里】原稿已归档到 `{archived_scheme}`——先读它，在它基础上改："
             "只动被判官点名的地方，其余原样保留（步骤、判据、阈值、出处、表格都不要重写）。"
             "整篇重写会把没被点名的问题重新写回来（2026-12-05 实测：houston 连修 6 轮，"
             "被判「重复抄写阈值」的两处始终没关）。")
     # v9.0.2：附上「现状」清单 + 硬上限与去处（见 docstring）
-    tdir = state.topic_dir(topic_id)
     if tdir:
         scheme = Path(tdir) / "03_scheme" / "scheme.md"
         if scheme.exists():
