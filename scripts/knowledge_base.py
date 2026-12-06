@@ -398,8 +398,17 @@ def _load_growth_log() -> List[Dict[str, Any]]:
         return []
 
 
+#: 生长日志保留条数上限（2026-12-06）。文件曾涨到 12MB / 48442 条，而
+#: `log_growth` 是「读全量 → 追加一条 → 写全量」，每写一次 wiki 页都要
+#: 重新序列化整份（实测 0.41s）——回归套件因此慢一个量级，且测试会往
+#: **生产**这个文件里灌数据。只保留最近 N 条（审计价值集中在近期）。
+GROWTH_LOG_MAX_ENTRIES = 2000
+
+
 def _save_growth_log(log: List[Dict[str, Any]]) -> None:
-    """保存生长日志。"""
+    """保存生长日志（只保留最近 GROWTH_LOG_MAX_ENTRIES 条）。"""
+    if len(log) > GROWTH_LOG_MAX_ENTRIES:
+        log = log[-GROWTH_LOG_MAX_ENTRIES:]
     _cms.save_json(GROWTH_LOG_PATH, log)
 
 

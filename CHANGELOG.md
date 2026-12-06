@@ -1,5 +1,16 @@
 # 变更记录
 
+## v9.0.18 - 2026-12-06 自动化链恢复 + 回归套件跑得完 + 两份新交付的写作口径补进文档
+- **恢复 12 个被暂停的 cron**（2026-12-04 10:10 一次性暂停，**当时没有写 CHANGELOG**）：文献链 6（检索入池 / 候选判定 / 高分深读 / 每日汇总 / 经典文献 / 健康检查）+ KB 治理 3（`lc-kb-sync` / `lc-kb-distill` / `lc-kb-distill-pm`）+ 每日输入链 + 每日问题发现 + 每日深研 worker。恢复后 **14 active / 3 有据暂停**（`lc-kb-distill-night` / `lc-kb-distill-sunday` 治理减法、`lc-zcode-worker` 2026-11-20 用户裁决，均维持不恢复）。停摆两天的代价：3 个候选停在 `questions/` 没进深研、2 个在途包卡 background/scheme 缺口、问题发现停在 12-03、文献链停更。**教训写进 AGENTS.md 与 PACKAGE-STANDARD.md：暂停 cron 必须同时写 CHANGELOG 并记原因**——否则看板与总览只显示「没有新产出」，看不出原因。
+- **回归套件从「跑不完」变成 539 秒跑完、4014/4014 全绿**（此前两次复现挂死 20–30 分钟，SIGINT 取 traceback 才定位到两个根因）：
+  ① **回归进程里打穿真实 LLM**——`LINSAI_NO_LLM` 此前只拦 hermes 与仲裁 / 语义判重，v7 代的直连路径实测打穿 3 次真实 minimax（16.1s / 4.6s / 3.7s），还把 glm 的 429 退避拖进回归 → 保险丝扩到**网关层兜底**：`llm_gateway.llm_fused()`，`llm_complete` / `llm_chat` 一律拒绝并返回 `fused=True` 标记（生产进程不置位该变量，行为不变；打桩 `llm_gateway` 模块对象的测试不受影响）。
+  ② **生长日志膨胀**——`knowledge/growth-log.json` 曾 12MB / 48442 条，而 `log_growth` 是「读全量 → 追加 → 写全量」，每写一次 wiki 页全量重序列化（0.41s）→ 限长最近 2000 条（`knowledge_base.GROWTH_LOG_MAX_ENTRIES`），已裁剪（12MB → 460KB）。
+  连带修一条用例：`test_llm_parse_hardening` 的「gateway 空 content 兜底」此前依赖真实空响应，新保险丝下先被保险丝短路 → 改为该用例临时关保险丝再测，并补一条「保险丝置位时网关拒绝真实调用」新用例（该文件 16/16 通过）。
+- **文档补账**：AGENTS.md 与 `docs/PACKAGE-STANDARD.md` 此前停在 v9.0.7，v9.0.8–v9.0.17 这 10 版（两份新交付的写作口径收紧 + 带意见重研四条工程纪律）没有进人读文档 → AGENTS.md 补「两份新交付的写作口径与带意见重研（v9.0.0–v9.0.17）」小节、cron 清单改为「17 条 = 14 active + 3 有据暂停」并记 12-04 停摆 / 12-06 恢复、测试基线更新为 4014/4014；PACKAGE-STANDARD.md 新增 **§3.4「两份新交付的撰写口径」**（主报告 / 补充材料两张表 + 退回后怎么改的五条），§八存量实况与 §九已知边界同步。
+- **产出待裁决简报**：`research_topics/_audit/待裁决简报-三个实质层缺口包-2026-12-06.md`——`ati-holography` / `ssh-weyl` / `tdse-tddft` 的缺口落在研究设计本身（对象对称性类别、κ 观测量定义式、迁移层对象、投影构造），改稿循环解决不了；整理成 A–E 五个裁决点待人给定义，并区分「自动可修」（主报告冗余）与「要人裁决」。
+- **两个样板修复的实测**（`bichromatic` / `key-transient` 各跑「带意见重研方案」）：冗余类缺口关闭（bichromatic 规范简洁 3 → 4），但暴露并遗留实质层缺口（bichromatic：目标对称性类别自相矛盾、耗散门槛两处不一致；key-transient：ν 一致率等指标缺可复算定义）——两包仍为 weak，印证「实质层缺口要人裁决」。
+- 验证结果：`self_test.py --module` **4014/4014 全绿**（539.232s，2026-12-06 19:49 复跑确认）；`py_compile` 通过；22 个 `topic_pipeline` 模块导入全 OK。
+
 ## v9.0.17 - 2026-12-06 修交付侧修复的崩溃：附言里的序号忘了解包
 - 现象：v9.0.15 那次编辑把 `delivery_repair` 附言里的 `for i, g in enumerate(gaps)` 改成了 `for g in gaps`，而格式化串仍用 `i` → NameError。崩溃发生在**归档旧稿之后**：两份交付被移进 `_attempts/`，没有移回，包里主报告与补充材料消失（2026-12-06 11:14 实测）。
 - 修复：恢复 `enumerate`；把 ati-holography 的两份交付从 `_attempts/20261206T031458Z/` 移回原位（56 KB + 85 KB，无损失）。

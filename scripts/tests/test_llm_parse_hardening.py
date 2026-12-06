@@ -120,6 +120,7 @@ class LlmParseHardeningTests(TestSuite):
         from llm_gateway import llm_complete as gw_complete
         import llm_gateway as gw
         orig_router = gw._get_router
+        orig_fused = gw.llm_fused
 
         class _R:
             def call_llm(self, s, m, timeout=90, prefer=None):
@@ -127,12 +128,37 @@ class LlmParseHardeningTests(TestSuite):
 
         try:
             gw._get_router = lambda: _R()
+            # 本用例测的是「空 content 兜底」，不是保险丝——回归进程里保险丝默认置位，
+            # 不临时关掉就只会测到保险丝短路（v9.0.18 新增保险丝后暴露）。
+            gw.llm_fused = lambda: False
             ok, text, meta = gw_complete("s", "u")
             self.assert_eq(ok, False, "空 content 应视为失败")
             self.assert_eq(text, "", "失败时文本为空")
             self.assert_eq(meta.get("error"), "empty content", "错误标记")
         finally:
             gw._get_router = orig_router
+            gw.llm_fused = orig_fused
+
+        # ── 9. 回归保险丝：LINSAI_NO_LLM 置位时网关拒绝真实调用 ──
+        # v9.0.18：保险丝从「只拦 hermes 与仲裁 / 语义判重」扩到网关层兜底——
+        # 此前 v7 代的直连路径在回归进程里打穿过真实 minimax（3 次）。
+        import os as _os
+        env_before = _os.environ.get("LINSAI_NO_LLM")
+        try:
+            gw.llm_fused = lambda: True
+            ok, text, meta = gw_complete("s", "u")
+            self.assert_eq(ok, False, "保险丝置位时不得发起真实调用")
+            self.assert_eq(meta.get("fused"), True, "保险丝命中应有 fused 标记")
+            self.assert_true(
+                "保险丝" in str(meta.get("error")),
+                "保险丝错误信息应说明原因",
+            )
+            self.assert_eq(
+                _os.environ.get("LINSAI_NO_LLM"), env_before,
+                "用例自身不该改环境变量（保险丝用打桩控制）",
+            )
+        finally:
+            gw.llm_fused = orig_fused
 
 
 def main() -> None:

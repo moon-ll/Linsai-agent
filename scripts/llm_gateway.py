@@ -103,6 +103,30 @@ def _get_router():
 # 公共接口
 # ---------------------------------------------------------------------------
 
+#: 回归保险丝环境变量：`LINSAI_NO_LLM` 置位时，网关层一律拒绝真实调用。
+#: 2026-12-06：此前保险丝只拦 `hermes_runner.run_hermes` 与仲裁 / 语义判重，
+#: v7 代的 literature_service / panel_review / adversarial.monitor / weekend_pipeline
+#: 等直连本模块的路径仍会打真实 API——实测回归进程里打穿 3 次真实 minimax
+#: （16.1s / 4.6s / 3.7s），既烧配额又跟生产返工抢限流（当时 glm 正在 429）。
+#: 放在网关层兜底：任何模块想调都绕不过；打桩 `llm_gateway` 模块对象的测试不受影响。
+_LLM_FUSE_ENV = "LINSAI_NO_LLM"
+_FUSE_TRUE = {"1", "true", "yes", "on"}
+
+
+def llm_fused() -> bool:
+    """回归保险丝是否置位（`LINSAI_NO_LLM` 置位 = 不许发起真实 LLM 调用）。"""
+    import os
+    return str(os.environ.get(_LLM_FUSE_ENV) or "").strip().lower() in _FUSE_TRUE
+
+
+def _fused_result() -> Tuple[bool, str, Dict[str, Any]]:
+    """保险丝置位时的统一返回（调用方按「失败」处理，不得当成功用）。"""
+    return False, "", {
+        "error": f"LLM 保险丝置位（{_LLM_FUSE_ENV}）：回归进程不许发起真实调用",
+        "fused": True,
+    }
+
+
 def is_llm_available() -> bool:
     """检测 LLM 是否可用（至少有一个 Provider 在线）。"""
     router = _get_router()
@@ -173,6 +197,8 @@ def llm_complete(
         - meta:  元数据 {provider, usage, error, elapsed_s}
     """
     import time
+    if llm_fused():
+        return _fused_result()
     router = _get_router()
     if router is None:
         return False, "", {"error": f"llm_router 未加载: {_router_error}"}
@@ -226,6 +252,8 @@ def llm_chat(
         同 llm_complete。
     """
     import time
+    if llm_fused():
+        return _fused_result()
     router = _get_router()
     if router is None:
         return False, "", {"error": f"llm_router 未加载: {_router_error}"}
