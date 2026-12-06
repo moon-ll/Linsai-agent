@@ -517,11 +517,15 @@ def delivery_repair(topic_id: str, dry_run: bool = False, runner=None,
     note = (
         "\n\n【新交付出口验收未通过——退回修改】上一稿在最终交付验收中被判未通过，"
         "意见如下，须逐条改在对应文件正文里：\n"
-        + "\n".join(f"· 意见 {i + 1}：{g}" for i, g in enumerate(gaps))
+        + "\n".join(f"· 意见 {i + 1}：{g}" for g in gaps)
         + "\n做法：① 到被点名的文件与小节里改，不要另起一节回应或只复述意见。"
         "② 主报告守申请书体（不写年度计划/申请人相关内容/内部编号，细节指向补充材料）；"
         "补充材料守「不许只给名字」铁律——每个理论对象与方法都给定义、公式、构造与物理内涵。"
-        "③ 参考文末的规范逐条对照；④ 改完仍守引用一致（无悬空、无漏引）。"
+        "③ 参考文末的规范逐条对照；④ 改完仍守引用一致（无悬空、无漏引）。\n"
+        # v9.0.15：原稿在哪——同 v9.0.8（方案侧），交付侧也照办：在原稿上改，别整篇重写
+        f"【上一稿在这里】旧稿已归档到 `{(tdir / '_attempts' / stamp / 'research-report.md')}` 与 "
+        f"`{(tdir / '_attempts' / stamp / 'research-report-supplement.md')}`——先读它们，在它们基础上改："
+        "只动被判官点名的地方，其余原样保留（整篇重写会把没被点名的问题重新写回来）。"
     )
     before = delivery_review.delivery_digest(tdir)
     try:
