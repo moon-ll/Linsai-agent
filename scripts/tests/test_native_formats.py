@@ -2285,7 +2285,7 @@ class TestOverview(_FixtureBase):
         self.assertIn("**达标可用 1 个**", text)
         self.assertIn("已产出、不达标 1 个", text)
         self.assertIn("仲裁：pass 1 / weak 1 / fail 0", text)
-        self.assertIn("A1–A7 + G1–G3 + H1–H2", text, "表头写现行验收规则")
+        self.assertIn("A1–A7 + G1–G4 + H1–H2", text, "表头写现行验收规则")
         # 作废 weak 那份报告 → 回到「未仲裁」：仍不算达标，修法变成复仲裁
         audit = constants.TOPICS_ROOT / "_audit"
         hit = [p for p in audit.glob("arbiter-*.json")
@@ -4106,7 +4106,7 @@ class TestExitGate(_FixtureBase):
         from topic_pipeline import overview
         tid = self._pkg("g3")
         v = acceptance.check_topic(tid, dry_run=True)["verdict"]
-        self.assertEqual(len(v["results"]), 12, "A1–A7 + G1–G3 + H1–H2")
+        self.assertEqual(len(v["results"]), 13, "A1–A7 + G1–G4 + H1–H2（v9.0.19 加 G4 阈值不重抄）")
         self.assertEqual([r["code"] for r in v["results"] if not r["passed"]], [])
         sch = self._scheme(tid)
         sch.write_text(sch.read_text(encoding="utf-8") + "\n" + "推导细节。" * 2000, encoding="utf-8")   # 一万字

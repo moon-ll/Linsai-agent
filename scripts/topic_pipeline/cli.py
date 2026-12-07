@@ -669,7 +669,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         v = res["verdict"]
         icon = "✓" if v.get("exit_passed", v["passed"]) else "✗"
         print(f"{icon} {args.check} 验收自检：{'全过' if v['passed'] else str(len(v['gaps'])) + ' 项缺口'}"
-              "（A1–A7 + G1–G3 + H1–H2，共十二项）")
+              "（A1–A7 + G1–G4 + H1–H2，共十三项）")
         for r in v["results"]:
             print(f"  {'✓' if r['passed'] else '✗'} {r['code']} {r['name']}  {r['evidence']}")
         if v["gaps"]:

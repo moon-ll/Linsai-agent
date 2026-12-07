@@ -247,7 +247,7 @@ def collect() -> Dict[str, Any]:
     """汇总当前所有启动包与在途候选（零 LLM，只读）。"""
     data = state.load_state()
     # 每个包最新一次 agent 仲裁的等级（v8.0.207）：机械验收只查结构，能不能开工以仲裁为准。
-    # v8.0.208：达标 = 十二项全过 + 出口仲裁 pass 且结论未过期（digest 与当前文本一致）
+    # v8.0.208：达标 = 十三项全过 + 出口仲裁 pass 且结论未过期（digest 与当前文本一致）
     arb = arbiter.latest_verdicts()
     ready: List[Dict[str, Any]] = []
     for tid in state.list_by_stage(data, "ready") + state.list_by_stage(data, "active"):
@@ -372,7 +372,7 @@ def render(d: Dict[str, Any]) -> str:
     lines = [
         "# 课题启动包总览",
         "",
-        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A7 + G1–G3 + H1–H2，共十二项）对每个"
+        f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A7 + G1–G4 + H1–H2，共十三项）对每个"
         "已产出的包逐个复判，复判是只读的，不改动任何状态。达标 = 十二项全过，且出口仲裁 pass、结论未过期"
         "（v8.0.208：agent 仲裁是出口前的审核，只管仲裁；不过的随意见退回、进入优化队列，由自动优化带意见重研后再送审）；"
         "「仲裁」列是 agent 语义复审的最新等级——"

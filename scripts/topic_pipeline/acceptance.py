@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """课题启动包管线（v8）——验收自检（A1-A7 + G1-G3 + H1-H2，零 LLM）。
 
-十二项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 出口仲裁 →
+十三项判据逐项取证（docs/WORKBENCH-ARCHITECTURE.md §4）：全过 → 出口仲裁 →
 晋级 ready；机械不过 → 缺口清单写回课题卡与状态，同缺口补 2 次仍不过 →
 needs_human 挂起等人裁决。
 
@@ -1064,7 +1064,7 @@ def record_arbitration(topic_id: str, arbitration: Dict[str, Any]) -> None:
 
 def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = True,
                 gate: Optional[bool] = None, llm_fn: Optional[Any] = None) -> Dict[str, Any]:
-    """对单个课题执行十二项验收自检；机械全过 → 出口仲裁 → pass 晋级 ready。
+    """对单个课题执行十三项验收自检；机械全过 → 出口仲裁 → pass 晋级 ready。
 
     Args:
         gate: 出口仲裁门。缺省按配置与保险丝（arbiter.exit_gate_on）；显式 True / False 用于测试与
