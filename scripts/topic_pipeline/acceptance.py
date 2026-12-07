@@ -25,7 +25,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import citations, state, wikilinks
 from .card import append_card_event
@@ -191,6 +191,15 @@ _NOVELTY_HEAD = re.compile(r"^#{1,4}\s[^\n]*(?:新颖性对照|差异点)[^\n]*\
 _QUESTION_RE = re.compile(r"[？?]|能否|能不能|可否|是否|有无|如何|怎样|为何|为什么|何以|什么|哪些|哪种|多大|多长|多少")
 _NOVELTY_MIN_CHARS = 30    # 新颖性对照正文（去空白、去引用说明行）的最小字数
 _NOVELTY_MIN_ITEMS = 2     # 新颖性对照至少列出的对照条目数
+
+#: 阈值串（v9.0.19 G4）：比较符 + 数字 + 可选单位。只认比较形式——≈ 之类近似值不算
+#: （预期结果节的量化预期信号允许写近似值；前置要求里的 ≥16GB 一类工具条件也不算判据阈值，
+#: 但若同一串在受限节反复出现仍会被 G4 记为提示）。
+_THRESHOLD_RE = re.compile(
+    r"(?:≥|≤|≳|≲|>=|<=|>|<|不低于|不超过|至少|不多于|大于|小于)"
+    r"\s*\d+(?:\.\d+)?(?:[×x]\s*10\s*[\^]?\s*[⁻⁺-]?\s*\d+)?"
+    r"(?:\s*(?:%|‰|°|[A-Za-zμΩÅ][A-Za-zμΩÅ/^⁻⁺\-\.]{0,10}))?"
+)
 
 # ---------------------------------------------------------------------------
 # v8.0.191 收紧：意义节 / 研究对象锁定（A2）、步骤要素与量化判据（A3）、
@@ -825,6 +834,96 @@ def check_g3(tdir: Path) -> Dict[str, Any]:
     }
 
 
+def _threshold_tokens(text: str) -> List[Tuple[str, str]]:
+    """抽出「比较符 + 数字 + 可选单位」的阈值串，返回 [(归一化串, 原文)]。
+
+    v9.0.19：用于 G4「阈值不重抄」。只认比较形式（≥10% / ≤ 0.3 / 不超过 5%），
+    不认 ≈ 之类近似值——预期结果节的量化预期信号允许写近似值。
+    """
+    out: List[Tuple[str, str]] = []
+    for m in _THRESHOLD_RE.finditer(text or ""):
+        raw = m.group(0)
+        norm = re.sub(r"\s+", "", raw)
+        for a, b in (("≥", ">="), ("≤", "<="), ("≳", ">="), ("≲", "<="),
+                     ("不低于", ">="), ("不超过", "<="), ("至少", ">="),
+                     ("不多于", "<="), ("大于", ">"), ("小于", "<")):
+            norm = norm.replace(a, b)
+        out.append((norm, raw.strip()))
+    return out
+
+
+def _restricted_sections(text: str, keys: Sequence[str]) -> List[Tuple[str, str]]:
+    """按 markdown 标题切节，返回 [(标题, 正文)]（标题含 keys 之一的才算受限节）。"""
+    out: List[Tuple[str, str]] = []
+    title, buf = "", []
+    for line in (text or "").splitlines():
+        if re.match(r"^#{1,4}\s", line):
+            out.append((title, "\n".join(buf)))
+            title, buf = line.strip(), []
+        else:
+            buf.append(line)
+    out.append((title, "\n".join(buf)))
+    return [(t, b) for t, b in out if any(k in t for k in keys)]
+
+
+#: 受限节（不得出现判据阈值，只引 K 编号）——方案主报告与新交付主报告各一套
+G4_RESTRICTED_SCHEME = ("里程碑", "首月路线", "启动阅读路线", "前置要求", "遗留项")
+G4_RESTRICTED_REPORT = ("立项依据", "研究内容与目标", "特色与创新")
+#: 同一阈值串在受限节出现 ≥G4_BLOCK_REPEAT 次 = 不过；≥2 次 = 提示（不阻塞）
+G4_BLOCK_REPEAT = 3
+
+
+def check_g4(tdir: Path) -> Dict[str, Any]:
+    """G4 阈值不重抄（v9.0.19，零 LLM）：同一判据阈值不该在受限节里被反复抄写。
+
+    背景：出口仲裁的「规范简洁」一维反复抓「同一阈值在多处重抄」，但逐条由 agent 判官点名，
+    一轮重研才能关一条。改成机械可查：把方案主报告与新交付主报告按节切开，
+    在**受限节**（里程碑 / 首月路线 / 启动阅读路线 / 前置要求 / 遗留项；立项依据 / 研究内容与目标 /
+    特色与创新）里找「比较符 + 数字」的阈值串；同一串出现 ≥G4_BLOCK_REPEAT 次 = 不过，
+    ≥2 次 = 提示（写进 evidence，不阻塞）。
+
+    口径为什么这样收窄（2026-12-06 全库实测 25 个包）：门槛放到「受限节出现 ≥1 次」会误伤 15/25
+    （前置要求的 ≥16GB、启动阅读路线每组 ≥2 条文献、里程碑的工时数量都是合法内容）；
+    ≥2 次拦 4/25、≥3 次只拦 1/25（ssh-weyl，已不达标）——所以阻塞线定在 ≥3 次，
+    不会把已达标的包打成不达标，≥2 次的作为提示随报告给出精确位置。
+    """
+    hits: List[Dict[str, Any]] = []
+    sources = [
+        (tdir / "03_scheme" / "scheme.md", G4_RESTRICTED_SCHEME, "scheme.md"),
+        (tdir / "research-report.md", G4_RESTRICTED_REPORT, "research-report.md"),
+    ]
+    for path, keys, label in sources:
+        if not path.exists():
+            continue
+        by_token: Dict[str, List[str]] = {}
+        for title, body in _restricted_sections(path.read_text(encoding="utf-8"), keys):
+            for norm, raw in _threshold_tokens(body):
+                by_token.setdefault(norm, []).append(title or "(正文)")
+        for norm, titles in by_token.items():
+            if len(titles) >= 2:
+                hits.append({"file": label, "token": norm, "count": len(titles),
+                             "sections": titles})
+    hits.sort(key=lambda h: (-h["count"], h["file"], h["token"]))
+    blocking = [h for h in hits if h["count"] >= G4_BLOCK_REPEAT]
+    hints = [h for h in hits if 2 <= h["count"] < G4_BLOCK_REPEAT]
+    gaps = []
+    for h in blocking:
+        gaps.append(
+            f"阈值 {h['token']} 在 {h['file']} 的受限节出现 {h['count']} 次"
+            f"（{'、'.join(h['sections'][:4])}）——判据阈值只定义一处，其余位置只引 K 编号："
+            "里程碑 / 首月路线 / 启动阅读路线 / 前置要求 / 遗留项（方案主报告）与"
+            "立项依据 / 研究内容与目标 / 特色与创新（新交付主报告）里不得重抄阈值")
+    return {
+        "code": "G4", "name": "阈值不重抄",
+        "passed": not blocking,
+        "evidence": {"block_repeat": G4_BLOCK_REPEAT,
+                     "hits": hits[:12], "hint_count": len(hints)},
+        "gaps": gaps,
+        "hints": [f"阈值 {h['token']} 在 {h['file']} 的受限节出现 {h['count']} 次"
+                  f"（{'、'.join(h['sections'][:4])}）——建议只引 K 编号" for h in hints],
+    }
+
+
 def recorded_arbitration(topic_id: str) -> Optional[Dict[str, Any]]:
     """记录在案的结论（判官只判改过的稿子）：最新一次有效仲裁是 pass / weak / fail、且方案（主报告 +
     补充材料）与问题定位此后没改过（digest 一致）时，沿用它，不再调判官。要重新审，用 `--arbitrate <id>`。
@@ -1017,6 +1116,7 @@ def check_topic(topic_id: str, dry_run: bool = False, count_failures: bool = Tru
         check_g1(report_chars),
         check_g2(rec, report_text, tdir),
         check_g3(tdir),
+        check_g4(tdir),
         check_h1(tdir),
         check_h2(tdir),
     ]

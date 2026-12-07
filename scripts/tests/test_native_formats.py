@@ -4037,6 +4037,27 @@ class TestExitGate(_FixtureBase):
         self.assertEqual(len(seen), 1, "不对没改过的文本先仲裁一次")
         self.assertEqual(tstate.get_topic(tstate.load_state(), tid)["stage"], "ready")
 
+    def test_ready_rework_queue_does_not_crash(self):
+        """v9.0.19：ready 返工分支漏 import Path → NameError，--daily 一跑到返工列就崩。
+
+        2026-12-07 实测：12-04 10:10 之后 cron 停摆，v9.0.7（12-05）引入的这段代码一直没跑到；
+        12-06 恢复 cron 后 `--daily` 的第一步 queue_head 就炸（NameError: name 'Path' is not defined），
+        而当天 09:30 的每日 worker 即将触发。修复：daily.py 补 `from pathlib import Path`。
+        本用例守住这条：ready 里有被判 weak 的包时，queue_head(limit, ready_limit>0) 必须能选出它。
+        """
+        tid = self._pkg("ready-rework")
+        # 把它推到 ready 并留一条 weak 的仲裁记录（内容不改 → 判官结论应过期）
+        acceptance.check_topic(tid, gate=True, llm_fn=self._weak(self.GAP))
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"stage": "ready", "arbitral_gaps": [self.GAP]})
+            tstate.save_state(d)
+        q = daily.queue_head(1, ready_limit=1)          # 这一行此前抛 NameError
+        ids = [x["topic_id"] for x in q]
+        self.assertTrue(tid in ids, f"ready 返工包应进每日队列：{ids}")
+        why = [x["why"] for x in q if x["topic_id"] == tid][0]
+        self.assertTrue(why.startswith("返工"), why)
+
     def test_queue_continues_in_flight_packages_first(self):
         tid = self._pkg("queue-pend")
         with tstate.state_lock():
@@ -4260,6 +4281,68 @@ class TestExitGate(_FixtureBase):
         self.assertEqual(len(arbiter._DIMS), 6)
         self.assertIn("篇幅是结果", p)
         self.assertIn("不写什么：冗余内容", p)
+
+
+class TestG4ThresholdRepetition(unittest.TestCase):
+    """v9.0.19 G4 阈值不重抄（零 LLM）：同一判据阈值在受限节被反复抄写 → 不过。
+
+    口径是量出来的：门槛放到「受限节出现 ≥1 次」会误伤 15/25 个包（前置要求的 ≥16GB、
+    启动阅读路线每组 ≥2 条文献都是合法内容）；≥2 次拦 4/25、≥3 次只拦 1/25——
+    所以阻塞线定 ≥3 次（不把已达标的包打成不达标），≥2 次的只给提示。
+    """
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tdir = Path(self._tmp.name)
+        (self.tdir / "03_scheme").mkdir(parents=True)
+        self.addCleanup(self._tmp.cleanup)
+
+    def _scheme(self, body: str) -> None:
+        (self.tdir / "03_scheme" / "scheme.md").write_text(body, encoding="utf-8")
+
+    def test_threshold_repeated_three_times_in_restricted_section_fails(self):
+        self._scheme(
+            "# 方案主报告：某课题\n\n"
+            "## 判据口径表\n\n| 编号 | 定义 | 阈值 | 出处 |\n| K1 | 残差 | ≤5% | [ref:x] |\n\n"
+            "## S1 做某事\n\n**判据**：引 K1，残差须 ≤5% 方通过。\n\n"
+            "## 里程碑与首月路线\n\n- M1：残差 ≤5% 视为达成。\n"
+            "- M2：残差 ≤5% 复核。\n- M3：残差 ≤5% 归档。\n")
+        r = acceptance.check_g4(self.tdir)
+        self.assertFalse(r["passed"], r)
+        self.assertTrue(any("<=5%" in g for g in r["gaps"]), r["gaps"])
+        self.assertIn("里程碑", r["gaps"][0])
+
+    def test_threshold_repeated_twice_is_hint_not_block(self):
+        self._scheme(
+            "# 方案主报告：某课题\n\n"
+            "## 判据口径表\n\n| 编号 | 定义 | 阈值 | 出处 |\n| K1 | 残差 | ≤5% | [ref:x] |\n\n"
+            "## S1 做某事\n\n**判据**：引 K1，残差须 ≤5% 方通过。\n\n"
+            "## 里程碑与首月路线\n\n- M1：残差 ≤5% 视为达成。\n- M2：残差 ≤5% 复核。\n")
+        r = acceptance.check_g4(self.tdir)
+        self.assertTrue(r["passed"], r)
+        self.assertEqual(r["evidence"]["hint_count"], 1, r["evidence"])
+
+    def test_threshold_in_canonical_places_only_passes(self):
+        """口径表 + 自己的步骤各引一次是合法的——规范要求步骤的判据行带一句量化通过条件。"""
+        self._scheme(
+            "# 方案主报告：某课题\n\n"
+            "## 判据口径表\n\n| 编号 | 定义 | 阈值 | 出处 |\n| K1 | 残差 | ≤5% | [ref:x] |\n\n"
+            "## S1 做某事\n\n**判据**：引 K1，残差须 ≤5% 方通过。\n\n"
+            "## 里程碑与首月路线\n\n- M1：完成 S1。\n- M2：复核 K1。\n")
+        r = acceptance.check_g4(self.tdir)
+        self.assertTrue(r["passed"], r)
+        self.assertEqual(r["gaps"], [])
+        self.assertEqual(r["evidence"]["hint_count"], 0)
+
+    def test_tooling_numbers_in_restricted_sections_are_not_thresholds(self):
+        """前置要求里的算力 / 样品条件不是判据阈值，出现一次不该被记。"""
+        self._scheme(
+            "# 方案主报告：某课题\n\n"
+            "## 判据口径表\n\n| 编号 | 定义 | 阈值 | 出处 |\n| K1 | 残差 | ≤5% | [ref:x] |\n\n"
+            "## 前置要求\n\n- 内存 ≥16GB，磁盘 ≥2TB。\n")
+        r = acceptance.check_g4(self.tdir)
+        self.assertTrue(r["passed"], r)
+        self.assertEqual(r["evidence"]["hint_count"], 0)
 
 
 if __name__ == "__main__":

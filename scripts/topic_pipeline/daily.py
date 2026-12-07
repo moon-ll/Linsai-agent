@@ -23,6 +23,7 @@ agent 运行出错（API 错误 / 超时）记在返回值的 run_failed，CLI �
 """
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from common import file_lock, load_json

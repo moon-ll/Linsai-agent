@@ -247,7 +247,8 @@ def arbitral_gaps(topic_id: str) -> Dict[str, Any]:
             "open": open_gaps, "resolved": rec.get("resolved") or []}
 
 
-def arbitral_note(topic_id: str, step: str, archived_scheme: Optional[Path] = None) -> str:
+def arbitral_note(topic_id: str, step: str, archived_scheme: Optional[Path] = None,
+                  extra_gaps: Optional[List[str]] = None) -> str:
     """出口仲裁退回的意见 → B3 重研提示词的追加说明（方案类意见只随 scheme 步骤走）。
 
     完善规范（v8.0.208）：改在被点名的地方、最小必要修改、改完仍守篇幅、每条意见的处置留痕。
@@ -262,12 +263,19 @@ def arbitral_note(topic_id: str, step: str, archived_scheme: Optional[Path] = No
     v9.0.8（2026-12-05）：交代原稿在哪。实测：带意见重研时原稿被移进 `_attempts/`，提示词却没说它在哪，
     writer 看不到上一稿 → 只能整篇重写 → 「最小必要修改」做不到，重抄的阈值与步骤又回来了
     （houston 连修 6 轮，冗余缺口始终没关）。现在明确告诉它：在归档的原稿上改，别重写整篇。
+
+    v9.0.19（2026-12-07）：`extra_gaps` —— 人给的裁决口径（观测量钉死 / 公式口径 / 判据分支完备）
+    与判官意见合并进同一条提示词，让 writer 一次改到位；缺省行为不变。
     """
     if step != "scheme":
         return ""
     info = arbitral_gaps(topic_id)
-    if not info["open"]:
+    extra = [str(g).strip() for g in (extra_gaps or []) if str(g or "").strip()]
+    if not info["open"] and not extra:
         return ""
+    if extra:
+        info = dict(info)
+        info["open"] = list(info.get("open") or []) + [g for g in extra if g not in (info.get("open") or [])]
     lines = [
         "",
         "【出口仲裁未通过——退回修改】上一稿在出口审核中被判 "
@@ -338,11 +346,15 @@ def arbitral_rounds(topic_id: str) -> int:
         return 0
 
 
-def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[str, Any]:
+def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None,
+                    gaps: Optional[List[str]] = None) -> Dict[str, Any]:
     """出口仲裁退回后的一轮修复（v8.0.208；由 v8.0.200 的 `--repair --arbitral` 演化）：带意见重研方案分解。
 
     原稿归档到 _attempts/<时间戳>/（不删除）；重研没产出就把原稿移回。只做这一轮——复检与复仲裁
     由 exit_review.fix_until_pass 负责。接口限流/超时/断网与文本未变化不消耗修复轮次。
+
+    v9.0.19（2026-12-07）：`gaps` —— 额外注入的意见（人给的裁决口径），与判官意见合并进提示词；
+    缺省（None）行为与此前完全一致。
 
     Returns:
         {ok, dry_run?, nothing?, unchanged?, transient?, counted?, archived, restored, error, round}
@@ -354,10 +366,15 @@ def arbitral_repair(topic_id: str, dry_run: bool = False, runner=None) -> Dict[s
         return {"ok": False, "error": f"课题不存在或目录缺失: {topic_id}"}
     tdir = Path(rec_dir)
     stamp = state._now().replace("-", "").replace(":", "")
-    note = arbitral_note(topic_id, "scheme", archived_scheme=tdir / "_attempts" / stamp / "03_scheme" / "scheme.md")
+    note = arbitral_note(topic_id, "scheme",
+                         archived_scheme=tdir / "_attempts" / stamp / "03_scheme" / "scheme.md",
+                         extra_gaps=gaps)
     if not note:
         return {"ok": False, "nothing": True, "error": "没有未解决的仲裁意见"}
     info = arbitral_gaps(topic_id)
+    if gaps:
+        info = dict(info)
+        info["open"] = list(info.get("open") or []) + [g for g in gaps if g not in (info.get("open") or [])]
     if dry_run:
         return {"ok": True, "dry_run": True, "opinions": info["open"]}
     before_digest = arbiter._scheme_digest(tdir)

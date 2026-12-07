@@ -96,7 +96,7 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
   B4 启动包集成（零 LLM 机械组装 + KB 方法素材包挂载）→ topic-report.md + 00_README.md + agent-brief.md
   B4/B5 最终交付（v9.0.0，writer）：research-report.md（申请书体主报告）+ research-report-supplement.md（完备方法学补充材料）
 
-【C 验收自检】（零 LLM）A1-A7 + G1-G3 + H1-H2 十二项判据 = 初筛
+【C 验收自检】（零 LLM）A1-A7 + G1-G4 + H1-H2 十三项判据 = 初筛
   机械不过 → 自动修复（v8.0.167：内容缺口只重研失败的那一步 / 引用链接缺口走零 LLM 链）→ 重新组装 → 复检
   同一缺口补 2 次仍不过 → needs_human 挂起等人裁决
   机械全过 → 【出口评判】（唯一一道 agent，v9.0.1）六维复审：问题清晰 / 意义明确 / 对象具体 / 方案可操作 / 方法可复现 / 规范简洁
@@ -125,6 +125,7 @@ v7 存量课题全部**复制式迁移**入 `research_topics/`，旧域 `researc
 | G1 | 篇幅约束 | 报告 ≤8000 字（课题报告 ≠ 项目书） |
 | G2 | 关联明确 | related 字段显式声明 + **正文**内联 wikilink ≥5（不含「G2 补齐」凑数附录段）+ **无切坏的链接**（形如 `[[X]]YY]]`） |
 | G3 | 方案主报告篇幅 | `03_scheme/scheme.md` 不含空白 ≤8000 字（v8.0.208 新增）。**方案 = 主报告 + 补充材料**（用户裁决 2026-12-03）：主报告写做法与判据；放不下的细节（推导 / 参数全表 / 文献详解）进 `03_scheme/scheme-supplement.md`，主报告一句指向；冗余内容删除。上限是兜底，不是写作目标 |
+| G4 | 阈值不重抄（v9.0.19 新增） | 同一判据阈值在**受限节**里被反复抄写 = 不过：方案主报告的里程碑 / 首月路线 / 启动阅读路线 / 前置要求 / 遗留项，新交付主报告的立项依据 / 研究内容与目标 / 特色与创新——这些节只引 K 编号。口径是量出来的：门槛放到「出现 ≥1 次」会误伤 15/25 个包（前置要求的 ≥16GB、阅读路线每组 ≥2 条文献都合法），所以**阻塞线定在 ≥3 次**（全库只拦 ssh-weyl，已不达标，不影响已达标的包），≥2 次的只给提示并附精确位置 |
 | H1 | 说明文档与前置要求 | `00_README.md` 存在，含**阅读顺序 + 前置要求 + 包内文件地图**（v8.0.197 新增；**B4 组装零 LLM 生成**，重组装即得） |
 | H2 | 辅助 agent 指令 | `agent-brief.md` 存在：逐步执行指令（目标/输入/完成标准/依据锚点/完成后输出，覆盖 ≥3 步）（v8.0.197 新增；**B4 组装零 LLM 生成**） |
 
@@ -162,7 +163,7 @@ A3 不查报告本身。2026-11-26 实测 18 个「就绪」包：15 个报告�
 **「ready」目录位置 ≠ 通过验收**，启动前以 `--check <id>` 的实况为准。
 
 **出口仲裁（v8.0.208，用户裁决 2026-12-03「agent 仲裁作为出口前的审核，不达标则随意见退回，由自动优化继续修改」）**：
-机械十二项全过的 kickoff 包，晋级前由 LLM 判官做**六维**复审（`writing_standard.judge_rubric()`，与撰写规范同源）：
+机械十三项全过的 kickoff 包，晋级前由 LLM 判官做**六维**复审（`writing_standard.judge_rubric()`，与撰写规范同源）：
 问题清晰 / 意义明确 / 对象具体 / 方案可操作 / 方法可复现 / **规范简洁**（审的是冗余内容与写作规范，不是字数）。
 pass = 六维均 ≥4 → 放行；weak / fail 都是**退回**——**判官只管仲裁**：意见落状态 `arbitral_gaps`、包进入
 **优化队列**（`optimize_queued_at`），由优化环节（`exit_review.fix_until_pass`）带意见重研方案 → 重组装 → 复检 →
@@ -226,7 +227,7 @@ pass = 六维均 ≥4 → 放行；weak / fail 都是**退回**——**判官只
 | R4 | 重组装：B4 重生成报告，使报告与正文一致 |
 | R6 | **缺口定向重研**（LLM，v8.0.167）：A1/A2/A3/A5/A6/A7/G3 不过 → 只重研负责的那一步（B1/B2/B3），原稿归档到课题目录 `_attempts/<时间戳>/`（不删除；`references.bib` 不动），重研没产出就把原稿移回；缺口说明写成可执行的改法。**G3（方案主报告超限）**：管线先把原稿全文转入补充材料 `03_scheme/scheme-supplement.md`（`gap_repair.ensure_supplement`，已存在则不动）再归档；writer 只写主报告 `scheme.md`（≤8000 字）并清掉补充材料里的冗余（`writing_standard.rewrite_note`）。**重研 B1 时**文献库另作处理：B1 的 agent 可能整库重写——修复前先留底，修复后把「新文献库里没有、而正文仍在引用」的旧条目合并回去（2026-11-28 实测 keldysh：旧方案引用的 8 个键全部悬空） |
 
-每日流程里的顺序：组装 → 机械十二项 → 不过则修（内容缺口 R6 定向重研；引用 / 链接 / 交付件缺口 R1–R4 零 LLM 链）
+每日流程里的顺序：组装 → 机械十三项 → 不过则修（内容缺口 R6 定向重研；引用 / 链接 / 交付件缺口 R1–R4 零 LLM 链）
 → 重新组装 → 复检 → 机械全过再过出口仲裁 → 退回则入优化队列，本次至多带意见重研 1 轮再送审
 （每日 worker 与 `--repair` 共用 `exit_review.fix_until_pass`）。
 同一缺口累计不超过 `GAP_REPAIR_LIMIT`（2）次，优化轮数累计不超过 `arbitral_repair_limit`（3）次，已挂 `needs_human` 的不修。R6 是 LLM 步骤，
@@ -373,7 +374,7 @@ python3 scripts/topic_pipeline.py --register --title "..." --problem "..." --slu
 python3 scripts/topic_pipeline.py --daily                   # 每日深研 worker（cron 入口；在途优先；agent 出错时非 0 退出）
 python3 scripts/topic_pipeline.py --deep-dive <topic_id>    # 手动深研（可 --steps background,problem）
 python3 scripts/topic_pipeline.py --assemble <topic_id>     # 手动组装 B4
-python3 scripts/topic_pipeline.py --check <topic_id>        # 验收自检：机械十二项 + 出口仲裁（kickoff 包）；未放行返回 1
+python3 scripts/topic_pipeline.py --check <topic_id>        # 验收自检：机械十三项 + 出口仲裁（kickoff 包）；未放行返回 1
 python3 scripts/topic_pipeline.py --activate <topic_id>     # 人工启动（ready→active）
 python3 scripts/topic_pipeline.py --reject <topic_id> --reason "..."
 python3 scripts/topic_pipeline.py --migrate-v7 [--dry-run]  # v7 存量迁移（已完成，幂等）
