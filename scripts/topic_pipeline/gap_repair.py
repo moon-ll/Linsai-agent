@@ -48,6 +48,9 @@ LEGACY_DIRNAME = "research_proposals"
 #: 验收判据 → 负责的深研步骤（内容类缺口走定向重研）
 CODE_STEP = {"A1": "background", "A2": "problem", "A3": "scheme", "A5": "scheme",
              "A6": "scheme", "A7": "scheme", "G3": "scheme"}
+#: G4「阈值不重抄」的缺口按它点名的文件分家：点名 research-report.md → 交付侧重研，
+#: 点名 scheme.md → 方案侧重研（v9.0.19）。
+G4_DELIVERY_FILE = "research-report.md" 
 #: 定向重研时归档的产物（相对课题目录）。**不含 references.bib**——文献库是 B1 / B3
 #: 累积写入的，归档掉会让 B2 / B3 的正文引用全部悬空。
 RESEARCH_TARGETS = {
@@ -134,12 +137,21 @@ def plan(tdir: Path, rec: Dict[str, Any], ignore_limits: bool = False,
             continue
         if step not in research:
             research.append(step)
+    # v9.0.19：G4 按缺口点名的文件分家——交付侧的重研对象是两份新交付，不是方案
+    delivery_gaps: List[str] = []
+    for r in failed:
+        if str(r.get("code")) != "G4":
+            continue
+        gs = [str(g) for g in (r.get("gaps") or []) if G4_DELIVERY_FILE in str(g)]
+        if gs:
+            delivery_gaps.extend(gs)
     return {
         "failed": [r.get("code") for r in failed],
         # 给人 / 给 agent 看的是 gaps 里的一句话判词；evidence 是结构化证据，只在调试时看
         "evidence": {str(r.get("code")): "；".join(r.get("gaps") or []) or str(r.get("evidence") or "")
                      for r in failed},
         "research": research,
+        "delivery_gaps": delivery_gaps,
         "exhausted": exhausted,
         "zero_llm": any(r.get("code") in ZERO_LLM_CODES for r in failed),
         # v8.0.183：A4 不过且链跑完仍有悬空的实键引用时，让 agent 补条目（R3.7）；是否有悬空引用要到修复时才知道
@@ -890,6 +902,21 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
                                  f"（✗ 重研未产出：原位留下未完成的草稿 {'、'.join(left_draft)}，原稿在 _attempts/"
                                  + ("与补充材料" if (supplement is not None and supplement.exists()) else "") + "，下次从草稿续做）")))
         out["acted"] = out["acted"] or ok
+
+    # v9.0.19：G4 点名 research-report.md 的缺口 → 走交付侧重研（方案侧修不到主报告）
+    if p.get("delivery_gaps"):
+        try:
+            dres = delivery_repair(topic_id, dry_run=False, gaps=list(p["delivery_gaps"]))
+        except Exception as e:  # noqa: BLE001 —— 增益步骤：任何异常只记录
+            dres = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+        out["delivery"] = {k: dres.get(k) for k in ("ok", "error", "archived", "restored")}
+        if dres.get("ok"):
+            out["acted"] = True
+            append_card_event(card, f"{state._now()} 缺口自动修复：G4 → 交付侧带意见重研"
+                                     f"（归档 {len(dres.get('archived') or [])} 份）")
+        else:
+            append_card_event(card, f"{state._now()} 缺口自动修复：G4 → 交付侧重研未产出："
+                                     f"{str(dres.get('error') or '')[:120]}")
 
     legacy_diff = repair._legacy_diff(legacy_before, root)
     if legacy_diff["changed"] or legacy_diff["added"]:

@@ -373,7 +373,7 @@ def render(d: Dict[str, Any]) -> str:
         "# 课题启动包总览",
         "",
         f"> 生成于 {d['generated_at']}（UTC）。按**当前**验收规则（A1–A7 + G1–G4 + H1–H2，共十三项）对每个"
-        "已产出的包逐个复判，复判是只读的，不改动任何状态。达标 = 十二项全过，且出口仲裁 pass、结论未过期"
+        "已产出的包逐个复判，复判是只读的，不改动任何状态。达标 = 十三项全过，且出口仲裁 pass、结论未过期"
         "（v8.0.208：agent 仲裁是出口前的审核，只管仲裁；不过的随意见退回、进入优化队列，由自动优化带意见重研后再送审）；"
         "「仲裁」列是 agent 语义复审的最新等级——"
         "weak / fail 用 `--repair <课题 ID>` 带意见重研，过期的用 `--arbitrate <课题 ID>` 复仲裁。路径相对项目根。",
@@ -437,7 +437,7 @@ def render(d: Dict[str, Any]) -> str:
         lines.append(f"- **新候选**注册 {new_total} 个 → 其中已达标 {len(new_ok)} 个"
                      f"（首检即过 {len(first_pass)} 个，自动修复后达标 {len(new_ok) - len(first_pass)} 个），"
                      f"其余 {max(0, new_total - len(new_ok))} 个在队列 / 深研中 / 不达标")
-        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后十二项全过且出口仲裁 pass 的全部启动包）")
+        lines.append(f"- **存量修复**达标 {len(repaired_all)} 个（经自动修复或 `--repair` 后十三项全过且出口仲裁 pass 的全部启动包）")
         disc = eff.get("discovery") or {}
         proposed = int(disc.get("proposed", 0) or 0)
         registered = int(disc.get("registered", 0) or 0)

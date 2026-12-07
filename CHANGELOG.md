@@ -23,7 +23,14 @@
 - 文档同步：机械判据从十二项改为**十三项**（A1–A7 + G1–G4 + H1–H2），AGENTS.md 与
   `docs/PACKAGE-STANDARD.md` §2.1 同步；AGENTS.md 补「按建议执行」的处置口径三类
   （观测量钉死 / 公式口径 / 判据分支完备）。
-- 验证结果：新增用例 5 例（G4 四例 + 返工队列一例）全过；`self_test --module` 见本次提交后的复跑结果。
+- **G4 缺口自动修复路由**：G4 点名 `research-report.md` 的缺口走**交付侧重研**（`gap_repair.plan`
+  的 `delivery_gaps` + `auto_repair` 调用 `delivery_repair`）——方案侧重研修不到主报告，
+  此前只能人工脚本补。
+- **教训（dev-hold 的生命周期）**：开发会话改了生产代码、而 agent 还在跑时，越界写入护栏会把
+  **未提交**的改动一并回滚（2026-12-06 23:46 实测：23:41 之后的未提交改动被回滚，
+  已提交的没丢）。**dev-hold 必须留到本会话的代码改动全部提交之后才能删**——
+  早删（20:30 删过一次）等于把后半程的改动交给护栏处置。
+- 验证结果：新增用例 5 例（G4 四例 + 返工队列一例）全过；`self_test --module` 4019 项（新增 5 例）。
 
 ## v9.0.18 - 2026-12-06 自动化链恢复 + 回归套件跑得完 + 两份新交付的写作口径补进文档
 - **恢复 12 个被暂停的 cron**（2026-12-04 10:10 一次性暂停，**当时没有写 CHANGELOG**）：文献链 6（检索入池 / 候选判定 / 高分深读 / 每日汇总 / 经典文献 / 健康检查）+ KB 治理 3（`lc-kb-sync` / `lc-kb-distill` / `lc-kb-distill-pm`）+ 每日输入链 + 每日问题发现 + 每日深研 worker。恢复后 **14 active / 3 有据暂停**（`lc-kb-distill-night` / `lc-kb-distill-sunday` 治理减法、`lc-zcode-worker` 2026-11-20 用户裁决，均维持不恢复）。停摆两天的代价：3 个候选停在 `questions/` 没进深研、2 个在途包卡 background/scheme 缺口、问题发现停在 12-03、文献链停更。**教训写进 AGENTS.md 与 PACKAGE-STANDARD.md：暂停 cron 必须同时写 CHANGELOG 并记原因**——否则看板与总览只显示「没有新产出」，看不出原因。

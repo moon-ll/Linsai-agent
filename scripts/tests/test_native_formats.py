@@ -2238,7 +2238,7 @@ class TestForcedRepair(_FixtureBase):
             rc = cli.main(["--repair", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("十二项全过", out)
+        self.assertIn("十三项全过", out)
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertFalse(rec.get("needs_human"), "达标后挂起标记清掉")
         self.assertEqual(rec.get("check_gaps"), [])
@@ -2463,7 +2463,7 @@ class TestRepairBatchAndHeal(_FixtureBase):
         self.assertIn("待修复的启动包 1 个", out)
         self.assertIn(bad, out)
         self.assertNotIn(f"定向重研", out.split(good)[0].split("\n", 1)[1] if good in out else "", "已达标的不会被重研")
-        self.assertIn("十二项全过", out)
+        self.assertIn("十三项全过", out)
         self.assertFalse(tstate.get_topic(tstate.load_state(), bad)["needs_human"])
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -3439,7 +3439,7 @@ class TestRefcheck(_FixtureBase):
                 rc = cli.main(["--refine", tid])
         out = buf.getvalue()
         self.assertEqual(rc, 0, out)
-        self.assertIn("完善后复检：十二项全过", out)
+        self.assertIn("完善后复检：十三项全过", out)
         tdir = Path(tstate.topic_dir(tid))              # 复检全过 → 已从 kickoff 晋级 ready，重新定位目录
         self.assertEqual([c[0] for c in calls[n_before:]], ["researcher", "writer"], "只重做 B1 与 B3，不动问题定位")
         self.assertIn("对准它", calls[n_before][1], "重研 B1 带对准新问题的说明")

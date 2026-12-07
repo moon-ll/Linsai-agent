@@ -180,13 +180,13 @@ def _repair_one_body(tid: str, dry_run: bool, arbitral: bool = False,
     elif chk.get("held"):
         print(f"◐ {tid} 出口仲裁未判（{str((v.get('arbitration') or {}).get('reason', ''))[:80]}）：暂不放行，稍后重试")
     elif v.get("passed") and not log["mechanical"] and not log["arbitral"]:
-        print(f"✓ {tid} 已达标（十二项全过，出口仲裁 pass），无需修复")
+        print(f"✓ {tid} 已达标（十三项全过，出口仲裁 pass），无需修复")
         return 0
     elif v.get("passed"):
         if "arbitration" in v:
             from . import refcheck
             refcheck.run_after_pass(tid)        # 顺带核实文献（失败不影响修复结果）
-        print(f"✓ {tid} 达标：十二项全过，出口仲裁 pass（耗时 {round(time.time() - t0)} 秒）")
+        print(f"✓ {tid} 达标：十三项全过，出口仲裁 pass（耗时 {round(time.time() - t0)} 秒）")
     else:
         bad = [r for r in v.get("results", []) if not r.get("passed")]
         print(f"◐ {tid} 修复后复检：{len(bad)} 项仍未过（耗时 {round(time.time() - t0)} 秒）")
@@ -375,7 +375,7 @@ def _refine_one(tid: str, steps: List[str], dry_run: bool) -> int:
     undone = [r["step"] for r in rep.get("research", []) if not r.get("ok")]
     arb_state = ("，出口仲裁 pass" if "arbitration" in v else "") if passed else \
         ("，出口仲裁退回" if chk.get("returned") else ("，出口仲裁未判" if chk.get("held") else ""))
-    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'十二项全过' + arb_state if v.get('passed') else str(len([r for r in v.get('results', []) if not r.get('passed')])) + ' 项仍未过'}"
+    print(f"{'✓' if passed else '◐'} {tid} 完善后复检：{'十三项全过' + arb_state if v.get('passed') else str(len([r for r in v.get('results', []) if not r.get('passed')])) + ' 项仍未过'}"
           f"（耗时 {round(time.time() - t0)} 秒）")
     if undone:
         print(f"  ◐ 完善未完成：{'+'.join(undone)} 重研未产出，原稿已移回（验收能过是因为旧稿仍在）"
@@ -474,7 +474,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--arbitral", action="store_true",
                     help="（兼容保留）v8.0.208 起 --repair 一律处理出口仲裁退回：带意见重研方案分解")
     ap.add_argument("--arbitrate", default="", metavar="TOPIC_ID|all",
-                    help="唯一出口 agent 的语义评判（机械十二项初筛另在验收自检里自动过）："
+                    help="唯一出口 agent 的语义评判（机械十三项初筛另在验收自检里自动过）："
                          "无新交付的存量包按老六维「具备开始做的完整信息」复审；有新交付的包一次联审"
                          "启动包 + 主报告 + 补充材料全文。只写报告不改状态（all=全部 ready 包；--dry-run 仍调判官但不落盘）")
     ap.add_argument("--delivery-review", default="", metavar="TOPIC_ID|all",
