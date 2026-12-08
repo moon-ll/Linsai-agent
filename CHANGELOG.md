@@ -1,5 +1,31 @@
 # 变更记录
 
+## v9.0.23 - 2026-12-09 运维修复：hermes linsai profile 的 state.db 损坏（gateway 换库重启）
+- **故障**：`~/.hermes/profiles/linsai/state.db`（865 MB，linsai gateway 全部会话 / 消息 /
+  turn lease 的存储）SQLite 页损坏（页重复引用 / rowid 错乱，`integrity_check` 多处报错）。
+  2026-12-08 15:23 首次暴露（旧会话 transcript 读失败）→ 19:56 feishu 会话 agent 报错
+  （拿不到 session turn lease）→ 20:00「每日汇总」cron 烧满 90 轮迭代产出废响应、
+  session_search 报「file is not a database」（会话库就是 state.db，同一病灶，非第二个文件）。
+  linsai gateway 是项目全部 cron（文献链 / KB 治理 / 输入链 / 问题发现 / 深研 worker / 监控）
+  的宿主，库坏则 agent 侧全部带病。根因未定位（无磁盘满 / 断电记录；gateway 自 11-01
+  连续运行 38 天）。
+- **修复**（2026-12-09 00:16–00:19，服务窗口约 4 分钟，未错过任何 cron 触发）：
+  `gateway stop`（launchd `ai.hermes.gateway-linsai`）→ 损坏库留底
+  `~/.hermes/backups/state-db-repair-20261209/state.db.corrupt`（不删除）→
+  `sqlite3 .recover` 重建 → `integrity_check` ok → 行数核对：sessions 1643 /
+  system_prompts 872 / session_model_usage 1550 / state_meta 8 / async_delegations 4
+  全部一致，仅 messages 42250 → 42248（少的 2 行即 12-08 晚写坏的废会话消息）→
+  VACUUM（910 MB，顺带再过一遍全库校验）→ 换回（chmod 600 与原一致）→ 重启。
+  `sessions.db` 0 字节（9 月起即如此）为合法空库、非本次故障，未动。
+- **验证**：oneshot `-z` 正常返回（turn lease / 会话写入路径已通）；重启后 gateway 日志
+  0 条 malformed / not-a-database；00:23「检索入池+知识库简报」cron 在修复后的 gateway
+  上完整跑通（会话日志 0 库错误，glm-5.3 正常多轮）。其余 profile 顺带核查：
+  researcher（4.0 GB）/ analyst（104 MB）/ writer（5.6 GB）/ reviewer / critic /
+  pipeline-runner 的 state.db `quick_check` 全 ok——深研链（B1/B2/B3）不受本次故障影响。
+- **防复发建议**（未实施，待裁决）：① 周维护（`kb_maintenance.py --weekly` 或
+  `workbench_monitor.py`）加一条 linsai state.db 的只读 `PRAGMA quick_check`（秒级），
+  坏了早发现；② gateway 连续运行 >30 天后择 cron 空窗重启一次（本次已重启，计时清零）。
+
 ## v9.0.22 - 2026-12-08 输入端配套（C-1 顺延留队 / C-2 discover 错峰 / C-3 compose 查因）
 - **C-1 顺延候选保留入队**（`discovery.py`）：周配额用满后仍合格的候选原先「不落盘、下周靠
   模型从同一窗口重新提出」——12-03→12-08 五天空窗里 4 条有 3 篇支撑的合格候选就此漏掉。
