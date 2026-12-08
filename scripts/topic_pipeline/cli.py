@@ -720,17 +720,21 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 1
         if res.get("skipped"):
             print("○", res["skipped"])
-            return 0
-        print(("○ " if args.dry_run else "✓ ") + f"每日问题发现：近 {res['window']} 篇新文献 → 模型提议 {res['proposed']} 个，"
+            if not res.get("registered"):
+                return 0
+        n_drained = len(res.get("deferred_registered") or [])
+        print(("○ " if args.dry_run else "✓ ") + f"每日问题发现：近 {res.get('window', 0)} 篇新文献 → 模型提议 {res.get('proposed', 0)} 个，"
               f"通过 {len(res['registered'])} 个，拒收 {len(res['rejected'])} 个"
               + (f"，顺延 {len(res['deferred'])} 个" if res.get("deferred") else "")
+              + (f"，放行顺延 {n_drained} 个" if n_drained else "")
+              + (f"，顺延队列余 {res.get('deferred_pending', 0)} 条" if res.get("deferred_pending") else "")
               + f"；本周新候选配额余 {res['quota_left']}")
         for r in res["registered"]:
             print(f"  {'○ (预览，未注册)' if r.get('dry_run') else '✓ ' + r.get('topic_id', '')}  {r['title']}")
             print(f"      问句: {r['question']}")
             print(f"      支撑: {len(r['evidence'])} 篇" + (f" ｜ 最接近课题: {r['closest_topic_id']}" if r.get("closest_topic_id") else ""))
         for r in res.get("deferred") or []:
-            print(f"  ○ (本周配额已满，顺延)  {r['title']}  ← {len(r['evidence'])} 篇支撑")
+            print(f"  ○ (本周配额已满，顺延留队)  {r['title']}  ← {len(r['evidence'])} 篇支撑")
         for r in res["rejected"]:
             print(f"  ✗ {r['title'] or '(无标题)'}: {r['reason']}")
         return 0

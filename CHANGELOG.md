@@ -1,5 +1,32 @@
 # 变更记录
 
+## v9.0.22 - 2026-12-08 输入端配套（C-1 顺延留队 / C-2 discover 错峰 / C-3 compose 查因）
+- **C-1 顺延候选保留入队**（`discovery.py`）：周配额用满后仍合格的候选原先「不落盘、下周靠
+  模型从同一窗口重新提出」——12-03→12-08 五天空窗里 4 条有 3 篇支撑的合格候选就此漏掉。
+  现在留队 `research_topics/_audit/discovery-deferred.json`（含支撑文献全量记录 +
+  rationale/difference/slug，上限 20、超 WINDOW_DAYS 天出队）；下次运行**先来后到优先放行**
+  （早于 LLM 提议、配额先给攒下的候选），注册照走 A2 硬门 + 语义判重，未过的如实出队记因。
+  LLM 失败 / 配额用尽的早退路径同样提交已放行的注册（写完即提交纪律）；CLI 汇总加
+  「放行顺延 N 个 / 队列余 N 条」。
+- **C-2 discover 错峰 09:05 → 07:05**（`cron.py` + `--setup-cron` 重装 + AGENTS.md /
+  WORKBENCH-ARCHITECTURE.md 同步）：原先与 09:30 深研 worker 挤同一限流窗口（12-05 09:05
+  glm/minimax 全 429、claude CLI 错误，两次空跑）；07:05 落在 06:23 检索入池完成后、
+  08:28 候选判定前的空档，hermes 核对 next run 2026-12-09 07:05。
+- **C-3 compose 组合链查因（只读取证，未改判据）**：0 条/天的直接根因是 **0 个 open 簇**
+  （`memory/weekend-input/clusters.json` 120 簇 = 114 linked + 6 closed；近 8 轮
+  total_open_clusters 3→2→1→0）。新簇不形成的机制：孤儿池两两相似度全分布实测均值
+  0.028 / p99 0.140，FORM 门有意标定在 0.15（p99~p99.5，防乱聚，v7.2.56 数据标定）；
+  在题新文献与彼此的相似度 0.04–0.10 摸不到门——**2026-11-26 已记录的结构性状态，非回归**
+  （AGENTS.md：「这条字面相似度路径目前实际产出为 0…由 LLM 做语义发现」）。处置：
+  接受现状（compose 0 簇时零 LLM 成本；cluster_assign 每日 3–8 次仲裁仍在做有用的事——
+  新文献归入 linked 簇给课题补知识卡）；复活组合链 = 设计变更（孤儿池 LLM 语义成簇，
+  与 discover 功能重叠、有真实成本），未获批不动。
+- 验证：新增 `TestDiscoveryDeferredQueue` 5 用例（下周优先放行 / FIFO 吃满配额 / 注册未过
+  出队 / 过期出队 / dry-run 不动队列——旧代码下必失败）；`TestDiscovery` 原有 10 用例、
+  `test_input_daily_cadence` 52/52、`discovery._self_check` 全过；`--setup-cron` 重装后
+  hermes cron list 核对 15 个 active job；`self_test --module` 全量通过（**4030/4030，560.4 秒**，
+  较 v9.0.21 的 4025 增加 5 用例）。
+
 ## v9.0.21 - 2026-12-08 公平队首 + 限流失败当日续跑 + 下午第二跑（解新课题输入冻结）
 - **背景（8 天实测）**：kickoff 枚举按字母序（`state.list_by_stage` 的 `sorted()`）——
   attosecond-light-field 12-01 进 kickoff 后因限流连败、每天被重选，**独占唯一深研槽 7 天**；

@@ -3,8 +3,11 @@
 
 v8 深研链四个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
     lc-topic-input        50 8 * * *     每日输入链（发现端：文献消化→聚类→课题匹配→注册候选）
-    lc-topic-discover     5 9 * * *      每日问题发现（v8.0.166：LLM 从近两周新文献里找未覆盖方向并注册候选）
-    lc-topic-daily        30 9 * * *     每日深研 worker（09:30 消费 08:50/09:05 注册的候选；队列空则直接退出）
+    lc-topic-discover     5 7 * * *      每日问题发现（v8.0.166：LLM 从近两周新文献里找未覆盖方向并注册候选；
+                                          v9.0.22 由 09:05 错峰至 07:05——原先与 09:30 深研 worker 挤同一
+                                          限流窗口，12-05 09:05 全 provider 429 两次空跑；07:05 在 06:23
+                                          检索入池完成之后、08:28 候选判定之前的空档）
+    lc-topic-daily        30 9 * * *     每日深研 worker（09:30 消费 07:05/08:50 注册的候选；队列空则直接退出）
     lc-topic-daily-pm     30 15 * * *    下午深研 worker（v9.0.21：同一入口 --daily，队列空秒退、
                                           限流失败回队尾；回滚：hermes --profile linsai cron delete <id>）
     lc-workbench-monitor  0 */6 * * *    工作台轻量健康检查
@@ -46,8 +49,9 @@ LEGACY_CRON_AUDIT_PATH = PROJECT_ROOT / "memory" / "v8-input-daily-cron-migratio
 V8_CRON_JOBS = [
     ("lc-topic-input", "50 8 * * *", "lc_topic_input.sh",
      "每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选（发现端）"),
-    ("lc-topic-discover", "5 9 * * *", "lc_topic_discover.sh",
-     "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额见 workbench.json）"),
+    ("lc-topic-discover", "5 7 * * *", "lc_topic_discover.sh",
+     "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额见 workbench.json；"
+     "v9.0.22 错峰 09:05→07:05，避开 09:30 深研 worker 的限流窗口）"),
     ("lc-topic-daily", "30 9 * * *", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
     ("lc-topic-daily-pm", "30 15 * * *", "lc_topic_daily_pm.sh",

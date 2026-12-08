@@ -1796,3 +1796,157 @@ class TestFairQueueAndFallback(TopicPipelineBase):
         res = daily.run_daily(runner=runner, gate=False)
         self.assertEqual([r["topic_id"] for r in res["results"]], [a], res["summary"])
         self.assertNotIn("fallback", res)
+
+
+class TestDiscoveryDeferredQueue(TopicPipelineBase):
+    """v9.0.22（C-1）：顺延候选保留入队——配额满后合格候选不再丢弃。
+
+    背景（12-03→12-08 五天空窗实测）：周配额用满后「顺延」= 直接丢弃，靠模型下周
+    从同一窗口重新提出——LLM 中断的两天里 4 条有 3 篇支撑的合格候选就此漏掉。
+    本类用例在旧代码（顺延不落盘）下必然失败。
+    """
+
+    NOW = datetime(2026, 11, 27, 1, 5, tzinfo=timezone.utc)
+    NEXT_WEEK = datetime(2026, 12, 4, 1, 5, tzinfo=timezone.utc)
+
+    def setUp(self):
+        super().setUp()
+        patcher = mock.patch.object(daily, "_config", return_value={})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _papers(self):
+        inp = Path(self._tmp.name) / "memory" / "weekend-input"
+        inp.mkdir(parents=True, exist_ok=True)
+
+        def on(i):
+            return {"source_id": f"paper:on{i}", "keywords": ["HHG", "moire"],
+                    "title": f"Solid-state high harmonic generation in a moire superlattice driven by strong fields {i}",
+                    "core": f"Paper {i} reports attosecond dynamics of high harmonic generation in moire superlattices.",
+                    "summary": "Attosecond strong-field dynamics of high harmonic generation.",
+                    "path": f"knowledge/raw/papers/on{i}.md"}
+        (inp / "summaries-2026-11-26-r1.json").write_text(
+            json.dumps({"summaries": [on(1), on(2)]}), encoding="utf-8")
+        (inp / "summaries-2026-11-20.json").write_text(json.dumps({"summaries": [on(3)]}), encoding="utf-8")
+        return inp
+
+    def _cand(self, title, question, keywords):
+        return {"title": title, "question": question,
+                "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "none",
+                "difference": f"现有课题都没有涉及{title[:10]}，本候选聚焦这一空白，与既有工作路径不同。",
+                "rationale": "三篇文献给出了互补证据，但都未做统一读出方案。",
+                "keywords": keywords}
+
+    def _four_cands(self):
+        return [self._cand("莫尔超晶格强场谐波的阿秒读出", "莫尔超晶格能否用高次谐波读出强场阿秒动力学？", ["moire", "attosecond"]),
+                self._cand("能谷极化的线偏振泵浦写入", "线偏振强场泵浦能否写入能谷极化并读出？", ["valley", "pump"]),
+                self._cand("相干声子对谐波产率的调制", "相干声子能否调制固体高次谐波产率？", ["phonon", "coherence"]),
+                self._cand("Keldysh 交叉区隧穿通道定标", "Keldysh 交叉区隧穿通道占比能否全光定标？", ["keldysh", "tunneling"])]
+
+    @staticmethod
+    def _runner(out):
+        return lambda system, user, timeout=240: out
+
+    def _deferred_file(self):
+        return self.root / "_audit" / "discovery-deferred.json"
+
+    def test_deferred_registers_first_next_week(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        # 第一周：配额 3，提议 4 个合格候选 → 3 注册 + 1 顺延留队
+        res1 = discovery.run(runner=self._runner({"candidates": self._four_cands()}),
+                             now=self.NOW, input_dir=inp)
+        self.assertEqual(len(res1["registered"]), 3, res1)
+        self.assertEqual(len(res1["deferred"]), 1, res1)
+        q = json.loads(self._deferred_file().read_text(encoding="utf-8"))
+        self.assertEqual(len(q), 1)
+        self.assertEqual(q[0]["title"], "Keldysh 交叉区隧穿通道定标")
+        self.assertTrue(q[0]["evidence_records"], "留队须带支撑文献全量记录")
+        self.assertIn("paper:on1", [e["source_id"] for e in q[0]["evidence_records"]])
+        # 第二周（新配额）：模型提议 0 个 → 顺延候选先来后到放行注册
+        res2 = discovery.run(runner=self._runner({"candidates": []}),
+                             now=self.NEXT_WEEK, input_dir=inp)
+        self.assertEqual(len(res2["registered"]), 1, res2)
+        tid = res2["registered"][0]["topic_id"]
+        rec = tstate.load_state()["topics"][tid]
+        self.assertEqual((rec["stage"], rec["source"]), ("questions", "daily-discovery"))
+        card = (Path(tstate.topic_dir(tid)) / "topic-card.md").read_text(encoding="utf-8")
+        self.assertIn("paper:on1", card, "放行时用留队的支撑文献记录建知识卡")
+        self.assertIn("knowledge/raw/papers/on1.md", card)
+        self.assertEqual(json.loads(self._deferred_file().read_text(encoding="utf-8")), [], "放行后队列清空")
+        self.assertEqual(res2["deferred_pending"], 0)
+
+    def test_deferred_fifo_respects_quota(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        # 第一周只剩 1 个配额（本周已注册 2 个 discovery 候选）→ 4 个提议里 1 注册 3 顺延
+        with tstate.state_lock():
+            d = tstate.load_state()
+            for i in range(2):
+                tstate.upsert_topic(d, f"general-week-used-{i}-20261126",
+                                    {"title": f"本周已用 {i}", "stage": "questions", "source": "daily-discovery",
+                                     "created_at": "2026-11-26T00:00:00Z", "related": []})
+            tstate.save_state(d)
+        discovery.run(runner=self._runner({"candidates": self._four_cands()}),
+                      now=self.NOW, input_dir=inp)
+        q = json.loads(self._deferred_file().read_text(encoding="utf-8"))
+        self.assertEqual(len(q), 3)
+        # 第二周：配额 3 → 先来后到放行 3 个，模型无需再提议
+        res2 = discovery.run(runner=self._runner({"candidates": []}),
+                             now=self.NEXT_WEEK, input_dir=inp)
+        self.assertEqual(len(res2["registered"]), 3, res2)
+        self.assertEqual(json.loads(self._deferred_file().read_text(encoding="utf-8")), [])
+
+    def test_deferred_dropped_when_registration_fails(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        # 留队候选与之后注册的同题课题相撞 → A2 硬门拦下，如实出队
+        stale = {"title": "与既有课题同题的留队候选", "question": "既有课题的同一问题能否重做？",
+                 "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "",
+                 "rationale": "r", "difference": "d" * 40, "slug": "stale-deferred",
+                 "deferred_at": self.NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "evidence_records": [{"source_id": "paper:on1", "title": "t", "path": "p", "summary": "s", "keywords": []}]}
+        self._deferred_file().parent.mkdir(parents=True, exist_ok=True)
+        self._deferred_file().write_text(json.dumps([stale]), encoding="utf-8")
+        dup = self._register(title="与既有课题同题的留队候选", slug="stale-dup",
+                             problem="既有课题的同一问题能否重做？")["topic_id"]
+        res = discovery.run(runner=self._runner({"candidates": []}), now=self.NOW, input_dir=inp)
+        self.assertTrue(any("顺延注册未通过" in r["reason"] for r in res["rejected"]), res["rejected"])
+        self.assertEqual(json.loads(self._deferred_file().read_text(encoding="utf-8")), [], "注册未过的出队")
+
+    def test_deferred_expiry_drops_old_items(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        old = {"title": "证据窗口已过的留队候选", "question": "过期候选能否自动出队？",
+               "evidence": ["paper:on1"], "deferred_at": "2026-11-01T00:00:00Z"}
+        recent = {"title": "窗口内的留队候选", "question": "窗口内候选能否放行？",
+                  "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "",
+                  "rationale": "r", "difference": "d" * 40, "slug": "recent-deferred",
+                  "deferred_at": self.NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "evidence_records": [{"source_id": "paper:on1", "title": "t", "path": "p", "summary": "s", "keywords": []},
+                                       {"source_id": "paper:on2", "title": "t", "path": "p", "summary": "s", "keywords": []},
+                                       {"source_id": "paper:on3", "title": "t", "path": "p", "summary": "s", "keywords": []}]}
+        self._deferred_file().parent.mkdir(parents=True, exist_ok=True)
+        self._deferred_file().write_text(json.dumps([old, recent]), encoding="utf-8")
+        res = discovery.run(runner=self._runner({"candidates": []}), now=self.NOW, input_dir=inp)
+        self.assertEqual([r["title"] for r in res["registered"]], ["窗口内的留队候选"])
+        self.assertEqual(json.loads(self._deferred_file().read_text(encoding="utf-8")), [], "过期与已放行均不在队")
+
+    def test_deferred_dry_run_keeps_queue_untouched(self):
+        from topic_pipeline import discovery
+        inp = self._papers()
+        recent = {"title": "dry-run 不动队列的候选", "question": "dry-run 下留队候选是否只预览？",
+                  "evidence": ["paper:on1", "paper:on2", "paper:on3"], "closest_topic_id": "",
+                  "rationale": "r", "difference": "d" * 40, "slug": "dryrun-deferred",
+                  "deferred_at": self.NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "evidence_records": [{"source_id": "paper:on1", "title": "t", "path": "p", "summary": "s", "keywords": []},
+                                       {"source_id": "paper:on2", "title": "t", "path": "p", "summary": "s", "keywords": []},
+                                       {"source_id": "paper:on3", "title": "t", "path": "p", "summary": "s", "keywords": []}]}
+        self._deferred_file().parent.mkdir(parents=True, exist_ok=True)
+        self._deferred_file().write_text(json.dumps([recent]), encoding="utf-8")
+        res = discovery.run(dry_run=True, runner=self._runner({"candidates": []}),
+                            now=self.NOW, input_dir=inp)
+        self.assertEqual([r.get("dry_run") for r in res["registered"]], [True])
+        self.assertEqual(json.loads(self._deferred_file().read_text(encoding="utf-8"))[0]["title"],
+                         "dry-run 不动队列的候选", "dry-run 不得改写队列文件")
+        self.assertNotIn("daily-discovery", {r.get("source") for r in tstate.load_state()["topics"].values()})

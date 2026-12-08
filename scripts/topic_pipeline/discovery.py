@@ -25,8 +25,11 @@ LLM 只负责提议；落盘前经零 LLM 硬规则把关（_validate）：
   触发一次整轮深研）。
 
   被硬规则拒收的候选记入审计文件，并在之后 FEEDBACK_DAYS 天内回流进提示词——否则模型
-  每天都会原样重提同一批被拒候选，白耗提议名额。配额满了之后的合格候选记为「顺延」
-  （不落盘，下周由模型从同一窗口重新提出）。
+  每天都会原样重提同一批被拒候选，白耗提议名额。配额满了之后的合格候选记为「顺延」并
+  **留队**（v9.0.22 起：`_audit/discovery-deferred.json`，含支撑文献全量记录；下次配额
+  可用时先来后到优先放行，超过 WINDOW_DAYS 天或注册未过 A2/语义判重的就地出队——此前
+  「不落盘、下周靠模型从同一窗口重新提出」在 12-03→12-08 的五天空窗里丢掉了 4 条有
+  3 篇支撑的合格候选，等于白白漏掉）。
 
 注册进 questions/ 后由每日深研 worker（09:30）消费。开关与配额在
 memory/config/workbench.json：{"discovery_enabled": true, "discovery_weekly_quota": 3}。
@@ -58,6 +61,7 @@ MIN_ON_TOPIC = 2                 # 命中课题组范式的支撑文献下限（
 FEEDBACK_DAYS = 14               # 被硬规则拒收的候选回流进提示词的天数
 MIN_DIFFERENCE_CHARS = 30        # 「与最接近课题的差异」最少字数
 _CORE_EXCERPT = 200              # 每篇送入 LLM 的核心结论截断长度
+DEFERRED_MAX = 20                # 顺延留队上限（v9.0.22：超出丢最老的）
 
 WEEKEND_INPUT_DIR = PROJECT_ROOT / "memory" / "weekend-input"
 
@@ -65,6 +69,42 @@ WEEKEND_INPUT_DIR = PROJECT_ROOT / "memory" / "weekend-input"
 def _audit_dir() -> Path:
     """审计输出目录：跟随当前数据域（测试的临时数据域不得写进生产 _audit）。"""
     return Path(_C.TOPICS_ROOT) / "_audit"
+
+
+def _deferred_path() -> Path:
+    """顺延候选的留队文件（v9.0.22：跟随当前数据域，与审计同目录）。"""
+    return Path(_C.TOPICS_ROOT) / "_audit" / "discovery-deferred.json"
+
+
+def _load_deferred(now: Optional[datetime] = None) -> List[Dict[str, Any]]:
+    """读顺延队列（零 LLM）；证据窗口（WINDOW_DAYS 天）已过的就地剔除，不进队列。"""
+    now = now or datetime.now(timezone.utc)
+    data = load_json(_deferred_path(), default=[]) or []
+    items = [x for x in data if isinstance(x, dict) and x.get("title") and x.get("question")]
+    floor = (now - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
+    return [x for x in items if str(x.get("deferred_at", ""))[:10] >= floor]
+
+
+def _save_deferred(items: List[Dict[str, Any]]) -> None:
+    save_json(_deferred_path(), items[-DEFERRED_MAX:])
+
+
+def _register_deferred(item: Dict[str, Any], topics: Dict[str, Dict[str, str]],
+                       dry_run: bool = False) -> Dict[str, Any]:
+    """把顺延候选注册为问题候选——与当日新提议同一条注册路径（A2 硬门 / 语义判重照走）。"""
+    if dry_run:
+        return {"registered": True, "dry_run": True, "item": dict(item)}
+    c = {"rationale": item.get("rationale"), "difference": item.get("difference"),
+         "closest_topic_id": item.get("closest_topic_id")}
+    res = registration.register_question(
+        title=item["title"], problem=item["question"], source=SOURCE, slug=item.get("slug") or "",
+        knowledge_card=_knowledge_card(c, item.get("evidence_records") or [], topics),
+        related=[item["closest_topic_id"]] if item.get("closest_topic_id") else [])
+    if res.get("registered"):
+        out = {k: v for k, v in item.items() if k != "evidence_records"}
+        out["topic_id"] = res["topic_id"]
+        return {"registered": True, "item": out}
+    return {"registered": False, "reason": str(res.get("reason", ""))}
 
 _QUESTION_RE = re.compile(r"[？?]|能否|能不能|可否|是否|有无|如何|怎样|为何|为什么|何以|什么|哪些|哪种|多大|多长|多少")
 _NONE_IDS = ("", "none", "null", "无", "none.", "n/a")
@@ -311,7 +351,8 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
     Args:
         runner: 可注入的 LLM 调用函数 (system, user, timeout) -> Any（测试用 mock）
     Returns:
-        {success, skipped?, window, quota_left, proposed, registered: [...], rejected: [...], deferred: [...]}
+        {success, skipped?, window, quota_left, proposed, registered: [...],
+         rejected: [...], deferred: [...], deferred_registered: [...], deferred_pending: int}
     """
     now = now or datetime.now(timezone.utc)
     cfg = daily._config()
@@ -319,12 +360,53 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         return {"success": True, "skipped": "discovery_enabled=false（workbench.json）"}
     data = state.load_state()
     left = quota_left(data, now)
-    if left <= 0:
-        return {"success": True, "skipped": "本周新候选配额已用尽", "quota_left": 0}
+    # v9.0.22（C-1）：顺延候选先来后到优先放行——配额先给攒下的合格候选，
+    # 注册未过 A2/语义判重的出队（如实记因），证据窗口过期的在 _load_deferred 已剔除。
+    deferred_queue = _load_deferred(now)
+    deferred_registered: List[Dict[str, Any]] = []
+    deferred_dropped: List[Dict[str, str]] = []
+    if deferred_queue and left > 0:
+        topics_map = {t["id"]: t for t in _existing_context(data)[0]}
+        keep: List[Dict[str, Any]] = []
+        n_drained = 0
+        for item in deferred_queue:
+            if n_drained >= left:
+                keep.append(item)
+                continue
+            r = _register_deferred(item, topics_map, dry_run=dry_run)
+            if r.get("registered"):
+                if r.get("dry_run"):
+                    r["item"]["dry_run"] = True
+                deferred_registered.append(r["item"])
+                if not r.get("dry_run"):
+                    n_drained += 1
+            else:
+                deferred_dropped.append({"title": str(item.get("title", ""))[:60],
+                                         "reason": f"顺延注册未通过: {r.get('reason', '')[:120]}"})
+        if not dry_run:
+            _save_deferred(keep)
+        deferred_queue = keep
+        left -= n_drained
     summaries = window_summaries(now, input_dir=input_dir)[-MAX_PAPERS:]
-    if len(summaries) < MIN_EVIDENCE:
-        return {"success": True, "skipped": f"近 {WINDOW_DAYS} 天可用文献不足 {MIN_EVIDENCE} 篇",
-                "window": len(summaries), "quota_left": left}
+    skip_reason = ""
+    if left <= 0:
+        skip_reason = "本周新候选配额已用尽"
+    elif len(summaries) < MIN_EVIDENCE:
+        skip_reason = f"近 {WINDOW_DAYS} 天可用文献不足 {MIN_EVIDENCE} 篇"
+    if skip_reason:
+        # v9.0.22：早退也要如实报告顺延放行结果（LLM 没跑 ≠ 没有注册）
+        report = {"success": True, "skipped": skip_reason, "window": len(summaries),
+                  "quota_left": max(0, left), "proposed": 0,
+                  "registered": deferred_registered, "rejected": deferred_dropped,
+                  "deferred": [], "deferred_registered": deferred_registered,
+                  "deferred_pending": len(deferred_queue)}
+        if not dry_run and (deferred_registered or deferred_dropped):
+            report["snapshot_commit"] = _finish_and_commit(
+                now, registered=deferred_registered, dropped=deferred_dropped,
+                deferred=[], deferred_registered=deferred_registered,
+                deferred_dropped=deferred_dropped, quota_left=max(0, left),
+                window=len(summaries), proposed=0)
+        return report
     topics, rejected_titles = _existing_context(data)
     topic_ids = {t["id"] for t in topics}
     index = {str(s["source_id"]): s for s in summaries}
@@ -333,8 +415,19 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
     runner = runner or _llm_json
     out = runner(system, user, timeout=240)
     if not isinstance(out, dict) or not isinstance(out.get("candidates", []), list):
-        return {"success": False, "error": "LLM 输出不可解析或不合格式", "window": len(summaries),
-                "quota_left": left, "registered": [], "rejected": [], "deferred": []}
+        # v9.0.22：LLM 失败当天，已放行的顺延注册仍要提交（写完即提交纪律），错误如实入审计
+        report = {"success": False, "error": "LLM 输出不可解析或不合格式", "window": len(summaries),
+                  "quota_left": left, "registered": deferred_registered, "rejected": deferred_dropped,
+                  "deferred": [], "deferred_registered": deferred_registered,
+                  "deferred_pending": len(deferred_queue)}
+        if not dry_run and (deferred_registered or deferred_dropped):
+            report["snapshot_commit"] = _finish_and_commit(
+                now, registered=deferred_registered, dropped=deferred_dropped,
+                deferred=[], deferred_registered=deferred_registered,
+                deferred_dropped=deferred_dropped, quota_left=left,
+                window=len(summaries), proposed=0,
+                error="LLM 输出不可解析或不合格式")
+        return report
     proposed = out.get("candidates") or []
 
     from weekend_pipeline.sources import load_scope_terms
@@ -354,7 +447,17 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         item = {"title": _clean(c["title"]), "question": _clean(c["question"]),
                 "evidence": [s["source_id"] for s in evidence], "closest_topic_id": closest}
         if len(registered) >= left:
-            deferred.append(item)
+            # v9.0.22：留队（含支撑文献全量记录 + rationale/difference/slug），
+            # 下次配额可用时先来后到优先放行——不再依赖模型下周重新提出
+            deferred.append({**item,
+                             "rationale": _clean(c.get("rationale")),
+                             "difference": _clean(c.get("difference")),
+                             "slug": _slug(c),
+                             "deferred_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                             "evidence_records": [{"source_id": s.get("source_id"),
+                                                   "title": s.get("title"), "path": s.get("path"),
+                                                   "summary": s.get("summary"),
+                                                   "keywords": s.get("keywords")} for s in evidence]})
             continue
         if dry_run:
             item["dry_run"] = True
@@ -372,29 +475,62 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
 
     report = {
         "success": True, "dry_run": dry_run, "window": len(summaries), "proposed": len(proposed),
-        "registered": registered, "rejected": dropped, "deferred": deferred,
+        "registered": deferred_registered + registered,
+        "rejected": deferred_dropped + dropped,
+        "deferred": deferred,
+        "deferred_registered": deferred_registered,
+        "deferred_pending": len(deferred_queue) + len(deferred),
         "quota_left": left - len([r for r in registered if not r.get("dry_run")]),
     }
     if not dry_run:
-        audit_dir = _audit_dir()
-        audit_dir.mkdir(parents=True, exist_ok=True)
-        audit_path = audit_dir / f"discovery-{now.strftime('%Y-%m-%d')}.json"
-        save_json(audit_path, {
-            "at": now_utc(), "window": len(summaries), "proposed": len(proposed),
-            "registered": registered, "rejected": dropped, "deferred": deferred,
-            "quota_left": report["quota_left"]})
-        # 写完即提交：注册的候选 + 审计记录（被拒 / 顺延的记录是次日回流的依据，同样要入库；
-        # v8.0.166 首日实测审计文件被漏在快照外，靠人工补提交）
-        ids = [r["topic_id"] for r in registered]
-        day = now.strftime("%Y-%m-%d")
-        subject = (f"topics: 每日问题发现注册候选 {','.join(ids)}" if ids
-                   else f"topics: 每日问题发现审计记录 {day}（注册 0、拒收 {len(dropped)}、顺延 {len(deferred)}）")
-        # 启动包总览随同一次提交入库（v8.0.168：候选队列有变化）
-        from . import overview
-        ov = overview.refresh_path()
-        report["snapshot_commit"] = snapshot.commit_topics(
-            ids, subject, extra_paths=[str(audit_path)] + ([ov] if ov else []))
+        if deferred:
+            # 顺延队列更新：留队旧项 + 新攒项（超出上限丢最老）；排空路径已在放行时保存
+            _save_deferred((deferred_queue + deferred)[-DEFERRED_MAX:])
+        report["snapshot_commit"] = _finish_and_commit(
+            now, registered=deferred_registered + registered,
+            dropped=deferred_dropped + dropped, deferred=deferred,
+            deferred_registered=deferred_registered, deferred_dropped=deferred_dropped,
+            quota_left=report["quota_left"], window=len(summaries), proposed=len(proposed))
     return report
+
+
+def _finish_and_commit(now: datetime, *, registered: List[Dict[str, Any]],
+                       dropped: List[Dict[str, Any]], deferred: List[Dict[str, Any]],
+                       deferred_registered: List[Dict[str, Any]],
+                       deferred_dropped: List[Dict[str, str]],
+                       quota_left: int, window: int, proposed: int,
+                       error: str = "") -> Dict[str, Any]:
+    """写当日审计记录并提交（v9.0.22 从 run 抽出，早退 / LLM 失败 / 正常三路共用同一口径）。
+
+    提交内容：注册的候选 + 审计记录 + 顺延队列文件 + 启动包总览。
+    被拒 / 顺延的记录是次日回流的依据，同样要入库（v8.0.166 首日实测审计文件
+    被漏在快照外，靠人工补提交）。
+    """
+    audit_dir = _audit_dir()
+    audit_dir.mkdir(parents=True, exist_ok=True)
+    audit_path = audit_dir / f"discovery-{now.strftime('%Y-%m-%d')}.json"
+    payload = {
+        "at": now_utc(), "window": window, "proposed": proposed,
+        "registered": registered, "rejected": dropped, "deferred": deferred,
+        "deferred_registered": deferred_registered, "deferred_dropped": deferred_dropped,
+        "quota_left": quota_left}
+    if error:
+        payload["error"] = error
+    save_json(audit_path, payload)
+    ids = [r["topic_id"] for r in registered if r.get("topic_id")]
+    day = now.strftime("%Y-%m-%d")
+    subject = (f"topics: 每日问题发现注册候选 {','.join(ids)}" if ids
+               else f"topics: 每日问题发现审计记录 {day}（注册 0、拒收 {len(dropped)}、顺延 {len(deferred)}）")
+    extra = [str(audit_path)]
+    dp = _deferred_path()
+    if dp.exists():
+        extra.append(str(dp))
+    # 启动包总览随同一次提交入库（v8.0.168：候选队列有变化）
+    from . import overview
+    ov = overview.refresh_path()
+    if ov:
+        extra.append(ov)
+    return snapshot.commit_topics(ids, subject, extra_paths=extra)
 
 
 def _self_check() -> None:
