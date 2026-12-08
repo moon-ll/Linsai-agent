@@ -1,5 +1,35 @@
 # 变更记录
 
+## v9.0.21 - 2026-12-08 公平队首 + 限流失败当日续跑 + 下午第二跑（解新课题输入冻结）
+- **背景（8 天实测）**：kickoff 枚举按字母序（`state.list_by_stage` 的 `sorted()`）——
+  attosecond-light-field 12-01 进 kickoff 后因限流连败、每天被重选，**独占唯一深研槽 7 天**；
+  chiral-hhg（12-02 起 background 缺口，只试过 1 次）被饿 6 天；questions 里 5 个新候选
+  （最老 11-30 注册）8 天无人开题。出口侧同期清仓（12-04→12-07 放行 23 包）掩盖了入口侧停滞，
+  唯一深研槽 + 字母序队首 + 限流重试循环三者叠加 = 新输入冻结。
+- **公平队首**：`queue_head` 的 kickoff / questions / ready 返工枚举从字母序改为
+  「最久未触碰优先」（`_fair_key`：last_worker_at 优先，无则 created_at）；worker 开始处理
+  课题时写 `last_worker_at`（`_touch_worker_attempt`，**失败也算触碰** → 当天排到同阶段队尾）。
+  阶段优先级不变（v8.0.208：在途 → 新候选 → 返工单列）。生产 dry-run 验证：队首从
+  attosecond（字母序第一）变为 chiral-hhg（被饿 6 天者）。
+- **限流失败当日续跑**：深研失败且错误为「API 错误特征命中」时（`_quota_type_failure`——
+  超时 / 目录冲突 / 仲裁未判不触发），课题回队尾、当场取下一个未处理课题续跑，
+  至多 2 个（`_FALLBACK_MAX_EXTRA`，防级联限流空烧一整天）；取不到则正常收尾。
+  依据：12-08 09:31 限流失败、09:47 同日重试即成功——配额分钟级恢复，弃整天是纯浪费。
+  续跑了谁记在返回值 `fallback` 字段。
+- **下午第二跑**：新增 cron `lc-topic-daily-pm`（15:30，与 09:30 同入口 `--daily`，
+  复用 topic-daily 跨进程锁 + per-topic 锁 + 公平队首；队列空秒退不烧 token），
+  wrapper 独立日志 `logs/lc_topic_daily_pm.log`。**与 v8.0.189（2026-11-28 用户裁决
+  13:00–18:00 留空）的冲突如实记录**：当时午后 job 挪走是避免与上午产线抢额度；
+  本 job 队列驱动、限流失败有界，若要恢复午后空闲：
+  `hermes --profile linsai cron pause lc-topic-daily-pm`（paused 记入 jobs.json，
+  监控期望表不误报缺失）。
+- CLI 失败行措辞同步：「当天配额已占用，下次运行续研」→「已回队尾，下次运行续研」。
+- 验证：`test_topic_pipeline` 新增 `TestFairQueueAndFallback` 6 用例（同阶段最久未触碰优先 /
+  未触碰按注册时间 / 阶段优先级保持 / 触碰写入 + 当日续跑 / 级联限流至多 quota+2 个 /
+  超时不触发续跑——全部在旧代码下必失败）；`daily._self_check` 补公平键与限流判定的
+  纯函数断言；`--setup-cron` 重装后 hermes cron list 核对 15 个 active job；
+  `self_test --module` 全量通过（**4025/4025，584.7 秒**，较 v9.0.20 的 4019 增加 6 用例）。
+
 ## v9.0.20 - 2026-12-08 裁决口径执行：六个卡在实质层的包全部放行（达标 17 → 23）
 - **按 2026-12-07 用户确认的建议执行裁决口径，六个包全部通过出口仲裁**（存量 23 个包**全达标**）：
   - `ati-holography`（pass 5/5/5/5/5/5）：A 光子「不可测」分支 + B 𝒮 口径 + K14 同步进方案 + 反演前向算子唯一化。

@@ -11,6 +11,9 @@
 
 队列顺序（v8.0.208）：先续在途的（深研缺口 / 验收缺口 / 被出口仲裁退回 / 待仲裁的 kickoff 包），
 再开新候选——把在途的做完才有达标的包；新候选只在 questions/ 里等，不会丢。
+阶段内排序（v9.0.21）：同一阶段按「最久未触碰优先」（worker 开始处理课题时写 last_worker_at，
+失败也算触碰——失败过的课题当天排到队尾，不再凭字母序独占每日槽位饿死其余课题）。
+限流型失败（API 错误特征命中）当天回队尾、当场取下一个课题续跑（至多 2 个），不烧整天。
 
 末尾的快照提交（topic_pipeline.snapshot）只提交 _topics.json 与本批课题目录，
 结果记在返回值的 snapshot_commit；提交失败不影响深研产出，但 CLI 以非 0 退出。
@@ -23,6 +26,7 @@ agent 运行出错（API 错误 / 超时）记在返回值的 run_failed，CLI �
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -35,6 +39,50 @@ from .constants import DEFAULT_DAILY_QUOTA, PROJECT_ROOT
 _CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "workbench.json"
 #: 每日深研的跨进程互斥锁名（见 run_daily）
 _RUN_LOCK = "topic-daily"
+#: 限流型失败当日续跑的额外课题上限（v9.0.21）：防级联限流把一整天烧在重试上
+_FALLBACK_MAX_EXTRA = 2
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _fair_key(rec: Dict[str, Any]) -> str:
+    """公平排序键（v9.0.21）：最久未被 worker 触碰的排最前。
+
+    last_worker_at 是 worker 开始处理该课题的时间（含失败，见 _touch_worker_attempt）；
+    没有则退回注册时间 created_at。2026-12-01~08 实况：kickoff 枚举按字母序，
+    attosecond-light-field 因限流连败、每天被重选，独占唯一深研槽 7 天，
+    chiral-hhg（12-02 起 background 缺口）被饿 6 天、5 个新候选 8 天无人开题——
+    改按本键排序后，当天失败过的课题排到队尾，未被处理过的先得到槽位。
+    """
+    return str(rec.get("last_worker_at") or rec.get("created_at") or "")
+
+
+def _touch_worker_attempt(tid: str) -> None:
+    """记录 worker 本次开始处理该课题的时间（公平排序的依据，v9.0.21）。
+
+    排序是软增益：写失败只降级为旧排序，不阻塞深研，故静默容错。
+    """
+    try:
+        with state.state_lock():
+            st = state.load_state()
+            if state.get_topic(st, tid) is not None:
+                state.set_flag(st, tid, "last_worker_at", _now())
+                state.save_state(st)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _quota_type_failure(res: Dict[str, Any]) -> bool:
+    """该课题的处理结果是否为限流型失败（API 错误特征命中，v9.0.21）。
+
+    只有「深研有缺口且错误是 API 错误特征」才算——超时、阶段目录冲突、
+    仲裁未判等走各自的原有路径，不触发当日续跑。
+    """
+    dive = res.get("deep_dive") or {}
+    err = str(dive.get("error") or "")
+    return bool(dive.get("gaps")) and err.startswith("API 错误特征命中")
 
 
 def _config() -> Dict[str, Any]:
@@ -75,35 +123,26 @@ def _ready_rework_why(tid: str, rec: Dict[str, Any]) -> str:
 
 
 def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
-    """每日队列（先到先研，needs_human 跳过）。
+    """每日队列（needs_human 跳过）。
 
     v8.0.208：kickoff 在途优先、questions 新候选随后。
     v9.0.4：ready_limit > 0 时在末尾追加 ready 未放行包（返工），用单列配额、
     不占新候选的 limit。缺省 ready_limit=0，历史调用方行为不变。
+    v9.0.21：三个阶段的枚举都从字母序改为「最久未触碰优先」（_fair_key）——
+    当天被 worker 处理过（含失败）的课题排到同阶段队尾，防字母序靠前的
+    失败课题独占每日槽位、饿死其余在途与新候选。
     """
     data = state.load_state()
     out: List[Dict[str, Any]] = []
 
-    def _take(tid: str, rec: Dict[str, Any], why: str) -> None:
-        out.append({"topic_id": tid, "title": rec.get("title", ""),
-                    "created_at": rec.get("created_at", ""), "why": why})
+    def _take(tid: str, rec: Dict[str, Any], why: str, rework: bool = False) -> None:
+        item: Dict[str, Any] = {"topic_id": tid, "title": rec.get("title", ""),
+                                "created_at": rec.get("created_at", ""), "why": why}
+        if rework:
+            item["rework"] = True
+        out.append(item)
 
-    def _with_ready(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        if ready_limit > 0:
-            n = 0
-            for tid in state.list_by_stage(data, "ready"):
-                rec = state.get_topic(data, tid) or {}
-                why = _ready_rework_why(tid, rec)
-                if not why:
-                    continue
-                items.append({"topic_id": tid, "title": rec.get("title", ""),
-                              "created_at": rec.get("created_at", ""), "why": why,
-                              "rework": True})
-                n += 1
-                if n >= ready_limit:
-                    break
-        return items
-
+    kickoff: List[Any] = []
     for tid in state.list_by_stage(data, "kickoff"):
         rec = state.get_topic(data, tid) or {}
         if rec.get("needs_human"):
@@ -121,17 +160,30 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
             why = "待出口仲裁"
         else:
             continue
-        _take(tid, rec, why)
-        if len(out) >= limit:
-            return _with_ready(out)
+        kickoff.append((tid, rec, why))
+    questions: List[Any] = []
     for tid in state.list_by_stage(data, "questions"):
         rec = state.get_topic(data, tid) or {}
         if rec.get("needs_human"):
             continue
-        _take(tid, rec, "新候选")
+        questions.append((tid, rec, "新候选"))
+    kickoff.sort(key=lambda x: (_fair_key(x[1]), x[0]))
+    questions.sort(key=lambda x: (_fair_key(x[1]), x[0]))
+    # 阶段优先级不变（v8.0.208）：在途优先吃满 limit，余量才给新候选
+    for tid, rec, why in kickoff + questions:
+        _take(tid, rec, why)
         if len(out) >= limit:
-            return _with_ready(out)
-    return _with_ready(out)
+            break
+    if ready_limit > 0:
+        rework: List[Any] = []
+        for tid in state.list_by_stage(data, "ready"):
+            rec = state.get_topic(data, tid) or {}
+            why = _ready_rework_why(tid, rec)
+            if why:
+                rework.append((tid, rec, why))
+        for tid, rec, why in sorted(rework, key=lambda x: (_fair_key(x[1]), x[0]))[:ready_limit]:
+            _take(tid, rec, why, rework=True)
+    return out
 
 def run_daily(dry_run: bool = False, runner=None, llm_fn=None, gate: Optional[bool] = None) -> Dict[str, Any]:
     """每日入口：取队首 → 深研 → 组装 → 自检（→ 自动修复 → 复检）→ 出口仲裁
@@ -196,8 +248,16 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
     results: List[Dict[str, Any]] = []
     run_failed: List[Dict[str, str]] = []
     extra_paths: List[str] = []
-    for item in batch:
+    attempted: set = set()
+    n_slots_used = 0  # 已占 limit 名额的课题数（返工走单列配额，不计数）
+    fallback_used: List[str] = []
+    idx = 0
+    while idx < len(batch):
+        item = batch[idx]
+        idx += 1
         tid = item["topic_id"]
+        if tid in attempted:
+            continue
         # v9.0.4：每课题写入锁——同课题的 cron worker 与会话外 --repair 互斥，不同课题可并行
         tguard = None
         if not dry_run:
@@ -209,14 +269,40 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
                                 "skipped": f"课题 {tid} 正被另一进程修复（per-topic 锁忙），本次跳过"})
                 continue
         try:
+            if not dry_run:
+                # v9.0.21：公平队首的排序依据（失败也算触碰 → 当天排到同阶段队尾）
+                _touch_worker_attempt(tid)
+            attempted.add(tid)
+            if not item.get("rework"):
+                n_slots_used += 1
             _process_one(item, tid, dry_run, runner, llm_fn, gate, auto_repair_on,
                          results, run_failed, extra_paths)
         finally:
             if tguard is not None:
                 tguard.__exit__(None, None, None)
+        # v9.0.21：限流型失败不烧天——课题已回队尾（触碰时间已更新），当场取下一个
+        # 未处理课题续跑（至多 _FALLBACK_MAX_EXTRA 个）。依据：2026-12-08 09:31 限流
+        # 失败、09:47 同日重试即成功——配额分钟级恢复，弃整天是纯浪费。
+        if (not dry_run and len(fallback_used) < _FALLBACK_MAX_EXTRA
+                and results and _quota_type_failure(results[-1])):
+            nxt = _next_unattempted(n_slots_used + 1, attempted, rework_quota)
+            if nxt is not None:
+                fallback_used.append(nxt["topic_id"])
+                batch.append(nxt)
     out = _run_daily_tail(batch, results, run_failed, extra_paths, quota, dry_run)
     out["rework_quota"] = rework_quota
+    if fallback_used:
+        out["fallback"] = fallback_used
     return out
+
+
+def _next_unattempted(slots: int, attempted: set, rework_quota: int) -> Optional[Dict[str, Any]]:
+    """当日续跑取下一个未处理课题（v9.0.21）：重查队列——刚失败的课题已被触碰、
+    排到同阶段队尾，未处理过的先回来；全部处理过则返回 None。"""
+    for item in queue_head(slots, ready_limit=rework_quota):
+        if item["topic_id"] not in attempted:
+            return item
+    return None
 
 
 def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, gate,
@@ -386,6 +472,15 @@ def _self_check() -> None:
     assert _repair_view({"mechanical": []}) is None
     one = {"acted": True, "plan": {}, "research": [{"step": "scheme", "ok": True}]}
     assert _repair_view({"mechanical": [one]}) == {"acted": True, "research": [{"step": "scheme", "ok": True}]}
+    # v9.0.21：公平排序键与限流型失败判定（纯函数口径）
+    assert _fair_key({"last_worker_at": "2026-12-08T01:00:00Z", "created_at": "2026-11-01T00:00:00Z"}) \
+        == "2026-12-08T01:00:00Z", "触碰时间优先于注册时间"
+    assert _fair_key({"created_at": "2026-11-01T00:00:00Z"}) == "2026-11-01T00:00:00Z", "未触碰退回注册时间"
+    assert _fair_key({}) == "", "空记录排序键为空串（排最前，不崩溃）"
+    assert _quota_type_failure({"deep_dive": {"gaps": ["background"], "error": "API 错误特征命中: API call failed"}})
+    assert not _quota_type_failure({"deep_dive": {"gaps": ["background"], "error": "hermes agent 超时（1800s）"}}), "超时不触发当日续跑"
+    assert not _quota_type_failure({"deep_dive": {"gaps": [], "error": "API 错误特征命中: API call failed"}}), "无缺口不触发"
+    assert not _quota_type_failure({"deep_dive": {}}), "无 deep_dive（skipped/conflict）不触发"
     print("✓ topic_pipeline.daily 自检通过")
 
 

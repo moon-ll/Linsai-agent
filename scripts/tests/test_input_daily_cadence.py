@@ -215,8 +215,9 @@ class InputDailyCadenceTests(TestSuite):
             self.assert_eq((wrapper_stat2.st_ino, wrapper_stat2.st_mtime_ns), wrapper_key,
                            "内容未变的 wrapper 不得被重写")
             self.assert_eq(sorted(p.name for p in scripts_dir.iterdir()), [
-                "lc_topic_daily.sh", "lc_topic_discover.sh", "lc_topic_input.sh", "lc_workbench_monitor.sh"],
-                "不得残留临时文件；四个 v8 job 的 wrapper 齐备")
+                "lc_topic_daily.sh", "lc_topic_daily_pm.sh", "lc_topic_discover.sh",
+                "lc_topic_input.sh", "lc_workbench_monitor.sh"],
+                "不得残留临时文件；五个 v8 job 的 wrapper 齐备（v9.0.21 增下午第二跑）")
 
         self.assert_true(res["success"], json.dumps(res, ensure_ascii=False))
         self.assert_eq(sorted(r["name"] for r in res["removed_legacy"]), ["lc-weekend-input", "lc-weekend-input-r2"],

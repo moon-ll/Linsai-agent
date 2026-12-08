@@ -1677,3 +1677,122 @@ class TestTransitionInvariant(TopicPipelineBase):
             nov = data["topics"][tid].get("novelty") or {}
             self.assertIn("max_score", nov, f"{tid} 缺新颖性回填")
             self.assertLess(nov["max_score"], 1.0, "相似度对照须排除自身")
+
+
+class TestFairQueueAndFallback(TopicPipelineBase):
+    """v9.0.21：公平队首（最久未触碰优先）+ 限流型失败当日续跑。
+
+    背景（2026-12-01~08 实况）：kickoff 枚举按字母序，attosecond-light-field 限流连败、
+    每天被重选，独占唯一深研槽 7 天；chiral-hhg（12-02 起 background 缺口）被饿 6 天，
+    questions 里 5 个新候选（最老 11-30）8 天无人开题。
+    本类用例在旧代码（字母序 / 失败即弃整天）下必然失败。
+    """
+
+    def _set_rec(self, tid, **fields):
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, fields)
+            tstate.save_state(d)
+
+    def _to_kickoff_gap(self, tid, gap="background"):
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.set_stage(d, tid, "kickoff", "测试置入")
+            tstate.upsert_topic(d, tid, {"deep_dive_gaps": [gap]})
+            tstate.save_state(d)
+
+    def test_kickoff_fair_order_by_touch(self):
+        """同阶段内最久未触碰者优先：字母序靠前但刚失败的排到队尾。"""
+        starved = self._register(title="被饿课题手性甄别", slug="fair-starved",
+                                 problem="线偏振谐波手性能否甄别材料手性")["topic_id"]
+        hogger = self._register(title="占槽课题条纹测量", slug="fair-hogger",
+                                problem="阿秒条纹能否测量量子相位")["topic_id"]
+        for tid in (starved, hogger):
+            self._to_kickoff_gap(tid)
+        # 占槽者今天刚失败（触碰=现在）；被饿者 6 天前触碰——旧字母序（hogger<s tarved）会反着选
+        self._set_rec(hogger, last_worker_at="2026-12-08T01:30:00Z")
+        self._set_rec(starved, last_worker_at="2026-12-02T01:38:00Z")
+        ids = [x["topic_id"] for x in daily.queue_head(10)]
+        self.assertEqual(ids, [starved, hogger], "最久未触碰的先得到槽位")
+
+    def test_kickoff_untouched_sorts_by_created_at(self):
+        """从未被 worker 触碰的课题按注册时间排序（老的先）。"""
+        late = self._register(title="新注册课题", slug="fair-new-q",
+                              problem="非平衡分布能否谐波读取")["topic_id"]
+        early = self._register(title="早注册课题", slug="fair-old-q",
+                               problem="激子关联能否调制二次谐波")["topic_id"]
+        self._set_rec(late, created_at="2026-12-07T00:00:00Z")
+        self._set_rec(early, created_at="2026-11-30T00:00:00Z")
+        ids = [x["topic_id"] for x in daily.queue_head(10)]
+        self.assertEqual(ids, [early, late], "未触碰的按注册时间从老到新")
+
+    def test_kickoff_phase_precedes_questions(self):
+        """阶段优先级不变（v8.0.208）：在途优先于新候选，即使候选更老。"""
+        inflight = self._register(title="在途优先验证", slug="fair-phase-k",
+                                  problem="Floquet 工程能否切换晶格")["topic_id"]
+        candidate = self._register(title="更老候选验证", slug="fair-phase-q",
+                                   problem="拓扑反演能否全光实现")["topic_id"]
+        self._to_kickoff_gap(inflight)
+        self._set_rec(inflight, last_worker_at="2026-12-08T02:00:00Z")  # 刚被触碰
+        self._set_rec(candidate, created_at="2026-01-01T00:00:00Z")     # 远更老
+        ids = [x["topic_id"] for x in daily.queue_head(10)]
+        self.assertEqual(ids, [inflight, candidate], "kickoff 在途整体先于 questions")
+
+    def test_run_daily_touches_and_falls_back(self):
+        """限流型失败：触碰写入 + 当日回队尾 + 当场续跑下一个课题。"""
+        a = self._register(title="限流失败课题", slug="fair-fb-fail",
+                           problem="强场载流子能否瞬态成像")["topic_id"]
+        b = self._register(title="当日续跑课题", slug="fair-fb-ok",
+                           problem="贝里曲率能否谐波反演")["topic_id"]
+        self._set_rec(a, created_at="2026-11-30T00:00:00Z")
+        self._set_rec(b, created_at="2026-12-01T00:00:00Z")
+        ok_runner = self._mock_runner(b)
+
+        def runner(profile, prompt, timeout=900):
+            if a in (prompt or ""):
+                return {"success": False, "output": "",
+                        "error": "API 错误特征命中: API call failed", "elapsed_s": 0.1}
+            return ok_runner(profile, prompt, timeout=timeout)
+
+        res = daily.run_daily(runner=runner, gate=False)
+        self.assertEqual([r["topic_id"] for r in res["results"]], [a, b], res["summary"])
+        self.assertEqual(res.get("fallback"), [b], "失败后当日续跑拉入下一个课题")
+        data = tstate.load_state()
+        for tid in (a, b):
+            self.assertTrue(data["topics"][tid].get("last_worker_at"), f"{tid} 须写触碰时间")
+        self.assertEqual(data["topics"][a].get("deep_dive_gaps"), ["background"])
+        self.assertTrue(any(f["topic_id"] == a for f in res.get("run_failed") or []))
+
+    def test_fallback_bounded(self):
+        """级联限流时至多处理 quota + 2 个课题（不把整天烧在重试上）。"""
+        tids = []
+        problems = ["谐波圆二色符号能否作为手性判据", "能谷极化能否用线偏振泵浦写入",
+                    "相干声子能否调制谐波产率", "Keldysh 交叉区隧穿通道占比能否定标"]
+        for i, (slug, prob) in enumerate(zip(("fair-bf-a", "fair-bf-b", "fair-bf-c", "fair-bf-d"), problems)):
+            tids.append(self._register(title=f"连锁限流课题{i}", slug=slug, problem=prob)["topic_id"])
+            self._set_rec(tids[-1], created_at=f"2026-11-2{i}T00:00:00Z")
+
+        def fail_runner(profile, prompt, timeout=900):
+            return {"success": False, "output": "",
+                    "error": "API 错误特征命中: API call failed", "elapsed_s": 0.1}
+
+        res = daily.run_daily(runner=fail_runner, gate=False)
+        processed = [r["topic_id"] for r in res["results"]]
+        self.assertEqual(processed, tids[:3], "quota=1 + 续跑 ≤2 → 至多 3 个课题")
+        self.assertEqual(res.get("fallback"), tids[1:3])
+
+    def test_non_quota_failure_does_not_fall_back(self):
+        """超时型失败不触发当日续跑（走原有「下次运行续研」路径）。"""
+        a = self._register(title="超时失败课题", slug="fair-to-fail",
+                           problem="时间分辨谱能否分辨序参量")["topic_id"]
+        b = self._register(title="不应被拉入课题", slug="fair-to-skip",
+                           problem="量子度规能否光学提取")["topic_id"]
+        self._set_rec(a, created_at="2026-11-30T00:00:00Z")
+        self._set_rec(b, created_at="2026-12-01T00:00:00Z")
+
+        def runner(profile, prompt, timeout=900):
+            return {"success": False, "output": "", "error": "hermes agent 超时（1800s）", "elapsed_s": 0.1}
+
+        res = daily.run_daily(runner=runner, gate=False)
+        self.assertEqual([r["topic_id"] for r in res["results"]], [a], res["summary"])
+        self.assertNotIn("fallback", res)

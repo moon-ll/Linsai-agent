@@ -34,6 +34,7 @@ MONITOR_STATE = PROJECT_ROOT / "memory" / "workbench-monitor.json"
 # v8 cron 对账基准（与 topic_pipeline/cron.py、设计文档 §6 一致）
 V8_CRON_EXPECTED = [
     "lc-topic-daily",
+    "lc-topic-daily-pm",  # v9.0.21：下午第二跑（与 09:30 同入口，队列空秒退）
     "lc-workbench-monitor",
     "lc-kb-sync", "lc-kb-distill", "lc-kb-distill-pm",
     "lc-topic-input",   # v8.0.165：每日输入链（取代 lc-weekend-input×10）

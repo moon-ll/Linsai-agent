@@ -5,7 +5,13 @@ v8 深研链四个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
     lc-topic-input        50 8 * * *     每日输入链（发现端：文献消化→聚类→课题匹配→注册候选）
     lc-topic-discover     5 9 * * *      每日问题发现（v8.0.166：LLM 从近两周新文献里找未覆盖方向并注册候选）
     lc-topic-daily        30 9 * * *     每日深研 worker（09:30 消费 08:50/09:05 注册的候选；队列空则直接退出）
+    lc-topic-daily-pm     30 15 * * *    下午深研 worker（v9.0.21：同一入口 --daily，队列空秒退、
+                                          限流失败回队尾；回滚：hermes --profile linsai cron delete <id>）
     lc-workbench-monitor  0 */6 * * *    工作台轻量健康检查
+
+v9.0.21 关于 15:30 的取舍（须如实告知用户）：v8.0.189（2026-11-28）曾裁决 13:00–18:00 留空，
+当时把午后 job 挪走是「避免与上午产线抢 Token 额度」；本 job 队列驱动、限流失败即回队尾
+（不再弃整天重试），成本可控；若要恢复午后空闲，pause 或改期即可（监控期望表同步后不会误报）。
 
 幂等：同名 job 先删后建（与 lifecycle/framework 的 _cron_create_idempotent 语义一致）。
 
@@ -44,6 +50,8 @@ V8_CRON_JOBS = [
      "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额见 workbench.json）"),
     ("lc-topic-daily", "30 9 * * *", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
+    ("lc-topic-daily-pm", "30 15 * * *", "lc_topic_daily_pm.sh",
+     "下午深研 worker（v9.0.21）：与上午同一入口，复用 topic-daily 锁与公平队首；队列空则直接退出"),
     ("lc-workbench-monitor", "0 */6 * * *", "lc_workbench_monitor.sh",
      "工作台轻量健康检查：cron 对账 + topics 健康 + KB 告警"),
 ]
@@ -94,6 +102,7 @@ def setup_cron() -> Dict[str, Any]:
             "lc-topic-input": "python3 scripts/weekend_orchestrator.py --input",
             "lc-topic-discover": "python3 scripts/topic_pipeline.py --discover",
             "lc-topic-daily": "python3 scripts/topic_pipeline.py --daily",
+            "lc-topic-daily-pm": "python3 scripts/topic_pipeline.py --daily",
         }.get(name, "python3 scripts/workbench_monitor.py")
         _write_wrapper(wrapper, command, comment)
         existing = {j.get("name"): j.get("id") for j in hb.cron_list_profile("linsai")}

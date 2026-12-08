@@ -535,8 +535,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 1
         # v8.0.208：agent 运行出错（API 错误 / 超时）如实报失败。此前这种日子以 0 退出，cron 状态
         # 显示 ok，产出却是零（2026-12-01/02 两次深研都死在背景调研）。
+        # v9.0.21：限流型失败已回队尾（当日续跑已试过下一个课题），下次运行（或下午 15:30 第二跑）再续。
         for f in res.get("run_failed") or []:
-            print(f"  ✗ agent 运行出错 {f['topic_id']}: {f['error'][:100]}（当天配额已占用，下次运行续研）")
+            print(f"  ✗ agent 运行出错 {f['topic_id']}: {f['error'][:100]}（已回队尾，下次运行续研）")
         return 1 if res.get("run_failed") else 0
 
     # ------------------------------------------------ 参考文献核实
