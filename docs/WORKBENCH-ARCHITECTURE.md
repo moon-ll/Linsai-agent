@@ -346,8 +346,9 @@ v8.0.164 堵的占位漏洞（迁移说明、空子标题）仍不过。放宽�
 ### 6.1 保留（文献/KB/备份链，25 个 —— 自动化优势所在）
 
 简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 高分深读 19:23 / 每日汇总 20:00 /
-经典文献 20:23 / 健康检查 23:30；v8.0.189 移窗，13:00–18:00 留空）、lc-kb-sync、lc-kb-distill、
-lc-kb-distill-pm、lc-kb-distill-night（paused）、lc-kb-distill-sunday（paused）、
+经典文献 20:23 / 健康检查 23:30；v8.0.189 移窗，13:00–18:00 留空）、lc-kb-sync（00:40，v9.0.24 由 12:40 挪进凌晨）、
+lc-kb-distill（01:10，v9.0.24 由 12:50 挪进凌晨）、
+lc-kb-distill-pm（18:50）、lc-kb-distill-night（paused）、lc-kb-distill-sunday（paused）、
 lc-topic-input（原 lc-weekend-input×10，v8.0.165 改为每天 08:50，见 §6.3）、lc-zcode-worker（方法卡回补
 2026-11-19 收官清零，空转待裁决）、lc-daily-backup。
 
@@ -362,8 +363,10 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 | job | schedule | 入口 |
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
-| lc-topic-discover | 5 9 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调） |
-| lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；配额 1 课题/天，`memory/config/workbench.json` 可调；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过） |
+| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调；v9.0.22 错峰 09:05→07:05） |
+| lc-topic-daily-night | 30 2 * * * | `topic_pipeline.py --daily`（凌晨深研 worker，v9.0.24 任务分散：凌晨限流最少的空闲窗口，与 09:30/15:30 三跑分散；回滚 `cron pause lc-topic-daily-night`） |
+| lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；每次运行取 daily_quota 个队列项、在途优先——「每天 N 课题」= 运行次数 × daily_quota，v9.0.24 起三跑合计能力约 3 课题/天，队列排空后受 discovery_weekly_quota 约束；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过） |
+| lc-topic-daily-pm | 30 15 * * * | `topic_pipeline.py --daily`（下午第二跑，v9.0.21：与 09:30 同入口复用锁与公平队首，队列空秒退） |
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
 
 输入链节奏（v8.0.165，`weekend_pipeline/cadence.py`）：开关 `workbench.json` 的 `input_daily`（缺省 false = 周末模式，

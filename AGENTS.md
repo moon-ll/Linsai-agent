@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-12-08（v9.0.22 输入端配套——discover 顺延候选留队 `discovery-deferred.json`（配额满后合格候选先来后到优先放行，不再丢弃）、discover 错峰 09:05→07:05（避开 09:30 深研 worker 限流窗口）、compose 组合链查因（0 open 簇 = 114 linked + 6 closed，字面成簇结构性死亡系 11-26 已知状态非回归，处置=接受，复活需裁决）；v9.0.21 解新课题输入冻结——kickoff 枚举按字母序致 attosecond 限流连败独占唯一深研槽 7 天、chiral-hhg 被饿 6 天、5 个新候选 8 天无人开题；`queue_head` 三阶段改「最久未触碰优先」（worker 开始处理时写 `last_worker_at`，失败也算触碰即当天回队尾）；限流型失败当日回队尾续跑下一个课题（≤2 个，配额分钟级恢复实测 09:31 失败 09:47 成功）；新增 cron `lc-topic-daily-pm` 15:30 第二跑（与 v8.0.189「午后留空」裁决的冲突已明示，pause 即回滚）；v9.0.20 裁决口径执行六包放行；v9.0.17 修交付侧修复的崩溃——附言里的序号忘了解包，崩溃发生在归档旧稿之后，两份交付被移进 `_attempts/` 找不回（教训：交付侧修复要先建附言再归档）；v9.0.16 存量处置实况与新交付回填的账——存量 23 包达标 21 → 回填 4 包后降到 17，首稿过审率 0/4；v9.0.8–v9.0.15 两份新交付的写作口径收紧（禁内部编号 / 禁二级切块 / 一个定义只写一次 / 构造自检 / 引用要核得上）与带意见重研的四条工程纪律（上一稿在哪 / 附各节预算 / 不许照抄 / 连修不闭合就交人）；v9.0.7 治理闭环：ready 返工单列配额进队列、监控补仲裁新鲜度/新交付/队列三项、连续未判挂 needs_human、per-topic 写入锁；v9.0.2 工具层收尾：启动包总览统一「交付」列、`--check-all` 改为纯机械只读；v9.0.1 验收合并：机械十二项 = 初筛、唯一出口 agent = 评判，两道判官并成一道；v9.0.0 新交付——面向学生与用户的最终交付 = `research-report.md`（申请书体主报告）+ `research-report-supplement.md`（完备方法学补充材料），机器入口降为流程件；v8.0.208 出口仲裁门（判官只管仲裁、退回入优化队列）+ 方案 = 主报告 ≤8000 字 + 补充材料（G3）+ 撰写/完善/仲裁规范同源，总报告 `docs/PACKAGE-STANDARD.md`；v8.0.165 输入链改为每日运行）
+> 最后更新：2026-12-09（v9.0.24 任务分散（用户指示「任务分散、充分利用凌晨空闲」）——每日深研 worker 三跑 02:30/09:30/15:30：每次运行各取 daily_quota 项，「每天 N 课题」= 运行次数 × daily_quota、**无按日累计闸门**，本次能力 2→3 课题/天（积压期约 3–4 天消化完，之后受 discovery_weekly_quota=5/周 约束自然回落；`hermes --profile linsai cron pause lc-topic-daily-night` 即回滚）；KB 治理挪进凌晨：lc-kb-sync 12:40→00:40、lc-kb-distill 12:50→01:10（distill-pm 18:50 保留）；v9.0.23 运维修复——linsai profile 的 hermes `state.db`（865MB）SQLite 页损坏致 gateway 全部 agent 会话报错（12-08 15:23 起，20:00 简报烧满 90 轮废响应），停库 `.recover` 重建换回（仅损 2 行废消息，行数逐表核对），服务窗口 4 分钟，损坏库留底 `~/.hermes/backups/state-db-repair-20261209/`，其余 6 个 profile quick_check 全 ok；v9.0.22 输入端配套——discover 顺延候选留队 `discovery-deferred.json`（配额满后合格候选先来后到优先放行，不再丢弃）、discover 错峰 09:05→07:05（避开 09:30 深研 worker 限流窗口）、compose 组合链查因（0 open 簇 = 114 linked + 6 closed，字面成簇结构性死亡系 11-26 已知状态非回归，处置=接受，复活需裁决）；v9.0.21 解新课题输入冻结——kickoff 枚举按字母序致 attosecond 限流连败独占唯一深研槽 7 天、chiral-hhg 被饿 6 天、5 个新候选 8 天无人开题；`queue_head` 三阶段改「最久未触碰优先」（worker 开始处理时写 `last_worker_at`，失败也算触碰即当天回队尾）；限流型失败当日回队尾续跑下一个课题（≤2 个，配额分钟级恢复实测 09:31 失败 09:47 成功）；新增 cron `lc-topic-daily-pm` 15:30 第二跑（与 v8.0.189「午后留空」裁决的冲突已明示，pause 即回滚）；v9.0.20 裁决口径执行六包放行；v9.0.17 修交付侧修复的崩溃——附言里的序号忘了解包，崩溃发生在归档旧稿之后，两份交付被移进 `_attempts/` 找不回（教训：交付侧修复要先建附言再归档）；v9.0.16 存量处置实况与新交付回填的账——存量 23 包达标 21 → 回填 4 包后降到 17，首稿过审率 0/4；v9.0.8–v9.0.15 两份新交付的写作口径收紧（禁内部编号 / 禁二级切块 / 一个定义只写一次 / 构造自检 / 引用要核得上）与带意见重研的四条工程纪律（上一稿在哪 / 附各节预算 / 不许照抄 / 连修不闭合就交人）；v9.0.7 治理闭环：ready 返工单列配额进队列、监控补仲裁新鲜度/新交付/队列三项、连续未判挂 needs_human、per-topic 写入锁；v9.0.2 工具层收尾：启动包总览统一「交付」列、`--check-all` 改为纯机械只读；v9.0.1 验收合并：机械十二项 = 初筛、唯一出口 agent = 评判，两道判官并成一道；v9.0.0 新交付——面向学生与用户的最终交付 = `research-report.md`（申请书体主报告）+ `research-report-supplement.md`（完备方法学补充材料），机器入口降为流程件；v8.0.208 出口仲裁门（判官只管仲裁、退回入优化队列）+ 方案 = 主报告 ≤8000 字 + 补充材料（G3）+ 撰写/完善/仲裁规范同源，总报告 `docs/PACKAGE-STANDARD.md`；v8.0.165 输入链改为每日运行）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 > **课题启动包的总报告**（目标需求 → 出口流程 → 撰写规范 → 完善规范 → 仲裁标准 → 度量运维 → 存量处置）：
 > `docs/PACKAGE-STANDARD.md`。
@@ -286,7 +286,7 @@ pass = 六维均 ≥4 → 放行；weak / fail 都是**退回**——**判官只
 （深研缺口 / 验收缺口 / 仲裁退回 / 待出口仲裁）排在新候选前面；agent 运行出错时 `--daily` 以非 0 退出并写明是哪一步。
 **阶段内按「最久未触碰优先」排序（v9.0.21）**：worker 开始处理课题时写 `last_worker_at`（失败也算触碰——当天排到同阶段
 队尾），取代字母序——此前 attosecond-light-field 凭字母序限流连败独占唯一深研槽 7 天，chiral-hhg 被饿 6 天。限流型失败
-（API 错误特征命中）当日回队尾、当场续跑下一个未处理课题（≤2 个）；每天 15:30 另有一跑同入口的 worker（`lc-topic-daily-pm`）。
+（API 错误特征命中）当日回队尾、当场续跑下一个未处理课题（≤2 个）；每天 02:30（v9.0.24 凌晨跑，任务分散、限流最少窗口）与 15:30（v9.0.21）另有两跑同入口的 worker（`lc-topic-daily-night` / `lc-topic-daily-pm`）。
 **注意**：存量 v7 迁移包的**方案分解仍是迁移稿**（从 v7 项目书方案节映射而来，多方向并列，未必对准重写后
 的问题定位；验收 A3 只查结构所以判过）。总览的「方案」列标出 v8 原生 / v7 迁移稿；确定要做的课题再对准
 重写方案（B3，约 8 分钟）。是否连方案一起重做是成本与质量的取舍，由用户定。
@@ -539,16 +539,16 @@ LinSai-CoPilot/
 调用方式：`hermes --profile <p> -z <prompt>`（oneshot agent loop）；
 `topic_pipeline.hermes_runner.run_hermes` 统一封装（环境清洗 + API 错误特征检测 + 计量入账）。
 
-### v8 cron 清单（hermes gateway，共 17 条 = 14 active + 3 有据暂停）
+### v8 cron 清单（hermes gateway，共 19 条 = 16 active + 3 有据暂停）
 
 | 组 | job |
 |----|-----|
 | 文献发现（保留） | 林赛简报×6（检索入池+知识库简报 00/06/12/18:23 / 候选判定 08:28 / 高分深读 19:23 / 每日汇总 20:00 / 经典文献 20:23 / 健康检查 23:30；v8.0.189 移窗，13:00–18:00 留空） |
-| 知识库治理（保留） | lc-kb-sync、lc-kb-distill、lc-kb-distill-pm、lc-kb-distill-night(paused)、lc-kb-distill-sunday(paused) |
+| 知识库治理（保留） | lc-kb-sync（00:40，v9.0.24 由 12:40 挪进凌晨）、lc-kb-distill（01:10，v9.0.24 由 12:50 挪进凌晨）、lc-kb-distill-pm（18:50）、lc-kb-distill-night(paused)、lc-kb-distill-sunday(paused) |
 | 每日输入链（v8.0.165） | **lc-topic-input**（每天 08:50：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册候选；取代原 lc-weekend-input×10——用户裁决 2026-11-26「输入端应该每天运行」） |
 | **每日问题发现（v8.0.166）** | **lc-topic-discover**（每天 07:05（v9.0.22 错峰，原 09:05）：LLM 读近两周新消化的文献 → 找出未被现有课题覆盖的方向 → 提候选问题；零 LLM 硬规则把关后注册；周配额 5，v8.0.170 起） |
 | 系统（保留） | lc-daily-backup（22:30 全量 zip，v8.0.189 由 13:00 移至一天写入收尾后）；lc-zcode-worker **已于 2026-11-20 用户裁决暂停**（回补收官 3929/3929，恢复：`hermes --profile linsai cron resume lc-zcode-worker`，审计：`memory/self-optimize/automation-decommission-2026-11-20.json`） |
-| **v8 新增** | **lc-topic-daily**（每天 09:30 深研 worker，v8.0.172 起含周末；队列空则直接退出）、**lc-topic-daily-pm**（15:30 下午第二跑，v9.0.21：同一入口复用锁与公平队首；**与 v8.0.189「13:00–18:00 留空」裁决冲突已明示**，`hermes --profile linsai cron pause lc-topic-daily-pm` 即回滚）、**lc-workbench-monitor**（6h 轻量监控） |
+| **v8 新增** | **lc-topic-daily-night**（02:30 凌晨跑，v9.0.24：任务分散、凌晨限流最少的空闲窗口干最重的深研活；回滚 `hermes --profile linsai cron pause lc-topic-daily-night`）、**lc-topic-daily**（每天 09:30 深研 worker，v8.0.172 起含周末；队列空则直接退出）、**lc-topic-daily-pm**（15:30 下午第二跑，v9.0.21：同一入口复用锁与公平队首；**与 v8.0.189「13:00–18:00 留空」裁决冲突已明示**，`hermes --profile linsai cron pause lc-topic-daily-pm` 即回滚）、**lc-workbench-monitor**（6h 轻量监控） |
 
 **3 条有据暂停项**（`state=paused`，恢复：`hermes --profile linsai cron resume <name>`）：
 `lc-kb-distill-night` 与 `lc-kb-distill-sunday`（2026-10-30 治理减法，积压 0 且周审计无积压告警）、

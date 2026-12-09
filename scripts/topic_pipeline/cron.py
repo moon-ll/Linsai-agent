@@ -7,10 +7,21 @@ v8 深研链四个定时任务（docs/WORKBENCH-ARCHITECTURE.md §6.3）：
                                           v9.0.22 由 09:05 错峰至 07:05——原先与 09:30 深研 worker 挤同一
                                           限流窗口，12-05 09:05 全 provider 429 两次空跑；07:05 在 06:23
                                           检索入池完成之后、08:28 候选判定之前的空档）
+    lc-topic-daily-night  30 2 * * *     凌晨深研 worker（v9.0.24：同一入口 --daily；02:30 在
+                                          00:23 简报与 00:40/01:10 KB 治理之后、06:23 简报之前，
+                                          限流最少的空闲窗口干最重的活；回滚：cron pause 即回滚）
     lc-topic-daily        30 9 * * *     每日深研 worker（09:30 消费 07:05/08:50 注册的候选；队列空则直接退出）
     lc-topic-daily-pm     30 15 * * *    下午深研 worker（v9.0.21：同一入口 --daily，队列空秒退、
                                           限流失败回队尾；回滚：hermes --profile linsai cron delete <id>）
     lc-workbench-monitor  0 */6 * * *    工作台轻量健康检查
+
+v9.0.24 任务分散（用户指示 2026-12-09「任务分散，充分利用凌晨时段等空闲时间」）：
+每日深研从两跑（09:30/15:30）变三跑（02:30/09:30/15:30）。每次运行各取 daily_quota 个
+队列项（在途优先，队列空秒退零成本）——「每天 1 课题」没有按日累计闸门，实际能力 =
+运行次数 × daily_quota，本次如实把能力从 ~2 课题/天升到 ~3 课题/天（积压期约 3–4 天消化完，
+之后受 discovery_weekly_quota=5/周 约束自然回落）。回滚：cron pause lc-topic-daily-night。
+同时 KB 治理挪进凌晨（lc-kb-sync 12:40→00:40、lc-kb-distill 12:50→01:10，经 hermes cron edit
+改期，不经本文件——两 job 是 gateway 侧 v7 遗留定义）。
 
 v9.0.21 关于 15:30 的取舍（须如实告知用户）：v8.0.189（2026-11-28）曾裁决 13:00–18:00 留空，
 当时把午后 job 挪走是「避免与上午产线抢 Token 额度」；本 job 队列驱动、限流失败即回队尾
@@ -52,6 +63,9 @@ V8_CRON_JOBS = [
     ("lc-topic-discover", "5 7 * * *", "lc_topic_discover.sh",
      "每日问题发现：LLM 从近两周新文献里找出未覆盖方向，注册候选问题（周配额见 workbench.json；"
      "v9.0.22 错峰 09:05→07:05，避开 09:30 深研 worker 的限流窗口）"),
+    ("lc-topic-daily-night", "30 2 * * *", "lc_topic_daily_night.sh",
+     "凌晨深研 worker（v9.0.24）：与 09:30/15:30 同一入口，复用 topic-daily 锁与公平队首；"
+     "02:30 限流最少，队列空则直接退出"),
     ("lc-topic-daily", "30 9 * * *", "lc_topic_daily.sh",
      "每日深研 worker：取队首问题候选 → 单遍深研 → 组装 → 验收自检"),
     ("lc-topic-daily-pm", "30 15 * * *", "lc_topic_daily_pm.sh",
@@ -105,6 +119,7 @@ def setup_cron() -> Dict[str, Any]:
         command = {
             "lc-topic-input": "python3 scripts/weekend_orchestrator.py --input",
             "lc-topic-discover": "python3 scripts/topic_pipeline.py --discover",
+            "lc-topic-daily-night": "python3 scripts/topic_pipeline.py --daily",
             "lc-topic-daily": "python3 scripts/topic_pipeline.py --daily",
             "lc-topic-daily-pm": "python3 scripts/topic_pipeline.py --daily",
         }.get(name, "python3 scripts/workbench_monitor.py")

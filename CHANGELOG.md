@@ -1,5 +1,28 @@
 # 变更记录
 
+## v9.0.24 - 2026-12-09 任务分散：每日深研三跑（02:30/09:30/15:30）+ KB 治理挪进凌晨
+- **背景**（用户指示「任务分散，充分利用凌晨时段等空闲时间」）：当天上午深研 worker 因 API
+  限流风暴拖过 cron 脚本墙（3600s，hermes 侧固定不可调）被杀；白天交互用模型与批处理抢额度、
+  429 频发。凌晨 00:30–06:00 是空闲低谷（机器 `sleep 0` 不睡眠、powerd 断言常驻，cron 可靠触发）。
+- **深研三跑**：新增 `lc-topic-daily-night`（02:30，同一入口 `--daily`，复用 topic-daily 锁与
+  公平队首；`cron.py` V8_CRON_JOBS + 命令映射 + `workbench_monitor.V8_CRON_EXPECTED` 对账基准
+  同步；回滚 `hermes --profile linsai cron pause lc-topic-daily-night`）。02:30 排在 00:23 简报、
+  00:40 sync、01:10 distill 之后、06:23 简报之前，单跑窗口约 1 小时正好贴脚本墙。
+- **配额语义如实记账**：「每天 N 课题」**没有按日累计闸门**——每次运行各取 `daily_quota` 个
+  队列项（在途优先，队列空秒退零成本），实际能力 = 运行次数 × `daily_quota`。本次 2→3 课题/天
+  （约 +30 分钟模型时间/天，且仅在队列非空时发生）；当前积压 8 个候选约 3–4 天消化完，之后受
+  `discovery_weekly_quota=5/周` 约束自然回落。
+- **KB 治理挪进凌晨**：`lc-kb-sync` 12:40→00:40、`lc-kb-distill` 12:50→01:10（`hermes cron edit`
+  改期——两 job 是 gateway 侧 v7 遗留定义、不经 `--setup-cron`；distill wrapper 时间注释同步；
+  18:50 的 distill-pm 保留）。简报链（面向用户的推送节奏：00/06/12/18:23、08:28、19:23、20:00、
+  20:23、23:30）未动。
+- **文档同步**：AGENTS.md（cron 清单 19 条 = 16 active + 3 paused、头部「最后更新」、三跑说明）、
+  `docs/WORKBENCH-ARCHITECTURE.md` §6.1/§6.3（顺带补上 v9.0.21 漏同步的 `lc-topic-daily-pm` 行、
+  修正 discover 仍写 `5 9` 的旧账——实际 07:05 已运行半年）。
+- 验证：`test_input_daily_cadence` wrapper 齐备断言随版本更新为六个（52/52）；`test_topic_pipeline`
+  91/91；`self_test --module` 全量 4030/4030（595.5 秒）；`hermes cron list` 核对 night 首跑
+  2026-12-10 02:30、sync 00:40、distill 01:10；监控对账基准含 night 实测无 missing 误报。
+
 ## v9.0.23 - 2026-12-09 运维修复：hermes linsai profile 的 state.db 损坏（gateway 换库重启）
 - **故障**：`~/.hermes/profiles/linsai/state.db`（865 MB，linsai gateway 全部会话 / 消息 /
   turn lease 的存储）SQLite 页损坏（页重复引用 / rowid 错乱，`integrity_check` 多处报错）。
