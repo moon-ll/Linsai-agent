@@ -131,6 +131,8 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
     v9.0.21：三个阶段的枚举都从字母序改为「最久未触碰优先」（_fair_key）——
     当天被 worker 处理过（含失败）的课题排到同阶段队尾，防字母序靠前的
     失败课题独占每日槽位、饿死其余在途与新候选。
+    v9.0.25：kickoff 带残留 running 标记（pid 已死）＝被外杀的中断包，进队列续跑
+    ——worker 被 gateway 60 分钟硬顶杀死时不写缺口信号，缺这条则成队列不可见的僵尸。
     """
     data = state.load_state()
     out: List[Dict[str, Any]] = []
@@ -158,6 +160,13 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
             why = "仲裁退回待修"
         elif arb_pending:
             why = "待出口仲裁"
+        elif rec.get("deep_dive_running") and not deep_research.deep_dive_in_progress(tid):
+            # v9.0.25：worker 进程被外杀（gateway 60 分钟硬顶，2026-12-10~11 五连杀）
+            # 时没来得及写缺口信号、finally 清标记也被跳过——残留的 running 标记
+            # （pid 已死）就是中断证据，进队列续跑（补齐模式只做缺的步骤）。
+            # 不加这条则该包对 queue_head 永远不可见，成为无人续跑的僵尸
+            # （2026-12-11 实测 4 个：快照断流 48 小时）。pid 仍存活的照旧跳过。
+            why = "深研中断待续"
         else:
             continue
         kickoff.append((tid, rec, why))

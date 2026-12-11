@@ -1715,6 +1715,37 @@ class TestFairQueueAndFallback(TopicPipelineBase):
         ids = [x["topic_id"] for x in daily.queue_head(10)]
         self.assertEqual(ids, [starved, hogger], "最久未触碰的先得到槽位")
 
+    def test_interrupted_marker_requeues(self):
+        """v9.0.25：被外杀的 run（残留 running 标记、pid 已死）进队列续跑。
+
+        背景（2026-12-10~11 实况）：gateway 对 cron job 有 60 分钟墙上钟硬顶，
+        worker 被杀时来不及写缺口信号、finally 清标记也被跳过——旧代码下该包
+        对 queue_head 永远不可见，成为无人续跑的僵尸（4 个包快照断流 48 小时）。
+        pid 仍存活的（正在本机深研）照旧不可见。
+        """
+        import subprocess
+        import sys as _sys
+        # 已死 pid：真起一个子进程并回收，保证 kill(pid,0) 抛 ProcessLookupError
+        proc = subprocess.Popen([_sys.executable, "-c", "pass"])
+        proc.wait()
+        zombie = self._register(title="中断续跑课题", slug="fair-zombie",
+                                problem="多体隧穿能否非绝热分解")["topic_id"]
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.set_stage(d, zombie, "kickoff", "测试置入")
+            tstate.upsert_topic(d, zombie, {"deep_dive_running":
+                                            {"at": "2026-12-11T08:30:00Z", "pid": proc.pid}})
+            tstate.save_state(d)
+        head = daily.queue_head(10)
+        self.assertIn(zombie, [x["topic_id"] for x in head],
+                      "残留死 pid 标记的包必须进队列（深研中断待续）")
+        self.assertEqual(next(x["why"] for x in head if x["topic_id"] == zombie), "深研中断待续")
+        # pid 存活（本测试进程）→ 正在深研，不可见
+        self._set_rec(zombie, deep_dive_running={"at": "2026-12-11T08:30:00Z",
+                                                 "pid": __import__("os").getpid()})
+        self.assertNotIn(zombie, [x["topic_id"] for x in daily.queue_head(10)],
+                         "活 pid 的 running 标记＝正在深研，队列须跳过")
+
     def test_kickoff_untouched_sorts_by_created_at(self):
         """从未被 worker 触碰的课题按注册时间排序（老的先）。"""
         late = self._register(title="新注册课题", slug="fair-new-q",

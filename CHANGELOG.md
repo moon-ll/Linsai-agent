@@ -1,5 +1,22 @@
 # 变更记录
 
+## v9.0.25 - 2026-12-11 深研中断包自愈：queue_head 认得被墙杀的 run 留下的残留标记
+- **背景（六连杀 + 四僵尸，2026-12-09~11 实况）**：gateway 的 cron 脚本墙 3600s 固定不可调
+  （v9.0.24 已知并为此做任务分散）；但 B5 两份交付把单包完整链推到 55–75 分钟，再次溢墙。
+  12-09 09:30 / 12-10 02:30 / 12-10 15:30 / 12-11 02:30 / 12-11 09:30 / 12-11 15:30 六跑全在
+  整 60 分钟处被杀（无 traceback、无 FAIL 记录、`finally` 清标记被跳过）。worker 被杀时
+  没写缺口信号 → `queue_head` 只认缺口/仲裁信号的 kickoff → **被杀的包对队列永远不可见，
+  成为无人续跑的僵尸**：4 个包滞留 kickoff、深研快照断流 48 小时（最后快照 12-10 09:46）。
+- **修复（本条）**：`queue_head` 的 kickoff 枚举加一支——带 `deep_dive_running` 残留标记且
+  pid 已死（`deep_dive_in_progress` 判 False）＝「深研中断待续」，进队列由补齐模式续跑
+  （只做缺的步骤，supplement-only 约 20 分钟 < 墙）。pid 存活的照旧跳过（正在本机深研）。
+  墙不可调的前提下，溢墙从「静默损失」变为「下一跑自愈」。
+- **僵尸恢复**：4 个包（floquet / mott / nonadiabatic / intensity）由治理会话经
+  `--deep-dive`（补缺步）+ `--repair`（送审+提交+放行）在 gateway 墙外恢复，日志
+  `research_topics/_audit/recovery-20261211.log`。
+- **验证**：`TestFairQueueAndFallback` 新增 `test_interrupted_marker_requeues`（死 pid 进队列、
+  活 pid 跳过）；全量 `test_topic_pipeline` 63/63 通过（221.6s）。
+
 ## v9.0.24 - 2026-12-09 任务分散：每日深研三跑（02:30/09:30/15:30）+ KB 治理挪进凌晨
 - **背景**（用户指示「任务分散，充分利用凌晨时段等空闲时间」）：当天上午深研 worker 因 API
   限流风暴拖过 cron 脚本墙（3600s，hermes 侧固定不可调）被杀；白天交互用模型与批处理抢额度、
