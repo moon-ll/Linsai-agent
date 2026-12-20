@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2403.06531", "Berry曲率", "MnPS3", "Mott绝缘体", "Rashba自旋劈裂", "general-berry-mnps3-rashba-20260816", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2024-2403.06531-ultrafast-switching-of-sliding-ferroelectricity-and-dynamica.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "Quantum geometry in condensed matter", "key-transient-quantum-phase-optical-20260726", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场超快探测", "强场驱动", "拓扑绝缘体", "瞬态量子相位", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2409.13408-quantum-geometry-in-condensed-matter.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

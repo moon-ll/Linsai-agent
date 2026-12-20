@@ -2,9 +2,9 @@
 title: "基于多极子绝缘体的非线性拓扑激光"
 type: "papers"
 created: "2026-11-04T10:50:31Z"
-updated: "2026-11-04T10:54:44Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["非线性拓扑激光", "HOTI", "BBH多极子模型", "拓扑角态", "动力学诊断"]
-related: ["强场超快", "强场超快光学", "强场驱动", "拓扑激光", "拓扑相变诊断", "非线性拓扑动力学"]
+related: ["强场超快", "强场超快光学", "强场驱动", "拓扑激光", "拓扑相变诊断", "拓扑绝缘体", "非线性拓扑动力学"]
 source_raw: "2026-2606.31067-nonlinear-topological-laser-based-on-multipole-insulators.md"
 growth_stage: "growing"
 confidence: 0.62
@@ -110,16 +110,6 @@ review_status: "pending"
 - arXiv：2606.31067
 - 蒸馏时间：2026-11-04T10:50:31Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[拓扑激光]]
-- [[拓扑相变诊断]]
-- [[非线性拓扑动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -130,3 +120,15 @@ review_status: "pending"
 **适用边界**：摘要级：三个诊断量的数学定义/归一化方式/提取窗口/参数区间可靠性未给；解析模型 vs 数值 vs 实验来源未明；诊断量拓扑专属性待严格对照（普通模式竞争/非线性阈值/瞬态弛豫也可能产生）；强场超快结合属可拓展假设（原文未给强场/超快泵浦/时间分辨实验）。
 **代表作**：Nonlinear topological laser based on multipole insulators (BBH quadrupole model), arXiv:2606.31067 (2026)
 *方法卡回补 2026-11-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[拓扑激光]]
+- [[拓扑相变诊断]]
+- [[拓扑绝缘体]]
+- [[非线性拓扑动力学]]
+<!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2506.07465", "FROG", "孤立阿秒脉冲", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2506.07465-isolated-attosecond-spatio-temporal-optical-vortices-interpl.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

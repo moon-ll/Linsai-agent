@@ -2,9 +2,9 @@
 title: "Length-Velocity 规范下量子几何非线性电导率的等价性（绝热 DC 极限）"
 type: "papers"
 created: "2026-10-03T04:53:04Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["quantum-geometry", "nonlinear-conductivity", "gauge-equivalence", "BCN-metric", "strong-field-ultrafast"]
-related: ["BCN quantum metric", "general-quantum-geometry-inversion-20260726", "length vs velocity gauge in HHG", "nonlinear Hall effect", "quantum metric", "wavepacket dynamics", "强场超快", "量子几何", "量子几何反演"]
+related: ["BCN quantum metric", "general-quantum-geometry-inversion-20260726", "length vs velocity gauge in HHG", "nonlinear Hall effect", "quantum metric", "wavepacket dynamics", "强场超快", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2026-2606.29663-length-velocity-gauge-equivalence-of-quantum-geometric-nonli.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -77,4 +77,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[量子几何]]
 - [[量子几何反演]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["Dynamic twisting and imaging of moiré crystals", "general-moire-strong-field-probe-20260726", "光致相变", "强场驱动", "强场高次谐波", "泵浦探测", "范德华异质结", "莫尔超晶格", "赝磁场", "量子几何"]
 source_raw: "2025-2307.06997-dynamic-twisting-and-imaging-of-moiré-crystals.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

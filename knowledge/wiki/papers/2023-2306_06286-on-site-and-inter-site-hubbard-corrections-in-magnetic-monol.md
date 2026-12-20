@@ -2,9 +2,9 @@
 title: "FePS3/CrI3 中 Hubbard 修正的现场与跨场效应：Botti 2023 精读"
 type: "papers"
 created: "2026-09-29T04:51:35Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["DFT+U+V", "2D磁性", "FePS3", "CrI3", "电子结构", "声子", "强场超快关联"]
-related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "dmft", "general-berry-mnps3-rashba-20260816", "反铁磁序", "强场超快", "强场驱动", "相干声子", "磁振子-声子耦合", "自旋劈裂", "超快退磁", "高次谐波产生", "高次谐波产生HHG"]
+related: ["Berry曲率", "MnPS3", "Rashba自旋轨道耦合", "dmft", "general-berry-mnps3-rashba-20260816", "反铁磁序", "密度泛函微扰理论", "强场超快", "强场驱动", "相干声子", "磁振子-声子耦合", "自旋劈裂", "超快退磁", "高次谐波产生", "高次谐波产生HHG"]
 source_raw: "2023-2306.06286-on-site-and-inter-site-hubbard-corrections-in-magnetic-monol.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -81,6 +81,7 @@ review_status: "pending"
 - [[dmft]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[反铁磁序]]
+- [[密度泛函微扰理论]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[相干声子]]

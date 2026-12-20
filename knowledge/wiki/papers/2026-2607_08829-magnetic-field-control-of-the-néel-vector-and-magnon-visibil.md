@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2509.21481", "2607.08829", "Berry 曲率", "CrSb", "Magnetic Field Control of the Néel Vector and Magnon Visibility in Altermagnetic MnTe", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "时间反演对称性破缺", "相位匹配", "自旋劈裂", "贝里相位", "量子几何"]
 source_raw: "2026-2607.08829-magnetic-field-control-of-the-néel-vector-and-magnon-visibil.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

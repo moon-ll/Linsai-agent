@@ -99,6 +99,26 @@ review_status: "pending"
 *方法卡回补 2026-10-22*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Cameron-Walker 图边理想的深度与维数等不变量能取哪些格点值——本文计数这些可实现的 (depth, dim) 与 (depth, reg, dim, degh) 格点数，是本文交换代数问题。
+
+## 研究背景
+
+Hibi 等（2021）证明 n 顶点图边理想的 (depth R/I, dim R/I) 落在两个凸多面体之间，且 Cameron-Walker 图的这些点对不构成凸格多面体。
+
+## 研究方法
+
+对 n 顶点 Cameron-Walker 图的边理想 I，研究与计数 N² 中可实现的 (depth(R/I), dim(R/I)) 点数，以及 N⁴ 中可实现的 (depth, reg, dim, degh) 点数。
+
+## 主要发现与核心结论
+
+给出 Cameron-Walker 图边理想可实现的二元组与四元组的精确计数结果，刻画了这些代数不变量格点的分布，推进了对该类图边理想不变量的认识。
+
+## 潜在研究方向
+
+该结果可用于组合交换代数的不变量研究；后续可推广到更广图类与更高维不变量组。
+
 ## 关联概念
 
 - [[rACE]]

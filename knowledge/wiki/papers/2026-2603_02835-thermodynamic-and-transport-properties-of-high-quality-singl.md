@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2603.02835", "Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2603.02835-thermodynamic-and-transport-properties-of-high-quality-singl.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

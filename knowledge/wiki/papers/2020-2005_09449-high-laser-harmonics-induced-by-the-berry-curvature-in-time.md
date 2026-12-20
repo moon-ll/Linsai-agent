@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2005.09449", "MnPS3", "general-berry-mnps3-rashba-20260816", "反常速度", "反常霍尔效应", "固体HHG", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2020-2005.09449-high-laser-harmonics-induced-by-the-berry-curvature-in-time.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

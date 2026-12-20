@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "key-transient-quantum-phase-optical-20260726", "固体HHG", "固体高次谐波", "强场驱动", "莫尔超晶格", "谷极化", "量子几何"]
 source_raw: "2022-2209.04928-polarization-shaped-strong-field-control-over-valley-polariz.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

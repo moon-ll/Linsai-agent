@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝叶斯反演", "量子几何", "非线性光学"]
 source_raw: "2026-2608.09378-parameter-dimension-aware-reconstruction-of-hhg-spectra-via.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -132,6 +132,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-24*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+稳定币交易活动的统计特性（尤其标度行为）如何，是否依赖区块链交互机制，是本文金融物理问题。
+
+## 研究背景
+
+稳定币成重要数字资产与数字金融生态组成，但其交易活动的统计性质 largely 未探索。
+
+## 研究方法
+
+分析以太坊区块链上 2024 年 6 月至 2025 年 2 月六个时期约 3.7 亿条 USDT 与 USDC 交易；按 EOA 与智能合约交互类型分四类（EOA–EOA、EOA–SC、SC–EOA、SC–SC）；用幂律指数极大似然估计研究标度行为。
+
+## 主要发现与核心结论
+
+两类稳定币在所有时期、四类交互中交易价值分布均呈重尾标度；首次系统揭示稳定币交易的标度行为，考察其对底层交互机制的依赖。
+
+## 潜在研究方向
+
+该结果可用于稳定币市场建模与异常检测；后续可研究动态演化与跨链比较。
+
 ## 关联概念
 
 - [[强场超快]]

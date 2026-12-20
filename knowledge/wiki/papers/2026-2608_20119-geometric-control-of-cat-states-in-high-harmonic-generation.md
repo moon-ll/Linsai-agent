@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2608.20119", "Berry 曲率", "三步模型", "亮压缩真空", "压缩态", "强场驱动", "相位匹配", "量子几何", "量子几何反演"]
 source_raw: "2026-2608.20119-geometric-control-of-cat-states-in-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["transient quantum phase", "光致相变", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.08333-self-probed-ptychography-from-semiconductor-high-harmonic-ge.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -115,6 +115,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+半导体高次谐波产生作为极紫外超快相干光源——能否用自探测（self-probing）方式基于晶体 HHG 实现物体成像，是本文问题。
+
+## 研究背景
+
+叠层成像（ptychography）可从相干衍射高分辨成像，晶体 HHG 是新兴 EUV 相干源，二者结合可实现紧凑纳米成像。
+
+## 研究方法
+
+把纳米图案化晶体同时作为成像物体与谐波产生介质，用其产生的谐波做 ptychography 测量，验证这种强场原位方案能否给出物体结构信息。
+
+## 主要发现与核心结论
+
+强场原位 ptychography 可提供物体结构信息（以 FIB 图案化硅样品演示），证明纳图案晶体自产生谐波自成像的可行性，为研究/工业中光子与电子器件的纳米尺度成像提供新路径。
+
+## 潜在研究方向
+
+该方法可用于紧凑短波长纳米成像；后续可提升分辨率与拓展成像材料。
+
 ## 关联概念
 
 - [[transient quantum phase]]

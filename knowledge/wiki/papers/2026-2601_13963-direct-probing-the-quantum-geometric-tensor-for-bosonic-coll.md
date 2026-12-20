@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2601.10677", "Berry 曲率", "PLAN", "arpes", "general-quantum-geometry-inversion-20260726", "交变磁体", "强场驱动", "泵浦探测", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性霍尔效应"]
 source_raw: "2026-2601.13963-direct-probing-the-quantum-geometric-tensor-for-bosonic-coll.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -93,6 +93,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+量子几何张量（QGT，实部量子度规、虚部 Berry 曲率）编码量子态内禀几何，电子 QGT 已被观测并联系到多种现象，但其玻色对应物在理论与实验上均未探索——如何测量玻色体系的 QGT 是本文问题。
+
+## 研究背景
+
+玻色（声子/磁振子）量子几何的测量方法缺失。
+
+## 研究方法
+
+证明动力学结构因子在整个布里渊区直接编码完整 QGT，可作为量子度规与 Berry 曲率的灵敏探针；应用到 BaPtGe 的双重四重 Weyl 声子与 Gd 的节线磁振子。
+
+## 主要发现与核心结论
+
+动力学结构因子直接编码完整玻色 QGT，在 BaPtGe 与 Gd 中揭示清晰的几何签名，建立测量玻色体系量子几何的通用直接路径。
+
+## 潜在研究方向
+
+该方法可用中子/X 射线非弹性散射实验测量玻色量子几何；后续可推广到更多声子/磁振子体系。
+
 ## 关联概念
 
 - [[2601.10677]]

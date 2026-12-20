@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["MnPS3", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2503.11793-mechanical-resonant-sensing-of-spin-texture-dynamics-in-a-tw.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

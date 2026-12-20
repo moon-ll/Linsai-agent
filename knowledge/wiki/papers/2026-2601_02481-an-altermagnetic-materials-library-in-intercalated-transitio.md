@@ -2,11 +2,11 @@
 title: "2026-2601_02481-an-altermagnetic-materials-library-in-intercalated-transitio"
 type: "papers"
 created: "2026-08-29T11:20:11Z"
-updated: "2026-10-31T11:48:34Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["CrSb", "arpes", "dmft", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学", "非线性光学", "非线性霍尔效应"]
+related: ["CrSb", "arpes", "dmft", "交变磁体", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "阿秒科学", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2601.02481-an-altermagnetic-materials-library-in-intercalated-transitio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,7 @@ digest_level: "fulltext"
 - [[dmft]]
 - [[交变磁体]]
 - [[反常霍尔效应]]
+- [[层间耦合]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

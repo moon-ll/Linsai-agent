@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2503.04335", "Berry 曲率", "Quantum interference and occupation control in high harmonic", "TDDFT", "general-mos2-20260905", "固体HHG", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2503.04335-quantum-interference-and-occupation-control-in-high-harmonic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

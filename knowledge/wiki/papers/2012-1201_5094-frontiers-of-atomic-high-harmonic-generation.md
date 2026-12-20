@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["PLAN", "TDSE", "quantum metric", "三步模型", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "载波包络相位", "载波包络相位控制", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2012-1201.5094-frontiers-of-atomic-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,12 +6,12 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2026-260912880-multidimensional-attosecond-clocking-near-dir", "2609.12880", "Multidimensional attosecond clocking near Dirac cones in graphite", "亚周期电子动力学", "固体HHG", "固体高次谐波", "强关联体系", "强场超快", "拍赫兹电子学", "拓扑绝缘体", "阿秒时钟", "高次谐波光谱学"]
 source_raw: "2026-2609.12880-multidimensional-attosecond-clocking-near-dirac-co.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-10-27T12:48:05Z"
 merged_from: ["wiki/papers/2609.12880.md", "wiki/papers/2026-260912880-multidimensional-attosecond-clocking-near-dir.md"]
 ---

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["MnPS3", "Sliding ferroelectricity and antiferromagnetic coupling in van der Waals bilayers", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谷极化", "量子几何", "量子度规"]
 source_raw: "2026-2604.19661-sliding-ferroelectricity-and-antiferromagnetic-coupling-in-v.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -100,6 +100,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+碳基石墨烯结构中交错磁体难以实现——能否在石墨烯反点超晶格中用对称性引导设计 i 波交错磁，是本文理论问题。
+
+## 研究背景
+
+交错磁由磁序驱动的动量依赖自旋劈裂定义，已提出多种过渡金属基 d 波交错磁；但石墨烯纳米结构中的碳基交错磁仍难以实现。
+
+## 研究方法
+
+建立对称性引导的设计原则，在石墨烯反点超晶格中工程 i 波交错磁；结合第一性原理与原子级紧束缚模型，研究单层/双层石墨烯超晶格中相互作用诱导的 i 波交错磁劈裂。
+
+## 主要发现与核心结论
+
+在纯碳基石墨烯反点超晶格中实现 i 波交错磁劈裂；机制仅依赖石墨烯系统的内禀电子相互作用与缺失碳位（反点超晶格）的工程排布；单层与双层体系均出现交错磁态。
+
+## 潜在研究方向
+
+该工作确立碳基交错磁平台；后续可实验合成反点超晶格并探测劈裂。
+
 ## 关联概念
 
 - [[MnPS3]]

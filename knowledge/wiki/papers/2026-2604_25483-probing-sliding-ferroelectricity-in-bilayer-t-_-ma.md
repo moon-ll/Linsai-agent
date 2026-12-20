@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2604.25483", "Berry 曲率", "PLAN", "Probing sliding ferroelectricity in bilayer T$_\mathrm{d}$-WTe$_2$ with high-harmonic generation", "TDDFT", "二次谐波产生", "含时密度泛函", "固体HHG", "密度泛函微扰理论", "层间剪切模", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2604.25483-probing-sliding-ferroelectricity-in-bilayer-t-_-ma.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

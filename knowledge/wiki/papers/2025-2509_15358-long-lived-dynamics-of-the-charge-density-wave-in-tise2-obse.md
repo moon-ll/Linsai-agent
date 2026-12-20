@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
 source_raw: "2025-2509.15358-long-lived-dynamics-of-the-charge-density-wave-in-tise2-obse.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -140,6 +140,26 @@ proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-revie
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+本文用时间分辨弹性中子散射结合快速激光加热探测 1T-TiSe2 的 CDW 态，捕捉长时间尺度上的熔解与重建，提供声子与激子作用的线索。
+
+## 研究背景
+
+需要区分电子序与周期晶格畸变（PLD）在 CDW 熔解中的各自动力学角色。
+
+## 研究方法
+
+作者用时间分辨弹性中子散射与快速激光加热，测量超晶格 Bragg 峰在激光开启后的演化，对比电子序与 PLD 的熔解速率及相对热响应。
+
+## 主要发现与核心结论
+
+激光开启后超晶格 Bragg 峰在约 5 秒内耗散，远慢于样品对热波传播的热响应；电子序被快速破坏，而 PLD 演化明显更慢。PLD 相对热响应的延迟抑制表明 CDW 熔解经非热路径，可能与 q=(1/2,0,1/2) 软模等超晶格声子的丢失有关。
+
+## 潜在研究方向
+
+该工作为 CDW 非热熔解提供中子散射证据；后续可推广到其他 CDW 体系并厘清声子/激子角色。
+
 ## 关联概念
 
 - [[general-order-parameter-ultrafast-readout-20260727]]

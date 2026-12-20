@@ -2,11 +2,11 @@
 title: "2024-2408_10806-high-purity-valley-polarized-currents-induced-by-bichromatic"
 type: "papers"
 created: "2026-09-27T00:52:15Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["Berry 曲率", "TDDFT", "key-transient-quantum-phase-optical-20260726", "强场驱动", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "阿秒脉冲合成"]
+related: ["Berry 曲率", "TDDFT", "key-transient-quantum-phase-optical-20260726", "亚周期电子动力学", "强场驱动", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "阿秒脉冲合成"]
 source_raw: "2024-2408.10806-high-purity-valley-polarized-currents-induced-by-bichromatic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -113,6 +113,7 @@ digest_level: "fulltext"
 - [[Berry 曲率]]
 - [[TDDFT]]
 - [[key-transient-quantum-phase-optical-20260726]]
+- [[亚周期电子动力学]]
 - [[强场驱动]]
 - [[莫尔超晶格]]
 - [[谷极化]]

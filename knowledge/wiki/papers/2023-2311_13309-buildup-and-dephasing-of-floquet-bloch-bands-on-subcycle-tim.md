@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2311.13309", "Berry曲率", "FROG", "Floquet工程", "Weyl半金属", "arpes", "key-transient-quantum-phase-optical-20260726", "低阶谐波窗口（1-4 阶）", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "自旋分辨ARPES", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.13309-buildup-and-dephasing-of-floquet-bloch-bands-on-subcycle-tim.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -28,6 +28,13 @@ merged_from: ["wiki/papers/2311.13309.md"]
 2. Floquet侧带从能带结构中分裂出来的动力学过程能否被实时观测？
 3. 电子从表面态散射进入体态如何终结Floquet态的相干性？
 
+补充说明（去重合并自重复段）：
+Floquet 定理严格成立的前提是真正的时间周期场，但现实中飞秒/亚周期强场只持续有限个光周期。
+该论文核心追问：在这种条件下，"Floquet-Bloch 带"是什么时候、在多少个光周期内"长出来"的？
+以及它如何在亚周期时间尺度上生长、达到准稳、又因为散射到体态而被破坏？
+即 Floquet 态的"诞生、相干、退相干"全过程首次被直接可视化。
+
+
 ## 研究背景（Background）
 **学术脉络**：强场光与固体相互作用产生两类关键过程——带内加速（intraband current）和带间多光子跃迁（interband transition），二者共同支撑高次谐波产生（HHG）和光场驱动电子学。然而这两类过程与Floquet物理的关联长期不清晰：传统Floquet理论假设多周期稳态驱动，而亚周期尺度的瞬态动力学是否满足同一套物理图像？
 
@@ -38,6 +45,14 @@ merged_from: ["wiki/papers/2311.13309.md"]
 - Ikeda et al. (2022) 提出Floquet-Landau-Zener干涉；Aeschlimann et al. (2021) 研究Floquet态在散射下的稳定性
 
 **研究动机**：Floquet工程在构建光致拓扑态、时间晶体等方面潜力巨大，但Floquet态的瞬态动力学从未被实验直接观测——这是理解强场光-物质相互作用、设计动态量子相的核心瓶颈。
+
+补充说明（去重合并自重复段）：
+Floquet-Bloch 态被预言可承载异质量子相，能同时承载带内电流（intraband）与带间跃迁（interband），后者正是固体 HHG 的微观引擎。
+然而 Floquet 动力学方面——"周期多快才形成 Floquet？
+""多快被破坏？
+"——一直停留在理论层面，缺乏时间域直接观测。
+本文用 Bi₂Te₃ 三维拓扑绝缘体的表面态（TSS）为平台——其 Γ 点直接带隙 > 0.3 eV，远大于 MIR 光子能量 ħΩ_MIR ≈ 0.1 eV，可阻断共振单光子带间跃迁，使 Floquet 经由 TSS Floquet 复制带的"量子桥梁"过程成为主导。
+
 
 ## 研究方法（Methods）
 **材料体系**：三维拓扑绝缘体Bi₂Te₃，其表面态（TSS）为Dirac锥，spin-momentum锁定保护了长程相干性（室温及低温均适用）。体材料为 trivial insulator，直接带隙 > 0.3 eV，防止单光子共振吸收。
@@ -58,8 +73,13 @@ merged_from: ["wiki/papers/2311.13309.md"]
 
 **样品制备**：Bridgman法生长高质量Bi₂Te₃，室温原位解理，真空度 3×10⁻¹¹ mbar，Dirac点位于Fermi能级以下 0.18 eV，低温迁移率 10⁴ cm² V⁻¹ s⁻¹。
 
-## 主要发现与核心结论
+补充说明（去重合并自重复段）：
+实验用相位稳定的中红外（MIR）强场（峰值 0.8 MV/cm、对应入射 ~7 MV/cm）驱动 Bi₂Te₃ 表面态，结合 sub-cycle 时间分辨率的 tr-ARPES 直接拍下"瞬时能带"。
+理论用基于非平衡格林函数（NEGF）的全量子仿真，作为实验的微观镜面。
+时空扫描步长小于 1/4 光周期（≈ 100 fs 量级），对带分裂、强度分布、群速度做时序追踪。
 
+
+## 主要发现与核心结论
 **发现1：Floquet-Bloch侧带在单个光学周期内涌现**
 - 在t = -60 fs（MIR场第一个半周期），电子分布已产生强烈动量不对称——光场驱动电流的标志
 - 仅在四分之一光学周期后（t = -50 fs），可分辨的能带分裂出现——对应Floquet-Bloch侧带
@@ -89,6 +109,15 @@ merged_from: ["wiki/papers/2311.13309.md"]
 
 **核心结论**：通过亚周期MIR光场ARPES，首次在实验和理论上统一观测到Floquet-Bloch态的诞生、演化和坍缩。Dirac电子在亚周期尺度上同时经历确定性加速（粒子性）与量子相干叠加（波动性），在单个Ehrenfest时间（≈1个光学周期）内完成从经典轨迹到Floquet能带结构的 crossover。Floquet态的退相干源于表面态向体态的散射，而表面态的spin-momentum锁定恰好提供了足够长的相干时间使Floquet工程得以实现。
 
+补充说明（去重合并自重复段）：
+首次以 sub-cycle ARPES 在动量空间中直接拍下 Floquet-Bloch 态的诞生全过程：在 t ≈ −60 fs 仅表现为原有 Bloch 带变陡（量子干涉尚弱）；
+t ≈ −50 fs 第二 MIR 场峰附近可清晰辨认边带分裂；
+t ≈ −40 fs 即"四分之一光周期"之内分裂强度已基本转移到左侧分支；
+到 t ≈ −20 fs 一半周期后，电子被加速到右侧分支、并出现第一阶 Floquet-Bloch 边带。
+当电子分布的高能尾巴抵达体导带（BCB），TSS 与 BCB 杂化并填充之，光电子信号在 MIR 脉冲结束后仍持续存在——即 Floquet 态"坍缩"为不可逆的体态散射。
+研究还发现 Floquet-Bloch 现象在仅 1 个光周期（~1 个 Ehrenfest 时间）内即可出现。
+
+
 ## 潜在研究方向（Future Directions）
 **主要局限性**：
 1. **材料选择单一**：仅在Bi₂Te₃表面态中观测到Floquet态，体态及其他拓扑绝缘体材料未系统研究
@@ -103,6 +132,13 @@ merged_from: ["wiki/papers/2311.13309.md"]
 3. 光场驱动下拓扑量子相变的实时动力学——能否通过Floquet工程在亚周期尺度切换拓扑相？
 4. 电子-电子相互作用在Floquet态形成中的角色：多体效应是否改变侧带权重分布？
 5. 从Bi₂Te₃推广到其他Dirac/Weyl材料，Floquet物理的普适性如何？
+
+补充说明（去重合并自重复段）：
+论文虽由 HHG 条件驱动，但指明 sub-cycle ARPES 可推广至任何具备 phase-stable 单周期脉冲的体系，未来的方向包括（i）把时间分辨率推到阿秒级以观察电子关联如何启动 Floquet 边带；
+（ii）跨越不同体系对比"多少周期形成 Floquet"；
+（iii）当体态散射发生时如何分离退相干与电子-电子散射。
+open question 是：在单周期条件下，电子-电子、声子-电子散射何时开始主导退相干，从而把"Floquet 定理严格性"与"实验观察短时准周期"两者之间的差距用更精细的可观测量（时间常数、依赖温度）量化。
+
 
 ## 与林赛研究的关联
 
@@ -154,22 +190,6 @@ merged_from: ["wiki/papers/2311.13309.md"]
 **论文标题**: Buildup and dephasing of Floquet-Bloch bands on subcycle time scales（Nature 2023, DOI: 10.1038/s41586-023-05850-x）
 **作者**: S. Ito, M. Schüler, M. Meierhofer, S. Schlauderer, J. Freudenstein, J. Reimann, D. Afanasiev, K. A. Kokh, O. E. Tereshchenko, J. Güdde, M. A. Sentef, U. Höfer, R. Huber（Regensburg 等）
 **arXiv**: https://arxiv.org/abs/2311.13309
-
-### 研究问题
-Floquet 定理严格成立的前提是真正的时间周期场，但现实中飞秒/亚周期强场只持续有限个光周期。该论文核心追问：在这种条件下，"Floquet-Bloch 带"是什么时候、在多少个光周期内"长出来"的？以及它如何在亚周期时间尺度上生长、达到准稳、又因为散射到体态而被破坏？即 Floquet 态的"诞生、相干、退相干"全过程首次被直接可视化。
-
-### 研究背景
-Floquet-Bloch 态被预言可承载异质量子相，能同时承载带内电流（intraband）与带间跃迁（interband），后者正是固体 HHG 的微观引擎。然而 Floquet 动力学方面——"周期多快才形成 Floquet？""多快被破坏？"——一直停留在理论层面，缺乏时间域直接观测。本文用 Bi₂Te₃ 三维拓扑绝缘体的表面态（TSS）为平台——其 Γ 点直接带隙 > 0.3 eV，远大于 MIR 光子能量 ħΩ_MIR ≈ 0.1 eV，可阻断共振单光子带间跃迁，使 Floquet 经由 TSS Floquet 复制带的"量子桥梁"过程成为主导。
-
-### 研究方法
-实验用相位稳定的中红外（MIR）强场（峰值 0.8 MV/cm、对应入射 ~7 MV/cm）驱动 Bi₂Te₃ 表面态，结合 sub-cycle 时间分辨率的 tr-ARPES 直接拍下"瞬时能带"。理论用基于非平衡格林函数（NEGF）的全量子仿真，作为实验的微观镜面。时空扫描步长小于 1/4 光周期（≈ 100 fs 量级），对带分裂、强度分布、群速度做时序追踪。
-
-### 主要发现与核心结论
-首次以 sub-cycle ARPES 在动量空间中直接拍下 Floquet-Bloch 态的诞生全过程：在 t ≈ −60 fs 仅表现为原有 Bloch 带变陡（量子干涉尚弱）；t ≈ −50 fs 第二 MIR 场峰附近可清晰辨认边带分裂；t ≈ −40 fs 即"四分之一光周期"之内分裂强度已基本转移到左侧分支；到 t ≈ −20 fs 一半周期后，电子被加速到右侧分支、并出现第一阶 Floquet-Bloch 边带。当电子分布的高能尾巴抵达体导带（BCB），TSS 与 BCB 杂化并填充之，光电子信号在 MIR 脉冲结束后仍持续存在——即 Floquet 态"坍缩"为不可逆的体态散射。研究还发现 Floquet-Bloch 现象在仅 1 个光周期（~1 个 Ehrenfest 时间）内即可出现。
-
-### 潜在研究方向
-论文虽由 HHG 条件驱动，但指明 sub-cycle ARPES 可推广至任何具备 phase-stable 单周期脉冲的体系，未来的方向包括（i）把时间分辨率推到阿秒级以观察电子关联如何启动 Floquet 边带；（ii）跨越不同体系对比"多少周期形成 Floquet"；（iii）当体态散射发生时如何分离退相干与电子-电子散射。open question 是：在单周期条件下，电子-电子、声子-电子散射何时开始主导退相干，从而把"Floquet 定理严格性"与"实验观察短时准周期"两者之间的差距用更精细的可观测量（时间常数、依赖温度）量化。
-
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->

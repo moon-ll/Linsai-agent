@@ -2,9 +2,9 @@
 title: "Landau Theory for Commensurate Charge-Density Waves Coupled to Uniform Lattice Deformation"
 type: "papers"
 created: "2026-11-24T10:51:02Z"
-updated: "2026-11-24T11:01:15Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["CDW", "朗道理论", "公度电荷密度波", "晶格耦合", "相变理论", "深论文库"]
-related: ["1T-TiSe2", "CDW序参量动力学", "强场超快", "强场超快光学", "强场超快泵浦探测", "泵浦探测", "非平衡相变"]
+related: ["1T-TiSe2", "CDW序参量动力学", "强场超快", "强场超快光学", "强场超快泵浦探测", "泵浦探测", "电荷密度波", "非平衡相变"]
 source_raw: "2026-2608.25951-landau-theory-for-commensurate-charge-density-waves-coupled.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,5 +56,6 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[强场超快泵浦探测]]
 - [[泵浦探测]]
+- [[电荷密度波]]
 - [[非平衡相变]]
 <!-- /linsai-wikilinks -->

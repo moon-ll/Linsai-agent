@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["固体HHG", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.18500-high-harmonic-spin-orbit-angular-momentum-generation-in-crys.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

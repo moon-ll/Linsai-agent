@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2507.02673", "三步模型", "光波电子学", "强场超快", "强场驱动", "瞬态量子相位", "载波包络相位", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2507.02397-direct-reconstruction-of-terahertz-driven-subcycle-electron.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry曲率", "TDSE", "固体HHG", "孤立阿秒脉冲", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1612.08528-phase-matching-effects-in-high-harmonic-generation-at-the-na.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

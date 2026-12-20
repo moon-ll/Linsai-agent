@@ -6,7 +6,7 @@ updated: "2026-10-31T11:45:05Z"
 tags: []
 related: ["2505.00897", "PLAN", "general-quantum-geometry-inversion-20260726", "强场超快", "强场超快光学", "强场驱动", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2025-2505.00897-physics-informed-neural-network-driven-sparse-field-discreti.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -116,6 +116,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+近场声全息（NAH）深度学习方法多依赖大数据监督——能否用无训练、自监督的物理信息方法解决 NAH 逆问题，是本文问题。
+
+## 研究背景
+
+NAH 逆问题需稀疏有力的正则与物理约束，避免大数据训练依赖。
+
+## 研究方法
+
+提出 PINN-SFD（物理信息神经网络驱动的稀疏场离散化）：把波传播场离散为稀疏区域（含等效源平面与虚平面），用离散 Kirchhoff-Helmholtz 积分作传播模型，虚平面在实际声源附近施加额外约束，用 PINN 在损失函数中整合直接（等效源面到全息面）与额外（虚平面）传播的物理约束做优化。
+
+## 主要发现与核心结论
+
+PINN-SFD 实现单瞬时、自监督、无需训练阶段的 NAH 求解，虚平面约束改善重建，物理约束整合提升逆问题求解质量。
+
+## 潜在研究方向
+
+该方法可用于无监督声场重建；后续可推广到三维声源与更复杂边界。
+
 ## 关联概念
 
 - [[2505.00897]]

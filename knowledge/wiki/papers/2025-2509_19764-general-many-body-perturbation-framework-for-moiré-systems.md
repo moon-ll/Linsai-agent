@@ -2,9 +2,9 @@
 title: "General Many-Body Perturbation Framework for Moiré Systems"
 type: "papers"
 created: "2026-11-22T05:11:04Z"
-updated: "2026-11-22T05:24:53Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["moire", "many-body-perturbation", "Hartree-Fock", "GW", "RPA", "MATBG", "strong-field"]
-related: ["TDDFT", "correlated insulator", "nematic metal", "strong-field probe", "twisted bilayer graphene", "强场超快"]
+related: ["TDDFT", "correlated insulator", "nematic metal", "strong-field probe", "twisted bilayer graphene", "强场超快", "莫尔超晶格"]
 source_raw: "2025-2509.19764-general-many-body-perturbation-framework-for-moiré-systems.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,4 +53,5 @@ review_status: "pending"
 - [[strong-field probe]]
 - [[twisted bilayer graphene]]
 - [[强场超快]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

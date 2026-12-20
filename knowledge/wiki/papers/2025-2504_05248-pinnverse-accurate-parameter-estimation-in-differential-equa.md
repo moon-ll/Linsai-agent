@@ -6,7 +6,7 @@ updated: "2026-10-29T10:55:14Z"
 tags: []
 related: ["A", "B", "TDSE", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "贝里联络", "量子几何", "量子几何反演", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2025-2504.05248-pinnverse-accurate-parameter-estimation-in-differential-equa.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -102,6 +102,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+从测量数据估计微分方程参数是定量科学中普遍的逆问题，PINN 是有效工具但面临收敛、稳定性、过拟合与复杂损失设计问题。本文提出 PINNverse 训练范式，把学习过程重构为约束微分优化问题。
+
+## 研究背景
+
+标准 PINN 在带噪声观测与物理约束的参数推断中存在数据保真与物理一致的内在权衡，固定权重方案难以兼顾；需要能动态平衡二者、防过拟合且可到达 Pareto 前沿任意点的方法。
+
+## 研究方法
+
+作者提出 PINNverse，把学习重构为约束微分优化问题，在训练中动态平衡数据损失与方程残差损失并防止过拟合；结合 PINN 与修正微分乘子法（Modified Differential Method of Multipliers），使收敛可落在 Pareto 前沿任意点。在物理与生物的四个经典 ODE/PDE 模型上用含噪声数据验证。
+
+## 主要发现与核心结论
+
+PINNverse 在四个经典模型中实现稳健准确的参数估计，对含噪声数据亦可靠；即使正问题难以求解也能准确推断参数，克服标准 PINN 在噪声观测下的局限。
+
+## 潜在研究方向
+
+该工作改进 PINN 参数反演的稳健性；后续可推广到更强噪声、部分已知方程与高维系统，并与贝叶斯不确定性量化结合。
+
 ## 关联概念
 
 - [[A]]

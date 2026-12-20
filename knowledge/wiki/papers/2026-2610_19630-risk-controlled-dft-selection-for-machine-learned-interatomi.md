@@ -6,11 +6,12 @@ updated: "2026-11-13T11:35:42Z"
 tags: ["机器学习势", "DFT", "数据选择", "主动学习", "强场超快"]
 related: ["DFT数据生成成本", "NSFC-强场超快", "强场分子动力学", "强场超快", "强场超快光学", "机器学习原子间势"]
 source_raw: "2026-2610.19630-risk-controlled-dft-selection-for-machine-learned-interatomi.md"
-growth_stage: "seedling"
+growth_stage: "mature"
 confidence: 0.4
-digest_level: "abstract"
+digest_level: "fulltext"
 auto_grown: true
 review_status: "pending"
+read_status: "deep-read"
 ---
 
 # Risk-Controlled DFT Selection for Machine-Learned Interatomic Potentials
@@ -38,6 +39,22 @@ review_status: "pending"
 - 从我的研究视角看具体的接入点：强场泵浦驱动的超快结构动力学模拟需要 MLIP，而训练集构建是最大瓶颈。若该论文的选取策略有效，可以借鉴到我们自建强场 MD 训练集
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+自动化材料发现需评估大量候选构型，DFT 是主要吞吐瓶颈。预训练机器学习原子间势（MLIP）可廉价近似 DFT，但其误差在不同构型间相差数个量级——何时该信任 MLIP、何时回退到 DFT，是决定高通量筛选可靠性与成本的关键。本文追问：能否把这个决策构造成一个"风险控制下的选择问题"，在给定误差预算下自动决定哪些构型需标注 DFT？
+
+## 研究背景（Background）
+MLIP 加速材料筛选的痛点不是平均误差而是误差的长尾分布：少数高风险构型的错误预测会误导筛选。既有的"委员会分歧"（committee disagreement）方法用多个 MLIP 的分歧估计不确定性，但当 MLIP 与 DFT 参考基准不一致时，多个 MLIP 可能"一致地错"。需要一种能给出误差上界保证的、基于构型几何的打分与路由机制。
+
+## 研究方法（Data & Method）
+把 MLIP–DFT 路由构造成风险controlled选择问题，在保序风险控制（Conformal Risk Control, CRC）框架下求解：每个构型由原子序数+笛卡尔坐标映射到固定几何描述子，轻量预测器据此估计 MLIP–DFT 在能量、平均力、最大力上的分歧分数；CRC 把该分数校准为一个 DFT 标注选择阈值，使保留 MLIP 标签的未选构型上的误差以用户设定的概率低于给定阈值。在多个数据集–MLIP 组合上评估。全文为机器学习方法学。
+
+## 主要发现与核心结论（Findings）
+在分子身份可交换的假设下，对校准前固定的任意分数，留给 MLIP 的 capped 误差期望被控制在拟合集均值的一个选定比例内；排序质量只影响 DFT 成本，因而可按成本比较不同分数。当用户的 DFT 参考与 MLIP 训练参考不一致（MLIP 共享误差、一致地错）时，基于标注残差拟合的 structure-only 分数捕获了 random-to-oracle 提升空间的 0.81，而三 MLIP 委员会仅为 0.50 与 0.34；该分数还能在不访问目标 MLIP 潜在特征的情况下匹配其表现。结论：结构打分+CRC 为 MLIP–DFT 路由提供了有误差保证的成本最优方案。
+
+## 潜在研究方向（Open Questions）
+其一，可交换性假设在被强关联/长程有序体系破坏时的有效性；其二，向"参考基准漂移"以外的分布外场景推广；其三（与强场超快关联为方法学层面），风险控制的"何时信任代理模型、何时回退高精度计算"思想，可用于强场第一性原理/含时模拟中"何时用 ML 势、何时回退 ab initio"的路由——但本文属 ML 材料方法学，与强场超快物理无直接联系，作为方法学素材收录，不虚构物理关联。
+
+
 ## 关联概念
 
 - [[DFT数据生成成本]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2602.11645", "Berry Curvature Driven Transport in Silicon-Compatible Altermagnetic α-MnTe Thin Films", "Berry 曲率", "PLAN", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2605.25953-berry-curvature-driven-transport-in-silicon-compatible-alter.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["A", "B", "Berry 曲率", "Coherent Control of Quantum and Classical Correlations in Photoionization", "强场超快", "强场超快光学", "强场驱动", "相干控制", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "阿秒脉冲串"]
 source_raw: "2026-2606.30038-coherent-control-of-quantum-and-classical-correlat.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -123,6 +123,26 @@ proposals_citations: "{'general-attosecond-streaking-20260822': ['adversarial-re
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+强驱动体系中量子关联的相干控制是量子科学核心挑战——光电离中出射电子与剩余离子可形成纠缠，其产生与在连续谱中的可观测表现如何控制，是本文问题。
+
+## 研究背景
+
+光电离电子-离子纠缠编码光物质相互作用信息，但在连续体系中控制其生成与可观测形式尚未探索。
+
+## 研究方法
+
+用锁相脉冲序列在强耦合区实现电子-离子关联相位分辨控制，分析不同场对称性与脉冲面积下纠缠、振幅纠缠与经典关联的依赖，并讨论环境退相干与时间退相干的作用。
+
+## 主要发现与核心结论
+
+可用阿秒精度停止与重塑纠缠，相位依赖关联可重分布为布居关联，使纠缠直接反映在联合可观测景中，为光电离中相干塑造纠缠、在基受限测量体系中获取并控制量子关联开辟新可能。
+
+## 潜在研究方向
+
+该控制方案可用于超快量子光学与纠缠工程；后续可在更复杂的多电子体系与实验中验证。
+
 ## 关联概念
 
 - [[A]]

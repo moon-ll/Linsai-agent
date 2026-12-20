@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2025-2512.20253-quantum-geometric-tensor-in-the-wild-resolving-stokes-phenom.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -102,6 +102,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+在开放、驱动与非厄米系统的本质奇点（『Wild』区）中，Chern 数、Berry 相等标准拓扑不变量失效——如何建立能提取缺失几何信息并分类相位的实验协议，是本文理论+实验问题。
+
+## 研究背景
+
+本质奇点处局域几何张量发散，使标准不变量失去定义、微扰预言偏离实况约 100%；需要新的完备几何描述与实验协议。
+
+## 研究方法
+
+提出 Floquet–Monodromy 谱学（FMS）脉冲级控制序列，把奇点的 Stokes 乘子映射到时可观测量，实验提取隐秘的 Stokes 现象；建立完备量子几何张量（cQGT）框架，并在超导 qudit 模型上验证；把测量到的 monodromy 数据用于重建奇异哈密顿量。
+
+## 主要发现与核心结论
+
+确立 cQGT 为刻画『Wild』区开放系统的充要框架；FMS 是首个能从动力学可观测量直接提取完整非厄米几何（度规、曲率与关键 Stokes 现象）的实验协议；测得 monodromy 数据可唯一重建奇异哈密顿量（差一个拓扑不变量），『Stokes 不变量』可作为分类相位的新量子数。
+
+## 潜在研究方向
+
+该协议可用于非厄米/开放系统的拓扑表征；后续可在更多平台检验 Stokes 不变量分类。
+
 ## 关联概念
 
 - [[Berry 曲率]]

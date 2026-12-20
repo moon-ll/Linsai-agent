@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["Twist Engineering for Reconfigurable Optical and Optoelectronic Devices", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "泵浦探测", "范德华异质结", "量子几何", "非线性光学"]
 source_raw: "2026-2607.12754-twist-engineering-for-reconfigurable-optical-and-optoelectro.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2604.25282-piezomagnetic-effect-of-a-rare-earth-based-altermagnet-tbpt6.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+稀土基 g 波交错磁体 TbPt6Al3 的压磁（PZM）效应尚无实验测量——其 PZM 系数大小、温度依赖与理论预测的非线性效应是否出现，是本文问题。
+
+## 研究背景
+
+交错磁体的压磁响应是重要功能，但实验定量稀少、理论预测（非线性 PZM）待验证。
+
+## 研究方法
+
+对 TbPt6Al3 单晶在单轴应力 σ 下做磁化测量，考察沿三角 a 轴的磁化随 σ 的线性/非线性依赖、2 K 下 PZM 系数 Q11 及温度依赖的临界指数 β。
+
+## 主要发现与核心结论
+
+T≤TN 时沿 a 轴磁化随 σ 线性增加，表明 PZM 效应出现，而未观测到理论预测的非线性 PZM；2 K 时 Q11 约 9.1×10^-3 μB/(f.u.·MPa)，比其他交错磁体与非共线反铁磁体大两个数量级以上；温度依赖临界指数 β≈0.28，接近中子衍射磁矩值，大 Q11 与 10000 Oe 单畴化场归因于强自旋轨道耦合等效应。
+
+## 潜在研究方向
+
+该结果为 g 波交错磁体压磁功能提供实验依据；后续可探索应力调控与其他稀土交错磁体。
+
 ## 关联概念
 
 - [[MnPS3]]

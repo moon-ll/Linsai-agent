@@ -2,15 +2,16 @@
 title: "High-order harmonic generation in gapped bilayer graphene — Avetissian et al. 2019"
 type: "papers"
 created: "2026-10-04T10:50:48Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-10T11:25:17Z"
 tags: ["HHG", "bilayer-graphene", "2D-materials", "strong-field-theory", "THz", "far-infrared", "Avetissian-group"]
-related: ["Liouville-von-Neumann-equation", "TDDFT", "THz-HHG", "gapped-bilayer-graphene", "general-mos2-20260905", "high-harmonic-generation-in-2D-materials", "固体HHG", "强场驱动", "截止定律", "莫尔超晶格", "非线性光学"]
+related: ["Liouville-von-Neumann-equation", "TDDFT", "THz-HHG", "gapped-bilayer-graphene", "general-mos2-20260905", "high-harmonic-generation-in-2D-materials", "含时密度泛函", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "截止定律", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2019-1905.08016-high-order-harmonic-generation-in-gapped-bilayer-graphene.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 auto_grown: true
 review_status: "pending"
+read_status: "skimmed"
 ---
 
 # High-order harmonic generation in gapped bilayer graphene
@@ -66,6 +67,26 @@ Avetissian 组是老牌强场理论团队，他们这套 Liouville–von Neumann
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+
+带隙双层石墨烯在强相干辐射场下的非线性响应是一个具有基础意义与应用潜力的问题。本文要建立一套微观非线性量子理论，描述带隙双层石墨烯与相干电磁辐射的相互作用，并回答：在 Keldysh 参数量级为 1 的非绝热区、任意偏振的强泵浦场下，奇偶次高次谐波的产生速率如何？带隙（由垂直电场打破面内反演对称性而打开）在非线性光学响应中扮演什么角色？核心主张是：带隙双层石墨烯可作为在太赫兹与远红外频段产生奇偶高次谐波的有效介质，且谐波发射对温度升高具有鲁棒性。
+
+## 研究背景（Background）
+
+石墨烯因其狄拉克锥能带、高载流子迁移率与强非线性而成为强场光学的重要平台，但本征单层/双层石墨烯因反演对称性仅产生奇次谐波，且零带隙限制了对低能响应的调控。对双层石墨烯施加垂直电场可打开带隙、打破面内反演对称性并改变能带拓扑，这为产生偶次谐波、提升截止频率提供了新自由度。另一方面，多光子激发与非绝热强场响应（Keldysh 参数 ~1）需要超越微扰的量子处理——密度矩阵的 Liouville-von Neumann 方程数值求解是合适工具。本文在这些基础上建立带隙双层石墨烯的微观非线性理论。
+
+## 研究方法（Methods）
+
+作者在狄拉克锥近似下（适用于布里渊区 K 点附近）建立带电载流子与强驱动波场相互作用的微观理论：带隙由垂直电场打开（打破面内反演对称性）；求解单粒子密度矩阵的 Liouville-von Neumann 方程组（封闭微分方程组）的数值解。考虑多光子激发区间（Fermi-Dirac 海向高能级的激发），泵浦波取太赫兹频段，Keldysh 参数量级为 1（非绝热相互作用区）。基于数值解，考察任意偏振强泵浦场下粒子-空穴复合时的奇次与偶次谐波产生速率，并分析温度对谐波发射的影响。通过与本征（无带隙）双层石墨烯对比，分离带隙对非线性响应的贡献。
+
+## 主要发现与核心结论（Main Results）
+
+第一，带隙在双层 graphene 的非线性光学响应中作用显著：与本征双层石墨烯相比，偶次非线性过程出现（因反演对称性被打破），谐波截止频率提高，且谐波发射对温度升高更鲁棒。第二，在室温下，带隙双层石墨烯可作为在太赫兹与远红外频段产生奇偶高次谐波的有效介质——这为紧凑、可调的太赫兹/远红外谐波源提供了候选体系。第三，理论在狄拉克锥近似、Keldysh 参数 ~1 的非绝热区成立，覆盖了从多光子到强场隧穿的过渡区。第四，结论是：通过电场打开带隙是调控 graphene 非线性响应的有效手段，兼具对称性破缺（偶次谐波）与温度鲁棒性的双重优势。
+
+## 潜在研究方向（Future Directions）
+
+对强场超快光学的意义在于：该工作展示了对称性破缺（电场开带隙）对 HHG 奇偶次谐波的调控，与本文献库的选择定则/量子几何主线直接相关。可推进方向包括：（1）把密度矩阵方法推广到含时变带隙（光场诱导）的情形，研究 Floquet 调控下的奇偶谐波动态切换；（2）考察带隙大小与偏振态对谐波手性的联合调控，探索圆偏振 HHG；（3）用该微观理论预测双层石墨烯 HHG 的相位匹配与截止标度律，指导实验；（4）与含时密度泛函结果对比，界定狄拉克锥近似的适用边界。
+
 ## 关联概念
 
 - [[Liouville-von-Neumann-equation]]
@@ -74,9 +95,14 @@ Avetissian 组是老牌强场理论团队，他们这套 Liouville–von Neumann
 - [[gapped-bilayer-graphene]]
 - [[general-mos2-20260905]]
 - [[high-harmonic-generation-in-2D-materials]]
+- [[含时密度泛函]]
 - [[固体HHG]]
+- [[强场超快]]
+- [[强场超快光学]]
 - [[强场驱动]]
 - [[截止定律]]
+- [[相位匹配]]
 - [[莫尔超晶格]]
+- [[量子几何]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["R-matrix with time-dependence calculations for three-sideband RABBITT in helium", "RABBIT", "RABBITT", "general-mos2-20260905", "强场驱动", "阿秒延迟测量", "阿秒脉冲串"]
 source_raw: "2024-2404.02985-r-matrix-with-time-dependence-calculations-for-three-sideban.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

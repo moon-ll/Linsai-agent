@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2405.03557", "Berry 曲率", "MnPS3", "PLAN", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2405.03557-description-of-two-dimensional-altermagnetism-categorization.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交替磁体是凝聚态物理热点并有望用于自旋电子学。本文要用自旋群理论对二维交替磁做理论描述与分类。
+
+## 研究背景
+
+三维交替磁的自旋 Laue 群分类已建立，但二维情形需自旋层群；二维交替磁材料候选的对称性识别与分类尚待系统开展。
+
+## 研究方法
+
+用自旋群形式建立七个不同的自旋层群（超越常规五个自旋 Laue 群）描述二维交替磁；据此分类已报道的二维交替磁体并识别新材料；用对称性分析与 DFT（无 SOC）计算检验候选物（单层 MnTeMoO₆、VP₂H₈(NO₄)₂）的磁基态、自旋-动量锁定与能带。
+
+## 主要发现与核心结论
+
+建立七个自旋层群，超越此前平面型自旋 Laue 群；分类已有二维交替磁体并预测 MnTeMoO₆ 与 VP₂H₈(NO₄)₂ 为新的二维交替磁体；DFT 确认其磁基态为交替磁态并给出自旋-动量锁定特征；指出二维交替磁的意义、含 SOC 计算、实验探索、非共线交替磁与反铁磁的区别等开放问题。
+
+## 潜在研究方向
+
+需含 SOC 的 DFT 与实验验证候选物；可用自旋层群筛选更多二维交替磁；可研究非共线交替磁的独特性质。
+
 ## 关联概念
 
 - [[2405.03557]]

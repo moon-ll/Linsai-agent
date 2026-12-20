@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: ["deepxiv-论文库", "深度解析", "HHG光谱学"]
 related: ["2502.20564", "2512.19412", "Monochromatic high-harmonic generation by a Bessel-Gauss beam in periodically modulated media", "交变磁体", "固体HHG", "强场驱动", "泵浦探测", "相位匹配", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2403.04288-monochromatic-high-harmonic-generation-by-bessel-g.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

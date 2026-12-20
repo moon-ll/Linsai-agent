@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2512.17797", "CEP稳定", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "固体HHG", "强场电离", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2512.17797-kerr-induced-non-gaussianity-of-ultrafast-bright-squeezed-va.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

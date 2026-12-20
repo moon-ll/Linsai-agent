@@ -6,11 +6,11 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2509.14991", "CrSb", "TDDFT", "general-new-idea-20260822", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "光-磁耦合", "含时密度泛函", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂"]
 source_raw: "2025-2509.14991-ultrafast-controlling-net-magnetization-in-g-wave-altermagne.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-10-04T01:00:47Z"
 merged_from: ["wiki/papers/2509.14991.md"]
 ---

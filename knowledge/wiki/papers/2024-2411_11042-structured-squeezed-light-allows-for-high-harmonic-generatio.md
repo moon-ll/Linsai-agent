@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["RABBIT", "RABBITT", "三步模型", "压缩态", "压缩真空态", "固体HHG", "强场超快", "强场驱动", "载波包络相位", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2024-2411.11042-structured-squeezed-light-allows-for-high-harmonic-generatio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

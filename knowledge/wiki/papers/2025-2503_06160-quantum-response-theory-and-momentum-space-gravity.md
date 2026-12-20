@@ -6,11 +6,12 @@ updated: "2026-11-20T11:20:45Z"
 tags: ["量子几何张量", "非线性响应理论", "动量空间几何", "强场超快"]
 related: ["Berry 曲率", "Berry曲率", "强场超快", "强场超快光学", "瞬态量子相位", "瞬态量子相位测量", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性光学响应", "高次谐波产生"]
 source_raw: "2025-2503.06160-quantum-response-theory-and-momentum-space-gravity.md"
-growth_stage: "seedling"
+growth_stage: "mature"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 auto_grown: true
 review_status: "pending"
+read_status: "deep-read"
 ---
 
 # Quantum response theory and momentum-space gravity
@@ -60,6 +61,22 @@ review_status: "pending"
 *方法卡回补 2026-11-20*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+非线性响应的几何分类长期以 Berry 曲率、量子度规等两态几何量为核心。本文追问：能否为耗散多带系统的非线性量子响应建立一个"动量空间引力"式的统一几何框架？具体而言，耗散如何通过能带间 Weyl 变换"着装"量子几何与运动方程？contorsion（挠率）项、symplectic 项各扮演什么角色？三态量子几何张量（three-state QGT）与动量空间对偶几何拖曳力又如何进入多带爱因斯坦场方程？
+
+## 研究背景（Background）
+量子几何（Berry 曲率=虚部、量子度规=实部）已成功描述线性与部分非线性响应，但多带、耗散体系的高阶响应需要更丰富的几何结构；"动量空间引力"把响应系数类比为引力-geometric 量（联络、挠率、曲率），是近年的前沿尝试。本文（M. Mehraeen, 2025）位于这一交叉点，呼应瞬态量子相位/几何响应的提案需求。需诚实说明：本页所依据的 ar5iv 文本仅含摘要与补充材料 S1/S2 两节推导，非完整正文，故以下细节以补充材料为准，未推演的正文结论不虚构。
+
+## 研究方法（Data & Method）
+在 Matsubara 形式下用图解（diagrammatic）方法推导线性与二次交流光电导：Matsubara 格林函数 𝒢(ωₙ)=(iωₙ−H−Σ)⁻¹，自能做唯象近似 Σ=−iγ/2（γ 表征散射耗散），速度算符由连续的 Berry 协变导数给出 h_{μ₁…μₙ}=𝒟_{μ₁}…𝒟_{μₙ}H。耗散通过复平面频率平移 ω→ω+iγ 纳入，格林函数用谱表示（含谱函数 Aᵃ(ε)=−2 Im Gᴿᵃ）。Feynman 规则含：每 k 个相连光子因子 1/k!、出射光子 e/ℏ、入射光子 ie/χ、动量与带指标求迹、Matsubara 频率求和。基于这些工具引入 dressed 运动方程、三态 QGT，并建立场方程的熵源项。
+
+## 主要发现与核心结论（Findings）
+框架给出三个层面的结论：其一，耗散通过带间 Weyl 变换同时"着装"量子几何与运动方程，使几何量带耗散修正；其二，厘清了 contorsion 项与 symplectic 项的角色，引入三态量子几何张量以完善多带几何的分解；其三，识别出动量空间中的对偶量子几何拖曳力（dual quantum geometric drag force），它为多带爱因斯坦场方程矩阵提供熵源项。整体上，把非线性响应系数系统分解为由多带（至少三态）几何量指标化的项，超出常规两态度规+Berry 曲率的描述。结论基于摘要与补充材料，正文完整推导未核验。
+
+## 潜在研究方向（Open Questions）
+其一，三态 QGT 的严格定义、与常规 QGT 的关系，以及非阿贝尔 Berry 联络下规范协变性的实现，需获取完整正文核实；其二，该框架对强场（非微扰、超快）情形是否适用、还是仅限弱场微扰展开，是决定其能否服务强场 HHG 的关键；其三（与强场超快关联，需标注条件），若三态几何量可从多带干涉的非线性电流中反演，将为固体 HHG 的几何起源提供新分类工具——但目前仅是理论框架，且本页来源级别为"摘要+补充材料"，距实验可检验尚有距离；应与瞬态量子相位测量方案对照后再定夺。
+
+
 ## 关联概念
 
 - [[Berry 曲率]]

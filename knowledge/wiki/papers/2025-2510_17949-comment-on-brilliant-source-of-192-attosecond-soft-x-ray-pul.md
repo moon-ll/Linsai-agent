@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2026-2510_04086-brilliant-source-of-19-2-attosecond-soft-x-ray-pul", "2510.04086", "2510.17949", "FROG", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2510.17949-comment-on-brilliant-source-of-192-attosecond-soft-x-ray-pul.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

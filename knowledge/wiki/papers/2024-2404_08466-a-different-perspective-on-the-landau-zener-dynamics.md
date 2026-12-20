@@ -6,9 +6,9 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2404.08466", "Berry 相位", "Landau-Zener 公式", "Landau-Zener 模型", "Landau-Zener 跃迁", "Landau-Zener-Stückelberg 干涉", "Markov 近似", "MnPS3", "Moiré 体系", "general-berry-mnps3-rashba-20260816", "量子输运"]
 source_raw: "2024-2404.08466-a-different-perspective-on-the-landau-zener-dynamics.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-11-08T01:01:43Z"
 merged_from: ["wiki/papers/2404.08466.md"]
 ---

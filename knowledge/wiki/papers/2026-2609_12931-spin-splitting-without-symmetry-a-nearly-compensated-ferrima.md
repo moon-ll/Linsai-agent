@@ -2,9 +2,9 @@
 title: "无对称性依赖的自旋分裂：近补偿亚铁磁体与交错铁磁性的起源"
 type: "papers"
 created: "2026-10-30T04:52:28Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["自旋分裂", "反演对称性", "近补偿亚铁磁体", "交错铁磁性", "强场超快光学"]
-related: ["交错铁磁性", "对称性工程", "强场超快", "强场超快光学", "磁性轨道—配体各向异性", "自旋—轨道耦合", "超快对称性控制"]
+related: ["arpes", "交错铁磁性", "对称性工程", "强场超快", "强场超快光学", "磁性轨道—配体各向异性", "自旋—轨道耦合", "自旋劈裂", "超快对称性控制"]
 source_raw: "2026-2609.12931-spin-splitting-without-symmetry-a-nearly-compensated-ferrima.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,11 +64,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[交错铁磁性]]
 - [[对称性工程]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[磁性轨道—配体各向异性]]
 - [[自旋—轨道耦合]]
+- [[自旋劈裂]]
 - [[超快对称性控制]]
 <!-- /linsai-wikilinks -->

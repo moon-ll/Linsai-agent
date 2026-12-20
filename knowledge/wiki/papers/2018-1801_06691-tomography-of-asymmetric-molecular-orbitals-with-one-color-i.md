@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["TDSE", "三步模型", "固体HHG", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2018-1801.06691-tomography-of-asymmetric-molecular-orbitals-with-one-color-i.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -78,6 +78,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+单色非均匀场中高次谐波产生能否成像非对称分子轨道，是本文问题。
+
+## 研究背景
+
+分子轨道层析通常需对称条件，非对称轨道成像受激光条件限制。
+
+## 研究方法
+
+用单色空间非均匀场破缺空间反演对称，使宽能量范围返回电子在所有分子取向下都被迫从单一方向重碰撞，据此重建非对称分子轨道；按分子轨道层析流程用非均匀场驱动的 HHG 谱重建 CO 的 HOMO。
+
+## 主要发现与核心结论
+
+该方法成功令人满意地重建 CO 的 HOMO（非对称轨道），放宽了激光条件要求，并可推广到其他非对称分子。
+
+## 潜在研究方向
+
+该方案可用于非对称分子轨道成像；后续可推广到更复杂分子与更高分辨。
+
 ## 关联概念
 
 - [[TDSE]]

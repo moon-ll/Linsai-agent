@@ -6,7 +6,7 @@ updated: "2026-11-08T05:06:54Z"
 tags: []
 related: ["反常霍尔效应", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "拓扑绝缘体", "电荷密度波", "精确对角化", "谷极化", "量子几何"]
 source_raw: "2026-2603.16374-observation-of-a-reconstructed-chern-insulator-in-twisted-bi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

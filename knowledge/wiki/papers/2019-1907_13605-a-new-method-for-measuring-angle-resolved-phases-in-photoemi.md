@@ -2,9 +2,9 @@
 title: "A new method for measuring angle-resolved phases in photoemission：双频 XUV 角分辨光电离相位测量"
 type: "papers"
 created: "2026-10-29T10:51:41Z"
-updated: "2026-10-31T11:40:20Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["强场超快光学", "阿秒光电子学", "角分辨光电离", "XUV干涉"]
-related: ["光电子振幅相位", "分波分析", "强场超快", "强场超快光学", "相位锁定光源", "相干控制", "自由电子激光", "阿秒条纹测量", "高次谐波产生"]
+related: ["RABBITT", "VMI", "光电子振幅相位", "分波分析", "强场超快", "强场超快光学", "相位锁定光源", "相干控制", "自由电子激光", "阿秒条纹测量", "阿秒科学", "高次谐波产生"]
 source_raw: "2019-1907.13605-a-new-method-for-measuring-angle-resolved-phases-in-photoemi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -124,6 +124,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[RABBITT]]
+- [[VMI]]
 - [[光电子振幅相位]]
 - [[分波分析]]
 - [[强场超快]]
@@ -132,5 +134,6 @@ review_status: "pending"
 - [[相干控制]]
 - [[自由电子激光]]
 - [[阿秒条纹测量]]
+- [[阿秒科学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

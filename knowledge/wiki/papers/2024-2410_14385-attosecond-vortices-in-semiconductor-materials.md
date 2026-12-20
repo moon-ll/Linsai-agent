@@ -2,9 +2,9 @@
 title: "半导体材料中的阿秒涡旋光束（Attosecond vortices in semiconductor materials, Ciappina 等 2024）"
 type: "papers"
 created: "2026-11-13T05:17:32Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["论文精读", "固态HHG", "阿秒物理", "涡旋光-OAM", "半导体Bloch方程", "扭曲阿秒脉冲"]
-related: ["general-vortex-oam-hhg-20261101", "半导体Bloch方程", "固态高次谐波", "宏观传播薄片模型", "强场超快", "相位匹配", "轨道角动量光场"]
+related: ["general-vortex-oam-hhg-20261101", "半导体Bloch方程", "固态高次谐波", "宏观传播薄片模型", "强场超快", "相位匹配", "轨道角动量光场", "高次谐波产生"]
 source_raw: "2024-2410.14385-attosecond-vortices-in-semiconductor-materials.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,4 +83,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[相位匹配]]
 - [[轨道角动量光场]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

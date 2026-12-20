@@ -2,9 +2,9 @@
 title: "双圆偏振光调控奇宇称磁体的拓扑相变与非线性霍尔响应"
 type: "papers"
 created: "2026-11-19T05:21:36Z"
-updated: "2026-11-19T05:26:58Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["Floquet工程", "非线性霍尔效应", "拓扑相变", "双圆偏振光", "odd-parity磁体"]
-related: ["quantum metric", "光控拓扑物态", "强场超快", "贝利曲率", "量子几何", "量子度规"]
+related: ["quantum metric", "光控拓扑物态", "强场超快", "自旋劈裂", "贝利曲率", "量子几何", "量子度规"]
 source_raw: "2026-2610.26163-bicircular-light-tunable-topological-phases-and-nonlinear-ha.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -39,16 +39,6 @@ review_status: "pending"
 - 原始材料：2026-2610.26163-bicircular-light-tunable-topological-phases-and-nonlinear-ha.md
 - 蒸馏时间：2026-11-19T05:21:36Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[quantum metric]]
-- [[光控拓扑物态]]
-- [[强场超快]]
-- [[贝利曲率]]
-- [[量子几何]]
-- [[量子度规]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -65,3 +55,15 @@ review_status: "pending"
 **适用边界**：摘要级理论工作（无 PDF）——量子度规贡献与贝利曲率贡献在实验上的分别提取方案、选择定则的实验验证条件（样品/温度/场强范围）待全文；振幅比扫描下的级联相变能否在超快时间尺度瞬态观测（非仅绝热/平衡 Floquet 图像）待探索；奇宇称磁体具体材料候选未说明、与强场损伤阈值的兼容性待确认；推广到强场区（微扰假设可能失效）待评估；非线性霍尔（输运）与 HHG（光学）是量子几何的两类探针（可设计联合实验）。
 **代表作**：arXiv:2610.26163（2026），Bicircular light tunable topological phases and nonlinear Hall responses in odd-parity magnets（振幅比调控级联拓扑相+贝利曲率/量子度规贡献区分+非线性霍尔选择定则素材；berry-berry 提案引用）
 *方法卡回补 2026-11-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[quantum metric]]
+- [[光控拓扑物态]]
+- [[强场超快]]
+- [[自旋劈裂]]
+- [[贝利曲率]]
+- [[量子几何]]
+- [[量子度规]]
+<!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-16T15:15:57Z"
 tags: []
 related: ["2604.15085", "Roadmap on Attosecond Science", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "量子度规", "阿秒延迟测量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.15085-roadmap-on-attosecond-science.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

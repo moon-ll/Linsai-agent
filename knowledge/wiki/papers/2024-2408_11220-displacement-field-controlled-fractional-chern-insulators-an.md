@@ -2,9 +2,9 @@
 title: "位移场调控的分数陈绝缘体与电荷密度波：石墨烯/hBN莫尔超晶格（精读笔记）"
 type: "papers"
 created: "2026-11-27T04:53:46Z"
-updated: "2026-11-27T04:59:51Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["moiré超晶格", "fractional-chern-insulator", "graphene-hBN", "displacement-field", "strong-field-probe"]
-related: ["平带拓扑", "强场超快", "强场超快光学", "强场超快探测", "电荷密度波", "莫尔超晶格", "菱方多层石墨烯"]
+related: ["压缩态", "反常霍尔效应", "平带拓扑", "强场超快", "强场超快光学", "强场超快探测", "电荷密度波", "莫尔超晶格", "菱方多层石墨烯"]
 source_raw: "2024-2408.11220-displacement-field-controlled-fractional-chern-insulators-an.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -41,6 +41,8 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[压缩态]]
+- [[反常霍尔效应]]
 - [[平带拓扑]]
 - [[强场超快]]
 - [[强场超快光学]]

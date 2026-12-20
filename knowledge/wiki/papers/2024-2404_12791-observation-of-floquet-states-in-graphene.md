@@ -2,9 +2,9 @@
 title: "石墨烯中Floquet态的实验观测（Merboldt et al., 2024）——光驱动拓扑方向的标志性工作"
 type: "papers"
 created: "2026-11-14T05:17:11Z"
-updated: "2026-11-15T05:32:54Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["Floquet工程", "石墨烯", "光驱动拓扑", "强场超快", "瞬态量子物态", "论文精读"]
-related: ["2404.12791", "Floquet-Bloch态", "NSFC-强Field超快", "arpes", "光诱导拓扑相变", "强场超快", "强场驱动", "时间分辨能带探测", "狄拉克材料"]
+related: ["2404.12791", "Floquet-Bloch态", "NSFC-强Field超快", "arpes", "光诱导拓扑相变", "反常霍尔效应", "强场超快", "强场驱动", "时间分辨能带探测", "狄拉克材料", "莫尔超晶格"]
 source_raw: "2024-2404.12791-observation-of-floquet-states-in-graphene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,8 +77,10 @@ Floquet 工程是我一直非常关注的“强场超快 × 凝聚态”交叉�
 - [[NSFC-强Field超快]]
 - [[arpes]]
 - [[光诱导拓扑相变]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[时间分辨能带探测]]
 - [[狄拉克材料]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

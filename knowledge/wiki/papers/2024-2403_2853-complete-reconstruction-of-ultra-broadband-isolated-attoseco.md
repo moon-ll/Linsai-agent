@@ -6,11 +6,11 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2403.02853", "2403.2853", "FROG", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场超快", "强场超快光学", "瞬态吸收光谱", "阿秒条纹与瞬态吸收谱联用观测激发态偶极跃迁的相对符号", "阿秒条纹相机", "阿秒瞬态吸收"]
 source_raw: "2024-2403.2853-complete-reconstruction-of-ultra-broadband-isolated-attoseco.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:01Z"
 merged_from: ["wiki/papers/2403.2853.md"]
 ---

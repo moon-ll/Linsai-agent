@@ -2,9 +2,9 @@
 title: "Optical activity and circular dichroism from Berry curvature derivatives in chiral crystals"
 type: "papers"
 created: "2026-11-10T11:22:20Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["贝里曲率", "量子几何", "光学活性", "圆二色性", "手性晶体", "强场超快光学"]
-related: ["circular-dichroism", "偏振角动量", "回转张量", "圆二色性", "布里渊区光学共振", "强场超快", "强场超快光学", "强场驱动", "手性高次谐波", "时间反演对称性", "量子几何", "非线性光学"]
+related: ["Berry 曲率", "circular-dichroism", "偏振角动量", "回转张量", "圆二色性", "布里渊区光学共振", "强场超快", "强场超快光学", "强场驱动", "手性高次谐波", "时间反演对称性", "量子几何", "非线性光学"]
 source_raw: "2025-2501.03684-optical-activity-and-circular-dichroism-from-berry-curvature.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -100,6 +100,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[circular-dichroism]]
 - [[偏振角动量]]
 - [[回转张量]]

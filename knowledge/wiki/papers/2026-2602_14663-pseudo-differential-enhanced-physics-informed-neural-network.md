@@ -2,11 +2,11 @@
 title: "2026-2602_14663-pseudo-differential-enhanced-physics-informed-neural-network"
 type: "papers"
 created: "2026-09-26T15:07:54Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["Berry 曲率", "PLAN", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演"]
+related: ["Berry 曲率", "PLAN", "强场超快", "强场超快光学", "强场驱动", "物理信息神经网络（PINN）", "莫尔超晶格", "量子几何", "量子几何反演"]
 source_raw: "2026-2602.14663-pseudo-differential-enhanced-physics-informed-neural-network.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -110,6 +110,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[物理信息神经网络（PINN）]]
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子几何反演]]

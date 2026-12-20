@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
 source_raw: "2025-2503.11442-controllable-antiferromagnetic-ferromagnetic-phase-transitio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

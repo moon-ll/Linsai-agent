@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2025-2509_21481-strain-tunability-of-the-multipolar-berry-curvature-in-alter", "2509.21481", "2601.02913", "Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2601.02913-strain-engineering-of-intrinsic-anomalous-hall-and-nernst-ef.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

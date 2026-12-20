@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2604.00412-robust-d-wave-altermagnetism-in-xcr2y2o-xk-rb-cs-ys-se-te-fa.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -107,6 +107,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+KV2Se2O、Rb1−δV2Te2O、Cs1−δV2Te2O 被实验确认取 C 型或 G 型反铁磁构型，对应表观或隐交错磁性；但能量近简并使两种构型的实验指认不一致。本文预测实验合成的 RbCr2Se2O 是稳健 d 波交错磁金属。
+
+## 研究背景
+
+需找到一个 C/G 型能量差大、指认明确的材料，并给出实验区分 G 型反铁磁的策略。
+
+## 研究方法
+
+作者用第一性原理预测 RbCr2Se2O 为稳健 d 波交错磁金属（C/G 能量差大、与关联强度和范德华作用无关）；研究面内单轴应变下经直接压磁效应产生净磁矩，并提出区分 G 型反铁磁的实验策略。
+
+## 主要发现与核心结论
+
+RbCr2Se2O 的 C/G 能量差大，是稳健 d 波交错磁金属，与电子关联强度和 vdW 作用无关；面内单轴应变可经直接压磁效应产生净磁矩——不同于通常需应变外加载流子掺杂的半导体，为区分 G 型反铁磁提供实验策略。
+
+## 潜在研究方向
+
+该工作给出明确交错磁候选与压磁指纹；后续可实验验证应变诱导净磁矩并推广到其他交错磁金属。
+
 ## 关联概念
 
 - [[arpes]]

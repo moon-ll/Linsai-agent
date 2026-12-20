@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2512.24496", "Berry 曲率", "TDDFT", "TDSE", "含时密度泛函", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场驱动", "相干控制", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒科学", "隧穿时间", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.24496-adiabatic-approach-for-high-harmonic-generation-in-solids-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

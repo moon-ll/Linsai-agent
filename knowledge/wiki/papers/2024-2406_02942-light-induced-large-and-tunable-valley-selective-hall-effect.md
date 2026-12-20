@@ -2,9 +2,9 @@
 title: "Light-induced large and tunable valley-selective Hall effect in a centrosymmetric system"
 type: "papers"
 created: "2026-11-14T05:19:47Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["valley-hall-effect", "光致瞬态物态", "Floquet-engineering", "Berry-curvature", "对称性破缺", "deepxiv-论文库"]
-related: ["Berry 曲率", "光致瞬态量子相位", "强场超快", "强场超快光学", "时间分辨输运", "瞬态量子相位", "谷电子学"]
+related: ["Berry 曲率", "光致瞬态量子相位", "强场超快", "强场超快光学", "时间分辨输运", "瞬态量子相位", "谷电子学", "谷霍尔效应"]
 source_raw: "2024-2406.02942-light-induced-large-and-tunable-valley-selective-hall-effect.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -83,4 +83,5 @@ review_status: "pending"
 - [[时间分辨输运]]
 - [[瞬态量子相位]]
 - [[谷电子学]]
+- [[谷霍尔效应]]
 <!-- /linsai-wikilinks -->

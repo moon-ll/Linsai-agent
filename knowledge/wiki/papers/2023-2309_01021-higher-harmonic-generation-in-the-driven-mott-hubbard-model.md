@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2309.01021", "Berry 曲率", "dmft", "general-quantum-geometry-inversion-20260726", "交变磁体", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.01021-higher-harmonic-generation-in-the-driven-mott-hubbard-model.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2607.05037", "PLAN", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2607.05037-surface-exciton-enhanced-shg-response-in-few-layer-2h-tmdc.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

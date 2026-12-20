@@ -6,7 +6,7 @@ updated: "2026-11-16T02:01:42Z"
 tags: []
 related: ["Berry 曲率", "TDDFT", "交变磁体", "反常速度", "含时密度泛函", "固体HHG", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2020-2003.02961-structure-and-laser-gauges-for-the-semiconductor-bloch-equat.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -113,6 +113,26 @@ proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+半导体布洛赫方程（SBE）常用于凝聚态强场模拟——在无反演/时间反演对称体系中需纳入 Berry 连接与跃迁偶极相位（TDP），如何构造光滑周期结构规范、长度/速度规范 SBE 各有何优劣，是本文问题。
+
+## 研究背景
+
+Berry 连接与 TDP 需平滑周期的结构规范，不同激光规范对 HHG 计算效率与物理分离影响不同。
+
+## 研究方法
+
+给出拓扑平凡体系结构规范构造的一般方法，研究长度与速度规范下的 SBE，比较二者在 HHG 计算中的优劣，用两个体系做数值示例。
+
+## 主要发现与核心结论
+
+需退相位或把电流分离为带间/带内贡献时长度规范 SBE 计算更高效；无退相位且只需总电流时速度规范 SBE 与结构规范无关且更高效；给出光滑 BZ 周期结构规范与 Berry 连接的构造方法并用两个例子验证。
+
+## 潜在研究方向
+
+该比较可为固体 HHG 的 SBE 模拟选择规范；后续可推广到拓扑非平凡体系。
+
 ## 关联概念
 
 - [[Berry 曲率]]

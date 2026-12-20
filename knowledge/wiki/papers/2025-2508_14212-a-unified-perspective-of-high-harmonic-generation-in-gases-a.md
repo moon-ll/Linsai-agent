@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2508.14212", "Berry 曲率", "FROG", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2508.14212-a-unified-perspective-of-high-harmonic-generation-in-gases-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -112,6 +112,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+气体与固体高次谐波产生（HHG）通常用不同模型描述。本文要提出一个量子光学推广，把量子物质 Lewenstein 模型推广到同时含固体带间与带内 HHG 两通道的统一框架。
+
+## 研究背景
+
+气体 HHG 的 Lewenstein 模型与固体 HHG 的带间/带内机制此前分立；量子光学视角（真空场、半经典电流）可望给出统一描述与定量修正。
+
+## 研究方法
+
+把 Lewenstein 模型做量子光学推广，构造对应固体带间与带内 HHG 的两个通道；把两通道都写成半经典电流乘以真空场强；比较谐波功率随级次的滚降、带内/带间主导的切换谐波及其与泵浦波长的关系。
+
+## 主要发现与核心结论
+
+给出含带间与带内两通道的统一 HHG 描述；两通道均可表为半经典电流乘真空场强，带来定量修正与比以往理论更快的谐波功率随级次滚降；气体中也像固体一样，带内 HHG 在低级次占主导，切换谐波对应一特定光子能量、与泵浦波长无关。
+
+## 潜在研究方向
+
+可把统一框架用于解释气体/固体 HHG 实验谱；可研究真空场视角下的谐波相位与统计；与手册 HHG 光谱方向高度契合，可作为跨体系 HHG 机制的理论参照。
+
 ## 关联概念
 
 - [[2508.14212]]

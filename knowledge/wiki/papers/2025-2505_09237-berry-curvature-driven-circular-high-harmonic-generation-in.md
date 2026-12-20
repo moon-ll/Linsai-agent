@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "TDDFT", "反常速度", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2505.09237-berry-curvature-driven-circular-high-harmonic-generation-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -122,6 +122,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-24*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+如何用作用在酉 C*-代数上的非遍历不变态被混合态逼近来刻画局部紧二阶可数群的 Haagerup 性质，是本文泛函分析/群论问题。
+
+## 研究背景
+
+Haagerup 性质有多种等价刻画，需新刻画。
+
+## 研究方法
+
+给出 Haagerup 性质的刻画：通过某些非遍历不变态可由混合态逼近（针对在酉 C*-代数上的作用）来等价表述。
+
+## 主要发现与核心结论
+
+建立了以非遍历不变态的混合态逼近为形式的 Haagerup 性质新刻画，丰富了该性质的等价描述。
+
+## 潜在研究方向
+
+该刻画可用于群 C*-代数与遍历理论研究；后续可推广到更广群类与作用。
+
 ## 关联概念
 
 - [[Berry 曲率]]

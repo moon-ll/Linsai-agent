@@ -2,9 +2,9 @@
 title: "Experimental Demonstration of Attosecond Pump-Probe Spectroscopy with an X-ray Free-Electron Laser"
 type: "papers"
 created: "2026-11-16T05:05:43Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["attosecond", "XFEL", "pump-probe", "covariance-analysis", "超快光学"]
-related: ["pump-probe", "光电子能谱", "协方差矩阵", "延迟抖动", "强场超快", "核激发动力学", "瞬态量子相位", "瞬态量子相位测量", "阿秒脉冲对"]
+related: ["pump-probe", "光电子能谱", "协方差矩阵", "延迟抖动", "强场超快", "核激发动力学", "波荡器", "瞬态量子相位", "瞬态量子相位测量", "自由电子激光", "阿秒脉冲对"]
 source_raw: "2024-2401.15250-experimental-demonstration-of-attosecond-pump-probe-spectros.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -65,7 +65,9 @@ review_status: "pending"
 - [[延迟抖动]]
 - [[强场超快]]
 - [[核激发动力学]]
+- [[波荡器]]
 - [[瞬态量子相位]]
 - [[瞬态量子相位测量]]
+- [[自由电子激光]]
 - [[阿秒脉冲对]]
 <!-- /linsai-wikilinks -->

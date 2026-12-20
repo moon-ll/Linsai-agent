@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["pump-probe", "三步模型", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2012-1211.0917-high-harmonic-transient-grating-spectroscopy-of-no2-electron.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -89,8 +89,6 @@ $$I_1(t) \propto \frac{1}{4} \left| \int [rW_1(\theta,t)(d_1(\theta)-d_g) + rW_2
 
 其中 $d_g$ 和 $d_j(\theta)$ 分别为基态和第 j 表面发射的复偶极矩，由 Kurkal 等人的 1D bent angle 计算插值得到。传播相位 $\phi = \Delta I_p \tau$，$\tau$ ≈ 1.2 fs（H17）。
 
-## 主要发现与核心结论
-
 ### 定量实验结果
 
 | 物理量 | 数值 |
@@ -113,7 +111,6 @@ $$I_1(t) \propto \frac{1}{4} \left| \int [rW_1(\theta,t)(d_1(\theta)-d_g) + rW_2
 | TSH 预测的锥形交叉时间节点 | **~10 fs**（首次穿越）、**30–60 fs**（主要电子转移）、**~100 fs**（第一回复）、**~170 fs**（第二回复） |
 
 ### 核心结论
-
 1. **实验与 TSH 定量一致**：在 20% 激发分子比例（r=0.2）的假设下，计算得到的衍射效率时间演化与实验在对比度（contrast）和快动力学时间尺度上**惊人地一致**（Fig. 10c）。第一峰位置略有时移，但整体趋势正确。
 
 2. **信号由 diabatic surface 2 的 bending motion 主导**：通过归一化population（消除population转移影响）和单独计算各表面贡献，确认第一阶衍射效率的振荡主要源于**激发态（PES 2）**上的 bending 运动——尽管 PES 1 上的 bending 幅度实际上更大。原因在于 PES 2 上的 ΔI_pτ 变化范围（0.2π~0.8π）远大于 PES 1（−0.4π~+0.4π），导致更强的相位调制和衍射信号。

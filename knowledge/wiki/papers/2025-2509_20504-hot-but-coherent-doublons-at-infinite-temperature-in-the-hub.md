@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["强关联体系", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2509.20504-hot-but-coherent-doublons-at-infinite-temperature-in-the-hub.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -126,6 +126,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+无限温度一维 Hubbard 模型中 doublon（双占据子）的谱性质与动力学尚未充分刻画——强关联下 doublon 是否保持相干、在外电场下如何演化，是本文问题。
+
+## 研究背景
+
+有限温度/无限温度强关联动力学难以精确求解，需要高精度数值方法。
+
+## 研究方法
+
+用在超费米子（superfermionic）表示下表述的 Chebyshev 展开方法，计算宽相互作用强度 U 与外电场下动量/频率分辨的 doublon 谱函数，并通过时空分辨格林函数分析其动力学。
+
+## 主要发现与核心结论
+
+随 U 增大谱逐渐分裂为双空穴与双粒子激发对应的能带；尽管强关联，doublon 保持相干并经历长寿命 Bloch 振荡，强耦合下呈光锥扩展的丰富量子行走动力学；U=0 有限电场下谱函数呈 Wannier-Stark 梯。
+
+## 潜在研究方向
+
+该结果为无限温度强关联体系 doublon 动力学提供精确基准；后续可推广到更高维与非均匀体系。
+
 ## 关联概念
 
 - [[强关联体系]]

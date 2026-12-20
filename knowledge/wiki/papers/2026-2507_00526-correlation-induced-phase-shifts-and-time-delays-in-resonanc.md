@@ -6,7 +6,7 @@ updated: "2026-10-25T19:02:19Z"
 tags: []
 related: ["RABBIT", "TDDFT", "TDSE", "三步模型", "强关联体系", "强场驱动", "相位匹配", "瞬态量子相位", "量子几何", "高次谐波产生"]
 source_raw: "2026-2507.00526-correlation-induced-phase-shifts-and-time-delays-in-resonanc.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -98,6 +98,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Cr⁺ 中共振增强高次谐波（rHHG）此前被联系到 3p→3d 巨共振，并提出改进四步模型（再碰撞电子先被俘获到自电离态再复合，可能带共振寿命延迟）。本文要用三种互补方法厘清 rHHG 机制。
+
+## 研究背景
+
+1D 形状共振模型、TDDFT 与独立粒子近似（IPA）对 rHHG 给出不同图像，需辨析电子关联与自旋选择性的作用。
+
+## 研究方法
+
+用 1D 单电子形状共振模型、ab initio 自旋 TDDFT、以及人为去掉相互作用的 spin-TDDFT within IPA 三种方法研究 Cr⁺ rHHG；比较与实验谱；做 RABBIT 模拟分析谐波相位与边带可见性。
+
+## 主要发现与核心结论
+
+1D 模型与 TDDFT 均复现实验 rHHG 谱；TDDFT 揭示 rHHG 反直觉地源于 spin-down 3p 态而 spin-up 3d 电子贡献可忽略；spin-down 发射比 spin-up 3d 延迟约 480 as，伴共振处强相移；IPA 无法复现 rHHG，凸显电子关联；提出 3d spin-up 隧穿电离→再碰撞激发 3p spin-down（需关联）→自电离态相干衰变辐射的四步图像；RABBIT 模拟显示约 2.3π 的尖锐相位跳变。
+
+## 潜在研究方向
+
+可实验用 RABBIT 测 Cr⁺ rHHG 相位跃变验证关联图像；可推广到其他离子的共振 HHG；与手册阿秒相位谱方向契合。
+
 ## 关联概念
 
 - [[RABBIT]]

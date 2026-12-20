@@ -6,7 +6,7 @@ updated: "2026-10-25T19:02:26Z"
 tags: []
 related: ["反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2510.10831-emerging-ferroelectric-domains-stacking-and-rotati.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

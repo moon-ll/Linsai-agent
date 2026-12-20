@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "圆二色性", "层间耦合", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.17695-giant-nonlinear-optical-chirality-in-twisted-heterobilayers.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2024-2405_01351-high-harmonic-generation-from-electrons-moving-in-topologica", "2402.12899", "2405.01351", "2405.16125", "Berry曲率", "Chern数", "DFT计算", "TDSE", "Wannier函数", "Weyl semimetal", "Weyl半金属", "general-ssh-weyl-20260920", "固体HHG", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2405.16125-impact-of-crystal-symmetries-and-weyl-nodes-on-high-harmonic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

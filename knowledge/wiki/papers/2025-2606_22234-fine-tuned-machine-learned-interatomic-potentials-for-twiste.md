@@ -2,11 +2,11 @@
 title: "2025-2606_22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste"
 type: "papers"
 created: "2026-09-26T14:52:00Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["TDDFT", "层间耦合", "强场驱动", "范德华异质结", "量子几何", "量子度规", "非线性光学"]
+related: ["TDDFT", "层间耦合", "强场驱动", "范德华异质结", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2606.22234-fine-tuned-machine-learned-interatomic-potentials-for-twiste.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -116,6 +116,7 @@ digest_level: "fulltext"
 - [[层间耦合]]
 - [[强场驱动]]
 - [[范德华异质结]]
+- [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子度规]]
 - [[非线性光学]]

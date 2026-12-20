@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2503.04431", "Berry 曲率", "MnPS3", "Observation of non-adiabatic Landau-Zener tunneling among Floquet states", "arpes", "光波电子学", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2503.04431-observation-of-non-adiabatic-landau-zener-tunnelin.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

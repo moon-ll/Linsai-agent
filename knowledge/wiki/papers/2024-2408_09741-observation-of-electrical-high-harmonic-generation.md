@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "光波电子学", "强场驱动", "莫尔超晶格", "量子几何", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2024-2408.09741-observation-of-electrical-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

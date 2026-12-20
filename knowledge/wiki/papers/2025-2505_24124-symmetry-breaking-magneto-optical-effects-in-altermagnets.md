@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2505.24124", "Berry 曲率", "CrSb", "TDDFT", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2025-2505.24124-symmetry-breaking-magneto-optical-effects-in-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

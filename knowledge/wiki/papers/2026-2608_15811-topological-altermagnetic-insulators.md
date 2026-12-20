@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2608.15811", "Berry 曲率", "Chern数", "CrSb", "Mott绝缘体", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光致相变", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "电荷密度波", "精确对角化", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2608.15811-topological-altermagnetic-insulators.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

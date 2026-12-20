@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Berry 曲率", "dmft", "反常霍尔效应", "强场驱动", "能谷极化", "莫尔超晶格", "谷极化", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2606.17535-flat-band-stoner-instability-and-peierls-phase-ori.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -123,6 +123,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+九层菱形石墨中观测到『跨维』反常霍尔效应（TDAHE）——面内与面外磁场都产生滞回霍尔信号。本文要给出微观理论，把它归因于平带 Stoner 不稳定性与 Peierls 相位隙调制的耦合。
+
+## 研究背景
+
+跨维霍尔响应的微观来源不明；平带态密度、谷极化与面内场的轨道耦合如何共同产生该效应是核心问题。
+
+## 研究方法
+
+作者提出 TDAHE 源于平带 Stoner 不稳定性：大平带态密度满足广义 Stoner 判据，驱动自旋—谷锁定铁磁态，谷极化破缺时间反演并产生本征 AHC；层间 hopping 的 Peierls 相位给出轨道 g 因子，使面内场调制带隙。用自洽全 2N 带 Hartree-Fock 计算验证。
+
+## 主要发现与核心结论
+
+机制需两个条件：谷极化破缺 TRS 产生净 AHC，轨道 Zeeman 耦合使面内场调制带隙。裸平面霍尔电导很小，但铁磁序使其可观测；σ_xy 与平面霍尔电导由同一谷序参量承载，在同一温度一起消失。自洽计算给出完全谷极化。
+
+## 潜在研究方向
+
+该工作为跨维霍尔效应提供微观解释；后续可实验检验谷极化与温度的标度关系，并推广到其他菱形多层石墨体系。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2511.16086", "5-11", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "pump-probe", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "超快磁光", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2025-2511.16086-chiral-spin-split-magnons-in-the-metallic-altermagnet-crsb.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "阿秒角分辨条纹中的电子关联与短程动力学"
 type: "papers"
 created: "2026-10-29T04:54:05Z"
-updated: "2026-10-29T04:55:07Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["阿秒光学", "电子关联", "角分辨streaking"]
-related: ["F⁻阴离子", "TDSE", "attoclock", "含时R-matrix", "多电子TDSE", "强场超快", "强场超快光学"]
+related: ["F⁻阴离子", "TDSE", "attoclock", "含时R-matrix", "多电子TDSE", "强场超快", "强场超快光学", "隧穿时间"]
 source_raw: "2020-2003.12409-electron-correlation-and-short-range-dynamics-in-attosecond.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,17 +67,6 @@ review_status: "pending"
 - 论文：Armstrong, Clarke, Benda, Brown, van der Hart, “Electron correlation and short-range dynamics in attosecond angular streaking” (2020)
 - arXiv：2003.12409
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[F⁻阴离子]]
-- [[TDSE]]
-- [[attoclock]]
-- [[含时R-matrix]]
-- [[多电子TDSE]]
-- [[强场超快]]
-- [[强场超快光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -103,3 +92,16 @@ review_status: "pending"
 **适用边界**：适用于少电子原子/阴离子在强场或阿秒超短脉冲下需要显式处理交换与关联的多电子电离及角分辨响应计算；计算量随电子数与通道数急剧增长，不适合大体系、固体或核运动必须显式耦合的过程。
 **代表作**：Armstrong, Clarke, Benda, Brown, van der Hart, "Electron correlation and short-range dynamics in attosecond angular streaking", arXiv:2003.12409 (2020)
 *方法卡回补 2026-10-29*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[F⁻阴离子]]
+- [[TDSE]]
+- [[attoclock]]
+- [[含时R-matrix]]
+- [[多电子TDSE]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[隧穿时间]]
+<!-- /linsai-wikilinks -->

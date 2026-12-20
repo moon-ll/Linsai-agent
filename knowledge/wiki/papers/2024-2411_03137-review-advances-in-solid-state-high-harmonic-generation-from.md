@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强关联体系", "强场超快", "强场驱动", "瞬态量子相位", "量子几何"]
 source_raw: "2024-2411.03137-review-advances-in-solid-state-high-harmonic-generation-from.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 digest_level: "fulltext"
 ---

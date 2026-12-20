@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Broad-angle photon-pair generation from flatband quasi-BIC resonant 3R-MoS2 metasurfaces", "PLAN", "general-mos2-20260905", "交变磁体", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2609.07082-broad-angle-photon-pair-generation-from-flatband-quasi-bic-r.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

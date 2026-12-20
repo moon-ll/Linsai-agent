@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2506.13493", "Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2506.13493-nonlinear-bulk-photocurrent-probe-of-z2-topological-phase-tr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

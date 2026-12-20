@@ -6,9 +6,9 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2025-2508_13845-extraction-of-the-self-energy-and-eliashberg-function-from-arpes", "2508.13845", "ARPES", "Eliashberg-函数", "SrTiO3", "arpes", "moire-强场探测", "wikilink", "强场超快", "最大熵法", "石墨烯", "贝叶斯反演", "贝叶斯推断", "超快"]
 source_raw: "2025-2508.13845-extraction-of-the-self-energy-and-eliashberg-function-from-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-11-08T01:02:39Z"
 merged_from: ["wiki/papers/2025-2508_13845-extraction-of-the-self-energy-and-eliashberg-function-from-arpes.md", "wiki/papers/2508.13845.md"]
 ---
@@ -56,10 +56,6 @@ merged_from: ["wiki/papers/2025-2508_13845-extraction-of-the-self-energy-and-eli
 
 # Extraction of the self energy and Eliashberg function from angle resolved photoemission spectroscopy using the xARPES code
 
-## 研究问题（Research Question）
-
-能否从 [[ARPES]] 谱函数出发，系统性地一致提取自能 ΔΣ(ω)（电声子 / 电电子 / 电杂质各项贡献），而不是依赖线性化能带近似与手工参数赋值的旧有流程？本文以 xARPES 代码为工具，核心目标是实现 Eliashberg 函数（[[Eliashberg-函数]]，电声耦合谱函数 α²F(ω)）从实验数据中的自动化、可复现重构。
-
 ## 背景（Background）
 
 [[ARPES]] 测得的谱函数隐含电子自能信息，但传统提取 ΔΣ(ω) 的方法受限于两处人为环节：能带需先线性化处理，各贡献项权重靠手工赋值，导致结果对操作者敏感、难以跨数据集比对。已有 [[最大熵法]]（maximum entropy method）用于谱分析，但推广到 curved dispersion（弯曲色散）真实能带体系的 Eliashberg 函数提取仍是空白。本文已发表于 npj Comput. Mater. 12, 172 (2026)。
@@ -105,6 +101,11 @@ merged_from: ["wiki/papers/2025-2508_13845-extraction-of-the-self-energy-and-eli
 
 ### 研究问题（Research Question）
 如何从角分辨光电子能谱（ARPES）band map 中**一致地**提取电子自能 Σ(E) 与 Eliashberg 函数 α²F(ω)，特别是当色散关系是弯曲（非线性）时。既有方法依赖能带线性化（Lorentzian 拟合）并靠人工指定各散射通道（电子-声子/电子-电子/电子-杂质）的量级，作者要解决的核心是：自能三分量分解此前是"目视判断"而非定量、无偏流程。
+
+补充说明（去重合并自重复段）：
+能否从 [[ARPES]] 谱函数出发，系统性地一致提取自能 ΔΣ(ω)（电声子 / 电电子 / 电杂质各项贡献），而不是依赖线性化能带近似与手工参数赋值的旧有流程？
+本文以 xARPES 代码为工具，核心目标是实现 Eliashberg 函数（[[Eliashberg-函数]]，电声耦合谱函数 α²F(ω)）从实验数据中的自动化、可复现重构。
+
 
 ### 研究背景（Background）
 ARPES 是唯一能给出**各向异性**电子-声子耦合（EPC）的实验手段（光学电导、隧穿只能给出各向同性 Eliashberg 函数）。Shi 等 2004 年用最大熵法（MEM）从 Be 表面态首次反演出 α²F(ω)，此后该方法被用于 MgB₂、掺杂石墨烯、CsV₃Sb₅、杯状氧化物等众多体系。但现有 ARPES 工具（PyARPES、pesto、NavARP、ERLabPy）多体功能有限：仅支持单一**线性**色散、无矩阵元修正、无法把 Σ 分解为 Σ^ph、Σ^el、Σ^imp。Chien 2009 已指出用 Lorentzian 拟合弯曲色散会引入偏置，这一缺口一直悬置。

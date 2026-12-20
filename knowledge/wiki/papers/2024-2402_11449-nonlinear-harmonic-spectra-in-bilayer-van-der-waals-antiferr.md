@@ -2,9 +2,9 @@
 title: "论文精读：Nonlinear harmonic spectra in bilayer van der Waals antiferromagnets CrX3（arXiv:2402.11449）"
 type: "papers"
 created: "2026-11-12T05:24:21Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["论文精读", "非线性谐波", "二维磁体", "CrX3", "强场超快"]
-related: ["三次谐波生成", "二次谐波生成", "动量矩阵元", "固体HHG", "序参量超快读出", "强场超快", "范德华反铁磁体"]
+related: ["三次谐波生成", "二次谐波生成", "动量矩阵元", "固体HHG", "序参量超快读出", "强场超快", "范德华反铁磁体", "非线性光学"]
 source_raw: "2024-2402.11449-nonlinear-harmonic-spectra-in-bilayer-van-der-waals-antiferr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,4 +79,5 @@ review_status: "pending"
 - [[序参量超快读出]]
 - [[强场超快]]
 - [[范德华反铁磁体]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

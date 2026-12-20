@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2510.00605", "Berry 曲率", "MnPS3", "TDDFT", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快探测", "强场驱动", "相干声子", "自旋劈裂", "量子几何"]
 source_raw: "2026-2609.01844-symmetry-selective-nonrelativistic-spin-splitting-in-antifer.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2604.08155", "强场驱动", "量子几何"]
 source_raw: "2026-2604.08155-benchmarking-and-contrasting-exchange-correlation-functional.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

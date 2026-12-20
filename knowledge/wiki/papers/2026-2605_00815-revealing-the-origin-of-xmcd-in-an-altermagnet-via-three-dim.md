@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "pump-probe", "交变磁体", "反常霍尔效应", "固体高次谐波", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2026-2605.00815-revealing-the-origin-of-xmcd-in-an-altermagnet-via-three-dim.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

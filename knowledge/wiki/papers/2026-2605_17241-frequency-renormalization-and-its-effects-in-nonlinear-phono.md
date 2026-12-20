@@ -2,9 +2,9 @@
 title: "频率重正化及其在 Q_R Q_IR^2 型非线性声学中的效应"
 type: "papers"
 created: "2026-11-04T10:52:05Z"
-updated: "2026-11-04T10:54:44Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["非线性声子学", "声子频率重正化", "强场超快光学", "动力学多铁性"]
-related: ["偏振选择性驱动", "强场超快", "强场超快光学", "拉曼整流", "瞬态磁化", "简并模式劈裂"]
+related: ["偏振选择性驱动", "强场超快", "强场超快光学", "拉曼整流", "相干声子", "瞬态磁化", "简并模式劈裂"]
 source_raw: "2026-2605.17241-frequency-renormalization-and-its-effects-in-nonlinear-phono.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -79,16 +79,6 @@ review_status: "pending"
 - arXiv：2605.17241
 - 蒸馏时间：2026-11-04T10:52:05Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[偏振选择性驱动]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拉曼整流]]
-- [[瞬态磁化]]
-- [[简并模式劈裂]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -99,3 +89,15 @@ review_status: "pending"
 **适用边界**：摘要级：微扰法在强泵浦饱和区间的有效性待界定；频率重正化→整流饱和的定量因果链需响应函数推导；瞬态磁化来源（简并声子动态劈裂 vs 其他对称性破缺通道）未定位；阻尼/热效应/更高阶非线性对劈裂与饱和趋势的影响待验证。
 **代表作**：Yijie Zeng, Frequency renormalization and its effects in nonlinear phononics with Q_R Q_IR²-type coupling, arXiv:2605.17241 (2026)
 *方法卡回补 2026-11-04*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[偏振选择性驱动]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拉曼整流]]
+- [[相干声子]]
+- [[瞬态磁化]]
+- [[简并模式劈裂]]
+<!-- /linsai-wikilinks -->

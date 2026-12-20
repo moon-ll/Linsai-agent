@@ -2,17 +2,18 @@
 title: "强场驱动的子周期能带结构调制与退相干控制（Strong-field Driven Sub-cycle Band Structure Modulation and Dephasing Control）"
 type: "papers"
 created: "2026-08-15T20:35:52Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场超快光学", "固体HHG", "退相干时间", "子周期动力学", "MgO", "能带调制", "深阅读候选"]
-related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "动力学Stark效应", "半导体布洛赫方程SBE", "固体HHG", "强场超快", "强场驱动", "泵浦探测", "相干控制", "阿秒瞬态吸收"]
+related: ["BSV驱动HHG", "NSFC-强场超快", "general-bsv-driven-hhg-quantum-20260726", "动力学Stark效应", "半导体布洛赫方程SBE", "固体HHG", "强场超快", "强场驱动", "泵浦探测", "相干控制", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2025-2510.16651-strong-field-driven-sub-cycle-band-structure-modulation-and.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
 used_by_proposals: ["key-transient-quantum-phase-optical-20260726", "general-attosecond-streaking-20260822"]
 proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversarial-review'], 'general-attosecond-streaking-20260822': ['adversarial-review']}"
+read_status: "skimmed"
 ---
 
 # 强场驱动的子周期能带结构调制与退相干控制
@@ -95,4 +96,5 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 - [[泵浦探测]]
 - [[相干控制]]
 - [[阿秒瞬态吸收]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

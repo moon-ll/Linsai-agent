@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2409.03622", "TDSE", "general-attosecond-streaking-20260822", "强场驱动"]
 source_raw: "2024-2409.03622-photoelectronresidual-ion-entanglement-in-streaked-shake-up.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

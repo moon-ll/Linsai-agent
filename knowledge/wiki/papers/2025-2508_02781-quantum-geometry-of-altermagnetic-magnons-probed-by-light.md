@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2508.02781", "Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.02781-quantum-geometry-of-altermagnetic-magnons-probed-by-light.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2605.15385", "亮压缩真空", "固体HHG", "强场驱动", "截止定律", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "量子几何"]
 source_raw: "2025-2605.15385-single-spatio-temporal-mode-bright-twin-beam-source-across-t.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "Combining ultrahigh index with exceptional nonlinearity in resonant transition metal dichalcogenide nanodisks"
 type: "papers"
 created: "2026-11-25T10:58:22Z"
-updated: "2026-11-25T11:01:22Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["TMD", "anapole", "SHG增强", "纳米光子学", "二阶非线性"]
-related: ["3R-MoS2", "Mie共振", "anapole态", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "非线性纳米光子学"]
+related: ["3R-MoS2", "Mie共振", "anapole态", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "相位匹配", "非线性纳米光子学"]
 source_raw: "2023-2308.11504-combining-ultrahigh-index-with-exceptional-nonlinearity-in-r.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,6 +51,7 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[泵浦探测]]
 - [[相位匹配]]
 - [[非线性纳米光子学]]
 <!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["bright squeezed vacuum", "亮压缩真空", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "超快磁光", "量子几何", "量子几何张量", "阿秒脉冲串", "非线性光学"]
 source_raw: "2024-2409.05419-super-bunching-light-with-giant-high-order-correlations-and.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

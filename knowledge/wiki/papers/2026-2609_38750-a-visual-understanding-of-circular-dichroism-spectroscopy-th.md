@@ -2,9 +2,9 @@
 title: "圆二色光谱的视觉化理解：相互作用发色团体系"
 type: "papers"
 created: "2026-11-15T05:01:40Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["圆二色谱", "TDDFT", "激子耦合", "跃迁手性张量", "手性光学响应", "论文精读"]
-related: ["TDDFT", "circular-dichroism", "general-chiral-hhg-20261101", "分子手性探测", "发色团相互作用", "含时密度泛函", "强场电离", "强场超快", "手性HHG", "跃迁偶极取向"]
+related: ["TDDFT", "circular-dichroism", "general-chiral-hhg-20261101", "分子手性探测", "发色团相互作用", "含时密度泛函", "圆二色性", "强场电离", "强场超快", "手性HHG", "跃迁偶极取向"]
 source_raw: "2026-2609.38750-a-visual-understanding-of-circular-dichroism-spectroscopy-th.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -81,6 +81,7 @@ A Visual Understanding of Circular Dichroism Spectroscopy: The Case of Interacti
 - [[分子手性探测]]
 - [[发色团相互作用]]
 - [[含时密度泛函]]
+- [[圆二色性]]
 - [[强场电离]]
 - [[强场超快]]
 - [[手性HHG]]

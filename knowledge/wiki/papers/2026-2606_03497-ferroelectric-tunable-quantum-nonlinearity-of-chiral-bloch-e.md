@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2026-2606.03497-ferroelectric-tunable-quantum-nonlinearity-of-chiral-bloch-e.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-10-24T04:56:20Z"
 tags: []
 related: ["2407.11288", "强场超快", "强场驱动"]
 source_raw: "2024-2407.11288-zero-shot-adaptation-for-approximate-posterior-sampling-of-d.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

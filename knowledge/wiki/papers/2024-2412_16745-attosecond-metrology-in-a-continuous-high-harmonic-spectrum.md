@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["PLAN", "RABBIT", "RABBITT", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "泵浦探测", "瞬态量子相位", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2412.16745-attosecond-metrology-in-a-continuous-high-harmonic-spectrum.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -172,6 +172,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-24*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+机器人视觉中视差图生成（DMG）在实时性、精度与低计算开销间存在权衡——能否用 Visual Mamba 架构弥合该权衡，是本文问题。
+
+## 研究背景
+
+现有 DMG 方法多偏重精度或速度，缺乏联合评估三者的方法。
+
+## 研究方法
+
+提出基于 Visual Mamba（ViM）的架构以消解实时-精度-低开销的权衡，并提出联合评估推理速度、计算开销与精度的性能指标；在 KITTI、Virtual KITTI、Sceneflow、Sintel 等标准数据集上分析比较。
+
+## 主要发现与核心结论
+
+ViM 基模型能更好桥接时间、内存需求与精度的 gap，联合指标可更全面评估 DMG 模型，为实时精确视差估计提供新架构。
+
+## 潜在研究方向
+
+该方法可用于机器人实时视觉；后续可优化架构并部署到边缘设备。
+
 ## 关联概念
 
 - [[PLAN]]

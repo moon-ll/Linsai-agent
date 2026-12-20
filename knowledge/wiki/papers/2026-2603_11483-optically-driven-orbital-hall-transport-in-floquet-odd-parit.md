@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "arpes", "交变磁体", "光致拓扑相变", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
 source_raw: "2026-2603.11483-optically-driven-orbital-hall-transport-in-floquet-odd-parit.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -105,6 +105,26 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Floquet 工程能否在二维共线反铁磁多层中诱导 f 波奇宇称交错磁及相关拓扑（QAHE、OHE），是本文理论问题。
+
+## 研究背景
+
+非相对论奇宇称磁及其拓扑在共线交错磁中受关注；圆偏振光与层自由度耦合有望诱导新的交错磁相与拓扑响应。
+
+## 研究方法
+
+基于对称分析与有效模型，论证 CPL 与层自由度耦合可在二维共线 AFM 多层中诱导 f 波奇宇称交错磁；CPL 调节引起层/谷依赖带反转，产生可调陈数（最高 |C|=±8）的非平衡量子反常霍尔效应；用第一性原理验证实验可达的 VSi2N4 为平台（具显著三角翘曲）。
+
+## 主要发现与核心结论
+
+Floquet 工程诱导 f 波奇宇称交错磁；产生陈数最高 ±8 的可调 QAHE；拓扑相变提供经轨道角动量重分布操控轨道霍尔效应的手段；VSi2N4 是展现 QAHE/OHE 相图的可行平台。
+
+## 潜在研究方向
+
+该结果可用于光控交错磁拓扑器件；后续可在 VSi2N4 中实验观测。
+
 ## 关联概念
 
 - [[Berry 曲率]]

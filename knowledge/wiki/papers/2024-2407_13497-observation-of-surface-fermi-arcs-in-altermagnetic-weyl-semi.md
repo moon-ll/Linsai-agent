@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "Observation of surface Fermi arcs in altermagnetic Weyl semimetal CrSb", "PLAN", "Weyl semimetal", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑表面态", "自旋劈裂", "量子几何"]
 source_raw: "2024-2407.13497-observation-of-surface-fermi-arcs-in-altermagnetic-weyl-semi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

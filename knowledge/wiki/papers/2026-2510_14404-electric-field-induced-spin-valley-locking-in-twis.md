@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "能谷电子学", "自旋劈裂", "自旋泵浦", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2510.14404-electric-field-induced-spin-valley-locking-in-twis.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

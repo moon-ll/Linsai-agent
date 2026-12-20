@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["arpes", "二次谐波产生", "反常霍尔效应", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "量子几何", "高次谐波产生"]
 source_raw: "2026-2605.27543-atomic-scale-observation-of-symmetry-breaking-in-altermagnet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

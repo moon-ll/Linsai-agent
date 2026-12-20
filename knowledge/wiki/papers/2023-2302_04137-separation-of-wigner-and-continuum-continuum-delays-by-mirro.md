@@ -2,9 +2,9 @@
 title: "镜像对称性破缺阿秒干涉分离Wigner延迟与连续-连续延迟"
 type: "papers"
 created: "2026-11-16T04:50:28Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["阿秒干涉", "Wigner延迟", "连续-连续延迟", "圆二色性", "电子涡旋", "深度论文库"]
-related: ["NSFC-强场超快", "RABBITT", "光电离时间延迟", "圆二色性", "圆偏振XUV", "强场超快", "阿秒条纹技术"]
+related: ["NSFC-强场超快", "RABBITT", "光电离时间延迟", "圆二色性", "圆偏振XUV", "强场超快", "阿秒条纹技术", "阿秒科学"]
 source_raw: "2023-2302.04137-separation-of-wigner-and-continuum-continuum-delays-by-mirro.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -67,4 +67,5 @@ review_status: "pending"
 - [[圆偏振XUV]]
 - [[强场超快]]
 - [[阿秒条纹技术]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

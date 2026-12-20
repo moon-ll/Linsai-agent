@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2604.15645", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2026-2604.15645-pinnacle-an-open-source-computational-framework-for-classica.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

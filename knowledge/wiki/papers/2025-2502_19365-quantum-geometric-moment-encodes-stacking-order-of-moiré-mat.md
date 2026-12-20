@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "量子几何", "量子度规"]
 source_raw: "2025-2502.19365-quantum-geometric-moment-encodes-stacking-order-of-moiré-mat.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,6 +97,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+本文研究扭转双层石墨烯（TDBG）中不同堆垛序如何影响能带拓扑。
+
+## 研究背景
+
+TDBG 由两层 Bernal 双层石墨烯相对扭转构成，有 AB-AB 与 AB-BA 两种主要堆垛序；需区分堆垛序对能带拓扑的影响。
+
+## 研究方法
+
+作者为特定扭转角预先确定能带结构，识别不同堆垛序的特征差异，据此区分 AB-AB 与 AB-BA 堆垛 TDBG 的能带拓扑。
+
+## 主要发现与核心结论
+
+建立通过预计算能带结构识别 TDBG 堆垛序及其拓扑特征的方法，区分 AB-AB 与 AB-BA 堆垛序的差异。
+
+## 潜在研究方向
+
+该工作为 TDBG 堆垛序与拓扑的表征提供参考；后续可实验验证并推广到其他扭转多层体系。
+
 ## 关联概念
 
 - [[强场超快]]

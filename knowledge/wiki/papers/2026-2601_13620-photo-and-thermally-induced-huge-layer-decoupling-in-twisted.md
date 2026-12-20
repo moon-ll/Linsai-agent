@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2601.13620", "Berry 曲率", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2601.13620-photo-and-thermally-induced-huge-layer-decoupling-in-twisted.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

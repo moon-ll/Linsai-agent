@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2025-2504.12298-projectively-implemented-altermagnetism-in-an-exactly-solvab.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T20:22:21Z"
 tags: []
 related: ["Berry 曲率", "圆二色性", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2019-1910.04711-floquet-engineered-topological-flat-bands-in-irradiated-twis.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -105,6 +105,26 @@ proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversaria
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+能否用圆偏振光在扭转双层石墨烯中工程可调的拓扑非平凡平带，是本文理论问题。
+
+## 研究背景
+
+扭转双层石墨烯在魔角附近有平带与强关联；用光场动态调控平带与拓扑性质是追求可调关联拓扑相的途径。
+
+## 研究方法
+
+提出可调光学装置，用解析与数值计算研究圆偏振光下扭转双层石墨烯的 Floquet 平带；考察激光频率/幅度对平坦度与带隙的调控、层间跃迁变化（晶格弛豫）的影响与平带陈数。
+
+## 主要发现与核心结论
+
+在静态魔角附近的小扭转角可工程近平带，其平坦度与带隙可由光学手段调节；晶格弛豫相关的跃迁变化有利平带形成；平带具非零陈数；在现有参数下可用圆偏振紫外激光实现这类拓扑平带。
+
+## 潜在研究方向
+
+该方案为光可调强关联拓扑相开辟道路；后续可实验实现并探测关联拓扑效应。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-10-24T10:58:01Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "强场驱动", "贝里相位", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-2506.22053-the-condition-number-in-phase-retrieval-from-intensity-measu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -115,6 +115,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+相位恢复的非线性测量映射 Ψ_A(x)=(|⟨a_j,x⟩|²) 的稳定性如何，其条件数下界是多少，是本文数学问题。
+
+## 研究背景
+
+相位恢复从强度测量重建信号，其稳定性由测量映射的条件数刻画；需要在 ℓp 范数下建立普适下界。
+
+## 研究方法
+
+分析相位恢复映射 Ψ_A 的条件数 β（最优上下 Lipschitz 常数之比，以 dist_H(x,y)=‖xx*−yy*‖_* 度量）；对 p≥1 建立对任意传感矩阵 A 的普适下界；用调和帧与高斯随机矩阵评估紧性。
+
+## 主要发现与核心结论
+
+建立 ℓ1、ℓ2 范数下条件数的普适下界（如 β^{ℓ1}≥π/2），并通过调和帧与高斯矩阵证明界是紧的或渐近紧的。
+
+## 潜在研究方向
+
+该结果深化相位恢复稳定性理论；后续可推广到更多范数与非高斯测量。
+
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2026-2403_15337-high-harmonic-generation-by-bright-squeezed-vacuum", "2403.15337", "2604.05783", "BSV-driven HHG", "Berry 曲率", "COLTRIMS", "Nonlinear atomic tunnelling boosted by bright squeezed vacuum", "bright squeezed vacuum", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.05783-nonlinear-atomic-tunnelling-boosted-by-bright-squeezed-vacuu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

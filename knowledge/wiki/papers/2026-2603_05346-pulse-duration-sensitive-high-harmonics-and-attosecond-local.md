@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2603.05346", "Pulse-duration-sensitive high harmonics and attosecond locally-chiral light from a chiral crystal", "TDDFT", "Weyl semimetal", "三步模型", "含时密度泛函", "固体HHG", "固体高次谐波", "圆二色性", "强场驱动", "拓扑绝缘体", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2603.05346-pulse-duration-sensitive-high-harmonics-and-attosecond-local.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -39,6 +39,12 @@ merged_from: ["wiki/papers/2603.05346.md"]
 
 ---
 
+补充说明（去重合并自重复段）：
+核心问题：驱动脉冲的时域持续时间（pulse duration）能否成为调控固体 HHG 光子能量截止（cutoff）与偏振特性的新自由度？
+论文中心论点：在手性拓扑 Weyl 半金属 RhSi 中，长脉冲相对短脉冲更显著地促进向高导带的跃迁，从而把 HHG 拓展到更高光子能量；
+且 RhSi 的手性晶体对称性使产生阿秒时间尺度的局域手性光（locally chiral light）成为可能，并呈现强烈的圆二色性。
+
+
 ## 研究背景（Background）
 **HHG 发展脉络**：从原子/分子气体（经典三步模型：隧穿电离→加速→复合）到固态晶体（带内 intraband + 带间 interband 机制）。固态 HHG 的截止能通常由带间动力学决定，即复合时最大电子-空穴能量差。多重平台（multiple plateaus）来自更高导带的高能跃迁。
 
@@ -51,6 +57,13 @@ merged_from: ["wiki/papers/2603.05346.md"]
 **研究动机**：将手性外尔半金属 RhSi 作为双目标平台：（i）揭示脉冲持续时间对多带耦合固体 HHG 的调控机制；（ii）证明晶体结构手性可转化为局域手性 HHG。
 
 ---
+
+补充说明（去重合并自重复段）：
+背景：固体 HHG 由带内加速（intraband）与电子-空穴复合（interband recombination）共同贡献；
+近年来 Weyl/Dirac 半金属因丰富多带结构成为研究强场响应的优选平台。
+现有工作多关注驱动波长、强度、椭偏率对 HHG 的影响，对脉冲持续时间这一参数的专门研究在 Weyl 半金属中仍较新。
+RhSi 作为手性空间群（chiral space group）原型 Weyl 半金属，其多重带交叉（multiple band crossings）为高能 HHG 提供通道，区别于传统半导体 Si（中等带隙）和大带隙绝缘体 MgO（受限）。
+
 
 ## 研究方法（Methods）
 **计算方法**：含时密度泛函理论（TDDFT），使用规范不变的体积积分（见 Supplemental Material）。
@@ -73,7 +86,11 @@ merged_from: ["wiki/papers/2603.05346.md"]
 
 ---
 
-## 主要发现与核心结论
+补充说明（去重合并自重复段）：
+全理论计算（基于含时密度泛函理论 TDDFT 及其衍生方法）。
+基础方法：含时模拟驱动脉冲—物质相互作用，比较不同脉冲持续时间（短 vs 长脉冲）下 Si、MgO、RhSi 三类体系的高次谐波谱。
+HHG 选择规则分析：对 RhSi 的手性晶体对称性推导偏振/手性 HHG 选择规则，刻画驱动脉冲螺旋度（helicity）与晶体手性匹配/反匹配时的 3D 局域电场不对称瞬态扭转（asymmetric instantaneous torsion）。
+
 
 ### 1. 脉冲持续时间决定 HHG 截止能
 
@@ -135,7 +152,6 @@ merged_from: ["wiki/papers/2603.05346.md"]
 
 ---
 
-## 潜在研究方向（Future Directions）
 ### 理论与模型局限
 
 1. **少带模型的失效**：受激阶梯电子机制涉及高导带激发，意味着少带理论模型（如 2-带或 3-带模型）将无法捕捉此类高激发路径，需要**多带耦合模型**才可准确描述 RhSi 类材料的 HHG。
@@ -214,21 +230,11 @@ merged_from: ["wiki/papers/2603.05346.md"]
 
 ### general-moire-strong-field-probe-20260726
 
-### 研究问题（Research Question）
-核心问题：驱动脉冲的时域持续时间（pulse duration）能否成为调控固体 HHG 光子能量截止（cutoff）与偏振特性的新自由度？论文中心论点：在手性拓扑 Weyl 半金属 RhSi 中，长脉冲相对短脉冲更显著地促进向高导带的跃迁，从而把 HHG 拓展到更高光子能量；且 RhSi 的手性晶体对称性使产生阿秒时间尺度的局域手性光（locally chiral light）成为可能，并呈现强烈的圆二色性。
-
-### 研究背景（Background）
-背景：固体 HHG 由带内加速（intraband）与电子-空穴复合（interband recombination）共同贡献；近年来 Weyl/Dirac 半金属因丰富多带结构成为研究强场响应的优选平台。现有工作多关注驱动波长、强度、椭偏率对 HHG 的影响，对脉冲持续时间这一参数的专门研究在 Weyl 半金属中仍较新。RhSi 作为手性空间群（chiral space group）原型 Weyl 半金属，其多重带交叉（multiple band crossings）为高能 HHG 提供通道，区别于传统半导体 Si（中等带隙）和大带隙绝缘体 MgO（受限）。
-
-### 研究方法（Methods）
-全理论计算（基于含时密度泛函理论 TDDFT 及其衍生方法）。基础方法：含时模拟驱动脉冲—物质相互作用，比较不同脉冲持续时间（短 vs 长脉冲）下 Si、MgO、RhSi 三类体系的高次谐波谱。HHG 选择规则分析：对 RhSi 的手性晶体对称性推导偏振/手性 HHG 选择规则，刻画驱动脉冲螺旋度（helicity）与晶体手性匹配/反匹配时的 3D 局域电场不对称瞬态扭转（asymmetric instantaneous torsion）。
-
 ### 主要发现与核心结论（Main Results）
 关键发现：① 脉冲持续时间效应在常规半导体 Si 中存在，在大带隙绝缘体 MgO 中受抑制，而在 RhSi 中最为显著——长脉冲更有效激发高导带跃迁，将 HHG 截止能量向上拓展。② 在 RhSi 中揭示 HHG 选择规则，使阿秒局域手性光的合成在对称性层面可行；3D 局域电场呈现不对称瞬态扭转（阿秒时间尺度）。③ 当驱动螺旋度与晶体手性同向或反向时，出现强烈圆二色性（circular dichroism）。核心结论：手性 Weyl 半金属兼具高能 HHG 通道和阿秒局域手性光产生能力，可作为手性紧凑光源和光波驱动拓扑电子学的研究平台。
 
 ### 潜在研究方向（Future Directions）
 局限/开放问题：① 论文为纯理论预测，缺乏实验对照（特别是 RhSi 中阿秒局域手性光与圆二色性的直接测量）。② 选择规则虽被推导，但具体实验几何（驱动方向、晶体取向、椭偏率扫描）的最优配置尚未给出系统指南。④ 高导带跃迁机制的微观图像（多光子 vs 多带耦合）需要更细致的能带分辨分析。对课题的意义：脉冲持续时间是相对低成本且实验易实现的 HHG 调控维度，与转角、波长、椭偏率等并列；手性 Weyl 半金属为"强场 + 拓扑 + 阿秒"交汇的新材料平台，与课题 moiré 强场探测框架互补。
-
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->

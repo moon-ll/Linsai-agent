@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2601.19105", "Berry 曲率", "CrSb", "DFT计算", "Lifshitz-Kosevich公式", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "强场高次谐波", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2601.19105-altermagnetic-spin-split-fermi-surfaces-in-crsb-revealed-by.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

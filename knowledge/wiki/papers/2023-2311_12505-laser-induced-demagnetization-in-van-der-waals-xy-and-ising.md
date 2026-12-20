@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "Laser-induced Demagnetization in van der Waals XY- and Ising-like Antiferromagnets NiPS3 and FePS3", "MnPS3", "general-berry-mnps3-rashba-20260816", "pump-probe", "固体HHG", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2023-2311.12505-laser-induced-demagnetization-in-van-der-waals-xy-and-ising.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

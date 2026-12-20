@@ -2,9 +2,9 @@
 title: "Observation of light-driven band structure via multiband high-harmonic spectroscopy"
 type: "papers"
 created: "2026-10-16T10:53:32Z"
-updated: "2026-10-16T10:54:25Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["deepxiv-论文库", "高次谐波", "光场驱动能带", "多带光谱学", "MgO", "双色场HHG", "NSFC-强场超快"]
-related: ["Floquet能带工程", "Kronig-Penney模型", "Landau-Zener跃迁", "general-houston-kronig-penney-landau-zener-20261004", "pump-probe", "固体高次谐波", "强场多带耦合", "强场超快", "能带重整化"]
+related: ["Floquet能带工程", "Kronig-Penney模型", "Landau-Zener跃迁", "general-houston-kronig-penney-landau-zener-20261004", "pump-probe", "固体高次谐波", "强场多带耦合", "强场超快", "相干声子", "瞬态吸收光谱", "能带重整化"]
 source_raw: "2023-2309.00734-observation-of-light-driven-band-structure-via-multiband-hig.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -60,19 +60,6 @@ review_status: "pending"
 - 评分：deepxiv score 0.82（pool / unread）
 - 备注：当前仅基于摘要级元数据，多条技术细节需补充正文/补充材料后重写核心要点段落，confidence 暂定 0.55。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet能带工程]]
-- [[Kronig-Penney模型]]
-- [[Landau-Zener跃迁]]
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[pump-probe]]
-- [[固体高次谐波]]
-- [[强场多带耦合]]
-- [[强场超快]]
-- [[能带重整化]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -89,3 +76,19 @@ review_status: "pending"
 **适用边界**：摘要级（confidence 0.55）；具体反推方案（谐波强度拐点/ellipticity 各向异性/边带能量偏移）与谐波相位指纹未披露；多带逆问题反演唯一性受带间纠缠限制；Floquet 稳态图像与 Landau-Zener 非绝热贡献在谱上的区分待正文；双色长脉冲极限，无泵浦-探测时间分辨。
 **代表作**：arXiv:2309.00734（Pisanty et al., 2023）
 *方法卡回补 2026-10-16*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet能带工程]]
+- [[Kronig-Penney模型]]
+- [[Landau-Zener跃迁]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[pump-probe]]
+- [[固体高次谐波]]
+- [[强场多带耦合]]
+- [[强场超快]]
+- [[相干声子]]
+- [[瞬态吸收光谱]]
+- [[能带重整化]]
+<!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-10-25T19:01:40Z"
 tags: []
 related: ["三步模型", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2025-2512.05127-bayesian-optimization-and-convolutional-neural-networks-for.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

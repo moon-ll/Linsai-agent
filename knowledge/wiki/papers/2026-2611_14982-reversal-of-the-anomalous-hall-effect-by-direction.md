@@ -2,9 +2,9 @@
 title: "Reversal of the Anomalous Hall Effect by Directional In-Plane Electric Field in Strained Bilayer MoO"
 type: "papers"
 created: "2026-11-25T10:52:07Z"
-updated: "2026-11-25T11:01:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["能谷电子学", "反常霍尔效应", "应变调控", "贝里曲率", "自旋劈裂"]
-related: ["Berry curvature", "valleytronics", "二维磁性材料", "反常霍尔效应", "应变工程", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "谷极化", "高次谐波产生"]
+related: ["Berry curvature", "Berry 曲率", "valleytronics", "二维磁性材料", "反常霍尔效应", "应变工程", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "谷极化", "高次谐波产生"]
 source_raw: "2026-2611.14982-reversal-of-the-anomalous-hall-effect-by-direction.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,6 +46,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[Berry curvature]]
+- [[Berry 曲率]]
 - [[valleytronics]]
 - [[二维磁性材料]]
 - [[反常霍尔效应]]

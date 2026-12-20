@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2604.27342", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2604.27342-ultrafast-sliding-ferroelectric-switching-in-bilayer-hexagon.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

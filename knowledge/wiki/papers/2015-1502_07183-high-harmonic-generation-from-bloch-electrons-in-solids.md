@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["TDSE", "固体HHG", "固体高次谐波", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2015-1502.07183-high-harmonic-generation-from-bloch-electrons-in-solids.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

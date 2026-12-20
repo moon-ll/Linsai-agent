@@ -2,9 +2,9 @@
 title: "Fluctuation-driven multi-step charge density wave melting in monolayer TiSe2"
 type: "papers"
 created: "2026-11-22T05:13:44Z"
-updated: "2026-11-22T05:24:53Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["CDW", "TiSe2", "机器学习势", "分子动力学", "相变动力学"]
-related: ["单层TiSe2 CDW", "层间耦合", "强场超快", "强场超快泵浦探测", "手性3Q序", "泵浦探测", "相干声子", "非平衡相变", "非线性光学"]
+related: ["单层TiSe2 CDW", "层间耦合", "强场超快", "强场超快泵浦探测", "手性3Q序", "泵浦探测", "电荷密度波", "相干声子", "非平衡相变", "非线性光学"]
 source_raw: "2026-2604.20355-fluctuation-driven-multi-step-charge-density-wave-melting-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,6 +51,7 @@ review_status: "pending"
 - [[强场超快泵浦探测]]
 - [[手性3Q序]]
 - [[泵浦探测]]
+- [[电荷密度波]]
 - [[相干声子]]
 - [[非平衡相变]]
 - [[非线性光学]]

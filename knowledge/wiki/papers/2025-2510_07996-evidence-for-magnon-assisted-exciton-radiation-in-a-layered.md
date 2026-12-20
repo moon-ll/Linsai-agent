@@ -6,7 +6,7 @@ updated: "2026-10-26T04:57:54Z"
 tags: []
 related: ["交变磁体", "强场驱动", "磁振子-声子耦合", "自由电子激光", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2025-2510.07996-evidence-for-magnon-assisted-exciton-radiation-in-a-layered.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

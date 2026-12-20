@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2501.03061", "Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "含时密度泛函", "固体高次谐波", "实时含时密度泛函理论", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2501.03061-large-scale-finite-temperature-real-time-time-dependent-dens.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -111,6 +111,26 @@ arXiv ID 2501.03061 的检索结果与课题 "general-moire-strong-field-probe-2
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+有限温度下真实材料的杂化泛函实时 TDDFT 计算昂贵，平行输运规范（最优规范）此前限于低温带隙体系——如何加速此类有限温度计算是本文问题。
+
+## 研究背景
+
+有限温度超快电子现象需高精度 rt-TDDFT，但最优规范下的计算成本限制其应用。
+
+## 研究方法
+
+提出平行输运-隐式中点（PT-IM）方法：在平面波代码 PWDFT 中实现杂化泛函 PT-IM 并在 GPU/ARM 平台优化；提出对角化方法降低计算/通信复杂度，用自适应压缩交换（ACE）降低最昂贵的 Fock 交换算符频率，并用 ring-based 方法与共享内存重叠通信。
+
+## 主要发现与核心结论
+
+在 PWDFT 中实现三维 PT-IM，使杂化泛函有限温度 rt-TDDFT 模拟可行；对角化使复杂度接近纯态水平，ACE 显著降低 Fock 交换频率，架构优化大幅降低通信负载并重叠计算通信，整体显著加速。
+
+## 潜在研究方向
+
+该方法可用于有限温度真实材料的超快第一性原理模拟；后续可推广到更大体系与更广温度。
+
 ## 关联概念
 
 - [[2501.03061]]

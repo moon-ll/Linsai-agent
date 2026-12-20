@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2606.16676", "Berry 曲率", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒条纹相机", "非线性光学"]
 source_raw: "2026-2606.16676-optical-vortex-probe-of-loop-current-chirality-in-moiré-mate.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

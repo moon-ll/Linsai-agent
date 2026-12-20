@@ -6,7 +6,7 @@ updated: "2026-10-31T11:43:20Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒条纹相机", "非线性光学"]
 source_raw: "2024-2410.22593-highly-tunable-moiré-superlattice-potentials-in-twisted-hexa.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

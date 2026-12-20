@@ -2,9 +2,9 @@
 title: "Quantum twisting microscopy as a momentum-resolved probe of quantum geometry and sublattice symmetries"
 type: "papers"
 created: "2026-11-22T04:59:42Z"
-updated: "2026-11-22T05:24:53Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["quantum-twisting-microscopy", "moire", "quantum-geometry", "sublattice-symmetry", "scanning-probe"]
-related: ["Berry 曲率", "层间耦合", "强场超快", "强场超快探针", "强场驱动", "转角摩尔体系", "量子几何", "量子度规", "量子度规张量", "量子扭转显微术（QTM）", "非线性光学"]
+related: ["Berry 曲率", "层间耦合", "强场超快", "强场超快探针", "强场驱动", "转角摩尔体系", "量子几何", "量子几何张量", "量子度规", "量子度规张量", "量子扭转显微术（QTM）", "非线性光学"]
 source_raw: "2026-2610.08783-quantum-twisting-microscopy-as-a-momentum-resolved-probe-of.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,6 +49,7 @@ review_status: "pending"
 - [[强场驱动]]
 - [[转角摩尔体系]]
 - [[量子几何]]
+- [[量子几何张量]]
 - [[量子度规]]
 - [[量子度规张量]]
 - [[量子扭转显微术（QTM）]]

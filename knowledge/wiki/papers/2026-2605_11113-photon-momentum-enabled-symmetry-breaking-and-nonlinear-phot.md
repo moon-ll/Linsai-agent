@@ -2,9 +2,9 @@
 title: "Photon Momentum Enabled Symmetry Breaking and Nonlinear Photocurrents in the Centrosymmetric Dirac Semimetal PdTe"
 type: "papers"
 created: "2026-11-20T11:03:25Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["非线性光电流", "对称性破缺", "Dirac半金属", "光子动量", "强场超快"]
-related: ["NSFC-强场超快", "中心对称材料", "二阶非线性光学", "位移电流", "强场超快", "强场驱动", "瞬态量子相", "非线性光学"]
+related: ["NSFC-强场超快", "中心对称材料", "二阶非线性光学", "位移电流", "强场超快", "强场驱动", "瞬态量子相", "量子几何", "非线性光学"]
 source_raw: "2026-2605.11113-photon-momentum-enabled-symmetry-breaking-and-nonlinear-phot.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,5 +68,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场驱动]]
 - [[瞬态量子相]]
+- [[量子几何]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

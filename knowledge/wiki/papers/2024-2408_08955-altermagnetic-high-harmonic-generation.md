@@ -6,11 +6,12 @@ updated: "2026-11-15T15:09:22Z"
 tags: ["交变磁性", "高次谐波产生", "固体HHG", "超快自旋电子学", "非线性光学", "序参量超快读出"]
 related: ["2408.08955", "Altermagnetic high harmonic generation", "CrSb", "altermagnetism", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反铁磁超快动力学", "固体HHG", "固体高次谐波", "对称性选择定则", "广义序参量读出方案", "强场超快", "自旋分辨光谱", "自旋劈裂", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2408.08955-altermagnetic-high-harmonic-generation.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+read_status: "skimmed"
 ---
 
 # 交变磁性高次谐波产生（Altermagnetic High Harmonic Generation）精读笔记
@@ -73,6 +74,26 @@ has_fulltext: true
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+如何用光子链路把局域纠错的 neutral atom 阵列模块连接成大规模容错网络，使其在现有与近中期技术下可行，是本文要回答的问题。
+
+## 研究背景
+
+中性原子阵列与表面码各有优势，表面码近期被证明对边界噪声鲁棒；把二者与光量子网络结合、并给出容错阈值与速率估计仍缺系统方案。
+
+## 研究方法
+
+利用表面码对边界噪声鲁棒性的理论结果，结合原子阵列逻辑量子比特与光量子网络技术，分析实现容错的门与 Bell 对错误率条件，并评估用透镜、单光腔或腔阵列实现互连时的 Bell 对生成速率。
+
+## 主要发现与核心结论
+
+在局域两比特 Rydberg 门错误率低于 1%、非局域 Bell 对错误率低于 10% 时即可满足容错条件，无需蒸馏或时空开销；用透镜/单腔/腔阵列可实现 1-50 MHz 的 Bell 对生成率，对应纠错周期 25-2000 kHz，高端速率足以支持 100 kHz 逻辑时钟。
+
+## 潜在研究方向
+
+该方案给出基于近中期技术的容错扩展路径；后续可优化远程纠缠保真度与速率、并在多模块实验中验证纠错周期。
+
 ## 关联概念
 
 - [[2408.08955]]

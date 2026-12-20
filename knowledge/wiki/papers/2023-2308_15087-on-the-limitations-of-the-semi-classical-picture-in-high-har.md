@@ -1,10 +1,10 @@
 ---
 title: "高次谐波产生中半经典图像的局限"
-type: "paperscreated: \\\\\\\"2026-10-21T18:54:19Z"
+type: "paperscreated: \\\\\\\\\"2026-10-21T18:54:19Z"
 created: "2026-10-21T18:54:55Z"
-updated: "2026-10-31T11:41:18Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["高次谐波产生", "强场超快光学", "半经典模型", "量子修正"]
-related: ["HHG三步模型", "SFA框架", "三步模型", "强场光学", "强场超快", "强场超快光学", "强场驱动", "超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG三步模型", "SFA框架", "三步模型", "亮压缩真空", "强场光学", "强场超快", "强场超快光学", "强场驱动", "超快光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2308.15087-on-the-limitations-of-the-semi-classical-picture-in-high-har.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,6 +87,7 @@ review_status: "pending"
 - [[HHG三步模型]]
 - [[SFA框架]]
 - [[三步模型]]
+- [[亮压缩真空]]
 - [[强场光学]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -2,9 +2,9 @@
 title: "Berry curvature quadrupole induced third-order anomalous Hall effect in altermagnetic KV2Se2O"
 type: "papers"
 created: "2026-11-20T10:54:47Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["交错磁", "反常霍尔效应", "贝里曲率四极矩", "非线性输运", "KV2Se2O"]
-related: ["Berry curvature dipole", "d波磁性", "反常霍尔效应", "强场超快", "强场超快光学", "瞬态量子相", "贝里曲率", "非线性光学", "高阶霍尔效应"]
+related: ["Berry curvature dipole", "d波磁性", "反常霍尔效应", "强场超快", "强场超快光学", "瞬态量子相", "自旋劈裂", "贝里曲率", "量子几何", "非线性光学", "高阶霍尔效应"]
 source_raw: "2026-2610.41274-berry-curvature-quadrupole-induced-third-order-anomalous-hal.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,7 +70,9 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[瞬态量子相]]
+- [[自旋劈裂]]
 - [[贝里曲率]]
+- [[量子几何]]
 - [[非线性光学]]
 - [[高阶霍尔效应]]
 <!-- /linsai-wikilinks -->

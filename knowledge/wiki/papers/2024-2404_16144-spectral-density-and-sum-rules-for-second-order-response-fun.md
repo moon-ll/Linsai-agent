@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2404.16144", "A", "B", "C", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "二次谐波产生(SHG)", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2404.16144-spectral-density-and-sum-rules-for-second-order-response-fun.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

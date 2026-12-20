@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i", "2607.19937", "Berry 曲率", "Revealing quantum geometry effects in magic angle twisted bilayer graphene using the circular photogalvanic effect", "general-mos2-20260905", "交变磁体", "位移电流", "反常速度", "反常霍尔效应", "强关联体系", "强场泵浦-探测", "强场超快", "强场驱动", "电荷密度波", "能谷极化", "范德华异质结", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2606.06389-revealing-quantum-geometry-effects-in-magic-angle-twisted-bi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "Twist and strain identification in moiré heterostructures", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2609.09611-twist-and-strain-identification-in-moiré-heterostructures.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

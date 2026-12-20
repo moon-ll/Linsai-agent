@@ -2,9 +2,9 @@
 title: "Tracking the Catastrophic Collapse of Hybrid Exciton-Phonon Order in a Quantum Material"
 type: "papers"
 created: "2026-11-24T10:52:47Z"
-updated: "2026-11-24T11:01:15Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["1T-TiSe2", "激子-声子耦合", "CDW", "飞秒泵浦-探测", "非平衡相变"]
-related: ["CDW 崩塌动力学", "含时密度泛函", "强场超快", "激子-声子杂化序", "超快电子-晶格解耦"]
+related: ["CDW 崩塌动力学", "arpes", "含时密度泛函", "强场超快", "激子-声子杂化序", "电荷密度波", "超快电子-晶格解耦"]
 source_raw: "2025-2512.12564-tracking-the-catastrophic-collapse-of-hybrid-exciton-phonon.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -42,8 +42,10 @@ review_status: "pending"
 ## 关联概念
 
 - [[CDW 崩塌动力学]]
+- [[arpes]]
 - [[含时密度泛函]]
 - [[强场超快]]
 - [[激子-声子杂化序]]
+- [[电荷密度波]]
 - [[超快电子-晶格解耦]]
 <!-- /linsai-wikilinks -->

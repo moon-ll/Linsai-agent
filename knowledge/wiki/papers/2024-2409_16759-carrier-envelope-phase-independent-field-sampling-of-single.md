@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["CEP稳定", "强场超快", "强场超快光学", "强场驱动", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2409.16759-carrier-envelope-phase-independent-field-sampling-of-single.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["A", "B", "Controlling photoexcited electron spin by light polarization in ultrafast-pumped altermagnets", "CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "层间耦合", "强场驱动", "强场高次谐波", "相干控制", "自旋劈裂", "莫尔超晶格", "贝里联络", "超快磁光", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2504.01640-controlling-photoexcited-electron-spin-by-light-polarization.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2503.13140", "CrSb", "MnPS3", "交变磁体", "位移电流", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2503.13140-giant-spin-shift-current-in-two-dimensional-altermagnetic-mu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

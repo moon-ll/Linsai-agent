@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2607.28441", "arpes", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "低阶谐波窗口（1-4 阶）", "反常霍尔效应", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "量子几何"]
 source_raw: "2026-2607.28441-heteroepitaxial-altermagnetic-mnte-thin-films-on-inp111-with.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

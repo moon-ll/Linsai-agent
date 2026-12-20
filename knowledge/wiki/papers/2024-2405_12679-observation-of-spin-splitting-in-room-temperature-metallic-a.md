@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2405.12679", "CrSb", "Observation of Spin splitting in Room-Temperature Metallic Antiferromagnet CrSb", "arpes", "dmft", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "反铁磁自旋电子学", "固体高次谐波", "强场超快", "强场驱动", "相干声子", "自旋劈裂", "非线性光学"]
 source_raw: "2024-2405.12679-observation-of-spin-splitting-in-room-temperature-metallic-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

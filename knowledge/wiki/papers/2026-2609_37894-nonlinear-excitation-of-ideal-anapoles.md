@@ -2,9 +2,9 @@
 title: "Nonlinear Excitation of Ideal Anapoles"
 type: "papers"
 created: "2026-11-17T10:56:04Z"
-updated: "2026-11-17T11:21:26Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["anapole", "SHG", "非线性光学", "多极展开", "纳米光子学"]
-related: ["Mie 散射", "SHG", "anapole 态", "强场超快", "非线性张量"]
+related: ["Mie 散射", "SHG", "anapole 态", "强场超快", "非线性光学", "非线性张量"]
 source_raw: "2026-2609.37894-nonlinear-excitation-of-ideal-anapoles.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -39,15 +39,6 @@ review_status: "pending"
 - 原始材料：2026-2609.37894-nonlinear-excitation-of-ideal-anapoles.md
 - 蒸馏时间：2026-11-17T10:56:04Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Mie 散射]]
-- [[SHG]]
-- [[anapole 态]]
-- [[强场超快]]
-- [[非线性张量]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -73,3 +64,14 @@ review_status: "pending"
 **适用边界**：适用于具备非零二阶非线性张量非对角元的介电/半导体纳米结构在弱-中等强度线偏振泵浦下的非共振 anapole 激励；强场损伤区及无二阶非线性的材料体系不适用。
 **代表作**：Kolkowski, Kaivola, Shevchenko et al., arXiv:2609.37894 (2026)
 *方法卡回补 2026-11-17*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Mie 散射]]
+- [[SHG]]
+- [[anapole 态]]
+- [[强场超快]]
+- [[非线性光学]]
+- [[非线性张量]]
+<!-- /linsai-wikilinks -->

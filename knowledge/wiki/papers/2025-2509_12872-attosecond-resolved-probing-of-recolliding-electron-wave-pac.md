@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2509.12872", "TDDFT", "general-moire-strong-field-probe-20260726", "pump-probe", "含时密度泛函", "固体HHG", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "贝里相位", "超快自旋动力学", "量子几何", "量子度规", "阿秒脉冲串", "高次谐波光谱学"]
 source_raw: "2025-2509.12872-attosecond-resolved-probing-of-recolliding-electron-wave-pac.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

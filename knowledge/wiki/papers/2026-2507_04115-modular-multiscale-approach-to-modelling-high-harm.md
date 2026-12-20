@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["BSV-driven HHG", "FROG", "TDSE", "三步模型", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2507.04115-modular-multiscale-approach-to-modelling-high-harm.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -106,6 +106,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+气体中高次谐波产生（HHG）的多尺度模拟涉及红外传播、微观响应与远场谐波辐射，通常需要多个工具拼接。本文要解决的是：提供一个模块化、用户导向的 HHG 模拟工具箱，把传播—微观—远场流程整合并提供接口与教程，便于本地与 HPC 部署。
+
+## 研究背景
+
+HHG 的宏观模拟需在宏观体积内求解微观 TDSE 并处理传播与衍射，计算复杂。已有代码常零散、缺统一接口。模块化和 Python 接口可降低使用门槛。
+
+## 研究方法
+
+工具箱实现：给出模块化 HHG 模拟工具箱首版，计算流程为 (1) 柱对称下单向 IR 脉冲传播，(2) 用 1D-TDSE 求解器在宏观体积各点求微观响应，(3) 用衍射积分获得远场谐波场；模块包括 CUPRAD（Fortran+MPI，IR 传播）、CTDSE（C 实现，1D-TDSE，带 Python 接口）；提供基于实验室条件的接口、教程与交互 Python 界面（PyI-CTDE）；模块可作独立应用运行。
+
+## 主要发现与核心结论
+
+给出可模块化运行的 HHG 模拟工具箱（CUPRAD/CTDSE 等），覆盖 IR 传播—微观响应—远场衍射完整流程，支持本地与 HPC、提供 Python 接口与教程。为气体 HHG 的多尺度模拟提供可用平台。
+
+## 潜在研究方向
+
+可把工具箱用于新气体/混合气体的 HHG 优化；可加入更多偏振/结构光传播；也可与本手册 HHG 理论方向结合做可复现数值实验。
+
 ## 关联概念
 
 - [[BSV-driven HHG]]

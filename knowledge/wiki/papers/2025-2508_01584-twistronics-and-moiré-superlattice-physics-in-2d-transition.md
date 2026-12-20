@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["general-mos2-20260905", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "滑动铁电", "自旋劈裂", "莫尔超晶格", "贝里联络", "量子几何", "量子度规"]
 source_raw: "2025-2508.01584-twistronics-and-moiré-superlattice-physics-in-2d-transition.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

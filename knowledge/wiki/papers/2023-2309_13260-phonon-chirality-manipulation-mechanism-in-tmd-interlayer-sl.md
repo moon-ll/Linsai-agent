@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "莫尔超晶格", "谷极化", "量子几何", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2309.13260-phonon-chirality-manipulation-mechanism-in-tmd-interlayer-sl.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -154,6 +154,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+手性声子的理论预言与首次实验验证均基于过渡金属硫族化物（TMD），操控其手性对研究手性声子意义重大。本文要用滑移铁电机制研究 TMD 中声子手性的操控。
+
+## 研究背景
+
+滑移铁电与手性声子是两个新兴领域，其联系尚未建立；层间滑移如何影响声子性质需第一性原理研究。
+
+## 研究方法
+
+用第一性原理计算研究双层与四层 MoS₂ 滑移铁电体中层间滑移对声子性质的不同影响；分析滑移对声子手性与 Berry 曲率的调控及其对温度梯度下声子角动量/磁化、磁场下声子 Hall 效应的影响。
+
+## 主要发现与核心结论
+
+滑移可调控声子手性与 Berry 曲率，进而影响温度梯度下的声子角动量/磁化与磁场下声子 Hall 效应；连接滑移铁电与手性声子两个领域，开辟通过滑移铁电机制操控 TMD 声子手性的新途径。
+
+## 潜在研究方向
+
+可实验用层间滑移调控声子手性；可研究声子 Hall 与热输运；可设计手性声子器件。
+
 ## 关联概念
 
 - [[Berry 曲率]]

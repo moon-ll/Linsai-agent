@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2508.19020", "Berry 曲率", "general-attosecond-streaking-20260822", "光致相变", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "波荡器", "相干控制", "自由电子激光", "莫尔超晶格", "超快自旋动力学", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.19020-spatiotemporal-shaping-of-attosecond-x-rays-with-time-depend.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

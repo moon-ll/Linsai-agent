@@ -73,13 +73,6 @@ merged_from: ["wiki/papers/2408.03105.md"]
 
 ---
 
-## 研究问题（Research Question）
-
-（需补充——论文摘要未收录）
-
-
-## 研究背景（Background）
-
 ### general-bsv-driven-hhg-quantum-20260726
 - 核心结论：实验通过二阶谐波场调控 tunneling barrier，在 HHG 中观测复 Berry phase；提取出源自隧穿耗散的虚部 Berry phase，证明其与量子度规/Berry curvature 的直接关联。
 - 与课题关联：为 §6.6 反演协议（QEF/QF）"HHG 谱→量子几何量反演"提供方法学先例；§6.1 (2) Faeyrman 反演范式引用。
@@ -90,11 +83,13 @@ merged_from: ["wiki/papers/2408.03105.md"]
 ## 深度解析
 
 ### 研究问题（Research Question）
-
 Gap: Berry 相位通常在闭合回路实参数空间中定义(实数值), 开放系统/隧穿势垒下的复值几何相位(虚部 = 波包振幅的耗散)此前只在非厄米自旋系统/量子退相干理论中提出, 从未在凝聚态中实验观测. Contributions: 首次在凝聚态强场体系中实验观测复值 Berry 相位 — 把几何相位与隧穿两个量子现象积分. 用双色场(基频+二次谐波)以阿秒精度操纵隧穿势垒, 测量电子在光周期一小段内隧穿时积累的虚 Berry 相位. 在石英(quartz)中沿 Gamma-K 与 Gamma-K' 方向分辨虚 Berry 相位的角依赖, 观察到 pi 相移(Berry connection 符号翻转), 与晶体对称性一致. 扩展固体强场光计量到拓扑量子现象.
 
-### 研究背景（Background）
+补充说明（去重合并自重复段）：
+（需补充——论文摘要未收录）
 
+
+### 研究背景（Background）
 直接命中课题 A(action phase 迁移)的核心物理且提供关键扩展方向. (1) sigma_solid 的复值化: 课题 A Step 2 定义的量子副驱动 E_sub 扰动相位 sigma_solid, 本文在石英中测的正是隧穿势垒被双色场调制的虚相位响应 — 两者是同一框架的实/虚分量. 林赛课题 A 的推导可以平行扩展: sigma_solid -> sigma_solid^re + i*sigma_solid^im, 势垒调制项进 TDP/隧穿通道. (2) 与 MgO+THz 双色实验(2606.02238, 林赛已深读)方法同构: 都是双色场扰动+谐波读出, 只是本文扰动在势垒(虚), 2606.02238 扰动在电子轨迹(实 Berry 相位). 两篇组合 = 双色谐波相位谱学的完整工具箱. (3) Weizmann Dudovich 组 + MBI Ivanov/Smirnova + Jimenez-Galan: 固体 HHG 理论-实验核心圈, 林赛强场社区第一梯队, 其方法学(谐波段比值提取几何量)值得吸收进课题 A 的实验设计. (4) quartz 的 pi 相移(Gamma-K vs Gamma-K')与 TMD 谷间反号结构同构 — 课题 D(valley-selective sigma_solid)的实验预演: 若在 WSe2 上做同样双色扫描, 谷间虚相位差比石英更极端. (5) 局限: 石英无强拓扑; 虚相位绝对值小(tanh 展开 ~0.02 量级); 双色场对势垒的调制假设绝热(瞬时势垒图像).
 
 ### 研究方法（Methods）

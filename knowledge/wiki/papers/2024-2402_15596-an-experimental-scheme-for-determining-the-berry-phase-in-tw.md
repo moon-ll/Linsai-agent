@@ -2,11 +2,11 @@
 title: "2024-2402_15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw"
 type: "papers"
 created: "2026-09-27T03:41:30Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["2402.15596", "A", "B", "交变磁体", "强场泵浦-探测", "强场超快", "强场驱动", "量子几何", "量子度规", "高次谐波产生"]
+related: ["2402.15596", "A", "B", "交变磁体", "强场泵浦-探测", "强场超快", "强场驱动", "贝里相位", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2024-2402.15596-an-experimental-scheme-for-determining-the-berry-phase-in-tw.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -121,6 +121,7 @@ digest_level: "fulltext"
 - [[强场泵浦-探测]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[贝里相位]]
 - [[量子几何]]
 - [[量子度规]]
 - [[高次谐波产生]]

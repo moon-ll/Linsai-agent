@@ -2,13 +2,14 @@
 title: "2019-1905.05205-disorder-effects-on-the-origin-of-high-order-harmonic-genera"
 type: "papers"
 created: "2026-11-01T16:09:56Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-12-10T17:46:49Z"
 tags: []
-related: ["Floquet-Keldysh-Green函数", "high-order-harmonic-generation", "固体HHG", "布洛赫电子", "高次谐波产生"]
+related: ["Floquet-Keldysh-Green函数", "high-order-harmonic-generation", "固体HHG", "固体高次谐波", "固体高次谐波产生", "布洛赫电子", "强场超快", "高次谐波产生"]
 source_raw: "2019-1905.05205-disorder-effects-on-the-origin-of-high-order-harmonic-genera.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
+read_status: "skimmed"
 ---
 
 • # Disorder Effects on the Origin of High-Order Harmonic Generation in Solids
@@ -52,11 +53,29 @@ digest_level: "abstract"
 *方法卡回补 2026-11-01*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+固体高次谐波产生（HHG）的电流谐波分量是辐射源，但晶格无序会如何改变这些谐波？本文追问：当散射中心在布拉菲格子附近涨落时，电流的第 n 次谐波由哪些物理过程构成？随无序度增加，谐波是单调衰减还是趋于某个非零极限？这直指"晶体周期性对固体 HHG 是否必要"这一根本问题。
+
+## 研究背景（Background）
+原子气体 HHG 中，原子的空间位置无关紧要——单个原子的电离与复合决定辐射。固体 HHG 则依赖晶格势：电子在周期势中形成扩展 Bloch 态，带内/带间动力学主导谐波。两者对"晶格有序度"的依赖截然不同，但缺乏统一的理论框架把有序-无序作为连续参数扫过，观察谐波的演化。
+
+## 研究方法（Data & Method）
+考虑非相互作用电子耦合激光场，晶格势的散射中心围绕布拉菲格子涨落（用无序参数 σ 描述）。以 Floquet-Keldysh 格林函数做微扰展开：无势场时电子处于 Volkov 态、无谐波电流；开启弱势后，把谐波电流 ⟨jₙ⟩ 按散射事件分解。微扰论给出 ⟨jₙ⟩ = 相干部分 jₙ^C（两个不同格点 a≠b 的双散射，保留相位相干）+ 非相干部分 jₙ^IC（同一格点 a=b 的散射，相位随机平均）。随 σ 变化追踪两项消长。
+
+## 主要发现与核心结论（Findings）
+无无序（σ=0，完美周期晶格）时，相干部分 jₙ^C 最大、非相干部分 jₙ^IC 为零——谐波完全来自扩展 Bloch 态的相干双散射。随 σ 增大，jₙ^C 下降、jₙ^IC 上升，总谐波电流先快速衰减，随后趋近一个非零平台（非相干散射贡献的残余）。核心结论：固体 HHG 的强弱取决于晶格周期性所建立的扩展 Bloch 态——这与原子气体 HHG（个体原子位置无关）形成鲜明对照，凸显了"固体 HHG 本质上是相干晶格效应"。
+
+## 潜在研究方向（Open Questions）
+其一，把微扰框架推广到强无序/强场非微扰区，检验相干-非相干转变是否出现普适标度；其二，实验上以可控缺陷密度（如离子注入、合金化）扫过 σ，测量谐波幅度衰减曲线验证 jₙ^C/jₙ^IC 的预测；其三（强场超快关联），这为"固体 HHG 作为晶格有序度探针"提供了理论依据——谐波衰减率可反推样品无序程度，对强场器件材料的品质表征有直接价值；但微扰论仅在弱势成立，强场下 Bloch 振荡与无序的耦合需另建模型。
+
 ## 关联概念
 
 - [[Floquet-Keldysh-Green函数]]
 - [[high-order-harmonic-generation]]
 - [[固体HHG]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[布洛赫电子]]
+- [[强场超快]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

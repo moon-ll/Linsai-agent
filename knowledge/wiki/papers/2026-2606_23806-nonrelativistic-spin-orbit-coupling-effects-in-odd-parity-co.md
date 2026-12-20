@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2606.23806", "general-order-parameter-ultrafast-readout-20260727", "固体HHG", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2606.23806-nonrelativistic-spin-orbit-coupling-effects-in-odd-parity-co.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:15Z"
 tags: []
 related: ["general-mos2-20260905", "强场泵浦-探测", "强场驱动", "泵浦探测", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2609.02340-room-temperature-local-strain-control-of-moiré-excitons-in-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

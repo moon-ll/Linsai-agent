@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["TDDFT", "交变磁体", "强场电离", "强场超快", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2024-2411.16607-review-of-the-foundations-of-time-dependent-density-function.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -91,6 +91,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+TDDFT 被视为处理多电子体系时间演化的严格框架——其形式基础（Runge-Gross 定理与作用积分泛函驻值原理）是否成立，是本文批判性分析问题。
+
+## 研究背景
+
+RG 基础约 30 年前即被发现问题并被弃用，但缺乏结论性分析。
+
+## 研究方法
+
+详细梳理对 TDDFT 的批评，分析 RG1 映射定理建立的作用积分泛函（AIF）驻值原理的有效性，评估替代方案的充分性。
+
+## 主要发现与核心结论
+
+结论是 RG 1984 基础无效、AIF 是不可修复的误构，目前没有对 TDDFT 的有效正当性证明，找到补救的期望也难以成立；呼吁正视这一基础危机。
+
+## 潜在研究方向
+
+该批判为 TDDFT 基础研究敲响警钟；后续需发展新的严格理论基础或明确其适用边界。
+
 ## 关联概念
 
 - [[TDDFT]]

@@ -2,9 +2,9 @@
 title: "光诱导1T-TiSe2手性电荷密度波的动力学与动量分布"
 type: "papers"
 created: "2026-11-21T11:07:16Z"
-updated: "2026-11-21T11:18:41Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["1T-TiSe2", "手性CDW", "超快X射线衍射", "圆二色性", "圆偏振泵浦", "手性训练"]
-related: ["光控手性", "圆二色性", "强场超快", "电荷密度波", "相干声子", "超快X射线衍射", "超快动力学"]
+related: ["光控手性", "圆二色性", "强场超快", "泵浦探测", "电荷密度波", "相干声子", "超快X射线衍射", "超快动力学"]
 source_raw: "2025-2502.02314-photo-induced-dynamics-and-momentum-distribution-of-chiral-c.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,6 +47,7 @@ review_status: "pending"
 - [[光控手性]]
 - [[圆二色性]]
 - [[强场超快]]
+- [[泵浦探测]]
 - [[电荷密度波]]
 - [[相干声子]]
 - [[超快X射线衍射]]

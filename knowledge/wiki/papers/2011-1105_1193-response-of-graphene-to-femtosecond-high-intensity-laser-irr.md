@@ -6,7 +6,7 @@ updated: "2026-10-25T18:57:01Z"
 tags: []
 related: ["1105.1193", "general-moire-strong-field-probe-20260726", "交变磁体", "层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2011-1105.1193-response-of-graphene-to-femtosecond-high-intensity-laser-irr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

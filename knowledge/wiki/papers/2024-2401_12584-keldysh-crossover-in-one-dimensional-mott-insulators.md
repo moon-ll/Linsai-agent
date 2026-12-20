@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2401.12584", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强关联体系", "强场驱动", "时间反演对称性破缺", "有限尺寸效应", "贝里联络", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2401.12584-keldysh-crossover-in-one-dimensional-mott-insulators.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

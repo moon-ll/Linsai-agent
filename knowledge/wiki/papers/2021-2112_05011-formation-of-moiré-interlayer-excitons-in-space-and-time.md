@@ -2,9 +2,9 @@
 title: "Formation of moiré interlayer excitons in space and time"
 type: "papers"
 created: "2026-11-27T10:56:46Z"
-updated: "2026-11-27T10:59:33Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["moiré exciton", "层间激子", "时间分辨动量显微镜", "twisted heterostructure", "超快动力学"]
-related: ["arpes", "moiré 超晶格", "time-resolved momentum microscopy", "层间激子", "强场超快", "强场超快光学", "强场超快探测", "莫尔超晶格"]
+related: ["arpes", "moiré 超晶格", "time-resolved momentum microscopy", "层间激子", "强场超快", "强场超快光学", "强场超快探测", "范德华异质结", "莫尔超晶格"]
 source_raw: "2021-2112.05011-formation-of-moiré-interlayer-excitons-in-space-and-time.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -52,5 +52,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场超快探测]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

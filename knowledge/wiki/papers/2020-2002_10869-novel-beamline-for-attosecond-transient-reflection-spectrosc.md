@@ -6,7 +6,7 @@ updated: "2026-10-31T05:34:39Z"
 tags: []
 related: ["CEP稳定", "FROG", "PLAN", "RABBIT", "RABBITT", "强场驱动", "相干声子", "量子几何", "阿秒科学"]
 source_raw: "2020-2002.10869-novel-beamline-for-attosecond-transient-reflection-spectrosc.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

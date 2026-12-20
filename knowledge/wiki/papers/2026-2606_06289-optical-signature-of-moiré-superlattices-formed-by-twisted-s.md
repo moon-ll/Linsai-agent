@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体HHG", "固体高次谐波", "层间剪切模", "强场超快", "强场超快光学", "强场驱动", "相干声子", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
 source_raw: "2026-2606.06289-optical-signature-of-moiré-superlattices-formed-by-twisted-s.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -125,6 +125,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+失配晶格界面形成的莫尔超晶格因带参数与电子/自旋/晶格相互作用高度可调而受关注；扭转钙钛矿氧化物可具强结构与势调制，但大扭转角下宏观区域的调制证据尚缺。本文要制备毫米级扭转氧化物双层并检验调制。
+
+## 研究背景
+
+需要证明扭转氧化物界面在大角度下仍存在结构/势调制及其可观测信号。
+
+## 研究方法
+
+作者用 RHEED 辅助 PLD 与化学剥离、转移、堆叠，从自支撑 SrTiO3 膜制备 36°（接近 Σ5 重合点阵条件）的毫米级扭转氧化物双层；用拉曼、分子动力学模拟、第二谐波产生与第一性原理表征。
+
+## 主要发现与核心结论
+
+观测到新的低频振动模，分子动力学模拟表明其拉曼活性被 SrO/TiO2 层间扭转界面的不对称性大幅增强；第一性原理显示该界面能量有利；界面强 SHG（与 SrTiO3 表面相当）佐证。
+
+## 潜在研究方向
+
+该工作证明大角度扭转氧化物双层中的宏观结构/势调制；后续可探索扭转角依赖与器件应用。
+
 ## 关联概念
 
 - [[Optical Signature of Moiré Superlattices Formed by Twisted SrTiO3 Membranes]]

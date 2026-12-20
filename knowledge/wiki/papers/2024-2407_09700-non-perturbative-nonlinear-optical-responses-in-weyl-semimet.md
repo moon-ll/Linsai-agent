@@ -54,6 +54,26 @@ review_status: "pending"
 *方法卡回补 2026-10-18*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+GPU4PySCF 是 PySCF 的 GPU 加速模块。本文要解决的是：实现其首个版本，提供含至 g 函数收缩基组的双电子排斥积分（ERI）GPU 实现（用 Rys 求积），并展示其在积分直接 Hartree–Fock（HF）Fock 构建与核梯度中的加速效果。
+
+## 研究背景
+
+量子化学工作流中 ERI 是计算瓶颈。GPU 加速可显著提升；Rys 求积是计算 ERI 的高效方法。
+
+## 研究方法
+
+实现与基准：实现 GPU4PySCF 首版——用 Rys 求积提供至 g 函数收缩基组的 ERI GPU 实现；展示如何在积分直接 HF 的 Fock 构建与核梯度中高效使用 ERI；在单张 NVIDIA A100 上做基准，与 PySCF 多线程 CPU、以及 GAMESS/QUICK 等 GPU 包比较。
+
+## 主要发现与核心结论
+
+GPU4PySCF 首版提供至 g 函数的 ERI GPU 实现及积分直接 HF/核梯度应用；相对 PySCF 多线程 CPU HF 实现约两个数量级加速，在单张 A100 上与 GAMESS、QUICK 等 GPU 包性能相当。
+
+## 潜在研究方向
+
+可把 GPU4PySCF 用于更大体系的 HF/DFT；可扩展到相关方法与响应性质；也可结合从头算分子动力学加速。
+
 ## 关联概念
 
 - [[TDSE]]

@@ -2,11 +2,11 @@
 title: "2025-2506_20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal"
 type: "papers"
 created: "2026-09-26T12:21:31Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["2506.20257", "TDSE", "固体HHG", "强场驱动"]
+related: ["2506.20257", "TDSE", "固体HHG", "强场驱动", "高次谐波产生"]
 source_raw: "2025-2506.20257-nonadiabatic-effect-in-high-order-harmonic-generation-reveal.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -107,4 +107,5 @@ digest_level: "fulltext"
 - [[TDSE]]
 - [[固体HHG]]
 - [[强场驱动]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

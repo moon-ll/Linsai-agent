@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2511.16086", "2603.15035", "CrSb", "arpes", "dmft", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2603.15035-loss-of-altermagnetic-order-and-smooth-restoration-of-kramer.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

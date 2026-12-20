@@ -2,9 +2,9 @@
 title: "Unconventional hysteretic transition in a charge density wave"
 type: "papers"
 created: "2026-11-24T04:55:14Z"
-updated: "2026-11-24T05:00:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["CDW", "hysteresis", "EuTe4", "非平衡相变", "超快光谱", "NSFC-强场超快"]
-related: ["X射线衍射", "charge density wave", "光电探测", "强场超快", "强场超快光学", "非平衡态相变"]
+related: ["X射线衍射", "charge density wave", "光电探测", "强场超快", "强场超快光学", "电荷密度波", "非平衡态相变"]
 source_raw: "2021-2106.09774-unconventional-hysteretic-transition-in-a-charge-density-wav.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,5 +46,6 @@ review_status: "pending"
 - [[光电探测]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[电荷密度波]]
 - [[非平衡态相变]]
 <!-- /linsai-wikilinks -->

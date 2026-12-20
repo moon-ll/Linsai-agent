@@ -2,9 +2,9 @@
 title: "Projection measurement of the comb basis through free-electron-photon interactions"
 type: "papers"
 created: "2026-12-01T04:55:34Z"
-updated: "2026-12-01T05:04:42Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["光波电子学", "自由电子量子信息", "PINEM", "非破坏性测量", "梳状基"]
-related: ["EELS", "EPR 纠缠", "PINEM", "bright squeezed vacuum", "亮压缩真空", "压缩真空", "强场超快", "强场驱动", "量子测量", "阿秒脉冲串"]
+related: ["EELS", "EPR 纠缠", "PINEM", "bright squeezed vacuum", "亮压缩真空", "压缩真空", "压缩真空态", "强场超快", "强场驱动", "明亮压缩真空", "量子测量", "阿秒脉冲串"]
 source_raw: "2026-2608.10831-projection-measurement-of-the-comb-basis-through-f.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,8 +53,10 @@ review_status: "pending"
 - [[bright squeezed vacuum]]
 - [[亮压缩真空]]
 - [[压缩真空]]
+- [[压缩真空态]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[明亮压缩真空]]
 - [[量子测量]]
 - [[阿秒脉冲串]]
 <!-- /linsai-wikilinks -->

@@ -2,11 +2,11 @@
 title: "2025-2504_09433-strong-altermagnetism-and-topological-features-in-a-two-dime"
 type: "papers"
 created: "2026-08-29T05:05:20Z"
-updated: "2026-10-31T11:44:56Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["Kubo公式", "arpes", "dmft", "pump-probe", "交变磁体", "反常速度", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "自旋劈裂", "范德华异质结", "莫尔超晶格", "贝里相位", "超快自旋动力学", "量子几何", "量子输运", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
+related: ["Berry 曲率", "Kubo公式", "MnPS3", "arpes", "dmft", "pump-probe", "交变磁体", "反常速度", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "自旋劈裂", "范德华异质结", "莫尔超晶格", "贝里相位", "超快自旋动力学", "量子几何", "量子输运", "阿秒瞬态吸收", "阿秒科学", "非线性光学"]
 source_raw: "2025-2504.09433-strong-altermagnetism-and-topological-features-in-a-two-dime.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -166,7 +166,9 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Kubo公式]]
+- [[MnPS3]]
 - [[arpes]]
 - [[dmft]]
 - [[pump-probe]]

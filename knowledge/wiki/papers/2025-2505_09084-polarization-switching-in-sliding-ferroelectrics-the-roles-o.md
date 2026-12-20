@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2505.09084", "Berry 曲率", "MnPS3", "PLAN", "general-berry-mnps3-rashba-20260816", "密度泛函微扰理论", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "滑动铁电", "莫尔超晶格", "贝里相位", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.09084-polarization-switching-in-sliding-ferroelectrics-the-roles-o.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

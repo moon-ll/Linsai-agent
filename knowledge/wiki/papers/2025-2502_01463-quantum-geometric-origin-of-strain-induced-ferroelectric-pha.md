@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2502.01463", "Berry 曲率", "key-transient-quantum-phase-optical-20260726", "交变磁体", "反常霍尔效应", "密度泛函微扰理论", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "相位匹配", "瞬态量子相变", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2025-2502.01463-quantum-geometric-origin-of-strain-induced-ferroelectric-pha.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

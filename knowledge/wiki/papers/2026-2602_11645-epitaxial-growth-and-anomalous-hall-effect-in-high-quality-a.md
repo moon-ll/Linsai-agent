@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2511.02447", "2602.11645", "Berry 曲率", "CrSb", "Epitaxial Growth and Anomalous Hall Effect in High-Quality Altermagnetic α-MnTe Thin Films", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "谐波窗口（20-22 阶）"]
 source_raw: "2026-2602.11645-epitaxial-growth-and-anomalous-hall-effect-in-high-quality-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

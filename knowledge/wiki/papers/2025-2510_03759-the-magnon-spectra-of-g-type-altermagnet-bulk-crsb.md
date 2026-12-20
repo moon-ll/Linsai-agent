@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2510.03759", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "圆二色性", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2025-2510.03759-the-magnon-spectra-of-g-type-altermagnet-bulk-crsb.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -92,6 +92,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+体相 CrSb 中交替磁振子（altermagnon）的能谱与手性寿命尚待系统计算。本文要解决的是：用多体微扰理论计算体相 CrSb 的磁振子谱与手性寿命，厘清自旋劈裂、能量尺度与寿命差异。
+
+## 研究背景
+
+交替磁体的磁振子具自旋劈裂，但手性依赖的寿命差异此前少有定量。磁振子寿命对其在自旋电子/磁子器件中的应用至关重要。
+
+## 研究方法
+
+理论计算：用多体微扰理论计算体相 CrSb 的磁振子谱与手性寿命；分析自旋劈裂在磁振子谱中的表现；计算布里渊区 K 点的交替磁振子能量；沿 A—M 方向特定 q 点的大自旋劈裂导致的手性交替磁振子寿命差异。
+
+## 主要发现与核心结论
+
+磁振子谱中呈现明显自旋劈裂；交替磁振子在 K 点能量约 275 meV；沿 A—M 方向特定 q 点因大自旋劈裂，手性交替磁振子寿命差异约 20 fs。给出交替磁振子手性寿命的定量结果。
+
+## 潜在研究方向
+
+可用非弹性中子散射验证磁振子谱；可研究温度/掺杂对手性寿命的影响；也可探索手性磁振子寿命差异在磁子器件中的应用。
+
 ## 关联概念
 
 - [[2510.03759]]

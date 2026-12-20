@@ -2,9 +2,9 @@
 title: "Spin-current correlations in photoionization of chiral molecules"
 type: "papers"
 created: "2026-11-15T05:04:50Z"
-updated: "2026-11-15T05:32:54Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["论文精读", "手性分子", "自旋选择性", "光电离", "对映体分辨", "强场超快"]
-related: ["CISS效应", "PECD", "general-chiral-hhg-20261101", "对映体分辨", "强场电离", "强场超快", "手性HHG", "自旋分辨光电子探测"]
+related: ["CISS效应", "PECD", "general-chiral-hhg-20261101", "圆二色性", "对映体分辨", "强场电离", "强场超快", "手性HHG", "自旋分辨光电子探测"]
 source_raw: "2025-2505.23460-spin-current-correlations-in-photoionization-of-chiral-molec.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,6 +58,7 @@ review_status: "pending"
 - [[CISS效应]]
 - [[PECD]]
 - [[general-chiral-hhg-20261101]]
+- [[圆二色性]]
 - [[对映体分辨]]
 - [[强场电离]]
 - [[强场超快]]

@@ -6,7 +6,7 @@ updated: "2026-10-31T11:47:41Z"
 tags: []
 related: ["A first-principles investigation of altermagnetism in CrSb2 under applied pressure", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2606.13454-a-first-principles-investigation-of-altermagnetism-in-crsb2.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

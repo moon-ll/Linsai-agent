@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "Real-space perspective on dephasing in solid-state high harmonic generation", "三步模型", "交变磁体", "反常速度", "固体HHG", "固体高次谐波", "固体高次谐波产生", "层间耦合", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2210.16889-a-real-space-perspective-on-dephasing-in-solid-state-high-ha.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -138,6 +138,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+本文对晶体中 HHG 提出完全实空间视角。强场下亚周期 Wannier-Stark 局域使实空间描述自然，且可解释实验与倒空间理论一致所需的极短退相位时间。
+
+## 研究背景
+
+倒空间计算需人为引入极短退相位时间以匹配实验；其物理起源需厘清。
+
+## 研究方法
+
+作者发展实空间 HHG 模型，建立退相位率与激光驱动晶格中不同位点间距离的关系；计算微观高次谐波谱并纳入宏观传播。
+
+## 主要发现与核心结论
+
+实空间方法给出结构清晰的微观谐波谱、重现宏观传播结果；表明超快退相位需求源于抑制辐射复合中具有大电子—空穴分离的复合事件。
+
+## 潜在研究方向
+
+该工作为固体 HHG 退相位提供实空间解释；后续可推广到更复杂晶格与材料。
+
 ## 关联概念
 
 - [[Berry 曲率]]

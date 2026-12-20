@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "Berry曲率", "Kubo公式", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何"]
 source_raw: "2026-2607.14465-fractional-quantum-ferroelectric-control-of-spin-v.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

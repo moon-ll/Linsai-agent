@@ -2,11 +2,11 @@
 title: "2024-2409_06269-berry-curvature-and-shift-vector-effects-at-high-order-wave"
 type: "papers"
 created: "2026-09-26T21:02:09Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["Berry 曲率", "反常速度", "固体HHG", "强场驱动"]
+related: ["Berry 曲率", "反常速度", "固体HHG", "强场驱动", "非线性光学"]
 source_raw: "2024-2409.06269-berry-curvature-and-shift-vector-effects-at-high-order-wave.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -57,4 +57,5 @@ digest_level: "fulltext"
 - [[反常速度]]
 - [[固体HHG]]
 - [[强场驱动]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

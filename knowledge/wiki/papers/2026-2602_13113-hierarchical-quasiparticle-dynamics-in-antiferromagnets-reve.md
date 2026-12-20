@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Berry 曲率", "Hierarchical quasiparticle dynamics in antiferromagnets revealed by time- and momentum-resolved X-ray scattering", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "光致相变", "强场超快", "强场驱动", "拓扑绝缘体", "滑动铁电", "相干控制", "磁振子-声子耦合", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2602.13113-hierarchical-quasiparticle-dynamics-in-antiferromagnets-reve.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

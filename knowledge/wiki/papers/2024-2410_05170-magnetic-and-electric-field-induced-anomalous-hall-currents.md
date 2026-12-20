@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2024-2410.05170-magnetic-and-electric-field-induced-anomalous-hall-currents.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

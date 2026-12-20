@@ -2,9 +2,9 @@
 title: "Data-driven Low-rank Approximation for Electron-hole Kernel and Acceleration of Time-dependent GW Calculations 精读笔记"
 type: "papers"
 created: "2026-11-22T04:52:46Z"
-updated: "2026-11-22T05:24:53Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["TD-GW", "低秩近似", "SVD", "电子-空穴核", "MoS2", "强场超快", "HHG", "激发态动力学"]
-related: ["TD-aGW", "强场超快", "强场超快光学", "电子-空穴相互作用", "莫尔体系强场探测", "莫尔超晶格", "高次谐波产生"]
+related: ["TD-aGW", "强关联体系", "强场超快", "强场超快光学", "电子-空穴相互作用", "莫尔体系强场探测", "莫尔超晶格", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2502.05635-data-driven-low-rank-approximation-for-electron-hole-kernel.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,10 +47,12 @@ review_status: "pending"
 ## 关联概念
 
 - [[TD-aGW]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[电子-空穴相互作用]]
 - [[莫尔体系强场探测]]
 - [[莫尔超晶格]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

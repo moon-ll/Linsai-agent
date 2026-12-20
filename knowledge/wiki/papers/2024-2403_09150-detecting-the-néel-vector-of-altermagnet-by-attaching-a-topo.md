@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2403.09150", "CrSb", "Detecting the Néel vector of altermagnet by attaching a topological insulator and crystalline valley-edge insulator", "MnPS3", "TDSE", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "自旋劈裂", "莫尔超晶格", "量子几何", "量子输运", "非线性光学"]
 source_raw: "2024-2403.09150-detecting-the-néel-vector-of-altermagnet-by-attaching-a-topo.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

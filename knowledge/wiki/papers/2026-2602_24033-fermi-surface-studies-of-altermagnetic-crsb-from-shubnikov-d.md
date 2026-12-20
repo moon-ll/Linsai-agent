@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2602.24033", "CrSb", "arpes", "交变磁体", "层间耦合", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2602.24033-fermi-surface-studies-of-altermagnetic-crsb-from-shubnikov-d.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,15 +2,16 @@
 title: "Quantum-geometric shift of quasiequilibrium: Origin of nonreciprocal current driven by quantum-metric dipole"
 type: "papers"
 created: "2026-10-03T10:50:30Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-09T17:42:41Z"
 tags: ["quantum-geometry", "quantum-metric", "nonreciprocal-current", "nonreciprocal-transport", "nonequilibrium-green-function", "gauge-invariance", "strong-field", "ultrafast"]
-related: ["Berry 曲率", "Berry-curvature", "TDDFT", "length-gauge", "non-equilibrium-green-function", "nonreciprocal-transport", "quantum metric", "quantum-metric-dipole", "quasi-equilibrium-distribution", "velocity-gauge", "反常速度", "强场超快", "强场超快光学", "量子几何", "量子度规"]
+related: ["Berry 曲率", "Berry-curvature", "TDDFT", "length-gauge", "non-equilibrium-green-function", "nonreciprocal-transport", "quantum metric", "quantum-metric-dipole", "quasi-equilibrium-distribution", "velocity-gauge", "反常速度", "反常霍尔效应", "强场超快", "强场超快光学", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2607.02100-quantum-geometric-shift-of-quasiequilibrium-origin-of-nonrec.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.6
-digest_level: "abstract"
+digest_level: "fulltext"
 auto_grown: true
 review_status: "pending"
+read_status: "skimmed"
 ---
 
 # Quantum-geometric shift of quasiequilibrium: Origin of nonreciprocal current driven by quantum-metric dipole
@@ -66,6 +67,26 @@ review_status: "pending"
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+
+量子度量（quantum metric）在非线性输运中贡献"纵向非互易电流"——这一效应在半经典框架中通常被归结为坐标偏移（shift vector）或散射不对称，但其严格的微观起源和物理图像长期不清。本文要回答的核心问题是：在完全量子化的输运理论中，量子度量驱动的纵向非互易电流究竟来自哪里，它与 Berry 曲率驱动的横向反常速度是否构成某种对偶关系？更具体地，作者追问两个长期悬而未决的点：（1）在速度规范（velocity gauge）下直接处理直流电场，与在长度规范（length gauge）下处理，所得的非互易电流是否一致——这关系到表象选取是否会引入虚假的几何贡献；（2）半经典玻尔兹曼理论遗漏的"量子修正"是否能被明确识别并赋予物理意义。论文的答案是：这一电流源于准平衡分布函数上的一个量子几何修正（quantum-geometric shift of quasiequilibrium），而非新的力或散射机制。
+
+## 研究背景（Background）
+
+几何与拓扑response 已是凝聚态物理的核心范式：从电极化、反常霍尔效应到拓扑相，波函数几何在平衡与线性响应中的作用被广泛研究。由于外场驱动布洛赫电子在动量空间运动，波函数在几何非平凡流形上演化，Berry 联络与曲率自然浮现为其signature。几何response 根植于场驱动的非平衡动力学，线性响应只是其最低阶表现，因此非线性输运为揭示更丰富的几何效应提供了独特窗口。在这一背景下，二阶直流非互易电流（电流-电压二次响应）成为探测量子几何的重要探针，并关联到量子度量偶极（quantum-metric dipole）等新概念。然而，已有处理多依赖半经典波包方法，其分布函数的量子修正、以及不同规范（length/velocity gauge）下结果是否一致，始终缺乏一个从微观（Green 函数）出发的严格论证——这正是本文切入的缺口。
+
+## 研究方法（Methods）
+
+作者将绝热微扰理论与非平衡 Green 函数（NEGF，Keldysh 形式）相结合。核心步骤是引入绝热基（adiabatic-basis）表示：在速度规范下，电场以矢势形式进入，动量随时间演化 k(t)=k₀+eA(t)，k̇=-eE(t)；当参数变化足够缓慢时，含时薛定谔方程的解可用绝热定理写出，其相位因子包含动力学相位与 Berry 相位，Berry 联络保证瞬本征态在 k(t) 演化下平滑变形。作者以此绝热演化作为基函数，构造出的绝热基哈密顿量与长度规范下的形式相同，从而使两种表象可在同一 footing 上系统比较。随后在此完全量子化框架内推导非线性电流响应：二阶直流电流由 Keldysh 分布的量子修正主导。作者进一步追踪该修正的物理来源——偏压场下电子波包在弛豫过程中具有有限展宽（finite spread），导致分布相对半经典准平衡发生"偏移"，即 shifted quasiequilibrium，这就是量子度量偶极驱动非互易电流的微观起源。方法的关键在于无需引入额外假设即可从微观严格导出，并显式验证规范不变性。
+
+## 主要发现与核心结论（Main Results）
+
+第一，纵向非互易电流由量子度量偶极支配，其必要成分是一个半经典处理中缺失的分布函数量子修正；缺少这一项会系统性低估甚至漏掉该电流。第二，该修正的物理起源被明确追踪为偏压场下弛豫过程中电子波包的有限展宽——由此确立"准平衡移位（shifted quasiequilibrium）"是量子度量非互易输运的物理根源，赋予了这个长期抽象的效应一个直观图像。第三，也是方法论上最重要的一点：长度规范与速度规范下的结果完全一致。绝热基哈密顿量与长度规范同形，使跨表象比较成为可能，而 NEGF 的严格推导消除了关于表象选取引入虚假贡献的疑虑。第四，由此形成清皪的对偶图景：Berry 曲率改写速度算符（横向反常速度），量子度量改写分布函数（纵向电流），二者共同构成量子几何对输运的完整修正。这一图像对在含相互作用、非平衡分布框架下理解几何输运具有普适意义。局限在于：结论基于微扰/线性响应区间，强驱动非微扰极限、无序/声子/相互作用的鲁棒性、以及与 Floquet 量子几何的关联均未涉及。
+
+## 潜在研究方向（Future Directions）
+
+对强场超快光学而言，本文最直接的迁移价值在于规范一致性的严格证明：作者在含分布修正的框架下确认 length-gauge 与 velocity-gauge 等价，这为在阿秒/HHG 计算中放心使用长度规范处理多带、多轨道体系的量子度量修正提供了理论支撑。可推进的方向包括：（1）将该直流图像推广到光学频段——量子度量偶极的非互易电流自然预示非互易二次谐波、非互易双光子吸收等打破互易性的非线性光学响应，与光场驱动非互易超快响应方向直接挂钩；（2）检验 shifted quasiequilibrium 图像在强场多周期驱动（非微扰）极限是否保持，这是阿秒尺度 Floquet 工程的关键；（3）探索 Floquet 准能量带的量子度量能否同样分解为"分布修正+速度修正"；（4）在真实材料（扭转双层 graphene、TMD 异质结）中评估无序、声子、相互作用对该效应的鲁棒性，并重新审视已有超快光学实验数据中可能被忽略的量子度量指纹。
+
 ## 关联概念
 
 - [[Berry 曲率]]
@@ -79,8 +100,10 @@ review_status: "pending"
 - [[quasi-equilibrium-distribution]]
 - [[velocity-gauge]]
 - [[反常速度]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Mixed-valence Mott insulator and composite excitation in twisted bilayer graphene", "Mott绝缘体", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快探测", "强场驱动", "扭转双层TMD", "量子几何", "量子几何张量", "阿秒瞬态吸收"]
 source_raw: "2025-2507.00139-mixed-valence-mott-insulator-and-composite-excitation-in-twi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

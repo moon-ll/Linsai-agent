@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2604.22343", "Dynamic Moiré Potentials and Robust Wigner Crystallization in Large-Scale Twisted Transition Metal Dichalcogenides", "general-moire-strong-field-probe-20260726", "强场驱动", "有限尺寸效应", "精确对角化", "莫尔超晶格"]
 source_raw: "2026-2604.22343-dynamic-moiré-potentials-and-robust-wigner-crystallization-i.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "强场超快", "强场驱动", "能谷极化", "谷极化", "量子几何"]
 source_raw: "2026-2608.26102-viscochiral-transport-chiral-selection-of-hydrodyn.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

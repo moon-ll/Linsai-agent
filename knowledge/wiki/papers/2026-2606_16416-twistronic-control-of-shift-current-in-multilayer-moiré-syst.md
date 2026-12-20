@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2606.16416", "Berry 曲率", "TDDFT", "general-moire-strong-field-probe-20260726", "位移电流", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.16416-twistronic-control-of-shift-current-in-multilayer-moiré-syst.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

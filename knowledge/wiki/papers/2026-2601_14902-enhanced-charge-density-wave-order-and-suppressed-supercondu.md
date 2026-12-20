@@ -2,9 +2,9 @@
 title: "Enhanced Charge-Density-Wave Order and Suppressed Superconductivity in Intercalated Bulk NbSe2（论文精读笔记）"
 type: "papers"
 created: "2026-11-21T10:55:51Z"
-updated: "2026-11-21T11:18:41Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["NbSe2", "电荷密度波", "超导抑制", "插层工程", "二维材料"]
-related: ["CDW超快调控", "arpes", "单层物理", "强场超快", "电化学插层", "超导-CDW竞争"]
+related: ["CDW超快调控", "arpes", "单层物理", "强场超快", "电化学插层", "电荷密度波", "超导-CDW竞争"]
 source_raw: "2026-2601.14902-enhanced-charge-density-wave-order-and-suppressed-supercondu.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,5 +47,6 @@ review_status: "pending"
 - [[单层物理]]
 - [[强场超快]]
 - [[电化学插层]]
+- [[电荷密度波]]
 - [[超导-CDW竞争]]
 <!-- /linsai-wikilinks -->

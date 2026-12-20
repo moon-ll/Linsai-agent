@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规"]
 source_raw: "2026-2607.08438-quantum-weight-and-low-loss-eels-signatures-of-wannier-quant.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -111,6 +111,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+黑磷中动量分辨量子度规可通过偏振分辨 ARPES 探测——如何把它与体相可观测量（低损电子能量损失谱 EELS 的方向分辨量子权重）在第一性原理框架下联系，是本文问题。
+
+## 研究背景
+
+相互作用的量子几何缺乏同时规范不变、可测且普适的单一定义，需区分多种几何量。
+
+## 研究方法
+
+建立第一性原理框架，用 32 带 DFT-Wannier 哈密顿量经解析动量导数计算黑磷单带与占据流形的几何量，联系动量分辨量子度规与 EELS 可测的方向分辨量子权重；因 PBE 近隙半金属 pocket 等伪影引入受实验启发的限制量子权重 KiK(ωc)，并区分非相互作用带度规、准粒子度规、ARPES 谱度规与占据流形量子权重。
+
+## 主要发现与核心结论
+
+建立量子度规与 EELS 量子权重的第一性原理联系；发现单带度规因折叠简并与近简并存在孤立带奇点、需遮蔽图与占据流形投影子；量子几何可观测量对 Wannier 化质量远比能带敏感，需明确晶胞/轴约定。
+
+## 潜在研究方向
+
+该框架可用于用 EELS 测量体相量子几何；后续可推广到其他材料与更精确泛函。
+
 ## 关联概念
 
 - [[Berry 曲率]]

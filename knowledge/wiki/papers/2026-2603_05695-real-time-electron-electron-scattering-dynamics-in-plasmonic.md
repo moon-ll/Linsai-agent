@@ -2,9 +2,9 @@
 title: "Real-Time Electron-Electron Scattering Dynamics in Plasmonic Nanostructures"
 type: "papers"
 created: "2026-11-18T11:06:08Z"
-updated: "2026-11-18T11:20:36Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["papers", "RT-TDDFT", "等离激元", "电子-电子散射", "量子玻尔兹曼方程"]
-related: ["准粒子寿命", "强场超快", "强场超快光学", "泵浦探测", "相干控制", "超快退相干"]
+related: ["准粒子寿命", "含时密度泛函", "强场超快", "强场超快光学", "泵浦探测", "相干控制", "超快退相干"]
 source_raw: "2026-2603.05695-real-time-electron-electron-scattering-dynamics-in-plasmonic.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -39,16 +39,6 @@ review_status: "pending"
 - 原始材料：2026-2603.05695-real-time-electron-electron-scattering-dynamics-in-plasmonic.md
 - 蒸馏时间：2026-11-18T11:06:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[准粒子寿命]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[泵浦探测]]
-- [[相干控制]]
-- [[超快退相干]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -65,3 +55,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）——具体体系尺寸/场强条件与数值细节需全文核实；方法在强场（隧穿/电离阈值以上）regime 的适用性不明；退相干与布居弛豫的时间尺度分离如何在实验上分别探测（阿秒条纹 vs 泵浦探测）待发展；泛函/TDDFTB 近似与 RPA 屏蔽对散射率的影响未在摘要中讨论。
 **代表作**：arXiv:2603.05695（2026），Real-Time Electron-Electron Scattering Dynamics in Plasmonic Nanostructures（退相干-布居弛豫时间分离+Au 5d Auger 延缓效应理论基准素材；ssh-weyl 提案引用）
 *方法卡回补 2026-11-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[准粒子寿命]]
+- [[含时密度泛函]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[泵浦探测]]
+- [[相干控制]]
+- [[超快退相干]]
+<!-- /linsai-wikilinks -->

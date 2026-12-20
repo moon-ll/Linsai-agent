@@ -2,9 +2,9 @@
 title: "Theory of the Ferroaxial Charge Density Wave in 1T-TiSe2 精读笔记"
 type: "papers"
 created: "2026-11-22T10:54:12Z"
-updated: "2026-11-22T11:00:36Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["TiSe2", "charge-density-wave", "ferroaxial-order", "Landau理论", "应变调控"]
-related: ["arpes", "三重旋转对称破缺", "向列相", "弹性热测量", "强场超快", "强场驱动", "相干声子", "铁轴序"]
+related: ["arpes", "三重旋转对称破缺", "向列相", "弹性热测量", "强场超快", "强场驱动", "电荷密度波", "相干声子", "铁轴序"]
 source_raw: "2026-2611.03478-theory-of-the-ferroaxial-charge-density-wave-in-1t-tise2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -49,6 +49,7 @@ review_status: "pending"
 - [[弹性热测量]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[电荷密度波]]
 - [[相干声子]]
 - [[铁轴序]]
 <!-- /linsai-wikilinks -->

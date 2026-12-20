@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["bright squeezed vacuum", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2502.09848-pump-intensity-scaling-of-two-photon-absorption-and-photon-s.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -133,6 +133,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+参数下转换（PDC）过程产生纠缠光子场。本文提出非微扰理论方法处理任意强泵浦脉冲下的 PDC，用于计算强泵诱导的非线性光谱信号。
+
+## 研究背景
+
+此前纠缠光子光谱多用微扰处理，限制了强泵浦区的行为；纠缠时间、泵浦强度对光谱信号的意义需厘清。
+
+## 研究方法
+
+作者用非微扰方法处理 PDC，计算多点场关联函数与非线性光谱信号，用 Glauber g² 函数研究纠缠光子统计，并提出可分离纠缠光子贡献与非纠缠贡献的实验方案。
+
+## 主要发现与核心结论
+
+非微扰处理下双光子吸收（TPA）信号随泵浦强度呈线性到强非线性增长，而非此前报道的线性到二次标度；泵浦带宽增加会扩大线性标度区间。纠缠光子的优势限于低泵浦强度——此时纠缠贡献可比非纠缠大数个量级；高强度下两者相当但可用所提方案分离。
+
+## 潜在研究方向
+
+该工作为非微扰纠缠光子光谱提供理论框架；后续可实验实现分离方案并探索更强泵浦区的光谱应用。
+
 ## 关联概念
 
 - [[bright squeezed vacuum]]

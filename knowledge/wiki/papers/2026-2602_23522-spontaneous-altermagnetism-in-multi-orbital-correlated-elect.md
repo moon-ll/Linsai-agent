@@ -6,7 +6,7 @@ updated: "2026-11-08T05:06:54Z"
 tags: []
 related: ["CrSb", "arpes", "强场超快", "强场驱动", "精确对角化", "自旋劈裂", "范德华异质结", "莫尔超晶格", "超快磁光", "阿秒瞬态吸收"]
 source_raw: "2026-2602.23522-spontaneous-altermagnetism-in-multi-orbital-correlated-elect.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,6 +97,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+三轨道体系中自发交错磁 Mott 绝缘体能否实现，如何绕开 Goodenough–Kanamori 规则，是本文理论问题。
+
+## 研究背景
+
+自发交错磁（相互作用电子自发破缺晶格与自旋对称）此前在相关双轨道模型中预测，但所需自旋/轨道序违反 Goodenough–Kanamori（GK）规则，现实性存疑。
+
+## 研究方法
+
+指出三活性轨道材料提供通往该奇异态的更现实路径；研究具 t2g² 电子的二维系统，识别允许形成自发交错磁 Mott 绝缘体的新微观机制；解释 GK 规则如何被规避。
+
+## 主要发现与核心结论
+
+三轨道每格点系统可绕开 GK 规则，支持自旋与轨道自由度均呈交错序，形成自发交错磁 Mott 绝缘体；给出微观机制。
+
+## 潜在研究方向
+
+该结果拓展强关联交错磁的材料路径；后续可在 t2g 体系中寻找候选材料。
+
 ## 关联概念
 
 - [[CrSb]]

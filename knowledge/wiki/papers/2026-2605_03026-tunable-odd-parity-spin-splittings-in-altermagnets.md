@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2507.22884", "2605.03026", "Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "反铁磁体中的Floquet自旋劈裂与自旋产生", "固体HHG", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "载波包络相位", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2605.03026-tunable-odd-parity-spin-splittings-in-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

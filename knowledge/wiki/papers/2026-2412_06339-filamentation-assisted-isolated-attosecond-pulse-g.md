@@ -6,7 +6,7 @@ updated: "2026-10-25T19:02:14Z"
 tags: []
 related: ["TDSE", "啁啾脉冲放大", "孤立阿秒脉冲", "强场电离", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2412.06339-filamentation-assisted-isolated-attosecond-pulse-g.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2607.22532", "Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "量子几何"]
 source_raw: "2025-2607.22532-supermoiré-trapped-quadrupolar-exciton.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Dark exciton signatures in the infrared transient absorption of MoS2 monolayer", "Mott绝缘体", "arpes", "general-mos2-20260905", "pump-probe", "强场驱动", "强场高次谐波", "电荷密度波", "自旋劈裂", "莫尔超晶格", "非线性光学"]
 source_raw: "2026-2608.30504-dark-exciton-signatures-in-the-infrared-transient-absorption.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

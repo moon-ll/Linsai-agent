@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2510.24613", "MnPS3", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "贝里相位", "量子几何"]
 source_raw: "2025-2510.24613-tunable-magnetism-in-2d-organic-ion-intercalated-mnps3-via-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

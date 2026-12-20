@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Many-body enhancement of high-harmonic generation in monolayer MoS2", "The Topography Trap: Sifting Interlayer Excitons from Strain-Related Artifacts in Real-World 2D Heterostructures", "general-mos2-20260905", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2605.20869-the-topography-trap-sifting-interlayer-excitons-from-strain.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

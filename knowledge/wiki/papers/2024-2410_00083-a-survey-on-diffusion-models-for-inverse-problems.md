@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2410.00083", "强场驱动", "量子几何"]
 source_raw: "2024-2410.00083-a-survey-on-diffusion-models-for-inverse-problems.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

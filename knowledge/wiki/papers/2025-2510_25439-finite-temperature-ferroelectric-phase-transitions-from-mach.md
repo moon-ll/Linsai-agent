@@ -2,9 +2,9 @@
 title: "Finite-Temperature Ferroelectric Phase Transitions from Machine-Learned Force Fields"
 type: "papers"
 created: "2026-10-18T04:52:33Z"
-updated: "2026-10-31T11:46:54Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["铁电相变", "机器学习力场", "BaTiO3", "PbTiO3", "从头算分子动力学", "密度泛函理论"]
-related: ["MLFF 在线训练", "PBEsol 泛函", "TDDFT", "光致铁电相变", "强场超快", "强场超快光学", "强场驱动", "强场驱动的瞬态量子相变", "瞬态量子相变"]
+related: ["MLFF 在线训练", "PBEsol 泛函", "TDDFT", "光致铁电相变", "强场超快", "强场超快光学", "强场驱动", "强场驱动的瞬态量子相变", "有限尺寸效应", "瞬态量子相变"]
 source_raw: "2025-2510.25439-finite-temperature-ferroelectric-phase-transitions-from-mach.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,5 +74,6 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[强场驱动的瞬态量子相变]]
+- [[有限尺寸效应]]
 - [[瞬态量子相变]]
 <!-- /linsai-wikilinks -->

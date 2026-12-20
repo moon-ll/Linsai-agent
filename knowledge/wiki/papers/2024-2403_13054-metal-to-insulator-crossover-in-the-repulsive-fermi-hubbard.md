@@ -6,7 +6,7 @@ updated: "2026-10-24T10:56:20Z"
 tags: []
 related: ["强场驱动", "量子几何"]
 source_raw: "2024-2403.13054-metal-to-insulator-crossover-in-the-repulsive-fermi-hubbard.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -109,6 +109,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+冷原子荧光成像已能识别非平凡的 doublon、singlon、holon 关联函数——这些关联量能否用于识别中高温下金属到绝缘相的扩展 crossover，是本文问题。
+
+## 研究背景
+
+二维排斥 Fermi Hubbard 模型的金属-Mott 绝缘转变在高温区是扩展 crossover 而非清晰相变，需合适判据刻画。
+
+## 研究方法
+
+用行列式量子蒙特卡洛（DQMC）研究方格二维排斥 Fermi Hubbard 模型中这些关联函数随掺杂、U 与 T 的演化，分析等时关联函数及热力学/局域态密度。
+
+## 主要发现与核心结论
+
+识别出自小 U（金属）到大 U（Mott 绝缘）的扩展 crossover：在自旋有序温度以上，热力学态密度（TDOS）与局域态密度（LDOS）在不同 U 处相继打开能隙，可用不同关联函数分别追踪；给出 nc 等关键标度并验证等时密度-密度、holon-doublon、矩-矩关联可刻画该 crossover。
+
+## 潜在研究方向
+
+这些关联量为冷原子实验探测 Hubbard 模型金属-绝缘 crossover 提供判据；后续可推广到更低温与掺杂区。
+
 ## 关联概念
 
 - [[强场驱动]]

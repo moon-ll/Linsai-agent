@@ -6,7 +6,7 @@ updated: "2026-10-25T18:58:51Z"
 tags: []
 related: ["交变磁体", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2409.07872-thz-second-and-third-harmonic-generation-in-pdcoo2-thin-film.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -115,6 +115,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+太赫兹高次谐波产生（THz HHG）是研究量子材料输运与非线性动力学的常用手段——高导电 delafossite PdCoO2 薄膜中异常大的 THz 二次/三次谐波如何产生，是本文问题。
+
+## 研究背景
+
+需要理解高导电氧化物中的强非线性 THz 响应。
+
+## 研究方法
+
+测量低温 PdCoO2 薄膜的 THz 二次与三次谐波，比较偏切衬底生长与常规 c 轴生长薄膜的谐波强度，用 Boltzmann 输运建模三次谐波温度依赖，并与电场诱导二次谐波（EFISH）比较解释二次谐波。
+
+## 主要发现与核心结论
+
+PdCoO2 薄膜呈现异常大的 THz 二/三次谐波；偏切衬底生长显著增强三次谐波强度且是观测二次谐波的必要条件；Boltzmann 输运解释三次谐波温度依赖，EFISH 比较解释二次谐波，偏切薄膜台阶结构类似线栅偏振器导致各向异性响应。
+
+## 潜在研究方向
+
+该结果可用于高导电材料的 THz 非线性器件；后续可优化衬底偏角与膜厚。
+
 ## 关联概念
 
 - [[交变磁体]]

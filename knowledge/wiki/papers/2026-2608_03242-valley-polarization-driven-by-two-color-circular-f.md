@@ -6,12 +6,12 @@ updated: "2026-11-15T15:09:19Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 双色圆偏场强场谷极化（隧穿视角解析理论）", "论文精读", "强场物理", "能谷电子学", "双圆场", "隧穿动力学", "Floquet工程", "亚周期调控"]
 related: ["2026-2608_16226-efficient-nonequilibrium-electron-dynamics-from-fi", "2510.22064", "2608.16226", "2608.20306", "Berry 曲率", "C3动力学对称性", "Floquet工程", "Floquet能带工程", "Semiconductor Wannier Equations: 实时实空间的晶体非线性光学响应方法", "TDDFT", "Valley polarization driven by two-color circular fields: a rotating frame and strong-field perspective", "trigonal-warping", "三步模型", "光波电子学", "双圆双色场驱动的能谷极化：旋转坐标系与强场隧穿视角（论文精读）", "固体HHG", "固体高次谐波", "层间耦合", "强场超快", "波形整形", "能谷极化", "能谷电子学", "能谷选择定则", "谷极化", "阿秒瞬态吸收", "隧穿时间", "非线性光学"]
 source_raw: "2026-2608.03242-valley-polarization-driven-by-two-color-circular-f.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-10-27T12:47:51Z"
 merged_from: ["wiki/papers/2608.03242.md", "wiki/papers/2026-260803242-valley-polarization-driven-by-two-color-circu.md"]
 ---

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2412.17809", "arpes", "quantum metric", "光致拓扑相变", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "谷霍尔效应", "量子几何", "量子几何张量", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2412.17809-measurements-of-the-quantum-geometric-tensor-in-solids.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

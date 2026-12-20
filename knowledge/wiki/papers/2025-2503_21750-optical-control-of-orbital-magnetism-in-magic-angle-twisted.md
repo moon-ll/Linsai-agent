@@ -2,9 +2,9 @@
 title: "Optical control of orbital magnetism in magic angle twisted bilayer graphene"
 type: "papers"
 created: "2026-11-27T04:52:08Z"
-updated: "2026-11-27T04:59:51Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["魔角石墨烯", "轨道磁性", "光学控制", "平带", "moiré体系"]
-related: ["光与关联态耦合", "强场超快", "强场超快探测", "轨道磁性", "非线性光学", "魔角扭曲双层石墨烯"]
+related: ["光与关联态耦合", "反常霍尔效应", "强场超快", "强场超快探测", "轨道磁性", "非线性光学", "魔角扭曲双层石墨烯"]
 source_raw: "2025-2503.21750-optical-control-of-orbital-magnetism-in-magic-angle-twisted.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -42,6 +42,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[光与关联态耦合]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场超快探测]]
 - [[轨道磁性]]

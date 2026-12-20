@@ -6,7 +6,7 @@ updated: "2026-10-25T19:00:28Z"
 tags: []
 related: ["2506.10038", "TDSE", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2506.10038-ambient-diffusion-omni-training-good-models-with-bad-data.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -129,6 +129,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+扩散模型通常在高度筛选的高质量数据上训练——能否利用常被丢弃的低质量、合成、分布外图像提升扩散模型质量，是本文问题。
+
+## 研究背景
+
+低质量图像蕴含价值但常规训练丢弃它们。
+
+## 研究方法
+
+提出 Ambient Diffusion Omni：利用自然图像的谱幂律衰减与局域性两个性质，从所有可用图像（含被污染）中提取信号训练扩散模型；用高斯模糊、JPEG 压缩、运动模糊的合成污染图像验证，并在 ImageNet 与文生图上测试。
+
+## 主要发现与核心结论
+
+该框架能从混合质量数据训练、达到 SOTA ImageNet FID 并显著提升文生图质量与多样性；核心洞见是噪声削弱了目标高质量分布与实际混合分布之间的初始偏斜。
+
+## 潜在研究方向
+
+该方法可用于利用海量低质量数据训练生成模型；后续可研究掩码等其他污染类型与块级异质性。
+
 ## 关联概念
 
 - [[2506.10038]]

@@ -2,9 +2,9 @@
 title: "大应变对磁致伸缩 TbFe₂ 激光驱动磁化响应的贡献"
 type: "papers"
 created: "2026-11-09T10:56:57Z"
-updated: "2026-11-09T11:28:22Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["强场超快光学", "磁致伸缩", "TbFe2", "tr-MOKE", "激光驱动磁化"]
-related: ["光学常数变化", "序参量超快读出", "应变诱导伪信号", "强场超快", "强场超快光学", "瞬态磁光克尔效应", "超快磁化动力学"]
+related: ["光学常数变化", "序参量超快读出", "应变诱导伪信号", "强场超快", "强场超快光学", "瞬态磁光克尔效应", "超快磁光", "超快磁化动力学"]
 source_raw: "2025-2505.21211-large-strain-contribution-to-the-laser-driven-magnetization.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -88,5 +88,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[瞬态磁光克尔效应]]
+- [[超快磁光]]
 - [[超快磁化动力学]]
 <!-- /linsai-wikilinks -->

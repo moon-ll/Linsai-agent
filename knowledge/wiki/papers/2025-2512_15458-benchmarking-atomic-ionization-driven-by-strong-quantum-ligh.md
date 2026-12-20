@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2512.15458", "Berry 曲率", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "压缩态", "固体HHG", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.15458-benchmarking-atomic-ionization-driven-by-strong-quantum-ligh.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2604.07543", "2604.13429", "Berry 曲率", "DFT计算", "Extreme Terahertz Nonlinear Phononics by Coherence-Imprinted Control of Hybrid Order", "Floquet工程", "Floquet能带工程", "arpes", "交变磁体", "固体HHG", "强场超快", "强场超快光谱", "强场驱动", "电荷密度波", "相干声子", "相干控制", "能谷电子学", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "高次谐波产生"]
 source_raw: "2026-2604.13429-extreme-terahertz-nonlinear-phononics-by-coherence.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "Breakdown of the isotropic asymptotic approximation in two-colour photoionisation"
 type: "papers"
 created: "2026-11-19T05:11:02Z"
-updated: "2026-11-19T05:26:58Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场超快", "阿秒物理", "光电离", "双色电离", "相位修正"]
-related: ["RABBITT", "各向同性渐近近似", "强场超快", "电离时间延迟", "阿秒条纹"]
+related: ["RABBITT", "各向同性渐近近似", "强场超快", "波荡器", "电离时间延迟", "阿秒延迟测量", "阿秒条纹"]
 source_raw: "2026-2603.15293-breakdown-of-the-isotropic-asymptotic-approximation-in-two-c.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -44,15 +44,6 @@ review_status: "pending"
 - 原始材料：2026-2603.15293-breakdown-of-the-isotropic-asymptotic-approximation-in-two-c.md
 - 蒸馏时间：2026-11-19T05:11:02Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[RABBITT]]
-- [[各向同性渐近近似]]
-- [[强场超快]]
-- [[电离时间延迟]]
-- [[阿秒条纹]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +60,15 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）——破缺幅度如何随目标原子/分子/光电子能量/双色场强度比标度、是否存在可参数化修正待全文；偏差是否与激光诱导连续态畸变（streaking 场导致）耦合（在 streaking 与 RABBITT 中表现不同）待查；历史 streaking 数据若重新用全维修正处理、数阿秒量级差异的历史结论是否改变待评估；自参考方案的统计精度能否推进到 <1 as 以分辨修正精细能量依赖结构待发展。
 **代表作**：arXiv:2603.15293（2026），Breakdown of the isotropic asymptotic approximation in two-colour photoionisation（普适 CC 修正破缺实证+自参考检验方案素材；attosecond-streaking 提案误差预算重审）
 *方法卡回补 2026-11-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[RABBITT]]
+- [[各向同性渐近近似]]
+- [[强场超快]]
+- [[波荡器]]
+- [[电离时间延迟]]
+- [[阿秒延迟测量]]
+- [[阿秒条纹]]
+<!-- /linsai-wikilinks -->

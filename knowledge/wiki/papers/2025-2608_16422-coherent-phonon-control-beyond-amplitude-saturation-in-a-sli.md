@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Coherent phonon control beyond amplitude saturation in a sliding ferroelectric", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2025-2608.16422-coherent-phonon-control-beyond-amplitude-saturation-in-a-sli.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -168,6 +168,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-24*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+网络威胁在频率与复杂度上不断升级，需要更自适应、可扩展的防御策略——大语言模型能否自动化生成合成环境、识别潜在漏洞以增强网络安全仿真，是本文问题。
+
+## 研究背景
+
+强化学习智能体的网络安全仿真依赖合成环境构建，传统方法效率低、适应性差；LLM 驱动的流水线为自动化生成提供可能。
+
+## 研究方法
+
+用 YAML 作为模拟复杂网络配置的结构化表示格式，使 LLM 驱动的流水线支持并改进 RL 智能体训练；比较 LLM 方法与传统 Double Q-learning + 优先经验回放（PER），在多种合成拓扑上做实证基准。
+
+## 主要发现与核心结论
+
+LLM 实例化 Python 智能体在多种合成拓扑上达到高达 94.5% 的攻陷率，每次评估耗时 0.02-0.06 秒，较传统 RL 训练周期快约 25,000-50,000 倍；同时发现多轮交互中把纠错后的配置当『好例子 memorise』会使后续生成更易出现边缘 bug。
+
+## 潜在研究方向
+
+该流水线可用于高效安全攻防仿真与漏洞挖掘；后续需缓解多轮提示中的错误记忆退化，并在真实网络上验证迁移性。
+
 ## 关联概念
 
 - [[Coherent phonon control beyond amplitude saturation in a sliding ferroelectric]]

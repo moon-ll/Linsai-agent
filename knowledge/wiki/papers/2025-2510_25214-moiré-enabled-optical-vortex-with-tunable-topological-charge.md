@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Moiré-enabled optical vortex with tunable topological charge in twisted bilayer photonic crystals", "general-moire-strong-field-probe-20260726", "层间耦合", "强场电离", "强场超快", "强场驱动", "强场高次谐波", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2510.25214-moiré-enabled-optical-vortex-with-tunable-topological-charge.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

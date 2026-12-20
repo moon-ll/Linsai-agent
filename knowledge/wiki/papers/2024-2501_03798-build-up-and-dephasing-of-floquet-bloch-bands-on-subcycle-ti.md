@@ -2,9 +2,9 @@
 title: "亚周期时间尺度上 Floquet-Bloch 带的建立与失相"
 type: "papers"
 created: "2026-10-06T10:53:32Z"
-updated: "2026-10-25T18:59:20Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["tr-ARPES", "Floquet-Bloch带", "拓扑绝缘体", "亚周期动力学", "中红外强场", "超快电子学"]
-related: ["Floquet工程", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "transient quantum phase", "亚周期时间分辨光发射谱", "强场超快", "强场驱动", "强场驱动态", "拓扑绝缘体", "拓扑表面态", "范德华异质结"]
+related: ["Floquet工程", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "transient quantum phase", "亚周期时间分辨光发射谱", "强场超快", "强场驱动", "强场驱动态", "拓扑绝缘体", "拓扑表面态", "自旋泵浦", "范德华异质结"]
 source_raw: "2024-2501.03798-build-up-and-dephasing-of-floquet-bloch-bands-on-subcycle-ti.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -102,5 +102,6 @@ review_status: "pending"
 - [[强场驱动态]]
 - [[拓扑绝缘体]]
 - [[拓扑表面态]]
+- [[自旋泵浦]]
 - [[范德华异质结]]
 <!-- /linsai-wikilinks -->

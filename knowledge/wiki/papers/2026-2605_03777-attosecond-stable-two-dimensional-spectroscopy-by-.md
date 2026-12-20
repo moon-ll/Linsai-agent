@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Attosecond-Stable Two-Dimensional Spectroscopy by a Sagnac-Based Modulating System and a sub-4-fs Continuum Source", "FROG", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "阿秒科学", "阿秒脉冲串", "非线性光学"]
 source_raw: "2026-2605.03777-attosecond-stable-two-dimensional-spectroscopy-by-.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -115,6 +115,26 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+如何构建兼具宽带宽、阿秒级延迟精度与长期相位稳定的二维电子光谱（2DES）平台，是本文实验方法学问题。
+
+## 研究背景
+
+2DES 需要宽谱相干脉冲与超高时间分辨率；传统干涉仪存在光路走离与相位漂移，需要主动反馈维持稳定。
+
+## 研究方法
+
+提出由相干环路集成调制与分束系统（CLIMBS）驱动的 2DES 平台，结合倍频程跨度的多板连续谱（MPC）光源；采用 Sagnac 启发的近共路几何抑制走离与指向漂移、无需主动反馈；用光谱分辨干涉条纹标定延迟楔角；MPC 产生 550–980 nm 宽带激发脉冲并压缩至 3.7 fs。
+
+## 主要发现与核心结论
+
+CLIMBS 无主动反馈即具优异长期相位稳定（条纹相位 60 分钟内标准差约 40 mrad）；干涉条纹标定给出与设计几何高度一致的楔角、实现精确线性相干时间控制；明亮少周期光源可同时探测相距很远的电子与振动态跃迁，2DES 捕捉到振动/电子交叉峰。
+
+## 潜在研究方向
+
+该平台可用于超快相干光谱与振动电子动力学；后续可拓展到更宽光谱与更短脉冲。
+
 ## 关联概念
 
 - [[Attosecond-Stable Two-Dimensional Spectroscopy by a Sagnac-Based Modulating System and a sub-4-fs Continuum Source]]

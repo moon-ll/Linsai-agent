@@ -2,9 +2,9 @@
 title: "Laser-engineered Γ-point Topology in Trigonal Bismuthene（论文精读笔记）"
 type: "papers"
 created: "2026-11-19T05:23:27Z"
-updated: "2026-11-19T05:26:58Z"
+updated: "2026-12-12T13:45:57Z"
 tags: [" Floquet 工程", " 量子反常霍尔", " 拓扑相变", " 铋烯", " 强场超快"]
-related: [" C3v/三角晶格 Γ 点拓扑", " Floquet-topological engineering", " NSFC-强场超快", " QAH 高陈数态", "arpes", "光致拓扑相变", "强场超快"]
+related: [" C3v/三角晶格 Γ 点拓扑", " Floquet-topological engineering", " NSFC-强场超快", " QAH 高陈数态", "arpes", "光致拓扑相变", "强场超快", "拓扑绝缘体"]
 source_raw: "2025-2509.08068-laser-engineered-γ-point-topology-in-trigonal-bismuthene.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,17 +47,6 @@ review_status: "pending"
 - 原始材料：2025-2509.08068-laser-engineered-γ-point-topology-in-trigonal-bismuthene.md
 - 蒸馏时间：2026-11-19T05:23:27Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[ C3v/三角晶格 Γ 点拓扑]]
-- [[ Floquet-topological engineering]]
-- [[ NSFC-强场超快]]
-- [[ QAH 高陈数态]]
-- [[arpes]]
-- [[光致拓扑相变]]
-- [[强场超快]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +63,16 @@ review_status: "pending"
 **适用边界**：摘要级理论预言（无 PDF）——激光频率/光强/偏振具体参数窗口待全文核实实验可行性边界；「补偿陈绝缘态」的微观能带结构（哪两条带陈数相消）及实验判别方式不明；全局隙 ≥60 meV 在含耗散（电子-电子/电子-声子散射）的真实强场条件下能否维持、Floquet 非平衡加热与隙闭合的竞争需评估；铋烯样品制备（衬底/应变对 C3z 的破坏）是关键前置条件；实验判据：C3z 对称性下驱动光场手性（左/右圆偏振）应可控切换 C 的符号。
 **代表作**：arXiv:2509.08068（Li, Cao & Meng，2025），Laser-engineered Γ-point Topology in Trigonal Bismuthene（Γ 点 band inversion+高陈数 QAH C=±3+室温稳定窗口素材；berry-berry 提案 Floquet 拓扑工程支撑）
 *方法卡回补 2026-11-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[ C3v/三角晶格 Γ 点拓扑]]
+- [[ Floquet-topological engineering]]
+- [[ NSFC-强场超快]]
+- [[ QAH 高陈数态]]
+- [[arpes]]
+- [[光致拓扑相变]]
+- [[强场超快]]
+- [[拓扑绝缘体]]
+<!-- /linsai-wikilinks -->

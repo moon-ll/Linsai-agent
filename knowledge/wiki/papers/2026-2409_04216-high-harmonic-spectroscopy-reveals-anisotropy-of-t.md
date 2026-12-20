@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2408.03105", "2409.04216", "2410.15503", "High harmonic spectroscopy reveals anisotropy of the Mott to Charge-Density-Wave phase transition in TiSe$_2$", "arpes", "general-order-parameter-ultrafast-readout-20260727", "固体高次谐波", "固体高次谐波产生", "强场驱动", "电荷密度波", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "贝里相位", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2409.04216-high-harmonic-spectroscopy-reveals-anisotropy-of-t.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -70,13 +70,6 @@ merged_from: ["wiki/papers/2409.04216.md"]
 
 ---
 
-## 研究问题（Research Question）
-
-（需补充——论文摘要未收录）
-
-
-## 研究背景（Background）
-
 ### general-order-parameter-ultrafast-readout-20260727
 - 核心结论：偏振分辨 HHG 可读出 TiSe₂ 的 Mott–CDW 相变各向异性。
 - 与课题关联：作为 Biegert 团队真实、可索引的关联材料 HHG 实验证据，替换不可核实的“YBCO Nature 2024”。
@@ -87,11 +80,13 @@ merged_from: ["wiki/papers/2409.04216.md"]
 ## 深度解析
 
 ### 研究问题（Research Question）
-
 Gap: 1T-TiSe2 的 Mott-CDW 相变此前主要用晶体学手段(衍射/光电子能谱)研究, 量子相内部的重新排序(CDW 相从室温冷却到 14 K 的演化)缺乏直接光学探针; 现有 HHG 研究聚焦晶体学变化而非相内电子序. Contributions: 用偏振分辨 HHG 光谱学(3.2 um mid-IR OPCPA, 反射几何, 45 度入射, 峰值 40 GW/cm2, 谐波到 7 阶)扫描温度(14 K - 室温)+偏振角, 揭示 CDW 相变(Tc=205 K)的各向异性分量和能带背折叠. H3/H7 遵循微扰幂律(序参量平方根标度的 3/7 次幂), H5 反常 — 产额在 Tc 以下下降, 86 K 附近极小值, 且 Gamma-M 方向微扰机制恢复(各向异性指纹). 关联线性/非线性光学响应与偏离简单微扰动力学的复杂交织.
 
-### 研究背景（Background）
+补充说明（去重合并自重复段）：
+（需补充——论文摘要未收录）
 
+
+### 研究背景（Background）
 直接命中 order-parameter-ultrafast-readout 课题(序参量超快读出, 8 个活跃课题中轮次最多=6). (1) 课题核心命题的实验范例: 本文证明 HHG 谐波产额的幂律标度可以直接读出序参量( (Tc-T)^alpha 拟合与 BCS 序参量一致) — 这正是'序参量超快读出'的静态版. 课题的动态版(光激发后序参量时间演化)是本文明确的下一步(what_next 第 1 条), 林赛课题可以占据这个时间域空位: Biegert 组做了温度维, 时间维还开着. (2) H5 反常的机制学价值: 单一谐波阶对相变的方向依赖敏感度(其他阶不敏感) — 提示谐波阶选择本身就是'序参量光谱学'的通道选择, 课题设计时每阶都要独立分析而非只看 cutoff. (3) ICFO Biegert 组 + Lewenstein(理论): 林赛 2410.15503(Stammer, ICFO)与本文同机构 — ICFO 是林赛 bsv-driven-hhg-quantum 课题的关键机构节点, 两篇拼出该组在'量子光学 HHG 理论(Lewenstein/Stammer) + 关联材料 HHG 实验(Biegert)'的双线布局. (4) 与 2606.31358(光致磁化, 09-05 深读)的互补: 31358 是'光写磁序'的材料筛选, 本文是'光读电荷序'的实验示范 — 写+读组合正是 transient-quantum-phase-optical 课题的全光读写闭环的两侧. (5) mid-IR 3.2 um OPCPA + 反射几何 + 低温: 实验配置对林赛强场实验设计有直接参考价值(45 度反射避免透射式厚样品问题). (6) 局限: 只到 7 阶(纯微扰区, 'HHG'名义下实际是非线性光谱); 单粒子图像(光学电导率拟合)与多体关联未完全闭合; H5 机制归因(共振+杂化)依赖平均场模型.
 
 ### 研究方法（Methods）

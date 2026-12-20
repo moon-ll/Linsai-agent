@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2505.21293", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2505.21293-strain-controlled-g-to-d-wave-transition-in-altermagnetic-cr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -109,6 +109,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+能否用应变把 g 波交错磁体 CrSb 转变为 d 波交错磁体或产生净磁矩，并厘清其对称性与自旋劈裂后果，是本文理论问题。
+
+## 研究背景
+
+此前用 k·p 微扰模型提出 MnTe 中应变可诱导 g 波到 d 波交错磁转变；CrSb 中更宽应变范围的实现与对称性条件尚待建立。
+
+## 研究方法
+
+结合最小模型与第一性原理计算；从对称性出发分析自旋弹性电导张量，判定允许改变交错磁对称性的应变类型；在无 SOC 下做第一性原理验证并考察 SOC 影响；计算应变诱导自旋流与自旋分离器效应。
+
+## 主要发现与核心结论
+
+找到四类应变方向：三类允许 d 波型劈裂、一类出现净磁矩；g 波 CrSb 可经剪切应变转变为 d 波交错磁体或非补偿磁体，第一性原理在无/有 SOC 下均确认；所得自旋流在 1% 现实应变下产生高达 5% 的自旋分离器效应。
+
+## 潜在研究方向
+
+该结果确证应变是调控交错磁性质的有力工具；后续可用于应变器件设计与实验验证。
+
 ## 关联概念
 
 - [[2505.21293]]

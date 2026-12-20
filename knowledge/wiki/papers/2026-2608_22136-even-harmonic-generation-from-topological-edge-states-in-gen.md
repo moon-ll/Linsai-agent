@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2608.22136", "TDDFT", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "交变磁体", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2608.22136-even-harmonic-generation-from-topological-edge-states-in-gen.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

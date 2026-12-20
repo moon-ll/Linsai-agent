@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Nonlinear van der Waals metasurfaces with resonantly enhanced light generation", "PLAN", "general-mos2-20260905", "二次谐波产生", "交变磁体", "强场驱动", "相位匹配", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2410.11033-nonlinear-van-der-waals-metasurfaces-with-resonantly-enhance.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

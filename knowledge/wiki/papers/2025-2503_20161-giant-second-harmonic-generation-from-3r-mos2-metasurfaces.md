@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2026-2607_19937-symmetry-based-design-rules-for-second-harmonic-generation-i", "2607.19937", "Berry 曲率", "Giant Second Harmonic Generation from 3R-MoS2 Metasurfaces", "general-mos2-20260905", "二次谐波产生", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2503.20161-giant-second-harmonic-generation-from-3r-mos2-metasurfaces.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

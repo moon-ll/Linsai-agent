@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2609.17500", "Berry 曲率", "Berry曲率", "MnPS3", "Visualizing Berry curvature in a Floquet-Chern insulator", "arpes", "circular-dichroism", "general-berry-mnps3-rashba-20260816", "general-mos2-20260905", "pump-probe", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "时间反演对称性破缺", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2609.17500-visualizing-berry-curvature-in-a-floquet-chern-insulator.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

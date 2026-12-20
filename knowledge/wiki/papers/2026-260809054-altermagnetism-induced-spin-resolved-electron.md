@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2026-2608_09054-altermagnetism-induced-spin-resolved-electronic-st", "Berry 曲率", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑边缘态", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2608.09054-altermagnetism-induced-spin-resolved-electronic-st.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

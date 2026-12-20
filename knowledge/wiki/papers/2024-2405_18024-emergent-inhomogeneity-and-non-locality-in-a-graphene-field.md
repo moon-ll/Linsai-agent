@@ -6,7 +6,7 @@ updated: "2026-10-26T10:56:42Z"
 tags: []
 related: ["二次谐波产生", "层间耦合", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "赝磁场", "量子几何"]
 source_raw: "2024-2405.18024-emergent-inhomogeneity-and-non-locality-in-a-graphene-field.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -130,6 +130,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+近平行扭转 TMD 双层（3R 堆叠 twisted WSe2）中层间电荷转移驱动面外铁电——置于其上的石墨烯器件中电荷输运与moire 畴如何影响石墨烯，是本文问题。
+
+## 研究背景
+
+需要理解铁电 moiré 衬底对石墨烯沟道的调控。
+
+## 研究方法
+
+在 2.1° 扭转 3R 堆叠 WSe2 上做双栅石墨烯 FET 电输运测量，考察位移场 D 增加时的滞回转移特性、多局域 Dirac 点电荷不均匀性，及 D~0 附近的强非局域电压信号及其随 D 的衰减。
+
+## 主要发现与核心结论
+
+随 D 增加出现滞回与多局域 Dirac 点的电荷不均匀性；D~0 处强非局域信号随 D 快速衰减，非局域信号与纵向电阻线性标度提示边缘模输运，归因于下层扭转 WSe2 的 moiré 畴空间涨落电场破缺石墨烯沟道谷对称；定量分析表明有限尺寸畴出现，非局域性与沟道不均匀性同源。
+
+## 潜在研究方向
+
+该结果为铁电 moiré 衬底调控石墨烯提供实验证据；后续可探索更多扭转角与器件构型。
+
 ## 关联概念
 
 - [[二次谐波产生]]

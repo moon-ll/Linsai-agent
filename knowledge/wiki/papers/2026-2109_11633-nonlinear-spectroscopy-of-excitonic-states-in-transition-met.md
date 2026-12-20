@@ -2,9 +2,9 @@
 title: "过渡金属硫族化合物中激子态的非线性光谱学"
 type: "papers"
 created: "2026-10-01T10:53:43Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["TMDC", "SHG", "激子", "密度矩阵理论", "非线性光谱"]
-related: ["moiré强场探测", "二次谐波产生", "偏振指纹", "层间耦合", "强场超快", "强场超快光学"]
+related: ["moiré强场探测", "二次谐波产生", "偏振指纹", "层间耦合", "强场超快", "强场超快光学", "莫尔超晶格"]
 source_raw: "2026-2109.11633-nonlinear-spectroscopy-of-excitonic-states-in-transition-met.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -73,4 +73,5 @@ review_status: "pending"
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[莫尔超晶格]]
 <!-- /linsai-wikilinks -->

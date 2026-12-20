@@ -6,11 +6,11 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2505.05323", "2605.03958", "Berry曲率", "bright squeezed vacuum", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场高次谐波", "量子几何", "量子几何反演", "高次谐波产生"]
 source_raw: "2026-2605.03958-fisher-informational-time-a-causal-geometric-framework-for-e.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:36Z"
 merged_from: ["wiki/papers/2605.03958.md"]
 ---

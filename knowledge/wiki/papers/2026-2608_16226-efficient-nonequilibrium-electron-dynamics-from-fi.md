@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2608.16226", "2608.20306", "Berry 曲率", "Efficient nonequilibrium electron dynamics from first-principles: leveraging Koopmans spectral functionals and Wannier localization", "TDDFT", "Wannier函数", "三步模型", "固体HHG", "密度泛函微扰理论", "强关联体系", "强场驱动", "拍赫兹电子学", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.16226-efficient-nonequilibrium-electron-dynamics-from-fi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2503.11432", "Berry 曲率", "transient quantum phase", "三步模型", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场驱动", "拓扑绝缘体", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2503.11432-coherent-suppression-and-dephasing-induced-reentrance-of-hig.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "高光子数光学猫态的计量鲁棒性"
 type: "papers"
 created: "2026-10-15T18:53:49Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["cat-states", "quantum-metrology", "QFI", "high-harmonic-generation", "homodyne-detection", "noise-robustness"]
-related: ["HHG-cat态", "光学猫态", "强场电离", "强场超快", "强场超快光学", "相干控制", "量子Fisher信息", "量子计量学", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["HHG-cat态", "光学猫态", "强场电离", "强场超快", "强场超快光学", "相干控制", "量子Fisher信息", "量子计量学", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2311.01371-metrological-robustness-of-high-photon-number-optical-cat-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -78,6 +78,7 @@ review_status: "pending"
 - [[量子Fisher信息]]
 - [[量子计量学]]
 - [[阿秒科学]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 - [[高次谐波产生（HHG）]]
 <!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2105.05820", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "贝里联络", "超快自旋动力学", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2022-2105.05820-beyond-conventional-ferromagnetism-and-antiferromagnetism-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-10-26T04:58:57Z"
 tags: []
 related: ["2608.18945", "arpes", "圆二色性", "层间耦合", "强场泵浦-探测", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2608.18945-flat-and-topological-floquet-minibands-from-patterned-light.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

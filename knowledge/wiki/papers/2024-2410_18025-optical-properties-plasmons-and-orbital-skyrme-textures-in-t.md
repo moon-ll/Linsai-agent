@@ -2,9 +2,9 @@
 title: "扭转TMD中的光学性质、等离子体与轨道Skyrme纹理"
 type: "papers"
 created: "2026-09-30T18:52:42Z"
-updated: "2026-10-24T04:56:35Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["扭转TMD", "等离子体", "Skyrme纹理", "拓扑态", "MoTe2", "光学电导率", "强场超快"]
-related: ["general-mos2-20260905", "强场超快", "强场驱动", "扭转双层MoTe2", "轨道拓扑", "近场光学", "集体激发"]
+related: ["Berry 曲率", "general-mos2-20260905", "强场超快", "强场驱动", "扭转双层MoTe2", "轨道拓扑", "近场光学", "集体激发"]
 source_raw: "2024-2410.18025-optical-properties-plasmons-and-orbital-skyrme-textures-in-t.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -80,6 +80,7 @@ Cavicchi等人这篇文章解决了我一直感兴趣的问题：如何用光学
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[general-mos2-20260905]]
 - [[强场超快]]
 - [[强场驱动]]

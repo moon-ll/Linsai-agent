@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "时间反演对称性破缺", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2023-2312.07081-giant-x-ray-circular-dichroism-in-a-time-reversal-invariant.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2508.07869", "TDDFT", "general-mos2-20260905", "general-quantum-geometry-inversion-20260726", "含时密度泛函", "固体HHG", "固体高次谐波", "实时含时密度泛函理论", "量子几何", "量子几何反演"]
 source_raw: "2025-2508.07869-semiconductor-bloch-equations-in-wannier-gauge-with-well-beh.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

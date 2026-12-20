@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2503.04373", "Berry 曲率", "Self-consistent tensor network method for correlated super-moiré matter beyond one billion sites", "TDDFT", "Tensor network method for real-space topology in quasicrystal Chern mosaics", "general-moire-strong-field-probe-20260726", "强场驱动", "精确对角化", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2506.05230-tensor-network-method-for-real-space-topology-in-quasicrysta.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

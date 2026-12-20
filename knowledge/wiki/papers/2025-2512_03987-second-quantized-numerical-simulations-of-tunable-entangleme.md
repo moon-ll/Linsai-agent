@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2512.03987", "固体HHG", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.03987-second-quantized-numerical-simulations-of-tunable-entangleme.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

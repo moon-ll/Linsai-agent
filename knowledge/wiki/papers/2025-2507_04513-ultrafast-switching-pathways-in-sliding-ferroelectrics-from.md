@@ -6,13 +6,25 @@ updated: "2026-11-15T15:09:19Z"
 tags: ["sliding-ferroelectrics", "NEB", "ultrafast-switching", "coherent-phonon", "strong-field-optics", "2D-materials", "petahertz-logic"]
 related: ["Berry 曲率", "MnPS3", "MnPS3-Berry-Rashba提案", "TDDFT", "general-berry-mnps3-rashba-20260816", "层间剪切模", "强场超快", "强场超快光学", "强场驱动", "波形控制", "波形整形光场", "相干声子", "相干声子驱动", "相干控制", "自旋劈裂", "非共振驱动"]
 source_raw: "2025-2507.04513-ultrafast-switching-pathways-in-sliding-ferroelectrics-from.md"
-growth_stage: "seedling"
+growth_stage: "mature"
+digest_level: "fulltext"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
 growth_status: "growing"
+read_status: "deep-read"
+title_mismatch: true
+arxiv_official_title: "Churn-Aware Recommendation Planning under Aggregated Preference Feedback"
+
 ---
+> ⚠️ **标题错配提示（2026-12-10 核实）**
+> 本页历史归档的标题与 arXiv:2507.04513 官方题名不符（raw 原始材料即已错配）。
+> 官方题名：**Churn-Aware Recommendation Planning under Aggregated Preference Feedback**。
+> 本页下方的「五段式深度解析」基于 arXiv 官方全文撰写，内容对应真实论文；
+> 上方原有蒸馏框架基于错误标题，仅供参考、不反映该论文真实内容。
+> 引用前请以官方题名为准；是否整体重写蒸馏框架待人工裁决。
+
 
 # 滑移铁电体的超快开关路径：从第一性原理到拍赫兹逻辑（arXiv:2507.04513 精读笔记）
 
@@ -69,6 +81,27 @@ growth_status: "growing"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+
+本文研究一个受监管与技术变化驱动的序贯决策问题：推荐系统（RS）中个体用户数据访问受限，只剩群体层面的偏好信息。这种"隐私感知"设定给不确定性下的规划带来根本挑战——有效个性化需要探索以推断用户偏好，但不满意的推荐会导致用户立即流失（churn）。作者要回答：在只有群体偏好先验、且负面反馈即终止会话的条件下，如何设计最优推荐策略？核心主张是提出 Rec-APC 模型：匿名用户从潜在用户类型（persona/聚类）的已知先验中抽取，决策者序贯选择推荐物品，正反馈通过贝叶斯更新精化后验，负反馈则终止会话。作者证明最优策略在有限时间内收敛到纯利用（pure exploitation），并提出分支定界算法高效求解。
+
+## 研究背景（Background）
+
+推荐系统传统上依赖个体用户的行为数据做个性化，但隐私监管（如数据保护法规）与技术变化（如第三方 Cookie 淘汰）正限制对个体数据的访问，只留下聚合的群体偏好信息。这一转变把推荐问题变成一类特殊的部分可观测马尔可夫决策过程（POMDP）：决策者面对的是从先验抽取的匿名用户类型，需通过序贯交互推断其类型，但每次负面反馈都会导致会话终止——即"探索"有即时且不可逆的代价。这与经典多臂老虎机或标准 POMDP 不同：流失风险使得探索-利用权衡被根本改变。本文在此背景下研究最优策略的结构与计算方法。
+
+## 研究方法（Methods）
+
+作者建立 Rec-APC（Recommendation with Anonymous User and Churn）模型：用户类型从已知先验抽取，决策者序贯推荐物品，二元反馈——正响应通过贝叶斯更新精化对用户类型的后验，负响应则会话终止。方法上分三步：先作为热身研究"矩形"（rectangular）实例的算法；再证明一般情形下最优策略的收敛性——最优策略在有限时间内收敛到纯利用；最后提出分支定界（branch-and-bound）算法，通过对最优社会福利的上下界来高效计算最优策略。实验在合成数据与 MovieLens 真实数据上进行，与 POMDP 求解器 SARSOP 比较。
+
+## 主要发现与核心结论（Main Results）
+
+第一，Rec-APC 模型捕捉了两个交织的决策挑战：聚合用户数据下的部分信息、以及用户流失风险。第二，理论上证明最优策略会收敛——最终转为贪婪（纯利用）行动，这为算法设计提供了结构基础。第三，提出最优社会福利的上下界并据此构造分支定界算法；实验表明该算法在合成与真实（MovieLens）数据上与当前先进基线 SARSOP 表现相当，且在用户类型数较多时更优。第四，作者也指出开放问题：尚缺可证明最优的多项式时间算法或正式的困难性（hardness）证明，模型假设反馈是二元的（喜欢则留下、不喜欢则离开），更细粒度的反馈结构有待扩展。
+
+## 潜在研究方向（Future Directions）
+
+**跨领域标注**：本文属推荐系统/序贯决策/应用数学领域，与本文献库"强场超快光学"主题无直接物理关联，系深读队列按 arXiv ID 批量纳入时的误收。此为如实补写，不虚构物理内容。方法层面可借鉴的抽象共性仅在于：贝叶斯后验更新与"探索-利用"结构在实验参数反演（如光谱信号的智能反演）中有形式上的相似，但本文的流失终止机制与推荐场景并非物理体系。建议后续把该条目从强场专题深读队列单独标记，避免污染主题一致性统计；若用户关注 ML 反演方法学，可另建跨领域方法卡片收录其贝叶斯序贯决策思想。
+
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2609.01969-observation-of-g-wave-altermagnetic-multipole.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,6 +97,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体的非常规时间反演破缺源于反铁磁偶极锁定到高阶多极——能否在典型交错磁体 CrSb 中直接可视化 g 波交错磁多极，是本文问题。
+
+## 研究背景
+
+高阶多极序是量子材料中'隐藏'序参量，常规手段难以直接探测。
+
+## 研究方法
+
+结合高能同步辐射 X 射线衍射与价电子密度（VED）分析，观察 Cr 子晶格间 VED 分布的方向各向异性交替，用偏振中子衍射探测与反铁磁偶极共存的铁磁多极，并建立联系 g 波多极与 g 波自旋劈裂的微观模型。
+
+## 主要发现与核心结论
+
+直接观察到 CrSb 中 g 波交错磁多极：VED 分布的方向各向异性在 Cr 子晶格间交替，证明 g 波交错磁体预测的电十六极（l=4）反铁磁序；其与反铁磁磁偶极共存诱导铁磁多极（偏振中子衍射探测）；建立的微观模型直接联系 g 波多极与 g 波自旋劈裂，提供交错磁的实空间指纹与隐藏多极序的通用探针。
+
+## 潜在研究方向
+
+该方法可用于探测量子材料中的隐藏多极序；后续可在更多交错磁体中验证多极-劈裂关联。
+
 ## 关联概念
 
 - [[CrSb]]

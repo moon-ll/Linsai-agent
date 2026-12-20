@@ -2,9 +2,9 @@
 title: "Time-domain identification of distinct mechanisms for competing charge density waves in a rare-earth tritelluride"
 type: "papers"
 created: "2026-11-24T04:50:10Z"
-updated: "2026-11-24T05:00:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["超快光谱", "电荷密度波", "ErTe3", "时间域", "竞争序"]
-related: ["CDW成核与生长", "序参量动力学", "强场超快", "强场超快光学", "强场超快泵浦探测", "泵浦探测", "电荷密度波", "稀土三碲化物"]
+related: ["CDW成核与生长", "arpes", "序参量动力学", "强场超快", "强场超快光学", "强场超快泵浦探测", "泵浦探测", "电荷密度波", "稀土三碲化物"]
 source_raw: "2025-2503.13936-time-domain-identification-of-distinct-mechanisms-for-compet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -44,6 +44,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[CDW成核与生长]]
+- [[arpes]]
 - [[序参量动力学]]
 - [[强场超快]]
 - [[强场超快光学]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.11395-pulse-duration-scaling-of-ultrafast-laser-induced-damage-thr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -89,6 +89,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+超高强激光需要高损伤阈值光栅。混合多层介质光栅被认为兼具金属光栅与多层介质（MLD）光栅的优良性能。本文要用含线性/非线性吸收模型的时域有限差分（FDTD）模型，研究混合光栅中超快激光诱导损伤阈值（LIDT）的脉宽依赖。
+
+## 研究背景
+
+LIDT 随脉宽（10–500 fs）变化的标度指数、材料带隙与光栅场分布的影响尚需厘清，以指导高 LIDT 光栅设计。
+
+## 研究方法
+
+建立结合线性与非线性吸收模型的动态 FDTD 模拟；对三种代表性设计计算 LIDT 并与实验值对照；提取 10–500 fs 脉宽范围的损伤阈值标度指数；分析材料带隙与光栅场分布的影响。
+
+## 主要发现与核心结论
+
+模拟与三种设计的实验 LIDT 吻合；给出随脉宽变化的标度指数；LIDT 强烈依赖材料带隙与光栅场分布，为设计高损伤阈值光栅提供指导。
+
+## 潜在研究方向
+
+可实验验证新设计的 LIDT；可优化光栅场分布与材料带隙组合；可推广到更长/更短脉宽。
+
 ## 关联概念
 
 - [[强场超快]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["CrSb", "arpes", "dmft", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2606.02422-suppression-of-p-wave-altermagnetism-by-localized-4f-electro.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+CeNiAsO 中 Ce-4f 电子是否应视为普通巡游价态存疑，实验（ARPES）与把 4f 当巡游带的计算结果不一致。本文要结合 ARPES 与 DFT 研究，厘清 CeNiAsO 的低能电子结构与 4f 的局域/巡游性质。
+
+## 研究背景
+
+Ce 基化合物中 c-f 杂化与强关联决定低能物理；把 4f 作为巡游带会给出实验未见的 4f 费米面口袋，需引入 Hubbard U 处理局域关联。
+
+## 研究方法
+
+用 self-flux 法生长 CeNiAsO 单晶；用 6.994 eV 激光 ARPES（多套装置，含低温）测费米面与能带；用共振 ARPES 识别 4f 谱权重；用 DFT+U（Ueff≈6 eV）计算并比较不同 4f 处理。
+
+## 主要发现与核心结论
+
+实测费米面与低能色散带主要由 Ni-3d 主导；把 Ce-4f 作为巡游带会给出实验未见的额外 4f 费米面口袋；共振 ARPES 显示 4f 权重主要为弱色散的 4f⁵/₂¹、4f⁷/₂¹ 终态特征而非穿越 EF 的巡游带；引入 Ueff 把巡游 4f 权重移到高结合能，去除近 EF 的非关联 4f 带；Ce-4f 主要为局域、带残余 c-f 杂化，Ueff=6 eV 应视为局域 4f 的代表性描述而非唯一拟合值。
+
+## 潜在研究方向
+
+可进一步研究 c-f 杂化强度与近 EF 4f 权重；可做温度依赖 ARPES 探 Kondo 物理；可推广到其他 Ce 基材料。
+
 ## 关联概念
 
 - [[CrSb]]

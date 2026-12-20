@@ -2,11 +2,11 @@
 title: "2024-2412_01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m"
 type: "papers"
 created: "2026-08-29T10:39:32Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["MnPS3", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "压缩态", "强场驱动", "贝里相位", "量子几何", "量子度规", "非线性光学"]
+related: ["MnPS3", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "压缩态", "强场驱动", "相干控制", "贝里相位", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2024-2412.01989-terahertz-stimulated-parametric-downconversion-of-a-magnon-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -109,6 +109,7 @@ digest_level: "fulltext"
 - [[交变磁性（altermagnetism）]]
 - [[压缩态]]
 - [[强场驱动]]
+- [[相干控制]]
 - [[贝里相位]]
 - [[量子几何]]
 - [[量子度规]]

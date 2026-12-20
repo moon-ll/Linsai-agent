@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2607.10091", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "密度泛函微扰理论", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2607.10091-dynamical-nonrelativistic-spin-splitting-via-thz-nonlinear-p.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -154,6 +154,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+共线反铁磁中的非相对论自旋劈裂（NRSS）是实现抗杂散场高频自旋电子学的途径，但其动态控制一直难以实现。本文要用密度泛函理论与非线性声子学证明 THz 激光脉冲可在皮秒尺度超快、可逆地控制 NRSS。
+
+## 研究背景
+
+静态应变对 NRSS 的控制范围有限；非线性声子学通过共振驱动红外活性声子模可诱导大的瞬时结构畸变，为动态控制提供新途径。
+
+## 研究方法
+
+用 DFT 与非线性声子学，推导两条对称性判据（声子与磁波矢相容性、序参量宇称）以识别可激活/放大 NRSS 的拉曼活性声子模；应用到 NiO 与 LaFeO₃；共振驱动 11.08 THz 红外活性模，经由双二次非谐耦合诱导 NRSS；用 magneto-optical Kerr 效应检测伴随的 SOC 诱导净矩。
+
+## 主要发现与核心结论
+
+在 NiO 中共振驱动 11.08 THz 模通过双二次非谐耦合把自旋简并 NiO 瞬时转为 NRSS 态，产生 ∼40 meV 的时间平均自旋劈裂；在 LaFeO₃ 中选择性激发把已有 NRSS 放大约 100%；两种情形下诱导自旋劈裂均伴随可用 Kerr 效应检测的瞬时 SOC 净矩；该框架确立非线性声子学为超越静态应变的超快操控自旋劈裂反铁磁相的普适途径。
+
+## 潜在研究方向
+
+可实验验证 THz 诱导 NRSS 与 Kerr 信号；可把对称性判据推广到其他反铁磁；可研究可逆切换的循环稳定性与器件应用。
+
 ## 关联概念
 
 - [[2607.10091]]

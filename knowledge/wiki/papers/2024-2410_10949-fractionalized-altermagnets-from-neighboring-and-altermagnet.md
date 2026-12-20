@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2410.10949", "CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2410.10949-fractionalized-altermagnets-from-neighboring-and-altermagnet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

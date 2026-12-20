@@ -6,9 +6,9 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2007.08931", "TDDFT", "固体HHG", "固态高次谐波", "强场超快", "强场超快光学", "拓扑边缘态"]
 source_raw: "2020-2007.08931-crystal-momentum-resolved-contributions-to-multiple-plateaus.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-11-08T01:01:19Z"
 merged_from: ["wiki/papers/2007.08931.md"]
 ---

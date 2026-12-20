@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["压缩态", "压缩真空态", "固体HHG", "强场驱动", "量子几何", "高次谐波产生"]
 source_raw: "2024-2411.02311-observation-of-a-multimode-displaced-squeezed-state-in-high.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

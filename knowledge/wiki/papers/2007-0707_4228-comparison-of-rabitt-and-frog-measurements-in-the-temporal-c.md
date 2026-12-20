@@ -6,7 +6,7 @@ updated: "2026-10-25T18:56:56Z"
 tags: []
 related: ["FROG", "RABBIT", "RABBITT", "交变磁体", "孤立阿秒脉冲", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2007-0707.4228-comparison-of-rabitt-and-frog-measurements-in-the-temporal-c.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["1812.09339", "general-bsv-driven-hhg-quantum-20260726", "固体HHG", "固体高次谐波", "圆二色性", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2018-1812.09339-harmonic-generation-by-metal-nanostructures-optically-couple.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

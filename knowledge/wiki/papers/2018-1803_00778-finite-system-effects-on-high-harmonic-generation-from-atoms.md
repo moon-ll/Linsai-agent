@@ -2,9 +2,9 @@
 title: "Finite-system effects on high-harmonic generation: from atoms to solids"
 type: "papers"
 created: "2026-11-01T10:52:06Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:55Z"
 tags: ["强场物理", "高次谐波产生", "TDDFT", "固体HHG", "有限尺寸效应"]
-related: ["MnPS3", "TDDFT", "固体HHG", "固体强场物理", "时间依赖密度泛函理论", "有限尺寸效应", "电子-空穴复合", "高次谐波产生"]
+related: ["MnPS3", "TDDFT", "含时密度泛函", "固体HHG", "固体强场物理", "时间依赖密度泛函理论", "有限尺寸效应", "电子-空穴复合", "高次谐波产生"]
 source_raw: "2018-1803.00778-finite-system-effects-on-high-harmonic-generation-from-atoms.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,6 +70,7 @@ review_status: "pending"
 
 - [[MnPS3]]
 - [[TDDFT]]
+- [[含时密度泛函]]
 - [[固体HHG]]
 - [[固体强场物理]]
 - [[时间依赖密度泛函理论]]

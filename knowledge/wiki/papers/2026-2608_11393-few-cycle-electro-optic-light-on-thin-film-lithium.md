@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: ["驱动源工程", "少周期脉冲", "集成光子学"]
 related: ["2026-260811393-few-cycle-electro-optic-light-on-thin-film-li", "Berry 曲率", "Few-cycle electro-optic light on thin-film lithium niobate", "交变磁体", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2608.11393-few-cycle-electro-optic-light-on-thin-film-lithium.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

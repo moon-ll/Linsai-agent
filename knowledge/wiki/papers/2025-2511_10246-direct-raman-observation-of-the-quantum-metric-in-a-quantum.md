@@ -2,11 +2,11 @@
 title: "2025-2511_10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum"
 type: "papers"
 created: "2026-09-26T12:39:42Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["Berry 曲率", "pump-probe", "quantum metric", "强场超快", "强场驱动", "量子几何", "量子几何张量"]
+related: ["Berry 曲率", "pump-probe", "quantum metric", "强场超快", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2511.10246-direct-raman-observation-of-the-quantum-metric-in-a-quantum.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -112,4 +112,5 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 - [[强场驱动]]
 - [[量子几何]]
 - [[量子几何张量]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

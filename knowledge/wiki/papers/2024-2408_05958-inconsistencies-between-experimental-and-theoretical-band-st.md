@@ -2,9 +2,9 @@
 title: "Inconsistencies between experimental and theoretical band structure of TiSe2"
 type: "papers"
 created: "2026-11-23T04:57:40Z"
-updated: "2026-11-23T05:00:39Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["TiSe2", "ARPES", "DFT", "激子绝缘体", "CDW"]
-related: ["1T-TiSe2 CDW 超快动力学", "arpes", "层间耦合", "强场超快", "强场驱动", "激子绝缘体机制", "能带结构计算"]
+related: ["1T-TiSe2 CDW 超快动力学", "arpes", "层间耦合", "强场超快", "强场驱动", "激子绝缘体机制", "电荷密度波", "能带结构计算"]
 source_raw: "2024-2408.05958-inconsistencies-between-experimental-and-theoretical-band-st.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,5 +47,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场驱动]]
 - [[激子绝缘体机制]]
+- [[电荷密度波]]
 - [[能带结构计算]]
 <!-- /linsai-wikilinks -->

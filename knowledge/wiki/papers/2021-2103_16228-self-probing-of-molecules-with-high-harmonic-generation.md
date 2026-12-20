@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Lewenstein模型", "TDSE", "三步模型", "强场电离", "强场超快", "强场超快光学", "强场驱动", "截止定律", "相位匹配", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2103.16228-self-probing-of-molecules-with-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

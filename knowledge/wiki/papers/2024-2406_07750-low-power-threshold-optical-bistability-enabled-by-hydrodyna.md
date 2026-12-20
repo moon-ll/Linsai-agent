@@ -2,9 +2,9 @@
 title: "Low-power threshold optical bistability enabled by hydrodynamic Kerr nonlinearity of free-carriers in heavily doped semiconductors"
 type: "papers"
 created: "2026-10-24T18:51:20Z"
-updated: "2026-10-25T18:58:32Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["光学双稳态", "流体动力学Kerr非线性", "重掺杂半导体", "自由载流子", "等离子体激元强耦合", "低阈值器件"]
-related: ["光与物质强耦合", "光学开关", "强场超快", "强场超快光学", "载流子动力学", "非线性光学"]
+related: ["光与物质强耦合", "光学开关", "协方差矩阵", "强场超快", "强场超快光学", "载流子动力学", "阿秒科学", "非线性光学"]
 source_raw: "2024-2406.07750-low-power-threshold-optical-bistability-enabled-by-hydrodyna.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -104,8 +104,10 @@ review_status: "pending"
 
 - [[光与物质强耦合]]
 - [[光学开关]]
+- [[协方差矩阵]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[载流子动力学]]
+- [[阿秒科学]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

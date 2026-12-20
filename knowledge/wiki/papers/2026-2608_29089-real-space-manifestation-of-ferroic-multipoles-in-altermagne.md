@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["CrSb", "general-new-idea-20260822", "交变磁体", "低阶谐波窗口（1-4 阶）", "强场超快", "强场超快光学", "自旋劈裂", "量子几何"]
 source_raw: "2026-2608.29089-real-space-manifestation-of-ferroic-multipoles-in-altermagne.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -91,6 +91,26 @@ proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['a
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体宿主磁多极序参量，但其直接实空间观测一直难以实现。本文用极化中子衍射重建原型交错磁体 MnF2 的三维磁化密度。
+
+## 研究背景
+
+需分离主导的球形 Mn²⁺ 贡献与弱各向异性 Mn 磁化及 F 配体共价自旋极化，验证秩 5 磁多极。
+
+## 研究方法
+
+作者用极化中子衍射，利用对称选择磁反射分离球形 Mn²⁺、各向异性 Mn 磁化与 F 配体共价自旋极化，重建自旋密度并与对称允许的 rank-5 磁多极 O52（磁三十极）对比。
+
+## 主要发现与核心结论
+
+重建自旋密度显示有限 F 离子矩与各向异性 Mn 磁化，与对称允许的 rank-5 磁多极 O52 一致；为交错磁体中铁性多极序提供直接实空间证据，确立极化中子衍射为探测隐藏磁多极的有力探针。
+
+## 潜在研究方向
+
+该工作为交错磁多极序提供实空间证据；后续可推广到其他交错磁体。
+
 ## 关联概念
 
 - [[CrSb]]

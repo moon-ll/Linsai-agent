@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2013-1307.7987-giant-faraday-rotation-induced-by-berry-phase-in-bilayer-gra.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -107,6 +107,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+半导体中的高阶太赫兹边带产生（HSG）是与 HHG 类似但频率低得多的现象。本文要把 THz 极端非线性光学中的 Berry 相位理论应用于带偏置的 Bernal 堆叠双层石墨烯，解释其发射光的巨大法拉第旋转。
+
+## 研究背景
+
+单层 MoS₂ 中弱光激发的电子-空穴对在强 THz 场下沿循环路径积累 Berry 相位，表现为发射光的法拉第旋转角；双层石墨烯有相似的谷光学选择定则但 Berry 曲率更大。
+
+## 研究方法
+
+把 Berry 相位依赖的 THz 极端非线性光学理论应用于 Bernal 双层石墨烯：建立椭圆偏振 THz 场下 Bloch 态哈密顿量的绝热演化、带间极化算符与量子轨迹模型；计算发射光延迟整数个 THz 周期后的法拉第旋转角（等于量子轨迹的 Berry 相位）；用数值模拟验证。
+
+## 主要发现与核心结论
+
+双层石墨烯在狄拉克点附近有大 Berry 曲率，使驻定量子轨迹的 Berry 相位很大，导致巨大法拉第旋转（1 THz、8 kV/cm 场下约 1 rad）；量子轨迹分析与数值模拟一致；为用双层石墨烯与低功率 THz 激光实现超快电光器件提供机会。
+
+## 潜在研究方向
+
+可实验测量双层石墨烯 THSG 的法拉第旋转；可优化偏置/场强增强旋转；可用于超快电光调制与谷电子学器件。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["强场超快", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2024-2406.02917-a-comprehensive-and-fair-comparison-between-mlp-and-kan-repr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -121,6 +121,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Kolmogorov-Arnold 网络（KAN）作为 MLP 的替代表示，能否有效用于求解微分方程的正反问题、以及它与基于 MLP 的 PINN/DeepONet 相比在精度、效率与鲁棒性上表现如何，是本文要回答的问题。
+
+## 研究背景
+
+物理信息机器学习与深度算子模型多以 MLP 为骨干；KAN 作为新表示被提出，但其在科学机器学习中的真实潜力与局限尚缺系统基准。
+
+## 研究方法
+
+用 KAN 构造物理信息机器学习模型（PIKAN）与深度算子模型（DeepOKAN）求解正反问题，与 PINN、DeepONet 对比；评估原始 B 样条 KAN 与低阶正交多项式改进版在逼近不连续/振荡函数、求解方程上的表现，并可视化损失地形、用信息瓶颈理论分析学习动态，遵循 FAIR 原则发布基准。
+
+## 主要发现与核心结论
+
+原始 B 样条 KAN 精度与效率不足；基于低阶正交多项式的改进版性能可与 PINN、DeepONet 相当，但鲁棒性仍欠缺——对不同随机种子或高阶正交多项式可能发散，Chebyshev-KAN 训练尤其不稳定。MLP 与 KAN 逼近函数均可达高精度，但 KAN 训练显著更慢。
+
+## 潜在研究方向
+
+该基准为 KAN 类科学机器学习提供可比基线；后续需改进初始化与训练稳定性、降低训练开销，并在更广泛 PDE 与算子学习任务上验证。
+
 ## 关联概念
 
 - [[强场超快]]

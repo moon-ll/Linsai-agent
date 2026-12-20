@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2511.20608", "Berry 曲率", "arpes", "位移电流", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2511.20608-from-quantum-geometry-to-non-linear-optics-and-gerbes-recent.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

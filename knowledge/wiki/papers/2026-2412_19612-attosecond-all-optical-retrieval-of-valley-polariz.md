@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学 / 阿秒瞬态吸收 / 2D六角材料VP读出"]
 related: ["2408.03105", "2412.19612", "Attosecond All-Optical Retrieval of Valley Polarization via Circular Dichroism in Transient Absorption", "Berry曲率", "TDDFT", "arpes", "pump-probe", "含时密度泛函", "固体HHG", "固体高次谐波", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "瞬态吸收光谱", "能谷极化", "能谷电子学", "莫尔超晶格", "论文精读：Revealing the Berry phase under the tunneling barrier（势垒之下的贝里相位）", "谷极化", "贝里相位", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2412.19612-attosecond-all-optical-retrieval-of-valley-polariz.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

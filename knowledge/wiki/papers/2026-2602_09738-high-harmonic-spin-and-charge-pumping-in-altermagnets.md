@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2602.09738", "Berry曲率", "DFT计算", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "量子几何", "量子度规", "量子输运", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2602.09738-high-harmonic-spin-and-charge-pumping-in-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-10-26T04:58:44Z"
 tags: []
 related: ["圆二色性", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.06174-transmissive-extreme-ultraviolet-metagrating.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

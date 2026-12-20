@@ -2,9 +2,9 @@
 title: "Engineering altermagnetic symmetry to enable anomalous Hall response in Cr_{1-x}Mn_xSb"
 type: "papers"
 created: "2026-10-02T04:59:25Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["altermagnet", "CrSb", "Mn-substitution", "anomalous-Hall", "magnetic-phase-diagram", "spin-flip", "epitaxial-thin-film"]
-related: ["CrSb", "altermagnetism", "general-order-parameter-ultrafast-readout", "pump-probe", "spin-split band", "strong-field ultrafast pump-probe", "交变磁体", "强场超快", "强场驱动", "自旋劈裂"]
+related: ["CrSb", "altermagnetism", "general-order-parameter-ultrafast-readout", "pump-probe", "spin-split band", "strong-field ultrafast pump-probe", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2602.06173-engineering-altermagnetic-symmetry-to-enable-anomalous-hall.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -76,6 +76,7 @@ review_status: "pending"
 - [[spin-split band]]
 - [[strong-field ultrafast pump-probe]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[自旋劈裂]]

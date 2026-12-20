@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["1902.04120", "2406.04114", "Harmonic generation with topological edge states and electron-electron interaction", "Mott绝缘体", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "TDDFT", "dmft", "general-ssh-weyl-20260920", "pump-probe", "强场驱动", "拓扑边缘态", "有限尺寸效应", "泵浦探测", "精确对角化", "阿秒瞬态吸收", "高次谐波产生"]
 source_raw: "2024-2406.04114-harmonic-generation-with-topological-edge-states-and-electro.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

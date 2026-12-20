@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry曲率", "TDSE", "三步模型", "反常霍尔效应", "固体HHG", "孤立阿秒脉冲", "强场电离", "截止定律", "拓扑绝缘体", "相位匹配", "相干控制", "自由电子激光", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2018-1812.11447-symphony-on-strong-field-approximation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

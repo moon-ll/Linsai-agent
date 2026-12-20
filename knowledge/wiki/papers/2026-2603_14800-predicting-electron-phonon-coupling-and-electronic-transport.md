@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "PLAN", "Predicting electron-phonon coupling and electronic transport at the moiré scale in twisted bilayer graphene", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强关联体系", "强场超快", "强场超快探测", "强场驱动", "强场高次谐波", "量子几何"]
 source_raw: "2026-2603.14800-predicting-electron-phonon-coupling-and-electronic-transport.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

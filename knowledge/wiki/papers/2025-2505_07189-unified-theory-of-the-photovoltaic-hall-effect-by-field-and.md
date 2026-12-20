@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "Berry曲率", "TDDFT", "Unified theory of the photovoltaic Hall effect by field- and light-induced Berry curvatures", "key-transient-quantum-phase-optical-20260726", "三阶非线性响应", "交变磁体", "光致反常霍尔效应", "光致拓扑相变", "反常速度", "反常霍尔效应", "固体HHG", "圆二色性", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性霍尔效应"]
 source_raw: "2025-2505.07189-unified-theory-of-the-photovoltaic-hall-effect-by-field-and.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

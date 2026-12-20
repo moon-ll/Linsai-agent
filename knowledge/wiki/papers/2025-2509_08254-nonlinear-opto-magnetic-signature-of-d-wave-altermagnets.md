@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2509.08254", "CrSb", "HHG选择定则", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2025-2509.08254-nonlinear-opto-magnetic-signature-of-d-wave-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

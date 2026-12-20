@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2603.02693", "Berry 曲率", "general-moire-strong-field-probe-20260726", "quantum metric", "反常霍尔效应", "固体HHG", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2603.02693-manipulating-charge-distribution-in-moiré-superlattices-by-l.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

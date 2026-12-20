@@ -6,7 +6,7 @@ updated: "2026-11-15T21:22:40Z"
 tags: []
 related: ["pump-probe", "quantum metric", "三步模型", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何"]
 source_raw: "2023-2309.01049-a-solid-state-high-harmonic-generation-spectrometer-with-cry.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

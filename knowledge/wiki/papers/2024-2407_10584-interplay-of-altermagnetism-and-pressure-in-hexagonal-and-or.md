@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["CrSb", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2024-2407.10584-interplay-of-altermagnetism-and-pressure-in-hexagonal-and-or.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -153,6 +153,26 @@ proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['a
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+六方 MnTe 是具大自旋劈裂的交错磁候选——交错磁性与压力的相互作用、以及正交相 γ-MnTe 的交错磁特征是什么，是本文问题。
+
+## 研究背景
+
+压力是调控交错磁性的潜在参数，MnTe 多晶型提供比较平台。
+
+## 研究方法
+
+用第一性原理电子结构计算与自旋群对称性分析，研究六方 MnTe 两相中交错磁与压力的相互作用；做相对论计算考察可调反常霍尔效应，并研究正交 γ-MnTe 相在磁化与压力变化下 AHE 与自旋劈裂的响应。
+
+## 主要发现与核心结论
+
+相对论计算显示六方 MnTe 存在可调 AHE；压力是调控体系交错磁特征的关键参数；识别 γ-MnTe（正交结构）同样具交错磁特性，并详细刻画其 AHE 与自旋劈裂随磁化/压力的响应。
+
+## 潜在研究方向
+
+该结果为压力调控交错磁与 AHE 提供路径；后续可实验验证高压下 MnTe 的相变与霍尔响应。
+
 ## 关联概念
 
 - [[CrSb]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["quantum metric", "三步模型", "固体HHG", "层间耦合", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2020-2006.09376-visualization-of-two-dimensional-transition-dipole-moment-te.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -124,8 +124,6 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 - 构建 16×16 久期方程求解能带和 TDM 纹理
 - 考虑最近邻原子间键合（A(C) 与 B(D) 原子之间）
 
-## 主要发现与核心结论
-
 ### HHG 光谱观测
 
 - 成功测量从第三至第十三阶（或更高）谐波
@@ -178,13 +176,11 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 **修正后的 TDM**：将 tight-binding 模型的 ZZ 分量乘以 3 进行修正后，计算的 HHG 产额和偏振的晶体取向依赖性与实验完全吻合。
 
 ### 核心结论总结
-
 1. **成功实现了动量空间中二维 TDM 纹理的可视化**：通过 BP 中的 interband-resonant HHG 过程
 2. **共振激发条件下的 HHG 可作为探测 TDM 纹理的有效工具**：突破了传统光学测量只能获取带边信息的局限
 3. **TDM 纹理反映材料的内部结构**：BP 的 TDM 纹理由原子间键合结构决定
 4. **BP 的准一维图像不适用于高阶非线性光学过程**：线性光学和输运响应是准一维的，但高度非线性 HHG 响应揭示了非平凡的二维 TDM 纹理
 
-## 潜在研究方向（Future Directions）
 ### 局限性
 
 1. **多能带系统的复杂性**：在具有简并的多能带系统中，TDM 纹理与 HHG 信号的关系更加复杂和非平凡
@@ -203,7 +199,6 @@ $$\mathbf{D}_{cv}^*(\mathbf{k}_r) \propto \mathbf{j}_{er}(\omega) / (\alpha(\the
 3. **TDM 纹理的完整重建**：目前仅重建了等能线上的近似 TDM 分布，更高能量区域的 TDM 纹理因信噪比限制而无法获得
 
 ### 未来研究方向
-
 1. **推广至更复杂系统**：利用 high-order sideband generation 几何和 few-cycle CEP-stable 驱动场脉冲，精确控制电子-空穴对的产生和加速，访问更复杂系统（无 inversion symmetry）中的 TDM 纹理
 
 2. **固体电子波函数的重建**：文章认为，最终可能实现固体中电子波函数的重建

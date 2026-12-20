@@ -81,12 +81,6 @@ merged_from: ["wiki/papers/2606.27963.md"]
 
 ---
 
-## 研究背景与问题（Background & Research Question）
-
-能谷读出的标准手段是测稳态光致发光的圆偏振度（DCP, $P_v$）。在 moiré 激子里常见到 $P_v \approx 0$，惯常解释是谷快速退极化，但这是基于时间积分测量的推断，从未被时间分辨验证。moiré 体系里不同格点（A-like/B-like）可以有相反光学选择规则，时间积分会给出假阴性。
-
-Urano et al. (2026) 用 helicity-resolved 时间分辨 PL 拆穿了一个被领域默认多年的陷阱：**时间积分圆偏振度接近零 ≠ 谷弛豫快**。作者证明在电学可调的莫尔激子里，存在 A-like 和 B-like 两个 helicity 相反的发射通道，两者在时间演化上发生交叉（crossing），时间积分后互相抵消，呈现为"假阴性"。这条 paper 相当于一把通用的"反陷阱手术刀"：必须做时间分辨 + 门电场二维扫描才能分离通道。
-
 ### 直接警示
 
 - 若用 HHG 的圆偏振度（不同谐波阶 $\sigma^+$/$\sigma^-$ 强度比）推断谷极化，且样品有多个响应通道（moiré/不同带/不同谐波机制），同样的相消陷阱会出现。**任何只看 CD 幅值而不分辨时间/能量通道的工作，都存在被假阴性误导的风险**。
@@ -100,7 +94,6 @@ Urano et al. (2026) 用 helicity-resolved 时间分辨 PL 拆穿了一个被领�
 ---
 
 ## 研究方法（Methods）
-
 - **螺旋度分辨时间分辨光致发光（helicity-resolved TRPL）**：在双栅控 WSe₂/WS₂（twist angle $0.14 \pm 0.20°$，R-type，4 K）上测时域 $\sigma^+$/$\sigma^-$ 分量。
 - **SHG 表征确定近 0°（R-type）堆叠**：heterobilayer 的 SHG 强于单层指建设性干涉，区分近 0°（R-type）与近 60°（H-type）。该 twist angle 和堆叠判据是样品表征的直接参考。
 - **最小两通道率方程模型**：明确声明这是唯象拟合，不是微观 A–B 跃迁时间的唯一确定（$t_{\text{cross}}$ 是 emergent helicity-compensation time，不是微观 A–B 跃迁时间，后者发生在 sub-ps 尺度）。
@@ -110,7 +103,12 @@ Urano et al. (2026) 用 helicity-resolved 时间分辨 PL 拆穿了一个被领�
 
 ---
 
-## 主要发现与核心结论（Main Results）
+补充说明（去重合并自重复段）：
+- 螺旋度分辨时间分辨光致发光(helicity-resolved TRPL): 在双栅控WSe2/WS2(twist angle 0.14+-0.20度, R-type, 4K)上测时域sigma+/sigma-分量.
+- SHG表征确定近0度(R-type)堆叠: heterobilayer的SHG强于单层指建设性干涉, 区分近0度(R-type)与近60度(H-type).
+- 最小两通道率方程模型: 明确声明这是唯象拟合, 不是微观A-B跃迁时间的唯一确定(tcross是emergent helicity-compensation time, 不是微观A-B跃迁时间, 后者发生在sub-ps尺度).
+- 栅场二维映射(tcross vs Vg): 把隐谷动力学的电可调性定量化为tcross的系统性演化.
+
 
 ### 范式颠覆
 
@@ -204,18 +202,18 @@ moiré 激子的 A/B 通道有相反选择规则 + 电可调，这本身就是�
 Gap: 能谷读出的标准手段是测稳态光致发光的圆偏振度(DCP, Pv). 在moire激子里常见到Pv约等于0, 惯常解释是谷快速退极化, 但这是基于时间积分测量的推断, 从未被时间分辨验证. moire体系里不同格点(A-like/B-like)可以有相反光学选择规则, 时间积分会给出假阴性. 贡献: 用螺旋度分辨TRPL证明Pv约等于0的稳态谷极化背后隐藏着明确的时域螺旋度动力学: co/cross圆偏振分量在时域发生crossing(符号反转), 时间积分的相消制造了无极化的假象.
 
 ### 研究背景（Background）
-
 最直接警示: 你的能谷HHG实验不能用时间积分圆偏振度判读. 这篇核心结论: 多螺旋度通道共存时时间积分会造假阴性. 直接警告: 若你用HHG的圆偏振度(不同谐波阶sigma+/sigma-强度比)推断谷极化, 且样品有多个响应通道(moire/不同带/不同谐波机制), 同样相消陷阱会出现. 探测方案必须时间分辨或通道分辨. moire作为谷-HHG平台的启示: moire激子的A/B通道有相反选择规则+电可调, 这本身就是用栅压调控能谷对强场响应的平台. 你的valley-HHG若在moire TMD上做, 可用栅压扫描把系统调到Pv约等于0的隐谷区, 看HHG谱是否对隐藏的螺旋度动力学敏感. twist angle 0.14度的参考: 近对齐R-type WSe2/WS2是moire激子标准平台, 这个twist angle和堆叠判据(SHG建设性干涉)是样品表征的直接参考. 方法学对照: 他们用TRPL(ns时间分辨), 你用HHG(fs-as). 两套时间窗互补: PL看ns发射动力学, HHG看fs-as相干电子动力学. 你的实验能探到他们模型里共同种群衰减Gamma以下的超快过程. 与2606.28809互补: 那篇给带间电流散射的理论基石, 这篇给谷动力学的实验陷阱.
 
-### 研究方法（Methods）
+补充说明（去重合并自重复段）：
+能谷读出的标准手段是测稳态光致发光的圆偏振度（DCP, $P_v$）。
+在 moiré 激子里常见到 $P_v \approx 0$，惯常解释是谷快速退极化，但这是基于时间积分测量的推断，从未被时间分辨验证。
+moiré 体系里不同格点（A-like/B-like）可以有相反光学选择规则，时间积分会给出假阴性。
+Urano et al. (2026) 用 helicity-resolved 时间分辨 PL 拆穿了一个被领域默认多年的陷阱：**时间积分圆偏振度接近零 ≠ 谷弛豫快**。
+作者证明在电学可调的莫尔激子里，存在 A-like 和 B-like 两个 helicity 相反的发射通道，两者在时间演化上发生交叉（crossing），时间积分后互相抵消，呈现为"假阴性"。
+这条 paper 相当于一把通用的"反陷阱手术刀"：必须做时间分辨 + 门电场二维扫描才能分离通道。
 
-- 螺旋度分辨时间分辨光致发光(helicity-resolved TRPL): 在双栅控WSe2/WS2(twist angle 0.14+-0.20度, R-type, 4K)上测时域sigma+/sigma-分量.
-- SHG表征确定近0度(R-type)堆叠: heterobilayer的SHG强于单层指建设性干涉, 区分近0度(R-type)与近60度(H-type).
-- 最小两通道率方程模型: 明确声明这是唯象拟合, 不是微观A-B跃迁时间的唯一确定(tcross是emergent helicity-compensation time, 不是微观A-B跃迁时间, 后者发生在sub-ps尺度).
-- 栅场二维映射(tcross vs Vg): 把隐谷动力学的电可调性定量化为tcross的系统性演化.
 
 ### 主要发现与核心结论（Main Results）
-
 - 时域crossing(核心): 在Pv约等于0的栅压区, sigma-在早延时更强, sigma+在晚延时更强, 两trace在有限时间tcross交叉. 螺旋度差分信号D(t)=Isigma+(-)Isigma-从负到正反转符号: 单一指数退极化曲线P(t)正比于exp(-t/tauv)根本无法复现这种符号反转.
 - 两通道唯象模型: A-like/B-like moire发射通道有相反圆偏振选择规则+不同有效弛豫率. D(t)=exp(-Gamma*t)(DA*exp(-2*gammaA*t)+DB*exp(-2*gammaB*t)), DA*DB<0, tcross=[1/(2(gammaA-gammaB))]*ln(DA/-DB). 共同种群衰减Gamma, 但不同谷退极化率gammaA, gammaB.
 - 电可调性: tcross随栅场系统演化; 有限tcross恰好出现在Pv约等于0区域附近: 证明静态极化为零不是无结构的退极化区, 而是隐谷动力学最显著的区.

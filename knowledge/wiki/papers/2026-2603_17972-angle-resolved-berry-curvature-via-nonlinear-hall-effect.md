@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2603.17972", "Berry 曲率", "arpes", "交变磁体", "反常霍尔效应", "强关联体系", "强场超快", "强场驱动", "范德华异质结", "莫尔超晶格", "贝叶斯反演", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2603.17972-angle-resolved-berry-curvature-via-nonlinear-hall-effect.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

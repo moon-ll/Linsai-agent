@@ -2,11 +2,11 @@
 title: "2025-2512_23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven"
 type: "papers"
 created: "2026-09-27T03:03:11Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["TDSE", "general-quantum-geometry-inversion-20260726", "压缩态", "强场超快", "强场驱动", "相位匹配", "自旋劈裂", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "压缩态", "强场超快", "强场驱动", "强场高次谐波", "相位匹配", "自旋劈裂", "量子几何", "量子几何反演", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.23156-emergence-of-nonclassical-radiation-in-strongly-laser-driven.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -148,6 +148,7 @@ digest_level: "fulltext"
 - [[压缩态]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[强场高次谐波]]
 - [[相位匹配]]
 - [[自旋劈裂]]
 - [[量子几何]]

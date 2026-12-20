@@ -6,7 +6,7 @@ updated: "2026-10-31T11:44:24Z"
 tags: []
 related: ["2502.11452", "arpes", "general-moire-strong-field-probe-20260726", "二次谐波产生", "反常霍尔效应", "固体高次谐波", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "相干声子", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量"]
 source_raw: "2025-2502.11452-photoinduced-twist-and-untwist-of-moiré-superlattices-in-tmd.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

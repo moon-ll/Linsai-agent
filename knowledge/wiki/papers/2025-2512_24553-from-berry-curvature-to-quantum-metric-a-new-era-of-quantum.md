@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2412.17809", "2512.24553", "Berry 曲率", "arpes", "general-quantum-geometry-inversion-20260726", "quantum metric", "强场超快", "强场驱动", "泵浦探测", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2512.24553-from-berry-curvature-to-quantum-metric-a-new-era-of-quantum.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

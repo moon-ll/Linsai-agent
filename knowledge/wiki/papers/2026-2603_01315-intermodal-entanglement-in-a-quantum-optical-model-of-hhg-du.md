@@ -6,12 +6,12 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2603.01315", "Berry 曲率", "TDDFT", "general-quantum-geometry-inversion-20260726", "压缩态", "固体HHG", "强场电离", "强场超快", "相位匹配", "量子几何", "量子几何反演", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2603.01315-intermodal-entanglement-in-a-quantum-optical-model-of-hhg-du.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 aliases: ["10.48550/arXiv.2603.01315"]
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-09-25T15:43:21Z"
 merged_from: ["wiki/papers/2603.01315.md"]
 ---

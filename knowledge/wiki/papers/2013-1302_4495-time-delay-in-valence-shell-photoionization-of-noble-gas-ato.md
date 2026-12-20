@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["固体HHG", "强场超快", "强场超快光学", "强场驱动", "量子几何", "阿秒科学"]
 source_raw: "2013-1302.4495-time-delay-in-valence-shell-photoionization-of-noble-gas-ato.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -98,6 +98,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+惰性气体原子 Ne、Ar、Kr、Xe 价壳层光离化的时间延迟如何随光子能量变化，是本文理论问题。
+
+## 研究背景
+
+阿秒条纹与双光子边带干涉可测光电子群延迟；需要对多个原子、宽光子能程的系统理论。
+
+## 研究方法
+
+用非相对论随机相位近似（含交换 RPAE）计算 Ne、Ar、Kr、Xe 从阈值到 200 eV 的价壳层光离化；把光离化矩阵元复相位的能量导数转为光电子群延迟；与已报道 Ne、Ar 若干能量的延迟测量比较。
+
+## 主要发现与核心结论
+
+宽能程、多原子的系统延迟映射显示多样的延迟图景；与部分截面比较验证了计算精度；为阿秒时间延迟测量可探测的基础原子物理提供系统参考。
+
+## 潜在研究方向
+
+该结果可用于阿秒电离延迟实验对照；后续可推广到分子体系。
+
 ## 关联概念
 
 - [[固体HHG]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2507.03791", "TDSE", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "强场驱动", "强场高次谐波", "拓扑绝缘体", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.03791-floquet-engineering-unveiled-by-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

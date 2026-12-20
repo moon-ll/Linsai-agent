@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2026-2607_29351-electronic-damage-suppression-in-x-ray-diffraction", "强场超快", "强场超快光学", "强场驱动", "自由电子激光", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2026-2607.29351-electronic-damage-suppression-in-x-ray-diffraction.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2605.01780-spin-orbit-coupling-effects-in-altermagnets-interplay-of-wea.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -108,6 +108,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体中相对论自旋轨道耦合（SOC）效应的形成机制及其相互关系——尤其弱铁磁（WFM）与电子态相对论劈裂如何理解，是本文问题。
+
+## 研究背景
+
+交错磁体先因非相对论自旋劈裂受关注，其相对论效应（WFM 等）成为新研究热点，需统一理解。
+
+## 研究方法
+
+用基于 DFT 的相对论计算结合自旋空间群对称性分析，在两个层次上研究 WFM：计算原子磁结构（含自旋与轨道原子矩及其对 WFM 的贡献），研究 WFM 矩对 SOC 强度的依赖关系并分离不同贡献。
+
+## 主要发现与核心结论
+
+WFM 矩随 SOC 强度呈非单调依赖的奇异行为；区分了自旋/轨道矩对 WFM 的不同贡献，深化了对交错磁体中弱铁磁与相对论劈裂形成机制及其关系的理解。
+
+## 潜在研究方向
+
+该分析可用于交错磁体相对论效应的对称性设计；后续可在更多材料中验证非单调 SOC 依赖。
+
 ## 关联概念
 
 - [[Berry 曲率]]

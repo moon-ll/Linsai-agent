@@ -6,7 +6,7 @@ updated: "2026-10-29T10:55:22Z"
 tags: []
 related: ["低阶谐波窗口（1-4 阶）", "2606.28586", "A", "B", "RABBIT", "RABBITT", "general-quantum-geometry-inversion-20260726", "强场驱动", "贝里联络", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2026-2606.28586-constructor-theoretic-optical-time-delay-phase-and-fisher-di.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

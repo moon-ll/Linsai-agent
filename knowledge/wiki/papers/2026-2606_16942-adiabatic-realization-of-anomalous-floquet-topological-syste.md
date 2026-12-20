@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2606.16942", "Adiabatic realization of anomalous Floquet topological systems", "Berry曲率", "Chern数", "Floquet工程", "key-transient-quantum-phase-optical-20260726", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "陈数（Chern Number）"]
 source_raw: "2026-2606.16942-adiabatic-realization-of-anomalous-floquet-topological-syste.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

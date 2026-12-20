@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["1902.04120", "2406.04114", "2508.14633", "Berry 曲率", "Mott绝缘体", "Polaronic Effect in High-Harmonic Generation", "SSH链中高次谐波产生——拓扑边缘态增强带隙以下谐波产率", "TDDFT", "TDSE", "arpes", "general-ssh-weyl-20260920", "固体HHG", "强场驱动", "拓扑边缘态", "时间分辨ARPES", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2508.14633-polaronic-effect-in-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

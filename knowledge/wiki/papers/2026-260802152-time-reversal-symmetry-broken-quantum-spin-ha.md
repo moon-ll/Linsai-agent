@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2026-2608_02152-time-reversal-symmetry-broken-quantum-spin-hall-ef", "Berry 曲率", "arpes", "反常速度", "强场超快", "强场驱动", "拓扑绝缘体", "有限尺寸效应", "能谷极化", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2608.02152-time-reversal-symmetry-broken-quantum-spin-hall-ef.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

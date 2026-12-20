@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["Berry 曲率", "Berry曲率", "arpes", "二次谐波产生", "反常霍尔效应", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "时间分辨ARPES", "泵浦探测", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2406.05626-engineering-2d-square-lattice-hubbard-models-in-90-twisted-g.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -141,6 +141,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+moiré 二维材料中三角/蜂窝/准一维晶格的平带与关联物理已被广泛研究，但强关联下方形晶格的可调 moiré 实现仍缺失——如何构造 moiré 方形晶格是本文问题。
+
+## 研究背景
+
+方形晶格 Hubbard 模型是强关联范式，但缺乏可调的 moiré 实现。
+
+## 研究方法
+
+提出通过将两层或多层矩形晶格二维材料相对旋转 90° 构造 moiré 方形晶格；以扭曲 GeX/SnX（X=S,Se）moiré 超晶格演示并用第一性原理计算电子结构；通过宿主材料、层数与外电场调控最低导带平带对应的方形晶格 Hubbard 模型参数。
+
+## 主要发现与核心结论
+
+矩形晶格二维范德华材料经 90° 扭曲可形成 moiré 方形超晶格，(Ge/Sn)(S/Se) 家族提供可调的排斥相互作用方形晶格 Hubbard 模型平台；层组成提供调控电子阻挫与进入窄带强库仑区间的双重手段，扭曲双层 GeSe 等体系尤为可行。
+
+## 潜在研究方向
+
+该方案为方形晶格强关联物理提供可调实验平台；后续可实验合成并探测其关联基态。
+
 ## 关联概念
 
 - [[Berry 曲率]]

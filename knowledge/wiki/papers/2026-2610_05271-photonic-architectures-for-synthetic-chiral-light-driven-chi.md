@@ -69,12 +69,16 @@ merged_from: ["wiki/papers/2610.05271.md"]
 - **方法的普适性仍待检验。** 摘要以香芹酮气体为例，尚不清楚该架构能否推广到其他手性分子、混合气体、液体样品或真实环境样品。
 
 ### 后续研究问题
-
 - 用实验分别标定对映体响应、背景项、傅里叶分离噪声和系统漂移。
 - 扫描传播长度、脉冲啁啾、入射能量和样品浓度，确定相干积累长度及最佳灵敏度区域。
 - 比较单次与多次积累下的信噪比、检出限和手性对比度变化。
 - 检验波导设计能否在保持手性选择性的同时扩展到更高阶非线性及高次谐波产生。
 - 建立与强场超快实验相匹配的脉冲计量和相位诊断流程，避免仅依据强度指标判断手性选择性。
+
+补充说明（去重合并自重复段）：
+能否设计一类专门用于合成手性光的光子架构，使手性光-物质相互作用在厘米尺度上相干累积、把电偶极手性耦合提升数个量级，同时给出背景无关（background-free）的对映体判别？
+论文提出并实现第一个"生成、导引并利用合成手性光"的光子架构：以空芯介质波导的矢量模式选择实现近相位匹配的多色场传播，并用相位分辨傅里叶/锁相分析隔离出手性分量。
+
 
 ## 来源
 - 原始材料：2026-2610.05271-photonic-architectures-for-synthetic-chiral-light-driven-chi.md
@@ -114,9 +118,6 @@ merged_from: ["wiki/papers/2610.05271.md"]
 **标题**：Photonic architectures for synthetic chiral light-driven chiral sensing
 **作者**：Alexander Löhr, Justas Terentjevas, Patricia Vindel-Zandbergen, Aude Rodriguez, David Ayuso, Laura Rego, Serguei Patchkovskii, Misha Ivanov, Olga Smirnova（Max-Born-Institut；NYU；ICMM-CSIC；Imperial College London；Humboldt/TU Berlin；Technion；University of Ottawa）
 **来源**：arXiv:2610.05271v1 [physics.optics], 2026-10-04
-
-### 研究问题（Research Question）
-能否设计一类专门用于合成手性光的光子架构，使手性光-物质相互作用在厘米尺度上相干累积、把电偶极手性耦合提升数个量级，同时给出背景无关（background-free）的对映体判别？论文提出并实现第一个"生成、导引并利用合成手性光"的光子架构：以空芯介质波导的矢量模式选择实现近相位匹配的多色场传播，并用相位分辨傅里叶/锁相分析隔离出手性分量。
 
 ### 研究背景（Background）
 微量小分子的对映体过量检测是疾病生物标志物检测的核心难题，现有方法需要繁琐分离步骤、大样品体积，缺少在线检测速度，根源在于它们依赖平衡构型下三维分子形状的比较。合成手性光把这一范式从"空间手性形状"转为"局域手性时间形状"比较——场的 Lissajous 轨迹与分子诱导极化轨迹手性匹配时非线性响应增强、相反时被抑制。但电偶极手性耦合面临两大障碍：各向同性手性非线性本身极小，以及纵向场分量强度与相干长度之间的取舍（源于色散与所需非共线光路的固有性质），导致自由空间中合成手性光的螺旋 Lissajous 图样脆弱、宏观手性信号累积被破坏。作者的思路是把脆弱的自由空间手性时空调"硬连线"进设计好的环境。

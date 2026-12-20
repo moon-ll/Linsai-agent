@@ -6,7 +6,7 @@ updated: "2026-10-24T10:59:59Z"
 tags: []
 related: ["2604.03346", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "物理信息神经网络（PINN）", "量子几何", "量子几何反演", "量子物理信息神经网络（QPINN）"]
 source_raw: "2026-2604.03346-learning-pdes-for-portfolio-optimization-with-quantum-physic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -98,6 +98,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+用经典数值或神经网络方法求解金融数学（尤其投资组合优化）中的偏微分方程一直困难——量子线路能否降低资源复杂度并提高求解精度，是本文方法学问题。
+
+## 研究背景
+
+基于张量秩分解可在张量秩适中时把多项式实现的量子资源从指数降到多项式，为量子 PINN 求解 PDE 提供可能。
+
+## 研究方法
+
+设计参数化量子线路（PQC）用张量秩分解实现多项式；基于此构建量子物理信息神经网络（QPINN）与量子启发 PINN，二者保证 PDE 解逼近的存在性且以含张量秩分解的多项式表示；在 Merton 投资组合优化 PDE 上测试。
+
+## 主要发现与核心结论
+
+当张量秩适中时把实现张量分解多项式的量子线路资源从指数复杂度降为多项式复杂度；实验中量子模型用少 80 倍参数即达到比经典全连接 PINN 更高的精度与更快的收敛。
+
+## 潜在研究方向
+
+该方法可用于金融 PDE 与更广 PINN 问题；后续可拓展到更高维与更复杂边界条件。
+
 ## 关联概念
 
 - [[2604.03346]]

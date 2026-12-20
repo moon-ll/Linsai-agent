@@ -2,11 +2,11 @@
 title: "2024-2310_11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets"
 type: "papers"
 created: "2026-09-26T14:15:59Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["Berry 曲率", "Berry曲率", "Berry曲率偶极", "MnPS3", "交变磁体", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "量子几何", "量子几何张量"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率偶极", "MnPS3", "交变磁体", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "自旋泵浦", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2024-2310.11489-quantum-geometry-induced-nonlinear-transport-in-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -117,4 +117,5 @@ digest_level: "fulltext"
 - [[自旋泵浦]]
 - [[量子几何]]
 - [[量子几何张量]]
+- [[量子度规]]
 <!-- /linsai-wikilinks -->

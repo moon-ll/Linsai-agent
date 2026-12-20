@@ -2,9 +2,9 @@
 title: "Knee structure in the laser intensity dependence of high-order harmonic generations for graphene"
 type: "papers"
 created: "2026-11-26T10:54:09Z"
-updated: "2026-11-26T11:00:24Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["高次谐波", "石墨烯", "强场物理", "固体HHG", "膝结构"]
-related: ["TDDFT", "两带密度矩阵模型", "固体高次谐波", "强场超快", "非线性光学", "非线性光学响应"]
+related: ["TDDFT", "两带密度矩阵模型", "固体高次谐波", "强场超快", "非线性光学", "非线性光学响应", "高次谐波产生"]
 source_raw: "2022-2203.05761-knee-structure-in-the-laser-intensity-dependence-of-high-ord.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -53,4 +53,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[非线性光学]]
 - [[非线性光学响应]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

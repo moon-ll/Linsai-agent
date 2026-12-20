@@ -2,9 +2,9 @@
 title: "线偏振光致反常霍尔效应与交错磁拓扑绝缘体中的拓扑相变"
 type: "papers"
 created: "2026-11-19T11:00:12Z"
-updated: "2026-11-20T05:28:31Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场超快光学", "线偏振光", "反常霍尔效应", "交错磁", "拓扑相变"]
-related: ["Berry 曲率", "Berry曲率", "Floquet工程", "光控拓扑物性", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "瞬态量子相"]
+related: ["Berry 曲率", "Berry曲率", "Floquet工程", "光控拓扑物性", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场超快光学", "拓扑绝缘体", "瞬态量子相", "自旋劈裂"]
 source_raw: "2026-2603.06486-linearly-polarized-light-induced-anomalous-hall-effect-and-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -57,4 +57,5 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[拓扑绝缘体]]
 - [[瞬态量子相]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2407.20440", "Berry 曲率", "arpes", "quantum metric", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量"]
 source_raw: "2024-2407.20440-giant-strain-induced-spin-splitting-effect-in-mnte-a-g-wave.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

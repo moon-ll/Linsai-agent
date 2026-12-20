@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Berry 曲率", "TDDFT", "光致相变", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生"]
 source_raw: "2026-2606.21125-salmon-2-3-implementation-of-divide-and-conquer-gr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -101,6 +101,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+在大规模实时 TDDFT 模拟中，制备基态电子结构所需计算常超过随后的时间传播，成为非平衡电子动力学模拟的瓶颈——对含数千到上万原子的无序材料、液体、纳米结构尤为严重。本文要解决的是：能否在开源实空间 TDDFT 代码 SALMON 2.3 中，用域分解（DC-DFT）自洽场过程高效制备基态，从而解除该瓶颈。
+
+## 研究背景
+
+实时 TDDFT 可描述 HHG、光诱导相变等非线性/强场现象，但传统基态 DFT 计算的代价限制了其在大规模体系的应用。SALMON 支持 MPI 与 OpenMP/GPU 混合并行，2.3 版本引入新的 DC-DFT SCF 稳定实现。
+
+## 研究方法
+
+代码实现与基准：在 SALMON 2.3 中实现稳定的域分解 DFT（DC-DFT）SCF 过程；以 Si 超胞为基准，在 Fugaku 超算上按单胞分配节点，比较 DC-DFT 与传统 DFT 每次 SCF 迭代的计算时间随原子数的变化；评估大规模并行的可扩展性；展示 DC-DFT 作为基态制备方案对实时 TDDFT 的加速。
+
+## 主要发现与核心结论
+
+在 SALMON 中实现稳定的 DC-DFT SCF 基态制备，并在 Fugaku 上以 Si 超胞基准展示了相对传统 DFT 的计算时间与并行可扩展性优势。DC-DFT 为大规模实时 TDDFT 提供更高效的基态制备路径，缓解强场/非线性模拟的瓶颈。
+
+## 潜在研究方向
+
+可把 DC-DFT 用于液体、无序材料与异质结的大规模 HHG/光诱导相变模拟；可优化域分解与 SCF 收敛；也可结合 ML 初猜进一步加速基态制备。
+
 ## 关联概念
 
 - [[Berry 曲率]]

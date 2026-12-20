@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des", "2508.01975", "arpes", "key-transient-quantum-phase-optical-20260726", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "瞬态量子相位", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2508.01975-diffusion-models-for-inverse-problems.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -161,6 +161,26 @@ merged_from: ["wiki/papers/2025-2508_01975-fourier-neural-operators-for-fast-sim
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+用扩散先验求解成像逆问题近年显著成熟，方法众多但缺乏统一的梳理。本文要综述各类扩散模型逆问题求解方法，提炼共同数学线索、对比假设与性能权衡，并指出开放挑战。
+
+## 研究背景
+
+方法包括显式近似（DPS 族等）、变分推断、序贯蒙特卡洛、解耦数据一致性等，并扩展到盲问题、高维数据、数据稀缺/分布失配及文本驱动等多模态情形。
+
+## 研究方法
+
+系统综述以零样本（无需任务特定训练）求解器为主的各类方法；按显式近似方法与其他方法（变分推断、SMC、解耦数据一致性）分类；覆盖盲逆问题、高维、数据稀缺/分布失配与文本引导扩展；提炼连接各算法的共同数学主线，对比其在代表性逆问题上的假设与性能。
+
+## 主要发现与核心结论
+
+各求解器在计算速度与重建保真度/精确性间构成权衡谱系，方法选择取决于应用约束与目标；领域快速成熟，工具箱日益通用；未来重点在调和速度-精度权衡、推动无监督逆问题求解边界。
+
+## 潜在研究方向
+
+可研究与手册 ML 光谱反演相关的扩散逆问题方法（如稀疏/噪声光谱重建）；可探索文本引导的多模态反演；可发展速度-精度更优的零样本求解器。
+
 ## 关联概念
 
 - [[2025-2508_01975-fourier-neural-operators-for-fast-simulation-and-inverse-des]]

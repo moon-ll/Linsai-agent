@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Layer-selective hydrogenation and proton transport in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2603.29342-layer-selective-hydrogenation-and-proton-transport-in-twiste.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2409.12526-cof3-a-g-wave-altermagnet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -125,6 +125,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体作为连接铁磁与反铁磁的新磁相具零净磁化与自旋-动量锁定——CoF3 是否具交错磁性，是本文问题。
+
+## 研究背景
+
+寻找新的交错磁候选材料对其物理效应与应用探索重要。
+
+## 研究方法
+
+用 DFT+Hubbard U 结合自旋群理论探索 CoF3 中的交错磁性，分析优化结构（菱方 R3c 中心对称）的能带自旋劈裂及其起源。
+
+## 主要发现与核心结论
+
+CoF3 具类似 g 型反铁磁的零净磁化，但在无 SOC 下出现类似铁磁的自旋简并破缺；价带与导带自旋劈裂显著、最高约 45 meV，归因于电晶格势与自旋密度各向异性。
+
+## 潜在研究方向
+
+该结果把 CoF3 纳入交错磁候选；后续可实验验证其自旋劈裂与自旋-动量锁定。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-10-25T19:03:06Z"
 tags: []
 related: ["arpes", "强场驱动", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2604.04421-multimodal-terahertz-spectroscopy-of-the-pairing-symmetry-an.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -89,6 +89,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+压缩应变的 (La,Pr)3Ni2O7 薄膜在常压下超导的发现推动了配对机制研究，但超导序参量对称性与正常态性质仍未定论。本文用体敏感太赫兹时域光谱与 THz 三次谐波产生提供光谱洞见。
+
+## 研究背景
+
+镍氧化物超导的配对对称性（如 s±）与正常态反常输运是核心争议；需要体相探针区分超导响应与残余低频电导。
+
+## 研究方法
+
+作者结合体敏感 THz 时域光谱与 THz 三次谐波产生，测量 (La,Pr)3Ni2O7 薄膜：线性 THz 谱观察超导响应（Tc 以下低频谱重压制），非线性区测三次谐波随温度的变化。
+
+## 主要发现与核心结论
+
+线性 THz 谱显示体相超导响应，Tc 以下低频谱重被压制；Tc 附近弱相干峰与 T→0 时可观残余低频电导符合无序 s± 波配对。三次谐波信号在冷却通过 Tc 时急剧上升，提供转变的独立标志。
+
+## 潜在研究方向
+
+该工作用线性+非线性 THz 光谱约束镍氧化物配对对称性；后续可推广到其他镍氧化物薄膜并测量更低温与掺杂依赖。
+
 ## 关联概念
 
 - [[arpes]]

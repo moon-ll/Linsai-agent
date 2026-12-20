@@ -6,7 +6,7 @@ updated: "2026-10-26T18:54:39Z"
 tags: []
 related: ["低阶谐波窗口（1-4 阶）", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2023-2308.09612-constrained-bayesian-optimization-using-a-lagrange-multiplie.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -117,6 +117,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+受约束贝叶斯优化（BO）能否用于 LDMOS 晶体管设计以自动满足目标击穿电压（BV）并优化品质因数（FOM），是本文方法学问题。
+
+## 研究背景
+
+LDMOS 设计需在满足目标击穿电压约束下优化 FOM；约束评估代价高，传统方法需额外代理模型近似约束。
+
+## 研究方法
+
+用拉格朗日乘子把受约束 BO 转化为常规 BO：把拉格朗日量设为 BO 目标函数，以自适应可变换乘子处理需昂贵评估的约束，无需额外约束代理模型；让设计者设定目标 BV，自动得到满足约束且优化 FOM 的器件；探索 30–50 V 范围 FOM 物理极限。
+
+## 主要发现与核心结论
+
+该算法能在设计空间设定目标 BV 并自动给出满足优化 FOM 与 BV 约束的器件；30 V 优化器件 FOM 结果与传统方法相近，40 V 器件随迭代次数（800 vs 200）FOM 提升；30 V BV 区比 40 V 区更易被 BO 访问。
+
+## 潜在研究方向
+
+该方法可用于功率器件约束优化；后续可提升高 BV 区的优化效率。
+
 ## 关联概念
 
 - [[低阶谐波窗口（1-4 阶）]]

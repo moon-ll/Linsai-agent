@@ -6,7 +6,7 @@ updated: "2026-10-25T18:57:22Z"
 tags: []
 related: ["2006.04247", "FROG", "TDSE", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强关联体系", "强场超快", "强场驱动", "量子几何", "阿秒条纹相机"]
 source_raw: "2020-2006.04247-attosecond-pulse-retrieval-from-noisy-streaking-traces-with.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

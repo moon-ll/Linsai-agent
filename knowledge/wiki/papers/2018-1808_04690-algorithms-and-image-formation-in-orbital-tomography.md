@@ -6,7 +6,7 @@ updated: "2026-10-24T10:55:33Z"
 tags: []
 related: ["arpes", "pump-probe", "层间耦合", "强场电离", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2018-1808.04690-algorithms-and-image-formation-in-orbital-tomography.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -199,6 +199,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+轨道层析（orbital tomography）用迭代相位恢复从光发射数据重建分子轨道，但数据处理、背景扣除、几何中心确定与二维轨道分布解释仍具挑战。
+
+## 研究背景
+
+直接从光发射重建分子轨道是强有力技术，但迭代相位恢复的预处理与中心定位影响重建可靠性。
+
+## 研究方法
+
+详述光发射数据处理步骤、改进迭代相位恢复、并解释重建的二维轨道分布；提出基于互信息最大化的信号恢复做背景扣除，用两步相位恢复中的紧中心物支撑解决几何中心问题；用仅光发射数据重建 Ag(110) 上并五苯 HOMO，并与 DFT 模拟、光电子全息对比。
+
+## 主要发现与核心结论
+
+改进预处理与相位恢复后成功重建并五苯 HOMO，空间分辨率约 1.57 Å；结果与按实验条件修正的 DFT 模拟吻合良好，与光电子全息互补，验证轨道层析的可靠性。
+
+## 潜在研究方向
+
+该流程可用于更多分子/表面体系的轨道成像；后续可提升分辨率并推广到三维轨道重建。
+
 ## 关联概念
 
 - [[arpes]]

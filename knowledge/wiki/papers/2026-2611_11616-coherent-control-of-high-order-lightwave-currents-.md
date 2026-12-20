@@ -6,7 +6,7 @@ updated: "2026-11-17T11:21:26Z"
 tags: []
 related: ["Berry 曲率", "Coherent Control of High-Order Lightwave Currents in Gate-Tunable Bilayer Graphene", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "量子几何", "量子几何张量", "量子输运"]
 source_raw: "2026-2611.11616-coherent-control-of-high-order-lightwave-currents-.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 digest_level: "fulltext"
 ---

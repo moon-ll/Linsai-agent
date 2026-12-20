@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2509.01866", "FROG", "Strong-Field Photoelectron Interferometry with Near-Single-Cycle Yb Lasers", "TDDFT", "TDSE", "VMI", "general-attosecond-streaking-20260822", "固体HHG", "层间耦合", "强场电离", "强场驱动", "波形控制", "超快自旋动力学", "载波包络相位", "量子几何"]
 source_raw: "2025-2509.01866-strong-field-photoelectron-interferometry-with-near-single-c.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2509.10997", "general-attosecond-streaking-20260822", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "阿秒条纹相机", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.10997-attosecond-time-delays-at-cooper-minima-in-valence-shell-pho.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

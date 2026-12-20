@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2406.16532", "Berry 曲率", "general-moire-strong-field-probe-20260726", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "谷极化", "量子几何", "量子度规", "量子输运"]
 source_raw: "2025-2406.16532-terahertz-photocurrent-probe-of-quantum-geometry-and-interac.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

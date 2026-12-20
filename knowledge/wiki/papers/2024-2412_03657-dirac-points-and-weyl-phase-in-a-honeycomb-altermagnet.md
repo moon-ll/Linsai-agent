@@ -2,9 +2,9 @@
 title: "蜂窝反铁磁体中的Dirac点与Weyl相"
 type: "papers"
 created: "2026-10-14T18:50:30Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["altermagnet", "Dirac点", "Weyl节点", "拓扑相变", "手性边缘态", "霍尔响应", "无SOC自旋分裂", "强场超快关联"]
-related: ["Berry 曲率", "Berry-phase", "MnPS3", "Rashba", "altermagnetism", "chiral-edge-states", "honeycomb-lattice", "pump-probe", "spontaneous-Hall-effect", "symmetry-protected-nodes", "圆二色性", "强场超快", "强场超快光学", "强场超快探测", "自旋劈裂"]
+related: ["Berry 曲率", "Berry-phase", "MnPS3", "Rashba", "altermagnetism", "chiral-edge-states", "honeycomb-lattice", "pump-probe", "spontaneous-Hall-effect", "symmetry-protected-nodes", "圆二色性", "强场超快", "强场超快光学", "强场超快探测", "自旋劈裂", "谷霍尔效应"]
 source_raw: "2024-2412.03657-dirac-points-and-weyl-phase-in-a-honeycomb-altermagnet.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -106,4 +106,5 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[强场超快探测]]
 - [[自旋劈裂]]
+- [[谷霍尔效应]]
 <!-- /linsai-wikilinks -->

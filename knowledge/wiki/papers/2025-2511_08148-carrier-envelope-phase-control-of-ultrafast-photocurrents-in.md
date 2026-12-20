@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry曲率", "Carrier-envelope phase control of ultrafast photocurrents in layered MoS2", "general-mos2-20260905", "强场驱动", "相干控制", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2025-2511.08148-carrier-envelope-phase-control-of-ultrafast-photocurrents-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

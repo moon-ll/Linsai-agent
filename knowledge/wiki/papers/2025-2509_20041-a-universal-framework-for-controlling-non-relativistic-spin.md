@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2509.20041", "Berry 曲率", "general-new-idea-20260822", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "相干声子", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2509.20041-a-universal-framework-for-controlling-non-relativistic-spin.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

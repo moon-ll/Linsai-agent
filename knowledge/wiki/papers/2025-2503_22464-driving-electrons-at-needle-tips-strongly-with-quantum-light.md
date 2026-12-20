@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2503.22464", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "三步模型", "亮压缩真空", "固体HHG", "强场超快", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2025-2503.22464-driving-electrons-at-needle-tips-strongly-with-quantum-light.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

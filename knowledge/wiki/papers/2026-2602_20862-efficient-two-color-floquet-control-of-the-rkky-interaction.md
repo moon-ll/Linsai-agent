@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2503.21698", "2602.20862", "Berry 曲率", "Efficient two-color Floquet control of the RKKY interaction in altermagnets", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场驱动", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2602.20862-efficient-two-color-floquet-control-of-the-rkky-interaction.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

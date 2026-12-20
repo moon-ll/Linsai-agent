@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry曲率", "Berry曲率偶极", "DFT计算", "Wannier函数", "arpes", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "自旋劈裂", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.21284-ligand-mediated-origin-of-altermagnetic-spin-splitting.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -111,6 +111,26 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体具零净磁化下的自旋劈裂能带——超越对称分类（只给出允许项不给出层级），g 波交错磁 Co1/4NbSe2 中自旋劈裂的微观成键贡献是什么，是本文问题。
+
+## 研究背景
+
+需要把最小模型与第一性原理材料搜索连接的微观图像。
+
+## 研究方法
+
+用第一性原理与 Wannier 哈密顿量工程揭示 Co1/4NbSe2 交错磁自旋劈裂的微观成键贡献；用短程紧束缚模型捕捉劈裂、确立其局域起源，并通过选择性控制 hopping 通道识别主导贡献。
+
+## 主要发现与核心结论
+
+劈裂可由短程紧束缚模型描述（局域起源）；主导贡献不是直接磁离子 hopping，而是配体介导的杂化把各向异性转移到巡游态；确立配体辅助耦合为交错磁自旋劈裂的关键机制，为实空间设计交错磁功能提供桥梁。
+
+## 潜在研究方向
+
+该机制可用于实空间设计交错磁材料；后续可在更多交错磁体中检验配体辅助机制。
+
 ## 关联概念
 
 - [[Berry曲率]]

@@ -6,18 +6,14 @@ updated: "2026-11-15T15:09:19Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG"]
 related: ["2502.20564", "2504.06130", "2610.35646", "Plasma and light: Shaping High Harmonic Generation in Time-Varying Media", "三步模型", "固体HHG", "强场驱动", "相位匹配", "相干控制"]
 source_raw: "2026-2610.35646-plasma-and-light-shaping-high-harmonic-generation-.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-11-08T01:07:08Z"
 merged_from: ["wiki/papers/2610.35646.md"]
 ---
 
 # 等离子体与光整形辅助的高次谐波生成
-
-## 研究问题（Research Question）
-
-该研究考察如何联合利用等离子体介质与外部光场整形，对高次谐波（HHG）进行有效调控，并分析这种协同调控对谐波产生效率、空间分布及光谱特性的影响。研究重点是区分单一整形手段的局限，探索二者结合后能否获得更强的调控能力与更灵活的输出。
 
 ## 背景（Background）
 
@@ -56,8 +52,12 @@ merged_from: ["wiki/papers/2610.35646.md"]
 ## 深度解析
 
 ### 研究问题（Research Question）
-
 Gap: 固体 HHG 的标准描述假设介质是定态的 (stationary medium) — 这个假设很少被质疑, 因为多数介质的电子性质演化时间尺度远慢于谐波发射过程. 但在强驱动的时变透明导电氧化物 (TCO) 中, 等离子体频率/载流子密度/有效质量可以与 HHG 在同一飞秒尺度上演化 — 此时谐波产生与材料演化不再独立. Contributions: 双场泵浦方案——强场产生跨宽谱的高次谐波梳, 弱控制场同时重塑其自身单条谱线. 关键区别于几何依赖的波混频: 演化的电子等离子体同时重塑多个共线谐波通道. 自洽 hydrodynamic-Maxwell 框架揭示: 偶次与奇次谐波从自由电子与束缚电子动力学自然涌现, 无需引入唯象非线性. 模型捕获超宽带的完整谱演化; ITO 实验确认强泵浦下体驱动的奇次谐波与界面驱动的偶次谐波行为显著不同.
+
+补充说明（去重合并自重复段）：
+该研究考察如何联合利用等离子体介质与外部光场整形，对高次谐波（HHG）进行有效调控，并分析这种协同调控对谐波产生效率、空间分布及光谱特性的影响。
+研究重点是区分单一整形手段的局限，探索二者结合后能否获得更强的调控能力与更灵活的输出。
+
 
 ### 研究背景（Background）
 

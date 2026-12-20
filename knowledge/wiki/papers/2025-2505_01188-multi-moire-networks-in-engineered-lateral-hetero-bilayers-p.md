@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Berry 曲率", "Multi Moire Networks in Engineered Lateral Hetero-Bilayers: Programmable Phononic Reconfiguration and Second Harmonic Generation", "arpes", "二次谐波产生", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "量子输运", "非线性光学"]
 source_raw: "2025-2505.01188-multi-moire-networks-in-engineered-lateral-hetero-bilayers-p.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

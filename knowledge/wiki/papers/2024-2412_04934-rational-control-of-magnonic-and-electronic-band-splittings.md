@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["MnPS3", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "超快磁光", "量子几何"]
 source_raw: "2024-2412.04934-rational-control-of-magnonic-and-electronic-band-splittings.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -92,6 +92,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+能否通过操控声子模式控制非相对论磁振子与电子自旋劈裂，是本文问题。
+
+## 研究背景
+
+自旋劈裂反铁磁体中电荷、自旋与晶格自由度交织，声子驱动控制是磁振子应用的有前景途径但尚未系统论证。
+
+## 研究方法
+
+以 MnF2 为代表材料（电子带具非相对论自旋劈裂），识别特定手性磁振子模中与之等价的 d 波劈裂；研究联合调制频率 8.52 THz 的 A2u 与 9.74 THz 的 A1g 声子模对磁振子与电子劈裂的调控。
+
+## 主要发现与核心结论
+
+磁振子与电子劈裂直接关联，二者的能量劈裂可通过联合调制 A2u/A1g 声子模调谐，展示电荷-自旋-晶格自由度的 intricate 相互作用，为磁振子应用提供声子驱动控制新路径。
+
+## 潜在研究方向
+
+该机制可用于声子驱动的磁振子器件；后续可实验验证声子调制劈裂并推广到其他自旋劈裂反铁磁体。
+
 ## 关联概念
 
 - [[MnPS3]]

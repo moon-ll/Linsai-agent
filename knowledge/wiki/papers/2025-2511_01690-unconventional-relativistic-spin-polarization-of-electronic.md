@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2511.01690", "Berry 曲率", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "超快磁光", "量子几何", "量子度规"]
 source_raw: "2025-2511.01690-unconventional-relativistic-spin-polarization-of-electronic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

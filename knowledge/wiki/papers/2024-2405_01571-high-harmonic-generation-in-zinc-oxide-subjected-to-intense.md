@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2405.01571", "Berry 曲率", "TDDFT", "TDSE", "general-quantum-geometry-inversion-20260726", "三步模型", "交变磁体", "含时密度泛函", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "阿秒瞬态吸收", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2405.01571-high-harmonic-generation-in-zinc-oxide-subjected-to-intense.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

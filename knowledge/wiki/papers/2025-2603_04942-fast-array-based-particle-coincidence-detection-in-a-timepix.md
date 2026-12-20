@@ -2,9 +2,9 @@
 title: "TimePix3 阵列探测器用于 VMI 粒子符合与协方差测量"
 type: "papers"
 created: "2026-10-11T04:52:50Z"
-updated: "2026-10-31T11:47:39Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["papers", "强场超快", "attosecond-streaking", "VMI", "TimePix3", "符合测量", "协方差映射", "探测器"]
-related: ["Bucksbaum组", "VMI", "attosecond streaking", "general-attosecond-streaking-20260822", "recollision", "velocity map imaging", "协方差映射", "协方差矩阵", "多粒子关联动力学", "强场超快", "强场超快光学", "非序列双电离"]
+related: ["Bucksbaum组", "VMI", "attosecond streaking", "general-attosecond-streaking-20260822", "recollision", "velocity map imaging", "协方差映射", "协方差矩阵", "多粒子关联动力学", "强场电离", "强场超快", "强场超快光学", "非序列双电离"]
 source_raw: "2025-2603.04942-fast-array-based-particle-coincidence-detection-in-a-timepix.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -120,6 +120,7 @@ review_status: "pending"
 - [[协方差映射]]
 - [[协方差矩阵]]
 - [[多粒子关联动力学]]
+- [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[非序列双电离]]

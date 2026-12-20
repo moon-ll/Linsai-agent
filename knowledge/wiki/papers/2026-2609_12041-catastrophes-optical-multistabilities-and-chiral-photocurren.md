@@ -2,9 +2,9 @@
 title: "Catastrophes, Optical Multistabilities, and Chiral Photocurrent Hysteresis in Driven Weyl Semimetals"
 type: "papers"
 created: "2026-10-14T05:00:28Z"
-updated: "2026-11-01T04:55:12Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["Weyl半金属", "光学双稳态", "手性光电流", "滞后", "非线性屏蔽", "强场超快", "NSFC-强场超快"]
-related: ["Weyl semimetal", "general-ssh-weyl-20260920", "pump-probe", "倾斜Weyl节点", "光学双稳态", "强场超快", "强场超快光学", "强场驱动", "手性光电流", "时间反演对称性破缺", "螺旋度选择性", "非线性光学", "非线性局域场屏蔽"]
+related: ["Berry 曲率", "Weyl semimetal", "general-ssh-weyl-20260920", "pump-probe", "倾斜Weyl节点", "光学双稳态", "强场超快", "强场超快光学", "强场驱动", "手性光电流", "时间反演对称性破缺", "螺旋度选择性", "非线性光学", "非线性局域场屏蔽"]
 source_raw: "2026-2609.12041-catastrophes-optical-multistabilities-and-chiral-photocurren.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -76,6 +76,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[Weyl semimetal]]
 - [[general-ssh-weyl-20260920]]
 - [[pump-probe]]

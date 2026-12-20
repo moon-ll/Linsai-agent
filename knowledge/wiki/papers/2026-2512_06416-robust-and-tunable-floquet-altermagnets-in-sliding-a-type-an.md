@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "MnPS3", "交变磁体", "反常霍尔效应", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何", "量子度规"]
 source_raw: "2026-2512.06416-robust-and-tunable-floquet-altermagnets-in-sliding-a-type-an.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -102,6 +102,26 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+A 型反铁磁双层的堆叠序是获得二维交错磁体的可行路径，但需严格满足层群、滑移位置与扭转角等对称条件——能否用圆偏振光打破时间反演、突破这些限制实现交错磁，是本文问题。
+
+## 研究背景
+
+常规堆叠工程条件苛刻，光驱动提供更灵活的途径。
+
+## 研究方法
+
+基于对称性分析，论证具反演对称的 A-AFM 双层构建块在 CPL 照射下可产生稳健、对滑移和光照方向不敏感的交错磁性；以双层 MnBi2Te4 为模板，考察面外 CPL 下不同滑移位置的 f 波交错磁特征，并给出 d 电子计数规则指导。
+
+## 主要发现与核心结论
+
+CPL 打破时间反演使具反演对称的 A-AFM 双层突破堆叠限制产生交错磁性，可由任意铁磁单层构建、对滑移和光照方向稳健；MnBi2Te4 在特定滑移位置呈 f 波交错磁特征，d 电子计数规则提供材料设计指导。
+
+## 潜在研究方向
+
+该方案为光诱导二维交错磁提供普适路径；后续可实验探测光诱导自旋劈裂。
+
 ## 关联概念
 
 - [[Berry 曲率]]

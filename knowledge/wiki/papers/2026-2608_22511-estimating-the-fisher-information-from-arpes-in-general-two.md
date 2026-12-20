@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["arpes", "general-quantum-geometry-inversion-20260726", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.22511-estimating-the-fisher-information-from-arpes-in-general-two.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -95,6 +95,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+量子 Fisher 信息（QFI）在量子传感/计量（Cramér-Rao 界）与凝聚态（关联量子度规）中重要，但其测量尚具挑战。本文要提出在一般两带固体中用角分辨光电子谱（ARPES）测量任意参数 QFI 的方案。
+
+## 研究背景
+
+ARPES 二向色性元素在特定偏振/入射角下可对应最优 Pauli 测量；需把经典 Fisher 信息（CFI）与 QFI 联系起来，并处理轨道矩阵元随参数的依赖。
+
+## 研究方法
+
+用仔细调谐的入射角与光偏振，使 ARPES 二向色性对应最优 Pauli 测量；用五点差分计算 CFI；讨论轨道矩阵元依赖与『暗通道』校准；考察单原子（石墨烯）与双原子（hBP）材料的差异与最优轴的非唯一性。
+
+## 主要发现与核心结论
+
+提出用 ARPES 测两带固体 QFI 的方案；固定中心 λ 处 ARPES 矩阵元时 CFI 与最优 QFI 数值精度一致；单原子材料可由态层析结合多个二向色系数估计 QFI，本方法对单/双原子复杂度相同；最优角随 k 显著变化、需精细控制偏振/入射，但『暗通道』可用于校准光束偏振。
+
+## 潜在研究方向
+
+可实验在石墨烯/hBP 中用 ARPES 测 QFI；可研究参数依赖的基态信息；可用于量子度量与量子几何实验。
+
 ## 关联概念
 
 - [[arpes]]

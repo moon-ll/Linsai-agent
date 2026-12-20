@@ -6,7 +6,7 @@ updated: "2026-10-25T19:00:53Z"
 tags: []
 related: ["2508.14774", "RABBIT", "RABBITT", "VMI", "general-attosecond-streaking-20260822", "交变磁体", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2508.14774-bright-25-attosecond-light-pulses-reach-the-one-atomic-unit.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -104,6 +104,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+如何产生既极短（接近原子时间单位）又高亮度、覆盖碳 K 边的阿秒脉冲，是本文实验问题（注：原文抽取含完整正文分节但无独立摘要段，以下据正文与元数据说明撰写）。
+
+## 研究背景
+
+阿秒科学需要更短且更亮的软 X 射线脉冲以覆盖材料吸收边；受驱动激光与 HHG 转换效率限制，同时实现短脉宽与高通量具挑战。
+
+## 研究方法
+
+以工业级 CEP 稳定的 170 fs、2 mJ Yb 激光（Pharos）经级联气体池后压缩至 3.7 fs；用带中心孔的熔融石英分光片分环/中心两束，外环驱动半无限气体池（2.5 bar 氦）产生 HHG、中心束作条纹场；用金属/碳滤波片补偿 SXR attochirp；以氦原子角分辨条纹与 VTQNA 算法检索脉宽。
+
+## 主要发现与核心结论
+
+产生 25±2 as 的阿秒脉冲（世界最短），谱覆盖碳 K 边（50–320 eV），光通量超过 10^12 photons/s；以氦原子角分辨条纹相机完成表征。
+
+## 潜在研究方向
+
+该光源可用于碳 K 边超快动力学与阿秒计量；后续可进一步压缩并提升重复频率与稳定性。
+
 ## 关联概念
 
 - [[2508.14774]]

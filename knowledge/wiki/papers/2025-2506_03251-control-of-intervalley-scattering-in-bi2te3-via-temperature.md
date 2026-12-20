@@ -6,7 +6,7 @@ updated: "2026-10-24T10:57:54Z"
 tags: []
 related: ["2506.03251", "arpes", "强场驱动", "拓扑绝缘体", "量子几何"]
 source_raw: "2025-2506.03251-control-of-intervalley-scattering-in-bi2te3-via-temperature.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

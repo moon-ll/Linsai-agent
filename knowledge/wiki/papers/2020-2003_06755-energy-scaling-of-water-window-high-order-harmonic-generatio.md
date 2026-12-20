@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry曲率", "交变磁体", "孤立阿秒脉冲", "相位匹配", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2020-2003.06755-energy-scaling-of-water-window-high-order-harmonic-generatio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

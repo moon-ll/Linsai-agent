@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2506.07445", "Berry曲率", "RABBIT", "RABBITT", "TDSE", "general-mos2-20260905", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2025-2506.07445-circular-rabbitt-goes-under-threshold.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -30,6 +30,10 @@ merged_from: ["wiki/papers/2506.07445.md"]
 - 圆偏振场的共旋（CO）与反旋（CR）构型如何分别编码吸收路径与发射路径的信息？
 - Fano倾向规则（R⁺<1，R⁻>1）在阈下区域是否会被打破，以及在何处、以何种形式被打破？
 
+补充说明（去重合并自重复段）：
+论文提出一种新型阿秒干涉测量方法——阈值下圆偏振 RABBITT（cuRABBITT），目标是将传统 RABBITT 从电离阈值之上（连续态）推广到阈值之下（束缚态离散激发），并通过圆偏振配置实现极化分辨的共振动力学探测，从而首次实现束缚态共振的连续谱映射。
+
+
 ## 研究背景（Background）
 RABBITT（Reconstruction of Attosecond Beating By Interference of Two-photon Transitions）自2002年提出以来，通过XUV与IR场的双光子电离干涉，实现亚飞秒时间分辨的电子波包探测。传统RABBITT使用线偏振场，测量对象是相邻奇XUV谐波（2q±1）ω形成的侧带（SB），其高度以2ω频率振荡：
 
@@ -45,7 +49,13 @@ Fano倾向规则预言：在XUV+IR双光子电离中，IR光子的吸收倾向�
 
 **核心动机**：将圆偏振RABBITT与阈下区域结合（cuRABBITT），填补角动量-偏振-离散激发三者耦合的系统性探测空白。
 
-## 研究方法（Methods）
+补充说明（去重合并自重复段）：
+传统 RABBITT 自 Klünder 2011 年起被广泛用于电离延迟测量，但仅能探测电离阈值以上的连续态；
+近期 uRABBITT（Swoboda 2010、Kheifets 2021、Neoricić 2022）将研究扩展到阈值以下的束缚态离散激发，但只支持线偏振；
+圆偏振 RABBITT 由 Kheifets 2024 提出用于通道分辨，但阈值下行为尚未探索；
+Fano 1961 年的 propensity rule 描述单光子电离中离散-连续耦合的相位行为，本工作将其拓展到双光子阈值下情形。
+
+
 ### 理论框架
 
 1. **双色性RABBITT相位提取**：圆XUV光子吸收（M=1）将初始态lᵢ, mᵢ驱动到唯一的中间态ℓ=lᵢ+1；根据IR光子的CR或CO极化，终态角动量获得L=ℓ±1两个值。通过CO/CR两组相位确定两个电离振幅的模比和相对相位：
@@ -83,8 +93,6 @@ $$G_{\ell}(r, r';E) = W^{-1}[f_{\ell}, h_{\ell}] f_{\ell}(r_<, E) h_{\ell}(r_>, 
 | Xe | 4d | ℓ=3 | 4f, 7f | ~6 eV量级 |
 
 IR光子频率选用ω=6.09 eV（~200 nm波段），以有效跨越目标原子的离散里德伯态流形。
-
-## 主要发现与核心结论
 
 ### 1. Fano倾向规则在阈下区域被系统性打破
 
@@ -125,7 +133,6 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 
 论文指出200 nm波段可由频率转换飞秒激光或现代OPCPA光源实现，800 nm波段结果趋势相同，只是无法同时分辨完整里德伯序列。
 
-## 潜在研究方向（Future Directions）
 ### 现有局限
 
 1. **光谱范围限制**：200 nm波段需要频率转换，现有OPCPA系统可直接覆盖，但技术要求高于常规800 nm方案；800 nm波段则因谐波间隔（~3.1 eV）过大，无法同时分辨完整里德伯序列。
@@ -196,12 +203,6 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 
 ### general-mos2-20260905
 
-### 研究问题（Research Question）
-论文提出一种新型阿秒干涉测量方法——阈值下圆偏振 RABBITT（cuRABBITT），目标是将传统 RABBITT 从电离阈值之上（连续态）推广到阈值之下（束缚态离散激发），并通过圆偏振配置实现极化分辨的共振动力学探测，从而首次实现束缚态共振的连续谱映射。
-
-### 研究背景（Background）
-传统 RABBITT 自 Klünder 2011 年起被广泛用于电离延迟测量，但仅能探测电离阈值以上的连续态；近期 uRABBITT（Swoboda 2010、Kheifets 2021、Neoricić 2022）将研究扩展到阈值以下的束缚态离散激发，但只支持线偏振；圆偏振 RABBITT 由 Kheifets 2024 提出用于通道分辨，但阈值下行为尚未探索；Fano 1961 年的 propensity rule 描述单光子电离中离散-连续耦合的相位行为，本工作将其拓展到双光子阈值下情形。
-
 ### 研究方法（Methods）
 方法学基础是用时变激光场（XUV 阿秒脉冲串 + 弱 IR 探测场）求解时间相关薛定谔方程（TDSE），结合格林函数理论；在原子（He、Ar、Xe）上做数值模拟；定义 XUV+IR 与 XUV-only 振幅差分离双光子电离通道；通过宽带"彩虹"光谱分析（rainbow RABBITT）一次性解析所有边带；阈值下则将束缚态作为共振嵌入连续谱，借助对数 Hilbert 变换（LHT）即 Kramers-Kronig 关系把振幅与相位联系起来。
 
@@ -214,6 +215,7 @@ cuRABBITT+彩虹分析实现在扩展光电子能量范围（~0-15 eV）内的�
 ---
 
 <!-- linsai-wikilinks -->
+
 ## 关联概念
 
 - [[2506.07445]]

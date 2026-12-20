@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "交变磁体", "反常速度", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2506.13890-spin-currents-in-rashba-altermagnets-from-equilibrium-to-non.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -125,6 +125,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+二维 Rashba 自旋轨道耦合交错磁体中的平衡（背景）、线性与非线性自旋电流——引入含非零 Berry 曲率反常速度修正的自旋流算符后各阶自旋流特征如何，是本文问题。
+
+## 研究背景
+
+Rashba 体系自旋流与交错磁项的 interplay 需系统刻画。
+
+## 研究方法
+
+用含 Berry 曲率反常速度的修正自旋流算符，研究二维 Rashba SOC 交错磁系统的背景、线性与非线性自旋流，分析其随费米能、交错磁参数 tj 与 Rashba 参数 λ 的变化。
+
+## 主要发现与核心结论
+
+背景自旋流源于 SOC、受交错磁项调制，呈面内极化、随费米能线性增长并被 tj 与 λ 增强；线性自旋流恒为横向、面外极化，可视作自旋霍尔流，主要由带速度驱动、tj 使其产生简单 Rashba 系统（tj=0） absent 的带诱导贡献；线性自旋霍尔流的带贡献随费米能线性增长、反常分量在高费米能饱和，凸显交错磁体作为自旋霍尔流源。
+
+## 潜在研究方向
+
+该结果可用于交错磁自旋流器件设计；后续可推广到非线性阶与真实材料。
+
 ## 关联概念
 
 - [[Berry 曲率]]

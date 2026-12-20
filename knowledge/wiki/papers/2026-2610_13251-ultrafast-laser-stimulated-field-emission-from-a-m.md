@@ -2,9 +2,9 @@
 title: "Ultrafast laser-stimulated field emission from a metal: a non-equilibrium Green's functions approach"
 type: "papers"
 created: "2026-10-17T10:53:01Z"
-updated: "2026-10-25T19:05:32Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场发射", "非平衡态动力学", "非平衡格林函数", "金属纳米尖", "多光子发射", "电子关联", "相干电子脉冲"]
-related: ["TDSE", "pump-probe", "光场-物质界面动力学", "多体强关联动力学", "强场超快", "强场超快光学", "纳米尖场发射", "非平衡格林函数方法"]
+related: ["TDSE", "pump-probe", "光场-物质界面动力学", "多体强关联动力学", "强关联体系", "强场超快", "强场超快光学", "纳米尖场发射", "非平衡格林函数方法"]
 source_raw: "2026-2610.13251-ultrafast-laser-stimulated-field-emission-from-a-m.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,6 +80,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[光场-物质界面动力学]]
 - [[多体强关联动力学]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[纳米尖场发射]]

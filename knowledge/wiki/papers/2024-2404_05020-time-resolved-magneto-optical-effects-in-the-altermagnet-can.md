@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2404.05020", "PLAN", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "超快磁光", "超快自旋动力学", "量子几何", "量子几何张量"]
 source_raw: "2024-2404.05020-time-resolved-magneto-optical-effects-in-the-altermagnet-can.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

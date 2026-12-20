@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2510.01760", "Berry 曲率", "general-ssh-weyl-20260920", "三步模型", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相干声子", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2510.01760-giant-enhancement-of-terahertz-high-harmonic-generation-by-c.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

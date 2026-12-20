@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2026-2510_11666-leaky-wave-antennas-for-next-generation-wireless-a", "Berry 曲率", "强场电离", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "自旋泵浦", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2510.11666-leaky-wave-antennas-for-next-generation-wireless-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

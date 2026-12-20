@@ -2,9 +2,9 @@
 title: "A Clarification on Quantum-Metric-Induced Nonlinear Transport"
 type: "papers"
 created: "2026-11-20T10:56:31Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["量子几何", "非线性输运", "二阶霍尔效应", "凝聚态理论"]
-related: ["强场超快", "强场超快光学", "贝里曲率", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应", "高次谐波产生"]
+related: ["quantum metric", "强场超快", "强场超快光学", "贝里曲率", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应", "高次谐波产生"]
 source_raw: "2025-2508.02088-a-clarification-on-quantum-metric-induced-nonlinear-transpor.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -59,6 +59,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[quantum metric]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[贝里曲率]]

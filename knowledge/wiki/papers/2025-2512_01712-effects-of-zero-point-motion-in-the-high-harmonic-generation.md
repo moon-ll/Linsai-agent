@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2512.01712", "TDDFT", "general-mos2-20260905", "固体HHG", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何"]
 source_raw: "2025-2512.01712-effects-of-zero-point-motion-in-the-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

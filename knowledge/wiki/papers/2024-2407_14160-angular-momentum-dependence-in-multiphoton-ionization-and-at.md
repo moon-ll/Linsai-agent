@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2407.14160", "RABBIT", "RABBITT", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2407.14160-angular-momentum-dependence-in-multiphoton-ionization-and-at.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -34,6 +34,11 @@ merged_from: ["wiki/papers/2407.14160.md"]
 
 论文目标：发展一个analytic alternative，给出在任意能量都准确的continuum-continuum correction terms，并正确预测multi-photon photoelectron angular distributions以及τcc的角依赖性。
 
+补充说明（去重合并自重复段）：
+RABITT 侧带延迟 τ_R 中扣除的"普适"连续态–连续态延迟 τ_cc 是否真的与体系、分波无关？
+论文主张把 IR 修正按光电子分波（partial wave）逐一施加，才能在低动能区正确重现角分辨与角积分的 RABITT 延迟，并为弱关联分子提供可日常使用的低成本解析方案。
+
+
 ## 研究背景（Background）
 **RABITT协议**（Reconstruction of Attosecond Beating by Interference of Two-Photon Transitions）是attosecond物理中表征attosecond脉冲串和测量电离时间延迟的标准方法。测量得到的是两个two-photon电离路径的干涉信号，对应RABITT sideband delay τR。
 
@@ -57,7 +62,12 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 
 **研究动机**：建立computationally efficient且physically transparent的RABITT延迟建模方法，适用于weakly correlated molecules，推广到arbitrary orders of interfering pathways。
 
-## 研究方法（Methods）
+补充说明（去重合并自重复段）：
+Dahlström 等提出的普适 τ_cc 模型（τ_R ≈ τ_W + τ_cc）被广泛用于从 RABITT 提取 Wigner 延迟，并已由 Baykusheva/Wörner 推广到分子；
+但 τ_cc、离子耦合延迟 τ_coupl、偶极-激光耦合延迟 τ_dLC 只在高动能（光电子与残余离子作用极弱）才有良好定义，低能区电子关联把这些渐近贡献缠绕在一起。
+前人已在实验（RABBITT 侧带相位移动）、类氢原子 WKB 理论与数值模拟中观察到角动量依赖性，但尚未推广到含跃迁偶极矩、宽能量范围和更高阶多光子过程的分子体系。
+
+
 ### 实验配置
 - **RABITT setup**：最简单的配置——仅使用相邻的一对奇谐波（Ω13和Ω15）
 - **优势**：
@@ -90,8 +100,6 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 - Dressing field: λ = 800 nm, peak intensity 10^11 W/cm²
 - XUV harmonic pair: peak intensity 10^10 W/cm², ~20 fs FWHM
 
-## 主要发现与核心结论
-
 ### 1. Aκλkl系数的角动量依赖性
 - 高能区：精确计算的Aκλkl趋近于传统"universal"近似Aκk
 - **低能区（<10 eV）：两者显著偏离**，这是标准模型失效的定量根源
@@ -122,7 +130,6 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
   - 宽能量范围：与ab initio计算一致
 - 角积分延迟：在low photon energy range尤其需要partial-wave correction
 
-## 潜在研究方向（Future Directions）
 ### 局限性
 1. 方法针对**weakly correlated systems**，强关联系统的多体效应未包含
 2. **Higher-order processes**：虽然推广到了(Ω + nω)，但更高阶（n>3）和强场极限（≳ 0.5 TW/cm²）需要time-dependent方法或SFA
@@ -191,12 +198,6 @@ $$\tau_R \approx \tau_W + \tau_{cc}$$
 
 **标题**：Angular momentum dependence in multiphoton ionization and attosecond time delays（2024-11-20 版 v2, physics.atom-ph）
 
-### 研究问题（Research Question）
-RABITT 侧带延迟 τ_R 中扣除的"普适"连续态–连续态延迟 τ_cc 是否真的与体系、分波无关？论文主张把 IR 修正按光电子分波（partial wave）逐一施加，才能在低动能区正确重现角分辨与角积分的 RABITT 延迟，并为弱关联分子提供可日常使用的低成本解析方案。
-
-### 研究背景（Background）
-Dahlström 等提出的普适 τ_cc 模型（τ_R ≈ τ_W + τ_cc）被广泛用于从 RABITT 提取 Wigner 延迟，并已由 Baykusheva/Wörner 推广到分子；但 τ_cc、离子耦合延迟 τ_coupl、偶极-激光耦合延迟 τ_dLC 只在高动能（光电子与残余离子作用极弱）才有良好定义，低能区电子关联把这些渐近贡献缠绕在一起。前人已在实验（RABBITT 侧带相位移动）、类氢原子 WKB 理论与数值模拟中观察到角动量依赖性，但尚未推广到含跃迁偶极矩、宽能量范围和更高阶多光子过程的分子体系。
-
 ### 研究方法（Methods）
 理论：精确求值分波分辨的 continuum-continuum 积分 A_{κλkl}^{(s)}（不再把 Coulomb-Hankel 函数退化为长程指数，保留 κ,λ,k,l 依赖），只需一次性输入 XUV 单光子分波偶极矩，无需含时 ab initio 或二阶微扰全算。验证体系：UKRmol+ 分子多光子阈值以上 R-matrix 方法（静态交换、HF/cc-pVDZ 轨道、D₂h、B样条连续基到 r_a = 150 a₀、B₃u/B₂u/B₁u 三个对称分量），与 RMT 含时模拟对比（800 nm、16 周期 IR 峰值 10¹¹ W/cm²，Ω₁₃/Ω₁₅ 各 240 周期 XUV 10¹⁰ W/cm²、约 20 fs FWHM，传播 60 fs，域半径约 4600 a₀）。实验：仅用一对相邻奇谐波（Ω₁₃、Ω₁₅，相隔 2ω）的"最简"RABBITT 配置，可从主带（MB）、中心边带（SB）、第一外边带（OSB1）同时读出相位，避免谐波间串扰。
 
@@ -205,7 +206,6 @@ Dahlström 等提出的普适 τ_cc 模型（τ_R ≈ τ_W + τ_cc）被广泛�
 
 ### 潜在研究方向（Future Directions）
 弱场近似下高阶路径被压制，强场（≳0.5 TW/cm²）需借含时方法或强场近似扩展；非平凡体系（多残余离子态、多中间分波）中延迟无法整体分解为 τ_cc + τ₁，必须回到逐分波处理。补充材料给出稀有气体有效 τ_cc、CO₂ 形状共振轨道、极性分子 LiH 的应用，但扩展至电子关联不可忽略的分子仍待解决。
-
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->

@@ -2,9 +2,9 @@
 title: "Emergent Quantum-Geometric Equivalence of Injection and Shift Currents"
 type: "papers"
 created: "2026-11-20T10:58:12Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["论文精读", "非线性光学", "量子几何", "位移电流", "注入电流", "贝里曲率"]
-related: ["位移电流", "低光子能区极限", "圆二色性", "强场超快", "注入电流", "瞬态量子相位", "贝里曲率", "量子几何", "量子度规", "量子度规偶极矩", "非线性光学"]
+related: ["Berry 曲率", "位移电流", "低光子能区极限", "圆二色性", "强场超快", "注入电流", "瞬态量子相位", "贝里曲率", "量子几何", "量子度规", "量子度规偶极矩", "非线性光学"]
 source_raw: "2026-2605.08643-emergent-quantum-geometric-equivalence-of-injection-and-shif.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -63,6 +63,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[位移电流]]
 - [[低光子能区极限]]
 - [[圆二色性]]

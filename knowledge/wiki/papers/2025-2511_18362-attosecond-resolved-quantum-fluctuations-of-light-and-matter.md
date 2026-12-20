@@ -2,11 +2,11 @@
 title: "2025-2511_18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter"
 type: "papers"
 created: "2026-09-25T20:38:38Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["Attosecond-resolved quantum fluctuations of light and matter", "交变磁体", "压缩态", "固体HHG", "强场驱动", "量子几何", "阿秒科学", "隧穿时间"]
+related: ["Attosecond-resolved quantum fluctuations of light and matter", "交变磁体", "亮压缩真空", "压缩态", "固体HHG", "强场驱动", "量子几何", "阿秒科学", "隧穿时间", "高次谐波产生"]
 source_raw: "2025-2511.18362-attosecond-resolved-quantum-fluctuations-of-light-and-matter.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -110,10 +110,12 @@ digest_level: "fulltext"
 
 - [[Attosecond-resolved quantum fluctuations of light and matter]]
 - [[交变磁体]]
+- [[亮压缩真空]]
 - [[压缩态]]
 - [[固体HHG]]
 - [[强场驱动]]
 - [[量子几何]]
 - [[阿秒科学]]
 - [[隧穿时间]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

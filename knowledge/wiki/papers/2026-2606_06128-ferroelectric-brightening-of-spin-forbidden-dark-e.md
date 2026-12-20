@@ -6,7 +6,7 @@ updated: "2026-10-31T12:57:56Z"
 tags: []
 related: ["二次谐波产生", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里联络", "量子几何", "量子几何张量"]
 source_raw: "2026-2606.06128-ferroelectric-brightening-of-spin-forbidden-dark-e.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

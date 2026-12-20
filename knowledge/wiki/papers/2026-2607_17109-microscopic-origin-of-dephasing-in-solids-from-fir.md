@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: ["deepxiv-论文库", "深度解析", "第一性原理计算 / 固体 HHG 理论 / 电子-声子退相干微观机制"]
 related: ["2604.07543", "2607.23652", "CEP调控固体高次谐波的轨道角动量", "DFT计算", "Microscopic Origin of Dephasing in Solids from First-Principles Electron-Phonon Interactions", "TDDFT", "Weyl半金属", "半导体Bloch方程", "固体HHG", "固体高次谐波", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "相位匹配", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波光谱学"]
 source_raw: "2026-2607.17109-microscopic-origin-of-dephasing-in-solids-from-fir.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

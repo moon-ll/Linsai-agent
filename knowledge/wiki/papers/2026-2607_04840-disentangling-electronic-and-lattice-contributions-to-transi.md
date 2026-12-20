@@ -2,9 +2,9 @@
 title: "Disentangling Electronic and Lattice Contributions to Transient Absorption in Metal Halide Perovskites: A First-Principles Study of CH3NH3PbBr3"
 type: "papers"
 created: "2026-11-12T11:15:36Z"
-updated: "2026-11-12T11:33:34Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["瞬态吸收", "非平衡Bethe-Salpeter方程", "金属卤化物钙钛矿", "电子-晶格耦合", "载流子动力学", "第一性原理"]
-related: ["Houston态", "Landau-Zener隧穿", "general-houston-kronig-penney-landau-zener-20261004", "库仑屏蔽与激子共振", "强场泵浦-探测", "强场超快", "强场载流子动力学", "泵浦-探测光谱", "非平衡格林函数/非平衡BSE"]
+related: ["Houston态", "Landau-Zener隧穿", "TDDFT", "general-houston-kronig-penney-landau-zener-20261004", "库仑屏蔽与激子共振", "强场泵浦-探测", "强场超快", "强场载流子动力学", "泵浦-探测光谱", "泵浦探测", "非平衡格林函数/非平衡BSE"]
 source_raw: "2026-2607.04840-disentangling-electronic-and-lattice-contributions-to-transi.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -54,19 +54,6 @@ review_status: "pending"
 - 蒸馏时间：2026-11-12T11:15:36Z
 - 说明：本笔记基于摘要级元数据生成，尚未获取全文 PDF，精读后需更新。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Houston态]]
-- [[Landau-Zener隧穿]]
-- [[general-houston-kronig-penney-landau-zener-20261004]]
-- [[库仑屏蔽与激子共振]]
-- [[强场泵浦-探测]]
-- [[强场超快]]
-- [[强场载流子动力学]]
-- [[泵浦-探测光谱]]
-- [[非平衡格林函数/非平衡BSE]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -84,3 +71,19 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）从简：结论是否局限于所研究激发强度区间（强场非微扰激发高载流子密度下屏蔽与多体效应更强、「电子主导」是否仍成立）未知；飞秒-皮秒间电子/热晶格贡献交叉过渡点未给；非平衡 BSE 能否推广到亚周期/单周期时间尺度（少周期强场探测）待评估；「多判据分解」具体判据（光谱形状/符号/时间依赖）与可复用流程未载；强场特有效应（Landau-Zener 隧穿/Wannier-Stark 局域化）与屏蔽主导图像如何叠加、是否需在非平衡 BSE 中引入强场项待研究；CH3NH3PbBr₃ 结论对其它钙钛矿与非钙钛矿强场材料普适性未知。Qiao, Pela, Draxl，arXiv: 2607.04840 (2026)。
 **代表作**：arXiv:2607.04840（Qiao, Pela, Draxl，2026），Disentangling Electronic and Lattice Contributions to Transient Absorption in Metal Halide Perovskites（houston-kronig-penney-landau-zener 方向「载流子产生→屏蔽→光谱响应」链条素材）
 *方法卡回补 2026-11-12*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Houston态]]
+- [[Landau-Zener隧穿]]
+- [[TDDFT]]
+- [[general-houston-kronig-penney-landau-zener-20261004]]
+- [[库仑屏蔽与激子共振]]
+- [[强场泵浦-探测]]
+- [[强场超快]]
+- [[强场载流子动力学]]
+- [[泵浦-探测光谱]]
+- [[泵浦探测]]
+- [[非平衡格林函数/非平衡BSE]]
+<!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-07T10:57:50Z"
 tags: []
 related: ["arpes", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场驱动", "磁振子-声子耦合", "自旋劈裂", "超快自旋动力学", "量子几何", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2025-2512.14623-chemical-engineering-of-altermagnetism-in-two-dimensional-me.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

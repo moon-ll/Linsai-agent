@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["TDSE", "general-quantum-geometry-inversion-20260726", "三步模型", "亮压缩真空", "固体HHG", "强场驱动", "明亮压缩真空", "量子几何", "量子几何反演", "量子几何张量"]
 source_raw: "2024-2409.13614-quantum-electrodynamics-in-high-harmonic-generation-multi-tr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

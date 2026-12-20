@@ -62,6 +62,26 @@ review_status: "pending"
 *方法卡回补 2026-10-19*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+对分层模型，PSIS-LOO 恰在随机效应坐标由数据驱动且组规模小的折上失效。本文要用 pooling 因子与结构杠杆预测这些失效折，并提出积分重要性采样（RB-LOO）作为修复。
+
+## 研究背景
+
+分层/多层广义线性混合模型的留一交叉验证中，small-group 折易触发 k̂>0.7 警告；常规 moment matching 修正不准确且需大量重拟合，成本很高。
+
+## 研究方法
+
+用 Gelman–Pardoe pooling 因子与结构杠杆从模型结构与组规模预测高风险折（无需重要性权重）；在高斯线性混合模型中杠杆退化为组规模，给出设计期判别图；提出 RB-LOO：对随机截距 GLMM 边缘化随机效应块，仅对基础参数做重要性采样，给出高斯解析 downdate 与 Bernoulli/binomial/Poisson 的 1 维求积，打包为 rb_loo(fit)。
+
+## 主要发现与核心结论
+
+高斯 LMM 中设计期判别 AUC 达 0.96，复制 logistic GLMM 后验拟合判别 AUC 0.81；与精确重拟合相比，RB-LOO 在 singleton-heavy logistic GLMM 上比 moment matching 准确 3 倍；在 97 个失效折的过度离散计数数据上，moment matching 留 37 个未修正且不优于原始 PSIS-LOO，而 RB-LOO 以零成本复现 82 分钟精确重拟合（elpd RMSE 0.04）；方法适用于单一随机截距分组因子，交叉/多重分组因子超出范围。
+
+## 潜在研究方向
+
+可把随机斜率与组内相关效应扩展为 2–3 维求积；需处理交叉/多重分组因子的难题；可把 pooling 因子分诊纳入标准分层 LOO 工作流。
+
 ## 关联概念
 
 - [[PSIS-LOO 可靠性]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2608.02384", "general-moire-strong-field-probe-20260726", "二次谐波产生", "交变磁体", "位移电流", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2608.02384-second-harmonic-generation-in-twisted-double-bilayer-graphen.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

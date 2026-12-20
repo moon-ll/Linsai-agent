@@ -6,7 +6,7 @@ updated: "2026-10-25T19:00:57Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "谷极化", "赝磁场", "量子几何"]
 source_raw: "2025-2508.19063-optical-control-over-topological-chern-number-in-moiré-mater.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -90,6 +90,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+能否在强关联莫尔材料中用全光学方式翻转拓扑 Chern 数与自旋谷自由度，实现零磁场非热磁化开关，是本文实验问题（注：原文抽取仅含引言与图注、无独立摘要段，以下据引言核心论述与元数据说明撰写）。
+
+## 研究背景
+
+用光动态调控量子物质的能带拓扑与超导等许多体性质极具吸引力，但强关联电子系统的稳态光学控制一直难以实现。
+
+## 研究方法
+
+在扭转 MoTe2 同质双层中，用圆偏振光共振激发吸引极化子跃迁，动态反转巡游铁磁体的自旋谷取向；体系具平坦的谷反演 Chern 带，在不同莫尔晶格填充下呈现 Chern 绝缘体与铁磁金属等强关联相。
+
+## 主要发现与核心结论
+
+所有相的自旋谷取向都能被圆偏振光动态反转，构成零磁场下铁磁自旋态非热开关的首个直接证据，并展示对拓扑序参量的动态控制，为全光学产生手性边缘态与拓扑量子电路铺路。
+
+## 潜在研究方向
+
+该工作为全光学拓扑态控制提供示范；后续可拓展到可编程拓扑电路与更多莫尔体系。
+
 ## 关联概念
 
 - [[key-transient-quantum-phase-optical-20260726]]

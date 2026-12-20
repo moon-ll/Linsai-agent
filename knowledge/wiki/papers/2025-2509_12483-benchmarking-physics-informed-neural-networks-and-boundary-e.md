@@ -2,11 +2,11 @@
 title: "2025-2509_12483-benchmarking-physics-informed-neural-networks-and-boundary-e"
 type: "papers"
 created: "2026-09-27T01:02:47Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["强场超快", "强场驱动", "相位匹配", "量子几何"]
+related: ["强场超快", "强场驱动", "物理信息神经网络（PINN）", "相位匹配", "量子几何"]
 source_raw: "2025-2509.12483-benchmarking-physics-informed-neural-networks-and-boundary-e.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -109,6 +109,7 @@ digest_level: "fulltext"
 
 - [[强场超快]]
 - [[强场驱动]]
+- [[物理信息神经网络（PINN）]]
 - [[相位匹配]]
 - [[量子几何]]
 <!-- /linsai-wikilinks -->

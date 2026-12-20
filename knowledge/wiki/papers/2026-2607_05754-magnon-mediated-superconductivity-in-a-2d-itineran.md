@@ -2,9 +2,9 @@
 title: "论文精读：易面各向异性二维巡游铁磁体中的磁振子介导超导"
 type: "papers"
 created: "2026-08-15T21:31:40Z"
-updated: "2026-10-22T18:56:42Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["papers", "磁振子", "自旋三重态配对", "二维磁性", "石墨烯多层膜", "Stoner铁磁", "能谷电子学"]
-related: ["Floquet工程", "arpes", "p波超导", "quarter-metal", "强场超快", "时间分辨ARPES", "易面各向异性", "能谷电子学", "量子临界增强"]
+related: ["Floquet工程", "arpes", "p波超导", "quarter-metal", "强场超快", "时间分辨ARPES", "易面各向异性", "能谷电子学", "谷极化", "量子临界增强"]
 source_raw: "2026-2607.05754-magnon-mediated-superconductivity-in-a-2d-itineran.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -62,5 +62,6 @@ has_fulltext: true
 - [[时间分辨ARPES]]
 - [[易面各向异性]]
 - [[能谷电子学]]
+- [[谷极化]]
 - [[量子临界增强]]
 <!-- /linsai-wikilinks -->

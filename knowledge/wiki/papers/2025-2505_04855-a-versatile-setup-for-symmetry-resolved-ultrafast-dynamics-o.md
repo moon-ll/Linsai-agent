@@ -2,9 +2,9 @@
 title: "A versatile setup for symmetry-resolved ultrafast dynamics of quantum materials"
 type: "papers"
 created: "2026-11-09T04:50:25Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["强场超快光学", "对称性分辨超快动力学", "量子材料", "序参量", "林赛研究笔记"]
-related: ["CDW", "一般序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "旋转各向异性光谱", "电荷密度波", "相干声子", "磁振子"]
+related: ["CDW", "一般序参量超快读出", "强场超快", "强场超快光学", "强场驱动", "旋转各向异性光谱", "电荷密度波", "相干声子", "磁振子", "自由电子激光"]
 source_raw: "2025-2505.04855-a-versatile-setup-for-symmetry-resolved-ultrafast-dynamics-o.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -153,4 +153,5 @@ CDW、磁振子和相干声子分别对应不同类型的对称性破缺与集�
 - [[电荷密度波]]
 - [[相干声子]]
 - [[磁振子]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

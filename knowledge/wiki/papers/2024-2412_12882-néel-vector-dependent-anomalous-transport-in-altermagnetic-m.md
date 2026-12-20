@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2412.12882", "Berry 曲率", "CrSb", "Kubo公式", "Néel vector-dependent anomalous transport in altermagnetic metal CrSb", "PLAN", "TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反常霍尔效应", "固体HHG", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2024-2412.12882-néel-vector-dependent-anomalous-transport-in-altermagnetic-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

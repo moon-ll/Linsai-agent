@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2026-2607.04754-observation-of-non-linear-hall-effect-in-polycrystalline-mag.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

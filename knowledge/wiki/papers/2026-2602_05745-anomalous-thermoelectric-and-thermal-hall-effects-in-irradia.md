@@ -2,9 +2,9 @@
 title: "Anomalous thermoelectric and thermal Hall effects in irradiated alternmagnets（辐照交磁体中的反常热电与热霍尔效应）精读笔记"
 type: "papers"
 created: "2026-11-19T05:19:44Z"
-updated: "2026-11-19T05:26:58Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["交磁体", "Floquet工程", "热霍尔效应", "陈绝缘体", "拓扑输运"]
-related: ["Floquet拓扑相变", "arpes", "光诱导陈绝缘体", "反常热电输运", "强场超快", "强场超快光学", "贝里曲率"]
+related: ["Floquet拓扑相变", "arpes", "光诱导陈绝缘体", "反常热电输运", "强场超快", "强场超快光学", "自旋劈裂", "贝里曲率"]
 source_raw: "2026-2602.05745-anomalous-thermoelectric-and-thermal-hall-effects-in-irradia.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -47,17 +47,6 @@ review_status: "pending"
 - 文献：Qin & Qiang, Phys. Rev. B 114, 185427 (2026), arXiv:2602.05745
 - 蒸馏时间：2026-11-19T05:19:44Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet拓扑相变]]
-- [[arpes]]
-- [[光诱导陈绝缘体]]
-- [[反常热电输运]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[贝里曲率]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -74,3 +63,16 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）——具体 d 波交磁体材料、驱动频率/场强/偏振椭率最优窗口待全文；热霍尔量子化在有限温度和耗散（声子/非平衡电子分布）下的退化、超快泵浦非稳态下 Floquet 图像是否仍成立待评估；峰-谷结构对无序和样品质量的敏感性、实验分辨能力待核；光诱导陈绝缘体相的寿命与退相干机制（泵浦-探测实验设计关键）未知；热电与热霍尔响应能否时间分辨直接追踪拓扑相变形成过程待发展。
 **代表作**：arXiv:2602.05745（Qin & Qiang，PRB 114, 185427 (2026)），辐照交磁体中的反常热电与热霍尔效应（Floquet 陈绝缘体热输运读出+全带宽量子化热霍尔素材；berry-berry 提案贝里曲率方向关联）
 *方法卡回补 2026-11-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet拓扑相变]]
+- [[arpes]]
+- [[光诱导陈绝缘体]]
+- [[反常热电输运]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[自旋劈裂]]
+- [[贝里曲率]]
+<!-- /linsai-wikilinks -->

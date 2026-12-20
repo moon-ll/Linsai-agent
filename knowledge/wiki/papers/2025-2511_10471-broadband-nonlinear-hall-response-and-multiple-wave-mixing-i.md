@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2511.10471", "5-11", "Berry 曲率", "CrSb", "DFT计算", "arpes", "general-order-parameter-ultrafast-readout-20260727", "quantum metric", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2025-2511.10471-broadband-nonlinear-hall-response-and-multiple-wave-mixing-i.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

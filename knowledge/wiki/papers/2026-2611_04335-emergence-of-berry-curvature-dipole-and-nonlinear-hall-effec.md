@@ -2,9 +2,9 @@
 title: "Emergence of Berry curvature dipole and nonlinear Hall effect in a novel hexagonal borophosphene allotrope"
 type: "papers"
 created: "2026-11-20T11:05:13Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["berry曲率偶极矩", "非线性霍尔效应", "二维材料", "第一性原理", "borophosphene"]
-related: ["Berry curvature dipole", "Berry curvature dipole and nonlinear Hall effect", "二维 allotrope", "应变工程", "强场超快", "强场驱动", "贝里曲率", "非线性光学", "非线性霍尔效应"]
+related: ["Berry curvature dipole", "Berry curvature dipole and nonlinear Hall effect", "Berry 曲率", "二维 allotrope", "应变工程", "强场超快", "强场驱动", "贝里曲率", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2611.04335-emergence-of-berry-curvature-dipole-and-nonlinear-hall-effec.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -63,6 +63,7 @@ review_status: "pending"
 
 - [[Berry curvature dipole]]
 - [[Berry curvature dipole and nonlinear Hall effect]]
+- [[Berry 曲率]]
 - [[二维 allotrope]]
 - [[应变工程]]
 - [[强场超快]]

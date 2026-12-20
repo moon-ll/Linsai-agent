@@ -6,11 +6,12 @@ updated: "2026-11-15T15:09:25Z"
 tags: ["固体HHG", "相位检索", "量子层析", "阿秒动力学", "强场物理", "综述"]
 related: ["RABBIT", "RABBITT", "key-transient-quantum-phase-optical-20260726", "亚周期动力学", "全光学能带重构", "固体HHG", "强场超快", "强场驱动", "电子-空穴波包动力学", "相位匹配", "瞬态量子相位", "瞬态量子相位光学", "贝里相位"]
 source_raw: "2025-2503.07256-ultrafast-phase-retrieval-in-strongly-driven-solids-from-hhg.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+read_status: "skimmed"
 ---
 
 # 强场驱动固体中的超快相位检索：从HHG光谱学到量子层析（精读笔记）
@@ -78,6 +79,26 @@ has_fulltext: true
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Δ 共振、超子与核子共存的中子星物质状态方程与可观测量如何，是本文天体物理问题。
+
+## 研究背景
+
+中子星内部可能出现 Δ 共振等奇异自由度；多信使观测（NICER、GW170817）为约束致密物质状态方程提供数据。
+
+## 研究方法
+
+在密度依赖相对论强子（DDRH）框架下首次对含 Δ 共振、超子与核子的中子星物质做综合贝叶斯推断；整合核饱和性质、手征有效场论、NICER 半径与 GW170817 潮汐形变约束。
+
+## 主要发现与核心结论
+
+纳入 Δ 重子在低密度软化状态方程、高密度保持足够刚度以支撑 2M⊙ 中子星；自然协调半径约束与 HESS J1731-347 低质量致密天体观测，并与 GW170817 潮汐形变高度一致。
+
+## 潜在研究方向
+
+该结果推进中子星物质组成理解；后续可纳入更多多信使数据。
+
 ## 关联概念
 
 - [[RABBIT]]

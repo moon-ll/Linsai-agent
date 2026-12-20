@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["FROG", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "波形控制", "莫尔超晶格", "量子几何", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2504.12064-one-stage-hollow-core-fiber-based-compression-of-ybkgw-laser.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

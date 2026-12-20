@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "arpes", "dmft", "general-new-idea-20260822", "pump-probe", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "自旋泵浦", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2024-2308.10117-observation-of-giant-band-splitting-in-altermagnetic-mnte.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

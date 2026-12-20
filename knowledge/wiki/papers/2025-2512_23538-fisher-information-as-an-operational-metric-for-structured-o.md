@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2512.23538", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2512.23538-fisher-information-as-an-operational-metric-for-structured-o.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

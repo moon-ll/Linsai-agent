@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2109.15291", "All-optical probe of three-dimensional topological insulators based on high-harmonic generation by circularly-polarized laser fields", "Berry 曲率", "arpes", "key-transient-quantum-phase-optical-20260726", "pump-probe", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2109.15291-all-optical-probe-of-three-dimensional-topological-insulator.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

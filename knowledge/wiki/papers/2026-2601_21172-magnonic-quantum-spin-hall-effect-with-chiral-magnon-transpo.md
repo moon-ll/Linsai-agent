@@ -2,9 +2,9 @@
 title: "双层反平移磁体中的磁子量子自旋霍尔效应与手性磁子输运"
 type: "papers"
 created: "2026-11-17T05:24:57Z"
-updated: "2026-11-17T05:28:12Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["磁子学", "反平移磁体", "拓扑磁子", "量子自旋霍尔效应", "热霍尔效应", "手性输运"]
-related: ["Floquet工程", "general-floquet-20261107", "反平移磁性", "强场超快", "强场超快光学", "拓扑物态", "拓扑边缘态", "超快自旋动力学"]
+related: ["Floquet工程", "general-floquet-20261107", "反平移磁性", "强场超快", "强场超快光学", "拓扑物态", "拓扑边缘态", "自旋劈裂", "超快自旋动力学"]
 source_raw: "2026-2601.21172-magnonic-quantum-spin-hall-effect-with-chiral-magnon-transpo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -41,18 +41,6 @@ review_status: "pending"
 - 原始材料：2026-2601.21172-magnonic-quantum-spin-hall-effect-with-chiral-magnon-transpo.md
 - 蒸馏时间：2026-11-17T05:24:57Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Floquet工程]]
-- [[general-floquet-20261107]]
-- [[反平移磁性]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑物态]]
-- [[拓扑边缘态]]
-- [[超快自旋动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +57,17 @@ review_status: "pending"
 **适用边界**：摘要级理论工作（无 PDF）——具体材料体系与数值（自旋陈数/带隙/热霍尔系数）待全文；磁子边缘态与热霍尔响应的实验验证手段不明确（磁子系统缺乏电子体系 STM/输运那样的直接探测工具）；磁子-声子/磁子-磁子相互作用对拓扑保护与手性输运的破坏程度未讨论；Floquet 驱动下磁子拓扑态的稳定性（加热/阻尼）是否允许超快调控是强场超快角度的开放问题；手性磁子动量分辨热霍尔响应原则上可用时间分辨热输运/THz 发射谱探测。
 **代表作**：arXiv:2601.21172（2026），双层反平移磁体中的磁子量子自旋霍尔效应与手性磁子输运（对称性策略磁子 QSHE+动量分辨热霍尔标志信号素材；floquet 提案「光驱动拓扑磁子态」支撑）
 *方法卡回补 2026-11-17*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Floquet工程]]
+- [[general-floquet-20261107]]
+- [[反平移磁性]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拓扑物态]]
+- [[拓扑边缘态]]
+- [[自旋劈裂]]
+- [[超快自旋动力学]]
+<!-- /linsai-wikilinks -->

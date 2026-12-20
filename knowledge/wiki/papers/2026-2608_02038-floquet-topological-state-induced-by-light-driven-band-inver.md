@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Floquet topological state induced by light-driven band inversion in SnTe", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相位", "瞬态量子相位测量", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2026-2608.02038-floquet-topological-state-induced-by-light-driven-band-inver.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

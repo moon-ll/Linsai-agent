@@ -2,9 +2,9 @@
 title: "外磁场调控交变磁体与完全补偿亚铁磁体中的自旋分裂能带与磁子输运"
 type: "papers"
 created: "2026-10-30T04:53:29Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["交变磁体", "完全补偿亚铁铁磁体", "自旋分裂磁子带", "磁子输运", "强场超快光学"]
-related: ["MnPS3", "d 波与 s 波自旋分裂", "交变磁体", "场诱导相变", "强场超快", "强场超快光学", "强场驱动", "磁对称性", "自旋泵浦", "自旋流方向调控"]
+related: ["MnPS3", "d 波与 s 波自旋分裂", "交变磁体", "场诱导相变", "强场超快", "强场超快光学", "强场驱动", "磁对称性", "自旋劈裂", "自旋泵浦", "自旋流方向调控"]
 source_raw: "2026-2606.03451-magnetic-field-effects-on-spin-split-band-and-magnon-transpo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -126,6 +126,7 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[磁对称性]]
+- [[自旋劈裂]]
 - [[自旋泵浦]]
 - [[自旋流方向调控]]
 <!-- /linsai-wikilinks -->

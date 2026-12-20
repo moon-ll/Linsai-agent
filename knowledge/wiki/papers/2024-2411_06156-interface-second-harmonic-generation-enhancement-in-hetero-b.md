@@ -2,9 +2,9 @@
 title: "异质双层范德华纳米天线中的界面二次谐波生成增强"
 type: "papers"
 created: "2026-11-17T10:54:21Z"
-updated: "2026-11-17T11:21:26Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["SHG", "范德华异质结构", "anapole", "纳米天线", "TMD"]
-related: ["WS2/MoS2异质结", "anapole态", "层间耦合", "强场超快", "强场驱动", "激子共振", "界面非线性光学", "非线性光学"]
+related: ["WS2/MoS2异质结", "anapole态", "二次谐波产生", "层间耦合", "强场超快", "强场驱动", "激子共振", "界面非线性光学", "范德华异质结", "非线性光学"]
 source_raw: "2024-2411.06156-interface-second-harmonic-generation-enhancement-in-hetero-b.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,10 +61,12 @@ review_status: "pending"
 
 - [[WS2/MoS2异质结]]
 - [[anapole态]]
+- [[二次谐波产生]]
 - [[层间耦合]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[激子共振]]
 - [[界面非线性光学]]
+- [[范德华异质结]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

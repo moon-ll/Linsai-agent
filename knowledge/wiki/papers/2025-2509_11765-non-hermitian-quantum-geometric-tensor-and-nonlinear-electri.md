@@ -2,9 +2,9 @@
 title: "Non-Hermitian quantum geometric tensor and nonlinear electrical response"
 type: "papers"
 created: "2026-11-20T11:08:46Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["非厄米物理", "量子几何张量", "非线性电响应", "深空能带材料"]
-related: ["强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相", "瞬态量子相位", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性光学响应"]
+related: ["Berry 曲率", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "瞬态量子相", "瞬态量子相位", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性光学响应"]
 source_raw: "2025-2509.11765-non-hermitian-quantum-geometric-tensor-and-nonlinear-electri.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,6 +58,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[强场泵浦-探测]]
 - [[强场超快]]
 - [[强场超快光学]]

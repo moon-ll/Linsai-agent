@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "滑动铁电", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2506.09317-engineering-topological-phase-transitions-via-sliding-ferroe.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

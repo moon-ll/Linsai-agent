@@ -2,9 +2,9 @@
 title: "光致手性碲能带重整化"
 type: "papers"
 created: "2026-11-11T05:19:43Z"
-updated: "2026-11-11T05:32:02Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["强场超快光学", "手性材料", "光致能带重整化", "自旋轨道耦合"]
-related: ["光致电子结构调控", "含时虚势方法", "强场超快", "强场超快光学", "手性高次谐波产生", "螺旋晶格", "非线性光学", "高次谐波产生"]
+related: ["TDDFT", "光致电子结构调控", "含时虚势方法", "强场超快", "强场超快光学", "手性高次谐波产生", "相干声子", "螺旋晶格", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2411.13954-light-induced-renormalization-of-the-band-structure-of-chira.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -82,18 +82,6 @@ review_status: "pending"
 - 蒸馏时间：2026-11-11T05:19:43Z
 - 材料限制：原始条目未提供摘要正文、PDF、DOI、计算参数及定量结果，本笔记仅依据摘要级元数据提炼。
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光致电子结构调控]]
-- [[含时虚势方法]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[手性高次谐波产生]]
-- [[螺旋晶格]]
-- [[非线性光学]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -110,3 +98,18 @@ review_status: "pending"
 **适用边界**：摘要级来源（digest_level=abstract、无摘要正文/PDF/DOI/计算参数/定量结果）从简：哪些能带重整化、移动方向幅度时间尺度未知；光强/载波频率/脉宽/偏振依赖性未知；有无 SOC 的结果差异未说明；含时虚势实现细节（交换关联/外场表示/数值收敛）待核查；无可由时间分辨实验直接观测的预言量；机制排他性（光致重整化 vs 载流子激发 vs 加热 vs 离子化）需区分；向手性 HHG 推广需明确动态能带如何进入谐波跃迁振幅计算；发表于 PRMaterials 8, 125001 (2024)。
 **代表作**：arXiv:2411.13954（Gatti, Tancogne-Dejean, Hübener, De Giovannini, Dai, Polishchuk 等），Light-induced renormalization of the band structure of chiral tellurium，PRMaterials 8, 125001 (2024)（chiral-hhg 方向光致能带重整化理论参照）
 *方法卡回补 2026-11-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDDFT]]
+- [[光致电子结构调控]]
+- [[含时虚势方法]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[手性高次谐波产生]]
+- [[相干声子]]
+- [[螺旋晶格]]
+- [[非线性光学]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

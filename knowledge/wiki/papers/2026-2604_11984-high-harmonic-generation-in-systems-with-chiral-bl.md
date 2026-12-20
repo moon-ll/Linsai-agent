@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2604.11984", "Berry 曲率", "High-harmonic generation in systems with chiral Bloch states: application to rhombohedral graphene", "arpes", "交变磁体", "固体HHG", "圆二色性", "强场驱动", "拍赫兹电子学", "能谷电子学", "谷极化", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2604.11984-high-harmonic-generation-in-systems-with-chiral-bl.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

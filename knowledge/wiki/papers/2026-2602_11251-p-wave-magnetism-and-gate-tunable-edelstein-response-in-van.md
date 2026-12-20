@@ -2,11 +2,11 @@
 title: "2026-2602_11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van"
 type: "papers"
 created: "2026-09-26T22:07:52Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "非线性光学"]
+related: ["Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "自旋劈裂", "自旋泵浦", "范德华异质结", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2602.11251-p-wave-magnetism-and-gate-tunable-edelstein-response-in-van.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -124,6 +124,7 @@ digest_level: "fulltext"
 - [[拓扑绝缘体]]
 - [[自旋劈裂]]
 - [[自旋泵浦]]
+- [[范德华异质结]]
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[非线性光学]]

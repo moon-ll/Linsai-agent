@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Emergent quantum phenomena in two-dimensional 1T-TaS2", "Mott绝缘体", "Mott转变", "arpes", "general-moire-strong-field-probe-20260726", "pump-probe", "二次谐波产生", "层间耦合", "强关联体系", "强场超快", "强场驱动", "电荷密度波", "范德华异质结", "量子几何", "阿秒科学"]
 source_raw: "2026-2603.02815-emergent-quantum-phenomena-in-two-dimensional-1t-tas2.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

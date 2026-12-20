@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "固体HHG", "孤立阿秒脉冲", "强场驱动", "范德华异质结", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2016-1604.03732-sub-cycle-control-of-terahertz-high-harmonic-generation-by-d.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

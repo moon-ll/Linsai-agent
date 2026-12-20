@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["key-transient-quantum-phase-optical-20260726", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2025-2511.23471-wilson-loops-symmetries-and-selective-bulk-boundary-correspo.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -130,6 +130,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+具反交换镜面对称的手征对称 Bloch 哈密顿量中，高阶体—边对应如何——可分离系统的角态不变量在非可分离模型中失效，如何发展新的动量空间诊断，是本文理论问题。
+
+## 研究背景
+
+这些模型推广 π 通量方格（原型拓扑四极绝缘体），含可分离与非可分离模型；可分离系统中子系统手征绕数的乘积可预测零能角态数，但在非可分离模型中失效。
+
+## 研究方法
+
+引入规范无关的镜面过滤绕数（把镜面本征态投影到占据子空间构造 Wannier 哈密顿量）；把手征 Floquet 理论中的周期化 Wilson 线推广到动量依赖手征算符情形，定义与 Wannier 带隙直接相关的不变量。
+
+## 主要发现与核心结论
+
+镜面过滤绕数与周期化 Wilson 线不变量能细致刻画 Wannier 带拓扑，克服可分离不变量在非可分离模型中的失效；给出一族手征对称模型高阶体—边对应的完整诊断。
+
+## 潜在研究方向
+
+该诊断可用于高阶拓扑相分类；后续可推广到更多对称类与相互作用体系。
+
 ## 关联概念
 
 - [[key-transient-quantum-phase-optical-20260726]]

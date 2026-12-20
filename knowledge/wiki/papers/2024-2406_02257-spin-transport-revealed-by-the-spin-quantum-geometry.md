@@ -2,11 +2,11 @@
 title: "2024-2406_02257-spin-transport-revealed-by-the-spin-quantum-geometry"
 type: "papers"
 created: "2026-09-27T00:11:05Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["2406.02257", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "位移电流", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
+related: ["2406.02257", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "quantum metric", "位移电流", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何张量", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2406.02257-spin-transport-revealed-by-the-spin-quantum-geometry.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -119,6 +119,7 @@ digest_level: "fulltext"
 - [[2406.02257]]
 - [[Berry 曲率]]
 - [[general-quantum-geometry-inversion-20260726]]
+- [[quantum metric]]
 - [[位移电流]]
 - [[反常霍尔效应]]
 - [[强场超快]]

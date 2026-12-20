@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: ["deepxiv-论文库", "深度解析", "反铁磁能谷电子学 (DFT 材料预测)"]
 related: ["Berry 曲率", "CrSb", "Valley- and Spin-Dependent Electronic and Transport Properties of Two-Dimensional Altermagnetic Titanium-Based Chalcogenide Halides", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "固体HHG", "强场超快", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "量子几何张量", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.19734-valley-and-spin-dependent-electronic-and-transport.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["12-16 族半导体", "Evaluating the accuracy of attosecond streaking time-delay measurements", "general-attosecond-streaking-20260822", "层间耦合", "强场超快", "强场驱动", "阿秒条纹相机"]
 source_raw: "2023-2312.14174-evaluating-the-accuracy-of-attosecond-streaking-time-delay-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

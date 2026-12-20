@@ -2,11 +2,11 @@
 title: "2024-2410_09677-optical-manifestations-of-quantum-geometry-in-electron-phono"
 type: "papers"
 created: "2026-09-27T02:06:31Z"
-updated: "2026-11-16T13:57:41Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["Berry 曲率", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "相干声子", "莫尔超晶格", "量子几何", "量子几何张量", "非线性光学", "非线性霍尔效应"]
+related: ["Berry 曲率", "反常霍尔效应", "层间耦合", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "相干声子", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2410.09677-optical-manifestations-of-quantum-geometry-in-electron-phono.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -146,6 +146,7 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子几何张量]]
+- [[量子度规]]
 - [[非线性光学]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

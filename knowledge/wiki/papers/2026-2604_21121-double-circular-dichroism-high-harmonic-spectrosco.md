@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2604.21121", "Berry 曲率", "Double circular dichroism high harmonic spectroscopy: An ultrafast probe for topological photocurrents", "TDDFT", "TDSE", "arpes", "circular-dichroism", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "反常速度", "固体HHG", "圆二色性", "强场驱动", "拓扑绝缘体", "拓扑表面态", "拓扑边缘态", "时间反演对称性破缺", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2604.21121-double-circular-dichroism-high-harmonic-spectrosco.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -152,12 +152,9 @@ merged_from: ["wiki/papers/2604.21121.md"]
 ---
 
 ## 研究问题（Research Question）
-
 Separating bulk vs edge contributions to topological photocurrents is a long-standing unsolved problem in ultrafast condensed-matter physics, and no existing HHG scheme addresses it. This paper introduces double circular dichroism (DCD) — the 'CD of the CD' — where independently reversing pump and probe helicities yields an observable that inherently vanishes in any system with time-reversal, inversion, or other protective symmetries. DCD thus isolates pump-induced photocurrent signatures (not ground-state chirality) and is shown numerically in a Haldane nanoflake to produce opposite-signed, similar-magnitude, and differently-scaling contributions from bulk and edge states, enabling their separation. The concept is generalizable beyond HHG to tr-ARPES and transient absorption, making it a broadly applicable tool for broken-symmetry quantum matter.
 
-
 ## 研究背景（Background）
-
 This paper directly extends Lin Sai's HHG spectroscopy toolbox: DCD is a new dichroic observable (analogous to how circular-dichroism HHG was used for Berry-curvature mapping) that adds a second helicity degree of freedom, potentially applicable to Lin Sai's valleytronics work where pump helicity controls valley population and probe helicity reads out valley-selective harmonics. The bulk/edge separation problem addressed here is isomorphic to the bulk/valley-boundary separation challenge in 2D materials that Lin Sai faces. Critically for the 800 nm supply-chain constraint: the paper uses ~600 nm driving but the DCD concept is wavelength-agnostic — it requires only (a) circular pump-probe with independent helicity control (standard with waveplates/QWP stacks at 800 nm) and (b) a broken-time-reversal-symmetry system (Floquet-driven h-BN, magnetic TIs, or valley-polarized TMDs). The ~26 fs pump-probe delay and ~6 fs inter-pulse gap are well within 800 nm Ti:Sapphire OPA capabilities. Lin Sai could test DCD on monolayer TMDs or Floquet-engineered graphene at 800 nm, where the anomalous Hall / circular photogalvanic currents provide the broken-symmetry ingredient. The paper's finding that CD sign-changes with pump power (non-monotonic) also cautions against naive Chern-number extraction from single-wavelength CD measurements — relevant to interpreting Lin Sai's existing circular-HHG data.
 
 ### 课题关联信息
@@ -170,14 +167,6 @@ This paper directly extends Lin Sai's HHG spectroscopy toolbox: DCD is a new dic
 
 
 ## 深度解析
-
-### 研究问题（Research Question）
-
-Separating bulk vs edge contributions to topological photocurrents is a long-standing unsolved problem in ultrafast condensed-matter physics, and no existing HHG scheme addresses it. This paper introduces double circular dichroism (DCD) — the 'CD of the CD' — where independently reversing pump and probe helicities yields an observable that inherently vanishes in any system with time-reversal, inversion, or other protective symmetries. DCD thus isolates pump-induced photocurrent signatures (not ground-state chirality) and is shown numerically in a Haldane nanoflake to produce opposite-signed, similar-magnitude, and differently-scaling contributions from bulk and edge states, enabling their separation. The concept is generalizable beyond HHG to tr-ARPES and transient absorption, making it a broadly applicable tool for broken-symmetry quantum matter.
-
-### 研究背景（Background）
-
-This paper directly extends Lin Sai's HHG spectroscopy toolbox: DCD is a new dichroic observable (analogous to how circular-dichroism HHG was used for Berry-curvature mapping) that adds a second helicity degree of freedom, potentially applicable to Lin Sai's valleytronics work where pump helicity controls valley population and probe helicity reads out valley-selective harmonics. The bulk/edge separation problem addressed here is isomorphic to the bulk/valley-boundary separation challenge in 2D materials that Lin Sai faces. Critically for the 800 nm supply-chain constraint: the paper uses ~600 nm driving but the DCD concept is wavelength-agnostic — it requires only (a) circular pump-probe with independent helicity control (standard with waveplates/QWP stacks at 800 nm) and (b) a broken-time-reversal-symmetry system (Floquet-driven h-BN, magnetic TIs, or valley-polarized TMDs). The ~26 fs pump-probe delay and ~6 fs inter-pulse gap are well within 800 nm Ti:Sapphire OPA capabilities. Lin Sai could test DCD on monolayer TMDs or Floquet-engineered graphene at 800 nm, where the anomalous Hall / circular photogalvanic currents provide the broken-symmetry ingredient. The paper's finding that CD sign-changes with pump power (non-monotonic) also cautions against naive Chern-number extraction from single-wavelength CD measurements — relevant to interpreting Lin Sai's existing circular-HHG data.
 
 ### 研究方法（Methods）
 

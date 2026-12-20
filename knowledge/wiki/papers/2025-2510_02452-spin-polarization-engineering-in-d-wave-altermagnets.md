@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2503.21698", "2602.20862", "Berry 曲率", "CrSb", "HHG选择定则", "MnPS3", "Spin polarization engineering in d-wave altermagnets", "general-berry-mnps3-rashba-20260816", "交变磁体", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2510.02452-spin-polarization-engineering-in-d-wave-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

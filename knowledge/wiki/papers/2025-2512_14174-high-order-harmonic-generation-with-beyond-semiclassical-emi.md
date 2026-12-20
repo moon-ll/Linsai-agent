@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2503.15932", "2512.14174", "TDSE", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.14174-high-order-harmonic-generation-with-beyond-semiclassical-emi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

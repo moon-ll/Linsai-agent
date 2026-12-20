@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "Intense Laser-Driven Phenomena In Weyl Semimetals", "Weyl semimetal", "Weyl半金属", "arpes", "general-ssh-weyl-20260920", "光波电子学", "光致拓扑相变", "反常速度", "反常霍尔效应", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "拍赫兹电子学", "拓扑绝缘体", "拓扑边缘态", "谷极化", "赝磁场", "量子几何", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2501.10293-intense-laser-driven-phenomena-in-weyl-semimetals.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

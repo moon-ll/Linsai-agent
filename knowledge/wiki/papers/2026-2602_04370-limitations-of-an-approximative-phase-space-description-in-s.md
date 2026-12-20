@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["18", "19", "2602.04370", "TDSE", "general-bsv-driven-hhg-quantum-20260726", "general-quantum-geometry-inversion-20260726", "亮压缩真空", "压缩态", "固体HHG", "强场驱动", "精确对角化", "量子几何", "量子几何反演"]
 source_raw: "2026-2602.04370-limitations-of-an-approximative-phase-space-description-in-s.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

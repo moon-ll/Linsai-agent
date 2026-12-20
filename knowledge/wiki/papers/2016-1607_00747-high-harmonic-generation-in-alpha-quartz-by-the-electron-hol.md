@@ -2,11 +2,11 @@
 title: "2016-1607_00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol"
 type: "papers"
 created: "2026-08-29T15:49:39Z"
-updated: "2026-11-14T11:34:35Z"
+updated: "2026-12-12T13:45:55Z"
 tags: []
-related: ["TDDFT", "三步模型", "含时密度泛函", "固体HHG", "实时含时密度泛函理论", "带内/带间电流分解", "强场驱动", "范德华异质结", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学", "阿秒脉冲串", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["TDDFT", "三步模型", "含时密度泛函", "固体HHG", "固体高次谐波", "固体高次谐波产生", "实时含时密度泛函理论", "带内/带间电流分解", "强场驱动", "范德华异质结", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学", "阿秒脉冲串", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2016-1607.00747-high-harmonic-generation-in-alpha-quartz-by-the-electron-hol.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -115,6 +115,8 @@ digest_level: "fulltext"
 - [[三步模型]]
 - [[含时密度泛函]]
 - [[固体HHG]]
+- [[固体高次谐波]]
+- [[固体高次谐波产生]]
 - [[实时含时密度泛函理论]]
 - [[带内/带间电流分解]]
 - [[强场驱动]]

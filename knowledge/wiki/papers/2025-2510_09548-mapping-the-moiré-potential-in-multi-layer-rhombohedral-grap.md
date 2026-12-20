@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Berry 曲率", "Mapping the moiré potential in multi-layer rhombohedral graphene", "Mott绝缘体", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量"]
 source_raw: "2025-2510.09548-mapping-the-moiré-potential-in-multi-layer-rhombohedral-grap.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

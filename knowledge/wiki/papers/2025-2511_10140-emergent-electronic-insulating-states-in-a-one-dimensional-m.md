@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2511.10140", "5-11", "Berry曲率", "DFT计算", "Floquet能带工程", "Mott绝缘体", "Mott转变", "TMD异质结", "Wannier函数", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "拍赫兹电子学", "电荷密度波", "相干声子", "能谷电子学", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.10140-emergent-electronic-insulating-states-in-a-one-dimensional-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-10-26T10:58:21Z"
 tags: []
 related: ["2603.25820", "CrSb", "arpes", "反常速度", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性霍尔效应"]
 source_raw: "2026-2603.25820-electrical-and-thermal-magnetotransport-in-altermagnetic-crs.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

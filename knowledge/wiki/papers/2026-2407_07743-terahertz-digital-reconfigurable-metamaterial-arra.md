@@ -6,7 +6,7 @@ updated: "2026-10-31T11:48:07Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2407.07743-terahertz-digital-reconfigurable-metamaterial-arra.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

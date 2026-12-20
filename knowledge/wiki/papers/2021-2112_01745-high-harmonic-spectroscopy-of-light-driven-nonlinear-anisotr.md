@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2112.01745", "Berry 曲率", "Weyl semimetal", "general-ssh-weyl-20260920", "交变磁体", "反常速度", "反常霍尔效应", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "拓扑表面态", "时间反演对称性破缺", "莫尔超晶格", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波光谱学"]
 source_raw: "2021-2112.01745-high-harmonic-spectroscopy-of-light-driven-nonlinear-anisotr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

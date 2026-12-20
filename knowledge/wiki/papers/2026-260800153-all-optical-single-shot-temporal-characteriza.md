@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2026-2608_00153-all-optical-single-shot-temporal-characterization-", "FROG", "general-bsv-driven-hhg-quantum-20260726", "固体HHG", "强场泵浦-探测", "强场超快", "强场驱动", "自由电子激光", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.00153-all-optical-single-shot-temporal-characterization-.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

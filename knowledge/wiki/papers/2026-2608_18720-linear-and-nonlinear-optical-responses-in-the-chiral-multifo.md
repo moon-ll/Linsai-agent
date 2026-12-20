@@ -2,9 +2,9 @@
 title: "Linear and nonlinear optical responses in the chiral multifold semimetal BeAu: A quantum-geometric perspective"
 type: "papers"
 created: "2026-11-20T11:07:02Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["手性半金属", "量子几何", "非线性光学", "二阶光电流", "multifold-semimetal"]
-related: ["位移电流", "圆二色性", "强场超快", "强场超快光学", "贝里曲率", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
+related: ["Berry 曲率", "位移电流", "圆二色性", "强场超快", "强场超快光学", "贝里曲率", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2026-2608.18720-linear-and-nonlinear-optical-responses-in-the-chiral-multifo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,6 +61,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[位移电流]]
 - [[圆二色性]]
 - [[强场超快]]

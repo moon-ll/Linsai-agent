@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2410.02002", "TDSE", "general-quantum-geometry-inversion-20260726", "二次谐波产生", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2024-2410.02002-exploring-the-equivalence-of-causality-based-and-quantum-mec.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -101,6 +101,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Kramers-Kronig 关系与振子强度和规则对材料物理响应施加强约束——非线性光学中因果性基和规则与量子力学基离散和规则之间有何联系，是本文问题。
+
+## 研究背景
+
+线性光学中 f-sum rule 与 Thomas-Reiche-Kuhn 和规则的等价性已知，非线性情形待拓展。
+
+## 研究方法
+
+从二次谐波产生（SHG）极化率的态求和表达式出发，推导其虚部的新的表示基，据此从因果性积分和规则推出跃迁偶极矩必须满足的新离散和规则；用独立量子力学分析验证等价性，并讨论对二/三能级系统 SHG 极化率的影响。
+
+## 主要发现与核心结论
+
+建立 SHG 极化率因果性积分和规则与关联能级/跃迁偶极矩的量子力学离散和规则之间的新理论桥梁，类似线性光学 f-sum 与 TRK 的等价性，深化了对非线性光学响应约束的理解。
+
+## 潜在研究方向
+
+该理论可用于 SHG 极化率的约束与建模；后续可推广到更高阶非线性过程。
+
 ## 关联概念
 
 - [[2410.02002]]

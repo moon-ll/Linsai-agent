@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "pump-probe", "强场超快", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2412.12703-optical-detection-of-the-sliding-ferroelectric-switching-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

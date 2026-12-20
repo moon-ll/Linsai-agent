@@ -6,11 +6,12 @@ updated: "2026-10-25T19:03:45Z"
 tags: ["非线性康普顿散射", "SFQED", "时频分析", "联合概率分布", "载波包络相位", "ponderomotive红移", "子谐波结构"]
 related: ["CEP与偏振调控", "FROG", "Wigner分布与Husimi分布", "全光学诊断", "强场非平衡态动力学", "载波包络相位", "辐射反作用", "非线性汤姆逊散射"]
 source_raw: "2026-2606.05203-time-frequency-analysis-of-nonlinear-compton-scatt.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+read_status: "skimmed"
 ---
 
 # 论文精读：非线性康普顿散射的时频分析——基于联合概率分布
@@ -79,6 +80,26 @@ has_fulltext: true
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+带电粒子与强激光相互作用产生谐波、相位相关 ponderomotive 红移频谱展宽与次谐波结构等特征，这些效应在相互作用中累积、本质非定域。本文要在强场 QED（SFQED）框架中构建时—频联合分布（JD）。
+
+## 研究背景
+
+需要非负、可概率解释的联合分布以同时分析时间与能量域；需在 SFQED 中从 S 矩阵构造 JD。
+
+## 研究方法
+
+作者从 S 矩阵形式出发，对光子发射振幅取模平方导出 JD；保留对平均激光相位的显式依赖、只对干涉窗积分，自然纳入干涉效应；构造非负 JD，研究其性质并应用于复杂激光场中的非线性康普顿散射。
+
+## 主要发现与核心结论
+
+在 SFQED 框架中成功构造非负时频联合分布，可复制正确边缘分布，并从时间视角观察干涉对发射谱的影响；为强场 QED 过程提供时频联合分析工具。
+
+## 潜在研究方向
+
+该工作把时频 JD 引入 SFQED；后续可用于非线性康普顿与辐射反作用的时频分析。
+
 ## 关联概念
 
 - [[CEP与偏振调控]]

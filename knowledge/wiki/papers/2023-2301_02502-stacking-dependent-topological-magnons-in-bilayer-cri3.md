@@ -2,9 +2,9 @@
 title: "Stacking-dependent topological magnons in bilayer CrI3"
 type: "papers"
 created: "2026-11-17T05:03:27Z"
-updated: "2026-11-17T05:28:12Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["拓扑磁子", "CrI3", "DM相互作用", "范德华磁体", "磁子学"]
-related: ["Floquet工程", "Kitaev相互作用", "general-floquet-20261107", "二维磁体超快调控", "层间磁序", "强场超快", "强场超快光学", "自旋泵浦"]
+related: ["Floquet工程", "Kitaev相互作用", "general-floquet-20261107", "二维磁体超快调控", "层间磁序", "层间耦合", "强场超快", "强场超快光学", "自旋泵浦"]
 source_raw: "2023-2301.02502-stacking-dependent-topological-magnons-in-bilayer-cri3.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,6 +64,7 @@ review_status: "pending"
 - [[general-floquet-20261107]]
 - [[二维磁体超快调控]]
 - [[层间磁序]]
+- [[层间耦合]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[自旋泵浦]]

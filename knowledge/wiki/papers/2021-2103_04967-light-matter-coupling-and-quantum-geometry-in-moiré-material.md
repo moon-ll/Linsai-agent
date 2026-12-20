@@ -2,11 +2,11 @@
 title: "2021-2103_04967-light-matter-coupling-and-quantum-geometry-in-moiré-material"
 type: "papers"
 created: "2026-08-29T08:59:31Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["A", "B", "Berry 曲率", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
+related: ["A", "B", "Berry 曲率", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "贝里联络", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2021-2103.04967-light-matter-coupling-and-quantum-geometry-in-moiré-material.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -183,6 +183,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场驱动]]
 - [[拓扑绝缘体]]
+- [[贝里联络]]
 - [[量子几何]]
 - [[量子几何张量]]
 - [[量子度规]]

@@ -2,9 +2,9 @@
 title: "Continuous correlated states and dual-flatness in a moiré heterostructure"
 type: "papers"
 created: "2026-11-28T04:50:54Z"
-updated: "2026-11-28T05:05:10Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["莫尔异质结构", "平带", "强关联态", "连续关联态", "双平坦度"]
-related: ["twistronics", "关联绝缘体", "平带填充判据", "强场探针", "强场超快", "强场超快光学", "强场驱动"]
+related: ["arpes", "twistronics", "关联绝缘体", "平带填充判据", "强场探针", "强场超快", "强场超快光学", "强场驱动", "谷极化"]
 source_raw: "2026-2604.13958-continuous-correlated-states-and-dual-flatness-in-a-moiré-he.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -44,6 +44,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[arpes]]
 - [[twistronics]]
 - [[关联绝缘体]]
 - [[平带填充判据]]
@@ -51,4 +52,5 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[谷极化]]
 <!-- /linsai-wikilinks -->

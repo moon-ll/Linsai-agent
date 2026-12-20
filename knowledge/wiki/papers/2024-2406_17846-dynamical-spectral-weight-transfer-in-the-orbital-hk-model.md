@@ -67,6 +67,26 @@ proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-revie
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+轨道 Hatsugai–Kohmoto（OHK）模型中下 Hubbard 带的低能谱权重（LESW）如何，能否作为 Hubbard 物理的有效模拟，是本文理论问题。
+
+## 研究背景
+
+OHK 模型被提出作为 Hubbard 模型的可解模拟，其快速收敛性需要验证；低能谱权重是关键可观测量。
+
+## 研究方法
+
+用 OHK 模型显式计算下 Hubbard 带的低能谱权重；分析动力学混合对 LESW 的贡献斜率与轨道数的关系。
+
+## 主要发现与核心结论
+
+动力学混合进入 LESW 的斜率与轨道数无关（普适），印证 OHK 模型向 Hubbard 模型的快速收敛；OHK 是 Hubbard 物理的有效模拟器。
+
+## 潜在研究方向
+
+该结果支持 OHK 作为强关联模型；后续可计算更多谱学量。
+
 ## 关联概念
 
 - [[Hubbard带间混合]]

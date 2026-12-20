@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "光致拓扑相变", "强场超快", "强场驱动", "拓扑绝缘体", "能谷极化", "莫尔超晶格", "谷极化", "贝里相位", "贝里联络", "量子几何", "量子输运", "非线性霍尔效应"]
 source_raw: "2026-2607.03717-nonlinear-hall-effect-in-floquet-driven-monolayer-1t-mos2.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -132,6 +132,26 @@ proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Floquet 驱动的单层 1T′-MoS2 中非线性霍尔效应如何被光控制，是本文理论问题。
+
+## 研究背景
+
+1T′-MoS2 是低对称量子自旋霍尔材料，倾斜 Dirac 带内禀支持 Berry 曲率偶极（无需应变或三角翘曲），是研究光控非线性输运的理想平台。
+
+## 研究方法
+
+用 Floquet 有效哈密顿量与非线半经典输运理论，研究非共振圆偏振光经光诱导拓扑相变控制非线性霍尔响应的符号与幅度；分析各向异性对称选择定则（Dx≡0、Dy 源于内禀带倾斜）。
+
+## 主要发现与核心结论
+
+各向异性晶体对称强制 Dx≡0、有限 Dy 源于带倾斜；Floquet 驱动逐个反转自旋谷扇区、在动量空间重建 Berry 曲率，使非线性霍尔电导与 Berry 曲率偶极在每个体相转变处同号反转；非共振圆偏振光是高效可调的光控路径。
+
+## 潜在研究方向
+
+该结果可用于光控非线性霍尔器件；后续可实验验证符号反转。
+
 ## 关联概念
 
 - [[Berry 曲率]]

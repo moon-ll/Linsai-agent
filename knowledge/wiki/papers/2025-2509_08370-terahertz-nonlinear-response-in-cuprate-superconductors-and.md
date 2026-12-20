@@ -6,7 +6,7 @@ updated: "2026-10-25T19:01:02Z"
 tags: []
 related: ["三阶非线性响应", "强关联体系", "强场超快", "强场驱动", "贝里联络", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2509.08370-terahertz-nonlinear-response-in-cuprate-superconductors-and.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -107,6 +107,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+欠掺杂铜氧化物中三次谐波（THG）信号越过超导转变延伸入宽赝能隙区并伴 π 相移——如何用掺杂 Mott 绝缘体中凝聚 holon 的涌现 Higgs 模式统一解释，是本文理论问题。
+
+## 研究背景
+
+常规 BCS 超导体中 THG 只在超导相出现；铜氧化物中 THG 持续到赝能隙并出现 π 相移，缺乏统一理解。
+
+## 研究方法
+
+基于 t–J 模型与互 Chern–Simons（MCS）规范理论，把自旋与电荷自由度经相位串效应纠缠；在下赝能隙相（holon 仍玻色凝聚、超导相位相干被激发 spinon 扰乱并诱导涡旋状响应）中，计算外电磁场经内部涨落耦合产生的 THG 响应。
+
+## 主要发现与核心结论
+
+在超导相与低赝能隙相都能由电磁场产生光学 THG，二者由 π 相移区分，且高温赝能隙区 THG 显著被抑制；给出超越 Tc 的 THG 持续行为与相移的统一解释。
+
+## 潜在研究方向
+
+该框架可用于铜氧化物非线性太赫兹响应的理解；后续可检验更高温度与不同掺杂下的预言。
+
 ## 关联概念
 
 - [[三阶非线性响应]]

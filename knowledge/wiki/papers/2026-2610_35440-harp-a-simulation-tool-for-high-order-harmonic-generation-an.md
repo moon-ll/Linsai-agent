@@ -2,9 +2,9 @@
 title: "HarP：高次谐波产生与气体传播模拟工具"
 type: "papers"
 created: "2026-11-03T04:54:35Z"
-updated: "2026-11-03T04:55:38Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["高次谐波产生", "强场超快光学", "量子—经典耦合", "数值模拟"]
-related: ["光谱保真度", "单原子量子动力学", "强场超快", "强场超快光学", "气体传播", "非线性极化", "高次谐波产生"]
+related: ["TDSE", "光谱保真度", "单原子量子动力学", "强场超快", "强场超快光学", "气体传播", "相位匹配", "阿秒科学", "非线性极化", "高次谐波产生"]
 source_raw: "2026-2610.35440-harp-a-simulation-tool-for-high-order-harmonic-generation-an.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -86,17 +86,6 @@ review_status: "pending"
 - arXiv：2610.35440
 - 蒸馏时间：2026-11-03T04:54:35Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[光谱保真度]]
-- [[单原子量子动力学]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[气体传播]]
-- [[非线性极化]]
-- [[高次谐波产生]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -107,3 +96,18 @@ review_status: "pending"
 **适用边界**：摘要级：定量精度/计算效率/实验对比未给，偶极表生成方法/适用场强范围/插值误差传播待全文；宏观局域场反馈、气体色散吸收衍射是否统一纳入待确认；谐波相位/相干性/偏振可提取性不清楚；开源可复现性（偶极表分发/依赖环境）待检查。
 **代表作**：HarP: a simulation tool for high-order harmonic generation and propagation in gases, arXiv:2610.35440 (2026)
 *方法卡回补 2026-11-03*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[TDSE]]
+- [[光谱保真度]]
+- [[单原子量子动力学]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[气体传播]]
+- [[相位匹配]]
+- [[阿秒科学]]
+- [[非线性极化]]
+- [[高次谐波产生]]
+<!-- /linsai-wikilinks -->

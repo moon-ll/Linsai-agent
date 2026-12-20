@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2312.14174", "2407.05937", "2410.10189", "2503.09459", "A", "B", "PLAN", "Theory of Attosecond Time Delays in Multiphoton Multichannel Ionization", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2403.13650-theory-of-attosecond-time-delays-in-multiphoton-multichannel.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["压缩态", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2605.26706-nonlinear-breit-wheeler-process-driven-by-intense-squeezed-l.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -103,6 +103,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+压缩相干驱动光的统计性质如何改变非线性 Breit–Wheeler 正负电子对产生，是本文强场 QED 问题。
+
+## 研究背景
+
+非线性 Breit–Wheeler 过程通常在经典 prescribed 激光背景中研究；非经典光场（压缩态）的统计效应尚待探索。
+
+## 研究方法
+
+用偏振分辨蒙特卡洛框架，对由 Husimi Q 函数导出的场幅分布作随机平均，模拟 γ 光子与压缩光碰撞；分析对产生信号随压缩参数的源态依赖修正。
+
+## 主要发现与核心结论
+
+压缩态导致谐波结构平滑、高阶多光子通道增强、强场实现抬高 dressed-mass 阈值使单激光光子吸收通道被抑制；选定谱窗内正电子极化度随压缩参数单调增加；修正源于固定平均场幅下量子态对场幅的重新加权。
+
+## 潜在研究方向
+
+该结果把强场 QED 拓展到非经典光驱动；后续可探索其它非经典态的对产生特征。
+
 ## 关联概念
 
 - [[压缩态]]

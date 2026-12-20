@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2608.26099", "Berry 曲率", "强场驱动", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2608.26099-exact-analytical-spectrum-eigenstates-and-quantum-geometry-o.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -111,6 +111,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+超出二能带模型，四能带模型的能谱与量子几何闭式表达罕见——能否为四分之一磁通的 Harper-Hofstadter 模型给出能谱与完整 QGT 的闭式表达，是本文问题。
+
+## 研究背景
+
+该模型已在冷原子、光子与超导电路中实现，需要解析结果指导。
+
+## 研究方法
+
+证明四分之一磁通 Harper-Hofstadter 模型具子晶格对称使 Bloch 哈密顿量反块对角，从而解析导出能谱与本征态；进一步导出所有能带的完整 QGT（Berry 曲率与量子度规）闭式表达，并给出一般推导公式。
+
+## 主要发现与核心结论
+
+利用子晶格对称解析得到四分之一磁通 Harper-Hofstadter 模型的能谱、本征态与全带 QGT（含 Berry 曲率与量子度规）闭式表达，为这一实验实现的范式模型提供完整量子几何解析结果。
+
+## 潜在研究方向
+
+该结果可用于冷原子/光子平台上量子几何的实验测量；后续可推广到其他磁通与多带模型。
+
 ## 关联概念
 
 - [[2608.26099]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2403.19233", "Berry 曲率", "CrSb", "High mobility charge transport in a multicarrier altermagnet CrSb", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "量子度规", "量子输运", "阿秒科学"]
 source_raw: "2024-2403.19233-high-mobility-charge-transport-in-a-multicarrier-altermagnet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

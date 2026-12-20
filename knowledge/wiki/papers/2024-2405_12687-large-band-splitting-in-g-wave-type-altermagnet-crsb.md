@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2405.12687", "CrSb", "arpes", "general-new-idea-20260822", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2024-2405.12687-large-band-splitting-in-g-wave-type-altermagnet-crsb.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

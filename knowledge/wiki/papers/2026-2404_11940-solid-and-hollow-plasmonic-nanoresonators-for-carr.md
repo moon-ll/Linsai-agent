@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "等离激元纳米天线/CEP探测/光场发射"]
 related: ["Solid and hollow plasmonic nanoresonators for carrier envelope phase read-out", "低阶谐波窗口（1-4 阶）", "固体HHG", "固体高次谐波", "固态高次谐波", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2026-2404.11940-solid-and-hollow-plasmonic-nanoresonators-for-carr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

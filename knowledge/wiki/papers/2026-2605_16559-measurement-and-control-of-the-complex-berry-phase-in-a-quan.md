@@ -2,11 +2,11 @@
 title: "2026-2605_16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan"
 type: "papers"
 created: "2026-09-27T03:34:44Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["Berry 曲率", "key-transient-quantum-phase-optical-20260726", "强场驱动", "拓扑边缘态", "泵浦探测", "瞬态量子相位", "量子几何", "量子度规"]
+related: ["Berry 曲率", "key-transient-quantum-phase-optical-20260726", "强场驱动", "拓扑边缘态", "泵浦探测", "瞬态量子相位", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2026-2605.16559-measurement-and-control-of-the-complex-berry-phase-in-a-quan.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -153,6 +153,7 @@ digest_level: "fulltext"
 - [[拓扑边缘态]]
 - [[泵浦探测]]
 - [[瞬态量子相位]]
+- [[贝里相位]]
 - [[量子几何]]
 - [[量子度规]]
 <!-- /linsai-wikilinks -->

@@ -2,11 +2,11 @@
 title: "2026-2607_06730-spin-orbit-magnetism-in-altermagnets"
 type: "papers"
 created: "2026-09-25T20:07:20Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["Berry 曲率", "交变磁体", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "量子输运"]
+related: ["Berry 曲率", "交变磁体", "反常霍尔效应", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "量子输运"]
 source_raw: "2026-2607.06730-spin-orbit-magnetism-in-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -123,6 +123,7 @@ digest_level: "fulltext"
 
 - [[Berry 曲率]]
 - [[交变磁体]]
+- [[反常霍尔效应]]
 - [[层间耦合]]
 - [[强场驱动]]
 - [[自旋劈裂]]

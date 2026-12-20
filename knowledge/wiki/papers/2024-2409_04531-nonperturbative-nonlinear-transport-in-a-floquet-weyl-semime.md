@@ -2,9 +2,9 @@
 title: "Nonperturbative Nonlinear Transport in a Floquet-Weyl Semimetal"
 type: "papers"
 created: "2026-11-14T05:14:08Z"
-updated: "2026-11-14T05:33:00Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["论文精读", "Floquet工程", "Weyl半金属", "非线性输运", "强场超快"]
-related: ["Floquet拓扑物态", "Weyl semimetal", "强场超快", "强场驱动", "瞬态量子相", "非线性光学", "非线性霍尔效应"]
+related: ["Floquet拓扑物态", "Weyl semimetal", "反常霍尔效应", "强场超快", "强场驱动", "瞬态量子相", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2409.04531-nonperturbative-nonlinear-transport-in-a-floquet-weyl-semime.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,6 +51,7 @@ review_status: "pending"
 
 - [[Floquet拓扑物态]]
 - [[Weyl semimetal]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[瞬态量子相]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "Simulating Electron Dynamics with GPU-Accelerated Real-Time Tamm-Dancoff Approximation", "TDDFT", "key-transient-quantum-phase-optical-20260726", "固体高次谐波", "强场电离", "强场驱动", "相位匹配", "相干控制", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2601.16949-simulating-electron-dynamics-with-gpu-accelerated-real-time.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

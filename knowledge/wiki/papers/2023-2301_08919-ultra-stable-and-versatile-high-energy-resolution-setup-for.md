@@ -2,11 +2,11 @@
 title: "2023-2301_08919-ultra-stable-and-versatile-high-energy-resolution-setup-for"
 type: "papers"
 created: "2026-09-27T00:22:57Z"
-updated: "2026-10-25T18:57:44Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["2301.08919", "RABBIT", "VMI", "孤立阿秒脉冲", "强场驱动", "相位匹配", "瞬态量子相位", "阿秒科学"]
+related: ["2301.08919", "RABBIT", "VMI", "孤立阿秒脉冲", "强场驱动", "相位匹配", "瞬态量子相位", "阿秒科学", "高次谐波产生"]
 source_raw: "2023-2301.08919-ultra-stable-and-versatile-high-energy-resolution-setup-for.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -175,4 +175,5 @@ digest_level: "fulltext"
 - [[相位匹配]]
 - [[瞬态量子相位]]
 - [[阿秒科学]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

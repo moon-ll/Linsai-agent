@@ -2,11 +2,11 @@
 title: "2025-2512_03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded"
 type: "papers"
 created: "2026-09-26T22:05:01Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["强关联体系", "强场驱动", "泵浦探测", "相干声子", "自由电子激光", "莫尔超晶格", "贝里相位", "量子几何"]
+related: ["强关联体系", "强场驱动", "泵浦探测", "相干声子", "相干控制", "自由电子激光", "莫尔超晶格", "贝里相位", "量子几何"]
 source_raw: "2025-2512.03691-terahertz-light-driven-coherent-excitation-of-a-zone-folded.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -160,6 +160,7 @@ digest_level: "fulltext"
 - [[强场驱动]]
 - [[泵浦探测]]
 - [[相干声子]]
+- [[相干控制]]
 - [[自由电子激光]]
 - [[莫尔超晶格]]
 - [[贝里相位]]

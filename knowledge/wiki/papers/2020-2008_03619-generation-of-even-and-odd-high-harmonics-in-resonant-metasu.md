@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "固体HHG", "强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2008.03619-generation-of-even-and-odd-high-harmonics-in-resonant-metasu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

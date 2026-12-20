@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "arpes", "general-new-idea-20260822", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2507.14710-anomalous-temperature-dependence-of-local-magnetic-fields-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,6 +97,26 @@ proposals_citations: "{'general-order-parameter-ultrafast-readout-20260727': ['a
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+μ 子自旋谱能否揭示原型交错磁体 MnTe 的磁结构变化，其低温反常与内场行为是什么，是本文实验问题。
+
+## 研究背景
+
+六角 MnTe 是最符合理论预测的交错磁体，表现出无净磁化的反常霍尔效应与强自旋劈裂；其磁结构的微观细节仍需进一步表征。
+
+## 研究方法
+
+对 MnTe 单晶做 μ 子自旋旋转/弛豫（μSR）测量；观察零场下 μ 子自旋退极化与内场行为；做 μ 子停泊位点计算（6g、6h Wyckoff 位置）辅助解释。
+
+## 主要发现与核心结论
+
+室温以下观察到 μ 子自旋退极化的显著反常，以及零外场下第二个非比例内场的出现；指向约 250 K 处磁结构发生变化，与输运等性质的变化一致；μ 子倾向停在 6g 与 6h 位（6g 能量低约 0.2 eV）。
+
+## 潜在研究方向
+
+该结果为 MnTe 交错磁的磁结构转变提供 μSR 证据；后续可结合中子散射厘清磁结构细节。
+
 ## 关联概念
 
 - [[Berry 曲率]]

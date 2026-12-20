@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Tunable Quantum Emitters in Layered Twisted Bilayer WS2", "general-mos2-20260905", "层间耦合", "强场驱动", "相位匹配", "量子几何", "非线性光学"]
 source_raw: "2023-2303.06508-tunable-quantum-emitters-in-layered-twisted-bilayer-ws2.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

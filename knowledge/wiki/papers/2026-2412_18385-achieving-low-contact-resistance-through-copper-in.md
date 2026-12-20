@@ -6,7 +6,7 @@ updated: "2026-10-31T11:48:12Z"
 tags: []
 related: ["强场超快", "强场超快光学", "强场驱动", "能谷电子学", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "阿秒条纹相机", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2412.18385-achieving-low-contact-resistance-through-copper-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

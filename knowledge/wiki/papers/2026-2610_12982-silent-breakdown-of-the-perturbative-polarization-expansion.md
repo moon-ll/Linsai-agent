@@ -2,9 +2,9 @@
 title: "Silent breakdown of the perturbative polarization expansion in the terahertz regime"
 type: "papers"
 created: "2026-11-20T10:59:49Z"
-updated: "2026-11-20T11:20:45Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["THz非线性光学", "微扰展开失效", "声子极化激元", "强场超快"]
-related: ["强场超快", "损伤阈值", "非线性极化率", "高阶谐波微扰理论"]
+related: ["强场超快", "损伤阈值", "非线性光学", "非线性极化率", "高阶谐波微扰理论"]
 source_raw: "2026-2610.12982-silent-breakdown-of-the-perturbative-polarization-expansion.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -60,6 +60,7 @@ review_status: "pending"
 
 - [[强场超快]]
 - [[损伤阈值]]
+- [[非线性光学]]
 - [[非线性极化率]]
 - [[高阶谐波微扰理论]]
 <!-- /linsai-wikilinks -->

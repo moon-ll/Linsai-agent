@@ -2,9 +2,9 @@
 title: "统一光伏霍尔理论：场致与光致 Berry 曲率的共同贡献"
 type: "papers"
 created: "2026-11-19T10:58:11Z"
-updated: "2026-11-19T11:03:41Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["光伏霍尔效应", "Berry曲率", "强场超快光学", "光致拓扑"]
-related: ["Berry 曲率", "Berry曲率", "光致Berry曲率", "场致Berry曲率", "强场超快", "强场超快光学", "拓扑光电效应", "瞬态量子相", "非平衡输运"]
+related: ["Berry 曲率", "Berry曲率", "三阶非线性响应", "光致Berry曲率", "场致Berry曲率", "强场超快", "强场超快光学", "拓扑光电效应", "瞬态量子相", "非平衡输运"]
 source_raw: "2025-2505.06078-unified-theory-of-the-photovoltaic-hall-effect-by-field-and.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -114,19 +114,6 @@ review_status: "pending"
 - arXiv:2505.06078
 - 蒸馏时间：2026-11-19T10:58:11Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[Berry曲率]]
-- [[光致Berry曲率]]
-- [[场致Berry曲率]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑光电效应]]
-- [[瞬态量子相]]
-- [[非平衡输运]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -151,3 +138,18 @@ review_status: "pending"
 **适用边界**：当前原始条目仅含题名与元数据，因而该方法卡只能作为题名级理论框架，具体响应函数、近似条件、耦合项、材料、参数范围及实验有效性均须由 arXiv:2505.06078 全文核验。
 **代表作**：Yuta Murotani et al., arXiv:2505.06078 (2025)
 *方法卡回补 2026-11-19*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Berry曲率]]
+- [[三阶非线性响应]]
+- [[光致Berry曲率]]
+- [[场致Berry曲率]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拓扑光电效应]]
+- [[瞬态量子相]]
+- [[非平衡输运]]
+<!-- /linsai-wikilinks -->

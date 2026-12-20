@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "Highly tunable band structure in ferroelectric R-stacked bilayer WSe2", "general-mos2-20260905", "位移电流", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2025-2509.02886-highly-tunable-band-structure-in-ferroelectric-r-stacked-bil.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

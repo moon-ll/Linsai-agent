@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: ["deepxiv-论文库", "深度解析", "固体HHG"]
 related: ["Berry 曲率", "Forbidden second harmonics in centrosymmetric bilayer crystals", "固体HHG", "层间耦合", "强场泵浦-探测", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2601.08830-forbidden-second-harmonics-in-centrosymmetric-bila.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

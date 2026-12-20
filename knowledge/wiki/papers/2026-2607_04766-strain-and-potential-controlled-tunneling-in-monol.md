@@ -2,15 +2,16 @@
 title: "单层 MoS₂ 中应变与静电势协同调控的隧穿输运：精读笔记"
 type: "papers"
 created: "2026-08-15T21:30:29Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["能谷电子学", "MoS₂", "应变工程", "隧穿输运", "自旋极化", "双重调控"]
-related: ["Berry 曲率", "Floquet工程", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "法布里-珀罗干涉", "相干声子", "相干控制", "能谷极化", "自旋轨道耦合", "谷极化", "量子几何", "量子几何反演", "量子度规", "隧穿时间"]
+related: ["Berry 曲率", "Floquet工程", "general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "法布里-珀罗干涉", "相干声子", "相干控制", "能谷极化", "自旋轨道耦合", "谷极化", "量子几何", "量子几何反演", "量子度规", "量子输运", "隧穿时间"]
 source_raw: "2026-2607.04766-strain-and-potential-controlled-tunneling-in-monol.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+read_status: "skimmed"
 ---
 
 # 单层 MoS₂ 中应变与静电势协同调控的隧穿输运（arXiv:2607.04766）
@@ -96,5 +97,6 @@ has_fulltext: true
 - [[量子几何]]
 - [[量子几何反演]]
 - [[量子度规]]
+- [[量子输运]]
 - [[隧穿时间]]
 <!-- /linsai-wikilinks -->

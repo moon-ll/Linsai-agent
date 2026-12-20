@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规", "非线性霍尔效应"]
 source_raw: "2024-2411.16036-third-order-and-fifth-order-nonlinear-spin-current-generatio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -133,6 +133,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+d 波交错磁体在无 SOC 下产生纯自旋流——对 s/p/d/f/g/i 波磁体，节点数与非线性横向自旋流的阶次有何普适关系，是本文问题。
+
+## 研究背景
+
+高阶波磁体中非线性自旋输运的阶次-对称性关系需统一刻画。
+
+## 研究方法
+
+对耦合电子的二能带哈密顿量做解析研究，论证节点数为 ℓ+1 的高阶波磁体只产生正比于 E^ℓ 的 ℓ 阶非线性横向自旋流，逐一讨论 g/i/f/p 波情形。
+
+## 主要发现与核心结论
+
+具 ℓ+1 节点的体系只产生 ℓ 阶非线性自旋 Drude 电导（与通常体系含多阶贡献截然不同）：g 波交错磁体仅三阶、i 波仅五阶、f 波仅二阶（导致完美非互易自旋流）、p 波无自旋流，在线性自旋流缺失时高阶非线性自旋流尤为关键。
+
+## 潜在研究方向
+
+该规律可用于高阶波磁体自旋输运判别；后续可在候选材料中实验验证阶次选择性。
+
 ## 关联概念
 
 - [[Berry 曲率]]

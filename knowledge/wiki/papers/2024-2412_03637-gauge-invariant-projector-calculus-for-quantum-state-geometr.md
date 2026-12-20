@@ -2,9 +2,9 @@
 title: "规范不变的量子态几何投影算子方法及其在晶体可观测量中的应用"
 type: "papers"
 created: "2026-10-08T18:51:53Z"
-updated: "2026-10-24T10:57:01Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["量子几何", "投影算子", "规范不变性", "晶体光学", "位移电流"]
-related: ["二态量子几何张量", "位移电流", "多态量子几何", "强场超快", "强场超快光学", "材料光学响应", "极化率", "量子几何", "量子几何张量"]
+related: ["Berry 曲率", "二态量子几何张量", "位移电流", "多态量子几何", "强场超快", "强场超快光学", "材料光学响应", "极化率", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2024-2412.03637-gauge-invariant-projector-calculus-for-quantum-state-geometr.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -74,6 +74,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[Berry 曲率]]
 - [[二态量子几何张量]]
 - [[位移电流]]
 - [[多态量子几何]]
@@ -83,4 +84,6 @@ review_status: "pending"
 - [[极化率]]
 - [[量子几何]]
 - [[量子几何张量]]
+- [[量子度规]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

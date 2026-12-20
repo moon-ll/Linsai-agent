@@ -2,11 +2,11 @@
 title: "2026-2602_03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu"
 type: "papers"
 created: "2026-09-26T15:24:25Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["TDSE", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "量子几何", "量子几何反演", "阿秒科学", "高次谐波光谱学"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "孤立阿秒脉冲", "强场超快", "强场驱动", "液体高次谐波", "量子几何", "量子几何反演", "阿秒科学", "高次谐波光谱学"]
 source_raw: "2026-2602.03199-quantum-trajectory-separation-and-attosecond-mapping-in-liqu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -102,6 +102,7 @@ proposals_citations: "{'general-vortex-oam-hhg-20261101': ['adversarial-review']
 - [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[强场驱动]]
+- [[液体高次谐波]]
 - [[量子几何]]
 - [[量子几何反演]]
 - [[阿秒科学]]

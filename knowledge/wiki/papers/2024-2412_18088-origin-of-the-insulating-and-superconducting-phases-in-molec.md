@@ -6,7 +6,7 @@ updated: "2026-10-25T18:59:19Z"
 tags: []
 related: ["TDDFT", "dmft", "强场超快", "强场驱动", "电荷密度波", "量子几何"]
 source_raw: "2024-2412.18088-origin-of-the-insulating-and-superconducting-phases-in-molec.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -139,6 +139,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+有机分子固体 κ-(BEDT-TTF)2X 家族的实验与第一性原理计算存在分歧，阻碍对其 Mott 绝缘、自旋液体与超导等性质的理解——如何用改进方法修正分子轨道能级是本文问题。
+
+## 研究背景
+
+κ 相有机超导体的电子结构计算长期与实验不符，需更准确的分子轨道能级描述。
+
+## 研究方法
+
+用新发展的 DFT+GOU 方法修正分子固体中分子轨道态能级，重新研究 κ-(BEDT-TTF)2Cu2(CN)3 的电子结构；分析 BEDT-TTF 二聚体 HOMO-LUMO 能级、U 值与能带、光学电导及压力诱导金属-绝缘体转变。
+
+## 主要发现与核心结论
+
+绝缘电子结构源于 BEDT-TTF 二聚体 HOMO 与 LUMO 之间的能隙；杂化泛函给出合理的 HOMO-LUMO 间隙与对应 U 值，DFT+GOU 计算的带隙、光学电导和压力依赖金属-绝缘体转变与实验一致，特别是超导穹顶得到解释。
+
+## 潜在研究方向
+
+DFT+GOU 可用于分子固体的准确电子结构计算；后续可推广到其他有机关联材料。
+
 ## 关联概念
 
 - [[TDDFT]]

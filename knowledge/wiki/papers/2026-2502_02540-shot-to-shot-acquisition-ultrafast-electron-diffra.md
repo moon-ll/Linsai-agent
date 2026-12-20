@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "Shot-to-shot acquisition ultrafast electron diffraction", "arpes", "pump-probe", "强场电离", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "莫尔超晶格", "量子几何", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2026-2502.02540-shot-to-shot-acquisition-ultrafast-electron-diffra.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -106,6 +106,26 @@ proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-revie
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+超快散射实验中光泵—keV 电子能探针能否实现逐发（shot-to-shot）采集以提升信噪比，是本文实验方法学问题。
+
+## 研究背景
+
+超快电子衍射中信号弱、噪声限制时间分辨研究；传统积分采集难达散粒噪声极限。
+
+## 研究方法
+
+在常规 UED 装置中集成 20 kHz 重频的锁相逐发采集方案；系统表征不同配置下的噪声水平与时间分辨率随电子通量的变化。
+
+## 主要发现与核心结论
+
+逐发采集在低扰动区把信噪比提升一个数量级；锁相高速直接电子探测器使噪声达散粒噪声极限；引入光激发后观测到随时间稳定、不引入额外白噪声的热/机械涨落；提高电子通量可改善信号（仅受时间分辨与探测限制）。
+
+## 潜在研究方向
+
+该方法可用于超快电子散射研究；后续可适配更高重频与更多探测构型。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2505.19894", "arpes", "交变磁体", "固体HHG", "强场超快", "强场驱动", "莫尔超晶格", "高次谐波产生"]
 source_raw: "2025-2505.19894-laser-dressed-partial-density-of-states.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

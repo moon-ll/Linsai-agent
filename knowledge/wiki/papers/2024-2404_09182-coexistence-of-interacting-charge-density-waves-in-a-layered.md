@@ -2,9 +2,9 @@
 title: "Coexistence of interacting charge density waves in a layered semiconductor"
 type: "papers"
 created: "2026-11-21T11:03:15Z"
-updated: "2026-11-21T11:18:41Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["CDW", "时间分辨ARPES", "层状半导体", "EuTe4", "强场超快"]
-related: ["NSFC-强场超快", "arpes", "general-t-tise2 CDW 提案", "光致相变", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "非平衡态相变"]
+related: ["NSFC-强场超快", "arpes", "general-t-tise2 CDW 提案", "光致相变", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "非平衡态相变"]
 source_raw: "2024-2404.09182-coexistence-of-interacting-charge-density-waves-in-a-layered.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -51,5 +51,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[电荷密度波]]
 - [[非平衡态相变]]
 <!-- /linsai-wikilinks -->

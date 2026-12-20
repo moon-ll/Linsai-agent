@@ -2,9 +2,9 @@
 title: "轨道嵌入与量子几何的物理定义（Orbital Embedding and the Physical Definition of Quantum Geometry）"
 type: "papers"
 created: "2026-10-11T18:50:56Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["量子几何张量", "强场超快", "固态HHG", "拓扑光子学", "SSH模型"]
-related: ["Berry 曲率", "Berry曲率", "PLAN", "QGT", "general-quantum-geometry-inversion-20260726", "pump-probe", "协变导数", "固态高次谐波", "强场超快", "量子几何", "量子几何反演", "量子几何张量", "量子度量", "键序绝缘体", "高次谐波"]
+related: ["Berry 曲率", "Berry曲率", "PLAN", "QGT", "general-quantum-geometry-inversion-20260726", "pump-probe", "协变导数", "固态高次谐波", "强场超快", "量子几何", "量子几何反演", "量子几何张量", "量子度规", "量子度量", "键序绝缘体", "高次谐波"]
 source_raw: "2026-2607.21882-orbital-embedding-and-the-physical-definition-of-quantum-geo.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -94,6 +94,7 @@ review_status: "pending"
 - [[量子几何]]
 - [[量子几何反演]]
 - [[量子几何张量]]
+- [[量子度规]]
 - [[量子度量]]
 - [[键序绝缘体]]
 - [[高次谐波]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2511.00712", "5-11", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "位移电流", "反常霍尔效应", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2511.00712-ferroelectricity-driven-altermagnetism-in-two-dimensional-va.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

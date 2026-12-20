@@ -2,13 +2,13 @@
 title: "Real-time reconstruction of intense, ultrafast laser pulses using deep learning"
 type: "papers"
 created: "2026-10-15T18:55:08Z"
-updated: "2026-10-15T18:55:08Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["脉冲测量", "深度学习", "SPM光谱反演", "强场超快"]
-related: ["FROG", "SPIDER", "d-scan", "神经网络的实验物理应用", "脉冲重建"]
+related: ["FROG", "SPIDER", "d-scan", "神经网络的实验物理应用", "脉冲重建", "非线性光学"]
 source_raw: "2021-2104.08372-real-time-reconstruction-of-intense-ultrafast-laser-pulses-u.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.6
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -51,15 +51,6 @@ review_status: "pending"
 - 原始材料：2021-2104.08372-real-time-reconstruction-of-intense-ultrafast-laser-pulses-u.md
 - 蒸馏时间：2026-10-15T18:55:08Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[FROG]]
-- [[SPIDER]]
-- [[d-scan]]
-- [[神经网络的实验物理应用]]
-- [[脉冲重建]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -70,3 +61,14 @@ review_status: "pending"
 **适用边界**：摘要级；训练数据生成方式（模拟工况覆盖）未披露；色散漂移外推、极端强度（自聚焦/电离）下 SPM 谱失真的输入有效性未验证；CEP 可恢复性与推理延迟/系统集成未评估。
 **代表作**：arXiv:2104.08372（Stanfield et al.）
 *方法卡回补 2026-10-15*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[FROG]]
+- [[SPIDER]]
+- [[d-scan]]
+- [[神经网络的实验物理应用]]
+- [[脉冲重建]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

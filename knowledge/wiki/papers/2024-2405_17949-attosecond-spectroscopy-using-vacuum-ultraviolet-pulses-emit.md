@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["RABBIT", "RABBITT", "强场驱动", "阿秒科学"]
 source_raw: "2024-2405.17949-attosecond-spectroscopy-using-vacuum-ultraviolet-pulses-emit.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

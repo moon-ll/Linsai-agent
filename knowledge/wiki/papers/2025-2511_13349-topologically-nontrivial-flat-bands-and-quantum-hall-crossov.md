@@ -2,9 +2,9 @@
 title: "Topologically nontrivial flat bands and quantum Hall crossovers in square-octagon lattice materials 精读笔记"
 type: "papers"
 created: "2026-11-18T11:07:50Z"
-updated: "2026-11-18T11:20:36Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["平带", "拓扑绝缘体", "方八角格子", "自旋轨道耦合", "量子霍尔交叉", "Chern绝缘体", "deepxiv-论文库"]
-related: ["SSH模型", "Weyl半金属", "交错磁通", "强场超快", "强场超快光学", "量子自旋霍尔效应", "非线性光学"]
+related: ["SSH模型", "Weyl半金属", "交错磁通", "强场超快", "强场超快光学", "量子几何", "量子自旋霍尔效应", "非线性光学"]
 source_raw: "2025-2511.13349-topologically-nontrivial-flat-bands-and-quantum-hall-crossov.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -40,17 +40,6 @@ review_status: "pending"
 - arXiv: 2511.13349（Mukherjee, Verma, Srivastava, Singh, 2025）
 - 蒸馏时间：2026-11-18T11:07:50Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[SSH模型]]
-- [[Weyl半金属]]
-- [[交错磁通]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[量子自旋霍尔效应]]
-- [[非线性光学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -67,3 +56,16 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）——具体材料候选与 SOC/磁通的实际可实现途径（磁性掺杂/衬底效应）待全文；平带色散与带宽量化、Chern 数具体取值未给出；拓扑平带的超快非线性光学响应增强尚无计算或实验支持；量子霍尔「交叉」（而非相变）的判据与实验可分辨性待评估。
 **代表作**：arXiv:2511.13349（Mukherjee, Verma, Srivastava & Singh，2025），Topologically nontrivial flat bands and quantum Hall crossovers in square-octagon lattice materials（拓扑平带+QH 交叉对照体系素材；ssh-weyl 提案理论对照）
 *方法卡回补 2026-11-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[SSH模型]]
+- [[Weyl半金属]]
+- [[交错磁通]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[量子几何]]
+- [[量子自旋霍尔效应]]
+- [[非线性光学]]
+<!-- /linsai-wikilinks -->

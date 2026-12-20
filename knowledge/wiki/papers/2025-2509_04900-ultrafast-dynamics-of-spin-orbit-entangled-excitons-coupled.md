@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2509.04900", "MnPS3", "general-berry-mnps3-rashba-20260816", "强场驱动", "量子几何"]
 source_raw: "2025-2509.04900-ultrafast-dynamics-of-spin-orbit-entangled-excitons-coupled.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

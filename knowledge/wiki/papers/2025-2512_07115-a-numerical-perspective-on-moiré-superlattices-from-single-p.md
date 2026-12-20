@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2512.07115", "dmft", "强场超快", "强场驱动", "精确对角化", "莫尔超晶格", "赝磁场", "量子几何", "量子度规"]
 source_raw: "2025-2512.07115-a-numerical-perspective-on-moiré-superlattices-from-single-p.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

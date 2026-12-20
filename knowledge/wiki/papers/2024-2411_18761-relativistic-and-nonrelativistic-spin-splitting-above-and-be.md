@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2411.18761", "Berry 曲率", "MnPS3", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "拓扑表面态", "时间反演对称性破缺", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2024-2411.18761-relativistic-and-nonrelativistic-spin-splitting-above-and-be.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

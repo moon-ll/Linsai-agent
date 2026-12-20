@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["1104.5086", "FROG", "RABBIT", "RABBITT", "arpes", "general-ssh-weyl-20260920", "固体HHG", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2011-1104.5086-vectorial-phase-retrieval-for-linear-characterization-of-att.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

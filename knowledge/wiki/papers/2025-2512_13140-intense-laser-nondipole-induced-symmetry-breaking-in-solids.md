@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2512.13140", "general-order-parameter-ultrafast-readout-20260727", "固体HHG", "固体高次谐波", "固体高次谐波产生", "圆二色性", "强场驱动", "时间反演对称性破缺", "量子几何", "阿秒瞬态吸收", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2512.13140-intense-laser-nondipole-induced-symmetry-breaking-in-solids.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

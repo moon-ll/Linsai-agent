@@ -2,9 +2,9 @@
 title: "Enantiosensitive exceptional points in open chiral systems"
 type: "papers"
 created: "2026-11-15T04:56:52Z"
-updated: "2026-11-15T05:32:54Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["例外点", "非厄米物理", "手性分子", "对映体选择性", "拓扑布居转移", "手性传感", "强场超快"]
-related: ["general-chiral-hhg-20261101", "开放量子系统", "强场超快", "手性HHG", "手性二向色性", "拓扑光操控", "非厄米量子力学", "非线性光学"]
+related: ["general-chiral-hhg-20261101", "开放量子系统", "强场超快", "手性HHG", "手性二向色性", "拓扑光操控", "相干控制", "非厄米量子力学", "非线性光学"]
 source_raw: "2025-2502.18963-enantiosensitive-exceptional-points-in-open-chiral-systems.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -78,6 +78,7 @@ review_status: "pending"
 - [[手性HHG]]
 - [[手性二向色性]]
 - [[拓扑光操控]]
+- [[相干控制]]
 - [[非厄米量子力学]]
 - [[非线性光学]]
 <!-- /linsai-wikilinks -->

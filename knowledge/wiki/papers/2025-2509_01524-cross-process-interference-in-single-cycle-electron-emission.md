@@ -2,9 +2,9 @@
 title: "单周期电子发射中的跨过程干涉：金属针尖的光电发射与背散射干涉条纹"
 type: "papers"
 created: "2026-11-15T10:50:46Z"
-updated: "2026-11-15T11:22:32Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场物理", "纳米针尖", "单周期脉冲", "光电发射", "干涉计量", "论文精读"]
-related: ["亚周期动力学", "孤立阿秒脉冲", "强场超快", "背散射电子", "超快固态计量", "载波包络相位", "近场增强"]
+related: ["TDSE", "亚周期动力学", "孤立阿秒脉冲", "强场超快", "背散射电子", "超快固态计量", "载波包络相位", "近场增强"]
 source_raw: "2025-2509.01524-cross-process-interference-in-single-cycle-electron-emission.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -70,6 +70,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDSE]]
 - [[亚周期动力学]]
 - [[孤立阿秒脉冲]]
 - [[强场超快]]

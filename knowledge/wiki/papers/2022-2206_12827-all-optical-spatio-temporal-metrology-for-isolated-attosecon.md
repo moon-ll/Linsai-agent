@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry曲率", "FROG", "RABBIT", "RABBITT", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2206.12827-all-optical-spatio-temporal-metrology-for-isolated-attosecon.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

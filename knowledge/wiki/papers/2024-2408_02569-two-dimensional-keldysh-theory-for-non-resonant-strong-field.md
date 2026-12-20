@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2408.02569", "Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2024-2408.02569-two-dimensional-keldysh-theory-for-non-resonant-strong-field.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

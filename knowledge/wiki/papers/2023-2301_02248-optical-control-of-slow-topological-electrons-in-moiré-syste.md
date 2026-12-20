@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "反常霍尔效应", "固体HHG", "圆二色性", "强场驱动", "莫尔超晶格", "谷极化", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2023-2301.02248-optical-control-of-slow-topological-electrons-in-moiré-syste.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -136,6 +136,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Floquet moiré 材料中光诱导平带的稳态对驱动参数敏感——强相互作用屏蔽与声子浴耦合能否克服驱动诱导加热、实现对高 Berry 曲率态的控制，是本文问题。
+
+## 研究背景
+
+Floquet 驱动常带来加热问题，限制拓扑态操控。
+
+## 研究方法
+
+研究 THz 连续圆偏振光照射的扭转双层石墨烯（TBG），分析强相互作用屏蔽与声子浴耦合如何克服驱动加热；考察极慢电子态使驱动控制高 Berry 曲率态稳态占据，及超过临界场幅后高 Berry 曲率态与声学声子解耦的慢区。
+
+## 主要发现与核心结论
+
+强屏蔽与声子浴耦合可克服加热；TBG 中慢电子态使驱动控制高 Berry 曲率态稳态占据，超过临界场幅后这些态与声学声子解耦进入慢区，使驱动可控制反常霍尔响应；效应可用实验探针测量。
+
+## 潜在研究方向
+
+该机制可用于 Floquet 拓扑态的实验操控；后续可在 TBG 器件中测量反常霍尔调控。
+
 ## 关联概念
 
 - [[Berry 曲率]]

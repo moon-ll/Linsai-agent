@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库"]
 related: ["2025-2508_04935-chern-junctions-in-moiré-patterned-graphenepbi2", "Berry 曲率", "压缩态", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "谷极化", "贝里相位", "量子几何", "量子度规", "量子输运"]
 source_raw: "2025-2508.04935-chern-junctions-in-moiré-patterned-graphenepbi2.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-10-25T19:03:00Z"
 tags: []
 related: ["2603.26000", "交变磁体", "强场超快", "强场驱动", "相位匹配", "贝里联络", "量子几何", "非线性光学"]
 source_raw: "2026-2603.26000-modulating-nonlinear-optical-responses-in-3r-mos2-fabry-péro.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+波长尺度 3R-MoS2 微腔中 Fabry-Perot（FP）模式如何影响二次与三次谐波产生（SHG/THG），是本文问题。
+
+## 研究背景
+
+微腔共振可大幅增强非线性产生，但需自洽的线性-非线性实验框架表征 FP 模式作用。
+
+## 研究方法
+
+用非破坏宽带反射建立高精度几何基线，构建自洽线性-非线性实验框架，系统研究 FP 模式对 3R-MoS2 微腔 SHG 与 THG 的影响，并做跨谐波比较。
+
+## 主要发现与核心结论
+
+内腔共振产生巨大调制深度，SHG 增强超过两个数量级；跨谐波比较揭示微腔非线性发射的共性与差异，为波长尺度非线性光子器件提供设计依据。
+
+## 潜在研究方向
+
+该框架可用于微腔非线性光学表征；后续可推广到其他二维材料与腔结构。
+
 ## 关联概念
 
 - [[2603.26000]]

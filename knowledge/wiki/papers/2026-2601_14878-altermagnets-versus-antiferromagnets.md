@@ -2,9 +2,9 @@
 title: "Altermagnets versus Antiferromagnets"
 type: "papers"
 created: "2026-10-14T18:50:03Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["altermagnet", "antiferromagnet", "berry-curvature", "symmetry-analysis", "weak-ferromagnet", "ultrafast-spintronics"]
-related: ["Berry curvature in momentum space", "Berry 曲率", "MnPS3", "altermagnetic band structure", "symmetry-breaking in magnets", "ultrafast demagnetization", "强场超快", "强场超快光学", "强场驱动"]
+related: ["Berry curvature in momentum space", "Berry 曲率", "MnPS3", "altermagnetic band structure", "symmetry-breaking in magnets", "ultrafast demagnetization", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂"]
 source_raw: "2026-2601.14878-altermagnets-versus-antiferromagnets.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -86,7 +86,9 @@ review_status: "pending"
 - [[altermagnetic band structure]]
 - [[symmetry-breaking in magnets]]
 - [[ultrafast demagnetization]]
+- [[反常霍尔效应]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[自旋劈裂]]
 <!-- /linsai-wikilinks -->

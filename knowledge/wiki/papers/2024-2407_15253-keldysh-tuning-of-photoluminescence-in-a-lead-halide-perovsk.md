@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: ["literature", "deep-read"]
 related: ["Berry 曲率", "Paper: 2407.15253", "TDDFT", "arpes", "general-houston-kronig-penney-landau-zener-20261004", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2407.15253-keldysh-tuning-of-photoluminescence-in-a-lead-halide-perovsk.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

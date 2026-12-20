@@ -2,9 +2,9 @@
 title: "超快光诱导耦合铁电与交磁切换"
 type: "papers"
 created: "2026-11-09T11:09:05Z"
-updated: "2026-11-09T11:28:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场超快光学", "铁电切换", "交磁序", "磁电耦合", "飞秒激光"]
-related: ["多序参量操控", "序参量读出", "强场超快", "强场超快光学", "强场驱动", "超快相变", "铁电—交磁耦合", "飞秒激光"]
+related: ["TDDFT", "多序参量操控", "序参量读出", "强场超快", "强场超快光学", "强场驱动", "超快相变", "铁电—交磁耦合", "飞秒激光"]
 source_raw: "2026-2603.22848-ultrafast-optical-route-to-coupled-ferroelectric-and-alterma.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -94,6 +94,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[TDDFT]]
 - [[多序参量操控]]
 - [[序参量读出]]
 - [[强场超快]]

@@ -2,9 +2,9 @@
 title: "太赫兹纳米尺度成像：巨磁阻转变的微观自旋—电荷架构"
 type: "papers"
 created: "2026-10-30T10:52:10Z"
-updated: "2026-10-31T11:49:13Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["太赫兹纳米成像", "自旋—电荷耦合", "巨磁阻", "THz-sSNOM", "强场超快光学"]
-related: ["多尺度相变", "孤立自旋翻转", "强场超快", "强场超快光学", "扫描近场显微", "林赛", "钙钛矿PCMO"]
+related: ["多尺度相变", "孤立自旋翻转", "强关联体系", "强场超快", "强场超快光学", "扫描近场显微", "林赛", "钙钛矿PCMO"]
 source_raw: "2026-2603.07941-terahertz-nanoscale-visualization-of-the-microscopic-spin-ch.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -95,6 +95,7 @@ review_status: "pending"
 
 - [[多尺度相变]]
 - [[孤立自旋翻转]]
+- [[强关联体系]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[扫描近场显微]]

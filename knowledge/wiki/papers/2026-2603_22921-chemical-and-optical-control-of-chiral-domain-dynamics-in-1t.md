@@ -2,11 +2,11 @@
 title: "2026-2603_22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t"
 type: "papers"
 created: "2026-09-26T23:45:14Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["TDDFT", "general-quantum-geometry-inversion-20260726", "低阶谐波窗口（1-4 阶）", "光致相变", "含时密度泛函", "强场驱动", "相干声子", "自由电子激光", "谷极化", "量子几何", "高次谐波产生"]
+related: ["TDDFT", "general-quantum-geometry-inversion-20260726", "低阶谐波窗口（1-4 阶）", "光致相变", "含时密度泛函", "强场驱动", "电荷密度波", "相干声子", "自由电子激光", "谷极化", "量子几何", "高次谐波产生"]
 source_raw: "2026-2603.22921-chemical-and-optical-control-of-chiral-domain-dynamics-in-1t.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -156,6 +156,7 @@ proposals_citations: "{'general-t-tise2-2-2-2-cdw-20261108': ['adversarial-revie
 - [[光致相变]]
 - [[含时密度泛函]]
 - [[强场驱动]]
+- [[电荷密度波]]
 - [[相干声子]]
 - [[自由电子激光]]
 - [[谷极化]]

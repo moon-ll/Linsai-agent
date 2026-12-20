@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2607.19303", "反常霍尔效应", "强场超快", "强场驱动", "强场高次谐波", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2607.19303-complete-hierarchy-of-nonrelativistic-odd-parity-spin-splitt.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

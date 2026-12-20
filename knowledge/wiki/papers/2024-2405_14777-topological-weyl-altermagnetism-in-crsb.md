@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2405.12575", "2405.14777", "Berry 曲率", "CrSb", "PLAN", "Wannier函数", "arpes", "general-new-idea-20260822", "交变磁体", "光致拓扑相变", "强场超快", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2024-2405.14777-topological-weyl-altermagnetism-in-crsb.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

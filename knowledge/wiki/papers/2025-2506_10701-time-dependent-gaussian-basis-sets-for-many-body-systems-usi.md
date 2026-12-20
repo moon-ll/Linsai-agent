@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["TDDFT", "TDSE", "强关联体系", "强场电离", "强场驱动", "量子几何"]
 source_raw: "2025-2506.10701-time-dependent-gaussian-basis-sets-for-many-body-systems-usi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -141,6 +141,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+多体体系强场过程（如 HHG）建模的关键挑战是如何有效表示电子连续谱——能否用 thawed 复高斯基传播 TDHF/TDDFT 轨道方程摆脱网格依赖，是本文问题。
+
+## 研究背景
+
+强场电离需描述非束缚电子动力学，传统网格法代价高；高斯基为连续谱表示提供可能。
+
+## 研究方法
+
+把 Rothe 方法应用于轨道的 TDHF 与 TDDFT 运动方程，将其重构为优化问题；传播 thawed 复高斯基以描述非束缚动力学、去除网格；以一维分子体系演示，比较不同高斯数与强度下 HHG 谱与网格结果。
+
+## 主要发现与核心结论
+
+仅用少量完全灵活的 thawed 高斯即可获得定性正确结果，30-100 个高斯可在强度达 4×10^14 W/cm2 下定量复现网格计算；额外 4 个 thawed 高斯即显著改善 HHG 谱与偶极矩形状，为需电离的计算提供高效替代。
+
+## 潜在研究方向
+
+该方法可用于多体强场动力学模拟；后续可推广到三维体系与更复杂分子。
+
 ## 关联概念
 
 - [[TDDFT]]

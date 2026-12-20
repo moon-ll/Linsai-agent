@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["TDDFT", "量子几何"]
 source_raw: "2025-2502.09897-artificial-intelligence-in-spectroscopy-advancing-chemistry.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -85,6 +85,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+机器学习与 AI 在化学中快速发展，但其在光谱与质谱数据上的应用（SpectraML）尚未充分探索——如何系统综述正问题（分子到谱）与逆问题（谱到分子），是本文综述问题。
+
+## 研究背景
+
+现代光谱技术（MS、NMR、IR、Raman、UV-Vis）产生海量高维数据，亟需超越传统专家流程的自动化智能分析。
+
+## 研究方法
+
+对 SpectraML 作统一综述，系统梳理正问题与逆问题的最新方法；追溯 ML 在光谱中的历史演进（从早期模式识别到最新基础模型）；给出代表性神经架构（图基、Transformer 基）的分类；讨论数据质量、多模态整合、计算可扩展性等挑战。
+
+## 主要发现与核心结论
+
+建立 SpectraML 统一综述框架，覆盖正/逆问题方法、架构分类与挑战；指出合成数据等新兴方向，为该交叉领域提供系统路线图。
+
+## 潜在研究方向
+
+该综述可作为光谱机器学习的参考；后续可聚焦基础模型与多模态融合。
+
 ## 关联概念
 
 - [[TDDFT]]

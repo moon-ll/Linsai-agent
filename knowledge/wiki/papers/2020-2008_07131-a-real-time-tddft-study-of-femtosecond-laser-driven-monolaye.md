@@ -2,9 +2,9 @@
 title: "A real-time TDDFT study of femtosecond laser driven monolayer NbSe2"
 type: "papers"
 created: "2026-11-01T10:51:23Z"
-updated: "2026-11-15T15:09:25Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["强场物理", "高次谐波产生", "TDDFT", "NbSe2", "电荷密度波", "单层材料"]
-related: ["MnPS3", "TDDFT", "二维材料强场响应", "固体HHG", "电荷密度波", "高次谐波产生"]
+related: ["MnPS3", "TDDFT", "二维材料强场响应", "含时密度泛函", "固体HHG", "实时含时密度泛函理论", "电荷密度波", "高次谐波产生"]
 source_raw: "2020-2008.07131-a-real-time-tddft-study-of-femtosecond-laser-driven-monolaye.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -71,7 +71,9 @@ review_status: "pending"
 - [[MnPS3]]
 - [[TDDFT]]
 - [[二维材料强场响应]]
+- [[含时密度泛函]]
 - [[固体HHG]]
+- [[实时含时密度泛函理论]]
 - [[电荷密度波]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

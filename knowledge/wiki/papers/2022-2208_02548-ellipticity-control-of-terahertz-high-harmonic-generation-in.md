@@ -2,9 +2,9 @@
 title: "Ellipticity control of terahertz high-harmonic generation in a Dirac semimetal"
 type: "papers"
 created: "2026-10-01T18:50:31Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["THz-HHG", "Dirac-semimetal", "ellipticity-dependence", "Cd3As2", "strong-field-ultrafast", "solid-state-HHG"]
-related: ["Berry curvature dipole", "Berry 曲率", "Berry 曲率与谐波偏振", "Dirac/Weyl 半金属高次谐波", "general-ssh-weyl-20260920", "反常速度", "强场超快", "强场驱动", "椭圆度依赖", "横向电流/垂直分量", "量子几何"]
+related: ["Berry curvature dipole", "Berry 曲率", "Berry 曲率与谐波偏振", "Dirac/Weyl 半金属高次谐波", "general-ssh-weyl-20260920", "反常速度", "强场超快", "强场驱动", "椭圆度依赖", "横向电流/垂直分量", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2022-2208.02548-ellipticity-control-of-terahertz-high-harmonic-generation-in.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -84,4 +84,6 @@ proposals_citations: "{'general-berry-berry-20261107': ['adversarial-review']}"
 - [[椭圆度依赖]]
 - [[横向电流/垂直分量]]
 - [[量子几何]]
+- [[非线性光学]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

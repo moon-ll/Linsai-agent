@@ -2,11 +2,11 @@
 title: "2025-2508_00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi"
 type: "papers"
 created: "2026-09-26T23:28:14Z"
-updated: "2026-11-15T15:09:21Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["MnPS3", "TDDFT", "TDSE", "general-berry-mnps3-rashba-20260816", "三步模型", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生"]
+related: ["MnPS3", "TDDFT", "TDSE", "general-berry-mnps3-rashba-20260816", "三步模型", "交变磁体", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2508.00610-unveiling-unique-ultrafast-nonlinearities-in-liquid-phase-hi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -141,5 +141,6 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[量子度规]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

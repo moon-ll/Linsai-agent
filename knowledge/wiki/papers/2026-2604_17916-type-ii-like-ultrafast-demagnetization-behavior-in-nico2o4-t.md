@@ -2,9 +2,9 @@
 title: "NiCo2O4薄膜中的II类超快去磁行为：双波长Faraday测量与5–6 ps慢分量"
 type: "papers"
 created: "2026-11-09T11:04:20Z"
-updated: "2026-11-09T11:28:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["NiCo2O4", "超快去磁", "时间分辨Faraday", "强场超快光学"]
-related: ["II类去磁行为", "一般序参量超快读出", "强场超快", "强场超快光学", "皮秒尺度磁动力学"]
+related: ["II类去磁行为", "一般序参量超快读出", "圆二色性", "强场超快", "强场超快光学", "泵浦探测", "皮秒尺度磁动力学", "超快自旋动力学"]
 source_raw: "2026-2604.17916-type-ii-like-ultrafast-demagnetization-behavior-in-nico2o4-t.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -89,7 +89,10 @@ review_status: "pending"
 
 - [[II类去磁行为]]
 - [[一般序参量超快读出]]
+- [[圆二色性]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[泵浦探测]]
 - [[皮秒尺度磁动力学]]
+- [[超快自旋动力学]]
 <!-- /linsai-wikilinks -->

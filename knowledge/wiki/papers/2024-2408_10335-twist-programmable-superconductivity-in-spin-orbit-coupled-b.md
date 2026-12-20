@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["二次谐波产生", "强场超快", "强场超快光谱", "强场驱动", "时间反演对称性破缺", "能谷极化", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子度规"]
 source_raw: "2024-2408.10335-twist-programmable-superconductivity-in-spin-orbit-coupled-b.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+近晶格匹配范德华材料层间扭转角决定 moiré 平带关联现象——不含 moiré 势的'无 moiré'扭转能否调控 Bernal 双层石墨烯的超导与关联序，是本文问题。
+
+## 研究背景
+
+扭转角控制不局限于 moiré 超晶格，也可诱导可编程对称破缺扰动以稳定关联态。
+
+## 研究方法
+
+实验演示被 WSe2 邻近的 Bernal 双层石墨烯中无 moiré 的扭转调控超导与其他关联序，通过精确对准控制诱导 Ising 自旋轨道耦合强度，考察相图随 SOC 的变化。
+
+## 主要发现与核心结论
+
+随 Ising SOC 增强，超导在更高位移场出现、临界温度提高到 0.5 K；在主超导穹顶与强 Ising SOC 极限发现不寻常的关联态，表明扭转-对称性工程可有效调控超导相图。
+
+## 潜在研究方向
+
+该无 moiré 扭转调控可用于关联态工程；后续可探索更多对准角与关联相。
+
 ## 关联概念
 
 - [[二次谐波产生]]

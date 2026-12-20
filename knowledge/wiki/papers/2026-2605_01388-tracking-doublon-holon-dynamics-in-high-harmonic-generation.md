@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2605.01388", "Berry 曲率", "dmft", "general-bsv-driven-hhg-quantum-20260726", "亮压缩真空", "固体HHG", "固体超快高次谐波光谱学", "孤立阿秒脉冲", "带内/带间电流分解", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "明亮压缩真空", "有限尺寸效应", "精确对角化", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波光谱学"]
 source_raw: "2026-2605.01388-tracking-doublon-holon-dynamics-in-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

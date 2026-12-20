@@ -6,7 +6,7 @@ updated: "2026-10-24T10:56:49Z"
 tags: []
 related: ["强场驱动", "莫尔超晶格", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2410.01287-superluminal-spacetime-boundary-time-reflection-and-quantum.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

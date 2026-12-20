@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2507.22884", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "强场驱动", "自旋劈裂", "贝里联络", "量子几何"]
 source_raw: "2025-2507.20705-light-induced-odd-parity-magnetism-in-conventional-collinear.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -109,6 +109,26 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review']}"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体之后非相对论奇宇称磁体受到关注，但奇宇称自旋劈裂通常被认为出现在非共线磁构型中——能否在二维共线反铁磁体中通过光驱动实现奇宇称磁性，是本文问题。
+
+## 研究背景
+
+共线反铁磁体中实现奇宇称自旋劈裂可拓展自旋电子材料范围，但对称性限制下缺乏普适策略。
+
+## 研究方法
+
+用对称性论证与有效模型分析，证明 Floquet 工程是在周期光场（圆偏振、椭偏振、双圆偏振）照射下于二维共线反铁磁体实现奇宇称磁性的普适策略；系统分类可能的单层/双层共线反铁磁候选，结合第一性原理与 Floquet 定理给出实例验证。
+
+## 主要发现与核心结论
+
+光诱导奇宇称自旋劈裂可通过调节晶体对称或入射光偏振态灵活控制，实现劈裂的反转或转换；建立了共线单层/双层反铁磁候选的完整分类，并在二维共线 AFM 材料中用第一性原理验证光诱导效应。
+
+## 潜在研究方向
+
+该策略为光控奇宇称磁性提供普适路线；后续可实验实现并探测光诱导自旋劈裂翻转。
+
 ## 关联概念
 
 - [[2507.22884]]

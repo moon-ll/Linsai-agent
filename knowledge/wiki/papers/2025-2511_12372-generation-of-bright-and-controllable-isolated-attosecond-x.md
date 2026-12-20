@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2511.12372", "Generation of Bright and Controllable Isolated Attosecond X-Ray Pulses from Synchronized Mid-Infrared and Ultra-short Ultraviolet Laser Fields", "TDSE", "arpes", "general-mos2-20260905", "三步模型", "孤立阿秒脉冲", "强场超快", "强场驱动", "相位匹配", "量子几何", "阿秒科学"]
 source_raw: "2025-2511.12372-generation-of-bright-and-controllable-isolated-attosecond-x.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

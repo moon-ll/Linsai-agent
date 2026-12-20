@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2026-260804269-magnetic-field-reorganization-of-electronic-s", "Berry 曲率", "反常霍尔效应", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "能谷电子学", "莫尔超晶格", "谷极化", "贝里相位", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2608.04269-magnetic-field-reorganization-of-electronic-states.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -206,6 +206,26 @@ merged_from: ["wiki/papers/2026-260804269-magnetic-field-reorganization-of-elect
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+磁场可通过量子振荡或调控自旋/谷极化诊断二维量子相，但也会重塑电子结构。本文用双层石墨烯/hBN 莫尔体系揭示磁场诱导的半经典轨道网络丰富演化。
+
+## 研究背景
+
+需要理解磁场下的 Lifshitz 转变、磁击穿与共存电子/空穴袋间的散射及其谷对比特征。
+
+## 研究方法
+
+作者在 BLG/hBN 莫尔体系中测量 1–2 T 磁场下的量子振荡频率与霍尔密度，分析半经典轨道网络的 Lifshitz 转变、磁击穿、谷对比的贝里曲率热点与谷反对称轨道磁矩。
+
+## 主要发现与核心结论
+
+1–2 T 下量子振荡频率与霍尔密度在宽载流子范围显著变化，标志磁击穿与磁 Lifshitz 转变；演化具谷对比——击穿结点附近贝里曲率热点增强 K 谷磁击穿、抑制 K′ 谷，谷反对称轨道磁矩劈裂 Lifshitz 转变，导致高场下谷选择轨迹。
+
+## 潜在研究方向
+
+该工作揭示磁场对莫尔轨道网络的谷选择调控；后续可推广到更高场与其他莫尔体系。
+
 ## 关联概念
 
 - [[2026-260804269-magnetic-field-reorganization-of-electronic-s]]

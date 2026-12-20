@@ -6,11 +6,11 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2025-2507_03791-floquet-engineering-unveiled-by-high-harmonic-generation", "2507.03791", "2602.14875", "Floquet工程", "arpes", "floquet-engineering", "key-transient-quantum-phase-optical-20260726", "pump-probe", "强场超快", "强场超快光学", "拓扑绝缘体", "拓扑边缘态"]
 source_raw: "2026-2602.14875-probing-topological-floquet-states-in-graphene-with-ultrafas.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-10-11T01:01:16Z"
 merged_from: ["wiki/papers/2602.14875.md"]
 ---

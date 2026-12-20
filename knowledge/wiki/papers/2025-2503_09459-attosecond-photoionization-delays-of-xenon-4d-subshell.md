@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Attosecond Photoionization Delays of Xenon 4d Subshell", "FROG", "general-attosecond-streaking-20260822", "强场驱动", "量子几何", "阿秒条纹相机"]
 source_raw: "2025-2503.09459-attosecond-photoionization-delays-of-xenon-4d-subshell.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

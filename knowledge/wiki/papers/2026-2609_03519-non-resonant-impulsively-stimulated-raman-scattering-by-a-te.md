@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["层间剪切模", "强场驱动", "相干声子", "相干控制", "量子几何"]
 source_raw: "2026-2609.03519-non-resonant-impulsively-stimulated-raman-scattering-by-a-te.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

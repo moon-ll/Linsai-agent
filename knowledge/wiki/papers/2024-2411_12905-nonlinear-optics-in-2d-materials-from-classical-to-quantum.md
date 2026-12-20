@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["arXiv: | Nonlinear optics in 2D materials: From classical to quantum | Liuxin Gu, You Zhou | 2025 | Applied Physics Reviews | 引用:38 | 来源：openalex | Nonlinear optics has long been a cornerstone of modern photonics, enabling a wide array of technologies, from frequency conversion to the generation o", "强场超快", "强场驱动", "相位匹配", "谷极化", "贝里联络", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2024-2411.12905-nonlinear-optics-in-2d-materials-from-classical-to-quantum.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

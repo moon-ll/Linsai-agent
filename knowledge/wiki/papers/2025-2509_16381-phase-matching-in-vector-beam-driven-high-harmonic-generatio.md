@@ -2,9 +2,9 @@
 title: "矢量光驱动高次谐波中的相位匹配：3D 打印气压靶"
 type: "papers"
 created: "2026-11-03T04:53:42Z"
-updated: "2026-11-08T22:37:42Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["矢量光高次谐波", "相位匹配", "Gouy相位", "3D打印气压靶"]
-related: ["3D打印气体靶", "Gouy相位", "强场超快", "强场超快光学", "相位匹配", "相位匹配容差", "矢量光驱动HHG", "超快光谱匹配容差标定"]
+related: ["3D打印气体靶", "Gouy相位", "强场超快", "强场超快光学", "相位匹配", "相位匹配容差", "矢量光驱动HHG", "超快光谱匹配容差标定", "高次谐波产生"]
 source_raw: "2025-2509.16381-phase-matching-in-vector-beam-driven-high-harmonic-generatio.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -68,4 +68,5 @@ proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 - [[相位匹配容差]]
 - [[矢量光驱动HHG]]
 - [[超快光谱匹配容差标定]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

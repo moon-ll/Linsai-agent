@@ -6,13 +6,14 @@ updated: "2026-11-15T15:09:23Z"
 tags: ["高次谐波", "强场量子光学", "拓扑绝缘体", "SSH模型", "压缩态", "边缘态", "固体HHG", "非经典光"]
 related: ["2602.16454", "Edge states and quantum optical high-harmonic generation from topological insulators", "general-bsv-driven-hhg-quantum-20260726", "光场压缩", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "拓扑光子学", "拓扑绝缘体", "有限尺寸效应", "贝里曲率与HHG"]
 source_raw: "2026-2602.16454-edge-states-and-quantum-optical-high-harmonic-gene.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
 updated_at: "2026-08-16T05:52:50Z"
 merged_from: ["wiki/papers/2602.16454.md"]
+read_status: "skimmed"
 ---
 
 • # Edge states and quantum optical high-harmonic generation from topological insulators
@@ -94,6 +95,26 @@ merged_from: ["wiki/papers/2602.16454.md"]
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+强场 HHG 已从量子光学视角研究（强场量子光学），表明 HHG 辐射通常是非经典光——但拓扑非平凡材料的 HHG 量子光学处理尚缺，是本文问题。
+
+## 研究背景
+
+需要研究拓扑相材料的 HHG 非经典性质。
+
+## 研究方法
+
+研究 SSH 模型（有限原子链，具拓扑平凡/非平凡绝缘相，后者支持边缘态）的量子光学 HHG 响应，比较两相位的高谐谱与压缩度，分析链长依赖。
+
+## 主要发现与核心结论
+
+两拓扑相的 HHG 在带隙频率处均被压缩；谐波谱可区分两拓扑相，而压缩度仅在较小链长时区分相位，归因于小体系中拓扑非平凡相的体/边态重叠相对增加。
+
+## 潜在研究方向
+
+该结果把强场量子光学拓展到拓扑材料；后续可在真实拓扑体系中验证压缩-拓扑关联。
+
 ## 关联概念
 
 - [[2602.16454]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2024-2302_04127-high-harmonic-generation-with-a-twist-all-optical-characteri", "2302.04127", "2412.1252", "Berry 曲率", "arpes", "general-moire-strong-field-probe-20260726", "强场超快", "强场超快光学", "强场驱动", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "能谷极化", "莫尔超晶格", "谷极化", "超快磁光", "量子几何"]
 source_raw: "2024-2412.1252-light-matter-interactions-in-layered-materials-and-heterostr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

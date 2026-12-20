@@ -2,9 +2,9 @@
 title: "Room-temperature non-volatile optical manipulation of polar order in a charge density wave"
 type: "papers"
 created: "2026-11-24T04:53:28Z"
-updated: "2026-11-24T05:00:21Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["CDW", "超快光学", "极性序", "非易失操控", "EuTe4"]
-related: ["光致相变", "强场超快", "极性电荷密度波", "泵浦-探测", "电荷密度波"]
+related: ["二次谐波产生", "光致相变", "强场超快", "极性电荷密度波", "泵浦-探测", "电荷密度波"]
 source_raw: "2023-2310.10293-room-temperature-non-volatile-optical-manipulation-of-polar.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -45,6 +45,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[二次谐波产生]]
 - [[光致相变]]
 - [[强场超快]]
 - [[极性电荷密度波]]

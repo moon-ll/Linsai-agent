@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
 related: ["2026-2410_15503-energy-conservation-in-quantum-optical-high-harmon", "2410.15503", "Sub-cycle metrology of bright quantum light", "bright squeezed vacuum", "亮压缩真空", "压缩态", "压缩真空态", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强场电离", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "载波包络相位", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2608.16027-sub-cycle-metrology-of-bright-quantum-light.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

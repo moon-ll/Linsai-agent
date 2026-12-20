@@ -6,7 +6,7 @@ updated: "2026-10-25T18:59:50Z"
 tags: []
 related: ["2025-2506_07445-circular-rabbitt-goes-under-threshold", "2502.08811", "2506.07445", "RABBIT", "RABBITT", "TDSE", "arpes", "general-mos2-20260905", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "阿秒脉冲串"]
 source_raw: "2025-2502.08811-continuous-rainbow-rabbitt-investigation-of-resonant-states.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

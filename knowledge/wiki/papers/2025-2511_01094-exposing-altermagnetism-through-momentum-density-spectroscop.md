@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "arpes", "pump-probe", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "时间反演对称性破缺", "自旋劈裂", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.01094-exposing-altermagnetism-through-momentum-density-spectroscop.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -145,6 +145,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交替磁体的测量与诊断仍是挑战。本文提出用自旋依赖与磁动量密度探针——自旋极化正电子湮没（2D-ACAR）与磁康普顿散射——来探测与确认交替磁候选材料。
+
+## 研究背景
+
+已提出交替磁候选（如 RuO₂、CrSb、MnTe）的确认仍存不确定性，需额外实验探针；动量密度谱可直接反映自旋分辨费米面，是常规电子/磁结构探针难以给出的信息。
+
+## 研究方法
+
+用全势 APW+lo elk DFT 代码（PBE-GGA，RuO₂ 用 DFT+U，U=2.8 eV、J=0.2 eV，不计 SOC，破缺 Ru/Cr/Mn 位置对称性以获得交替磁态）计算 RuO₂、CrSb、MnTe 的交替磁电子结构；计算这些探针可测的量——自旋分辨 2D-ACAR 谱的径向各向异性与磁康普顿剖面；论证由一组自旋极化 2D-ACAR 谱做各自旋费米面三维重建的可行性。
+
+## 主要发现与核心结论
+
+预言这些探针应产生可测信号并确证交替磁态：自旋分辨 2D-ACAR 谱的径向各向异性与磁康普顿剖面呈现交替磁特异信号，磁康普顿剖面量级与计算的 Ni 相当、确属可测；一组自旋极化 2D-ACAR 谱可三维重建各自旋的费米面，为交替磁态提供确凿证据；建议对候选材料同时做自旋极化 ACAR 与磁康普顿散射。
+
+## 潜在研究方向
+
+可对 RuO₂、CrSb、MnTe 开展自旋极化 2D-ACAR 与磁康普顿散射实验；可用自旋分辨费米面三维重建深入理解交替磁态；可把动量密度探针推广到更多候选材料。
+
 ## 关联概念
 
 - [[Berry 曲率]]

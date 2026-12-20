@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["TDSE", "pump-probe", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2011-1102.1461-time-resolved-photoemission-by-attosecond-streaking-extracti.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

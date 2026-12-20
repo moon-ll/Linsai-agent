@@ -2,9 +2,9 @@
 title: "Nonlinear Spin Polarization Enables Néel Order Switching in Centrosymmetric Altermagnets"
 type: "papers"
 created: "2026-11-12T10:50:33Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["交变磁性", "非线性自旋极化", "奈尔序开关", "自旋劳厄群", "全光调控", "强场超快"]
-related: ["MnPS3", "NSFC-强场超快", "交变磁体", "全光磁翻转", "强场超快", "自旋-轨道耦合", "贝里物理"]
+related: ["CrSb", "MnPS3", "NSFC-强场超快", "交变磁体", "全光磁翻转", "强场超快", "自旋-轨道耦合", "贝里物理"]
 source_raw: "2026-2609.26709-nonlinear-spin-polarization-enables-néel-order-switching-in.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,6 +64,7 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[CrSb]]
 - [[MnPS3]]
 - [[NSFC-强场超快]]
 - [[交变磁体]]

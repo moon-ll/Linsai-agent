@@ -6,7 +6,7 @@ updated: "2026-10-26T10:58:49Z"
 tags: []
 related: ["CrSb", "arpes", "交变磁体", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2026-2607.04970-functionalization-of-g-wave-altermagnets-spin-splitter-effec.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -88,6 +88,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+g 波交错磁体的表面能否成为实现 d 波交错磁性及自旋劈裂器（spin-splitter）功能的平台，是本文研究问题。
+
+## 研究背景
+
+交错磁体的体-边对应关系 predicts 表面可出现与体不同的交错磁性，但 g 波体相表面是否产生 d 波自旋劈裂电流尚未验证。
+
+## 研究方法
+
+对 g 波交错磁体表面，用最小平板模型结合 Kubo 公式，计算纵向电场诱导的横向自旋电流所对应的自旋电导，评估自旋劈裂效应（SSE）。
+
+## 主要发现与核心结论
+
+出现体中不存在的有限 SSE，源自表面诱导的 d 波交错磁性；平板上下表面的 d 波交错磁符号图样相同，使两表面的 SSE 贡献相加，自旋劈裂角可达 15 度；该响应与表面诱导的弱铁磁本征关联，可用外磁场控制交错磁畴，体现体-边对应。
+
+## 潜在研究方向
+
+该表面平台可用于自旋劈裂器器件设计；后续可实验验证表面 SSE 与畴控，并推广到更多交错磁对称性。
+
 ## 关联概念
 
 - [[CrSb]]

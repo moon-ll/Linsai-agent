@@ -2,9 +2,9 @@
 title: "Quantum theory of nonlinear electromagnetic response"
 type: "papers"
 created: "2026-11-20T05:25:02Z"
-updated: "2026-11-20T05:28:31Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["非线性光学", "量子理论", "电磁响应", "强场物理", "论文精读"]
-related: ["强场超快", "强场超快光学", "瞬态量子相位", "非线性光学", "非线性电磁响应理论"]
+related: ["强场超快", "强场超快光学", "瞬态量子相位", "量子几何", "非线性光学", "非线性电磁响应理论", "非线性霍尔效应"]
 source_raw: "2025-2507.08035-quantum-theory-of-nonlinear-electromagnetic-response.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -38,15 +38,6 @@ review_status: "pending"
 - 原始材料：2025-2507.08035-quantum-theory-of-nonlinear-electromagnetic-response.md
 - 蒸馏时间：2026-11-20T05:25:02Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[瞬态量子相位]]
-- [[非线性光学]]
-- [[非线性电磁响应理论]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -63,3 +54,15 @@ review_status: "pending"
 **适用边界**：元数据级来源（摘要为空、has_pdf false）——框架采用何种微扰展开（多极展开/相对论性处理）与适用场强范围待全文；磁响应项可观测的实验构型（纳米结构近场/相对论激光）待核；与瞬态相位测量的对接及可计算预言待评估；对 transient-quantum-phase 提案的实际支撑强度需全文确认。
 **代表作**：arXiv:2507.08035（Anwei Zhang 等，2025），Quantum theory of nonlinear electromagnetic response（电磁非线性响应统一量子框架素材；transient-quantum-phase 提案支撑文献池）
 *方法卡回补 2026-11-20*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[强场超快]]
+- [[强场超快光学]]
+- [[瞬态量子相位]]
+- [[量子几何]]
+- [[非线性光学]]
+- [[非线性电磁响应理论]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

@@ -2,11 +2,11 @@
 title: "2023-2305_08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t"
 type: "papers"
 created: "2026-08-29T12:28:47Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["交变磁体", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
+related: ["二次谐波产生", "交变磁体", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2023-2305.08345-exciton-enhanced-spontaneous-parametric-down-conversion-in-t.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -93,6 +93,7 @@ digest_level: "fulltext"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[二次谐波产生]]
 - [[交变磁体]]
 - [[固体HHG]]
 - [[强场超快]]

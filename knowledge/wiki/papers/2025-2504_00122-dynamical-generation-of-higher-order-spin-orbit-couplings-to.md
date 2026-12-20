@@ -2,11 +2,11 @@
 title: "2025-2504_00122-dynamical-generation-of-higher-order-spin-orbit-couplings-to"
 type: "papers"
 created: "2026-09-25T21:08:42Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["2504.00122", "Berry 曲率", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何"]
+related: ["2504.00122", "Berry 曲率", "CrSb", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2504.00122-dynamical-generation-of-higher-order-spin-orbit-couplings-to.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -115,6 +115,7 @@ digest_level: "fulltext"
 - [[Berry 曲率]]
 - [[CrSb]]
 - [[MnPS3]]
+- [[arpes]]
 - [[general-berry-mnps3-rashba-20260816]]
 - [[交变磁体]]
 - [[圆二色性]]

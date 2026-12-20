@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2602.20862", "Anisotropic light-tailored RKKY interaction in two-dimensional d-wave altermagnets", "Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2025-2503.21698-anisotropic-light-tailored-rkky-interaction-in-two-dimension.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

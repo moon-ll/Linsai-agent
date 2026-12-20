@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["MnPS3", "Tracing d-d transitions in FePS3 on ultrafast time scales", "arpes", "general-berry-mnps3-rashba-20260816", "交变磁体", "层间耦合", "强场超快", "强场驱动", "精确对角化", "超快磁光"]
 source_raw: "2024-2402.03018-tracing-d-d-transitions-in-feps3-on-ultrafast-time-scales.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

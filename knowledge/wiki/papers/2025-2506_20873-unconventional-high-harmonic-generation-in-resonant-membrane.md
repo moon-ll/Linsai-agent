@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2506.20873", "Berry曲率", "Unconventional high-harmonic generation in resonant membrane metasurfaces", "Wannier函数", "general-new-idea-20260822", "交变磁体", "位移电流", "固体HHG", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2506.20873-unconventional-high-harmonic-generation-in-resonant-membrane.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

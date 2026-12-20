@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "固体HHG", "强场驱动", "精确对角化", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2022-2207.02830-enhancement-of-high-harmonic-generation-in-bulk-floquet-syst.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -121,6 +121,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+周期驱动体系的体光学电流理论——外驱动与激光场频率混合如何拓宽谐波谱、时空对称如何决定谐波选择定则，是本文问题。
+
+## 研究背景
+
+Floquet 工程下非线性光学响应的统一理论尚缺。
+
+## 研究方法
+
+建立周期驱动体系体光学电流理论，用 Floquet-Bloch 带及其非绝热 Berry 连接/曲率表达电流，把驱动模型的时空对称与电流谐波选择定则关联；以周期驱动 SSH 模型 HHG 为例，给出高频低场下解析式并数值验证超出高频极限。
+
+## 主要发现与核心结论
+
+Floquet 光学电流混合驱动频率 Ω 与场频率 ω，产生 mω+MΩ 谐波，拓宽谐波阶次并增强谐波值（低场亦显著）；驱动破缺时间对称使未驱动模型中禁戒的谐波出现；该表述把初始未驱动系统的 Floquet HHG 与 Floquet 线性响应统一为极限情形。
+
+## 潜在研究方向
+
+该理论可用于 Floquet 非线性光学设计；后续可推广到更广驱动与相互作用体系。
+
 ## 关联概念
 
 - [[Berry 曲率]]

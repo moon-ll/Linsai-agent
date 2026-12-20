@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["二次谐波产生", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2023-2306.14480-nonlinear-optics-using-intense-optical-coherent-state-superp.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

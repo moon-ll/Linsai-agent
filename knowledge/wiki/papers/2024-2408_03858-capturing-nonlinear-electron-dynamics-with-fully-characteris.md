@@ -2,11 +2,11 @@
 title: "2024-2408_03858-capturing-nonlinear-electron-dynamics-with-fully-characteris"
 type: "papers"
 created: "2026-09-26T20:45:28Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:56Z"
 tags: []
-related: ["2408.03858", "general-attosecond-streaking-20260822", "强场驱动", "波荡器", "量子几何", "阿秒条纹相机", "阿秒科学", "隧穿时间"]
+related: ["2408.03858", "general-attosecond-streaking-20260822", "孤立阿秒脉冲", "强场驱动", "波荡器", "量子几何", "阿秒条纹相机", "阿秒科学", "隧穿时间"]
 source_raw: "2024-2408.03858-capturing-nonlinear-electron-dynamics-with-fully-characteris.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -138,6 +138,7 @@ digest_level: "fulltext"
 
 - [[2408.03858]]
 - [[general-attosecond-streaking-20260822]]
+- [[孤立阿秒脉冲]]
 - [[强场驱动]]
 - [[波荡器]]
 - [[量子几何]]

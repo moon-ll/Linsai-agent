@@ -6,7 +6,7 @@ updated: "2026-10-26T10:57:37Z"
 tags: []
 related: ["CrSb", "arpes", "交变磁体", "强场超快", "强场驱动", "自旋劈裂"]
 source_raw: "2025-2509.14729-high-throughput-quantification-of-altermagnetic-band-splitti.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -89,6 +89,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体因磁对称复杂、常规方法低效而发现有限——能否对 MAGNDATA 全库做高通量筛选，系统鉴别并刻画交错磁候选材料，是本文计算材料学问题。
+
+## 研究背景
+
+交错磁把零净磁化与动量依赖自旋极化结合，由对称性而非自旋轨道耦合使能，即使轻元素也有显著自旋劈裂，是下一代自旋电子学候选；但候选材料发现受限于磁对称复杂性与方法低效。
+
+## 研究方法
+
+对整个 MAGNDATA 数据库做综合高通量筛选，把对称性分析与自旋极化 DFT 计算结合；识别在费米能级 ±3 eV 内自旋劈裂 ≥50 meV 的材料；分析最大/平均/体积自旋劈裂、带隙、Hubbard U 与元素丰度，并聚焦金属性与半导体性代表案例。
+
+## 主要发现与核心结论
+
+筛选出 173 种具显著自旋劈裂的候选材料；CrSb、MnTe、CrSe、RuO2、Ca(Al2Fe)4、UCr2Si2C 劈裂尤为突出，其中 CrSb、MnTe、RuO2 已有实验证据验证了计算框架预言能力；重点分析 UCr2Si2C、MnNbP（金属）与 YRuO3（半导体）等代表。
+
+## 潜在研究方向
+
+该筛选为交错磁材料发现提供候选库；后续可对候选做实验验证与精确物性计算。
+
 ## 关联概念
 
 - [[CrSb]]

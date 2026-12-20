@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2503.12920", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "圆二色性", "强场超快", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "阿秒瞬态吸收"]
 source_raw: "2025-2503.12920-chiral-magnon-splitting-in-altermagnetic-crsb.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "Nonlinear chiral response governed by meta-atom rotation：元原子旋转调控非线性手性"
 type: "papers"
 created: "2026-11-11T11:20:17Z"
-updated: "2026-11-11T11:32:38Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["非线性手性", "超表面", "元原子旋转", "对称性破缺", "强场超快光学"]
-related: ["强场超快", "强场超快光学", "强场驱动", "手性光学", "相干控制", "瞬态量子相位", "超快光学", "非线性超表面"]
+related: ["圆二色性", "强场超快", "强场超快光学", "强场驱动", "手性光学", "泵浦探测", "相干控制", "瞬态量子相位", "超快光学", "非线性超表面"]
 source_raw: "2026-2604.14589-nonlinear-chiral-response-governed-by-meta-atom-rotation.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -87,18 +87,6 @@ review_status: "pending"
 - arXiv：2604.14589
 - 蒸馏时间：2026-11-11T11:20:17Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[强场超快]]
-- [[强场超快光学]]
-- [[强场驱动]]
-- [[手性光学]]
-- [[相干控制]]
-- [[瞬态量子相位]]
-- [[超快光学]]
-- [[非线性超表面]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -115,3 +103,18 @@ review_status: "pending"
 **适用边界**：摘要级来源（仅标题+一句核心结果、摘要字段空、无摘要全文与 PDF）从简：「强非线性」无可核查定义；「精确调控」定量含义不明（旋转角-响应映射/误差范围/理论-实验一致性）；对称性破缺≠所有手性张量分量激活（需最终空间群/点群并逐项分析非线性响应张量）；机制来源需拆解（局域单元间耦合 vs 非局域传播 vs 辐射通道）；自由支撑膜必要性需有/无支撑对照；强场应用距离大（高场稳定性、区分强场诱导手性增强 vs 瞬态失谐/相干控制）；无超快泵浦/瞬态载流子/强场证据——定位为可迁移的非线性手性调控平台。
 **代表作**：arXiv:2604.14589（Hariharan, Tonkaev, Brikh, Kumar, Toftul, Sinev），Nonlinear chiral response governed by meta-atom rotation（chiral-hhg 方向平面几何手性调控平台素材）
 *方法卡回补 2026-11-11*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[圆二色性]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[强场驱动]]
+- [[手性光学]]
+- [[泵浦探测]]
+- [[相干控制]]
+- [[瞬态量子相位]]
+- [[超快光学]]
+- [[非线性超表面]]
+<!-- /linsai-wikilinks -->

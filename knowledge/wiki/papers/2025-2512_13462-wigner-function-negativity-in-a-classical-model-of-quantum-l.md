@@ -2,9 +2,9 @@
 title: "Wigner function negativity in a classical model of quantum light"
 type: "papers"
 created: "2026-10-09T18:50:33Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["Wigner函数", "经典光场", "量子-经典边界", "平衡零差层析", "后选择", "压缩光"]
-related: ["Wigner负值", "general-quantum-geometry-inversion-20260726", "光子附加相干态", "强场电离", "强场超快", "强场超快光学", "强场量子光学", "振幅阈值后选择", "经典-量子边界", "量子几何", "量子几何反演"]
+related: ["Wigner负值", "general-quantum-geometry-inversion-20260726", "光子附加相干态", "平衡零拍探测", "强场电离", "强场超快", "强场超快光学", "强场量子光学", "振幅阈值后选择", "经典-量子边界", "量子几何", "量子几何反演"]
 source_raw: "2025-2512.13462-wigner-function-negativity-in-a-classical-model-of-quantum-l.md"
 growth_stage: "growing"
 confidence: 0.5
@@ -78,6 +78,7 @@ review_status: "pending"
 - [[Wigner负值]]
 - [[general-quantum-geometry-inversion-20260726]]
 - [[光子附加相干态]]
+- [[平衡零拍探测]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]

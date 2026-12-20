@@ -2,9 +2,9 @@
 title: "光诱导非手性分子中的持久电子手性：时间分辨电子圆二色性谱研究"
 type: "papers"
 created: "2026-11-10T10:56:10Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["电子手性", "时间分辨电子圆二色性", "阿秒光谱", "圆偏振光", "高次谐波", "强场超快光学"]
-related: ["HHG", "圆二色性", "强场电离", "强场超快", "强场超快光学", "手性分子电流", "手性波包", "电子圆二色性", "阿秒电子动力学"]
+related: ["HHG", "圆二色性", "强场电离", "强场超快", "强场超快光学", "手性分子电流", "手性波包", "电子圆二色性", "阿秒电子动力学", "阿秒瞬态吸收"]
 source_raw: "2025-2503.16986-light-induced-persistent-electronic-chirality-in-achiral-mol.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -102,4 +102,5 @@ review_status: "pending"
 - [[手性波包]]
 - [[电子圆二色性]]
 - [[阿秒电子动力学]]
+- [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

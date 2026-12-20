@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2511.02447", "5-11", "Berry 曲率", "CrSb", "PLAN", "arpes", "general-new-idea-20260822", "pump-probe", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2025-2511.02447-non-altermagnetic-spin-texture-in-mnte.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

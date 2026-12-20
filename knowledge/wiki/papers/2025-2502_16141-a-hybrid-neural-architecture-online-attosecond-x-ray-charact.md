@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2502.16141", "FROG", "general-attosecond-streaking-20260822", "pump-probe", "固体HHG", "孤立阿秒脉冲", "强场驱动", "自由电子激光", "载波包络相位", "量子几何"]
 source_raw: "2025-2502.16141-a-hybrid-neural-architecture-online-attosecond-x-ray-charact.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

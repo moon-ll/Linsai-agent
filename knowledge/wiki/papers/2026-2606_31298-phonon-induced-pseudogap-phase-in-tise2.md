@@ -2,9 +2,9 @@
 title: "Phonon-induced pseudogap phase in TiSe2"
 type: "papers"
 created: "2026-11-22T10:57:28Z"
-updated: "2026-11-22T11:00:36Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["TiSe2", "trARPES", "电声耦合", "赝隙", "CDW"]
-related: ["CDW 涨落", "强场超快", "强场超快调控", "第一性原理电声耦合计算", "第一性原理电声计算", "软声子"]
+related: ["CDW 涨落", "强场超快", "强场超快调控", "电荷密度波", "第一性原理电声耦合计算", "第一性原理电声计算", "软声子"]
 source_raw: "2026-2606.31298-phonon-induced-pseudogap-phase-in-tise2.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,6 +46,7 @@ review_status: "pending"
 - [[CDW 涨落]]
 - [[强场超快]]
 - [[强场超快调控]]
+- [[电荷密度波]]
 - [[第一性原理电声耦合计算]]
 - [[第一性原理电声计算]]
 - [[软声子]]

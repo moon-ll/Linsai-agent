@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["TDDFT", "dmft", "quantum metric", "三步模型", "固体HHG", "固体高次谐波", "孤立阿秒脉冲", "强场驱动", "莫尔超晶格", "谷极化", "量子几何"]
 source_raw: "2018-1805.10453-polarization-state-resolved-high-harmonic-spectroscopy-of-so.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

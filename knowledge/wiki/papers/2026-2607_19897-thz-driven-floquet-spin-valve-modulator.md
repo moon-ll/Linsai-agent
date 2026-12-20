@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["MnPS3", "THz-Driven Floquet Spin Valve-Modulator", "general-berry-mnps3-rashba-20260816", "强关联体系", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "量子几何"]
 source_raw: "2026-2607.19897-thz-driven-floquet-spin-valve-modulator.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

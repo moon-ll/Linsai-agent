@@ -6,7 +6,7 @@ updated: "2026-10-25T18:59:06Z"
 tags: []
 related: ["二次谐波产生", "强场驱动", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2024-2410.22188-insulating-moiré-homobilayers-lack-a-threefold-symmetric-sec.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -121,6 +121,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+莫尔双层中的原子面内弛豫使空间群降到 P1。本文用从头算计算扭转且原子优化 hBN 双层在四个扭转角与三种位移下的二次谐波产生（SHG）。
+
+## 研究背景
+
+实验报道的 hBN 双层 SHG 对称性与其提供的六重对称理论曲线不符；需从低结构对称性解释。
+
+## 研究方法
+
+作者用含至 84 原子超胞的从头算方法计算扭转 hBN 双层 SHG（四个扭转角 38.21°、60°、73.17°、98.21°，三种偏离基态 AA′ 的位移），分析优化后 P1 对称性下的二阶极化率张量。
+
+## 主要发现与核心结论
+
+莫尔属点群 1，使二阶极化率张量 18 个分量非零，解释实验 SHG 强度缺乏六重对称性；阐明产生轴向 SHG 强度的过程，为从惰性超薄二维绝缘体设计轴向 SHG 源与纠缠光子对提供可能。
+
+## 潜在研究方向
+
+该工作为扭转 hBN 双层 SHG 的低对称起源提供解释；后续可实验验证轴向 SHG 与纠缠光子产生。
+
 ## 关联概念
 
 - [[二次谐波产生]]

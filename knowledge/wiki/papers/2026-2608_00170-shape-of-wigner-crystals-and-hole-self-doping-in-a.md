@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2026-260800170-shape-of-wigner-crystals-and-hole-self-doping", "Berry 曲率", "pump-probe", "反常霍尔效应", "强场超快", "强场超快探测", "强场驱动", "泵浦探测", "电荷密度波", "能谷极化", "能谷电子学", "谷极化", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2608.00170-shape-of-wigner-crystals-and-hole-self-doping-in-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -204,6 +204,26 @@ merged_from: ["wiki/papers/2026-260800170-shape-of-wigner-crystals-and-hole-self
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+墨西哥帽色散的环状费米面在强库仑作用下形成的 Wigner 晶体如何，轨道形状与自掺杂如何影响其基态，是本文理论问题。
+
+## 研究背景
+
+墨西哥帽色散 ϵk=c2k²+c4k⁴ 的环费米面可在强相互作用下形成 Wigner 晶体；变分蒙特卡洛中轨道形状与关联的处理是关键。
+
+## 研究方法
+
+研究由环费米面诱导的 Wigner 晶体，设计轨道形状以最小化能量（发现 k≈0 处电子耗尽的轨道有低基态能）；纳入 Jastrow 因子及电子—掺杂空位关联因子；用变分蒙特卡洛校准 c2、c4 以复现实验观测的两个转变（盘状费米面的自旋谷极化费米液体→环状→WC）。
+
+## 主要发现与核心结论
+
+低能基态要求 k≈0 附近电子耗尽的轨道形状；即使优化轨道，含空位自掺杂的 Wigner 晶体仍是基态候选，复现实验转变序列。
+
+## 潜在研究方向
+
+该结果可用于环状费米面体系 Wigner 晶体理解；后续可改进关联波函数精度。
+
 ## 关联概念
 
 - [[2026-260800170-shape-of-wigner-crystals-and-hole-self-doping]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: ["deepxiv-论文库", "深度解析", "激光等离子体高次谐波 (ROM) / 薄膜靶阿秒电子团簇 / PIC 模拟"]
 related: ["2606.22714", "2609.20085", "Attosecond electron bunch generation by an intense high-order harmonic pulse interacting with a thin target", "亮压缩真空", "固体HHG", "强场驱动", "拍赫兹电子学", "莫尔超晶格", "谷极化", "量子几何", "阿秒科学"]
 source_raw: "2026-2509.24775-attosecond-electron-bunch-generation-by-an-intense.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

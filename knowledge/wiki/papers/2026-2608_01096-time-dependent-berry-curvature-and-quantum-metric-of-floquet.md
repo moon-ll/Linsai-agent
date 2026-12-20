@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "quantum metric", "反常霍尔效应", "圆二色性", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "拓扑绝缘体", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2608.01096-time-dependent-berry-curvature-and-quantum-metric-of-floquet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -146,6 +146,26 @@ proposals_citations: "{'key-transient-quantum-phase-optical-20260726': ['adversa
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Bloch 能带的量子几何（Berry 曲率、量子度规）支撑静态系统中广泛的线性与非线性响应。本文要把这一框架扩展到周期驱动（Floquet）系统，引入直接在 Floquet-Bloch 基下定义的时间依赖 Berry 曲率与量子度规。
+
+## 研究背景
+
+Floquet 系统的几何、拓扑与动力学响应缺乏统一几何对象描述；含时量子几何张量与光学和输运可观测量的联系需建立。
+
+## 研究方法
+
+定义 Floquet-Bloch 基下的时间依赖 Berry 曲率与量子度规；推导把其傅里叶分量与光学电导联系的光学和规则；引入含时间与动量导数的混合 Berry 曲率，给出非绝热量化电荷泵；把时间域量子度规解释为 Floquet 能带能量涨落、混合分量量化极化-能量关联；做系统对称性分析（时间反演、子晶格、粒子-空穴、反演、旋转、反射）；在 RLBL 模型与完全对称 Floquet 模型上数值验证。
+
+## 主要发现与核心结论
+
+给出把光学电导与量子几何张量傅里叶分量联系的光学和规则；理想 Floquet 占据下谐波频率的一阶直流霍尔与纵向响应恒为零（RLBL 模型至五次谐波统计证实）；混合 Berry 曲率导致不需绝热演化的非绝热量化电荷泵（把 Thouless 泵推广到非绝热域）；量子度规给出 Floquet 系统量子涨落的几何解释（能量涨落、极化涨落、极化-能量关联）；系统对称性分析给出张量与拓扑不变量的约束。
+
+## 潜在研究方向
+
+可实验用时间分辨光学探测 Floquet 几何量；可推广到相互作用 Floquet 系统；可用于设计非绝热拓扑泵器件。
+
 ## 关联概念
 
 - [[Berry 曲率]]

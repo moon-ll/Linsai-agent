@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2508.16940", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场超快", "强场超快探测", "强场驱动", "泵浦探测", "莫尔超晶格"]
 source_raw: "2025-2508.16940-phonon-anharmonicity-driven-charge-density-wave-transition-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

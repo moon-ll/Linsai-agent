@@ -2,9 +2,9 @@
 title: "CrSBr 中光致超快磁化动力学：局域磁矩与电荷流中的偶次/奇次高次谐波（TDDFT 理论）"
 type: "papers"
 created: "2026-08-28T11:16:31Z"
-updated: "2026-10-31T11:45:52Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["高次谐波", "TDDFT", "CrSBr", "范德华反铁磁体", "磁化动力学", "强场超快", "自旋-电荷耦合"]
-related: ["CrSb", "TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反铁磁体", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场超快光学", "强场驱动", "磁化超快动力学", "自旋电流", "范德华磁体", "高次谐波产生", "高次谐波产生（HHG）"]
+related: ["CrSb", "TDDFT", "arpes", "dmft", "general-order-parameter-ultrafast-readout-20260727", "反铁磁体", "含时密度泛函", "实时含时密度泛函理论", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "磁化超快动力学", "自旋电流", "范德华磁体", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.15199-light-induced-ultrafast-magnetization-dynamics-in-van-der-wa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -99,6 +99,7 @@ has_fulltext: true
 - [[反铁磁体]]
 - [[含时密度泛函]]
 - [[实时含时密度泛函理论]]
+- [[层间耦合]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

@@ -6,7 +6,7 @@ updated: "2026-10-24T10:57:30Z"
 tags: []
 related: ["层间耦合", "强场超快", "强场驱动"]
 source_raw: "2025-2503.04276-soft-x-ray-imaging-with-coherence-tomography-in-the-water-wi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

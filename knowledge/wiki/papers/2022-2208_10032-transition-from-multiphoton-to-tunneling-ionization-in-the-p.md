@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["交变磁体", "固体HHG", "固体高次谐波", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2022-2208.10032-transition-from-multiphoton-to-tunneling-ionization-in-the-p.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

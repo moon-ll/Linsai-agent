@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["Berry 曲率", "反常霍尔效应", "固体高次谐波", "固体高次谐波产生", "强场驱动", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2601.20272-lattice-mismatch-moire-laser-with-strong-flatband-coupling.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

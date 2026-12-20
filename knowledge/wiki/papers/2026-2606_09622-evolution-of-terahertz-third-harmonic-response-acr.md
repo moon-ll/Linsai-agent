@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: ["deepxiv-论文库", "深度解析", "THz HHG / correlated materials (rare-earth nickelates)"]
 related: ["Evolution of terahertz third harmonic response across rare-earth nickelate phase-diagram", "PLAN", "arpes", "pump-probe", "固体HHG", "强关联体系", "强场泵浦-探测", "强场超快", "强场超快光学", "强场驱动", "能谷电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2606.09622-evolution-of-terahertz-third-harmonic-response-acr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

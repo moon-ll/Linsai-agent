@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:15Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "PLAN", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "泵浦探测", "自旋劈裂", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2609.04883-spin-point-group-classification-of-multipoles-for-nonrelativ.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["TDSE", "三步模型", "交变磁体", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2007-0707.4192-improved-lewenstein-model-for-high-order-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -106,6 +106,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Lewenstein 模型是 HHG 的经典近似模型，如何简单改进它以更准确描述原子与分子的高次谐波产生，是本文问题。
+
+## 研究背景
+
+Lewenstein 模型计算高效但用平面波计算复合矩阵元，对分子的定量精度不足。
+
+## 研究方法
+
+把 HHG 谱表示为返回电子波包与光电离复合截面的乘积，前者从 Lewenstein 模型提取；在复合矩阵元计算中用散射波代替平面波，并对比求解含时薛定谔方程（TDSE）的结果。
+
+## 主要发现与核心结论
+
+用散射波替代平面波后所得 HHG 谱与 TDSE 结果高度吻合，改进模型可用于分子高次谐波的定量计算，兼顾效率与精度。
+
+## 潜在研究方向
+
+该改进模型可用于原子/分子 HHG 的快速定量模拟；后续可推广到更强关联与多电子体系。
+
 ## 关联概念
 
 - [[TDSE]]

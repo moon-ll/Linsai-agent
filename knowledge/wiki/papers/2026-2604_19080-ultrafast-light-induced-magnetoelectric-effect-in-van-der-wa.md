@@ -2,9 +2,9 @@
 title: "Ultrafast Light-Induced Magnetoelectric Effect in van der Waals Magnetic Semiconductor Heterostructures"
 type: "papers"
 created: "2026-11-09T05:24:53Z"
-updated: "2026-11-09T05:32:46Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["超快光学", "磁电效应", "范德华异质结", "WS2/CrGeTe3", "界面自旋—轨道耦合"]
-related: ["一般序参量超快读出", "强场超快", "强场超快光学", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "界面工程", "范德华异质结", "非平衡磁化动力学"]
+related: ["arpes", "一般序参量超快读出", "强场超快", "强场超快光学", "时间分辨磁光克尔", "时间分辨磁光克尔效应（TR-MOKE）", "界面工程", "范德华异质结", "非平衡磁化动力学"]
 source_raw: "2026-2604.19080-ultrafast-light-induced-magnetoelectric-effect-in-van-der-wa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -101,18 +101,6 @@ review_status: "pending"
 
 - 磁矩反号从何时开始、持续
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[一般序参量超快读出]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[时间分辨磁光克尔]]
-- [[时间分辨磁光克尔效应（TR-MOKE）]]
-- [[界面工程]]
-- [[范德华异质结]]
-- [[非平衡磁化动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -129,3 +117,17 @@ review_status: "pending"
 **适用边界**：题名+一句结果（无摘要/PDF/DOI/定量数据）：磁矩反号适用条件（延迟时间/温度/光强范围、是否真瞬态 vs 测量窗或平均表象）不明确；界面 SOC 因果链需完整证据（磁矩反号证明异质结不同、不能单独证明界面 SOC 是唯一原因——需电子结构/轨道分辨响应/界面工程对照）；「磁电效应」的电学环节不清（极化/电场/介电响应/电学输出未说明、磁矩变化本身不足以定义磁电耦合）；超快不等于强场（光强/脉宽/fluence 未给，属普通瞬态磁学/阈值诱导/强场非线性待判）；DFT+LLG 模型与实验一致性不能替代定量验证（哪些参数来自计算/拟合、模型可分辨的动力学特征、独立验证信号）；界面效应稳健性（温度/界面状态/缺陷/测量几何依赖）是应用价值关键。
 **代表作**：Ultrafast Light-Induced Magnetoelectric Effect in van der Waals Magnetic Semiconductor Heterostructures, arXiv:2604.19080 (2026)
 *方法卡回补 2026-11-09*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[arpes]]
+- [[一般序参量超快读出]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[时间分辨磁光克尔]]
+- [[时间分辨磁光克尔效应（TR-MOKE）]]
+- [[界面工程]]
+- [[范德华异质结]]
+- [[非平衡磁化动力学]]
+<!-- /linsai-wikilinks -->

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2509.20876", "Berry曲率", "TDSE", "bright squeezed vacuum", "general-order-parameter-ultrafast-readout-20260727", "三步模型", "交变磁体", "亮压缩真空", "压缩态", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场驱动", "明亮压缩真空", "相位匹配", "莫尔超晶格", "载波包络相位", "量子几何", "量子几何张量", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2509.20876-quantum-path-control-in-high-order-harmonic-generation-via-s.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

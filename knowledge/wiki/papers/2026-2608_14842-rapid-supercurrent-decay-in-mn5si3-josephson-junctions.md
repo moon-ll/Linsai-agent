@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2608.14842-rapid-supercurrent-decay-in-mn5si3-josephson-junctions.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -103,6 +103,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+理论预言含金属交错磁势垒的约瑟夫森结会出现随势垒厚度与温度变化的 0–π 转变——实验上能否在 Nb/Pt/Mn5Si3/Pt/Nb 结中观测到，是本文实验问题。
+
+## 研究背景
+
+外延 Mn5Si3 薄膜中被归因于交错磁的补偿磁相报道，与理论预言共同 motivates 本次实验检验。
+
+## 研究方法
+
+制备并测量不同 Mn5Si3 势垒厚度的 Nb/Pt/Mn5Si3/Pt/Nb 约瑟夫森结；测临界电流随厚度的衰减（4 个数量级以上）与温度依赖；估算垂直电流电阻率。
+
+## 主要发现与核心结论
+
+临界电流呈单一指数衰减，衰减长度 ξ=0.31±0.03 nm，短于含 FeMn、Cr、NiMn 金属反铁磁的结；CPP 电阻率约 320±10 μΩ·cm；在采样厚度未分辨出 0–π 转变，温度依赖也未显振荡特征（与理论预言不符），作者讨论微观结构等可能解释。
+
+## 潜在研究方向
+
+该结果对交错磁约瑟夫森结的理论预言提出实验约束；后续可用更高质量单晶势垒检验振荡行为。
+
 ## 关联概念
 
 - [[Berry 曲率]]

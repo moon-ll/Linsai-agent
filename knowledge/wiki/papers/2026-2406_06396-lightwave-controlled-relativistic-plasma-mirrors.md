@@ -6,7 +6,7 @@ updated: "2026-10-31T05:35:12Z"
 tags: []
 related: ["2406.06396 | Lightwave-controlled relativistic plasma mirrors", "Lightwave-controlled relativistic plasma mirrors", "pump-probe", "三步模型", "孤立阿秒脉冲", "强场电离", "强场超快", "强场驱动", "相干控制", "载波包络相位", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2406.06396-lightwave-controlled-relativistic-plasma-mirrors.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -102,8 +102,6 @@ CEP 通过 Fastlite 的 Fringeezz 装置配合 Dazzler 反馈测量和锁定，�
 
 在 τ = -1 ps、1 ps、2 ps 三个 Prepulse 延迟下，对相对 CEP 进行扫描（步长 <0.5 rad），每次采集 100 个连续激光脉冲（100 ms 平均），同时记录 XUV 光谱和电子角电荷分布。
 
-## 主要发现与核心结论
-
 ### 1. HHG 的 CEP 与 Lg 依赖性
 
 在三种不同等离子体梯度下观察到清晰的 CEP 和 Lg 依赖性谐波谱结构：
@@ -150,7 +148,6 @@ CEP 依赖性可通过三步过程理解：
 3. **XUV 发射**：仅在最优门控情况下（ψCEP = 3π/2）发生一次；在 ψCEP = π/2 时发生两次
 
 ### 6. 核心结论
-
 这是首次实验证明在 kHz 重频下由受控近单周期光波驱动的等离子体镜产生的高次谐波和相对论电子发射的 CEP 依赖性和控制。通过在等离子体镜表面形成单一亚周期时间强度门，可按需产生 XUV 光谱连续谱——结合先前报道的高时空质量阿秒脉冲发射观测，代表了实现 kHz 重频record-intensity 孤立 XUV 阿秒脉冲的重大进展。
 
 ## 潜在研究方向（Future Directions）

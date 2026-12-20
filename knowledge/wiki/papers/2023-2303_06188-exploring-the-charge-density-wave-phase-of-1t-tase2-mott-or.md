@@ -2,9 +2,9 @@
 title: "Exploring the Charge Density Wave phase of 1T-TaSe2: Mott or Charge-transfer Gap?"
 type: "papers"
 created: "2026-11-23T10:54:12Z"
-updated: "2026-11-23T11:01:16Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["1T-TaSe2", "CDW", "tr-ARPES", "Mott绝缘体", "电荷转移隙"]
-related: ["GW+BSE", "arpes", "周期性调制量子材料", "强场超快", "强场超快光学", "强场超快动力学", "强场驱动", "飞秒时间分辨能谱"]
+related: ["GW+BSE", "arpes", "周期性调制量子材料", "强场超快", "强场超快光学", "强场超快动力学", "强场驱动", "电荷密度波", "飞秒时间分辨能谱"]
 source_raw: "2023-2303.06188-exploring-the-charge-density-wave-phase-of-1t-tase2-mott-or.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -48,5 +48,6 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[强场超快动力学]]
 - [[强场驱动]]
+- [[电荷密度波]]
 - [[飞秒时间分辨能谱]]
 <!-- /linsai-wikilinks -->

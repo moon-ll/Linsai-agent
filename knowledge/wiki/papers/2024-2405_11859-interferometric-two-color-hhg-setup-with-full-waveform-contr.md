@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2405.11859", "RABBIT", "general-quantum-geometry-inversion-20260726", "三步模型", "固体HHG", "固体高次谐波", "强场超快", "强场驱动", "波形控制", "贝里联络", "量子几何", "阿秒脉冲串", "高次谐波产生"]
 source_raw: "2024-2405.11859-interferometric-two-color-hhg-setup-with-full-waveform-contr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

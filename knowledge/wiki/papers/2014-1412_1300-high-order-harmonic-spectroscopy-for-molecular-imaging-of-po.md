@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["RABBIT", "三步模型", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "截止定律", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2014-1412.1300-high-order-harmonic-spectroscopy-for-molecular-imaging-of-po.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -150,6 +150,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+自 Itatani 等的分子轨道成像开创性工作以来，激光技术进步带来中红外光源，把 HHG 推向软 X 射线区。本文要把基于 HHG 的分子轨道重建应用于非平凡样品 N2O 与 C2H2。
+
+## 研究背景
+
+这些中红外源使 HHG 光谱可用于碳氢化合物等脆弱分子——化学与材料科学普遍现象的原型；需要展示复杂分子的轨道重建。
+
+## 研究方法
+
+作者用中红外驱动的 HHG 光谱对 N2O、C2H2 等分子做轨道重建，展示该方法在非平凡样品上的应用。
+
+## 主要发现与核心结论
+
+实现基于 HHG 的分子轨道重建在 N2O、C2H2 等非平凡样品上的应用，结果仍需进一步改进但展示可行性。
+
+## 潜在研究方向
+
+该工作拓展 HHG 轨道成像到更复杂分子；后续可改进重建算法并推广到更大体系。
+
 ## 关联概念
 
 - [[RABBIT]]

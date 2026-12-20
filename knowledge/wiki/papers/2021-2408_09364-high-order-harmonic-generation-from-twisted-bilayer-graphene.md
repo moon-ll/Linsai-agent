@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2408.09364", "High-order harmonic generation from twisted bilayer graphene driven by a midinfrared laser field", "三步模型", "强场驱动", "量子几何"]
 source_raw: "2021-2408.09364-high-order-harmonic-generation-from-twisted-bilayer-graphene.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -121,6 +121,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-24*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Feller 布朗运动是 [0,∞) 上等价于吸收布朗运动直至触 0 的 Feller 过程，由四个参数（killing、reflecting、sojourn、jumping）确定；生灭过程是 N 上具转移密度矩阵 Q 的连续时间马尔可夫链，由三个参数刻画 ∞ 处行为。本文要建立二者之间的联系。
+
+## 研究背景
+
+两类边界行为看似不同，缺乏统一变换关系；需要证明可通过时间变换互相转化。
+
+## 研究方法
+
+作者证明任意 Feller 布朗运动可通过唯一的时间变换转化为特定生灭过程，反之任意生灭过程也可由 Feller 布朗运动经时间变换得到；分析由 Feller 布朗运动生成的生灭过程的性质。
+
+## 主要发现与核心结论
+
+建立 Feller 布朗运动与生灭过程via唯一时间变换的双射关系，把边界 0 的四参数行为与边界 ∞ 的三参数行为统一起来。
+
+## 潜在研究方向
+
+该工作连接两类随机过程；后续可推广该时间变换框架到其他边界条件与高维过程，并研究其在排队论/种群模型中的应用。
+
 ## 关联概念
 
 - [[2408.09364]]

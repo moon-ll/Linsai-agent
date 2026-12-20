@@ -2,9 +2,9 @@
 title: "高阶边带偏振的显式公式：费曼路径积分的极端调控"
 type: "papers"
 created: "2026-11-10T10:53:47Z"
-updated: "2026-11-10T11:37:17Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["高阶边带", "偏振矢量", "鞍点法", "费曼路径积分", "能带结构反演"]
-related: ["强场超快", "强场超快光学", "能带结构", "边带光谱", "非平衡退相干"]
+related: ["强场超快", "强场超快光学", "能带结构", "边带光谱", "非平衡退相干", "非线性光学"]
 source_raw: "2023-2302.02511-an-explicit-formula-for-high-order-sideband-polarization-by.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -103,4 +103,5 @@ review_status: "pending"
 - [[能带结构]]
 - [[边带光谱]]
 - [[非平衡退相干]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

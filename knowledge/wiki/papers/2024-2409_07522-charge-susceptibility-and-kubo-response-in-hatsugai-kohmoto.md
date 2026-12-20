@@ -69,6 +69,26 @@ review_status: "pending"
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Hatsugai-Kohmoto（HK）模型的电荷响应与其作为 Mott 绝缘体的性质需深入理解。本文要研究能带 HK 与轨道 HK（OHK）模型的电荷磁化率。
+
+## 研究背景
+
+此前关于 Kubo 响应在开/周期边界下的一致性、f-sum 规则、以及 HK=DMFT 的论断存在争议。
+
+## 研究方法
+
+计算 bHK/OHK 模型的密度-密度响应与电荷磁化率；分析修正 Lindhard 函数的多极结构、粒子-空穴连续区热点、等离激元色散与 f-sum 规则；考察 long-wavelength q→0 与热力学 L→∞ 极限的非对易性；计算 Kubo 电流响应、讨论与 DMFT 的关系。
+
+## 主要发现与核心结论
+
+电荷磁化率呈含上下 Hubbard 带的修正 Lindhard 函数与多极结构；非刚性 Hubbard 带使带间跃迁产生 ω-q 轴热点；等离激元色散反比于动量、对 f-sum 有额外贡献（源于长程抗磁项）；q→0 与 L→∞ 极限非对易，取正确极限时开/周期边界 Kubo 响应一致、符合连续性方程；长波电流病态也影响 DMFT 的 Anderson 杂质解释；结合 HK 是 Hubbard 的 d=∞ 极限，得出单轨道 HK=DMFT。
+
+## 潜在研究方向
+
+可进一步研究 HK/OHK 的动力学响应；可深化 DMFT 极限理解；可用于强关联Spectroscopy 理论。
+
 ## 关联概念
 
 - [[Berry 曲率]]

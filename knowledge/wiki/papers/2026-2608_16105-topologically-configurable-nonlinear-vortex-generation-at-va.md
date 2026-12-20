@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2608.16105", "PLAN", "general-moire-strong-field-probe-20260726", "固体HHG", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "范德华异质结", "莫尔超晶格", "贝里相位", "贝里联络", "量子几何", "非线性光学"]
 source_raw: "2026-2608.16105-topologically-configurable-nonlinear-vortex-generation-at-va.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

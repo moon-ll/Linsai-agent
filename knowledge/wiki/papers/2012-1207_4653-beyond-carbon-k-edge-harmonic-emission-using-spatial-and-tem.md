@@ -2,11 +2,11 @@
 title: "2012-1207_4653-beyond-carbon-k-edge-harmonic-emission-using-spatial-and-tem"
 type: "papers"
 created: "2026-08-29T17:53:07Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:55Z"
 tags: []
-related: ["TDSE", "固体HHG", "孤立阿秒脉冲", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
+related: ["TDSE", "固体HHG", "孤立阿秒脉冲", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学", "高次谐波产生"]
 source_raw: "2012-1207.4653-beyond-carbon-k-edge-harmonic-emission-using-spatial-and-tem.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -104,4 +104,5 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[量子几何]]
 - [[阿秒科学]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

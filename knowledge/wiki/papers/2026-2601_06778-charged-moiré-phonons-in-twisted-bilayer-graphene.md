@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["Berry 曲率", "Charged moiré phonons in twisted bilayer graphene", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "泵浦探测", "电荷密度波", "量子几何"]
 source_raw: "2026-2601.06778-charged-moiré-phonons-in-twisted-bilayer-graphene.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,15 +2,16 @@
 title: "2025-2505_22761-a-comprehensive-analysis-of-pinns-variants-applications-and"
 type: "papers"
 created: "2026-09-18T11:05:12Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-10T17:46:49Z"
 tags: []
-related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学"]
+related: ["PINN（物理信息神经网络）", "general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "物理信息神经网络（PINN）"]
 source_raw: "2025-2505.22761-a-comprehensive-analysis-of-pinns-variants-applications-and.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-digest_level: "abstract"
+digest_level: "fulltext"
+read_status: "skimmed"
 ---
 
 • ---
@@ -76,6 +77,21 @@ digest_level: "abstract"
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+物理信息神经网络（PINN）已成为求解微分方程的有力工具，但应用仍在初期、缺乏标准化。本文作为综述追问：如何从架构、变体、应用领域、真实案例、挑战等多维度全面梳理 PINN，弥合现有综述"偏应用场景或流于表面"的缺口，为研究者提供统一参考？
+
+## 研究背景（Background）
+PINN 把物理约束（ PDE/ODE 残差、边界条件）嵌入神经网络损失函数，实现无网格求解与反问题推断。文献快速增长，但缺乏一部把方法论、变体、方程类型、应用与挑战统合起来的综合性述评——新入门者与跨领域研究者难以快速把握全貌与瓶颈。
+
+## 研究方法（Data & Method）
+这是一篇系统性综述：按章节梳理 PINN 架构、求解 ODE/PDE/分数阶微分方程的策略、各类 PINN 变体、应用领域，并专章讨论实现中的普遍挑战与未来方向。综合既有文献与最新进展，分析模型架构、损失函数、物理约束整合方式对问题域的影响。全文为文献综述，无新实验/新算法。
+
+## 主要发现与核心结论（Findings）
+综述系统归纳了 PINN 的方法谱系与选择原则：架构、损失函数、物理约束的选取需与具体问题域匹配；识别出现有研究缺口并提出未来方向——更优的优化策略、个性化损失函数、新的理论证明、以及泛化能力提升。作者把分散的 PINN 研究汇总于一个框架，作为领域参考资料与前沿洞察来源。
+
+## 潜在研究方向（Open Questions）
+其一，PINN 的训练稳定性与收敛理论仍不完善（综述明确指出需要新的理论证明）；其二，泛化能力（跨参数、跨初边界条件）是落地瓶颈；其三（与强场超快关联为方法学层面），PINN 作为微分方程求解器，可被用于将含时薛定谔方程、Bloch 电子动力学等的反问题（如从谱学数据反演势能/自能）——这与本队列 2610.19630、2610.10140 的 ML 反演主题呼应；但本文是通用 ML 综述，与强场物理无直接联系，作为方法学素材收录，不虚构物理关联。
+
 ## 关联概念
 
 - [[PINN（物理信息神经网络）]]
@@ -83,4 +99,5 @@ digest_level: "abstract"
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->

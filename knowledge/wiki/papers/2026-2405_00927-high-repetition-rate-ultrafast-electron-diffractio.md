@@ -6,7 +6,7 @@ updated: "2026-10-25T19:02:09Z"
 tags: []
 related: ["啁啾脉冲放大", "强场电离", "强场驱动", "相干声子", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规"]
 source_raw: "2026-2405.00927-high-repetition-rate-ultrafast-electron-diffractio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2501.12641", "Berry 曲率", "MnPS3", "arpes", "general-berry-mnps3-rashba-20260816", "quantum metric", "三阶非线性响应", "层间耦合", "强场超快", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "量子度规", "阿秒瞬态吸收", "非线性光学", "非线性霍尔效应"]
 source_raw: "2025-2501.12641-giant-third-order-nonlinearity-induced-by-the-quantum-metric.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

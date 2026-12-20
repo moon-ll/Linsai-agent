@@ -2,9 +2,9 @@
 title: "M谷扭转IVB族过渡金属二硫属化物的莫尔能带理论"
 type: "papers"
 created: "2026-10-20T18:53:15Z"
-updated: "2026-10-31T11:44:04Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["莫尔材料", "IVB族TMD", "M谷电子学", "强关联拓扑", "强场超快光学"]
-related: ["强场超快", "强场超快光学", "强场驱动", "扭转双层", "莫尔能带理论", "谷选择光场", "超快光谱", "量子模拟"]
+related: ["圆二色性", "强场超快", "强场超快光学", "强场驱动", "扭转双层", "莫尔能带理论", "谷极化", "谷选择光场", "超快光谱", "量子模拟"]
 source_raw: "2025-2411.18828-moiré-band-theory-for-m-valley-twisted-transition-metal-dich.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -91,11 +91,13 @@ review_status: "pending"
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[圆二色性]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
 - [[扭转双层]]
 - [[莫尔能带理论]]
+- [[谷极化]]
 - [[谷选择光场]]
 - [[超快光谱]]
 - [[量子模拟]]

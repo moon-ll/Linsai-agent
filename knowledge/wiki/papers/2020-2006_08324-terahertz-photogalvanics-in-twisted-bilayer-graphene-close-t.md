@@ -2,9 +2,9 @@
 title: "Terahertz photogalvanics in twisted bilayer graphene close to the second magic angle"
 type: "papers"
 created: "2026-10-02T05:06:28Z"
-updated: "2026-10-31T11:40:29Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["扭转双层石墨烯", "太赫兹", "光电流/光伏效应", "魔角", "对称性破缺", "莫尔超晶格"]
-related: ["photogalvanic effect", "point group symmetry breaking", "second magic angle", "twisted TMD homobilayers", "强场超快", "强场超快光学"]
+related: ["photogalvanic effect", "point group symmetry breaking", "second magic angle", "twisted TMD homobilayers", "强场超快", "强场超快光学", "范德华异质结"]
 source_raw: "2020-2006.08324-terahertz-photogalvanics-in-twisted-bilayer-graphene-close-t.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -82,4 +82,5 @@ review_status: "pending"
 - [[twisted TMD homobilayers]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[范德华异质结]]
 <!-- /linsai-wikilinks -->

@@ -2,9 +2,9 @@
 title: "Multiple Layer-Selective Polar Charge Density Waves in EuTe4 — 论文精读笔记"
 type: "papers"
 created: "2026-11-24T10:54:28Z"
-updated: "2026-11-24T11:01:15Z"
+updated: "2026-12-09T17:42:41Z"
 tags: ["电荷密度波", "极性CDW", "EuTe4", "热滞回", "非易失开关", "层选择性", "理论预言"]
-related: ["1T-TiSe2 CDW", "CDW超快动力学", "强场太赫兹调控", "强场超快", "电荷密度波", "非易失光控相变"]
+related: ["1T-TiSe2 CDW", "CDW超快动力学", "Multiple Layer-Selective Polar Charge Density Waves in EuTe4", "强场太赫兹调控", "强场超快", "电荷密度波", "非易失光控相变"]
 source_raw: "2026-2602.09855-multiple-layer-selective-polar-charge-density-waves-in-eute4.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -46,10 +46,33 @@ review_status: "pending"
 - 蒸馏时间：2026-11-24T10:54:28Z
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+EuTe₄ 是一种极性电荷密度波（CDW）材料，在电场与光场下呈现巨热滞回与非易失态开关，但深层机制不明。本文追问：其极性 CDW 态是否具有"层选择性"？多个能量相近的 CDW 构型如何解释巨热滞回与非易失切换？
+
+## 研究背景
+
+层状极性 CDW 中的多态非易失调控，是强场超快领域最关心的对象之一——极性序参量可被太赫兹/强近红外脉冲以相干或非热方式操控。EuTe₄ 此前已被观测到巨热滞回与场致非易失开关，但缺乏微观图像；将其与 1T-TiSe₂ 的 CDW 强场调控对照，是极具价值的切入。
+
+## 研究方法
+
+以第一性原理计算揭示 EuTe₄ 极性 CDW 态的层选择性：识别基态附近多个能量相近、层间可独立选择的 CDW 构型，并计算其相互转换能垒；用蒙特卡洛模拟研究温度上升时局域配对 CDW 构型分布的变化，判定巨热滞回的相变驱动机制（构型熵变化）。
+
+## 主要发现与核心结论
+
+EuTe₄ 的极性 CDW 态具有层选择性：多个能量相近的 CDW 构型共存，且层间转换能垒低。蒙特卡洛模拟表明，巨热滞回源自主要由构型熵变化驱动的相变；相变附近材料处于一个亚稳 CDW 态，其多样的局域极化构型打破面外平移对称性。该亚稳态的构型组成可被电场有效控制，为多态非易失开关提供机制解释。
+
+## 潜在研究方向
+
+一是用超快电子/ X 射线衍射直接观测层选择性 CDW 构型并验证"层间独立选择"预言；二是用太赫兹/中红外强场脉冲测量极性 CDW 态间切换的阈值场与脉冲宽度依赖，判断能否单周期完成翻转。对林赛强场超快主线，EuTe₄ 是比 1T-TiSe₂ 更有望实现多层多态非易失存储的平台，值得作为重点对比体系。
+
+> 来源级别：基于 arXiv 2602.09855 PDF 全文抽取的 ABSTRACT、CONCLUSION 与页面既有"林赛的理解/核心要点"蒸馏块撰写，未填补全文未给出的细节。
+
 ## 关联概念
 
 - [[1T-TiSe2 CDW]]
 - [[CDW超快动力学]]
+- [[Multiple Layer-Selective Polar Charge Density Waves in EuTe4]]
 - [[强场太赫兹调控]]
 - [[强场超快]]
 - [[电荷密度波]]

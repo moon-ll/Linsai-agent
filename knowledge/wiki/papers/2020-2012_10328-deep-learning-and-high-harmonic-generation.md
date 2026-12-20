@@ -6,12 +6,12 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2012.10328", "TDSE", "general-quantum-geometry-inversion-20260726", "quantum metric", "三步模型", "含时密度泛函", "强关联体系", "强场超快", "强场超快光学", "量子几何", "量子几何反演", "量子度规", "高次谐波产生"]
 source_raw: "2020-2012.10328-deep-learning-and-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-09-25T15:41:50Z"
 merged_from: ["wiki/papers/2012.10328.md"]
 ---

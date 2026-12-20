@@ -2,9 +2,9 @@
 title: "Emergent Antiphase Stacking in a Transient Charge Density Wave"
 type: "papers"
 created: "2026-11-23T10:58:08Z"
-updated: "2026-11-23T11:01:16Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["超快电子衍射", "电荷密度波", "光致瞬态态", "非平衡相", "LaTe3"]
-related: ["MeV超快电子衍射", "NSFC-强场超快", "hidden state", "反相堆叠", "层间耦合", "强场超快", "瞬态CDW"]
+related: ["MeV超快电子衍射", "NSFC-强场超快", "hidden state", "反相堆叠", "层间耦合", "强场超快", "电荷密度波", "瞬态CDW", "自由电子激光"]
 source_raw: "2026-2606.17326-emergent-antiphase-stacking-in-a-transient-charge-density-wa.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,5 +50,7 @@ review_status: "pending"
 - [[反相堆叠]]
 - [[层间耦合]]
 - [[强场超快]]
+- [[电荷密度波]]
 - [[瞬态CDW]]
+- [[自由电子激光]]
 <!-- /linsai-wikilinks -->

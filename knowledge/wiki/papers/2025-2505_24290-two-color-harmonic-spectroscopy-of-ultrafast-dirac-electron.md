@@ -2,9 +2,9 @@
 title: "双色谐波光谱探测超快狄拉电子动力学"
 type: "papers"
 created: "2026-11-05T04:51:28Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["双色谐波光谱", "高次谐波生成", "狄拉电子", "HOPG", "超快载流子动力学"]
-related: ["价带耗尽", "全光学动力学诊断", "双色泵浦探测", "固态高次谐波", "固态高次谐波生成", "层间耦合", "强场超快", "强场超快光学", "泵浦探测", "相位匹配", "相干控制", "非线性光学"]
+related: ["价带耗尽", "全光学动力学诊断", "双色泵浦探测", "固态高次谐波", "固态高次谐波生成", "层间耦合", "强场超快", "强场超快光学", "泵浦探测", "相位匹配", "相干控制", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2505.24290-two-color-harmonic-spectroscopy-of-ultrafast-dirac-electron.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -99,4 +99,5 @@ proposals_citations: "{'general-bsv-driven-hhg-quantum-20260726': ['adversarial-
 - [[相位匹配]]
 - [[相干控制]]
 - [[非线性光学]]
+- [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

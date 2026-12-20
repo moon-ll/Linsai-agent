@@ -2,11 +2,11 @@
 title: "2025-2510_20237-electric-field-induced-berry-curvature-dipole-and-non-linear"
 type: "papers"
 created: "2026-09-27T00:38:52Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["2510.20237", "Berry 曲率", "MnPS3", "PLAN", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "量子几何张量", "量子度规", "高次谐波产生"]
+related: ["2510.20237", "Berry 曲率", "MnPS3", "PLAN", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "贝里联络", "量子几何", "量子几何张量", "量子度规", "高次谐波产生"]
 source_raw: "2025-2510.20237-electric-field-induced-berry-curvature-dipole-and-non-linear.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -144,6 +144,7 @@ digest_level: "fulltext"
 - [[强场超快]]
 - [[强场驱动]]
 - [[自旋劈裂]]
+- [[贝里联络]]
 - [[量子几何]]
 - [[量子几何张量]]
 - [[量子度规]]

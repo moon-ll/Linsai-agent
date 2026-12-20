@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["TDSE", "亮压缩真空", "压缩态", "固体HHG", "强场驱动", "明亮压缩真空", "相位匹配", "相干控制", "量子几何", "阿秒脉冲合成", "高次谐波产生"]
 source_raw: "2024-2406.10443-attosecond-pulse-synthesis-from-high-order-harmonic-generati.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "Physics Informed Deep Learning (Part II): Data-driven Discovery of Nonlinear Partial Differential Equations — 论文精读笔记"
 type: "papers"
 created: "2026-10-09T10:51:51Z"
-updated: "2026-10-31T11:40:08Z"
+updated: "2026-12-12T13:45:55Z"
 tags: ["PINN", "PDE发现", "数据驱动科学", "深度学习", "Raissi-2017"]
-related: ["general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "强场超快光学中的PDE建模", "时空数据挖掘", "物理信息神经网络", "量子几何", "量子几何反演", "阿秒瞬态吸收", "非线性偏微分方程", "高次谐波产生"]
+related: ["general-quantum-geometry-inversion-20260726", "强场电离", "强场超快", "强场超快光学", "强场超快光学中的PDE建模", "时空数据挖掘", "物理信息神经网络", "物理信息神经网络（PINN）", "量子几何", "量子几何反演", "阿秒瞬态吸收", "非线性偏微分方程", "高次谐波产生"]
 source_raw: "2017-1711.10566-physics-informed-deep-learning-part-ii-data-driven-discovery.md"
 growth_stage: "growing"
 confidence: 0.4
@@ -79,6 +79,7 @@ review_status: "pending"
 - [[强场超快光学中的PDE建模]]
 - [[时空数据挖掘]]
 - [[物理信息神经网络]]
+- [[物理信息神经网络（PINN）]]
 - [[量子几何]]
 - [[量子几何反演]]
 - [[阿秒瞬态吸收]]

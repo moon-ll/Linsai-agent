@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["PLAN", "Vectorial engineering of second-harmonic generation in silicon-based waveguides integrated with 2D materials", "general-mos2-20260905", "二次谐波产生", "固体HHG", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2025-2501.10575-vectorial-engineering-of-second-harmonic-generation-in-silic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

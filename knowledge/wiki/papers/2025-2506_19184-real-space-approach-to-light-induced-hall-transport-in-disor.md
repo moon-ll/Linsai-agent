@@ -2,9 +2,9 @@
 title: "无序材料中光致霍尔输运的实空间方法（Real-Space Approach to Light-Induced Hall Transport in Disordered Materials）"
 type: "papers"
 created: "2026-11-14T05:05:59Z"
-updated: "2026-11-14T05:33:00Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["论文精读", "光致霍尔输运", "无序材料", "实空间方法", "强场超快", "超快电流"]
-related: ["Floquet工程", "反常霍尔效应", "圆偏振光驱动", "强场超快", "散射与退相干", "瞬态量子相位", "非线性霍尔效应"]
+related: ["Floquet工程", "反常霍尔效应", "圆偏振光驱动", "强场超快", "散射与退相干", "瞬态量子相位", "量子输运", "非线性霍尔效应"]
 source_raw: "2025-2506.19184-real-space-approach-to-light-induced-hall-transport-in-disor.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -58,5 +58,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[散射与退相干]]
 - [[瞬态量子相位]]
+- [[量子输运]]
 - [[非线性霍尔效应]]
 <!-- /linsai-wikilinks -->

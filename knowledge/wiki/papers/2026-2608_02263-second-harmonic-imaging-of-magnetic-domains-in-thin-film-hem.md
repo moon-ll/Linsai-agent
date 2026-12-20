@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2608.02263", "Berry 曲率", "CrSb", "PLAN", "Second-Harmonic Imaging of Magnetic Domains in Thin Film Hematite", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "磁点群/自旋群对称性分析", "磁点群对称性分析", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2026-2608.02263-second-harmonic-imaging-of-magnetic-domains-in-thin-film-hem.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

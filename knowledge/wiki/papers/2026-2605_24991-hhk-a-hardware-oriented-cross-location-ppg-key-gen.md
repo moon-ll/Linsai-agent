@@ -6,7 +6,7 @@ updated: "2026-11-07T10:57:51Z"
 tags: []
 related: ["交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.24991-hhk-a-hardware-oriented-cross-location-ppg-key-gen.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -141,6 +141,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+体域网络（BAN）需轻量会话密钥建立，公钥交换的计算/能耗超出深度受限可穿戴节点预算。本文要提出面向硬件的跨位置光电容积脉搏波（PPG）密钥生成架构 HHK。
+
+## 研究背景
+
+需无乘法器、低功耗的 RTL 可综合密钥生成方案，并在多身体位置与真实动态数据上验证。
+
+## 研究方法
+
+从绿光 PPG 提取心搏间期（IBI），跨位置对齐节拍时间戳，用 Gray 编码等频量化，采用 rate-1/3 极性码模糊承诺（N=128、K=42）调和残余时序失配；在 Xilinx XC7Z020 上综合；用 16 名参与者真实动态数据（216 小时，头/腕/踝）验证。
+
+## 主要发现与核心结论
+
+完整数据路径映射到 18760 LUT、20971 FF，无乘法器/嵌入式存储；每次密钥生成 48 µJ、120 s 窗口平均功耗 0.4 µW；跨位置原始 IBI 比特一致率 86.0–90.1%、密钥一致率 51.3–69.8%；称首个可综合 RTL、在动态数据上跨多身体位置验证的 BAN PPG 密钥生成架构。
+
+## 潜在研究方向
+
+可优化极性码/量化提升密钥一致率；可降低功耗；可集成到可穿戴 SoC。
+
 ## 关联概念
 
 - [[交变磁性（Altermagnetism）]]

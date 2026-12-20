@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2504.14758", "arpes", "general-attosecond-streaking-20260822", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "固体HHG", "固体高次谐波", "圆二色性", "强场电离", "强场驱动", "莫尔超晶格", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2025-2504.14758-unveiling-fine-structure-and-energy-driven-transition-of-pho.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,20 +97,6 @@ merged_from: ["wiki/papers/2504.14758.md"]
 | **机构** | 西波希米亚大学（捷克）、美因茨大学（德国）、雷恩大学（法国）、AGH克拉科夫（波兰）等 |
 | **期刊** | arXiv:cond-mat.mtrl-sci, v2 (2025-05-02) |
 | **DOI** | 10.48550/arXiv.2504.14758 |
-
----
-
-## 研究问题（Research Question）
-
-论文的核心研究问题是：**如何从理论上模拟和理解光电子 Kikuchi 衍射的精细结构及其随电子动能的演化规律**。
-
-具体而言，研究旨在解决以下三个子问题：
-
-1. **精细衍射结构的来源与表征**：Ge(100) 和 Si(100) 在 106 eV–4174 eV 动能范围内的 Kikuchi 衍射图案呈现出何种精细结构网络，其几何特征（带、线、点）随能量如何变化？
-2. **圆二色性（CDAD）的起源**：Si 1s 芯态的光电子角分布中首次观测到的圆二色性不对称度高达 31%，其物理机制是什么？
-3. **非弹性散射的角色**： inelastic scattering（V₀ᵢ 参数）如何影响衍射图案的锐度、对比度和强度分布？
-
-> **注意**：本论文属于 **photoelectron diffraction (PED)** 而非 attosecond streaking 领域，但 2504.14758 是该课题第 3 轮次中由 lit_search 搜索到的关联文献（与 multi-channel ionization / attosecond measurement 技术间接相关——两者均涉及高能光电子角分布和圆二色性测量）。
 
 ---
 
@@ -214,7 +200,6 @@ Kikuchi 衍射首先由 Kikuchi（1928）在电子显微镜中发现，长期用
 5. **实验–理论强度差异**：模拟图案锐利，实验图案因多种因素更宽更模糊，细节匹配仍有改进空间
 
 ### 开放研究问题
-
 1. **精细结构的实验直接观测**：目前实验尚未检测到模拟预测的极精细 Kikuchi 网络（受限于仪器动量分辨率 ~500 点/图像对角线），更高分辨率的探测技术有待发展
 2. **更深层芯态的系统研究**：本文首次涉及 Si 1s，其他元素的深层芯态（如 Ge 3d 以上）的 Kikuchi CDAD 尚待探索
 3. **复杂合金和化合物的推广**：计算方法可推广至研究位点特异性效应和复杂合金，但需要更多材料验证
@@ -226,6 +211,14 @@ Kikuchi 衍射首先由 Kikuchi（1928）在电子显微镜中发现，长期用
 **来源**：arXiv:2504.14758 (https://arxiv.org/abs/2504.14758)
 
 > 注：本论文属于 **photoelectron Kikuchi diffraction / XPD** 领域，与课题 "general-attosecond-streaking" 的 attosecond streaking 技术有所不同，但共享高能光电子角分布测量、CDAD 和动量显微术等技术要素。论文中关于电子动能与衍射结构演化、非弹性散射展宽效应的发现，对理解高次谐波产生中的电子动力学和角分辨测量具有一定参考价值。
+
+补充说明（去重合并自重复段）：
+论文的核心研究问题是：**如何从理论上模拟和理解光电子 Kikuchi 衍射的精细结构及其随电子动能的演化规律**。
+具体而言，研究旨在解决以下三个子问题：
+1. **精细衍射结构的来源与表征**：Ge(100) 和 Si(100) 在 106 eV–4174 eV 动能范围内的 Kikuchi 衍射图案呈现出何种精细结构网络，其几何特征（带、线、点）随能量如何变化？
+2. **圆二色性（CDAD）的起源**：Si 1s 芯态的光电子角分布中首次观测到的圆二色性不对称度高达 31%，其物理机制是什么？
+3. **非弹性散射的角色**： inelastic scattering（V₀ᵢ 参数）如何影响衍射图案的锐度、对比度和强度分布？
+> **注意**：本论文属于 **photoelectron diffraction (PED)** 而非 attosecond streaking 领域，但 2504.14758 是该课题第 3 轮次中由 lit_search 搜索到的关联文献（与 multi-channel ionization / attosecond measurement 技术间接相关——两者均涉及高能光电子角分布和圆二色性测量）。
 
 
 ## 研究方法（方法卡）

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: ["深度解析", "高次谐波"]
 related: ["2604.07543", "Berry 曲率", "Mott绝缘体", "Phonon-driven decoherence of high-harmonic generation in the solid-state", "TDDFT", "固体HHG", "固体高次谐波", "固体高次谐波产生", "强关联体系", "强场超快", "强场超快光学", "强场超快光谱", "强场驱动", "拍赫兹电子学", "相位匹配", "相干声子", "相干控制", "能谷电子学", "莫尔超晶格", "量子几何", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.07543-phonon-driven-decoherence-of-high-harmonic-generation-in-the.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

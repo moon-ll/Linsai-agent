@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["交变磁体", "固体HHG", "强场驱动", "相干声子", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2606.15279-on-the-flow-of-electrically-charged-particles-in-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

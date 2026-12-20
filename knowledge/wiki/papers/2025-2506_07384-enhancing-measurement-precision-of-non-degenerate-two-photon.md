@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2506.07384", "general-bsv-driven-hhg-quantum-20260726", "压缩态", "强场超快", "强场超快光谱", "强场驱动", "量子几何", "非线性光学"]
 source_raw: "2025-2506.07384-enhancing-measurement-precision-of-non-degenerate-two-photon.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

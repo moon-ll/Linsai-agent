@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2506.22856", "general-attosecond-streaking-20260822", "强场泵浦-探测", "强场电离", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2506.22856-experimental-cross-sections-for-k-shell-ionization-by-electr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

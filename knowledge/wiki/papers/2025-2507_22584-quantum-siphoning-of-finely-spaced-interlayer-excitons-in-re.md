@@ -6,7 +6,7 @@ updated: "2026-10-25T19:00:46Z"
 tags: []
 related: ["二次谐波产生", "光致相变", "强场泵浦-探测", "强场超快", "强场驱动", "莫尔超晶格", "谷极化", "赝磁场", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2025-2507.22584-quantum-siphoning-of-finely-spaced-interlayer-excitons-in-re.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["quantum metric", "三步模型", "亚周期电子动力学", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2015-1502.07422-spectrally-resolved-spatiotemporal-features-of-quantum-paths.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

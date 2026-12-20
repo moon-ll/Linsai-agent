@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2503.20161", "Giant Second-Harmonic Generation in 3R-MoS2/MLM Hybrid Metasurfaces Cavities", "general-mos2-20260905", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "相位匹配", "莫尔超晶格", "量子几何"]
 source_raw: "2026-2606.26751-giant-second-harmonic-generation-in-3r-mos2mlm-hybrid-metasu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2410.11541", "dmft", "交变磁体", "固体HHG", "强场驱动", "量子几何", "量子输运"]
 source_raw: "2024-2410.11541-dependence-of-high-harmonic-generation-in-twisted-bilayer-gr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2605.23534", "2605.28236", "Berry 曲率", "Symmetry breaking by quantum light in solid-state high-harmonic generation", "bright squeezed vacuum", "交变磁体", "位移电流", "压缩态", "压缩态光场", "固体HHG", "固体中通过光子路径实现可编程高次谐波发射", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "阿秒脉冲合成", "非线性光学"]
 source_raw: "2026-2605.28236-symmetry-breaking-by-quantum-light-in-solid-state-high-harmo.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "Multiplet-Selective Photoelectron Diffraction from an Altermagnet"
 type: "papers"
 created: "2026-09-29T18:54:25Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["papers", "altermagnet", "photoelectron-diffraction", "multiplet", "CrSb", "strong-field-adjacent"]
-related: ["CrSb", "altermagnetism", "arpes", "multiplet-resolved PES", "photoelectron diffraction", "real-space magnetic imaging", "交变磁体", "强场超快", "强场超快光学", "泵浦探测", "自由电子激光"]
+related: ["CrSb", "altermagnetism", "arpes", "multiplet-resolved PES", "photoelectron diffraction", "real-space magnetic imaging", "交变磁体", "强场超快", "强场超快光学", "泵浦探测", "自旋劈裂", "自由电子激光"]
 source_raw: "2026-2605.31531-multiplet-selective-photoelectron-diffraction-from-an-alterm.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -77,5 +77,6 @@ review_status: "pending"
 - [[强场超快]]
 - [[强场超快光学]]
 - [[泵浦探测]]
+- [[自旋劈裂]]
 - [[自由电子激光]]
 <!-- /linsai-wikilinks -->

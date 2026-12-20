@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2609.02466", "Berry 曲率", "arpes", "dmft", "三步模型", "交变磁体", "固体HHG", "强关联体系", "强场驱动", "莫尔超晶格", "量子几何", "量子几何反演", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2609.02466-prominent-dimensional-effects-on-high-order-harmonic-generat.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

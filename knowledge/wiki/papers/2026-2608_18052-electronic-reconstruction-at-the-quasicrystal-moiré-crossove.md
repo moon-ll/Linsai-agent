@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2608.18052", "Berry 曲率", "general-moire-strong-field-probe-20260726", "光致反常霍尔效应", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "莫尔超晶格", "量子几何", "量子度规", "量子输运", "阿秒瞬态吸收"]
 source_raw: "2026-2608.18052-electronic-reconstruction-at-the-quasicrystal-moiré-crossove.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

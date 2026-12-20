@@ -134,12 +134,6 @@ merged_from: ["wiki/papers/2026-2609_27742-order-dependent-modification-of-high-
 
 ## 核心要点
 
-### 主要发现
-- **反直觉的增强效应**：当环境耦合谱密度的截断频率 $\omega_c$ 超过系统能级间距时，热浴耦合**不是单纯压制**谐波效率，反而可以**增强**谐波产额。
-- **机制归属**：增强源自 Lamb shift 引起的**剧烈能级涨落**（level fluctuations）——而非通常所认为的纯耗散通道。
-- **Order 依赖性**：环境对 HHG 的影响**显著依赖于谐波阶次**，低阶与高阶谐波表现出明显不同的响应行为。
-- **理论框架**：使用 Lindblad master equation 处理二能级系统与热浴的偶极-偶极耦合。
-
 ### 方法亮点
 - **Lindblad + 偶极-偶极耦合**的设定，比常见的纯退相干速率（pure dephasing rate）模型更微观，因为它把 bath 的谱结构 $\omega_c$ 作为显式参数。
 - **明确区分 Lamb shift 与 dissipation**——这是 Jaynes-Cummings / spin-boson 文献中常见的拆分视角，但**很少被带入强场 HHG 的讨论**。
@@ -230,12 +224,18 @@ Direct hit on the decoherence/dissipation module of solid-HHG theory that projec
 Lindblad master equation with explicit separation of Lamb-shift Hamiltonian from dissipator; interaction-picture Bessel expansion of the off-diagonal density matrix element mapping sideband channels to harmonic orders; instantaneous-eigenfrequency fluctuation-spectrum analysis of H_LS(t)
 
 ### 主要发现与核心结论（Main Results）
-
 - Switching threshold at omega_c ~ Delta_E: bath spectral-density cutoff below the level spacing gives suppression, above it gives enhancement - the environment is not always a sink
 - Lamb shift alone reproduces the full threshold behavior (control calculation with dissipator set to zero); dissipator alone gives pure monotonic suppression at all omega_c
 - Lamb shift oscillates at even multiples of the driving frequency (0, +/-2omega, +/-4omega...) because it inherits the instantaneous eigenfrequency omega(t) = sqrt((Delta_E)^2 + 4|d|^2|E(t)|^2) which contains only even harmonics of the field
 - Sideband picture: Lamb-shift modulation at 2m*omega shifts the n-th harmonic response to (n-2m)-th order channels (Bessel-function coefficients); higher harmonics have more sideband channels so gain grows with order - explains order-selective enhancement
 - Order-dependent nonmonotonicity: low harmonics (5,7,9) rise monotonically with coupling eta; high harmonics (11,13,15) first rise then fall as dissipation overtakes the Lamb-shift gain
+
+补充说明（去重合并自重复段）：
+- **反直觉的增强效应**：当环境耦合谱密度的截断频率 $\omega_c$ 超过系统能级间距时，热浴耦合**不是单纯压制**谐波效率，反而可以**增强**谐波产额。
+- **机制归属**：增强源自 Lamb shift 引起的**剧烈能级涨落**（level fluctuations）——而非通常所认为的纯耗散通道。
+- **Order 依赖性**：环境对 HHG 的影响**显著依赖于谐波阶次**，低阶与高阶谐波表现出明显不同的响应行为。
+- **理论框架**：使用 Lindblad master equation 处理二能级系统与热浴的偶极-偶极耦合。
+
 
 ### 潜在研究方向（Future Directions）
 

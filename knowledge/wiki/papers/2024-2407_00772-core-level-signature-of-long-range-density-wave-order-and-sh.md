@@ -2,9 +2,9 @@
 title: "Core-level signature of long-range density-wave order and short-range excitonic correlations probed by attosecond broadband spectroscopy"
 type: "papers"
 created: "2026-11-23T04:53:53Z"
-updated: "2026-11-23T05:00:39Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["attosecond-spectroscopy", "core-level", "CDW", "TiSe2", "excitonic-correlation", "ultrafast-dynamics"]
-related: ["1T-TiSe2 CDW", "强场超快", "强场驱动", "激子-声子耦合", "阿秒瞬态吸收", "非平衡相变"]
+related: ["1T-TiSe2 CDW", "TDDFT", "强场超快", "强场驱动", "激子-声子耦合", "阿秒瞬态吸收", "非平衡相变"]
 source_raw: "2024-2407.00772-core-level-signature-of-long-range-density-wave-order-and-sh.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -43,6 +43,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[1T-TiSe2 CDW]]
+- [[TDDFT]]
 - [[强场超快]]
 - [[强场驱动]]
 - [[激子-声子耦合]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "Co", "Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn", "Effect of biquadratic magnetic exchange interaction in the 2D antiferromagnets MPS3 (M=Mn, Fe, Co, Ni)", "Fe", "MnPS3", "Ni)", "TDDFT", "dmft", "general-berry-mnps3-rashba-20260816", "反铁磁自旋电子学", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "精确对角化", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2404.14553-effect-of-biquadratic-magnetic-exchange-interaction-in-the-2.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

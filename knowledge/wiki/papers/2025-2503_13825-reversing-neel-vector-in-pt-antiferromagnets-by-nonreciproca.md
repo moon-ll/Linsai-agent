@@ -2,9 +2,9 @@
 title: "Reversing Néel Vector in PT-Antiferromagnets by Nonreciprocal Light Scattering"
 type: "papers"
 created: "2026-11-20T05:08:23Z"
-updated: "2026-11-20T05:28:31Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["反铁磁", "Néel矢量翻转", "非互易光散射", "Floquet工程", "第一性原理"]
-related: ["CrI3", "MnBi2Te4", "PT对称反铁磁", "general-floquet-20261107", "光控磁序", "强场超快", "强场超快光学", "拓扑磁体"]
+related: ["CrI3", "MnBi2Te4", "PT对称反铁磁", "general-floquet-20261107", "光控磁序", "反铁磁自旋电子学", "强场超快", "强场超快光学", "拓扑磁体"]
 source_raw: "2025-2503.13825-reversing-neel-vector-in-pt-antiferromagnets-by-nonreciproca.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -64,6 +64,7 @@ review_status: "pending"
 - [[PT对称反铁磁]]
 - [[general-floquet-20261107]]
 - [[光控磁序]]
+- [[反铁磁自旋电子学]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[拓扑磁体]]

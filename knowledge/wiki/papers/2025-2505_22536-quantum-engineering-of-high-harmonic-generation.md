@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2505.22536", "Quantum engineering of high harmonic generation", "三步模型", "亮压缩真空", "压缩态", "压缩真空态", "固体HHG", "强场超快", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "阿秒科学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2505.22536-quantum-engineering-of-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

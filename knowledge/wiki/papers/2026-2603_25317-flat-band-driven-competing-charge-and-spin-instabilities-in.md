@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2603.25317", "CrSb", "交变磁体", "强场超快", "强场驱动", "电荷密度波", "相干声子"]
 source_raw: "2026-2603.25317-flat-band-driven-competing-charge-and-spin-instabilities-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -110,6 +110,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+动量空间电子波函数约束可产生平带、增强态密度与相互作用，导致自旋、电荷、晶格自由度强纠缠。本文要证明交错磁体 CrSb 实现这一情景，并研究其电荷序涨落。
+
+## 研究背景
+
+交错磁体中电荷序与自旋序的竞争关系尚不清楚；需探测近邻磁转变的电荷涨落。
+
+## 研究方法
+
+作者研究交错磁体 CrSb，发现布里渊区 M 点 q*=(1/2,1/2,0) 的短程电荷序涨落在 Néel 温度 TN 之上持续存在，进入磁有序相后塌缩；考察 TN 处 q* 声子色散的 Kohn 类反常。
+
+## 主要发现与核心结论
+
+CrSb 中 M 点短程电荷序涨落 persisting 到 TN 以上，进入磁有序相后塌缩，揭示电荷序与自旋序直接而稳健的竞争；TN 处 q* 声子色散出现明显 Kohn 类反常，标志磁转变附近强电子—声子耦合。
+
+## 潜在研究方向
+
+该工作揭示交错磁体中电荷—自旋序竞争；后续可实验探测涨落并推广到其他交错磁体。
+
 ## 关联概念
 
 - [[2603.25317]]

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["TDSE", "亮压缩真空", "压缩态", "强场电离", "强场超快", "强场驱动", "明亮压缩真空", "明亮压缩真空（BSV）", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2604.03482-learning-high-dimensional-quantum-entanglement-through-physi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -127,6 +127,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+高增益自发参量下转换（SPDC）产生具高维纠缠的明亮压缩真空，但其输出本质多模且非微扰，完整（径向×方位角）模式表征是主要计算瓶颈。本文提出物理引导深度神经网络重建源的模式指纹。
+
+## 研究背景
+
+需要高效重建高维径向/方位角关联签名；纯数据驱动缺乏物理一致性。
+
+## 研究方法
+
+作者提出 FiLM 调制的卷积架构（OAMNet）预测联合 (m,l) 分布；用混合损失耦合数据驱动指标（JSD、KL、MSE、Wasserstein）与软 OAM 守恒项，提供物理一致解的归纳偏置；在高增益区评估。
+
+## 主要发现与核心结论
+
+方法实现高保真重建（平均 JSD 1.96×10⁻³、WEMD 1.54×10⁻³、KL 7.85×10⁻³），速度约提升 128 倍；软 OAM 守恒正则化在不把完整动力学作为硬约束下引导物理一致解。
+
+## 潜在研究方向
+
+该工作为高增益 SPDC 模式表征提供高效工具；后续可实验验证并推广到更高维纠缠。
+
 ## 关联概念
 
 - [[TDSE]]

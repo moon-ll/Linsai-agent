@@ -6,7 +6,7 @@ updated: "2026-10-25T18:58:57Z"
 tags: []
 related: ["层间耦合", "强场驱动", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2024-2410.02973-resolving-polarization-switching-pathways-of-sliding-ferroel.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

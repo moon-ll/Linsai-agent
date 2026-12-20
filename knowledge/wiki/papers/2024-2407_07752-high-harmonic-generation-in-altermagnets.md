@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2407.07752", "general-order-parameter-ultrafast-readout-20260727", "quantum metric", "三步模型", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2407.07752-high-harmonic-generation-in-altermagnets.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

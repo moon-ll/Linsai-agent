@@ -6,7 +6,7 @@ updated: "2026-11-15T21:22:39Z"
 tags: []
 related: ["Berry 曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体HHG", "强场电离", "强场超快", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2023-2305.03921-efficient-high-harmonic-generation-in-nonlinear-photonic-moi.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

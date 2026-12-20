@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2405.12575", "CrSb", "PLAN", "arpes", "交变磁体", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "层间耦合", "强场驱动", "自旋劈裂", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2024-2405.12575-three-dimensional-mapping-of-the-altermagnetic-spin-splittin.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -94,6 +94,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+寻找费米能级附近大劈裂的交错磁材料必须进行三维 k 空间 mapping——CrSb 中交错磁劈裂的大小与对称性需实验测定。
+
+## 研究背景
+
+交错磁体的三维动量依赖自旋劈裂难以用常规二维测量刻画。
+
+## 研究方法
+
+用同步辐射 ARPES、自旋分辨 ARPES 与模型计算，对 CrSb 做系统三维 k 空间 mapping，测量费米能级附近劈裂（约 1.0 eV），验证体相 g 波交错磁性与自旋极化，紧束缚模型分析劈裂起源。
+
+## 主要发现与核心结论
+
+在 CrSb 费米能级附近发现高达约 1.0 eV 的交错磁劈裂，三维 mapping 明确揭示 g 波交错磁对称与节点面，自旋分辨 ARPES 验证劈裂带自旋极化；大劈裂源于 Sb 离子介导的强第三近邻 hopping；与 MnTe 相比 CrSb 自旋沿 c 轴、消除面内畴导致的多重劈裂，便于清晰识别。
+
+## 潜在研究方向
+
+该工作为交错磁劈裂的三维实验表征提供范例；后续可推广到其他体相交错磁体。
+
 ## 关联概念
 
 - [[2405.12575]]

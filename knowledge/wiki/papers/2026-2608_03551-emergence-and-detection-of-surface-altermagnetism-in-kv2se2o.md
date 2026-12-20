@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["CrSb", "PLAN", "arpes", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "泵浦探测", "自旋劈裂", "自旋泵浦", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2026-2608.03551-emergence-and-detection-of-surface-altermagnetism-in-kv2se2o.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -113,6 +113,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+如何在体相反铁磁 KV2Se2O 中理解表面涌现的交错磁及其独特实验信号，是本文理论问题。
+
+## 研究背景
+
+KV2Se2O 是 d 波交错磁候选；中子衍射显示其体相为反铁磁序，而光电子谱显示 d 波自旋劈裂，二者看似矛盾；表面交错磁概念可解释。
+
+## 研究方法
+
+论证体相反铁磁序的 KV2Se2O 的 (001) 表面呈现 d 波交错磁；预测一个关键实验特征——定域于表面、遵循 d 波交错磁对称的大非线性 Edelstein 响应。
+
+## 主要发现与核心结论
+
+表面 d 波交错磁完整解释中子衍射（体相 AFM）与光电子（d 波劈裂）的看似矛盾证据；预测大非线性 Edelstein 响应作为表面交错磁的实验标志；结论也适用于其它 Lieb 格点体系。
+
+## 潜在研究方向
+
+该概念扩展了探测反铁磁表面涌现交错磁的技术；后续可在 KV2Se2O 中检验 Edelstein 响应。
+
 ## 关联概念
 
 - [[CrSb]]

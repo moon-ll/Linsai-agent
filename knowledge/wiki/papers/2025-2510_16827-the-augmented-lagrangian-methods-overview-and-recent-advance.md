@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演", "量子度规"]
 source_raw: "2025-2510.16827-the-augmented-lagrangian-methods-overview-and-recent-advance.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -121,6 +121,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+大规模约束优化中增广拉格朗日函数如何统一构造，其理论与算法进展如何，是本文综述问题。
+
+## 研究背景
+
+大规模约束优化在科学、工程与工业计算中关键；Hestenes–Powell–Rockafellar 增广拉格朗日是许多算法核心，但不同变体缺统一构造视角。
+
+## 研究方法
+
+用 Moreau 包络为不同增广拉格朗日变体提供统一清晰的构造方法；综述 ALM 在凸/非凸情形的理论基础、成功案例与应用；讨论处理非凸约束、保证全局收敛到一/二阶驻点、非光滑凸问题的邻近操作与局部线性收敛率等进展。
+
+## 主要发现与核心结论
+
+以 Moreau 包络统一构造增广拉格朗日并把强对偶性推广到该函数；梳理 ALM 理论与算法最新进展（非凸约束、全局收敛、非光滑邻近算子）。
+
+## 潜在研究方向
+
+该综述可用于约束优化算法研究；后续可探索更高效实现。
+
 ## 关联概念
 
 - [[Berry 曲率]]

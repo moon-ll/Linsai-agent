@@ -2,9 +2,9 @@
 title: "通过光波形控制的相对论激光–等离子体相互作用产生单个阿秒 XUV 脉冲：Thomson 背散射方案"
 type: "papers"
 created: "2026-11-05T10:50:34Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场超快光学", "相对论激光等离子体", "阿秒XUV", "Thomson背散射", "电子镜"]
-related: ["Thomson背散射", "孤立阿秒XUV脉冲", "强场超快", "强场超快光学", "波形控制", "激光波形控制", "相对论电子镜", "紧凑型阿秒光源"]
+related: ["Thomson背散射", "孤立阿秒XUV脉冲", "孤立阿秒脉冲", "强场超快", "强场超快光学", "波形控制", "激光波形控制", "相对论电子镜", "紧凑型阿秒光源"]
 source_raw: "2025-2507.16949-single-attosecond-xuv-pulse-via-light-wave-controlled-relati.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -90,6 +90,7 @@ review_status: "pending"
 
 - [[Thomson背散射]]
 - [[孤立阿秒XUV脉冲]]
+- [[孤立阿秒脉冲]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[波形控制]]

@@ -6,7 +6,7 @@ updated: "2026-11-08T05:06:55Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学", "Floquet工程", "valleytronics", "jacutingaite", "Dirac材料", "谷过滤", "散射理论", "圆偏光驱动"]
 related: ["Floquet engineering of spin-valley selective transport in jacutingaite", "Floquet工程", "Floquet工程实现jacutingaite中自旋-谷选择性输运", "Floquet理论", "Floquet边带", "Landauer输运", "arpes", "floquet-engineering", "光场调控能带", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "能谷极化", "能谷电子学", "谷极化", "谷电子学", "贝里相位", "贝里联络", "非共振驱动"]
 source_raw: "2026-2608.24533-floquet-engineering-of-spin-valley-selective-trans.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -26,15 +26,6 @@ merged_from: ["wiki/papers/2608.24533.md", "wiki/papers/2026-260824533-floquet-e
 2. **四通道（spin × valley）选择性 ≠ 二通道（α-T3 的 valley-only）**——Jacutingaite 的 Kane-Mele 型自旋轨道耦合 ηs_z λ_so 把"自旋"和"能谷"耦合起来，使圆极化光能同时产生**真正的自旋极化**，这是 spin-degenerate 模型所没有的。这一点对我设计自旋-能谷分辨的 HHG 或阿秒探测至关重要。
 3. **空间局域驱动是关键**——论文反复强调：只照射 barrier、保留 leads 不动，是产生能谷/自旋选择性的根源。若均匀照射整个结，界面质量失配消失，选择性也随之消失。这给我做"强场局域修饰 vdW 异质结"提供了清晰的工程思路。
 4. **可与交变磁/莫尔体系交叉**——V_z 与 m_s 联手调控的 Dirac 质量项框架，可以移植到 altermagnetic 或 moiré 系统中，研究 Floquet 对称破缺序的调控。
-
-## 研究问题（Research Question）
-论文要回答的核心问题是：**当一个二维 Kane-Mele 量子自旋霍尔（QSH）绝缘体（单层 jacutingaite, Pt₂HgSe₃）的"结区"被非共振圆极化光照射、而电极保持未被驱动时，能否实现可调谐的、近完美的自旋-能谷选择性输运？**
-
-具体拆解为四个子问题：
-- Floquet 光子修饰（photon dressing）如何重整 Dirac 质量项并产生能谷相关的质量分裂？
-- 通过 (V_z, m_s, A_0, L) 这些旋钮，能否在某一通道实现近单位 valley 极化 (|P_v| ≃ 100%) 与显著的自旋极化 (|P_s| ∼ 70%)？
-- 这种选择性是单通道过滤、阈值过滤还是几何（Fabry-Pérot）过滤？
-- 自旋与能谷极化能否**独立切换主导通道**？由哪些参数控制切换？
 
 ## 研究背景（Background）
 **学术脉络：**
@@ -57,6 +48,14 @@ merged_from: ["wiki/papers/2608.24533.md", "wiki/papers/2026-260824533-floquet-e
 - 现有 Floquet 工作大多假设均匀驱动或理想化协议
 - 实际器件往往是**空间不均匀**：未驱动的 leads 接被驱动的 barrier
 - 在 jacutingaite 上系统研究光 + gating + 交换场三者的耦合是空白
+
+补充说明（去重合并自重复段）：
+直接命中 lightwave valleytronics 主线的 Floquet 输运分支. (1) 课题 D 的方法学近邻: 本文的'photon-dressed 谷依赖质量'是光控谷自由度的静态 (高频) 极限;
+林赛课题 D 的 valley-selective sigma_solid 是瞬态 (亚周期) 极限——同一物理 (圆偏振光 x 谷) 在两个时间尺度的表现, 课题 D 的理论框架里 Floquet 极限应该作为低频边界情形检查. (2) 光波电子学的器件化素材: 林赛 PHz/lightwave 方向若考虑'光控谷阀'器件叙事, 本文提供参数空间 (Pv~100%) 和材料平台 (jacutingaite 三难权衡最优)——连续波驱动即可, 是 lightwave 器件谱系里门槛最低的一档. (3) 选择性驱动架构 (只照势垒) 对林赛实验设计有直接借鉴: 强场实验中局部驱动 (避免全局损伤) 的思路. (4) agent 打 5 分偏低的原因是'DC 输运 + Floquet 理论'字面无强场关键词, 但'圆偏振光驱动谷选择'正是 lightwave valleytronics 核心——这是 10/13 关键词补丁覆盖不到的盲区 (Floquet engineering 不在 OPTICS_KEYWORDS 里), 值得把 floquet 加入关键词表. (5) 局限: 纯理论 (散射矩阵 + 高频展开);
+连续波假设 (与超快脉冲的衔接未做);
+无耗散/退相干;
+Morocco/Chile 组的理论工作, 实验合作网络待观察.
+
 
 ## 研究方法（Methods）
 **材料体系：** 单层 Pt₂HgSe₃，buckled honeycomb 晶格，本征 Kane-Mele SOC ηs_z λ_so。
@@ -113,8 +112,13 @@ $$\Delta_{\eta s_z}^{\text{eff}}(x) = \Delta_{\eta s_z} + \eta \lambda_\omega(x)
 - Landauer-Büttiker 电导：G_ηsz(E_F) = (e²/h) ∫(dk_y/2π) T_ηsz(E_F, k_y)
 - Floquet 工程仅施加于 barrier；leads 维持平衡态质量 Δ_ηsz
 
-## 主要发现与核心结论
+补充说明（去重合并自重复段）：
+- 选择性驱动架构: 只照势垒不照 leads——避免整个器件的 Floquet 加热/退相干, 高频展开干净适用. 对光驱动器件设计有普遍意义.
+- photon-dressed 谷质量 + 三质量项 (photon + Vz + ms) 联合调控: 光致 + 电致 + 磁致质量项的正交叠加——谷/自旋通道的四通道 (K up/down, K' up/down) 独立寻址.
+- 势垒宽度作为几何共振旋钮: Fabry-Perot 相位的通道依赖性让 L 成为设计参数——几何 + 光 + 电 + 磁四旋钮的过滤器设计空间.
 
+
+## 主要发现与核心结论
 **1. 光子修饰产生 valley 反号质量分裂**
 λ_ω 项进入 Δ_eff 时携带因子 η，导致在 K 与 K' 谷的 barrier Dirac 质量方向相反。这意味着两个谷的传播阈值（threshold）被劈裂开来。
 
@@ -158,16 +162,13 @@ Jacutingaite 的 Kane-Mele 形式 ηs_z λ_so 把自旋和能谷绑定，允许�
 - 光必须**空间局域**于 barrier 才有过滤功能
 - 实验上可通过中红外场的近场/极化激元聚焦技术 [48, 49] 在 vdW 材料中实现 sub-wavelength 局域
 
-## 潜在研究方向（Future Directions）
-**1. 理论局限性**
-- 仅考虑**非共振 + 高频极限**（van Vleck 展开至 1/ω 阶）；低频、共振、Floquet 共振产生的 photon-assisted tunneling 多光子过程均未涉及
-- 仅取了一个代表性光子能量 ℏω = 0.31 eV，未扫描 ω 与 A_0 联合参数空间
-- 散射是弹性的（Landauer-Büttiker），未包含电子-电子散射、声子辅助、无序
-- 假设理想平面结、理想圆极化光、零温
-- 没有第一性原理材料参数拟合（λ_so = 81.2 meV 来自 [31,32,43]）
-
-**2. 物理上未解答的问题**
-- **时间分辨动力学**：本文的高频极限只描述"准静态有效 Hamiltonian"，真实的非绝热
+补充说明（去重合并自重复段）：
+- 光子修饰质量项机制: 离共振圆偏振光在 K/K' 谷以相反符号移动有效势垒 Dirac 质量——传播阈值在两谷反向移动, 产生'一个谷传播另一个谷倏逝'的窗口. 这是谷选择性的第一来源.
+- 通道依赖 Fabry-Perot: 有限势垒宽度让传播通道积累相位 q*eta*sz*x*L, 共振条件依赖自旋-谷通道——势垒成为通道依赖的法布里-珀罗腔, 宽度 L 是几何旋钮 (目标通道共振 + 竞争通道失谐).
+- 近完美过滤性能: |Pv| ~ 100% (近完美谷过滤) + |Ps| ~ 70% (显著自旋极化) 的宽参数窗口——比常规 TMD 谷阀方案更极端的极化度.
+- 三旋钮切换: 驱动幅度 A0 (主要设谷对比) / 交错势 Vz / 交换场 ms (切换自旋主导)——(ms, Vz) 参数地图总结全部工作点.
+- 角平均后仍存活: ky 积分的 Landauer 电导保留清晰谷/自旋对比——不是完美角度选择的假象, 器件级可用.
+- Jacutingaite 平台价值: 0.5 eV QSH 带隙 + 空气稳定 + 机械可剥离——Floquet 工程在'大带隙拓扑绝缘体'上的首个输运方案 (此前的 Floquet 输运多在 graphene/silicene 小带隙平台).
 
 
 ## 研究方法（方法卡）
@@ -206,35 +207,34 @@ Jacutingaite 的 Kane-Mele 形式 ηs_z λ_so 把自旋和能谷绑定，允许�
 ## 深度解析
 
 ### 研究问题（Research Question）
-
 Gap: QSH (量子自旋霍尔) 平台长期存在带隙-稳定性-工艺性三难权衡——HgTe/InAs 带隙小限低温, WTe2 空气敏感, bismuthene 带隙大但只能外延生长不可剥离. Jacutingaite (Pt2HgSe3) 预言带隙 ~0.5 eV + 天然 vdW 晶体 + 空气稳定 + STM/ARPES 实验支持大带隙 QSH——三者权衡的最优候选, 但其光驱动输运工程未开发. Contributions: 研究单层 jacutingaite 隧道结输运——只有势垒区被离共振圆偏振光照射 (leads 不驱动). 高频 regime 下驱动势垒归约为有效静态 Dirac Hamiltonian, 带 photon-dressed 的谷依赖质量项. 加交错子格势 Vz 和衬底交换场 ms 两个额外可调质量项. 散射理论计算自旋/谷分辨透射反射 + Landauer 电导. 光子修饰以相反符号移动 K/K' 的势垒 Dirac 质量, 诱导传播阈值劈裂; 有限势垒宽度产生通道依赖的 Fabry-Perot 干涉 (相位 q*eta*sz*x*L). 宽参数窗口近完美谷过滤 (|Pv| ~ 100%) + 显著自旋极化 (|Ps| ~ 70%), 驱动幅度 A0/Vz/ms 可切换主导极化.
 
-### 研究背景（Background）
+补充说明（去重合并自重复段）：
+论文要回答的核心问题是：**当一个二维 Kane-Mele 量子自旋霍尔（QSH）绝缘体（单层 jacutingaite, Pt₂HgSe₃）的"结区"被非共振圆极化光照射、而电极保持未被驱动时，能否实现可调谐的、近完美的自旋-能谷选择性输运？
+具体拆解为四个子问题：
+- Floquet 光子修饰（photon dressing）如何重整 Dirac 质量项并产生能谷相关的质量分裂？
+- 通过 (V_z, m_s, A_0, L) 这些旋钮，能否在某一通道实现近单位 valley 极化 (|P_v| ≃ 100%) 与显著的自旋极化 (|P_s| ∼ 70%)？
+- 这种选择性是单通道过滤、阈值过滤还是几何（Fabry-Pérot）过滤？
+- 自旋与能谷极化能否**独立切换主导通道**？由哪些参数控制切换？
 
-直接命中 lightwave valleytronics 主线的 Floquet 输运分支. (1) 课题 D 的方法学近邻: 本文的'photon-dressed 谷依赖质量'是光控谷自由度的静态 (高频) 极限; 林赛课题 D 的 valley-selective sigma_solid 是瞬态 (亚周期) 极限——同一物理 (圆偏振光 x 谷) 在两个时间尺度的表现, 课题 D 的理论框架里 Floquet 极限应该作为低频边界情形检查. (2) 光波电子学的器件化素材: 林赛 PHz/lightwave 方向若考虑'光控谷阀'器件叙事, 本文提供参数空间 (Pv~100%) 和材料平台 (jacutingaite 三难权衡最优)——连续波驱动即可, 是 lightwave 器件谱系里门槛最低的一档. (3) 选择性驱动架构 (只照势垒) 对林赛实验设计有直接借鉴: 强场实验中局部驱动 (避免全局损伤) 的思路. (4) agent 打 5 分偏低的原因是'DC 输运 + Floquet 理论'字面无强场关键词, 但'圆偏振光驱动谷选择'正是 lightwave valleytronics 核心——这是 10/13 关键词补丁覆盖不到的盲区 (Floquet engineering 不在 OPTICS_KEYWORDS 里), 值得把 floquet 加入关键词表. (5) 局限: 纯理论 (散射矩阵 + 高频展开); 连续波假设 (与超快脉冲的衔接未做); 无耗散/退相干; Morocco/Chile 组的理论工作, 实验合作网络待观察.
-
-### 研究方法（Methods）
-
-- 选择性驱动架构: 只照势垒不照 leads——避免整个器件的 Floquet 加热/退相干, 高频展开干净适用. 对光驱动器件设计有普遍意义.
-- photon-dressed 谷质量 + 三质量项 (photon + Vz + ms) 联合调控: 光致 + 电致 + 磁致质量项的正交叠加——谷/自旋通道的四通道 (K up/down, K' up/down) 独立寻址.
-- 势垒宽度作为几何共振旋钮: Fabry-Perot 相位的通道依赖性让 L 成为设计参数——几何 + 光 + 电 + 磁四旋钮的过滤器设计空间.
-
-### 主要发现与核心结论（Main Results）
-
-- 光子修饰质量项机制: 离共振圆偏振光在 K/K' 谷以相反符号移动有效势垒 Dirac 质量——传播阈值在两谷反向移动, 产生'一个谷传播另一个谷倏逝'的窗口. 这是谷选择性的第一来源.
-- 通道依赖 Fabry-Perot: 有限势垒宽度让传播通道积累相位 q*eta*sz*x*L, 共振条件依赖自旋-谷通道——势垒成为通道依赖的法布里-珀罗腔, 宽度 L 是几何旋钮 (目标通道共振 + 竞争通道失谐).
-- 近完美过滤性能: |Pv| ~ 100% (近完美谷过滤) + |Ps| ~ 70% (显著自旋极化) 的宽参数窗口——比常规 TMD 谷阀方案更极端的极化度.
-- 三旋钮切换: 驱动幅度 A0 (主要设谷对比) / 交错势 Vz / 交换场 ms (切换自旋主导)——(ms, Vz) 参数地图总结全部工作点.
-- 角平均后仍存活: ky 积分的 Landauer 电导保留清晰谷/自旋对比——不是完美角度选择的假象, 器件级可用.
-- Jacutingaite 平台价值: 0.5 eV QSH 带隙 + 空气稳定 + 机械可剥离——Floquet 工程在'大带隙拓扑绝缘体'上的首个输运方案 (此前的 Floquet 输运多在 graphene/silicene 小带隙平台).
 
 ### 潜在研究方向（Future Directions）
-
 - 实验验证路径: jacutingaite 隧道结 (已可剥离) + 离共振圆偏振驱动 (连续波激光即可, 不需要强场)——比强场 Floquet 实验门槛低.
 - 高频近似的边界: 展宽到共振驱动 (光子能量接近带隙) 的全 Floquet 输运——含吸收/退相干的更真实图像.
 - 与林赛 lightwave 方向的衔接: 'photon-dressed 质量'是 Floquet 图像; 亚周期时域图像 (lightwave 驱动的瞬态质量调制) 是强场极限版本——两图像的交叉区间值得理论检查.
 - 拓扑保护输运: QSH 边态 + Floquet 谷过滤的组合 (边缘通道的光调控) 是下一层问题.
 - 材料对比: silicene/graphene 的 Floquet 谷过滤 vs jacutingaite 的带隙优势定量比较——性能/温度/稳定性三维评估.
+
+补充说明（去重合并自重复段）：
+**1. 理论局限性**
+- 仅考虑**非共振 + 高频极限**（van Vleck 展开至 1/ω 阶）；低频、共振、Floquet 共振产生的 photon-assisted tunneling 多光子过程均未涉及
+- 仅取了一个代表性光子能量 ℏω = 0.31 eV，未扫描 ω 与 A_0 联合参数空间
+- 散射是弹性的（Landauer-Büttiker），未包含电子-电子散射、声子辅助、无序
+- 假设理想平面结、理想圆极化光、零温
+- 没有第一性原理材料参数拟合（λ_so = 81.2 meV 来自 [31,32,43]）
+**2. 物理上未解答的问题**
+- **时间分辨动力学**：本文的高频极限只描述"准静态有效 Hamiltonian"，真实的非绝热
+
 
 ### 来源
 

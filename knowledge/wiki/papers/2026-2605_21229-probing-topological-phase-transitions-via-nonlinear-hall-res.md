@@ -2,9 +2,9 @@
 title: "Probing topological phase transitions via nonlinear Hall response in strained moire dice lattice"
 type: "papers"
 created: "2026-11-18T11:09:33Z"
-updated: "2026-11-18T11:20:36Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["非线性霍尔效应", "摩尔超晶格", "拓扑相变", "平带", "骰子晶格"]
-related: ["Berry 曲率", "SSH/Weyl物理", "Semenoff质量", "强场超快", "强场超快光学", "拓扑平带", "摩尔工程", "非线性霍尔效应"]
+related: ["Berry 曲率", "SSH/Weyl物理", "Semenoff质量", "强场超快", "强场超快光学", "拓扑平带", "摩尔工程", "谷极化", "非线性霍尔效应"]
 source_raw: "2026-2605.21229-probing-topological-phase-transitions-via-nonlinear-hall-res.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -41,18 +41,6 @@ review_status: "pending"
 - 原始材料：2026-2605.21229-probing-topological-phase-transitions-via-nonlinear-hall-res.md
 - 蒸馏时间：2026-11-18T11:09:33Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[SSH/Weyl物理]]
-- [[Semenoff质量]]
-- [[强场超快]]
-- [[强场超快光学]]
-- [[拓扑平带]]
-- [[摩尔工程]]
-- [[非线性霍尔效应]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +57,17 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF、confidence 有限）——非线性霍尔信号来自 Berry 曲率偶极还是其他机制待全文；「混合拓扑特征」具体定义（共存的不同拓扑不变量？）需确认；应变摩尔骰子晶格实验实现平台（冷原子/光学晶格/真实材料）未明；非线性霍尔能否推广为时间分辨探针跟踪相变超快动力学（本组最能切入的角度）待发展。
 **代表作**：arXiv:2605.21229（2026），Probing topological phase transitions via nonlinear Hall response in strained moire dice lattice（非线性霍尔作拓扑相变灵敏探针素材；ssh-weyl 提案引用）
 *方法卡回补 2026-11-18*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[SSH/Weyl物理]]
+- [[Semenoff质量]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[拓扑平带]]
+- [[摩尔工程]]
+- [[谷极化]]
+- [[非线性霍尔效应]]
+<!-- /linsai-wikilinks -->

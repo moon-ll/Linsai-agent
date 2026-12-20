@@ -2,9 +2,9 @@
 title: "交变磁绝缘体中的铁自旋化极化：多体耦合与可开关自旋积累"
 type: "papers"
 created: "2026-10-30T04:54:25Z"
-updated: "2026-10-31T11:46:47Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["交变磁绝缘体", "自旋积累", "多体模型", "强场超快光学"]
-related: ["交变磁体", "强场光学控制", "强场超快", "强场超快光学", "电荷极化", "自旋位移极化", "自旋积累", "铁性极化"]
+related: ["交变磁体", "强场光学控制", "强场超快", "强场超快光学", "电荷极化", "自旋位移极化", "自旋劈裂", "自旋积累", "铁性极化"]
 source_raw: "2025-2510.18973-generating-ferro-spinetic-polarizations-in-altermagnetic-ins.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -107,6 +107,7 @@ review_status: "pending"
 - [[强场超快光学]]
 - [[电荷极化]]
 - [[自旋位移极化]]
+- [[自旋劈裂]]
 - [[自旋积累]]
 - [[铁性极化]]
 <!-- /linsai-wikilinks -->

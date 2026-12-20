@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2502.00849", "Berry 曲率", "TDDFT", "dmft", "general-order-parameter-ultrafast-readout-20260727", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑磁体", "时变密度泛函理论", "有限尺寸效应", "精确对角化", "莫尔超晶格", "贝里相位", "量子几何", "量子度规"]
 source_raw: "2025-2502.00849-nonclassical-dynamics-of-néel-vector-and-magnetization-accom.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

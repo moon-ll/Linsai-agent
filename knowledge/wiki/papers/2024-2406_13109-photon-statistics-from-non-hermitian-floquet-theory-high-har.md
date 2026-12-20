@@ -6,7 +6,7 @@ updated: "2026-10-25T18:58:34Z"
 tags: []
 related: ["强场驱动", "莫尔超晶格", "载波包络相位", "量子几何", "量子度规", "阿秒科学", "非线性光学"]
 source_raw: "2024-2406.13109-photon-statistics-from-non-hermitian-floquet-theory-high-har.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -116,6 +116,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+能否从经典计算得到高次谐波谱（HGS）、阈上电离（ATI）与红外光子数分布这三种测量的统一机制，而无需电磁场量子化，是本文理论问题。
+
+## 研究背景
+
+从经典计算获得光的量子性质似为矛盾；HGS、ATI 与光子数分布三者是否共享统一机制尚待阐明。
+
+## 研究方法
+
+推导由光子统计计算原子与强激光场作用的 HGS 与 ATI 谱的条件；用非厄米理论模拟识别 HHG/ATI 谱与湮灭泵浦光子（后选择）之间的对应关系；论证 XUV 探测器测得的 HGS 与 ATI 谱可由监测红外吸收光子的涨落得到。
+
+## 主要发现与核心结论
+
+给出无需场量子化的统一机制：HGS、ATI 与红外光子数分布由同一机制支配；在非厄米模拟中识别对应关系区间；表明可通过监测红外吸收光子涨落获得 HGS 与 ATI 谱。
+
+## 潜在研究方向
+
+该结果重新审视强场过程的量子/经典边界；后续可在实验上验证光子涨落关联。
+
 ## 关联概念
 
 - [[强场驱动]]

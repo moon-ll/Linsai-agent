@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "general-quantum-geometry-inversion-20260726", "强场驱动", "量子几何", "量子几何反演", "量子几何张量", "量子度规"]
 source_raw: "2026-2608.22384-laughlin-quasihole-geometry-from-a-single-snapshot-ensemble.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -120,6 +120,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+在一个基底下测得的概率分布能否确定复杂量子几何——对格点 Laughlin 准空穴，答案是肯定的，本文研究其重构，是本文问题。
+
+## 研究背景
+
+量子度规与 Berry 曲率的实验测定通常需多基底测量。
+
+## 研究方法
+
+论证在一个通用参考位置的精确占据律加上已知解析准空穴因子可确定完整复 Gram 核；有限快照系综在无需制备家族其他成员下估计该核，从而确定有限距离重叠、Bargmann 相位、量子度规与 Berry 曲率；用 Nielsen-Cirac-Sierra 态精确枚举演示，并分析 Rényi-2 散度给出的统计范围。
+
+## 主要发现与核心结论
+
+格点 Laughlin 准空穴的单基底占据测量结合解析结构可重构完整复量子几何（度规与 Berry 曲率），有限快照即可实现（数值演示）；该族被约束在维数随粒子数至多线性增长的精确投影子空间，Rényi-2 散度设定统计范围，非简并点处占据读出达到局域单拷贝多参数信息界。
+
+## 潜在研究方向
+
+该方法可用于冷原子/量子模拟中量子几何的单基底测量；后续可推广到更多拓扑态。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-10-24T10:59:37Z"
 tags: []
 related: ["2601.17201", "FROG", "general-attosecond-streaking-20260822", "强场超快", "强场驱动", "相位匹配", "相干控制", "阿秒条纹相机"]
 source_raw: "2026-2601.17201-remote-dispersion-scan-transformer-network-retrieval-of-ultr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "利用色散傅里叶变换探测超快脉冲的强度噪声"
 type: "papers"
 created: "2026-10-14T04:50:52Z"
-updated: "2026-10-31T11:44:44Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["色散傅里叶变换", "超快脉冲诊断", "强度噪声", "单次脉冲测量", "噪声标定"]
-related: ["general-mos2-20260905", "√N 标度律", "单次脉冲频谱测量", "强场电离", "强场超快", "强场超快光学", "强场超快光学噪声表征", "色散傅里叶变换 (DFT)", "阿秒瞬态吸收"]
+related: ["general-mos2-20260905", "√N 标度律", "单次脉冲频谱测量", "强场电离", "强场超快", "强场超快光学", "强场超快光学噪声表征", "色散傅里叶变换 (DFT)", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2025-2503.12646-probing-intensity-noise-in-ultrafast-pulses-using-the-disper.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -80,4 +80,5 @@ review_status: "pending"
 - [[强场超快光学噪声表征]]
 - [[色散傅里叶变换 (DFT)]]
 - [[阿秒瞬态吸收]]
+- [[非线性光学]]
 <!-- /linsai-wikilinks -->

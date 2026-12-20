@@ -6,7 +6,7 @@ updated: "2026-10-31T11:48:23Z"
 tags: []
 related: ["2025-250706805-wireless-energy-transfer-beamforming-optimiza", "光波电子学", "强场超快", "强场超快光学", "强场驱动", "量子几何"]
 source_raw: "2026-2507.06805-wireless-energy-transfer-beamforming-optimization-.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -205,6 +205,26 @@ merged_from: ["wiki/papers/2025-250706805-wireless-energy-transfer-beamforming-o
 *方法卡回补 2026-10-24*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+射频无线能量传输（WET）为物联网设备供电具前景，配备智能表面的功率信标（PB）可实现物理大、可重构阵列。本文要最小化配备无源智能发射表面（ITS）与数字波束成形馈源的 PB 的功耗，以服务多个单天线设备。
+
+## 研究背景
+
+PB 功耗建模需考虑功放非线性、ITS 控制功耗与馈源-ITS 空气接口损耗；所得优化问题因高功放、接收功率约束与移相器单位模约束而高度非线性非凸。
+
+## 研究方法
+
+建立含 Doherty 高功放非线性、ITS 控制功耗与空气接口损耗的功耗模型；用连续凸逼近（SCA）迭代求解联合优化数字预编码与 ITS 相位配置的凸子问题；提出保证初始化可行的算法以平衡收敛速度与解质量；与数字/混合波束成形基准架构比较。
+
+## 主要发现与核心结论
+
+所提 ITS 配备 PB 的功耗优于数字与混合波束成形基准；给出功耗随 RF 链与发射天线数的标度；即使 ITS 物理孔径不变，PB 也可通过功率分配在同一部署位置工作于近场或远场；初始化算法比随机初始化更可靠。
+
+## 潜在研究方向
+
+可实验验证 ITS-PB 架构的能效；可研究更多设备/更大阵列的扩展性；可优化近场/远场切换策略。
+
 ## 关联概念
 
 - [[2025-250706805-wireless-energy-transfer-beamforming-optimiza]]

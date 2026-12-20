@@ -6,7 +6,7 @@ updated: "2026-10-25T18:58:19Z"
 tags: []
 related: ["2404.14505", "TDDFT", "TDSE", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2024-2404.14505-reformulation-of-time-dependent-density-functional-theory-fo.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -134,6 +134,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Rabi 振荡长期被认为超出 TDDFT 模拟能力，是绝热近似在非微扰动力学失效的典型症状——能否重构 TDDFT 使绝热近似也能准确预测此类动力学，是本文问题。
+
+## 研究背景
+
+TDDFT 非平衡/非微扰动力学的绝热近似失效限制了其应用。
+
+## 研究方法
+
+重构 TDDFT，使其只需响应量，从而让泛函在接近基态的密度上取值（而非完全非微扰密度），使绝热近似能准确预测 Rabi 振荡；以模型 He 原子共振驱动局域激发与 LiCN 分子电荷转移为例验证。
+
+## 主要发现与核心结论
+
+重构使绝热近似可准确预测 Rabi 振荡等非微扰动力学，适用于任意实时动力学，在非平衡区'挽救'了 TDDFT；He 与 LiCN 例子验证有效性。
+
+## 潜在研究方向
+
+该重构可扩展到更广非平衡动力学；后续需在真实体系与强场条件验证。
+
 ## 关联概念
 
 - [[2404.14505]]

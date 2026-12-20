@@ -2,9 +2,9 @@
 title: "Variational surface matching for multichannel molecular photoionization"
 type: "papers"
 created: "2026-12-01T14:01:51Z"
-updated: "2026-12-01T14:15:10Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["论文精读", "强场非平衡态动力学", "多通道电离", "散射态计算", "光电子角分布"]
-related: ["ASTRA 程序", "Galerkin 方法", "TDDFT", "TDSE", "XCHEM 程序", "分子光电离", "强场电离"]
+related: ["ASTRA 程序", "Galerkin 方法", "TDDFT", "TDSE", "XCHEM 程序", "分子光电离", "强关联体系", "强场电离"]
 source_raw: "2026-2610.40953-variational-surface-matching-for-multichannel-mole.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -56,5 +56,6 @@ review_status: "pending"
 - [[TDSE]]
 - [[XCHEM 程序]]
 - [[分子光电离]]
+- [[强关联体系]]
 - [[强场电离]]
 <!-- /linsai-wikilinks -->

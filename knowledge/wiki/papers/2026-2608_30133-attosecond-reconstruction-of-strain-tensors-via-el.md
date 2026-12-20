@@ -6,12 +6,12 @@ updated: "2026-11-15T15:09:25Z"
 tags: ["deepxiv-论文库", "深度解析", "阿秒科学"]
 related: ["2608.30118", "Attosecond Reconstruction of Strain Tensors via Electronic Fingerprints", "固体HHG", "强场超快", "强场超快光学", "拍赫兹电子学", "相干声子", "瞬态吸收光谱", "能谷电子学", "阿秒瞬态吸收", "阿秒科学"]
 source_raw: "2026-2608.30133-attosecond-reconstruction-of-strain-tensors-via-el.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-09-25T15:44:06Z"
 merged_from: ["wiki/papers/2608.30133.md"]
 ---

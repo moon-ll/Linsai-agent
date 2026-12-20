@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2512.18397", "Berry 曲率", "arpes", "dmft", "general-moire-strong-field-probe-20260726", "quantum metric", "强场超快", "强场驱动", "拓扑边缘态", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2512.18397-momentum-resolved-spectral-functions-of-super-moiré-systems.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

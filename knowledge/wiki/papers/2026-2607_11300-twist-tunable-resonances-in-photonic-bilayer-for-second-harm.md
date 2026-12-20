@@ -6,7 +6,7 @@ updated: "2026-11-11T03:57:39Z"
 tags: []
 related: ["Twist tunable resonances in photonic bilayer for second harmonic generation", "二次谐波产生", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2607.11300-twist-tunable-resonances-in-photonic-bilayer-for-second-harm.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -107,6 +107,26 @@ proposals_citations: "{'general-tmd-bic-mie-anapole-20261107': ['adversarial-rev
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+扭转堆叠光子双层中的 moiré 结构可实现可控频率选择共振——能否用扭转可调共振在集成二维非线性晶体的光子双层中增强二次谐波产生（SHG），是本文问题。
+
+## 研究背景
+
+需要高效可调的非线性频率转换方案。
+
+## 研究方法
+
+用扭转可调共振在集成二维非线性晶体的扭转光子双层中提升目标频率 SHG；建立解析理论联系共振频率、SHG 增强因子与介质层材料参数及扭转角，区分开放/闭合 moiré 衍射通道两种区间。
+
+## 主要发现与核心结论
+
+理论揭示区分开放/闭合 moiré 衍射通道的临界扭转角；超过临界角后导模光子泄漏被抑制、SHG 增强因子提升数个数量级，提供宽谱高效可调的 moiré 光子非线性转换方案。
+
+## 潜在研究方向
+
+该方案可用于紧凑可调非线性光源；后续可实验验证临界角与增强因子。
+
 ## 关联概念
 
 - [[Twist tunable resonances in photonic bilayer for second harmonic generation]]

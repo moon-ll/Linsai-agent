@@ -2,9 +2,9 @@
 title: "反铁磁体自旋翻转场以上的磁滞回线（CoO）"
 type: "papers"
 created: "2026-10-02T05:00:17Z"
-updated: "2026-10-31T11:40:41Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["反铁磁", "自旋翻转", "磁晶各向异性", "CoO", "磁滞回线", "强场超快"]
-related: ["pump-probe", "交换场 H_E", "反铁磁序参量超快读出", "各向异性场 H_A", "强场超快", "强场超快光学", "自旋翻转场 H_SF"]
+related: ["pump-probe", "交换场 H_E", "反铁磁序参量超快读出", "反铁磁自旋电子学", "各向异性场 H_A", "强场超快", "强场超快光学", "自旋翻转场 H_SF"]
 source_raw: "2021-2109.00093-antiferromagnetic-hysteresis-above-the-spin-flop-field.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -71,6 +71,7 @@ review_status: "pending"
 - [[pump-probe]]
 - [[交换场 H_E]]
 - [[反铁磁序参量超快读出]]
+- [[反铁磁自旋电子学]]
 - [[各向异性场 H_A]]
 - [[强场超快]]
 - [[强场超快光学]]

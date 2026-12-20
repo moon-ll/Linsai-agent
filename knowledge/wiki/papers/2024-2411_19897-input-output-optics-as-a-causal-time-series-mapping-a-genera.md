@@ -6,7 +6,7 @@ updated: "2026-10-24T10:56:59Z"
 tags: []
 related: ["强场超快", "强场驱动", "自由电子激光", "贝里联络", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2024-2411.19897-input-output-optics-as-a-causal-time-series-mapping-a-genera.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

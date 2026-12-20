@@ -2,11 +2,11 @@
 title: "2025-2512_04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e"
 type: "papers"
 created: "2026-09-26T13:30:31Z"
-updated: "2026-10-26T04:58:01Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["TDSE", "亚周期电子动力学", "强场电离", "强场驱动", "瞬态量子相位", "莫尔超晶格", "载波包络相位", "量子几何"]
+related: ["TDSE", "亚周期电子动力学", "强场电离", "强场驱动", "瞬态量子相位", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒科学"]
 source_raw: "2025-2512.04503-sub-cycle-pulse-control-of-holographic-and-non-holographic-e.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -105,4 +105,5 @@ digest_level: "fulltext"
 - [[莫尔超晶格]]
 - [[载波包络相位]]
 - [[量子几何]]
+- [[阿秒科学]]
 <!-- /linsai-wikilinks -->

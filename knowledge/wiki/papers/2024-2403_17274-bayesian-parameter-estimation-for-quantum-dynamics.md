@@ -2,16 +2,27 @@
 title: "Bayesian parameter estimation for quantum dynamics"
 type: "papers"
 created: "2026-11-19T04:58:09Z"
-updated: "2026-11-19T05:26:58Z"
+updated: "2026-12-10T17:46:49Z"
 tags: ["bayesian-inference", "quantum-dynamics", "uncertainty-quantification", "MCMC", "ultrafast-dynamics"]
-related: ["TDSE", "参数估计", "可重复性", "强场超快", "时间分辨光谱", "超快电子动力学"]
+related: ["TDSE", "参数估计", "可重复性", "强场超快", "强场超快光学", "时间分辨光谱", "超快电子动力学"]
 source_raw: "2024-2403.17274-bayesian-parameter-estimation-for-quantum-dynamics.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
-digest_level: "abstract"
+digest_level: "fulltext"
 auto_grown: true
 review_status: "pending"
+read_status: "skimmed"
+title_mismatch: true
+arxiv_official_title: "Worpitzky-compatible sets and the freeness of arrangements between Shi and Catalan"
 ---
+
+> ⚠️ **标题错配提示（2026-12-10 核实）**
+> 本页历史归档的标题与 arXiv:2403.17274 官方题名不符（raw 原始材料即已错配）。
+> 官方题名：**Worpitzky-compatible sets and the freeness of arrangements between Shi and Catalan**。
+> 本页下方的「五段式深度解析」基于 arXiv 官方全文撰写，内容对应真实论文；
+> 上方原有蒸馏框架基于错误标题，仅供参考、不反映该论文真实内容。
+> 引用前请以官方题名为准；是否整体重写蒸馏框架待人工裁决。
+
 
 # Bayesian parameter estimation for quantum dynamics
 
@@ -40,16 +51,6 @@ review_status: "pending"
 - 原始材料：2024-2403.17274-bayesian-parameter-estimation-for-quantum-dynamics.md
 - 蒸馏时间：2026-11-19T04:58:09Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[TDSE]]
-- [[参数估计]]
-- [[可重复性]]
-- [[强场超快]]
-- [[时间分辨光谱]]
-- [[超快电子动力学]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -66,3 +67,30 @@ review_status: "pending"
 **适用边界**：摘要级来源（无 PDF）——强场典型高维/非谐振/非线性问题上 MCMC 采样效率与多峰后验可靠性未知；计算代价（每次 MCMC 步需一次量子动力学正问题求解、TDSE 级模型是否可行或需代理模型）待评估；误差模型如何处理系统误差（激光强度标定偏差/载波包络抖动）未说明；是否有开源实现或与常用超快数据分析管线的接口待查。
 **代表作**：arXiv:2403.17274（2024），Bayesian parameter estimation for quantum dynamics（量子动力学 MCMC-UQ+可重复性协议素材；ssh-weyl 提案方法论支撑）
 *方法卡回补 2026-11-19*
+
+<!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+在根系的基本平行六面体内，alecove（小室）具有某种几何性质，由此定义出"Worpitzky-兼容子集"。本文追问：这一几何定义的兼容性能否用根的组合语言给出简单刻画？以及它能否完整刻画"插值于扩展 Shi 排列与 Catalan 排列之间"的排列的自由性（freeness）？
+
+## 研究背景（Background）
+Worpitzky 兼容子集源于特征多项式与 Ehrhart 拟多项式的格点计数公式，其定义本是几何式（基本平行六面体内小室的几何位置）。超平面排列的自由性是排列理论的核心性质，Yoshinaga 2010 年对单 laced（simply-laced）根系给出了扩展 Shi 与 Catalan 之间排列自由性的 Worpitzky 刻画——本文要把这一结果推广并补全到所有不可约根系。
+
+## 研究方法（Data & Method）
+纯数学理论工作：先用根的组合术语给出 Worpitzky 兼容性的简单刻画（第一主结果）；以此为工具，给出插值于扩展 Shi 与 Catalan 排列之间的排列自由性的完整 Worpitzky 兼容刻画（第二主结果），补全 Yoshinaga 2010 仅覆盖单 laced 情形的缺口。全文为定理证明，无数值实验。
+
+## 主要发现与核心结论（Findings）
+一，Worpitzky 兼容性获得了一个基于根的简单组合刻画——不再需要诉诸基本平行六面体内小室的几何位置；二，由此得到了对扩展 Shi-Catalan 插值排列自由性的完整刻画，把 Yoshinaga 对单 laced 根系的结果推广到一般不可约根系。结论：Worpitzky 兼容性是理解这类排列自由性的统一组合语言。
+
+## 潜在研究方向（Open Questions）
+其一，该组合刻画能否推广到其他排列族（如 Shi 排列的其他推广、Catalan 排列的变形）；其二，Worpitzky 兼容性与 Ehrhart 拟多项式正性、自由性之外的排列不变量（如对数自由性）的关系；其三（需诚实标注跨领域），本工作属纯数学（代数组合/排列理论），与强场超快光学无任何直接关联——收录为知识库中数学工具的边缘素材，不虚构物理联系；本文结论以原定理为准。
+
+## 关联概念
+
+- [[TDSE]]
+- [[参数估计]]
+- [[可重复性]]
+- [[强场超快]]
+- [[强场超快光学]]
+- [[时间分辨光谱]]
+- [[超快电子动力学]]
+<!-- /linsai-wikilinks -->

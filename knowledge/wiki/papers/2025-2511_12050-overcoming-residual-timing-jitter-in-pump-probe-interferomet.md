@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2511.12050", "RABBIT", "后选择测量", "强场超快", "强场驱动", "瞬态量子相位", "量子几何", "阿秒延迟测量", "阿秒条纹相机", "阿秒科学"]
 source_raw: "2025-2511.12050-overcoming-residual-timing-jitter-in-pump-probe-interferomet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

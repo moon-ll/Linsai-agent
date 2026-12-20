@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["强场驱动", "相位匹配", "相干控制", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2016-1612.04100-a-temporal-model-for-quasi-phase-matching-in-high-order-harm.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

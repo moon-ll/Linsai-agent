@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2512.02615", "Berry 曲率", "Precise Twist Angle Determination in twisted WSe2 via Optical Moiré Phonons", "general-moire-strong-field-probe-20260726", "pump-probe", "层间耦合", "强场超快", "强场驱动", "强场高次谐波", "扭转电子学", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2512.02615-precise-twist-angle-determination-in-twisted-wse2-via-optica.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

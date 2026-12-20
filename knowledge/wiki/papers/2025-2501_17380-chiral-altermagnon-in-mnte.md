@@ -6,7 +6,7 @@ updated: "2026-10-31T11:44:15Z"
 tags: []
 related: ["2501.17380", "CrSb", "PLAN", "arpes", "general-order-parameter-ultrafast-readout-20260727", "交变磁体", "圆二色性", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "莫尔超晶格", "贝里相位", "量子几何", "量子几何张量", "非线性光学"]
 source_raw: "2025-2501.17380-chiral-altermagnon-in-mnte.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

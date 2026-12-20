@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Berry 曲率", "Berry曲率", "Chern数", "quantum metric", "光致拓扑相变", "反常速度", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2018-1806.11232-topological-strong-field-physics-on-sub-laser-cycle-time-sca.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

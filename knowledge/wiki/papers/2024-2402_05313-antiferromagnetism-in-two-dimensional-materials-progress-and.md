@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["Antiferromagnetism in two-dimensional materials: progress and computational challenges", "CrSb", "MnPS3", "PLAN", "TDDFT", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "quantum metric", "强场超快", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2024-2402.05313-antiferromagnetism-in-two-dimensional-materials-progress-and.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

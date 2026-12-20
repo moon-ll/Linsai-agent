@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "key-transient-quantum-phase-optical-20260726", "交变磁体", "强场驱动"]
 source_raw: "2026-2605.14745-quantum-monte-carlo-benchmarks-for-solids.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -2,9 +2,9 @@
 title: "Tuning Layer Orbital Hall Effect via Spin Rotation in Ferromagnetic TMDs（Lee 2025，PRB 112）精读"
 type: "papers"
 created: "2026-10-14T04:54:43Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["轨道霍尔效应", "Berry曲率", "量子反常霍尔绝缘体", "二维铁磁TMD", "谷物理", "自旋-轨道耦合", "强场超快关联"]
-related: ["Berry 曲率", "Layer-Resolved Berry Curvature", "Magnetic Proximity / Exchange Splitting", "OAM-Pumped Ultrafast Current", "Orbital Hall Effect", "general-ssh-weyl-20260920", "pump-probe", "强场超快", "强场超快光学"]
+related: ["Berry 曲率", "Layer-Resolved Berry Curvature", "Magnetic Proximity / Exchange Splitting", "OAM-Pumped Ultrafast Current", "Orbital Hall Effect", "general-ssh-weyl-20260920", "pump-probe", "强场超快", "强场超快光学", "谷极化"]
 source_raw: "2025-2510.11180-tuning-layer-orbital-hall-effect-via-spin-rotation-in-ferrom.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -99,4 +99,5 @@ review_status: "pending"
 - [[pump-probe]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[谷极化]]
 <!-- /linsai-wikilinks -->

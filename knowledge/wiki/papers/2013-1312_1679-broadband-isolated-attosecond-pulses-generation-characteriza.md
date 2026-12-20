@@ -6,7 +6,7 @@ updated: "2026-11-19T05:26:58Z"
 tags: []
 related: ["Broadband Isolated Attosecond Pulses: Generation, Characterization, and Applications", "FROG", "孤立阿秒脉冲", "强场驱动", "相位匹配", "量子几何", "量子度规"]
 source_raw: "2013-1312.1679-broadband-isolated-attosecond-pulses-generation-characteriza.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

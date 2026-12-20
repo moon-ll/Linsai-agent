@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2602.20862", "2606.21281", "2606.31867", "2608.20528", "Berry 曲率", "MnPS3", "arpes", "交变磁体", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "固体HHG", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2608.20528-interplay-of-nonrelativistic-and-relativistic-spin-splitting.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -103,6 +103,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+交错磁体的非相对论自旋劈裂（NRSS）如何影响相对论现象（如 Rashba 效应）尚少探索——在破缺反演对称的交错磁体中 NRSS 如何重塑 Rashba 效应是本文问题。
+
+## 研究背景
+
+交错磁体具补偿磁矩却呈现 NRSS，提供不依赖自旋轨道耦合的自旋电子功能； Rashba 劈裂幅度通常受 SOC 强度限制，其与 NRSS 的相互作用未明。
+
+## 研究方法
+
+用紧束缚模型证明在破缺反演对称的交错磁体中 Rashba 自旋劈裂受 NRSS 能量尺度支配；结合第一性原理在非中心对称交错磁 GdAlSi 中验证。
+
+## 主要发现与核心结论
+
+Rashba 劈裂幅度由 NRSS 能量尺度而非仅 SOC 决定；Rashba 带与 NRSS 结合产生异常的电荷-自旋转换与奈尔矢量可调的自旋极化，GdAlSi 中验证这些效应，揭示非相对论与相对论效应的交织。
+
+## 潜在研究方向
+
+该结果把交错磁体定位为自旋轨道电子学平台；后续可在更多非中心对称交错磁体中验证并器件化。
+
 ## 关联概念
 
 - [[2602.20862]]

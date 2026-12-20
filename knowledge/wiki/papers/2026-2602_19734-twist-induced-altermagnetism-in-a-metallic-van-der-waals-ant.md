@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2602.19734", "Berry 曲率", "CrSb", "MnPS3", "Wannier函数", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁性（Altermagnetism）", "交变磁性（altermagnetism）", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "扭转电子学", "自旋劈裂", "超快自旋动力学", "量子几何"]
 source_raw: "2026-2602.19734-twist-induced-altermagnetism-in-a-metallic-van-der-waals-ant.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

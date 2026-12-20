@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: ["deepxiv-论文库", "深度解析", "能谷电子学"]
 related: ["2504.06130", "Exchange-mediated exciton splitting and linear dichroism in monolayer transition metal dichalcogenide induced by ferroelectric substrates", "pump-probe", "含时密度泛函", "强场超快", "强场驱动", "能谷电子学", "莫尔超晶格", "谷极化", "量子几何", "非线性光学"]
 source_raw: "2026-2606.05093-exchange-mediated-exciton-splitting-and-linear-dic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

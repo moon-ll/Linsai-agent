@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Berry 曲率", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "电荷密度波", "精确对角化", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "高次谐波产生"]
 source_raw: "2025-2512.21609-entangled-moire-chern-insulator-in-rhombohedral-graphene.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

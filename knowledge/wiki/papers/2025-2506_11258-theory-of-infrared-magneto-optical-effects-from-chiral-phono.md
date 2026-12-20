@@ -2,9 +2,9 @@
 title: "手性声子诱导红外磁光效应的理论"
 type: "papers"
 created: "2026-11-17T05:19:07Z"
-updated: "2026-11-17T05:28:12Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["手性声子", "磁光效应", "红外光谱", "TDDFT", "CrI3"]
-related: ["Berry 曲率", "Eu声子模", "Faraday旋转", "Kerr旋转", "TDDFT", "general-chiral-hhg-20261101", "二维磁性材料", "圆二色性", "强场驱动", "磁圆二色性"]
+related: ["Berry 曲率", "Eu声子模", "Faraday旋转", "Kerr旋转", "TDDFT", "general-chiral-hhg-20261101", "二维磁性材料", "含时密度泛函", "圆二色性", "强场驱动", "磁圆二色性"]
 source_raw: "2025-2506.11258-theory-of-infrared-magneto-optical-effects-from-chiral-phono.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -39,20 +39,6 @@ review_status: "pending"
 - 原始材料：2025-2506.11258-theory-of-infrared-magneto-optical-effects-from-chiral-phono.md
 - 蒸馏时间：2026-11-17T05:19:07Z
 
-<!-- linsai-wikilinks -->
-## 关联概念
-
-- [[Berry 曲率]]
-- [[Eu声子模]]
-- [[Faraday旋转]]
-- [[Kerr旋转]]
-- [[TDDFT]]
-- [[general-chiral-hhg-20261101]]
-- [[二维磁性材料]]
-- [[圆二色性]]
-- [[强场驱动]]
-- [[磁圆二色性]]
-<!-- /linsai-wikilinks -->
 
 ## 研究方法（方法卡）
 <!-- methods-backfill:v1 -->
@@ -69,3 +55,19 @@ review_status: "pending"
 **适用边界**：摘要级理论工作（无 PDF）——0.22 cm⁻¹ 劈裂对应圆二色性信号在真实实验条件下的信噪比待评估；理论可否推广到强场驱动（非线性声子学）情形（强激发下手性声子磁光响应是否仍线性）待验证；除 CrI₃ 外其他二维磁性材料或非磁性体系手性声子磁光效应可探测性未知；手性声子磁光响应与其电子态 Berry 曲率的耦合机制需进一步厘清。
 **代表作**：arXiv:2506.11258（2025），Theory of infrared magneto-optical effects from chiral phonons（磁圆二色性作声子手性灵敏探针+Faraday/Kerr 解析表达式素材；chiral-hhg/berry-berry 提案交叉引用）
 *方法卡回补 2026-11-17*
+
+<!-- linsai-wikilinks -->
+## 关联概念
+
+- [[Berry 曲率]]
+- [[Eu声子模]]
+- [[Faraday旋转]]
+- [[Kerr旋转]]
+- [[TDDFT]]
+- [[general-chiral-hhg-20261101]]
+- [[二维磁性材料]]
+- [[含时密度泛函]]
+- [[圆二色性]]
+- [[强场驱动]]
+- [[磁圆二色性]]
+<!-- /linsai-wikilinks -->

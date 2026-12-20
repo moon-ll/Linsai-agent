@@ -2,9 +2,9 @@
 title: "共线交变磁体及其 Landau 理论（Collinear Altermagnets and their Landau Theories）"
 type: "papers"
 created: "2026-11-12T11:03:05Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["altermagnets", "交变磁性", "Landau理论", "自旋群", "对称性分类", "超快磁性"]
-related: ["MnPS3", "NSFC-强场超快", "交变磁体", "光致相变", "序参量动力学", "强场超快", "强场驱动", "强场高次谐波", "次级多极序", "相干声子", "非线性光学", "非线性光学探针", "高次谐波产生"]
+related: ["MnPS3", "NSFC-强场超快", "交变磁体", "光致相变", "序参量动力学", "强场超快", "强场驱动", "强场高次谐波", "次级多极序", "相干声子", "自旋劈裂", "非线性光学", "非线性光学探针", "高次谐波产生"]
 source_raw: "2024-2412.18025-collinear-altermagnets-and-their-landau-theories.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -88,6 +88,7 @@ review_status: "pending"
 - [[强场高次谐波]]
 - [[次级多极序]]
 - [[相干声子]]
+- [[自旋劈裂]]
 - [[非线性光学]]
 - [[非线性光学探针]]
 - [[高次谐波产生]]

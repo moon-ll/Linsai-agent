@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2501.17671", "Berry 曲率", "key-transient-quantum-phase-optical-20260726", "圆二色性", "强场超快", "强场驱动", "电荷密度波", "量子几何", "量子几何张量"]
 source_raw: "2025-2501.17671-topological-signatures-of-the-optical-bound-on-maximal-berry.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

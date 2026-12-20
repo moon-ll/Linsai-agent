@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: ["deepxiv-论文库", "深度解析", "光波电子学"]
 related: ["2504.06130", "2606.02238", "Berry曲率", "Floquet工程", "Sub-cycle field-driven dynamical Berry phase in solids 论文精读笔记", "Ultrafast Coherent Bandgap Modulation Probed by Parametric Nonlinear Optics", "光波电子学", "固体HHG", "强场驱动", "相位匹配", "能谷电子学", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学"]
 source_raw: "2026-2504.06130-ultrafast-coherent-bandgap-modulation-probed-by-pa.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

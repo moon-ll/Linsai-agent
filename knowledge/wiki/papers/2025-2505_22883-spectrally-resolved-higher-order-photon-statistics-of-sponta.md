@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2505.22883", "general-bsv-driven-hhg-quantum-20260726", "pump-probe", "亮压缩真空", "固体HHG", "强场驱动", "相位匹配", "莫尔超晶格", "量子几何", "阿秒科学"]
 source_raw: "2025-2505.22883-spectrally-resolved-higher-order-photon-statistics-of-sponta.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

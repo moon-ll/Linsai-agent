@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Attosecond Compression of Relativistic Electron Pulses via Continuous Harmonic Undulator Resonance", "pump-probe", "亚周期电子动力学", "固体HHG", "强场驱动", "拍赫兹电子学", "波荡器", "电荷密度波", "自由电子激光", "量子几何", "阿秒科学", "阿秒脉冲串", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2026-2605.31083-attosecond-compression-of-relativistic-electron-pu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

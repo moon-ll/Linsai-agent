@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "量子几何"]
 source_raw: "2026-2606.04984-berry-curvature-activation-by-orbital-flux-in-a-kagome-alter.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -141,6 +141,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+笼目（kagome）交替磁金属中补偿共面 120° 磁织构的拓扑电子响应尚待厘清。本文要用最小紧束缚模型研究其动量依赖自旋劈裂与 Berry 曲率工程。
+
+## 研究背景
+
+笼目材料兼具狄拉克锥与平带；非共线交换、内禀 SOC 与轨道手性通量各自对拓扑响应的作用此前纠缠不清，需解耦。
+
+## 研究方法
+
+建立含最近邻跳跃、非共线交换、内禀 SOC、次近邻跳跃与轨道手性通量的最小紧束缚模型；分析补偿共面 120° 磁织构下的隐藏反幺正对称 TC₂z、自旋劈裂、Berry 曲率与反常霍尔电导随交换耦合 J、SOC λ、手性通量 χ 的变化。
+
+## 主要发现与核心结论
+
+非共线交换场单独即可产生显著交替磁自旋劈裂与自旋极化费米面（无相对论效应）；严格共面态保持隐藏对称 TC₂z，即便有较大 SOC 也使 Berry 曲率恒为零；只有引入破缺该对称的轨道手性通量才出现有限 Berry 曲率，且即使完全没有 SOC 与标量自旋手性也能产生局域 Berry 曲率热点（纯轨道路径）；SOC 主要作为净霍尔响应的放大器；确立交换/SOC/手性通量三类机制的层级。
+
+## 潜在研究方向
+
+可实验在笼目交替磁体中探测反常霍尔与 Berry 曲率热点；可用轨道手性通量工程实现拓扑交替磁；可推广到其他非共线磁晶格。
+
 ## 关联概念
 
 - [[Berry 曲率]]

@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["2503.09877", "Berry 曲率", "CrSb", "MnPS3", "general-berry-mnps3-rashba-20260816", "层间耦合", "强场超快", "强场驱动", "泵浦探测", "滑动铁电", "自旋劈裂", "莫尔超晶格", "量子几何", "量子度规"]
 source_raw: "2025-2503.09877-two-dimensional-antiferromagnets-with-non-relativistic-spin.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

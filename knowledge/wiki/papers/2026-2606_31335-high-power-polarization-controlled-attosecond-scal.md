@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: ["deepxiv-论文库", "深度解析", "XFEL 偏振可控阿秒软 X 射线 / Athos 光束线"]
 related: ["Berry 曲率", "High-Power Polarization-Controlled Attosecond-Scale Soft X-ray Pulses", "pump-probe", "固体HHG", "孤立阿秒脉冲", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑表面态", "波荡器", "泵浦探测", "能谷电子学", "自由电子激光", "莫尔超晶格", "谷极化", "超快磁光", "超快自旋动力学", "量子几何", "量子度规", "阿秒瞬态吸收"]
 source_raw: "2026-2606.31335-high-power-polarization-controlled-attosecond-scal.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

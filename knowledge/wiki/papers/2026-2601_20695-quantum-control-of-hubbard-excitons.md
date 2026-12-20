@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2601.20695", "交变磁体", "光致反常霍尔效应", "反常霍尔效应", "强关联体系", "强场驱动", "拓扑绝缘体", "相干控制", "量子几何", "非共振驱动", "非线性光学"]
 source_raw: "2026-2601.20695-quantum-control-of-hubbard-excitons.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -111,6 +111,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+本文研究原型 Mott 绝缘体 Sr2CuO3 中 Hubbard 激子的量子调控，目标是用超快非共振场操控多体波函数并用共振三次谐波探测其相干 Floquet 重整化。
+
+## 研究背景
+
+Floquet 工程通常在弱驱动下讨论能带重整化；在超强耦合区由波函数混合主导的新型 Floquet 机制尚待实现，Hubbard 激子为检验 U(1) 多体波函数控制提供了理想体系。
+
+## 研究方法
+
+作者用 travelsolvent floating-zone 法生长高质量 Sr2CuO3 单晶（SrCO3、CuO 原料经多次煅烧、等静压成棒、1100 °C 烧结），施加超快非共振场，并用共振三次谐波产生探测多体态；通过改变泵浦场强考察激子态的相干旋转。
+
+## 主要发现与核心结论
+
+实现对 Mott 绝缘体中 Hubbard 激子的量子控制：观测到三阶 Hubbard 激子响应的相干 Floquet 重整化，与多体波函数的 U(1) 控制一致。随泵浦场变化，激子态可被任意角度可控旋转，旋转角随场强达到并超过 π/2，显示高度可调性，确立了波函数混合主导的 Floquet 工程机制，实现超强耦合下的 Rabi 问题。
+
+## 潜在研究方向
+
+后续可把该 U(1) 波函数控制推广到其他强关联体系与更宽场强区间，探索多体激子的相干操控与新型量子态工程。
+
 ## 关联概念
 
 - [[2601.20695]]

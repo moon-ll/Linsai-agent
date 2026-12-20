@@ -6,7 +6,7 @@ updated: "2026-11-12T01:48:19Z"
 tags: []
 related: ["CrSb", "arpes", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "量子几何", "非线性光学"]
 source_raw: "2026-2602.09363-surface-state-driven-anomalous-hall-effect-in-altermagnetic.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

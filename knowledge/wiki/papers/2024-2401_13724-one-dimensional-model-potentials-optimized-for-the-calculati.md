@@ -2,9 +2,9 @@
 title: "一维模型势优化用于HHG谱计算（精读笔记）"
 type: "papers"
 created: "2026-11-28T10:50:46Z"
-updated: "2026-11-28T11:00:08Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["HHG", "模型势", "固体高次谐波", "数值方法"]
-related: ["HHG谱计算", "NSFC-强场超快", "TDDFT", "TDSE", "general-chiral-hhg-20261101", "固体HHG", "强场超快", "模型-实验对比"]
+related: ["HHG谱计算", "NSFC-强场超快", "TDDFT", "TDSE", "general-chiral-hhg-20261101", "固体HHG", "强场超快", "强场驱动", "模型-实验对比"]
 source_raw: "2024-2401.13724-one-dimensional-model-potentials-optimized-for-the-calculati.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -50,5 +50,6 @@ review_status: "pending"
 - [[general-chiral-hhg-20261101]]
 - [[固体HHG]]
 - [[强场超快]]
+- [[强场驱动]]
 - [[模型-实验对比]]
 <!-- /linsai-wikilinks -->

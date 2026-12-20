@@ -6,7 +6,7 @@ updated: "2026-10-26T18:54:56Z"
 tags: []
 related: ["TDSE", "key-transient-quantum-phase-optical-20260726", "强场超快", "截止定律", "贝叶斯反演", "载波包络相位", "量子几何"]
 source_raw: "2025-2508.17059-the-use-of-conditional-variational-autoencoders-in-generatin.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -99,6 +99,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+能否用条件变分自编码器（CVAE）快速生成覆盖宽参数空间、任意仪器分辨本领的恒星光谱，是本文问题。
+
+## 研究背景
+
+逐线辐射转移计算昂贵，需要快速准确的谱合成代理。
+
+## 研究方法
+
+训练 CVAE 生成覆盖 Teff 4000-11000 K、log g 2.0-5.0、[M/H] -1.5~+1.5、vsini≤300 km/s、ξt 0-4 km/s、分辨本领<115000 的恒星光谱（4450-5400 Å），在 SYNSPEC 谱网格上训练，用 10^4 未见测试谱验证。
+
+## 主要发现与核心结论
+
+CVAE 生成谱比逐线辐射转移快约两个数量级，中位绝对残差 <1.8×10^-3 流量单位且无波长依赖偏置；参数平面残差处处 <2×10^-3，各参数边缘诊断无天体物理显著偏差，生成谱导出参数精度与 SYNSPEC 相当。
+
+## 潜在研究方向
+
+该方法可用于大规模恒星光谱拟合与参数反演；后续可拓展到更宽波长/参数范围。
+
 ## 关联概念
 
 - [[TDSE]]

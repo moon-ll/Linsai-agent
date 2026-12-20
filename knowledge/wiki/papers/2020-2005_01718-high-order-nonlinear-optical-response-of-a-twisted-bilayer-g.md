@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2005.01718", "Floquet能带工程", "HHG选择定则", "TDSE", "general-mos2-20260905", "三步模型", "反常霍尔效应", "固体HHG", "层间耦合", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "能谷极化", "谷极化", "量子几何", "量子几何张量", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2005.01718-high-order-nonlinear-optical-response-of-a-twisted-bilayer-g.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

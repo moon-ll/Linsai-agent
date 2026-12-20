@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["general-quantum-geometry-inversion-20260726", "强场超快", "强场驱动", "量子几何", "量子几何反演"]
 source_raw: "2026-2608.19442-measurement-and-optimal-targeting-of-a-hidden-scatterer-in-a.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -101,6 +101,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+复杂非厄米散射系统常被视为黑箱、散射矩阵 S 揭示的微观信息极少——能否用 Fisher 信息算符从 S 对局域扰动参数的导数定量反推系统内部变化，是本文实验方法学问题。
+
+## 研究背景
+
+多重散射与干涉强的非厄米系统的散射矩阵非唯一、通常次幺正，几乎不透露导致观测散射的微观过程。
+
+## 研究方法
+
+构造 Fisher 信息算符 F_x（S 对变化参数 x 的导数构成的厄米矩阵）；实验证明 F_x 主特征向量可仅用散射矩阵信息定量测量局域扰动参数 x 的变化；提出基于 F_x 的『离散反馈环』协议，反复施加反向扰动使参数回到基准值。
+
+## 主要发现与核心结论
+
+F_x 主特征向量实现对参数变化的定量测量；离散反馈环协议可把漂移参数稳定回设定值；展示从黑箱散射矩阵提取内部局域信息与实现反馈控制的可行性。
+
+## 潜在研究方向
+
+该方法可用于复杂散射系统的表征与反馈控制；后续可拓展到波前调控与自适应光学。
+
 ## 关联概念
 
 - [[general-quantum-geometry-inversion-20260726]]

@@ -2,13 +2,13 @@
 title: "Spatial polarization gating of high-harmonic generation in solids"
 type: "papers"
 created: "2026-11-28T04:59:58Z"
-updated: "2026-11-28T04:59:58Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["HHG", "固体高次谐波", "偏振门控", "超分辨成像", "椭圆率"]
-related: ["偏振调控", "全光探针", "固体HHG", "阿秒成像"]
+related: ["偏振调控", "全光探针", "固体HHG", "固体高次谐波", "阿秒成像"]
 source_raw: "2024-2409.02535-spatial-polarization-gating-of-high-harmonic-generation-in-s.md"
-digest_level: "abstract"
 growth_stage: "growing"
 confidence: 0.7
+digest_level: "abstract"
 auto_grown: true
 review_status: "pending"
 ---
@@ -44,5 +44,6 @@ review_status: "pending"
 - [[偏振调控]]
 - [[全光探针]]
 - [[固体HHG]]
+- [[固体高次谐波]]
 - [[阿秒成像]]
 <!-- /linsai-wikilinks -->

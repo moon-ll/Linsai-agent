@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2410.04978", "TDDFT", "transient quantum phase", "含时密度泛函", "实时含时密度泛函理论", "强场电离", "强场驱动", "相干控制", "瞬态量子相位", "自由电子激光", "载波包络相位", "量子几何"]
 source_raw: "2024-2410.04978-correlation-driven-charge-migration-triggered-by-infrared-mu.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

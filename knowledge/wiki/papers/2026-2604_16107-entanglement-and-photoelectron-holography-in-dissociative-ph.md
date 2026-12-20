@@ -2,9 +2,9 @@
 title: "Entanglement and photoelectron holography in dissociative photoionization: molecular quantum eraser"
 type: "papers"
 created: "2026-11-16T04:59:25Z"
-updated: "2026-11-16T05:30:14Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["强场物理", "光电子全息", "量子纠缠", "解离电离", "COLTRIMS"]
-related: ["COLTRIMS", "which-way 信息", "光电子衍射全息", "分子 imaging", "量子擦除"]
+related: ["COLTRIMS", "TDSE", "which-way 信息", "光电子衍射全息", "分子 imaging", "量子擦除"]
 source_raw: "2026-2604.16107-entanglement-and-photoelectron-holography-in-dissociative-ph.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -61,6 +61,7 @@ review_status: "pending"
 ## 关联概念
 
 - [[COLTRIMS]]
+- [[TDSE]]
 - [[which-way 信息]]
 - [[光电子衍射全息]]
 - [[分子 imaging]]

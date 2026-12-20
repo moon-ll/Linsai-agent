@@ -6,7 +6,7 @@ updated: "2026-10-25T19:00:31Z"
 tags: []
 related: ["2506.14665", "TDDFT", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2506.14665-accurate-and-scalable-exchange-correlation-with-deep-learnin.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

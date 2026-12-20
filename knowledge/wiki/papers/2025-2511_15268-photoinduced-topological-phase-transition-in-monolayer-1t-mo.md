@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "general-mos2-20260905", "交变磁体", "光致拓扑相变", "圆二色性", "强场超快", "强场驱动", "电荷密度波", "谷极化", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2025-2511.15268-photoinduced-topological-phase-transition-in-monolayer-1t-mo.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -88,6 +88,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-10-03*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+高频圆偏振驱动下单层 1T′−MoS2 的非平衡拓扑相如何，能否实现光控拓扑相变序列，是本文理论问题。
+
+## 研究背景
+
+Floquet 工程可在非平衡条件下诱导拓扑相变；1T′−MoS2 具自旋—谷耦合的量子自旋霍尔基态。
+
+## 研究方法
+
+用低能 k·p 哈密顿量结合 van Vleck 展开研究高频圆偏振驱动；非共振场产生自旋/谷依赖质量修正、重塑 Berry 曲率并移动带反转条件；计算准能带、Berry 曲率、霍尔电导与自旋谷分辨陈数。
+
+## 主要发现与核心结论
+
+识别出一系列由能隙闭合标记的光控拓扑相变；随 Floquet 耦合强度与电场参数变化，体系在平衡 QSH 态与自旋极化 QH 绝缘体（S-QHI）、量子谷霍尔（QVH/BI）、光诱导 QH 绝缘体（P-QHI）等驱动相之间演化。
+
+## 潜在研究方向
+
+1T′−MoS2 是圆偏振光可调的拓扑平台；后续可实验观测光控相变。
+
 ## 关联概念
 
 - [[Berry 曲率]]

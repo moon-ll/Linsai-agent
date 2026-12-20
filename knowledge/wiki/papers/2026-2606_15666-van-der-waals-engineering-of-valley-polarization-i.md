@@ -6,7 +6,7 @@ updated: "2026-10-25T19:03:50Z"
 tags: []
 related: ["dmft", "交变磁体", "强场驱动", "能谷极化", "能谷电子学", "范德华异质结", "莫尔超晶格", "谷极化", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2026-2606.15666-van-der-waals-engineering-of-valley-polarization-i.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

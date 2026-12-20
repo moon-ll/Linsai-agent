@@ -6,7 +6,7 @@ updated: "2026-10-25T19:03:10Z"
 tags: []
 related: ["2604.09242", "TDDFT", "光致相变", "强场超快", "强场驱动", "相干声子", "量子几何"]
 source_raw: "2026-2604.09242-nonlinear-electron-phonon-coupling-drives-light-induced-symm.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

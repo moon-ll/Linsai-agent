@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:15Z"
 tags: []
 related: ["2026-2609.20085-transient-high-harmonic-generation-from-solids-fro", "2609.20085", "A", "B", "High Harmonic Generation", "TDDFT", "TDSE", "Transient High-Harmonic Generation from Solids: From Spectroscopy and Control to Programmable Emission", "ZnO", "general-moire-strong-field-probe-20260726", "general-order-parameter-ultrafast-readout-20260727", "key-transient-quantum-phase-optical-20260726", "pump-probe", "三步模型", "再碰撞", "含时密度泛函", "啁啾脉冲放大", "固体HHG", "固体高次谐波", "固态高次谐波", "带内电流", "带间极化", "强关联体系", "强场超快", "强场驱动", "拍赫兹电子学", "泵浦探测", "电荷密度波", "相位匹配", "相干声子", "能带结构", "贝里曲率", "贝里相位", "贝里联络", "超快电子动力学", "载流子动力学", "退相干", "量子几何", "量子度规", "阿秒科学", "非平衡态", "非平衡物理", "非线性光学", "高次谐波", "高次谐波产生", "高次谐波产生（HHG）", "高次谐波生成"]
 source_raw: "2026-2609.20085-transient-high-harmonic-generation-from-solids-fro.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -112,10 +112,15 @@ I have enough rich material. Now let me write the structured research notes.
 **DOI**: 10.48550/arXiv.2609.20085
 
 ## 研究问题（Research Question）
-
 本文的核心问题是：**强场固体高次谐波 (solid-state HHG) 如何同时作为"超快光谱探针"和"可编程非线性发射平台"——从半导体到强关联材料，HHG 能否在飞秒-阿秒时间尺度上读取、追踪并主动调控凝聚态系统的微观状态？**
 
 具体来说，论文围绕三个相互交织的子问题展开：(1) HHG 的谐波谱、振幅、相位、偏振和角分布究竟编码了固体中哪些微观可观测量（能带、跃迁偶极矩、Bloch 相位/Berry phase、晶体对称性、载流子相干性、去相干过程、晶格动力学）？ (2) 在强关联材料中，HHG 能否用来**探测序参量（order parameter）的瞬态演化**——包括莫特能隙（Mott gap）、电荷密度波（CDW）有序、自旋/电荷有序以及超导相变？ (3) 在传统 HHG 仍受限于"谐波单一映射到单一微观量"这一固有问题时，**如何将多参量敏感性转化为可控、可工程化的发射机制**（programmable HHG），用于紧凑 XUV 源、超分辨显微和介电超表面？
+
+补充说明（去重合并自重复段）：
+强场激光将固体驱动至[[非平衡态]]时，其发射的[[高次谐波]]为何呈现显著的瞬态（transient）特征？
+谐波产率与光谱结构如何随激发与演化时间快速变化？
+这种瞬态谐波响应能否反过来充当窥视固体[[超快电子动力学]]的全光学探针？
+
 
 ## 研究背景（Background）
 
@@ -213,10 +218,6 @@ I have enough rich material. Now let me write the structured research notes.
 ## 合并自「2026-2609.20085-transient-high-harmonic-generation-from-solids-fro」
 
 # 固体中的瞬态高次谐波生成（Transient High Harmonic Generation from Solids，arXiv 2609.20085）
-
-## 研究问题（Research Question）
-
-强场激光将固体驱动至[[非平衡态]]时，其发射的[[高次谐波]]为何呈现显著的瞬态（transient）特征？谐波产率与光谱结构如何随激发与演化时间快速变化？这种瞬态谐波响应能否反过来充当窥视固体[[超快电子动力学]]的全光学探针？
 
 ## 背景（Background）
 

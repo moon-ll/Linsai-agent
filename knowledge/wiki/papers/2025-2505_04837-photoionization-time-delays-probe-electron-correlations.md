@@ -6,7 +6,7 @@ updated: "2026-10-25T19:00:17Z"
 tags: []
 related: ["2505.04837", "RABBIT", "RABBITT", "general-attosecond-streaking-20260822", "强场泵浦-探测", "强场电离", "强场驱动", "量子几何", "阿秒延迟测量"]
 source_raw: "2025-2505.04837-photoionization-time-delays-probe-electron-correlations.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "Berry曲率", "TDDFT", "三步模型", "含时密度泛函", "孤立阿秒脉冲", "层间耦合", "强场驱动", "截止定律", "时间反演对称性破缺", "有限尺寸效应", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2018-1807.02961-high-harmonic-generation-from-few-layer-hexagonal-boron-nitr.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -127,6 +127,26 @@ proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review']}"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+二维材料 HHG 中层数如何改变面内与面外非线性非微扰响应——从单层到体相的演化是什么，是本文问题。
+
+## 研究背景
+
+理解少层半导体 HHG 响应对技术应用重要，二维材料可涵盖体相类与原子类谐波产生的极限。
+
+## 研究方法
+
+用 TDDFT 框架下的广泛第一性原理计算，研究二维材料面内/面外非线性非微扰响应从单层到体相的演化，以多层六方 BN 为例，并考察 AD 堆叠构型。
+
+## 主要发现与核心结论
+
+面内 HHG 不受层堆叠显著改变，而面外响应强烈依赖层数；该差异源于电子-电子相互作用诱导电场与波函数层间离域的 interplay，为多层二维材料 HHG 的维度调控提供理解。
+
+## 潜在研究方向
+
+该结果可用于二维材料 HHG 的层数/堆叠设计；后续可推广到更多材料与更强场。
+
 ## 关联概念
 
 - [[Berry 曲率]]

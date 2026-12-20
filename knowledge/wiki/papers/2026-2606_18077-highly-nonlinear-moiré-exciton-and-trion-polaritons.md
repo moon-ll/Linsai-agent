@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Berry 曲率", "general-moire-strong-field-probe-20260726", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "莫尔超晶格", "谷极化", "量子几何", "量子几何张量", "量子度规", "阿秒条纹相机", "非线性光学"]
 source_raw: "2026-2606.18077-highly-nonlinear-moiré-exciton-and-trion-polaritons.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -132,6 +132,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+n 掺杂 MoSe2/WS2 莫尔异质双层与光微腔强耦合下层杂化激子与三激子的非线性光学响应如何，是本文实验问题。
+
+## 研究背景
+
+TMD 莫尔多层的光学响应比单层丰富，源于莫尔超晶格调控电子景观；强耦合的层杂化激子在 MoSe2/WS2 中表现增强非线性。
+
+## 研究方法
+
+把 n 掺杂 MoSe2/WS2 异质双层的层杂化激子与三激子强耦合进光学微腔；考察掺杂电子的 Lindhard 屏蔽与三激子形成对非线性的作用；分析莫尔超晶格中电子捕获缺失的作用与三激子极化子。
+
+## 主要发现与核心结论
+
+掺杂电子的额外 Lindhard 屏蔽与三激子形成导致显著非单调非线性响应；莫尔超晶格中电子捕获缺失对很大二阶非线性至关重要；三激子极化子表现为高速热极化子，量化得到比同类系统更大的极化子非线性。
+
+## 潜在研究方向
+
+该结果可用于莫尔非线性光学器件；后续可调控掺杂与腔参数优化非线性。
+
 ## 关联概念
 
 - [[Berry 曲率]]

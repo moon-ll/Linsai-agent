@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2503.07951", "Berry 曲率", "arpes", "general-new-idea-20260822", "反常霍尔效应", "强场超快", "强场超快光学", "强场驱动", "自旋劈裂", "超快自旋动力学", "量子几何", "量子度规"]
 source_raw: "2025-2503.07951-symmetry-and-minimal-hamiltonian-of-nonsymmorphic-collinear.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -96,6 +96,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+α-MnTe 作为 A 型共线反铁磁体因在无净磁矩下呈现显著自旋劈裂（交错磁性）而受关注。本文要建立基于费米能级附近真实轨道、涵盖 Γ 与 A 点的最小有效哈密顿量。
+
+## 研究背景
+
+需要理解 MnTe 在高对称点的电子输运与自旋劈裂机制；SOC 在交错磁体中的作用通常被认为不重要，需检验。
+
+## 研究方法
+
+作者用群表示论、第一性原理与紧束缚建模建立 α-MnTe 最小有效哈密顿量；分析 Γ 与 A 点之间、以及面内 Néel 矢量沿 [11-20] 与 [1-100] 取向时的电子输运差异；检验 SOC 的作用。
+
+## 主要发现与核心结论
+
+有效哈密顿量在 Γ、A 点给出 qualitatively 不同的输运特征，且依赖面内 Néel 矢量取向；与直接 k·p 理论相比模型基于真实基组。SOC 在 MnTe 高对称点与高对称线的自旋劈裂中起主导作用。
+
+## 潜在研究方向
+
+该工作为 MnTe 及其他过渡金属化合物的电子/自旋/轨道输运研究提供有效模型；后续可用于输运计算与实验对照。
+
 ## 关联概念
 
 - [[2503.07951]]

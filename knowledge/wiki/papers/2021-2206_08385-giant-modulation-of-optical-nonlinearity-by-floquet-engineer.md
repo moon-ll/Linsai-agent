@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["2022-2206_08385-publisher-correction-giant-modulation-of-optical-nonlinearit", "2206.08385", "general-moire-strong-field-probe-20260726", "二次谐波产生", "光致相变", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干控制", "莫尔超晶格", "贝里联络", "量子几何", "量子度规", "非共振驱动", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2021-2206.08385-giant-modulation-of-optical-nonlinearity-by-floquet-engineer.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "强场超快", "强场超快光学", "强场驱动", "能谷极化", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "量子几何张量", "量子度规"]
 source_raw: "2026-2603.19619-realizing-giant-valley-polarization-effect-based-on-monolaye.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

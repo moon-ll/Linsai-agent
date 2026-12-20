@@ -2,11 +2,11 @@
 title: "2025-2509_11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training"
 type: "papers"
 created: "2026-09-26T21:03:30Z"
-updated: "2026-11-15T15:09:24Z"
+updated: "2026-12-12T13:45:57Z"
 tags: []
-related: ["强场驱动", "量子几何", "量子几何反演"]
+related: ["强场驱动", "物理信息神经网络（PINN）", "量子几何", "量子几何反演"]
 source_raw: "2025-2509.11768-stabilizing-pinns-a-regularization-scheme-for-pinn-training.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -103,6 +103,7 @@ digest_level: "fulltext"
 ## 关联概念
 
 - [[强场驱动]]
+- [[物理信息神经网络（PINN）]]
 - [[量子几何]]
 - [[量子几何反演]]
 <!-- /linsai-wikilinks -->

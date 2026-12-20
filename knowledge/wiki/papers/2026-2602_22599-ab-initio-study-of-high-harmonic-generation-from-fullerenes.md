@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2602.22599", "TDDFT", "三步模型", "含时密度泛函", "固体HHG", "强关联体系", "强场驱动", "量子几何", "阿秒瞬态吸收", "阿秒科学", "高次谐波产生"]
 source_raw: "2026-2602.22599-ab-initio-study-of-high-harmonic-generation-from-fullerenes.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["Berry 曲率", "PLAN", "交变磁体", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "自旋劈裂", "阿秒瞬态吸收", "非共振驱动"]
 source_raw: "2026-2606.26632-floquet-engineered-chern-insulator-in-two-dimensional-d_x2-y.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

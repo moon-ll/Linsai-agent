@@ -6,9 +6,9 @@ updated: "2026-11-15T15:09:19Z"
 tags: ["Wigner延迟", "RABBIT", "光电子干涉", "光电子能谱", "阿秒科学", "各向异性", "Fano倾向规则", "He原子"]
 related: ["2405.12603", "RABBIT", "RABBIT干涉", "TDSE", "attosecond-streaking", "general-attosecond-streaking-20260822", "光电子轨道角动量", "强场超快", "强场超快光学", "离心势垒", "阿秒时间延迟"]
 source_raw: "2024-2405.12603-probing-wigner-time-delays-with-photoelectron-interferometry.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.7
-digest_level: "abstract"
+digest_level: "fulltext"
 auto_grown: true
 review_status: "pending"
 updated_at: "2026-10-11T01:01:06Z"

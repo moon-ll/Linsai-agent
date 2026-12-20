@@ -6,7 +6,7 @@ updated: "2026-10-25T18:57:09Z"
 tags: []
 related: ["TDSE", "三步模型", "层间耦合", "强场电离", "强场驱动", "莫尔超晶格", "贝里联络", "载波包络相位", "量子几何", "阿秒科学", "隧穿时间"]
 source_raw: "2017-1707.05445-attosecond-angular-streaking-and-tunnelling-time-in-atomic-h.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

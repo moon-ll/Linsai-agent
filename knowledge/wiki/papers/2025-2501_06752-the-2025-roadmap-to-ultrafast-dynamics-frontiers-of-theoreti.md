@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "TDDFT", "arpes", "dmft", "含时密度泛函", "实时含时密度泛函理论", "强关联体系", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "相干声子", "自由电子激光", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2501.06752-the-2025-roadmap-to-ultrafast-dynamics-frontiers-of-theoreti.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

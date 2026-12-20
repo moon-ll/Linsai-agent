@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2508.16166", "Berry 曲率", "Berry曲率", "Berry曲率偶极", "交变磁体", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "拍赫兹电子学", "拓扑绝缘体", "相干控制", "莫尔超晶格", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学", "高次谐波产生"]
 source_raw: "2026-2508.16166-terahertz-third-harmonic-generation-of-lightwave-d.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

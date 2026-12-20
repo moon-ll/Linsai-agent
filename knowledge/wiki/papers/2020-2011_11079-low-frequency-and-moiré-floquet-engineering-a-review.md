@@ -6,7 +6,7 @@ updated: "2026-11-15T20:22:14Z"
 tags: []
 related: ["Berry 曲率", "arpes", "光致反常霍尔效应", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "电荷密度波", "莫尔超晶格", "超快自旋动力学", "量子几何", "量子度规", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2020-2011.11079-low-frequency-and-moiré-floquet-engineering-a-review.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -171,6 +171,26 @@ proposals_citations: "{'general-floquet-20261107': ['adversarial-review'], 'gene
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+本文综述低频 Floquet 工程及其在光驱动量子材料（尤其含莫尔超晶格的范德华体系）中的应用。
+
+## 研究背景
+
+这些非平衡体系结合能带的扭转角敏感性和光驱动的灵活性；光的频率、幅度、偏振易调，可得到按需性质。
+
+## 研究方法
+
+作者综述不同频率区推导有效 Floquet 哈密顿量的理论进展，应用于自由空间与波导中光照射的扭转石墨烯/TMD，研究准能与稳态变化及拓扑转变；并讨论与声子共振的低频光脉冲驱动范德华磁性材料中的声子动力学与磁相变。
+
+## 主要发现与核心结论
+
+系统梳理高/中/低频区有效 Floquet 哈密顿量方法的优缺点（侧重低频）；这些方法可确定不同驱动频率区的有效（含时无关）哈密顿量，实现对量子材料的 Floquet 工程与拓扑/磁性调控。
+
+## 潜在研究方向
+
+该综述为低频 Floquet 工程提供路线；后续可实验实现光诱导拓扑/磁相变并优化驱动方案。
+
 ## 关联概念
 
 - [[Berry 曲率]]

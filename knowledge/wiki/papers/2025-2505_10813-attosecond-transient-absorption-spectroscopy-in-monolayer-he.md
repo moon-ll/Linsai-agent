@@ -2,9 +2,9 @@
 title: "Attosecond transient absorption spectroscopy in monolayer hexagonal boron nitride"
 type: "papers"
 created: "2026-10-16T04:54:33Z"
-updated: "2026-11-15T15:09:20Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["papers", "attosecond", "ATAS", "hBN", "2D-materials", "TDDFT", "Berry-connection", "strong-field-ultrafast"]
-related: ["2D-material-coherent-control", "Berry 曲率", "Berry-phase-in-strong-field", "TDDFT", "TDDFT-simulation", "attosecond-transient-absorption", "固体HHG", "强场电离", "强场超快", "强场超快光学", "阿秒瞬态吸收"]
+related: ["2D-material-coherent-control", "Berry 曲率", "Berry-phase-in-strong-field", "TDDFT", "TDDFT-simulation", "attosecond-transient-absorption", "含时密度泛函", "固体HHG", "强场电离", "强场超快", "强场超快光学", "瞬态吸收光谱", "阿秒瞬态吸收"]
 source_raw: "2025-2505.10813-attosecond-transient-absorption-spectroscopy-in-monolayer-he.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -91,9 +91,11 @@ proposals_citations: "{'general-phonon-hhg-20261101': ['adversarial-review']}"
 - [[TDDFT]]
 - [[TDDFT-simulation]]
 - [[attosecond-transient-absorption]]
+- [[含时密度泛函]]
 - [[固体HHG]]
 - [[强场电离]]
 - [[强场超快]]
 - [[强场超快光学]]
+- [[瞬态吸收光谱]]
 - [[阿秒瞬态吸收]]
 <!-- /linsai-wikilinks -->

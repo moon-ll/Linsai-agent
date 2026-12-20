@@ -2,9 +2,9 @@
 title: "Berry曲率、Spin Hall效应与moiré TMD异质双层的非线性光学响应"
 type: "papers"
 created: "2026-10-05T18:51:31Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["moiré-TMD", "Berry曲率", "移位电流", "非线性光学", "强场超快", "赝磁场"]
-related: ["Berry 曲率", "Berry曲率", "Berry曲率通量", "TMD能带工程", "general-mos2-20260905", "moiré异质双层", "pump-probe", "强场超快", "强场超快光学", "强场驱动", "移位电流(shift current)", "赝磁场", "非线性光学"]
+related: ["Berry 曲率", "Berry曲率", "Berry曲率通量", "TMD能带工程", "general-mos2-20260905", "moiré异质双层", "pump-probe", "位移电流", "强场超快", "强场超快光学", "强场驱动", "移位电流(shift current)", "赝磁场", "非线性光学"]
 source_raw: "2022-2210.00759-berry-curvature-spin-hall-effect-and-nonlinear-optical-respo.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -77,6 +77,7 @@ review_status: "pending"
 - [[general-mos2-20260905]]
 - [[moiré异质双层]]
 - [[pump-probe]]
+- [[位移电流]]
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]

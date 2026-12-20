@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:22Z"
 tags: []
 related: ["2403.04351", "DFT计算", "TDDFT", "general-moire-strong-field-probe-20260726", "含时密度泛函", "实时含时密度泛函理论", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "相干控制", "能谷电子学", "范德华异质结", "莫尔超晶格", "量子几何", "阿秒科学", "非线性光学", "高次谐波产生"]
 source_raw: "2024-2403.04351-speeding-up-all-electron-real-time-tddft-demonstrated-by-the.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

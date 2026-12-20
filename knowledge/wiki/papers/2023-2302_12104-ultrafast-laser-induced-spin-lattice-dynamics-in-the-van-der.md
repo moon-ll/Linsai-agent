@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["MnPS3", "Ultrafast laser-induced spin-lattice dynamics in the van der Waals antiferromagnet CoPS3", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反铁磁自旋电子学", "层间耦合", "强场驱动", "相干声子", "量子几何"]
 source_raw: "2023-2302.12104-ultrafast-laser-induced-spin-lattice-dynamics-in-the-van-der.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

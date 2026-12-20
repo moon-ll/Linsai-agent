@@ -6,12 +6,12 @@ updated: "2026-11-15T15:09:24Z"
 tags: ["深度解析", "高次谐波", "能谷电子学"]
 related: ["Berry曲率", "Light-Wave Engineering for Selective Polarization of a Single Q Valley in Transition Metal Dichalcogenides", "arpes", "光波电子学", "固体HHG", "固体高次谐波", "圆二色性", "强场超快", "拍赫兹电子学", "时间分辨ARPES", "相干控制", "能谷电子学", "谷极化", "高次谐波产生"]
 source_raw: "2026-2508.07213-light-wave-engineering-for-selective-polarization-.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-digest_level: "abstract"
+digest_level: "fulltext"
 updated_at: "2026-09-25T15:42:51Z"
 merged_from: ["wiki/papers/2508.07213.md"]
 ---

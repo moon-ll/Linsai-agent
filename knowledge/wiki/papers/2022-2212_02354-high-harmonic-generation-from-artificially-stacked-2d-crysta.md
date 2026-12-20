@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["2212.02354", "Berry 曲率", "Berry曲率", "general-moire-strong-field-probe-20260726", "二次谐波产生", "固体HHG", "孤立阿秒脉冲", "层间耦合", "强场超快", "强场驱动", "拓扑边缘态", "相位匹配", "莫尔超晶格", "量子几何", "非线性光学"]
 source_raw: "2022-2212.02354-high-harmonic-generation-from-artificially-stacked-2d-crysta.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

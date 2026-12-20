@@ -2,17 +2,37 @@
 title: "VMI"
 type: "methods"
 created: "2026-06-17T12:40:33Z"
-updated: "2026-11-15T01:19:45Z"
+updated: "2026-12-18T00:54:58Z"
 tags: ["表征方法", "光电子", "动量成像", "type/method", "topic/HHG", "status/mature", "status/growing"]
 related: ["2024-s41467-024-44775-5-spatiotemporal-imaging-and-shaping-of-electron-wave-function", "2026-2604_06703-strong-field-ionization-of-atoms-with-bright-squeezed-vacuum", "2604.06703", "COLTRIMS", "RABBIT", "RABBITT", "VMI 双色 RABBIT 光电子谱", "strong-field-ionization", "强场电离"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
 aliases: ["velocity-map-imaging", "速度映射成像"]
-updated_at: "2026-11-15T01:19:45Z"
-settled_count: 5
+updated_at: "2026-12-18T00:54:58Z"
+settled_count: 6
 merged_from: ["wiki/concepts/VMI.md"]
 ---
+
+<!-- methods-settle:v1 -->
+
+## 原理
+
+速度映射成像（VMI）通过静电透镜将光电子动量分布映射到位置敏感探测器上，实现对光电子发射角度与动能的同时测量，可用于分辨前向光电子动量分布中的手性涡旋结构与螺旋反转信号。
+
+## 适用边界
+
+本页证据基于COLTRIMS/VMI类技术的间接推断，尚未获得该方法的具体参数；手性涡旋结构分辨依赖前向动量分布成像能力，实际适用性需进一步核实。
+
+## 代表作
+
+- paper:2026-2612.26499-photoelectron-helical-dichroism-in-multiphoton-and
+
+## 证据日志
+
+- 2026-12-18｜r1｜仅简报｜[paper:2026-2612.26499-photoelectron-helical-dichroism-in-multiphoton-and] 光电子动量分布成像（如COLTRIMS/VMI类技术，推断）：用于分辨前向光电子动量分布中的手性涡旋结构与螺旋反转信号。
+
+<!-- /methods-settle:v1 -->
 
 • # VMI（速度映射成像）
 

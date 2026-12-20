@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["FROG", "RABBIT", "RABBITT", "pump-probe", "孤立阿秒脉冲", "强场驱动", "电荷密度波", "相位匹配", "莫尔超晶格", "量子几何", "量子几何张量", "阿秒科学"]
 source_raw: "2014-1411.1964-spatio-temporal-isolation-of-attosecond-soft-x-ray-pulses-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

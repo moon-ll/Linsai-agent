@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["TDSE", "交变磁体", "强场电离", "强场驱动", "相位匹配", "载波包络相位", "量子几何", "量子度规", "高次谐波产生"]
 source_raw: "2026-2607.18118-orbit-resolved-spin-holography-role-of-coulomb-foc.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

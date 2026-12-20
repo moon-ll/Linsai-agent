@@ -2,9 +2,9 @@
 title: "超表面中的手性高次谐波产生"
 type: "papers"
 created: "2026-10-28T04:54:00Z"
-updated: "2026-11-04T21:50:29Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["手性高次谐波", "超表面", "强场超快光学", "阿秒光学", "极紫外"]
-related: ["固态高次谐波", "固态高次谐波源", "强场时序控制", "强场超快", "强场超快光学", "手性极紫外", "纳米谐振器阵列", "高次谐波产生"]
+related: ["固态高次谐波", "固态高次谐波源", "强场时序控制", "强场超快", "强场超快光学", "手性极紫外", "纳米谐振器阵列", "非线性光学", "高次谐波产生"]
 source_raw: "2025-2503.10368-chiral-high-harmonic-generation-in-metasurfaces.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -167,5 +167,6 @@ proposals_citations: "{'general-chiral-hhg-20261101': ['adversarial-review']}"
 - [[强场超快光学]]
 - [[手性极紫外]]
 - [[纳米谐振器阵列]]
+- [[非线性光学]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

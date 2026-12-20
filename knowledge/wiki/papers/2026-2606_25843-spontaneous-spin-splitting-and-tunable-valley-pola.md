@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["Berry 曲率", "反常霍尔效应", "密度泛函微扰理论", "强场驱动", "能谷极化", "能谷电子学", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "超快自旋动力学", "量子几何", "非线性光学"]
 source_raw: "2026-2606.25843-spontaneous-spin-splitting-and-tunable-valley-pola.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 has_fulltext: true
 auto_grown: true
@@ -104,6 +104,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+谷电子学器件需要可控谷极化与反常谷霍尔（AVH）效应。常规共线反铁磁的 PT 对称禁阻 AVH，而完全补偿亚铁磁破 PT 对称、提供自发自旋劈裂/谷极化/AHE 兼容对称的平台。本文要在 Janus Mn₂BrI 单层中实现这种完全补偿亚铁磁。
+
+## 研究背景
+
+二维反铁磁因零净磁化、可忽略杂散场与超快自旋动力学更适合谷电子学；需寻找室温以上、兼具谷极化与 AHE 的候选。
+
+## 研究方法
+
+以 Janus Mn₂BrI 单层（由 Mn₂Br₂ 一层 Br 换 I）为对象，用 VASP 的 DFT+U 计算结构、声子、AIMD 稳定性、磁基态、自旋劈裂、谷极化、Berry 曲率与 AHE；考察空穴掺杂、面外 Néel 矢量、双轴应变与压磁。
+
+## 主要发现与核心结论
+
+Janus Mn₂BrI 单层实现 Néel 温度高于室温的完全补偿亚铁磁；内建层依赖静电势导致自发自旋劈裂；含 SOC、面外 Néel 矢量时出现谷极化；适当空穴掺杂稳定垂直磁各向异性、两谷 Berry 曲率显著不同从而允许 AHE；价带极值可由双轴应变调控、可达巨压磁；确立 Janus Mn₂BrI 为有前景的完全补偿亚铁磁谷电子学平台。
+
+## 潜在研究方向
+
+可实验合成 Janus Mn₂BrI 并测谷极化/AHE；可研究掺杂/应变调控；可设计室温谷电子器件。
+
 ## 关联概念
 
 - [[Berry 曲率]]

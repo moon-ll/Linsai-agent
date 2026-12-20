@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2411.09669", "GW近似", "arpes", "general-attosecond-streaking-20260822", "圆二色性", "强场超快", "自由电子激光", "莫尔超晶格", "量子几何"]
 source_raw: "2024-2411.09669-layered-multiple-scattering-approach-to-hard-x-ray-photoelec.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["Berry 曲率", "MnPS3", "二次谐波产生", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "量子度规", "非线性光学", "非线性霍尔效应"]
 source_raw: "2024-2407.12662-tuning-magnetism-in-ising-type-van-der-waals-magnet-feps3-by.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

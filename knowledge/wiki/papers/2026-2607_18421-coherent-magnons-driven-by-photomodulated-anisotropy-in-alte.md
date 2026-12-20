@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:19Z"
 tags: []
 related: ["2607.18421", "Berry 曲率", "CrSb", "TDDFT", "arpes", "general-new-idea-20260822", "pump-probe", "反常霍尔效应", "强场超快", "强场驱动", "自旋劈裂", "范德华异质结", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2026-2607.18421-coherent-magnons-driven-by-photomodulated-anisotropy-in-alte.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

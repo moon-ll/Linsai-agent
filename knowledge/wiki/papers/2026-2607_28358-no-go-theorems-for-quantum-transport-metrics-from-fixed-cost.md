@@ -6,11 +6,12 @@ updated: "2026-11-15T15:09:24Z"
 tags: ["量子最优传输", "no-go定理", "量子输运度量", "论文精读", "强场超快"]
 related: ["Wasserstein距离", "key-transient-quantum-phase-optical-20260726", "固体HHG", "强场超快", "强场驱动", "电荷迁移", "瞬态量子相位", "量子可训练性", "量子态度量", "量子输运"]
 source_raw: "2026-2607.28358-no-go-theorems-for-quantum-transport-metrics-from-fixed-cost.md"
-growth_stage: "mature"
+growth_stage: "growing"
 confidence: 0.7
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
+read_status: "skimmed"
 ---
 
 # No-Go Theorems for Quantum Transport Metrics from Fixed Cost Operators
@@ -71,6 +72,26 @@ has_fulltext: true
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+基于耦合的量子最优传输中，固定代价算符能否诱导出量子态空间上的度量——SWAP 投影算符相关最优代价的平方根是否为度量，是本文数学物理问题。
+
+## 研究背景
+
+Friedland 等猜想 SWAP 投影算符的最优代价平方根在任意维度都是度量且对邻近代价矩阵保持；Miller 用对角 qutrit 反例否证两个猜想。
+
+## 研究方法
+
+在 Miller 分析基础上证明标准耦合的统一 no-go 定理；分析通道诱导耦合中全局非负与自代价为零的约束；考察 SWAP 代价稳定化后的情形。
+
+## 主要发现与核心结论
+
+在任意维度 d≥3，没有任何固定代价算符能使最优代价或其平方根成为度量，违反在对易态之间即已出现；SWAP 代价稳定化后障碍仍在；通道诱导耦合中全局非负性与零自代价迫使代价算符为零，d≥2 时无法区分态点；固定代价耦合形式无法在整个量子态空间上给出度量。
+
+## 潜在研究方向
+
+该 no-go 结果厘清量子最优传输的度量边界；后续可探索非固定代价或替代耦合表述。
+
 ## 关联概念
 
 - [[Wasserstein距离]]

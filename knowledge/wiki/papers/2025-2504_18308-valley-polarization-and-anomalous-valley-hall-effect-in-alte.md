@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "MnPS3", "arpes", "dmft", "general-berry-mnps3-rashba-20260816", "交变磁体", "反常霍尔效应", "强场驱动", "自旋劈裂", "莫尔超晶格", "谷极化", "谷霍尔效应", "量子几何", "非线性光学"]
 source_raw: "2025-2504.18308-valley-polarization-and-anomalous-valley-hall-effect-in-alte.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -135,6 +135,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+二维交错磁体稀少，难以满足高性能自旋器件需求——能否预测具面外交错磁基态与巨谷劈裂的稳定单层材料，是本文问题。
+
+## 研究背景
+
+交错磁体因反铁磁耦合与自发自旋劈裂有望用于新型自旋器件，但二维候选稀缺。
+
+## 研究方法
+
+预测稳定单层 Ti2Se2S（面外交错磁基态、巨谷劈裂），研究其电子性质对 onsite 电子关联的依赖；用对称性分析发现 X/Y 谷由镜射 Mxy（而非时间反演）保护，考察单轴应变诱导的压谷/压磁多压电效应。
+
+## 主要发现与核心结论
+
+单层 Ti2Se2S 具面外交错磁基态与巨谷劈裂（总谷劈裂约 500 meV）；X/Y 谷受 Mxy 镜射保护，单轴应变可诱导含压谷与压磁的多压电效应，且谷极化方向可由单轴应变有效调控。
+
+## 潜在研究方向
+
+该材料可用于二维应变可控谷/自旋器件；后续可实验合成并验证应变调控谷极化。
+
 ## 关联概念
 
 - [[Berry 曲率]]

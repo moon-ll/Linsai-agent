@@ -6,7 +6,7 @@ updated: "2026-10-31T11:48:29Z"
 tags: []
 related: ["光波电子学", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "莫尔超晶格", "量子几何", "非线性霍尔效应"]
 source_raw: "2026-2510.18009-terahertz-switch-using-an-array-of-subwavelength-m.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

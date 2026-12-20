@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:20Z"
 tags: []
 related: ["2512.02615", "Berry 曲率", "Duality Between Twist-Angle Disorder and Non-Hermitian Disorder", "general-moire-strong-field-probe-20260726", "强场超快", "强场驱动", "范德华异质结", "量子几何", "量子几何张量", "阿秒科学", "非线性光学"]
 source_raw: "2026-2608.29064-duality-between-twist-angle-disorder-and-non-hermitian-disor.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

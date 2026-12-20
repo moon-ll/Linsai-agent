@@ -6,13 +6,24 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["强场超快", "强场超快光学", "相干控制"]
 source_raw: "2025-2506.18439-coherent-control-of-interlayer-sliding-via-light-induced-she.md"
-growth_stage: "seedling"
+growth_stage: "mature"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
 has_fulltext: true
-digest_level: "abstract"
+digest_level: "fulltext"
+read_status: "deep-read"
+title_mismatch: true
+arxiv_official_title: "Computational Complexity of Model-Checking Quantum Pushdown Systems"
+
 ---
+> ⚠️ **标题错配提示（2026-12-10 核实）**
+> 本页历史归档的标题与 arXiv:2506.18439 官方题名不符（raw 原始材料即已错配）。
+> 官方题名：**Computational Complexity of Model-Checking Quantum Pushdown Systems**。
+> 本页下方的「五段式深度解析」基于 arXiv 官方全文撰写，内容对应真实论文；
+> 上方原有蒸馏框架基于错误标题，仅供参考、不反映该论文真实内容。
+> 引用前请以官方题名为准；是否整体重写蒸馏框架待人工裁决。
+
 
 • ---
   title: "Coherent Control of Interlayer Sliding via Light-Induced Shear Phonons in Ferroelectric Bilayers"
@@ -67,6 +78,22 @@ digest_level: "abstract"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+量子下推系统（quantum pushdown systems）的模型检测从计算复杂度角度该如何刻画？本文追问：把概率下推系统与马尔可夫链推广到量子对应物后，无状态量子下推系统（qBPA）针对概率计算树逻辑（PCTL）的模型检测是否可判定？在什么逻辑约束下才存在算法？这是量子程序验证的理论基础问题。
+
+## 研究背景（Background）
+模型检测是验证系统满足时序逻辑性质的自动方法，概率系统对应 PCTL。量子计算走向复杂协议后，量子系统的模型检测成为理论计算机科学新课题。下推系统比有限状态系统表达力更强（可建模递归程序），其量子版本的模型检测复杂度此前未系统研究。
+
+## 研究方法（Data & Method）
+纯理论计算机科学工作：定义量子马尔可夫链与量子下推系统，考察是否需要定义 PCTL 的量子类似物来描述量子马尔可夫链的概率与分支时间性质；通过从有界 Post 对应问题（bounded PCP）归约等复杂性归约技术，证明 qBPA 对 PCTL 模型检测的不可判定性，并在有界 PCTL（bPCTL）下寻找可判定情形与复杂度分类。全文为复杂性理论证明，无数值实验。
+
+## 主要发现与核心结论（Findings）
+主要结果：qBPA 对 PCTL 的模型检测一般不可判定（不存在算法），并由此推出 qBPA 对 PCTL*、以及量子下推系统 qPDS 对 PCTL 的模型检测也不可判定；另一方面，对有界概率计算树逻辑 bPCTL，模型检测是可判定的，作者把有界 PCP 归约到 bPCTL，证明 qBPA 对 bPCTL 的模型检测是 NP-coNP 复杂度（文中给出复杂性分类）。核心结论：量子下推系统模型检测的可判定性高度依赖所用时序逻辑的表达能力——无界 PCTL 不可判定，而有界 bPCTL 可判定但计算复杂度高。
+
+## 潜在研究方向（Open Questions）
+其一，中间逻辑（介于 PCTL 与 bPCTL 之间）的可判定边界；其二，其他量子系统模型（如量子自动机、量子过程代数）的模型检测复杂度；其三（需明确标注跨领域），本工作属理论计算机科学/量子计算验证，与强场超快光学无直接关联——作为"量子系统形式化验证"的方法学素材收录，不虚构物理联系。全文为复杂性理论，结论以原文为准。
+
+
 ## 关联概念
 
 - [[强场超快]]

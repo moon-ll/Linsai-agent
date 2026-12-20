@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:25Z"
 tags: []
 related: ["BSV-driven HHG", "dmft", "强关联体系", "强场驱动", "精确对角化", "非线性光学"]
 source_raw: "2024-2406.18729-orbital-magnetic-field-driven-metal-insulator-transition-in.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,6 +97,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-27*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+Hubbard–Hofstadter 模型中轨道磁场如何驱动 Mott 金属—绝缘体转变，是本文理论问题。
+
+## 研究背景
+
+磁场驱动的绝缘体—金属转变在 VO2 中被观测；Hubbard–Hofstadter 模型是研究磁场与关联竞争的平台。
+
+## 研究方法
+
+用动力学平均场理论（DMFT）研究 Hubbard–Hofstadter 模型 Mott 转变随轨道磁场的变化；考察无场时为 Mott 绝缘体的相互作用强度下，强场出现的金属相与降场时的金属—绝缘体转变。
+
+## 主要发现与核心结论
+
+足够强磁场下出现金属相、降场发生金属—绝缘体转变；机制是磁场形成磁性 mini-bands 增加动能、提高动能/势能比从而触发转变；与 VO2 磁场驱动绝缘体—金属实验定性一致。
+
+## 潜在研究方向
+
+该结果可用于磁场控制关联相变；后续可研究更细的相图。
+
 ## 关联概念
 
 - [[BSV-driven HHG]]

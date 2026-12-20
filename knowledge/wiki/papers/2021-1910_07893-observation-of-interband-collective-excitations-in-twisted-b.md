@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["1910.07893", "2021-1910_07893-collective-excitations-in-twisted-bilayer-graphene-close-to", "Chern数", "PLAN", "general-moire-strong-field-probe-20260726", "交变磁体", "反常霍尔效应", "层间耦合", "强场泵浦-探测", "强场超快", "强场驱动", "扭转双层TMD", "莫尔超晶格", "赝磁场", "量子几何", "量子度规", "阿秒瞬态吸收", "非线性光学"]
 source_raw: "2021-1910.07893-observation-of-interband-collective-excitations-in-twisted-b.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

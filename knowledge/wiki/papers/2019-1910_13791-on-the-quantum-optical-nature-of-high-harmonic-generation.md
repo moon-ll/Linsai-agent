@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["TDSE", "三步模型", "压缩态", "固体HHG", "强场超快", "强场超快光学", "强场驱动", "相位匹配", "量子几何", "量子度规", "阿秒科学"]
 source_raw: "2019-1910.13791-on-the-quantum-optical-nature-of-high-harmonic-generation.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

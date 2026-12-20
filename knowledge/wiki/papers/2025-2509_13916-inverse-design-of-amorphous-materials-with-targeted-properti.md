@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:24Z"
 tags: []
 related: ["Inverse Design of Amorphous Materials with Targeted Properties", "TDDFT", "含时密度泛函", "强场超快", "强场超快光学", "强场驱动", "有限尺寸效应", "莫尔超晶格", "量子几何", "量子度规", "非线性光学"]
 source_raw: "2025-2509.13916-inverse-design-of-amorphous-materials-with-targeted-properti.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -97,6 +97,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+扩散模型已成功用于晶体与分子的逆向设计，但非晶材料因缺乏大规模数据集与需更大模拟胞而进展有限——能否建立面向非晶材料的扩散逆向设计框架，是本文方法学问题。
+
+## 研究背景
+
+玻璃等非晶材料在储能、非线性光学、催化中前景广阔，其无长程有序、依赖成分与热/压力历史的短中程有序提供巨大设计空间；试错法低效，逆向设计是发现目标性质材料的有力工具。
+
+## 研究方法
+
+提出 AMDEN（Amorphous Material DEnoising Network）：基于等变图神经网络的扩散模型，生成原子位置与元素，并用『幽灵原子』调节生成样品密度；在 MEG 数据集上训练并验证逆向设计能力。
+
+## 主要发现与核心结论
+
+AMDEN 能在保持 Li 含量接近目标值（数个百分点内）的同时调节生成样品的杨氏模量；尽管杨氏模量相对目标偏低，但展示了扩散模型用于非晶逆向设计的可行性与固有挑战。
+
+## 潜在研究方向
+
+该框架可用于非晶材料逆向设计；后续可改善模量预测精度并扩展到更多成分体系。
+
 ## 关联概念
 
 - [[Inverse Design of Amorphous Materials with Targeted Properties]]

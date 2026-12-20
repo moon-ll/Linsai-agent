@@ -6,7 +6,7 @@ updated: "2026-10-25T18:57:21Z"
 tags: []
 related: ["arpes", "强场泵浦-探测", "强场驱动", "有限尺寸效应", "莫尔超晶格", "贝里相位", "量子几何", "非线性光学"]
 source_raw: "2020-2003.08341-ultrafast-formation-of-transient-2d-diamond-like-structure-i.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

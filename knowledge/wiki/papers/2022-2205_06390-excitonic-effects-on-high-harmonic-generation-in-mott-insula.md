@@ -2,9 +2,9 @@
 title: "Excitonic effects on high-harmonic generation in Mott insulators"
 type: "papers"
 created: "2026-10-26T18:51:20Z"
-updated: "2026-10-31T11:40:54Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["强场超快光学", "高次谐波产生", "莫特绝缘体", "激子", "Stark振荡"]
-related: ["HHG", "强关联体系", "强关联多体动力学", "强场电离", "强场超快", "强场超快光学", "强场驱动", "束缚态效应", "林赛的研究方向", "激子效应", "相干控制", "高次谐波产生"]
+related: ["HHG", "强关联体系", "强关联多体动力学", "强场电离", "强场超快", "强场超快光学", "强场驱动", "束缚态效应", "林赛的研究方向", "激子效应", "相干控制", "精确对角化", "高次谐波产生"]
 source_raw: "2022-2205.06390-excitonic-effects-on-high-harmonic-generation-in-mott-insula.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -102,5 +102,6 @@ review_status: "pending"
 - [[林赛的研究方向]]
 - [[激子效应]]
 - [[相干控制]]
+- [[精确对角化]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

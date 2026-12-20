@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2309.16313", "Berry 曲率", "CEP稳定", "TDDFT", "TDSE", "arpes", "general-order-parameter-ultrafast-readout-20260727", "强场超快", "强场超快光学", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "载波包络相位", "量子几何", "阿秒时钟"]
 source_raw: "2023-2309.16313-strong-field-bloch-electron-interferometry-for-band-structur.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

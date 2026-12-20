@@ -6,7 +6,7 @@ updated: "2026-11-16T05:30:14Z"
 tags: []
 related: ["Berry 曲率", "CrSb", "arpes", "交变磁体", "反常霍尔效应", "层间耦合", "强场超快", "强场超快光学", "强场驱动", "强场高次谐波", "泵浦探测", "磁点群/自旋群对称性分析", "自旋劈裂", "自旋空间群对称性分析", "莫尔超晶格", "谷极化", "量子几何", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2507.06638-unconventional-magnetism-sliding-ferroelectricity-and-magnet.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -124,6 +124,26 @@ digest_level: "fulltext"
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+反铁磁多铁双层中层间滑移如何工程电子、磁与磁光性质，是本文理论问题。
+
+## 研究背景
+
+反铁磁材料为探索交错磁自旋劈裂与磁光 Kerr 效应（MOKE）耦合提供平台；多层 MXene（Co2CF2）层间滑移可调对称与物性。
+
+## 研究方法
+
+用第一性原理、对称分析与 k·p 模型研究 AFM 多铁双层的层间滑移；分析维度驱动的 AM crossover（2D 顺电双层自旋简并、3D 沿 kz≠0 呈 AM 劈裂）、滑移破缺 Mc 对称稳定铁电态、补偿亚铁磁与 Zeeman 效应。
+
+## 主要发现与核心结论
+
+发现前所未有的维度驱动交错磁 crossover：2D PE 双层由 [C2∥Mc] 对称保护自旋简并，3D 对应物沿 kz≠0 呈 AM 劈裂；层间滑移破缺 Mc、稳定具补偿亚铁磁与 Zeeman 效应的 FE 态，产生非相对论自旋劈裂与可调 MOKE。
+
+## 潜在研究方向
+
+该结果可用于层间滑移调控磁光器件；后续可实验验证 FE 态与 MOKE。
+
 ## 关联概念
 
 - [[Berry 曲率]]

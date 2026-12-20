@@ -2,9 +2,9 @@
 title: "Core-Level Spectroscopy Decodes Bond-Alternation Dynamics of Cyclo[18]Carbon"
 type: "papers"
 created: "2026-09-16T10:51:46Z"
-updated: "2026-11-15T15:09:22Z"
+updated: "2026-12-12T13:45:57Z"
 tags: ["HHG光谱学", "core-level spectroscopy", "cyclo[18]carbon", "bond-alternation", "NEXAFS", "强场超快", "阿秒科学"]
-related: ["attosecond transient absorption", "bond-length alternation", "core-level spectroscopy", "cyclo[18]carbon", "time-resolved X-ray spectroscopy", "强场电离", "高次谐波产生"]
+related: ["attosecond transient absorption", "bond-length alternation", "core-level spectroscopy", "cyclo[18]carbon", "time-resolved X-ray spectroscopy", "强场电离", "自由电子激光", "高次谐波产生"]
 source_raw: "2026-2609.06916-core-level-spectroscopy-decodes-bond-alternation-d.md"
 growth_stage: "growing"
 confidence: 0.7
@@ -93,5 +93,6 @@ digest_level: "abstract"
 - [[cyclo[18]carbon]]
 - [[time-resolved X-ray spectroscopy]]
 - [[强场电离]]
+- [[自由电子激光]]
 - [[高次谐波产生]]
 <!-- /linsai-wikilinks -->

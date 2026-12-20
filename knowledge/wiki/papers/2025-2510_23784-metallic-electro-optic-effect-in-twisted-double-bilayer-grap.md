@@ -6,7 +6,7 @@ updated: "2026-11-15T20:22:13Z"
 tags: []
 related: ["Berry 曲率", "交变磁体", "圆二色性", "强场超快", "强场驱动", "量子几何"]
 source_raw: "2025-2510.23784-metallic-electro-optic-effect-in-twisted-double-bilayer-grap.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
@@ -91,6 +91,26 @@ proposals_citations: "{'general-moire-strong-field-probe-20260726': ['adversaria
 *方法卡回补 2026-09-28*
 
 <!-- linsai-wikilinks -->
+## 研究问题
+
+块体金属中 Bloch 态内禀性质可带来非常规电光（EO）效应。本文要在块体金属体系中识别一种源于 Berry 曲率与轨道磁矩 interplay 的新 EO 机制，并以扭转双层石墨烯（TDBG）为例。
+
+## 研究背景
+
+此前 EO 多依赖 Berry 曲率偶极（BCD）；在 C₃z 对称的 TDBG 中 BCD 贡献被对称性禁阻，需寻找超越 BCD 范式的机制。
+
+## 研究方法
+
+理论分析 Berry 曲率与轨道磁矩如何产生一阶、电场诱导的非厄米回旋磁化率修正（线性磁电 EO 响应）；以 TDBG 的莫尔 Bloch 带增强内禀性质为平台做数值计算；分析太赫兹区线/圆二向色性及其栅压可调性。
+
+## 主要发现与核心结论
+
+识别一种源于 Berry 曲率与轨道磁矩 interplay 的 EO 机制，表现为一阶电场诱导的非厄米回旋磁化率修正；该机制在 BCD 被对称性禁阻的 C₃z 对称 TDBG 中占主导；计算显示太赫兹区巨且栅压可调的线性与圆二向色性，确立超越 BCD 范式的稳健可调二维 EO 调制平台。
+
+## 潜在研究方向
+
+可实验用太赫兹 EO 测量验证 TDBG 的二向色性；可把机制推广到其他高对称金属/莫尔体系；可用于超快 EO 调制器件。
+
 ## 关联概念
 
 - [[Berry 曲率]]

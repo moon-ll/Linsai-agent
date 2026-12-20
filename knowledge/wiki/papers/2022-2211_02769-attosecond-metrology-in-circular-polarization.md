@@ -2,9 +2,9 @@
 title: "Attosecond metrology in circular polarization（圆偏振阿秒计量学）"
 type: "papers"
 created: "2026-10-16T04:56:38Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["attosecond", "circular-polarization", "metrology", "chiral", "Ueda", "Wörner", "NSFC-强场超快"]
-related: ["RABBIT", "RABBITT", "attosecond streaking", "chiral-sensitive measurement", "circularly-polarized HHG", "strong-field ultrafast optics", "圆二色性", "强场电离", "强场超快", "强场超快光学"]
+related: ["COLTRIMS", "RABBIT", "RABBITT", "attosecond streaking", "chiral-sensitive measurement", "circularly-polarized HHG", "strong-field ultrafast optics", "圆二色性", "强场电离", "强场超快", "强场超快光学"]
 source_raw: "2022-2211.02769-attosecond-metrology-in-circular-polarization.md"
 growth_stage: "growing"
 confidence: 0.55
@@ -69,6 +69,7 @@ Wörner 组在 ETH Zürich 长期做分子坐标系阿秒动力学和手性分�
 <!-- linsai-wikilinks -->
 ## 关联概念
 
+- [[COLTRIMS]]
 - [[RABBIT]]
 - [[RABBITT]]
 - [[attosecond streaking]]

@@ -2,9 +2,9 @@
 title: "Physics-Informed Neural Networks and Extensions（精读笔记）"
 type: "papers"
 created: "2026-10-09T04:51:40Z"
-updated: "2026-11-15T15:09:19Z"
+updated: "2026-12-12T13:45:56Z"
 tags: ["papers", "PINN", "物理信息神经网络", "逆问题", "PDE求解", "数据驱动发现", "强场超快", "TDSE"]
-related: ["TDSE", "general-quantum-geometry-inversion-20260726", "太赫兹场反演", "强场电离", "强场超快", "数据驱动PDE发现", "物理信息神经网络(PINN)", "逆PDE问题", "量子几何", "量子几何反演"]
+related: ["TDSE", "general-quantum-geometry-inversion-20260726", "太赫兹场反演", "强场电离", "强场超快", "数据驱动PDE发现", "物理信息神经网络(PINN)", "物理信息神经网络（PINN）", "逆PDE问题", "量子几何", "量子几何反演"]
 source_raw: "2024-2408.16806-physics-informed-neural-networks-and-extensions.md"
 growth_stage: "growing"
 confidence: 0.6
@@ -100,6 +100,7 @@ Raissi 团队是 PINN 这一支路线的开创者。这篇 2024 年的综述加�
 - [[强场超快]]
 - [[数据驱动PDE发现]]
 - [[物理信息神经网络(PINN)]]
+- [[物理信息神经网络（PINN）]]
 - [[逆PDE问题]]
 - [[量子几何]]
 - [[量子几何反演]]

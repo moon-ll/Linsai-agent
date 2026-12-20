@@ -2,15 +2,16 @@
 title: "2024-2307_12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio"
 type: "papers"
 created: "2026-09-19T04:52:39Z"
-updated: "2026-11-15T15:09:23Z"
+updated: "2026-12-10T17:46:49Z"
 tags: []
-related: ["强场超快", "强场超快光学", "强场驱动"]
+related: ["强场超快", "强场超快光学", "强场驱动", "物理信息神经网络（PINN）"]
 source_raw: "2024-2307.12306-stochastic-dimension-gradient-descent-sdgd-for-high-dimensio.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
-digest_level: "abstract"
+digest_level: "fulltext"
+read_status: "skimmed"
 ---
 
 • ---
@@ -74,9 +75,25 @@ digest_level: "abstract"
 *方法卡回补 2026-10-04*
 
 <!-- linsai-wikilinks -->
+## 研究问题（Research Question）
+高维偏微分方程（PDE）求解长期受"维数灾难"困扰：计算成本随维度指数增长。物理信息神经网络（PINN）近年在低维 PDE 上取得进展，但"任意高维的一般非线性 PDE"从未真正实现可扩展求解。本文追问：能否把随机梯度下降（SGD）的"随机采样"思想从样本维扩展到"维度"本身，让 PINN 可扩展到任意高维？
+
+## 研究背景（Background）
+Bellman 六十年前提出维数灾难，高维 PDE（如 Hamilton-Jacobi-Bellman）在金融、控制、物理中广泛存在。已有深度学习方法多限于特定抛物线型 PDE，借助 PDE 与随机过程的联系做蒙特卡洛训练，无法推广到一般 PDE；无网格的 PINN 虽有通用性，但高维下残差梯度的计算成本仍是瓶颈。
+
+## 研究方法（Data & Method）
+提出随机维度梯度下降（SDGD）：把 PDE 残差与 PINN 残差的梯度按"维度"分解成若干块，每次训练迭代随机采样其中一部分维度块来更新——即把 SGD 对训练集的随机采样推广为对维度子集的随机采样。理论层面证明收敛性；实验层面在高维 PDE 上与既有方法对比。全文为方法学/数值实验，不虚构未给出的数值。
+
+## 主要发现与核心结论（Findings）
+SDGD-PINN 具备三大优势：其一，通用性——适用于任意形式 PDE（不受抛物线型限制），因基于无网格 PINN 而非随机过程蒙特卡洛；其二，理论上证明收敛；其三，实验显示在高维下计算成本相对既有方法显著降低。核心贡献是把高维 PDE 梯度的维度分解与随机采样结合，为"一般非线性 PDE 的高维可扩展求解"提供了首个通用路径。
+
+## 潜在研究方向（Open Questions）
+其一，SDGD 的收敛速率与采样策略（均匀/自适应维度采样）的优化尚未展开；其二，在高维强场/多体薛定谔方程等物理问题上的应用待验证——高维量子动力学正是维数灾难的重灾区；其三（与强场超快关联为方法学层面），SDGD 作为"高维 PDE 求解器"的工具，或可用于高维含时薛定谔/量子主方程的数值求解，但本文纯属机器学习方法学，与强场超快物理无直接联系——作为方法学素材收录，不虚构物理关联。
+
 ## 关联概念
 
 - [[强场超快]]
 - [[强场超快光学]]
 - [[强场驱动]]
+- [[物理信息神经网络（PINN）]]
 <!-- /linsai-wikilinks -->

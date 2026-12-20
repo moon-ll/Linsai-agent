@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:21Z"
 tags: []
 related: ["2511.00979", "DFT计算", "Mott绝缘体", "SSH模型", "arpes", "general-moire-strong-field-probe-20260726", "反常霍尔效应", "强场超快", "强场驱动", "拓扑绝缘体", "莫尔超晶格", "量子几何", "阿秒瞬态吸收", "非线性光学", "高次谐波产生", "高次谐波产生（HHG）"]
 source_raw: "2025-2511.00979-intrinsic-moiré-higher-order-topology-beyond-effective-moiré.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"

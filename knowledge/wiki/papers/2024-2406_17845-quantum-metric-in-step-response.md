@@ -6,7 +6,7 @@ updated: "2026-11-15T15:09:23Z"
 tags: []
 related: ["2406.17845", "Berry 曲率", "PLAN", "general-quantum-geometry-inversion-20260726", "quantum metric", "交变磁体", "强场驱动", "量子几何", "量子几何张量", "量子度规", "非线性光学"]
 source_raw: "2024-2406.17845-quantum-metric-in-step-response.md"
-growth_stage: "seedling"
+growth_stage: "growing"
 confidence: 0.5
 auto_grown: true
 review_status: "pending"
