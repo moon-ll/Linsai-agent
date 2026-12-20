@@ -31,6 +31,17 @@ LLM 只负责提议；落盘前经零 LLM 硬规则把关（_validate）：
   「不落盘、下周靠模型从同一窗口重新提出」在 12-03→12-08 的五天空窗里丢掉了 4 条有
   3 篇支撑的合格候选，等于白白漏掉）。
 
+输入端不断流（v9.0.27，用户要求「不要有阻塞，自动化输入产出」）：
+  · **按日匀速**：周配额不再一天注册完——每天最多注册 discovery_daily_quota 个（缺省 2），
+    其余进顺延队列。2026-12-15 一次注册 5 个，worker 两三天消化完后半周就没活干了；
+    匀速后总量不变（周配额仍是成本闸门），队列整周都有货。
+  · **配额用尽也照常提案**：此前 left<=0 直接早退、LLM 根本不跑，顺延队列因此永远攒不到
+    东西（v9.0.22 的留队设计只在「同一次运行里注册数超过余量」时生效）。现在照常跑那一
+    次 LLM（每天 1 次小调用），合格候选全部留队，下周配额一恢复就先来后到放行。
+  · **队列空时补位**：worker 此刻没活干（队首与 ready 返工都空）而顺延队列里有货时，
+    用补位配额（discovery_backlog_quota，缺省 3 / 周，周配额之外）放行——不让产线空转。
+    每个补位候选照常触发一次整轮深研（约 1 小时模型时间），是成本增加项，置 0 即关。
+
 注册进 questions/ 后由每日深研 worker（09:30）消费。开关与配额在
 memory/config/workbench.json：{"discovery_enabled": true, "discovery_weekly_quota": 3}。
 
@@ -55,6 +66,8 @@ SOURCE = "daily-discovery"
 WINDOW_DAYS = 14                 # 回看窗口：新方向通常在数天到两周内积累出 2–3 篇文献
 MIN_EVIDENCE = 3                 # 候选须由 ≥3 篇新文献支撑（与「成新簇至少 3 篇」同口径）
 DEFAULT_WEEKLY_QUOTA = 3         # 每周新候选上限（沿用发现端原周配额）
+DEFAULT_DAILY_QUOTA = 2          # 每天最多注册几个（v9.0.27 按日匀速；0 = 不限，回到一次注册完）
+DEFAULT_BACKLOG_QUOTA = 3        # 队列空时的补位配额（v9.0.27，每周，周配额之外；0 = 关）
 MAX_PAPERS = 220                 # 送入 LLM 的文献条数上限（按新到旧截断，防上下文失控）
 MAX_PROPOSE = 5                  # 一次最多提几个候选（多于配额，给硬规则拒收留余量）
 MIN_ON_TOPIC = 2                 # 命中课题组范式的支撑文献下限（另须过半）
@@ -164,25 +177,144 @@ def rule_rejected(now: Optional[datetime] = None, audit_dir: Optional[Path] = No
     return list(out.values())
 
 
+def _created(rec: Dict[str, Any]) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(str(rec.get("created_at", "")).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
 def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
-               weekly_quota: Optional[int] = None) -> int:
-    """本周新候选配额余量（按自然周持久计数，口径同发现端原周配额）。"""
+               weekly_quota: Optional[int] = None, daily_quota: Optional[int] = None) -> int:
+    """本周新候选配额余量（按自然周持久计数，口径同发现端原周配额）。
+
+    v9.0.27：加按日匀速——周配额若在同一天注册完（2026-12-15 一次注册 5 个），worker 两三天
+    消化完后半周就没活干。每天最多注册 daily_quota 个（缺省 DEFAULT_DAILY_QUOTA），其余进
+    顺延队列先来后到放行；周总量不变。daily_quota=0 表示不限（回到旧行为）。
+    """
     now = now or datetime.now(timezone.utc)
     cfg = daily._config()
     quota = int(weekly_quota if weekly_quota is not None
                  else cfg.get("discovery_weekly_quota", DEFAULT_WEEKLY_QUOTA))
     week = now.isocalendar()[:2]
-    used = 0
+    day = now.strftime("%Y-%m-%d")
+    used = used_today = 0
     for rec in (data.get("topics") or {}).values():
         if not isinstance(rec, dict) or rec.get("source") != SOURCE:
             continue
-        try:
-            created = datetime.fromisoformat(str(rec.get("created_at", "")).replace("Z", "+00:00"))
-        except ValueError:
+        created = _created(rec)
+        if created is None or created.isocalendar()[:2] != week:
             continue
-        if created.isocalendar()[:2] == week:
+        used += 1
+        if created.strftime("%Y-%m-%d") == day:
+            used_today += 1
+    left = max(0, quota - used)
+    cap = cfg.get("discovery_daily_quota", DEFAULT_DAILY_QUOTA) if daily_quota is None else daily_quota
+    try:
+        cap = int(cap or 0)
+    except (TypeError, ValueError):
+        cap = 0
+    if cap > 0:
+        left = min(left, max(0, cap - used_today))
+    return left
+
+
+def backlog_left(data: Dict[str, Any], now: Optional[datetime] = None,
+                 backlog_quota: Optional[int] = None) -> int:
+    """本周补位配额余量（v9.0.27）：只在 worker 队列空时动用，在周配额之外另计。"""
+    now = now or datetime.now(timezone.utc)
+    cfg = daily._config()
+    cap = backlog_quota if backlog_quota is not None else cfg.get("discovery_backlog_quota", DEFAULT_BACKLOG_QUOTA)
+    try:
+        cap = int(cap or 0)
+    except (TypeError, ValueError):
+        return 0
+    if cap <= 0:
+        return 0
+    week = now.isocalendar()[:2]
+    used = 0
+    for rec in (data.get("topics") or {}).values():
+        if not isinstance(rec, dict) or rec.get("source") != SOURCE or not rec.get("discovery_backlog"):
+            continue
+        created = _created(rec)
+        if created is not None and created.isocalendar()[:2] == week:
             used += 1
-    return max(0, quota - used)
+    return max(0, cap - used)
+
+
+def _worker_queue_empty(cfg: Dict[str, Any]) -> bool:
+    """worker 此刻有没有活干（队首与 ready 返工都空）——空了才值得动补位配额。
+
+    判不出来（状态读不了等）一律当作「有活干」：补位是成本增加项，宁可不动。
+    """
+    try:
+        rework = int(cfg.get("ready_rework_quota", _C.DEFAULT_READY_REWORK_QUOTA))
+    except (TypeError, ValueError):
+        rework = _C.DEFAULT_READY_REWORK_QUOTA
+    try:
+        return not daily.queue_head(1, ready_limit=rework)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _mark_backlog(topic_id: str) -> None:
+    """给补位注册的候选打标记（周补位配额按它计数，不占周配额）。"""
+    if not topic_id:
+        return
+    with state.state_lock():
+        d = state.load_state()
+        state.upsert_topic(d, topic_id, {"discovery_backlog": True})
+        state.save_state(d)
+
+
+def backlog_fill(now: Optional[datetime] = None, max_items: int = 1) -> List[str]:
+    """worker 侧补位（v9.0.27）：队列空了而顺延队列有货时，当场放行几条（返回注册的课题 ID）。
+
+    问题发现每天只在 07:05 跑一次，而 worker 一天三跑——队列在下午 / 凌晨被消化空时，
+    顺延队列里合格的候选只能干等到第二天早上（2026-12-20 实测：队列 0、顺延 9 条，
+    15:30 与 02:30 两跑都「队列为空」空转）。这里让 worker 自己补位，受**同一个**每周补位配额
+    约束（`discovery_backlog_quota`，置 0 即关），成本上限不变，只是把放行时机提前。
+
+    每次至多 max_items 条（缺省 1）：一跑里补一条就够它忙，其余留给后面的跑。
+    """
+    now = now or datetime.now(timezone.utc)
+    cfg = daily._config()
+    if max_items <= 0 or not _worker_queue_empty(cfg):
+        return []
+    queue = _load_deferred(now)
+    if not queue:
+        return []
+    b_left = min(int(max_items), backlog_left(state.load_state(), now))
+    if b_left <= 0:
+        return []
+    topics_map = {t["id"]: t for t in _existing_context(state.load_state())[0]}
+    ids: List[str] = []
+    keep: List[Dict[str, Any]] = []
+    dropped: List[Dict[str, str]] = []
+    for i, item in enumerate(queue):
+        if b_left <= 0:
+            keep.extend(queue[i:])
+            break
+        r = _register_deferred(item, topics_map, dry_run=False)
+        if r.get("registered"):
+            tid = r["item"].get("topic_id")
+            _mark_backlog(tid)
+            if tid:
+                ids.append(tid)
+            b_left -= 1
+        else:
+            dropped.append({"title": str(item.get("title", ""))[:60],
+                            "reason": f"补位注册未通过: {r.get('reason', '')[:120]}"})
+    _save_deferred(keep)
+    if ids or dropped:
+        # 写完即提交（v8.0.163）：注册出的候选目录与顺延队列不留未提交状态
+        try:
+            snapshot.commit_topics(ids, f"topics: worker 侧补位注册候选 {','.join(ids)}" if ids
+                                   else "topics: 顺延候选出队（补位注册未通过）",
+                                   extra_paths=[str(_deferred_path())])
+        except Exception:  # noqa: BLE001 —— 提交失败不影响补位结果（下一跑的快照会带上）
+            pass
+    return ids
 
 
 # ---------------------------------------------------------------------------
@@ -389,8 +521,14 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         left -= n_drained
     summaries = window_summaries(now, input_dir=input_dir)[-MAX_PAPERS:]
     skip_reason = ""
-    if left <= 0:
-        skip_reason = "本周新候选配额已用尽"
+    # v9.0.27：配额用尽也照常提案（合格候选全部留队）——早退的话 LLM 根本不跑，顺延队列永远
+    # 攒不到东西（v9.0.22 的留队只在「同一次运行里注册数超过余量」时生效），下周配额恢复时
+    # 没有先来后到的存货可放行。discovery_propose_when_full=false 回到早退。
+    propose_when_full = bool(cfg.get("discovery_propose_when_full", True))
+    if left <= 0 and not propose_when_full:
+        weekly_left = quota_left(data, now, daily_quota=0)
+        skip_reason = ("本周新候选配额已用尽" if weekly_left <= 0
+                       else "今日新候选配额已用尽（按日匀速，余量进顺延队列）")
     elif len(summaries) < MIN_EVIDENCE:
         skip_reason = f"近 {WINDOW_DAYS} 天可用文献不足 {MIN_EVIDENCE} 篇"
     if skip_reason:
@@ -473,23 +611,51 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         item["topic_id"] = res["topic_id"]
         registered.append(item)
 
+    # v9.0.27：队列空了还卡着周配额就是阻塞——worker 此刻没活干而顺延队列有货时，用补位配额
+    # 放行（周配额之外另计，discovery_backlog_quota 置 0 即关）。每个补位候选照常触发一次
+    # 整轮深研，是成本增加项，所以只在「产线真的要空转」时才动。
+    backlog_registered: List[Dict[str, Any]] = []
+    pending_deferred = deferred_queue + deferred
+    if not dry_run and pending_deferred and _worker_queue_empty(cfg):
+        b_left = backlog_left(state.load_state(), now)
+        if b_left > 0:
+            topics_map = {t["id"]: t for t in _existing_context(state.load_state())[0]}
+            keep: List[Dict[str, Any]] = []
+            for item in pending_deferred:
+                if b_left <= 0:
+                    keep.append(item)
+                    continue
+                r = _register_deferred(item, topics_map, dry_run=False)
+                if r.get("registered"):
+                    _mark_backlog(r["item"].get("topic_id"))
+                    backlog_registered.append(r["item"])
+                    b_left -= 1
+                else:
+                    dropped.append({"title": str(item.get("title", ""))[:60],
+                                    "reason": f"补位注册未通过: {r.get('reason', '')[:120]}"})
+            pending_deferred = keep
+    consumed = {str(r.get("title")) for r in backlog_registered}
+    deferred_left = [d for d in deferred if str(d.get("title")) not in consumed]
+
     report = {
         "success": True, "dry_run": dry_run, "window": len(summaries), "proposed": len(proposed),
-        "registered": deferred_registered + registered,
+        "registered": deferred_registered + registered + backlog_registered,
         "rejected": deferred_dropped + dropped,
-        "deferred": deferred,
+        "deferred": deferred_left,
         "deferred_registered": deferred_registered,
-        "deferred_pending": len(deferred_queue) + len(deferred),
+        "backlog_registered": backlog_registered,
+        "deferred_pending": len(pending_deferred),
         "quota_left": left - len([r for r in registered if not r.get("dry_run")]),
     }
     if not dry_run:
-        if deferred:
+        if deferred or backlog_registered:
             # 顺延队列更新：留队旧项 + 新攒项（超出上限丢最老）；排空路径已在放行时保存
-            _save_deferred((deferred_queue + deferred)[-DEFERRED_MAX:])
+            _save_deferred(pending_deferred[-DEFERRED_MAX:])
         report["snapshot_commit"] = _finish_and_commit(
-            now, registered=deferred_registered + registered,
-            dropped=deferred_dropped + dropped, deferred=deferred,
-            deferred_registered=deferred_registered, deferred_dropped=deferred_dropped,
+            now, registered=deferred_registered + registered + backlog_registered,
+            dropped=deferred_dropped + dropped, deferred=deferred_left,
+            deferred_registered=deferred_registered + backlog_registered,
+            deferred_dropped=deferred_dropped,
             quota_left=report["quota_left"], window=len(summaries), proposed=len(proposed))
     return report
 

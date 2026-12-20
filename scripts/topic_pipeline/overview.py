@@ -412,7 +412,8 @@ def render(d: Dict[str, Any]) -> str:
                  + ("；".join(f"{q['title']}（`{q['topic_id']}`）" for q in d["questions"]) or "无"))
     lines.append(f"- **深研中 / 待补缺口 {n_k} 个**："
                  + ("；".join(f"{k['title']}（`{k['topic_id']}`）" for k in d["kickoff"]) or "无"))
-    lines.append(f"- **问题发现顺延 {n_d} 个**（合格，但本周新候选配额已满，下周由模型重新提出）："
+    lines.append(f"- **问题发现顺延 {n_d} 个**（合格但配额已满，已留队 `_audit/discovery-deferred.json`："
+                 f"下次配额可用时先来后到放行；v9.0.27 起 worker 队列空时还会用补位配额放行）："
                  + ("；".join(d["deferred"]) or "无"))
     disc = d.get("discovery") or {}
     if disc:

@@ -58,6 +58,12 @@ class TopicPipelineBase(unittest.TestCase):
         env = mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "1"})
         env.start()
         self.addCleanup(env.stop)
+        # 回归纪律 3：夹具自己隔离锁目录，不能只靠入口（self_test --module）。
+        # 2026-12-17 实测：另一会话的 phase_benchmark 直接跑本文件、抢到生产的 topic-daily 锁，
+        # 同一时刻这一路的 run_daily 用例全部变成「已在运行，跳过」——测试与生产互相阻塞。
+        locks = mock.patch.dict(os.environ, {"LINSAI_LOCK_DIR": str(Path(self._tmp.name) / "locks")})
+        locks.start()
+        self.addCleanup(locks.stop)
         self.addCleanup(self._teardown)
 
     def _teardown(self):
@@ -226,6 +232,16 @@ class TestDeepDiveAndAcceptance(TopicPipelineBase):
         dive = deep_research.deep_dive(tid, runner=failing_runner)
         self.assertFalse(dive["success"])
         self.assertEqual(dive["gaps"], ["background"])
+        data = tstate.load_state()
+        # v9.0.27：接口抖动是暂时性失败，不消耗补齐次数（否则连败两次就挂 needs_human，
+        # 把基础设施抖动变成人工阻塞——2026-12-14 moir-exciton 的 supplement 就是这么挂的）。
+        # 缺口照记（队列下一跑续研），次数记在 transient_gap_counts。
+        self.assertNotIn("background", data["topics"][tid].get("gap_repair_counts", {}))
+        self.assertEqual(data["topics"][tid]["transient_gap_counts"]["background"], 1)
+        self.assertFalse(data["topics"][tid].get("needs_human", False))
+        # 开关 count_transient_failures=true 回到旧口径（补齐次数照计）
+        with mock.patch.object(deep_research, "_cfg", return_value={"count_transient_failures": True}):
+            deep_research.deep_dive(tid, runner=failing_runner)
         data = tstate.load_state()
         self.assertEqual(data["topics"][tid]["gap_repair_counts"]["background"], 1)
         # 补齐模式：成功 runner 只跑缺的步
@@ -556,9 +572,16 @@ class TestDaily(TopicPipelineBase):
         # v8.0.2 修复：原硬编码 ...20261116 日期后缀，跨日即 TypeError
         # （topic_dir 返回 None）——时间敏感用例改用注册返回的真实 tid
         runner = self._mock_runner(first_tid)
-        res = daily.run_daily(runner=runner)
+        # v9.0.27：daily_quota 是保底（每次运行至少处理几项）；daily_fill_budget=false 时它就是上限
+        with mock.patch.object(daily, "_config", return_value={"daily_fill_budget": False}):
+            res = daily.run_daily(runner=runner)
         self.assertEqual(res["quota"], constants.DEFAULT_DAILY_QUOTA)
         self.assertEqual(res["processed"], 1)
+        # 缺省（墙时还够就继续取下一个）：处理数超过保底配额，但不超过 daily_max_items
+        res2 = daily.run_daily(runner=runner)
+        self.assertGreater(res2["processed"], 1, res2["summary"])
+        self.assertLessEqual(res2["processed"], 4, "daily_max_items 兜底")
+        self.assertTrue(res2.get("filled"), "继续取的那些记在 filled")
 
     def test_daily_summary_reports_pass(self):
         # v8.0.161：汇总行原先读已被剥离的 verdict，「✓ 全过」分支从未可达
@@ -934,7 +957,8 @@ class TestDiscovery(TopicPipelineBase):
         self.assertIn("既有交变磁体谐波课题甲", user, "现有课题清单须进提示词（防同题）")
         audit = json.loads((self.root / "_audit" / "discovery-2026-11-27.json").read_text(encoding="utf-8"))
         self.assertEqual(audit["registered"][0]["topic_id"], tid)
-        self.assertEqual(res["quota_left"], 2)
+        # v9.0.27 按日匀速：周配额 3、每日上限 2 → 本次可注册 2，注册 1 个后余 1
+        self.assertEqual(res["quota_left"], 1)
 
     def test_hard_rules_reject_bad_candidates(self):
         from topic_pipeline import discovery
@@ -970,14 +994,26 @@ class TestDiscovery(TopicPipelineBase):
                                {"title": "上周的不占配额", "stage": "questions", "source": "daily-discovery",
                                 "created_at": "2026-11-01T00:00:00Z", "related": []})
             tstate.save_state(d)
+        # v9.0.27：配额用尽也照常提案——合格的留队（顺延），下周先来后到放行；
+        # 早退的话顺延队列永远攒不到东西。开关 discovery_propose_when_full=false 回到早退。
         seen = []
         res = discovery.run(runner=self._runner(seen, {"candidates": [self._cand()]}), now=self.NOW, input_dir=inp)
-        self.assertEqual(res.get("skipped"), "本周新候选配额已用尽")
-        self.assertEqual(seen, [], "配额用尽不得调用 LLM")
+        self.assertNotIn("skipped", res, res)
+        self.assertEqual(len(seen), 1, "配额用尽仍要跑那一次 LLM（每天 1 次小调用）")
+        self.assertEqual(res["registered"], [], "配额用尽不注册")
+        self.assertEqual(len(res["deferred"]), 1, "合格候选留队")
+        self.assertEqual(res["deferred_pending"], 1)
+        seen2 = []
+        with mock.patch.object(daily, "_config", return_value={"discovery_propose_when_full": False}):
+            res1 = discovery.run(runner=self._runner(seen2, {"candidates": [self._cand()]}),
+                                 now=self.NOW, input_dir=inp)
+        self.assertEqual(res1.get("skipped"), "本周新候选配额已用尽")
+        self.assertEqual(seen2, [], "关掉开关后配额用尽不得调用 LLM")
+        seen3 = []
         with mock.patch.object(daily, "_config", return_value={"discovery_enabled": False}):
-            res2 = discovery.run(runner=self._runner(seen, {"candidates": [self._cand()]}), now=self.NOW, input_dir=inp)
+            res2 = discovery.run(runner=self._runner(seen3, {"candidates": [self._cand()]}), now=self.NOW, input_dir=inp)
         self.assertTrue(res2["skipped"].startswith("discovery_enabled=false"))
-        self.assertEqual(seen, [])
+        self.assertEqual(seen3, [])
 
     def test_dry_run_and_llm_failure_register_nothing(self):
         from topic_pipeline import discovery
@@ -1807,7 +1843,9 @@ class TestFairQueueAndFallback(TopicPipelineBase):
             return {"success": False, "output": "",
                     "error": "API 错误特征命中: API call failed", "elapsed_s": 0.1}
 
-        res = daily.run_daily(runner=fail_runner, gate=False)
+        # v9.0.27：关掉「墙时还够就继续取」（daily_fill_budget）单测续跑上限本身
+        with mock.patch.object(daily, "_config", return_value={"daily_fill_budget": False}):
+            res = daily.run_daily(runner=fail_runner, gate=False)
         processed = [r["topic_id"] for r in res["results"]]
         self.assertEqual(processed, tids[:3], "quota=1 + 续跑 ≤2 → 至多 3 个课题")
         self.assertEqual(res.get("fallback"), tids[1:3])
@@ -1824,7 +1862,9 @@ class TestFairQueueAndFallback(TopicPipelineBase):
         def runner(profile, prompt, timeout=900):
             return {"success": False, "output": "", "error": "hermes agent 超时（1800s）", "elapsed_s": 0.1}
 
-        res = daily.run_daily(runner=runner, gate=False)
+        # v9.0.27：关掉补位（daily_fill_budget）单测「限流型才续跑」这条判据本身
+        with mock.patch.object(daily, "_config", return_value={"daily_fill_budget": False}):
+            res = daily.run_daily(runner=runner, gate=False)
         self.assertEqual([r["topic_id"] for r in res["results"]], [a], res["summary"])
         self.assertNotIn("fallback", res)
 
@@ -1842,7 +1882,9 @@ class TestDiscoveryDeferredQueue(TopicPipelineBase):
 
     def setUp(self):
         super().setUp()
-        patcher = mock.patch.object(daily, "_config", return_value={})
+        # v9.0.27：本类单测 v9.0.22 的「先来后到 + 周配额」本身，按日匀速（discovery_daily_quota）
+        # 会把一周的配额摊到每天、改变这里的数字——关掉它（0 = 不限）隔离出被测行为。
+        patcher = mock.patch.object(daily, "_config", return_value={"discovery_daily_quota": 0})
         patcher.start()
         self.addCleanup(patcher.stop)
 

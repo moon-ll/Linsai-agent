@@ -1019,21 +1019,30 @@ def record_arbitration(topic_id: str, arbitration: Dict[str, Any]) -> None:
         rec = state.upsert_topic(data, topic_id, {"last_arbitration_attempt": attempt})
         # v9.0.4（用户裁决「挂起等人」）：连续未判累计到上限即 needs_human，判出真实结论即清零
         if v == "unjudged":
-            streak = int(rec.get("unjudged_streak") or 0) + 1
-            rec["unjudged_streak"] = streak
-            limit = int(UNJUDGED_STREAK_LIMIT)
-            try:
-                from .daily import _config as _daily_config
-                limit = int(_daily_config().get("unjudged_streak_limit") or limit)
-            except Exception:  # noqa: BLE001
-                pass
-            if streak >= limit:
-                rec["needs_human"] = True
-                rec["unjudged_exhausted"] = True
-                exhausted_unjudged = True
+            from .hermes_runner import is_transient_error
+            reason = str(arbitration.get("reason") or "")
+            if is_transient_error(reason):
+                # v9.0.27（用户要求「不要有阻塞」）：接口抖动 / 超时 / 断网导致的未判不算
+                # 「连续未判」——那是基础设施问题，包照常留在队列里下一跑重试，不挂给人。
+                # 非暂时性的未判（判官没启用、输出不可解析、课题目录不存在）照旧计次。
+                rec["unjudged_transient"] = int(rec.get("unjudged_transient") or 0) + 1
+            else:
+                streak = int(rec.get("unjudged_streak") or 0) + 1
+                rec["unjudged_streak"] = streak
+                limit = int(UNJUDGED_STREAK_LIMIT)
+                try:
+                    from .daily import _config as _daily_config
+                    limit = int(_daily_config().get("unjudged_streak_limit") or limit)
+                except Exception:  # noqa: BLE001
+                    pass
+                if streak >= limit:
+                    rec["needs_human"] = True
+                    rec["unjudged_exhausted"] = True
+                    exhausted_unjudged = True
         else:
             rec["unjudged_streak"] = 0
             rec.pop("unjudged_exhausted", None)
+            rec.pop("unjudged_transient", None)
         if v != "unjudged":
             rec["arbitration"] = attempt
             if returned:

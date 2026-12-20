@@ -24,7 +24,8 @@ from .constants import (
     STEP_PROFILE_MAP,
     STEP_TIMEOUTS,
 )
-from .hermes_runner import run_hermes
+from .hermes_runner import is_transient_error, run_hermes
+from .wall_budget import STEP_ESTIMATE_S
 from .writing_standard import (
     main_report_standard,
     problem_standard,
@@ -237,11 +238,22 @@ def _prompt(step: str, tdir: Path, fields: Dict[str, Any], note: Optional[str] =
     raise ValueError(f"未知深研步骤: {step}")
 
 
-def _set_running(topic_id: str, pid: int) -> None:
-    """标记「深研进行中」（pid + 时间），供人工复检判断是否只做预览。"""
+def _cfg() -> Dict[str, Any]:
+    """workbench.json（深研侧只读一个开关；不经 daily._config，以免循环导入）。"""
+    from common import load_json
+    return load_json(PROJECT_ROOT / "memory" / "config" / "workbench.json", default={}) or {}
+
+
+def _set_running(topic_id: str, pid: int, step: str = "") -> None:
+    """标记「深研进行中」（pid + 时间 + 当前步骤），供人工复检判断是否只做预览。
+
+    v9.0.27：带上当前步骤——进程被墙杀 / 崩溃时 finally 清标记被跳过，残留标记里的 step
+    就是「哪一步被打断」的证据；续跑据此把那一步的产物归档重做，不把半截文件当成已完成。
+    """
     with state.state_lock():
         data = state.load_state()
-        state.upsert_topic(data, topic_id, {"deep_dive_running": {"at": state._now(), "pid": pid}})
+        state.upsert_topic(data, topic_id, {"deep_dive_running": {
+            "at": state._now(), "pid": pid, "step": step or ""}})
         state.save_state(data)
 
 
@@ -252,6 +264,60 @@ def _clear_running(topic_id: str) -> None:
             rec = state.get_topic(data, topic_id)
             if rec and rec.get("deep_dive_running"):
                 rec.pop("deep_dive_running", None)     # upsert_topic 会忽略 None，须直接删字段
+                state.save_state(data)
+    except Exception:  # noqa: BLE001 —— 清标记失败不影响深研结果
+        pass
+
+
+#: 被打断的步骤要归档重做的产物。不含 references.bib：方案步被打断不该把背景步攒下的文献条目
+#: 一起搬走（writer 重写方案时补不回来）；与 gap_repair.RESEARCH_TARGETS 同一口径。
+_ARCHIVE_ON_INTERRUPT = {
+    "background": ["01_background/literature-map.md"],
+    "problem": ["02_problem/problem.md"],
+    "scheme": ["03_scheme/scheme.md"],
+    "report": ["research-report.md"],
+    "supplement": ["research-report-supplement.md"],
+}
+
+
+def _interrupted_step(topic_id: str) -> str:
+    """上一跑被打断时正在做的步骤名（残留 running 标记且 pid 已死才算；pid 活着是本机正在深研）。"""
+    rec = state.get_topic(state.load_state(), topic_id) or {}
+    run = rec.get("deep_dive_running")
+    if not isinstance(run, dict) or deep_dive_in_progress(topic_id):
+        return ""
+    return str(run.get("step") or "")
+
+
+def _archive_step(tdir: Path, step: str, stamp: str) -> List[str]:
+    """把该步现有产物移入 _attempts/<时间戳>/（归档不删除），使深研把它当作缺口重做。"""
+    moved: List[str] = []
+    for rel in _ARCHIVE_ON_INTERRUPT.get(step, []):
+        src = tdir / rel
+        if not src.exists():
+            continue
+        dst = tdir / "_attempts" / stamp / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        src.rename(dst)
+        moved.append(rel)
+    return moved
+
+
+def _mark_interrupted(topic_id: str, info: Dict[str, Any]) -> None:
+    """记「深研中断待续」（v9.0.27）：预算用尽主动收尾 / 步骤被预算掐断时写，队列据此续跑。"""
+    with state.state_lock():
+        data = state.load_state()
+        state.upsert_topic(data, topic_id, {"deep_dive_interrupted": info})
+        state.save_state(data)
+
+
+def _clear_interrupted(topic_id: str) -> None:
+    try:
+        with state.state_lock():
+            data = state.load_state()
+            rec = state.get_topic(data, topic_id)
+            if rec and rec.get("deep_dive_interrupted"):
+                rec.pop("deep_dive_interrupted", None)   # upsert_topic 忽略 None，须直接删字段
                 state.save_state(data)
     except Exception:  # noqa: BLE001 —— 清标记失败不影响深研结果
         pass
@@ -419,6 +485,7 @@ def deep_dive(
     note: Optional[str] = None,
     usage_tag: Optional[str] = None,
     timeout: Optional[int] = None,
+    budget=None,
 ) -> Dict[str, Any]:
     """对指定课题执行单遍深研（默认 B1→B2→B3 顺序，跳过已完成步骤）。
 
@@ -431,9 +498,12 @@ def deep_dive(
         usage_tag: 计量账本里的用途标记（v8.0.188）：缺省按有无 note 记「深研 / 修复」；
             「完善」（--refine：旧课题对准新问题定位重做）须单独标出来，否则总览的效率一节
             会把它算进「修复」——2026-11-28 完善 16 个旧课题的约 7 小时全被记成了修复
+        budget: 墙内时间预算（wall_budget.WallBudget，v9.0.27）。给定时，放不下的步骤不再起，
+            主动收尾并写「深研中断待续」，下一跑续研；单步超时同时被压到剩余墙时内。
     Returns:
-        {topic_id, steps_run, steps_ok, verify, gaps, next, relocated?}
+        {topic_id, steps_run, steps_ok, verify, gaps, next, relocated?, interrupted?}
         relocated：步骤执行期间课题目录已被搬走（被晋级 / 归档 / 否决），本次深研到此为止
+        interrupted：墙内预算用尽主动收尾（v9.0.27）——不是缺口，不消耗补齐次数，队列据 pending 续跑
     """
     runner = runner or run_hermes
     steps = steps or list(STEP_PROFILE_MAP.keys())
@@ -458,9 +528,15 @@ def deep_dive(
         append_card_event(tdir / "topic-card.md", f"{state._now()} questions → kickoff（进入单遍深研）")
 
     if not dry_run:
+        # v9.0.27：先读上一跑留下的在途标记（哪一步被打断），再写本次的 running 标记——
+        # 反过来读到的就是自己刚写的（pid 活着），被打断的那一步会被当成本机正在深研。
+        resumed = _interrupted_step(topic_id)
         _set_running(topic_id, os.getpid())
+    else:
+        resumed = ""
     try:
-        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note, usage_tag, timeout)
+        return _dive_steps(topic_id, tdir, fields, steps, dry_run, runner, note, usage_tag, timeout,
+                           budget, resumed=resumed)
     finally:
         if not dry_run:
             _clear_running(topic_id)
@@ -468,10 +544,20 @@ def deep_dive(
 
 def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[str],
                 dry_run: bool, runner, note: Optional[str], usage_tag: Optional[str] = None,
-                timeout: Optional[int] = None) -> Dict[str, Any]:
+                timeout: Optional[int] = None, budget=None, resumed: str = "") -> Dict[str, Any]:
     run_log: List[Dict[str, Any]] = []
     gaps: List[str] = []
-    for step in steps:
+    transient_gaps: List[str] = []
+    interrupted: Optional[Dict[str, Any]] = None
+    # v9.0.27：上一跑被打断（墙杀 / 崩溃 / 休眠）留下的在途标记——那一步的产物可能只写了一半。
+    # 续跑前 _verify_artifacts 只看「文件在不在、够不够大」，半截文件会被当成已完成；
+    # 这里按标记把产物归档（不删除）后重做那一步。
+    if resumed and not dry_run:
+        stamp = state._now().replace("-", "").replace(":", "")
+        moved = _archive_step(tdir, resumed, stamp)
+        run_log.append({"step": resumed, "skipped": "上次被打断（残留标记）→ 产物归档后重做",
+                        "archived": moved})
+    for i, step in enumerate(steps):
         if step not in STEP_PROFILE_MAP:
             return {"success": False, "error": f"未知步骤: {step}"}
         # 已有产物且 ≥50 字节的步骤跳过（补齐模式只做缺的）；
@@ -485,10 +571,27 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
         if dry_run:
             run_log.append({"step": step, "dry_run": True})
             continue
+        # v9.0.27：墙内预算——这一步的典型耗时放不进剩余墙时就不再起，干净收尾交给下一跑。
+        # 被墙杀 = finally 清标记被跳过 + 无步级记录；主动收尾 = 写中断标记，下一跑按 pending 续研。
+        # 上一跑被打断的那一步不受此限：它是队首最该做的事，给它整段剩余墙时。
+        if budget is not None and step != resumed and not budget.fits(STEP_ESTIMATE_S.get(step, 900)):
+            interrupted = {"at": state._now(), "reason": "墙内预算用尽", "pid": os.getpid(),
+                           "pending": list(steps[i:]), "remaining_s": round(budget.remaining(), 1),
+                           "ran": sum(1 for e in run_log if e.get("profile"))}
+            _mark_interrupted(topic_id, interrupted)
+            append_card_event(tdir / "topic-card.md",
+                              f"{state._now()} 墙内预算用尽：剩余 {','.join(steps[i:])} 交给下一跑续研"
+                              f"（{budget.describe()}）")
+            run_log.append({"step": step, "skipped": "墙内预算不足，未起（交给下一跑）",
+                            "remaining_s": round(budget.remaining(), 1)})
+            break
         profile = STEP_PROFILE_MAP[step]
         prompt = _prompt(step, tdir, fields, note)
+        nominal = timeout or STEP_TIMEOUTS.get(step, 900)
+        timeout_s = budget.clamp(nominal) if budget is not None else nominal
+        _set_running(topic_id, os.getpid(), step)
         # 用途标记进计量账本：「修复」= 带缺口说明的定向重研，「深研」= 其余，「完善」= 调用方指定（--refine）
-        res = _call_runner(runner, profile, prompt, timeout or STEP_TIMEOUTS.get(step, 900),
+        res = _call_runner(runner, profile, prompt, timeout_s,
                            f"{usage_tag or ('修复' if note else '深研')} {step}")
         # v8.0.167：步骤执行期间目录可能已被搬走（工作台复检晋级 / 人工归档）——按状态重新定位；
         # 搬走了就到此为止，不判缺口、不往旧路径写任何东西
@@ -500,10 +603,28 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
                             "note": f"步骤执行期间课题目录已变为 {cur}（阶段 {stage_now}），本次深研到此为止"})
             return {"success": True, "topic_id": topic_id, "dir": str(cur or ""),
                     "steps_run": run_log, "gaps": [], "relocated": str(cur or "")}
+        err_text = str(res.get("error") or "")
+        # v9.0.27：被墙内预算掐掉的步骤（超时被压到剩余墙时）——产物可能是半截：归档重做，
+        # 记「中断待续」而不是缺口（缺口会消耗补齐次数，连败还会挂 needs_human）。
+        if (budget is not None and timeout_s < nominal and not res.get("success")
+                and ("超时" in err_text or "墙钟硬顶" in err_text)):
+            stamp = state._now().replace("-", "").replace(":", "")
+            moved = _archive_step(tdir, step, stamp)
+            interrupted = {"at": state._now(), "reason": "步骤被墙内预算掐断", "pid": os.getpid(),
+                           "pending": list(steps[i:]), "archived": moved,
+                           "ran": sum(1 for e in run_log if e.get("profile")) + 1}
+            _mark_interrupted(topic_id, interrupted)
+            append_card_event(tdir / "topic-card.md",
+                              f"{state._now()} {step} 步被墙内预算掐断（{err_text[:60]}）："
+                              f"产物已归档，下一跑重做")
+            run_log.append({"step": step, "profile": profile, "success": False,
+                            "elapsed_s": res.get("elapsed_s"), "error": err_text,
+                            "archived": moved, "note": "墙内预算掐断：产物归档，下一跑重做"})
+            break
         verify = _verify_artifacts(tdir, step)
         run_log.append({
             "step": step, "profile": profile, "success": res.get("success"),
-            "elapsed_s": res.get("elapsed_s"), "error": res.get("error", ""),
+            "elapsed_s": res.get("elapsed_s"), "error": err_text,
             "verify": verify,
         })
         if step == "problem" and verify["ok"]:
@@ -515,13 +636,20 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
         # → 不计缺口、不 break，继续下一步；产物缺失才停（单遍纪律保留）。
         if not verify["ok"]:
             gaps.append(step)
+            if is_transient_error(err_text):
+                # v9.0.27：接口抖动 / 超时 / 断网不是内容缺口——只记缺口（队列照常下一跑续研），
+                # 不消耗补齐次数（见下方计数口径）。
+                transient_gaps.append(step)
+                run_log[-1]["transient"] = True
             break  # 单遍纪律：产物缺失即停，缺口留待下次补齐
         if not res.get("success"):
             run_log[-1]["note"] = "runner 失败但产物已过验，按产物续跑"
 
     # v8.0.2：运行结果落盘（每步 success/elapsed/error 可追溯，此前仅内存+汇总行）
     if not dry_run and run_log:
-        _append_run_log(tdir, {"at": state._now(), "topic_id": topic_id, "steps": run_log, "gaps": gaps})
+        _append_run_log(tdir, {"at": state._now(), "topic_id": topic_id, "steps": run_log, "gaps": gaps,
+                               **({"transient_gaps": transient_gaps} if transient_gaps else {}),
+                               **({"interrupted": interrupted} if interrupted else {})})
 
     # 记录缺口与修复计数
     if not dry_run:
@@ -530,20 +658,39 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
             rec = state.get_topic(data, topic_id) or {}
             prev = rec.get("deep_dive_gaps", [])
             counters = rec.get("gap_repair_counts", {}) or {}
-            for g in gaps:
-                counters[g] = counters.get(g, 0) + 1
-            # needs_human 在这里只置不清：清零交给「验收全过」（check_topic）。此前按计数重算，
-            # 会把因阶段目录冲突等原因挂起的课题悄悄解除挂起。
-            over = any(c > 2 for c in counters.values())
-            state.upsert_topic(data, topic_id, {
-                "deep_dive_gaps": gaps,
-                "gap_repair_counts": counters,
-                **({"needs_human": True} if (over or rec.get("stage_dir_conflict")) else {}),
-            })
+            tcounters = rec.get("transient_gap_counts", {}) or {}
+            # v9.0.27：暂时性失败（API 错误 / 超时 / 断网）不消耗补齐次数——它不是内容缺口，
+            # 补满 2 次就挂 needs_human 会把基础设施抖动变成人工阻塞（2026-12-14 moir-exciton 的
+            # supplement 两次 API 失败即被挂起，12-15 还得人工代跑）。开关 count_transient_failures
+            # 置 true 回到旧口径。
+            count_transient = bool(_cfg().get("count_transient_failures", False))
+            if interrupted:
+                # 主动收尾：缺口清单只保留「上次就缺、这次还没轮到」的那些；待做步骤由中断标记带着
+                pending = set(interrupted.get("pending") or [])
+                fields: Dict[str, Any] = {"deep_dive_gaps": [g for g in prev if g in pending]}
+            else:
+                for g in gaps:
+                    if g in transient_gaps and not count_transient:
+                        tcounters[g] = tcounters.get(g, 0) + 1
+                        continue
+                    counters[g] = counters.get(g, 0) + 1
+                # needs_human 在这里只置不清：清零交给「验收全过」（check_topic）。此前按计数重算，
+                # 会把因阶段目录冲突等原因挂起的课题悄悄解除挂起。
+                over = any(c > 2 for c in counters.values())
+                fields = {
+                    "deep_dive_gaps": gaps,
+                    "gap_repair_counts": counters,
+                    "transient_gap_counts": tcounters,
+                    **({"needs_human": True} if (over or rec.get("stage_dir_conflict")) else {}),
+                }
+            state.upsert_topic(data, topic_id, fields)
             state.save_state(data)
         if gaps:
             append_card_event(tdir / "topic-card.md",
                               f"{state._now()} 深研缺口: {','.join(gaps)}（待下次补齐）")
+        if not gaps and not interrupted and set(steps) >= set(STEP_PROFILE_MAP):
+            # 整条链补齐了 → 中断标记清掉（单步调用不清：那是修复链在用，链可能还没走完）
+            _clear_interrupted(topic_id)
 
     return {
         "success": not gaps,
@@ -551,4 +698,6 @@ def _dive_steps(topic_id: str, tdir: Path, fields: Dict[str, Any], steps: List[s
         "dir": str(tdir),
         "steps_run": run_log,
         "gaps": gaps,
+        **({"transient_gaps": transient_gaps} if transient_gaps else {}),
+        **({"interrupted": interrupted} if interrupted else {}),
     }

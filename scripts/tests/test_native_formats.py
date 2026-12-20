@@ -1974,11 +1974,17 @@ class TestHermesStallNotice(unittest.TestCase):
              "Ask me to retry if you want to continue.")
 
     def _run_with_stdout(self, text, returncode=0):
-        done = subprocess.CompletedProcess(["hermes"], returncode, stdout=text, stderr="")
+        def fake_deadlines(cmd, env, cwd, timeout, hard_wall_s=None, poll_s=5.0):
+            return returncode, text, "", ""
+
+        # v9.0.27：桩必须打在 _run_with_deadlines 上。执行器已从 subprocess.run 换成 Popen
+        # （双时钟超时 + 进程组清理），打在 subprocess.run 上拦不住任何东西——而本用例为了测
+        # 包装层又故意摘掉了 LINSAI_NO_HERMES 保险丝，等于放真实 agent 进回归进程
+        # （2026-12-17 实测：两个用例各跑了一次真实 hermes，60s 与 828s）。
         with mock.patch.dict(os.environ, {}, clear=False), \
                 mock.patch("topic_pipeline.write_guard.write_guard") as guard, \
                 mock.patch.object(hermes_runner, "_record") as record, \
-                mock.patch.object(hermes_runner.subprocess, "run", return_value=done) as run:
+                mock.patch.object(hermes_runner, "_run_with_deadlines", side_effect=fake_deadlines) as run:
             os.environ.pop("LINSAI_NO_HERMES", None)
             res = hermes_runner.run_hermes("writer", "改方案", timeout=60, note="仲裁修复 scheme")
         return res, record, run, guard
@@ -3610,19 +3616,19 @@ class TestWriteGuard(_FixtureBase):
     def test_run_hermes_wraps_the_agent_with_the_guard(self):
         import contextlib
         import io
-        import subprocess
         from topic_pipeline import constants as c, hermes_runner
         root = self._repo()
-        real_run = subprocess.run
 
-        def fake_run(cmd, *args, **kw):
-            if cmd[:1] == ["hermes"]:                       # 假 agent：做产物的同时改了一行代码
-                (root / "scripts" / "a.py").write_text("x = 9\n", encoding="utf-8")
-                return subprocess.CompletedProcess(cmd, 0, stdout="做完了", stderr="")
-            return real_run(cmd, *args, **kw)
+        def fake_deadlines(cmd, env, cwd, timeout, hard_wall_s=None, poll_s=5.0):
+            # 假 agent：做产物的同时改了一行代码（v9.0.27：桩打在 _run_with_deadlines 上——
+            # 执行器已换成 Popen，打 subprocess.run 拦不住；保险丝又被本用例摘掉，
+            # 2026-12-17 实测那样会放一次真实 hermes 进回归进程）
+            (root / "scripts" / "a.py").write_text("x = 9\n", encoding="utf-8")
+            return 0, "做完了", "", ""
         with mock.patch.object(c, "PROJECT_ROOT", root), \
                 mock.patch.dict(os.environ, {hermes_runner.NO_HERMES_ENV: ""}), \
-                mock.patch.object(subprocess, "run", side_effect=fake_run), contextlib.redirect_stdout(io.StringIO()):
+                mock.patch.object(hermes_runner, "_run_with_deadlines", side_effect=fake_deadlines), \
+                contextlib.redirect_stdout(io.StringIO()):
             res = hermes_runner.run_hermes("writer", "写方案", note="深研 scheme")
         self.assertTrue(res["success"], res)
         self.assertEqual((root / "scripts" / "a.py").read_text(encoding="utf-8"), "x = 1\n", "agent 的越界改动被回滚")
@@ -3817,17 +3823,36 @@ class TestExitGate(_FixtureBase):
         self.assertEqual(daily.queue_head(1)[0]["why"], "仲裁退回待修")
 
     def test_unjudged_streak_escalates_to_needs_human(self):
-        """v9.0.4 用户裁决「挂起等人」：连续 N 次未判 → needs_human，不再空耗配额。"""
+        """v9.0.4 用户裁决「挂起等人」：连续 N 次未判 → needs_human，不再空耗配额。
+
+        v9.0.27（用户要求「不要有阻塞」）：只对**非暂时性**的未判计次——判官没启用 / 输出不可解析 /
+        课题目录不存在这类要人处理的情况照旧挂起；接口抖动（HTTP 429、超时、断网）不算，包留在
+        队列里下一跑重试，不再因为 provider 抖了一天就被挂给人。
+        """
         tid = self._pkg("gate-unj-streak")
         with tstate.state_lock():
             d = tstate.load_state()
             tstate.upsert_topic(d, tid, {"unjudged_streak": 2})
             tstate.save_state(d)
-        acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": "HTTP 429"})
+        acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": "判官输出不可解析"})
         rec = tstate.get_topic(tstate.load_state(), tid)
         self.assertEqual(rec["unjudged_streak"], 3)
         self.assertTrue(rec["needs_human"], "连续 3 次未判须挂起等人")
         self.assertTrue(rec.get("unjudged_exhausted"))
+
+    def test_transient_unjudged_does_not_escalate(self):
+        tid = self._pkg("gate-unj-transient")
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, tid, {"unjudged_streak": 2})
+            tstate.save_state(d)
+        for reason in ("HTTP 429", "仲裁失败: LLM 调用失败: 网络错误: <urlopen error [Errno 8]>",
+                       "仲裁失败: 接口超时"):
+            acceptance.record_arbitration(tid, {"verdict": "unjudged", "reason": reason})
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual(rec.get("unjudged_streak"), 2, "暂时性未判不累计")
+        self.assertFalse(rec.get("needs_human"), "接口抖动不得把包挂给人")
+        self.assertEqual(rec.get("unjudged_transient"), 3)
 
     def test_unjudged_streak_resets_on_real_verdict(self):
         tid = self._pkg("gate-unj-reset")
@@ -4030,7 +4055,10 @@ class TestExitGate(_FixtureBase):
         def judge(system, user):
             seen.append(1)
             return self._pass(system, user, resolved=self._resolved(self.GAP))
-        out = daily.run_daily(runner=runner, llm_fn=judge, gate=True)
+        # v9.0.27：关掉「墙时还够就继续取下一个」（daily_fill_budget）——本用例单测「在途优先」，
+        # 补位会把新候选也拉进同一跑，prompts 里多出 researcher。
+        with mock.patch.object(daily, "_config", return_value={"daily_fill_budget": False}):
+            out = daily.run_daily(runner=runner, llm_fn=judge, gate=True)
         self.assertEqual(out["results"][0]["topic_id"], tid, "在途的排在新候选前面")
         self.assertEqual(out["results"][0]["why"], "仲裁退回待修")
         self.assertEqual(prompts, ["writer"], "三步产物齐全：不空跑深研")

@@ -363,11 +363,21 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 | job | schedule | 入口 |
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
-| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调；v9.0.22 错峰 09:05→07:05） |
+| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调；v9.0.22 错峰 09:05→07:05；v9.0.27 起按日匀速 `discovery_daily_quota`（缺省 2）、配额用尽也照常提案留队 `discovery_propose_when_full`、队列空时用补位配额 `discovery_backlog_quota` 放行） |
 | lc-topic-daily-night | 30 2 * * * | `topic_pipeline.py --daily`（凌晨深研 worker，v9.0.24 任务分散：凌晨限流最少的空闲窗口，与 09:30/15:30 三跑分散；回滚 `cron pause lc-topic-daily-night`） |
-| lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；每次运行取 daily_quota 个队列项、在途优先——「每天 N 课题」= 运行次数 × daily_quota，v9.0.24 起三跑合计能力约 3 课题/天，队列排空后受 discovery_weekly_quota 约束；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过） |
+| lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；每次运行取 daily_quota 个队列项、在途优先——「每天 N 课题」= 运行次数 × daily_quota，v9.0.24 起三跑合计能力约 3 课题/天，队列排空后受 discovery_weekly_quota 约束；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过；v9.0.27 起在 3600s 脚本墙内自带时间预算 `daily_wall_s`：放不下的步骤不起、主动收尾写「深研中断待续」，配额项做完后墙时还够就继续取下一个 `daily_fill_budget`） |
 | lc-topic-daily-pm | 30 15 * * * | `topic_pipeline.py --daily`（下午第二跑，v9.0.21：与 09:30 同入口复用锁与公平队首，队列空秒退） |
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
+
+**墙内预算与中断自愈（v9.0.27）**：cron 脚本墙 3600s 固定不可调，单包完整链实测 56–75 分钟
+（altermagnetism 2026-12-16：3376s），链一跑完就没时间做组装 / 自检 / 修复 / 仲裁 / 快照提交。
+worker 从进程启动起记墙内账（`topic_pipeline/wall_budget.py`，`daily_wall_s` 缺省 3600、
+`daily_wall_safety_s` 缺省 300，置 0 关闭）：放不下的步骤不再起，写 `deep_dive_interrupted` 交给下一跑
+（不组装、不自检、不送审）；单步超时压到剩余墙时内，被掐断的步骤把半截产物归档 `_attempts/`、记「中断待续」
+而不是缺口；在途标记带步骤名，被墙杀后续跑把那一步归档重做；配额项做完后墙时还够就继续取下一个
+（`daily_fill_budget`，`daily_max_items` 兜底），一步没跑成的课题不算「被触碰」（下一跑仍排最前）。
+暂时性失败（API 错误 / 超时 / 断网）不消耗补齐次数（`count_transient_failures` 缺省 false），连败不挂 needs_human；
+hermes 调用加墙钟硬顶（标称超时 × 2）并连进程组一起收——单调时钟在机器休眠期间不走，一次卡死的调用曾占锁 15 小时。
 
 输入链节奏（v8.0.165，`weekend_pipeline/cadence.py`）：开关 `workbench.json` 的 `input_daily`（缺省 false = 周末模式，
 语义不变）。每日模式下阶段按天重置、每天一轮；深读把周配额 50 篇摊到每天 8 篇（周总量不变，2026-11-15 的 token

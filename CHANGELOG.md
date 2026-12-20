@@ -1,5 +1,59 @@
 # 变更记录
 
+## v9.0.27 - 2026-12-20 链路不阻塞：墙内预算 + 步级中断自愈 + 瞬时失败不挂人 + 输入端不断流
+- **背景（用户要求「不要有阻塞，自动化输入产出」）**——查 12-09~16 的实况，四处把自动化卡住：
+  1. **墙杀**：cron 脚本墙 3600s 固定不可调，而 v9.0.0 起单包完整链实测 56–75 分钟。altermagnetism
+     2026-12-16 夜跑全链 3376s（背景 23.4 + 问题 6.7 + 方案 8.0 + 主报告 6.3 + 补充材料 11.9），
+     02:30:26 起跑、03:26:44 链完成，组装自检发现 A6 缺口、修复刚起步，03:30:26 被墙杀
+     （当日日报写的「零墙杀」与 cron 记录不符）。被墙杀后靠 v9.0.25 的死 pid 残留标记自愈，但那是事后补救。
+  2. **步级没有在途记录**：续跑只看「文件在不在、够不够大」，某步写了一半被杀，半截文件会被当成已完成。
+  3. **卡死占锁**：subprocess 的超时走单调时钟、机器休眠期间不走；12-14 一次 background 挂了 813 分钟，
+     worker 占住 `topic-daily` 锁 15 小时，09:30 与 15:30 两跑全被「已在运行」跳过。
+  4. **瞬时失败被算成内容缺口**：API 抖动计入补齐次数，连败两次即挂 needs_human——12-14 moir-exciton 的
+     supplement 两次 API 失败被挂起，12-15 还得人工代跑。
+  5. **输入端早退**：`discovery.run` 在配额用尽时直接返回、LLM 根本不跑，v9.0.22 的顺延留队因此永远攒不到
+     东西（它只在同一次运行里注册数超过余量时生效）；12-15 一次注册 5 个，worker 两三天消化完后半周没活干。
+- **墙内预算（新模块 `topic_pipeline/wall_budget.py` + `daily.py` / `deep_research.py` / `exit_review.py`）**：
+  worker 从进程启动起记一本墙内账（`daily_wall_s` 缺省 3600、`daily_wall_safety_s` 缺省 300，置 0 关闭回到旧行为）。
+  ① 放不下的步骤不再起：干净收尾写 `deep_dive_interrupted`（`queue_head` 据此续跑），**不组装、不自检、不送审**
+  ——拿半成品验收只会造出一批假缺口；② 单步超时压到剩余墙时内，被预算掐断的步骤把半截产物归档 `_attempts/`、
+  记「中断待续」而不是缺口；③ `fix_until_pass` 起一轮修复前先问够不够（放不下就留到下一跑）；④ 配额项做完后
+  墙时还够就继续取下一个（`daily_fill_budget` 缺省开、`daily_max_items` 缺省 4 兜底）——`daily_quota` 因此是
+  **保底**而不是上限；⑤ 一步都没跑成的课题不算「被触碰」（还原 `last_worker_at`，下一跑仍排最前；连续饿死 >2 次
+  才照常算触碰）——12-19 实测：补位课题记了触碰时间后落到刚跑完那项后面，floquet-02 的 supplement 拖了四跑才补上。
+- **步级在途标记（`deep_research.py`）**：`deep_dive_running` 带上当前步骤名；续跑先读标记（再写本次标记，否则读到的是
+  自己）、把那一步的产物归档后重做。归档口径同 `gap_repair.RESEARCH_TARGETS`（不动 `references.bib`）。
+- **瞬时失败不消耗补齐次数**：`is_transient_error` 的口径接到深研侧——API 错误 / 超时 / 断网只记缺口、队列照常
+  下一跑续研，次数记进 `transient_gap_counts`，连败不挂 needs_human；开关 `count_transient_failures` 置 true 回到旧口径。
+  同一口径接到**出口仲裁的「连续未判」**（`acceptance.record_arbitration`）：接口抖动 / 超时 / 断网导致的未判不再累计
+  `unjudged_streak`、不挂 needs_human（记进 `unjudged_transient`），包留在队列里下一跑重试；**非暂时性**的未判
+  （判官没启用 / 输出不可解析 / 课题目录不存在）照旧计次挂起。**这改动了 v9.0.4「连续未判挂起等人」的裁决在暂时性
+  原因上的适用范围**——按本次「不要有阻塞」的要求，provider 抖一天不该把包挂给人。`is_transient_error` 顺带修正：
+  关键字清单里混着 `nameResolution` 这类带大写的写法、比对对象却是 lower() 过的文本（那几条从未命中），并补
+  `urlopen` / `网络错误` / `errno`（12-14 劣化窗的真实签名）。
+- **hermes 调用双时钟超时 + 进程组清理（`hermes_runner.py`）**：标称超时（单调）+ 墙钟硬顶（标称 × 2）先到期的算超时，
+  超时连进程组一起收（SIGTERM → 宽限 → SIGKILL），不留孤儿进程；顺带补上非零退出路径漏传 `note` 的记账。
+- **输入端不断流（`discovery.py`）**：① 按日匀速 `discovery_daily_quota`（缺省 2，置 0 回到一次注册完）——周总量不变，
+  队列整周都有货；② 配额用尽也照常提案 `discovery_propose_when_full`（缺省 true）——合格候选全部留队，下周先来后到；
+  ③ 队列空时补位 `discovery_backlog_quota`（缺省 3 / 周，周配额之外，候选打 `discovery_backlog` 标记）——
+  **成本增加项**：每个补位候选 = 一次整轮深研（约 1 小时模型时间），只在 worker 真的没活干时才动，置 0 即关。
+  问题发现每天只在 07:05 跑，而 worker 一天三跑——队列在下午 / 凌晨被消化空时顺延候选只能干等（2026-12-20 实测：
+  队列 0、顺延 9 条，15:30 与 02:30 两跑都「队列为空」空转），所以 **worker 侧也补位**（`discovery.backlog_fill`，
+  每跑至多 1 条，受同一个每周补位配额约束，成本上限不变，只是把放行时机提前）。
+- **测试**：新增 `scripts/tests/test_flow_unblocked.py`（19 用例，自包含夹具、隔离锁目录）；`test_topic_pipeline.py`
+  的 `TopicPipelineBase` 补上锁目录隔离——2026-12-17 实测另一会话的 `phase_benchmark` 抢到生产 `topic-daily` 锁，
+  同一时刻这一路的 `run_daily` 用例全部变成「已在运行，跳过」；`test_native_formats.py` 里两处打桩从 `subprocess.run`
+  改到 `_run_with_deadlines`（执行器换成 Popen 后旧桩拦不住，而用例又摘了保险丝——2026-12-17 实测因此放了两次真实
+  hermes 进回归进程，60s 与 828s；已核对当时未改动任何生产产物）。
+- **生产验证（12-17~20，代码未提交期间 cron 已在跑）**：floquet-02 走完「预算收尾 → 续研 → supplement 被预算掐断归档 →
+  重做 → 达标」全程（课题卡事件可查）；达标 35 → 39、不达标 0；顺延队列首次攒到 4 条；无墙杀、无僵尸、无 needs_human。
+- **回滚**：全部开关在 `memory/config/workbench.json`（`daily_wall_s: 0` / `daily_fill_budget: false` /
+  `count_transient_failures: true` / `discovery_daily_quota: 0` / `discovery_propose_when_full: false` /
+  `discovery_backlog_quota: 0`），逐项独立。
+- **验证**：`test_topic_pipeline` 92/92；`test_flow_unblocked` 21/21；`test_native_formats` 全绿（曾失败的 4 项已修）；
+  定向四模块（topic_pipeline / native_formats / flow_unblocked / version_monotonic）295/295；
+  全量 `self_test --module` **4053/4053 通过，653.9 秒**（v9.0.22 基线为 4030 项）。
+
 ## v9.0.26 - 2026-12-14 主报告申请书体纪律：根治方法卡双括号标记 [[页名]] 泄漏
 - **背景**：writer 起草主报告 research-report.md 时反复把补充材料专用的知识库方法卡标记
   `[[页名]]` 带进申请书体，判官按「规范简洁」判 weak。t-tise2 因两轮同意见卡成 needs_human

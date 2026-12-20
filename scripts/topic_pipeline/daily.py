@@ -15,6 +15,12 @@
 失败也算触碰——失败过的课题当天排到队尾，不再凭字母序独占每日槽位饿死其余课题）。
 限流型失败（API 错误特征命中）当天回队尾、当场取下一个课题续跑（至多 2 个），不烧整天。
 
+墙内预算（v9.0.27）：cron 脚本墙 3600s 固定不可调，而单包完整链实测 56–75 分钟。worker 从进程
+启动起记一本墙内账（wall_budget.WallBudget，daily_wall_s / daily_wall_safety_s 可调，置 0 关闭）：
+放不下的步骤不再起，干净收尾并写「深研中断待续」，下一跑按 pending 续研；配额项做完后墙时还够
+就继续取下一个（daily_fill_budget，缺省开，daily_max_items 兜底）。被墙杀的包仍按 v9.0.25 的
+残留标记自愈，且续跑会把被打断那一步的半截产物归档重做（步级在途标记）。
+
 末尾的快照提交（topic_pipeline.snapshot）只提交 _topics.json 与本批课题目录，
 结果记在返回值的 snapshot_commit；提交失败不影响深研产出，但 CLI 以非 0 退出。
 agent 运行出错（API 错误 / 超时）记在返回值的 run_failed，CLI 同样以非 0 退出——
@@ -26,6 +32,7 @@ agent 运行出错（API 错误 / 超时）记在返回值的 run_failed，CLI �
 """
 from __future__ import annotations
 
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -35,12 +42,16 @@ from common import file_lock, load_json
 from . import acceptance, assemble, deep_research, exit_review, snapshot, state
 from . import constants as _C
 from .constants import DEFAULT_DAILY_QUOTA, PROJECT_ROOT
+from .wall_budget import DEFAULT_SAFETY_S, DEFAULT_WALL_S, MIN_VIABLE_S, WallBudget
 
 _CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "workbench.json"
 #: 每日深研的跨进程互斥锁名（见 run_daily）
 _RUN_LOCK = "topic-daily"
 #: 限流型失败当日续跑的额外课题上限（v9.0.21）：防级联限流把一整天烧在重试上
 _FALLBACK_MAX_EXTRA = 2
+#: 进程起点（v9.0.27）：墙内预算从进程启动算起，不是从 run_daily 调用算起——
+#: cron 脚本的墙从脚本启动就开始走了，python 起进程加 import 也要花几秒。
+_PROCESS_T0 = time.monotonic()
 
 
 def _now() -> str:
@@ -71,6 +82,45 @@ def _touch_worker_attempt(tid: str) -> None:
                 state.set_flag(st, tid, "last_worker_at", _now())
                 state.save_state(st)
     except Exception:  # noqa: BLE001
+        pass
+
+
+def _peek_worker_attempt(tid: str) -> Optional[str]:
+    """本次触碰前的 last_worker_at（结算时用，v9.0.27）。"""
+    rec = state.get_topic(state.load_state(), tid) or {}
+    return rec.get("last_worker_at")
+
+
+def _settle_touch(tid: str, prev: Optional[str], starved: bool) -> None:
+    """结算触碰时间（v9.0.27）：一步都没跑成（墙内预算放不下）不算「被触碰」——把触碰时间
+    还原，它下一跑仍排最前。
+
+    2026-12-19 实测：补位拉进来的课题一步没跑成却记了触碰时间，排序落到刚跑完那一项后面，
+    下一跑又被挤到后面——floquet-02 的 supplement 因此拖了四跑才补上。
+    连续饿死超过 2 次则照常算触碰（防预算被配得比任何一步都短时永远占队首）。
+    """
+    try:
+        with state.state_lock():
+            st = state.load_state()
+            rec = state.get_topic(st, tid)
+            if rec is None:
+                return
+            if not starved:
+                if rec.get("budget_starved"):
+                    rec.pop("budget_starved", None)
+                    state.save_state(st)
+                return
+            n = int(rec.get("budget_starved") or 0) + 1
+            if n > 2:
+                rec["budget_starved"] = 0
+            else:
+                rec["budget_starved"] = n
+                if prev:
+                    rec["last_worker_at"] = prev
+                else:
+                    rec.pop("last_worker_at", None)
+            state.save_state(st)
+    except Exception:  # noqa: BLE001 —— 排序是软增益，写失败不阻塞深研
         pass
 
 
@@ -167,6 +217,10 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
             # 不加这条则该包对 queue_head 永远不可见，成为无人续跑的僵尸
             # （2026-12-11 实测 4 个：快照断流 48 小时）。pid 仍存活的照旧跳过。
             why = "深研中断待续"
+        elif rec.get("deep_dive_interrupted"):
+            # v9.0.27：worker 在墙到来前主动收尾（墙内预算用尽）留下的标记——待做步骤在
+            # pending 里；与被墙杀同等待遇，进队列续跑（补齐模式只做缺的步骤）。
+            why = "深研中断待续（墙内预算）"
         else:
             continue
         kickoff.append((tid, rec, why))
@@ -194,7 +248,30 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
             _take(tid, rec, why, rework=True)
     return out
 
-def run_daily(dry_run: bool = False, runner=None, llm_fn=None, gate: Optional[bool] = None) -> Dict[str, Any]:
+def _make_budget(cfg: Dict[str, Any]) -> Optional[WallBudget]:
+    """墙内预算（v9.0.27）：缺省 3600s 墙、留 300s 收尾；daily_wall_s 置 0 / false 关闭（旧行为）。
+
+    实测单包完整链 56–75 分钟（altermagnetism 2026-12-16：3376s），已经贴着 3600s 的 cron 墙：
+    链一跑完，组装 / 自检 / 修复 / 仲裁 / 快照提交就没时间了。预算让 worker 在墙到来前自己收尾。
+    """
+    wall = cfg.get("daily_wall_s", DEFAULT_WALL_S)
+    if not wall:
+        return None
+    try:
+        total = float(wall)
+    except (TypeError, ValueError):
+        return None
+    if total <= 0:
+        return None
+    try:
+        safety = float(cfg.get("daily_wall_safety_s", DEFAULT_SAFETY_S))
+    except (TypeError, ValueError):
+        safety = DEFAULT_SAFETY_S
+    return WallBudget(total_s=total, safety_s=safety, t0=_PROCESS_T0)
+
+
+def run_daily(dry_run: bool = False, runner=None, llm_fn=None, gate: Optional[bool] = None,
+              budget: Optional[WallBudget] = None) -> Dict[str, Any]:
     """每日入口：取队首 → 深研 → 组装 → 自检（→ 自动修复 → 复检）→ 出口仲裁
     （→ 退回则入优化队列，本次至多优化 1 轮：带意见重研 → 重组装 → 送审）。
 
@@ -204,9 +281,10 @@ def run_daily(dry_run: bool = False, runner=None, llm_fn=None, gate: Optional[bo
 
     llm_fn：出口仲裁判官的注入点（测试用）；缺省走 llm_gateway。
     gate：出口仲裁门的显式开关（测试用；缺省按配置与保险丝）。
+    budget：墙内时间预算（v9.0.27）；缺省按 workbench.json 的 daily_wall_s 现造。
     """
     if dry_run:
-        return _run_daily(dry_run=True, runner=runner, llm_fn=llm_fn, gate=gate)
+        return _run_daily(dry_run=True, runner=runner, llm_fn=llm_fn, gate=gate, budget=budget)
     try:
         guard = file_lock(_RUN_LOCK, blocking=False)
         guard.__enter__()
@@ -214,7 +292,7 @@ def run_daily(dry_run: bool = False, runner=None, llm_fn=None, gate: Optional[bo
         return {"success": True,
                 "skipped": "深研 worker 已在运行（另一进程持有 topic-daily 锁，本次跳过）"}
     try:
-        return _run_daily(dry_run=False, runner=runner, llm_fn=llm_fn, gate=gate)
+        return _run_daily(dry_run=False, runner=runner, llm_fn=llm_fn, gate=gate, budget=budget)
     finally:
         guard.__exit__(None, None, None)
 
@@ -243,23 +321,45 @@ def _agent_error(entry: Dict[str, Any]) -> str:
 
 
 def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]] = None,
-               llm_fn: Optional[Any] = None, gate: Optional[bool] = None) -> Dict[str, Any]:
+               llm_fn: Optional[Any] = None, gate: Optional[bool] = None,
+               budget: Optional[WallBudget] = None) -> Dict[str, Any]:
     cfg = _config() if cfg is None else cfg
     if not cfg.get("deep_research_enabled", True):
         return {"success": True, "skipped": "deep_research_enabled=false（workbench.json）"}
     quota = int(cfg.get("daily_quota") or DEFAULT_DAILY_QUOTA)
     rework_quota = int(cfg.get("ready_rework_quota", _C.DEFAULT_READY_REWORK_QUOTA))
     batch = queue_head(quota, ready_limit=rework_quota)
+    if not batch and not dry_run:
+        # v9.0.27：队列空了而顺延队列有货 → 当场补位一条（同一个每周补位配额，成本上限不变），
+        # 不让这一跑空转。问题发现每天只在 07:05 跑，下午 / 凌晨队列被消化空时它等不到。
+        try:
+            from . import discovery
+            filled_ids = discovery.backlog_fill(max_items=1)
+        except Exception:  # noqa: BLE001 —— 补位是增益步骤：任何异常都不影响 worker 本次运行
+            filled_ids = []
+        if filled_ids:
+            batch = queue_head(quota, ready_limit=rework_quota)
     if not batch:
         return {"success": True, "skipped": "问题队列为空（等待每日问题发现注册候选）"}
+    if budget is None and not dry_run:
+        budget = _make_budget(cfg)
+    # v9.0.27：配额项做完后墙时还够就继续取下一个（daily_fill_budget，缺省开）——
+    # 一次续研常常二十分钟就收工，剩下四十分钟空转等于白扔产能；daily_max_items 兜底防跑飞。
+    fill = bool(cfg.get("daily_fill_budget", True)) and not dry_run
+    try:
+        max_items = int(cfg.get("daily_max_items", 4) or 4)
+    except (TypeError, ValueError):
+        max_items = 4
 
     auto_repair_on = bool(cfg.get("auto_repair_enabled", True))
     results: List[Dict[str, Any]] = []
     run_failed: List[Dict[str, str]] = []
     extra_paths: List[str] = []
     attempted: set = set()
+    processed_tids: List[str] = []
     n_slots_used = 0  # 已占 limit 名额的课题数（返工走单列配额，不计数）
     fallback_used: List[str] = []
+    filled: List[str] = []
     idx = 0
     while idx < len(batch):
         item = batch[idx]
@@ -267,6 +367,12 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
         tid = item["topic_id"]
         if tid in attempted:
             continue
+        if budget is not None and not budget.fits(MIN_VIABLE_S):
+            # v9.0.27：墙时见底——剩下的课题原样留给下一跑（不触碰、不占队首、不写标记）
+            for rest in batch[idx - 1:]:
+                results.append({"topic_id": rest["topic_id"], "title": rest.get("title", ""),
+                                "skipped": "墙内预算见底，留给下一跑"})
+            break
         # v9.0.4：每课题写入锁——同课题的 cron worker 与会话外 --repair 互斥，不同课题可并行
         tguard = None
         if not dry_run:
@@ -278,17 +384,23 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
                                 "skipped": f"课题 {tid} 正被另一进程修复（per-topic 锁忙），本次跳过"})
                 continue
         try:
+            prev_touch = None
             if not dry_run:
                 # v9.0.21：公平队首的排序依据（失败也算触碰 → 当天排到同阶段队尾）
+                prev_touch = _peek_worker_attempt(tid)
                 _touch_worker_attempt(tid)
             attempted.add(tid)
+            processed_tids.append(tid)
             if not item.get("rework"):
                 n_slots_used += 1
             _process_one(item, tid, dry_run, runner, llm_fn, gate, auto_repair_on,
-                         results, run_failed, extra_paths)
+                         results, run_failed, extra_paths, budget)
         finally:
             if tguard is not None:
                 tguard.__exit__(None, None, None)
+        if not dry_run:
+            # v9.0.27：一步都没跑成（墙内预算放不下）不算触碰——还原触碰时间，下一跑仍排最前
+            _settle_touch(tid, prev_touch, _stalled(results))
         # v9.0.21：限流型失败不烧天——课题已回队尾（触碰时间已更新），当场取下一个
         # 未处理课题续跑（至多 _FALLBACK_MAX_EXTRA 个）。依据：2026-12-08 09:31 限流
         # 失败、09:47 同日重试即成功——配额分钟级恢复，弃整天是纯浪费。
@@ -298,11 +410,30 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
             if nxt is not None:
                 fallback_used.append(nxt["topic_id"])
                 batch.append(nxt)
-    out = _run_daily_tail(batch, results, run_failed, extra_paths, quota, dry_run)
+        elif (fill and budget is not None and len(attempted) < max_items
+                and budget.fits(MIN_VIABLE_S) and not _stalled(results)):
+            nxt = _next_unattempted(len(batch) + 1, attempted, rework_quota)
+            if nxt is not None:
+                filled.append(nxt["topic_id"])
+                batch.append(nxt)
+    out = _run_daily_tail(batch, results, run_failed, extra_paths, quota, dry_run, tids=processed_tids)
     out["rework_quota"] = rework_quota
+    if budget is not None:
+        out["wall_budget"] = budget.describe()
     if fallback_used:
         out["fallback"] = fallback_used
+    if filled:
+        out["filled"] = filled
     return out
+
+
+def _stalled(results: List[Dict[str, Any]]) -> bool:
+    """上一项是不是「一步都没跑成就收尾」（墙时连第一步都放不下）——是就别再轮换队列。"""
+    if not results:
+        return False
+    dive = results[-1].get("deep_dive") or {}
+    info = dive.get("interrupted") or {}
+    return bool(info) and not int(info.get("ran") or 0)
 
 
 def _next_unattempted(slots: int, attempted: set, rework_quota: int) -> Optional[Dict[str, Any]]:
@@ -316,7 +447,8 @@ def _next_unattempted(slots: int, attempted: set, rework_quota: int) -> Optional
 
 def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, gate,
                  auto_repair_on: bool, results: List[Dict[str, Any]],
-                 run_failed: List[Dict[str, str]], extra_paths: List[str]) -> None:
+                 run_failed: List[Dict[str, str]], extra_paths: List[str],
+                 budget: Optional[WallBudget] = None) -> None:
     """处理队列中的一个课题（深研 → 组装 → 自检 → 修复 → 仲裁）。从 _run_daily 拆出以便 per-topic 锁包裹。"""
     rec = state.get_topic(state.load_state(), tid) or {}
     # v9.0.4：ready 返工包走完整深研路径（用户裁决「允许重新深研」），不走 carried 捷径
@@ -329,11 +461,19 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
             "arbitration": {"verdict": (rec.get("arbitration") or {}).get("verdict"),
                             "gaps": rec.get("arbitral_gaps") or []}}}
     else:
-        dive = deep_research.deep_dive(tid, dry_run=dry_run, runner=runner)
+        dive = deep_research.deep_dive(tid, dry_run=dry_run, runner=runner, budget=budget)
         if dive.get("stage_dir_conflict"):
             results.append({"topic_id": tid, "title": item["title"], "deep_dive": dive,
                             "assemble": {"skipped": "阶段目录冲突"},
                             "check": {"skipped": "阶段目录冲突"}})
+            return
+        if dive.get("interrupted"):
+            # v9.0.27：墙内预算用尽主动收尾——包还没做完，不组装、不自检、不送审
+            # （拿半成品去验收只会造出一批假缺口，再触发几轮注定失败的重研）。
+            results.append({"topic_id": tid, "title": item["title"], "why": item.get("why", ""),
+                            "deep_dive": {k: v for k, v in dive.items() if k != "steps_run"},
+                            "assemble": {"skipped": "深研未走完（墙内预算）"},
+                            "check": {"skipped": "深研未走完（墙内预算）"}})
             return
         assemble.assemble_report(tid, dry_run=dry_run)
         chk = acceptance.check_topic(tid, dry_run=dry_run, count_failures=True, llm_fn=llm_fn, gate=gate) \
@@ -341,7 +481,7 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
     # v8.0.167 + v8.0.208：自检不过 → 自动修复 → 复检；机械全过 → 送审（判官只判）；
     # 被退回 → 入优化队列 → 本次至多 1 轮（带意见重研 → 复检 → 送审），没过的留在队列里下次排最前
     chk, log = exit_review.fix_until_pass(tid, chk, dry_run=dry_run, runner=runner, llm_fn=llm_fn, gate=gate,
-                                          count_failures=True, enabled=auto_repair_on)
+                                          count_failures=True, enabled=auto_repair_on, wall_budget=budget)
     verdict = (chk.get("verdict", {}) if isinstance(chk, dict) else {}) or {}
     err = _agent_error(dive)
     if dive.get("gaps") and err:
@@ -378,12 +518,12 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
 
 def _run_daily_tail(batch: List[Dict[str, Any]], results: List[Dict[str, Any]],
                     run_failed: List[Dict[str, str]], extra_paths: List[str],
-                    quota: int, dry_run: bool) -> Dict[str, Any]:
+                    quota: int, dry_run: bool, tids: Optional[List[str]] = None) -> Dict[str, Any]:
     """汇总 + 快照提交（从 _run_daily 拆出）。"""
     out = {
         "success": True,
         "quota": quota,
-        "processed": len(batch),
+        "processed": len([r for r in results if not r.get("skipped")]),
         "results": results,
         "summary": "；".join(f"{r['topic_id']}: {_one_line(r)}" for r in results),
     }
@@ -392,7 +532,8 @@ def _run_daily_tail(batch: List[Dict[str, Any]], results: List[Dict[str, Any]],
     if not dry_run:
         # v8.0.163：无人值守的产出写完即提交，生产数据不悬在未提交状态
         # （2026-11-23 教训：worker 产出数小时未提交，被一次 git 回退吞掉）
-        tids = [item["topic_id"] for item in batch]
+        # v9.0.27：只提交真处理过的课题——墙时见底被跳过的那些没动过，不必进快照。
+        tids = [item["topic_id"] for item in batch] if tids is None else tids
         # v8.0.168：刷新启动包总览（一页看清达标 / 不达标 / 在途），随本次快照一起入库
         from . import overview
         out["overview"] = overview.refresh_path()
@@ -425,6 +566,12 @@ def _auto_repair(tid: str, chk: Any, dry_run: bool, runner, enabled: bool) -> Di
 
 def _one_line(r: Dict[str, Any]) -> str:
     """单课题汇总行（cron 日志用）。"""
+    if r.get("skipped"):
+        return "○ " + str(r["skipped"])
+    info = (r.get("deep_dive") or {}).get("interrupted") or {}
+    if info:
+        # v9.0.27：墙内预算主动收尾——不是缺口、不是失败，下一跑按 pending 续研
+        return f"◐ 墙内预算收尾（{info.get('reason', '')}）：{','.join(info.get('pending') or [])} 交给下一跑续研"
     chk = r.get("check") or {}
     if chk.get("stage_dir_conflict") or (r.get("deep_dive") or {}).get("stage_dir_conflict"):
         return "✗ 阶段目录冲突（已挂 needs_human，须人工合并）"
@@ -490,6 +637,19 @@ def _self_check() -> None:
     assert not _quota_type_failure({"deep_dive": {"gaps": ["background"], "error": "hermes agent 超时（1800s）"}}), "超时不触发当日续跑"
     assert not _quota_type_failure({"deep_dive": {"gaps": [], "error": "API 错误特征命中: API call failed"}}), "无缺口不触发"
     assert not _quota_type_failure({"deep_dive": {}}), "无 deep_dive（skipped/conflict）不触发"
+    # v9.0.27：墙内预算与中断收尾的口径
+    assert _one_line({"skipped": "墙内预算见底，留给下一跑"}) == "○ 墙内预算见底，留给下一跑"
+    line3 = _one_line({"deep_dive": {"interrupted": {"reason": "墙内预算用尽", "pending": ["supplement"], "ran": 4}},
+                       "check": {"skipped": "深研未走完（墙内预算）"}})
+    assert line3 == "◐ 墙内预算收尾（墙内预算用尽）：supplement 交给下一跑续研", line3
+    assert _stalled([{"deep_dive": {"interrupted": {"ran": 0}}}]) is True
+    assert _stalled([{"deep_dive": {"interrupted": {"ran": 3}}}]) is False
+    assert _stalled([]) is False and _stalled([{"check": {}}]) is False
+    assert _make_budget({"daily_wall_s": 0}) is None, "daily_wall_s=0 关闭预算"
+    assert _make_budget({"daily_wall_s": "abc"}) is None, "配置写坏不崩，退回不设预算"
+    b = _make_budget({})
+    assert b is not None and b.total_s == DEFAULT_WALL_S and b.safety_s == DEFAULT_SAFETY_S
+    assert b.fits(MIN_VIABLE_S) and not b.expired()
     print("✓ topic_pipeline.daily 自检通过")
 
 

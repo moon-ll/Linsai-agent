@@ -31,6 +31,7 @@ from typing import Any, Dict, Optional, Tuple
 
 from . import acceptance, assemble, gap_repair, state
 from .card import append_card_event
+from .wall_budget import REPAIR_ROUND_S
 
 #: 机械缺口「检查 → 修」每次运行至多几轮
 MAX_CYCLES = 6
@@ -81,7 +82,8 @@ def _mark_exhausted(topic_id: str, rounds: int) -> None:
 def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool = False, runner=None,
                    llm_fn: Optional[Any] = None, gate: Optional[bool] = None, count_failures: bool = True,
                    force: bool = False, enabled: bool = True, usage_tag: Optional[str] = None,
-                   optimize_rounds: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+                   optimize_rounds: Optional[int] = None,
+                   wall_budget: Optional[Any] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """机械缺口修到机械全过 → 送审；被退回的入优化队列，并按预算做若干轮优化。
 
     Args:
@@ -92,6 +94,8 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
         optimize_rounds: 本次至多几轮优化（带意见重研 → 重组装 → 送审）。缺省：人工修复（force）
             清空该包的队列（上限 arbitral_repair_limit）；自动流程 1 轮——退回的包留在队列里，
             下次运行排在最前面。
+        wall_budget: 墙内时间预算（wall_budget.WallBudget，v9.0.27）。放不下一轮重研就不再起——
+            缺口 / 仲裁意见原样留着，下一跑排在队首先续修；不传即不设限（人工入口的旧行为）。
 
     Returns:
         (最后一次自检结果, 日志)。自检结果带 returned / held / verdict.exit_passed；
@@ -102,6 +106,15 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
     if optimize_rounds is None:
         optimize_rounds = limit if force else 1
     budget = max(0, int(optimize_rounds))
+
+    def _no_time() -> bool:
+        """墙内预算放不下一轮重研（v9.0.27）：不够就干净收尾，不起注定被墙杀的 agent。"""
+        if wall_budget is None:
+            return False
+        if wall_budget.fits(REPAIR_ROUND_S):
+            return False
+        log["budget_stop"] = True
+        return True
 
     def _check() -> Dict[str, Any]:
         return acceptance.check_topic(topic_id, count_failures=count_failures, gate=gate, llm_fn=llm_fn)
@@ -122,6 +135,8 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
         if v.get("passed"):
             break
         if not enabled:
+            break
+        if _no_time():
             break
         try:
             rep = gap_repair.auto_repair(topic_id, dry_run=dry_run, runner=runner, force=force,
@@ -161,6 +176,8 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
             log["exhausted"] = True
             _mark_exhausted(topic_id, n)
             break
+        if _no_time():
+            break
         from . import arbiter
         # v9.0.14：同一组意见连修不闭合 → 无进展，交人裁决（实测：houston 连修 9 轮，判官给的是同一组
         # 「重复冗余」意见；每一轮都在烧 15–25 分钟模型时间，却从来没靠近过放行）。
@@ -190,7 +207,8 @@ def fix_until_pass(topic_id: str, chk: Optional[Dict[str, Any]], dry_run: bool =
                   "arbitral": [{k: r.get(k) for k in ("ok", "round", "error", "dry_run", "nothing") if r.get(k) is not None}
                                for r in log["arbitral"]],
                   "exhausted": log["exhausted"], "cycles": log["cycles"], "queued": log["queued"],
-                  "no_progress": log.get("no_progress", False)}
+                  "no_progress": log.get("no_progress", False),
+                  "budget_stop": bool(log.get("budget_stop", False))}
     return chk, log
 
 
