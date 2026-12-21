@@ -51,6 +51,17 @@
   （AGENTS.md「产出即资产」），且要 force-push；② 接受现状（磁盘尚余 193GB）。
 - **验证**：drop 后 `git fsck --unreachable` = 0、`git fsck` 无输出；工作区干净；
   41 个达标包复判照常；远端 main 与本地 SHA 一致。
+- **追查「那条 stash 里有没有没提交的工作」（用户 12-21 追问）**：备份的 1193 个文件逐个与当前工作区比对
+  （去掉 frontmatter 的 created/updated/tags/related 后只比正文）：
+  - **1167 个是纯增量**——当前版本完整含 stash 的每一行，只是更长（如 Berry曲率页多了 `[[固体HHG]]`、
+    `[[量子几何]]` 两条链接与新的标签体系）；这些页后来被 KB cron 重写过（updated 从 09-27 → 11-15/16）；
+  - **14 个有差异但都属正常演进**：简报索引的「共 85 篇」计数、健康检查的轮转指针文件、
+    一个缓存条目时间戳、v7 legacy 的 `_lifecycle.json`；
+  - **12 个文件已不存在**，内容已迁到 `knowledge/raw/projects/<课题>/` 与 `research_topics/archive/<课题>/`
+    （v8 迁移期把 `knowledge/wiki/projects/NSFC-强场超快/{reports,versions}/` 拆进了课题目录）；
+  - 唯一的代码文件 `scripts/lifecycle/executor.py`：当前版本更晚（含 v7.2.2 的 hermes_memory 导入修复），
+    stash 那份是旧快照。
+  **结论：这条 stash 没有未提交的工作，是 9 月底那批文件被自动化链随后重写前的快照。drop 不丢东西。**
 
 
 ## v9.0.29 - 2026-12-21 输入端两处小修：0 产出带原因重试 + 配额按本地周/日计
