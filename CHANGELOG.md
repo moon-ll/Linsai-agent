@@ -35,6 +35,24 @@
   （2.7MB）与 `stash-files.txt`。**drop 属项目红线（AGENTS.md「任何 git stash… 永久禁止」），等你点头再动**；
   drop 后 `.git` 可再省约 3GB（main 已推历史里的 80 个 PDF 约 0.47GB 属已推内容，不会消失）。
 
+## v9.0.31 - 2026-12-21 drop 旧 stash + 仓库体积的实测账（更正 v9.0.30 的一处误判）
+- **drop（用户 2026-12-21 指示「drop 后 .git」）**：先做完整备份——`git stash show -p --binary` 的 patch
+  （2.7MB）+ **1193 个改动文件的实际内容逐个导出**（`git cat-file` → `~/.hermes/backups/stash-20260928/files/`，
+  23MB）+ 文件清单，全部在仓库外。然后 `git update-ref -d refs/stash`（不用 `git stash drop`：那条 stash 的
+  reflog 已被先前的 `reflog expire` 清掉，`git stash list` 已经看不见它，但引用与对象还在）。
+- **实测更正**：v9.0.30 写「stash 钉住 5.45GB 历史对象」是**误判**——那 5.45GB 是「从 stash 可达的对象总量」，
+  而 stash 的树是当时整个工作区（7032 个文件），其中绝大部分 blob 与 main 历史**共享**，drop 并不释放。
+  真正独有的只有那 1193 个改动文件（约 23MB）。**drop + gc 后 `.git` 只从 4.23GB 降到 4.17GB**。
+- **`.git` 现在剩的是什么**：全部是**可达的历史内容**——84,803 个对象、解压后 6.43GB、压缩后 4.17GB
+  （`git repack -a -d --depth=250 --window=250` 重打包后体积不变，说明已经压到接近最优）。
+  其中：已推历史里的 80 个 PDF 约 0.47GB（已推内容，不会消失）；其余是 1159 个提交里
+  knowledge/ 与 41 个启动包的**演进版本**（同一页被改一次就多一个 blob）。
+- **要再瘦身只有两条路，都不推荐**：① 重写已推历史、丢弃 knowledge/ 的中间版本——那是项目的审计轨迹
+  （AGENTS.md「产出即资产」），且要 force-push；② 接受现状（磁盘尚余 193GB）。
+- **验证**：drop 后 `git fsck --unreachable` = 0、`git fsck` 无输出；工作区干净；
+  41 个达标包复判照常；远端 main 与本地 SHA 一致。
+
+
 ## v9.0.29 - 2026-12-21 输入端两处小修：0 产出带原因重试 + 配额按本地周/日计
 - **背景（2026-12-20/21 健康检查）**：
   1. 2026-12-21 07:05 的问题发现：模型提议 5 个，**全部被硬规则拒收**（evidence 引用了清单外的 source_id），
