@@ -512,6 +512,82 @@ class TestDiscoveryFlow(FlowBase):
                                       "path": f"knowledge/raw/papers/on{j}.md", "summary": "强场超快动力学。",
                                       "keywords": ["HHG"]} for j in (1, 2, 3)]}
 
+    def test_retry_when_first_pass_yields_nothing(self):
+        """首轮全被硬规则拒收 → 带拒收原因再问一次（v9.0.29）。
+
+        2026-12-21 实测：5 个提议全部因「evidence 含清单外的 source_id」被拒，当天输入端零产出。
+        """
+        inp = self._papers()
+        calls = []
+        good = self._cand("莫尔超晶格强场谐波的阿秒读出", "莫尔超晶格能否用高次谐波读出强场阿秒动力学？",
+                          ["moire", "attosecond"])
+        bad = self._cand("清单外文献的候选", "清单外文献支撑的方向能否被谐波读出？", ["moire"])
+        bad["evidence"] = ["paper:on1", "paper:on2", "paper:ghost"]
+
+        def runner(system, user, timeout=240):
+            calls.append(user)
+            return {"candidates": [bad]} if len(calls) == 1 else {"candidates": [good]}
+
+        with mock.patch.object(daily, "_config",
+                               return_value={"discovery_weekly_quota": 3, "discovery_daily_quota": 2,
+                                             "discovery_backlog_quota": 0}):
+            res = discovery.run(runner=runner, now=self.NOW, input_dir=inp)
+        self.assertEqual(len(calls), 2, "首轮 0 产出 → 重试一次")
+        self.assertIn("上一轮你的候选全部被拒", calls[1], "重试提示词带拒收原因")
+        self.assertIn("清单外", calls[1])
+        self.assertEqual(len(res["registered"]), 1, res)
+        self.assertTrue(res["retry"]["attempted"])
+        self.assertEqual(res["retry"]["registered"], 1)
+
+    def test_no_retry_when_something_qualified(self):
+        inp = self._papers()
+        calls = []
+
+        def runner(system, user, timeout=240):
+            calls.append(user)
+            return {"candidates": self._four()}
+
+        with mock.patch.object(daily, "_config",
+                               return_value={"discovery_weekly_quota": 3, "discovery_daily_quota": 2,
+                                             "discovery_backlog_quota": 0}):
+            res = discovery.run(runner=runner, now=self.NOW, input_dir=inp)
+        self.assertEqual(len(calls), 1, "有合格候选就不重试（不多花那次调用）")
+        self.assertNotIn("retry", res)
+
+    def test_retry_can_be_switched_off(self):
+        inp = self._papers()
+        calls = []
+        bad = self._cand("清单外文献的候选", "清单外文献支撑的方向能否被谐波读出？", ["moire"])
+        bad["evidence"] = ["paper:on1", "paper:on2", "paper:ghost"]
+
+        def runner(system, user, timeout=240):
+            calls.append(user)
+            return {"candidates": [bad]}
+
+        with mock.patch.object(daily, "_config",
+                               return_value={"discovery_weekly_quota": 3, "discovery_daily_quota": 2,
+                                             "discovery_retry_on_empty": False}):
+            res = discovery.run(runner=runner, now=self.NOW, input_dir=inp)
+        self.assertEqual(len(calls), 1, "开关关掉就不重试")
+        self.assertEqual(res["registered"], [])
+
+    def test_quota_week_and_day_follow_local_time(self):
+        """周 / 日边界按本地时间算（v9.0.29）：07:05 本地跑在 UTC 前一日 23:05，按 UTC 算永远落在上一周。"""
+        tz = datetime.now().astimezone().tzinfo
+        now = datetime(2026, 12, 21, 8, 30, tzinfo=tz)                    # 本地周一 08:30
+        created = (now - timedelta(hours=1)).astimezone(timezone.utc)     # 本地 07:30（UTC+8 下是周日 23:30）
+        with tstate.state_lock():
+            d = tstate.load_state()
+            tstate.upsert_topic(d, "general-local-week-20261221",
+                                {"title": "本地周一早上注册的候选", "stage": "questions",
+                                 "source": "daily-discovery",
+                                 "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ"), "related": []})
+            tstate.save_state(d)
+        with mock.patch.object(daily, "_config",
+                               return_value={"discovery_weekly_quota": 3, "discovery_daily_quota": 2}):
+            self.assertEqual(discovery.quota_left(tstate.load_state(), now), 1,
+                             "本地同一天注册 1 个 → 周余 2、日余 1 → 1（按 UTC 算会把它算进上一周，误报 2）")
+
     def test_worker_fills_an_empty_queue_from_deferred(self):
         """队列空 + 顺延队列有货 → worker 当场补位一条（同一个每周补位配额，成本上限不变）。
 

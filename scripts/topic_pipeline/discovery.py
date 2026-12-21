@@ -184,26 +184,41 @@ def _created(rec: Dict[str, Any]) -> Optional[datetime]:
         return None
 
 
+def _local(dt: datetime) -> datetime:
+    """配额按**本地**自然周 / 自然日计（v9.0.29）。
+
+    此前按 UTC：07:05 的发现跑在本地时间周一早上 07:05 ＝ UTC 周日 23:05，仍属上一周，
+    于是周配额明明该重置了，这跑却永远算「已用尽」——只能提案留队、不能注册（2026-12-21 实测：
+    周一 07:05 报「本周新候选配额余 0」，实际上一周的配额周一 08:00 本地才重置）。
+    """
+    return dt.astimezone() if dt.tzinfo else dt
+
+
 def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
                weekly_quota: Optional[int] = None, daily_quota: Optional[int] = None) -> int:
-    """本周新候选配额余量（按自然周持久计数，口径同发现端原周配额）。
+    """本周新候选配额余量（按**本地**自然周持久计数，口径同发现端原周配额）。
 
     v9.0.27：加按日匀速——周配额若在同一天注册完（2026-12-15 一次注册 5 个），worker 两三天
     消化完后半周就没活干。每天最多注册 daily_quota 个（缺省 DEFAULT_DAILY_QUOTA），其余进
     顺延队列先来后到放行；周总量不变。daily_quota=0 表示不限（回到旧行为）。
+    v9.0.29：周 / 日边界改按本地时间（见 _local）。
     """
     now = now or datetime.now(timezone.utc)
     cfg = daily._config()
     quota = int(weekly_quota if weekly_quota is not None
                  else cfg.get("discovery_weekly_quota", DEFAULT_WEEKLY_QUOTA))
-    week = now.isocalendar()[:2]
-    day = now.strftime("%Y-%m-%d")
+    local_now = _local(now)
+    week = local_now.isocalendar()[:2]
+    day = local_now.strftime("%Y-%m-%d")
     used = used_today = 0
     for rec in (data.get("topics") or {}).values():
         if not isinstance(rec, dict) or rec.get("source") != SOURCE:
             continue
         created = _created(rec)
-        if created is None or created.isocalendar()[:2] != week:
+        if created is None:
+            continue
+        created = _local(created)
+        if created.isocalendar()[:2] != week:
             continue
         used += 1
         if created.strftime("%Y-%m-%d") == day:
@@ -221,7 +236,10 @@ def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
 
 def backlog_left(data: Dict[str, Any], now: Optional[datetime] = None,
                  backlog_quota: Optional[int] = None) -> int:
-    """本周补位配额余量（v9.0.27）：只在 worker 队列空时动用，在周配额之外另计。"""
+    """本周补位配额余量（v9.0.27）：只在 worker 队列空时动用，在周配额之外另计。
+
+    v9.0.29：周边界按本地时间（与 quota_left 同口径）。
+    """
     now = now or datetime.now(timezone.utc)
     cfg = daily._config()
     cap = backlog_quota if backlog_quota is not None else cfg.get("discovery_backlog_quota", DEFAULT_BACKLOG_QUOTA)
@@ -231,13 +249,13 @@ def backlog_left(data: Dict[str, Any], now: Optional[datetime] = None,
         return 0
     if cap <= 0:
         return 0
-    week = now.isocalendar()[:2]
+    week = _local(now).isocalendar()[:2]
     used = 0
     for rec in (data.get("topics") or {}).values():
         if not isinstance(rec, dict) or rec.get("source") != SOURCE or not rec.get("discovery_backlog"):
             continue
         created = _created(rec)
-        if created is not None and created.isocalendar()[:2] == week:
+        if created is not None and _local(created).isocalendar()[:2] == week:
             used += 1
     return max(0, cap - used)
 
@@ -476,6 +494,70 @@ def _knowledge_card(c: Dict[str, Any], evidence: List[Dict[str, Any]],
     return "\n".join(lines) + "\n"
 
 
+def build_retry_prompt(summaries: List[Dict[str, Any]], topics: List[Dict[str, str]],
+                       rejected: List[str], rule_rejected: Optional[List[Dict[str, str]]] = None,
+                       dropped: Optional[List[Dict[str, Any]]] = None,
+                       max_propose: int = MAX_PROPOSE) -> Tuple[str, str]:
+    """0 产出时的重试提示词（v9.0.29）：常规提示词 + 本轮拒收原因，要求 evidence 逐字取自清单。"""
+    system, user = build_prompt(summaries, topics, rejected, rule_rejected=rule_rejected, max_propose=max_propose)
+    reasons = [f"- 「{d.get('title', '')}」：{d.get('reason', '')}" for d in (dropped or [])[:5]]
+    tail = ("\n\n【上一轮你的候选全部被拒】原因：\n" + "\n".join(reasons)) if reasons \
+        else "\n\n【上一轮你没有提出任何候选】"
+    tail += ("\n请重新提出：evidence 里的每个 source_id 必须**逐字**取自上面清单里的 source_id，"
+             "不得凭记忆写 arXiv 号或杜撰；确实没有合格方向就输出空列表。")
+    return system, user + tail
+
+
+def _adjudicate(proposed: List[Any], index: Dict[str, Any], topic_ids: set, scope_terms: Any,
+                topics: List[Dict[str, str]], left: int, now: datetime,
+                dry_run: bool) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """逐个审查提议：合格的注册（配额内）或留队（配额外），不合格的记拒收原因。
+
+    不先截断提议列表——排在前面的不合格候选会挤掉排在后面的合格候选；
+    配额满了之后仍合格的记为「顺延」（如实报告，不静默丢弃）。
+    Returns: (registered, dropped, deferred)
+    """
+    registered: List[Dict[str, Any]] = []
+    dropped: List[Dict[str, Any]] = []
+    deferred: List[Dict[str, Any]] = []
+    for c in proposed:
+        ok, reason = _validate(c, index, topic_ids, scope_terms)
+        if not ok:
+            dropped.append({"title": _clean(c.get("title") if isinstance(c, dict) else c)[:60], "reason": reason})
+            continue
+        evidence = [index[e] for e in dict.fromkeys(str(e) for e in c["evidence"])]
+        closest = _closest(c)
+        item = {"title": _clean(c["title"]), "question": _clean(c["question"]),
+                "evidence": [s["source_id"] for s in evidence], "closest_topic_id": closest}
+        if len(registered) >= left:
+            # v9.0.22：留队（含支撑文献全量记录 + rationale/difference/slug），
+            # 下次配额可用时先来后到优先放行——不再依赖模型下周重新提出
+            deferred.append({**item,
+                             "rationale": _clean(c.get("rationale")),
+                             "difference": _clean(c.get("difference")),
+                             "slug": _slug(c),
+                             "deferred_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                             "evidence_records": [{"source_id": s.get("source_id"),
+                                                   "title": s.get("title"), "path": s.get("path"),
+                                                   "summary": s.get("summary"),
+                                                   "keywords": s.get("keywords")} for s in evidence]})
+            continue
+        if dry_run:
+            item["dry_run"] = True
+            registered.append(item)
+            continue
+        res = registration.register_question(
+            title=item["title"], problem=item["question"], source=SOURCE, slug=_slug(c),
+            knowledge_card=_knowledge_card(c, evidence, {t["id"]: t for t in topics}),
+            related=[closest] if closest else [])
+        if not res.get("registered"):
+            dropped.append({"title": item["title"], "reason": f"注册未通过: {res.get('reason', '')[:120]}"})
+            continue
+        item["topic_id"] = res["topic_id"]
+        registered.append(item)
+    return registered, dropped, deferred
+
+
 def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         input_dir: Optional[Path] = None) -> Dict[str, Any]:
     """每日入口：取窗口文献 → LLM 提议 → 硬规则把关 → 注册问题候选 → 提交。
@@ -570,46 +652,28 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
 
     from weekend_pipeline.sources import load_scope_terms
     scope_terms = load_scope_terms(persist=False)
-    registered: List[Dict[str, Any]] = []
-    dropped: List[Dict[str, Any]] = []
-    deferred: List[Dict[str, Any]] = []
-    # 逐个审查全部提议，不先截断提议列表——排在前面的不合格候选会挤掉排在后面的
-    # 合格候选；配额满了之后仍合格的记为「顺延」（如实报告，不静默丢弃）
-    for c in proposed:
-        ok, reason = _validate(c, index, topic_ids, scope_terms)
-        if not ok:
-            dropped.append({"title": _clean(c.get("title") if isinstance(c, dict) else c)[:60], "reason": reason})
-            continue
-        evidence = [index[e] for e in dict.fromkeys(str(e) for e in c["evidence"])]
-        closest = _closest(c)
-        item = {"title": _clean(c["title"]), "question": _clean(c["question"]),
-                "evidence": [s["source_id"] for s in evidence], "closest_topic_id": closest}
-        if len(registered) >= left:
-            # v9.0.22：留队（含支撑文献全量记录 + rationale/difference/slug），
-            # 下次配额可用时先来后到优先放行——不再依赖模型下周重新提出
-            deferred.append({**item,
-                             "rationale": _clean(c.get("rationale")),
-                             "difference": _clean(c.get("difference")),
-                             "slug": _slug(c),
-                             "deferred_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                             "evidence_records": [{"source_id": s.get("source_id"),
-                                                   "title": s.get("title"), "path": s.get("path"),
-                                                   "summary": s.get("summary"),
-                                                   "keywords": s.get("keywords")} for s in evidence]})
-            continue
-        if dry_run:
-            item["dry_run"] = True
-            registered.append(item)
-            continue
-        res = registration.register_question(
-            title=item["title"], problem=item["question"], source=SOURCE, slug=_slug(c),
-            knowledge_card=_knowledge_card(c, evidence, {t["id"]: t for t in topics}),
-            related=[closest] if closest else [])
-        if not res.get("registered"):
-            dropped.append({"title": item["title"], "reason": f"注册未通过: {res.get('reason', '')[:120]}"})
-            continue
-        item["topic_id"] = res["topic_id"]
-        registered.append(item)
+    registered, dropped, deferred = _adjudicate(proposed, index, topic_ids, scope_terms, topics,
+                                                left, now, dry_run)
+    # v9.0.29：本轮 0 产出（模型没提，或提的全是 evidence 引用了清单外 source_id 这类硬伤）时，
+    # 把拒收原因回灌给模型再问一次——2026-12-21 实测 5 个提议全被拒收，当天输入端零产出、
+    # worker 空转一整天。开关 discovery_retry_on_empty（缺省 true）；多花一次小调用。
+    retry_info: Dict[str, Any] = {}
+    if (not dry_run and bool(cfg.get("discovery_retry_on_empty", True))
+            and not registered and not deferred and not deferred_registered):
+        system2, user2 = build_retry_prompt(summaries, topics, rejected_titles, rule_rejected(now), dropped)
+        retry_info = {"attempted": True, "first_pass_rejected": len(dropped),
+                      "reasons": [str(d.get("reason", ""))[:60] for d in dropped][:5]}
+        out2 = runner(system2, user2, timeout=240)
+        if isinstance(out2, dict) and isinstance(out2.get("candidates"), list):
+            r2, d2, f2 = _adjudicate(out2["candidates"], index, topic_ids, scope_terms, topics,
+                                     left, now, dry_run)
+            registered += r2
+            dropped += d2
+            deferred += f2
+            retry_info.update({"proposed": len(out2["candidates"]), "registered": len(r2),
+                               "deferred": len(f2), "rejected": len(d2)})
+        else:
+            retry_info["error"] = "重试输出不可解析或不合格式"
 
     # v9.0.27：队列空了还卡着周配额就是阻塞——worker 此刻没活干而顺延队列有货时，用补位配额
     # 放行（周配额之外另计，discovery_backlog_quota 置 0 即关）。每个补位候选照常触发一次
@@ -646,6 +710,7 @@ def run(dry_run: bool = False, runner=None, now: Optional[datetime] = None,
         "backlog_registered": backlog_registered,
         "deferred_pending": len(pending_deferred),
         "quota_left": left - len([r for r in registered if not r.get("dry_run")]),
+        **({"retry": retry_info} if retry_info else {}),
     }
     if not dry_run:
         if deferred or backlog_registered:
