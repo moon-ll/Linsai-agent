@@ -2,14 +2,14 @@
 title: "floquet-engineering"
 type: "methods"
 created: "2026-09-06T07:31:00Z"
-updated: "2026-12-17T11:36:57Z"
+updated: "2026-12-21T00:55:56Z"
 tags: ["方法学", "type/method"]
 related: ["2018-1807.02525-floquet-theoretical-formulation-and-analysis-of-high-harmoni", "2019-1905.05205-disorder-effects-on-the-origin-of-high-order-harmonic-genera", "2026-2503_04431-observation-of-non-adiabatic-landau-zener-tunnelin", "2026-2607.19242-time-resolved-arpes-in-pumped-excitonic-systems-floquet-phys", "2026-2608_11192-floquet-engineering-of-topological-phases-and-magneto-optica", "2026-s41567-026-03429-7-optical-control-of-electrons-in-a-floquet-topological-insula", "2302.00604", "2302.03918", "2311.13309", "2407.17917", "2502.11967", "2503.04431", "2503.21698", "2504.00122", "2504.06130", "2505.19894", "2506.02238", "2507.03791", "2508.14212", "2510.02452", "2602.14875", "2602.20862", "2603.28725", "2603.29106", "2606.31867", "2607.02717", "2607.19483", "2607.19897", "2608.11192", "2609.06480", "2609.17500", "2609.28293", "Berry曲率", "Berry曲率热点处的非绝热Hall效应（Floquet-Bloch Wilson loop有效性相关）", "Chern数", "Dynamic moiré-like band modulation in Dirac materials via multi-beam optical interference", "Floquet工程", "Floquet能带工程", "Floquet边带", "Geometric Floquet condition for quantum adiabaticity", "Lewenstein模型", "MnPS3", "Observation of Floquet-induced gap in graphene", "arpes", "交变磁体", "光致反常霍尔效应", "半导体Bloch方程", "双色调Floquet驱动在2D补偿磁体中产生巨垂直Edelstein极化", "反常霍尔效应", "层间耦合", "强场驱动", "拓扑绝缘体", "拓扑表面态", "相位匹配", "自旋劈裂", "谷极化", "量子度规", "非共振驱动", "黑磷中赝自旋选择的Floquet能带工程"]
 source_raw: ""
 growth_stage: "mature"
 confidence: 0.9
-updated_at: "2026-12-17T00:54:39Z"
-settled_count: 55
+updated_at: "2026-12-21T00:55:56Z"
+settled_count: 56
 aliases: ["Floquet 工程化", "Floquet工程", "Floquet理论"]
 ---
 
@@ -17,7 +17,7 @@ aliases: ["Floquet 工程化", "Floquet工程", "Floquet理论"]
 
 ## 原理
 
-Floquet工程以周期光场（或周期声子、双频驱动）将含时哈密顿量化为Floquet-Bloch准能级与边带：严格基础是Sambe扩展希尔伯特空间中K = H(t) − i∂_t本征问题（给出准能量谱、含反常π能隙的逐准能隙绕数/动态不变量拓扑分析、区分驱动诱导边界态，并支撑时空晶体类时间平移对称破缺相、周期耗散Floquet-Liouvillian例外点描述与周期驱动Kitaev链π能隙的时间滑移对称约束）；驱动可按频率展开为时间反演相关Floquet通道并为能带交叉与拓扑不变量计算提供基础；高频非共振时Floquet-Magnus/van Vleck/Floquet-Schrieffer-Wolff展开约化为时间平均静态有效哈密顿量（量化光子缀饰、有效规范场、光致质量/自旋劈裂、多极矩逆法拉第效应、反常霍尔、双圆偏振级联拓扑相变、谷选择质量项与谷极化、等效moire超晶格、合成时间对称操作等），其1/Ω展开可给出由驱动参数决定的拓扑相图与能隙开合判据，微观SOC形式决定光致自旋劈裂微扰层级，且在altermagnet等自旋分裂磁性体系中可由1/ω²阶有效哈密顿量的对称性修正项实现Chern数的解析调控；含时态可投影分解到静态本征态与光子副本上以分辨能带与光子阶贡献；对以周期解为背景的动力学系统，Floquet谱分析（线性化算子的Floquet乘子位置）可判定周期解的谱稳定性与失稳阈值；Floquet拓扑由准能隙Chern数与Rudner绕数等驱动专属不变量刻画，强场下回避交叉发生在Floquet边带之间成为非绝热Landau-Zener隧穿通道，数值上可用Fourier-Sambe频域展开（已有Julia实现）。
+Floquet工程以周期光场（或周期声子、双频驱动）将含时哈密顿量化为Floquet-Bloch准能级与边带：严格基础是Sambe扩展希尔伯特空间中K = H(t) − i∂_t本征问题（给出准能量谱、含反常π能隙的逐准能隙绕数/动态不变量拓扑分析、区分驱动诱导边界态，并支撑时空晶体类时间平移对称破缺相、周期耗散Floquet-Liouvillian例外点描述与周期驱动Kitaev链π能隙的时间滑移对称约束）；驱动可按频率展开为时间反演相关Floquet通道并为能带交叉与拓扑不变量计算提供基础；高频非共振时Floquet-Magnus/van Vleck/Floquet-Schrieffer-Wolff展开约化为时间平均静态有效哈密顿量（量化光子缀饰、有效规范场、光致质量/自旋劈裂、多极矩逆法拉第效应、反常霍尔、双圆偏振级联拓扑相变、谷选择质量项与谷极化、等效moire超晶格、合成时间对称操作等），其1/Ω展开可给出由驱动参数决定的拓扑相图与能隙开合判据，微观SOC形式决定光致自旋劈裂微扰层级，且在altermagnet等自旋分裂磁性体系中可由1/ω²阶有效哈密顿量的对称性修正项实现Chern数的解析调控；含时态可投影分解到静态本征态与光子副本上以分辨能带与光子阶贡献；对以周期解为背景的动力学系统，Floquet谱分析（线性化算子的Floquet乘子位置）可判定周期解的谱稳定性与失稳阈值；Floquet拓扑由准能隙Chern数与Rudner绕数等驱动专属不变量刻画，强场下回避交叉发生在Floquet边带之间成为非绝热Landau-Zener隧穿通道，数值上可用Fourier-Sambe频域展开（已有Julia实现）；'Floquet'时间周期性概念还延伸至周期测量调度领域：CSS Floquet码（蜂窝码）通过周期性演化的稳定子测量实现动态量子纠错编码，将周期驱动的思想从相干哈密顿量工程扩展到基于测量的自旋-光子混合架构。
 
 ## 参数表
 
@@ -27,7 +27,7 @@ Floquet工程以周期光场（或周期声子、双频驱动）将含时哈密�
 
 ## 适用边界
 
-高频Floquet-Magnus/van Vleck/FSW展开（含各偏振/谷选择质量项、等效moire势、1/Ω拓扑相图、altermagnet中1/ω²阶对称性修正与Chern数解析调控）仅在驱动频率Ω大于带宽且远离共振时收敛（收敛性依赖远程能带虚跃迁，弱SOC、1/Ω领头阶下SOC微扰层级决定光致自旋劈裂与拓扑相变路径）；共振强场、关联绝缘体Keldysh交叉区或开放耗散体系须回到全对角化Floquet能带、Floquet-Sambe本征值问题、Floquet-Keldysh或GKSL框架（周期耗散Floquet EP条件由耗散参数解析决定并可通过含时ARPES复制带间距与线宽重组观测）；强场非绝热隧穿区须以Floquet边带间回避交叉的Landau-Zener图像处理；Floquet拓扑判定不能仅凭静态体Chern数（须逐准能隙以绕数/动态不变量分析），周期驱动Kitaev链π能隙的可提取拓扑信息受时间滑移对称与信息极限约束；Floquet态投影分解到静态本征态+光子副本适用于对Floquet结构做能带/光子阶归因，但不替代准能量本征值问题；Floquet乘子谱稳定性分析仅适用于线性化算子可定义的周期解背景，对一般量子多体Floquet工程不直接适用；频域Fourier-Sambe对角化只给周期稳态谐波响应，无法覆盖瞬态建立与失相（瞬态区受准能带亚周期建立、失相及样品加热/损伤光强上限约束）；Floquet时空晶体提案尚未有实验实现。
+高频Floquet-Magnus/van Vleck/FSW展开（含各偏振/谷选择质量项、等效moire势、1/Ω拓扑相图、altermagnet中1/ω²阶对称性修正与Chern数解析调控）仅在驱动频率Ω大于带宽且远离共振时收敛（收敛性依赖远程能带虚跃迁，弱SOC、1/Ω领头阶下SOC微扰层级决定光致自旋劈裂与拓扑相变路径）；共振强场、关联绝缘体Keldysh交叉区或开放耗散体系须回到全对角化Floquet能带、Floquet-Sambe本征值问题、Floquet-Keldysh或GKSL框架（周期耗散Floquet EP条件由耗散参数解析决定并可通过含时ARPES复制带间距与线宽重组观测）；强场非绝热隧穿区须以Floquet边带间回避交叉的Landau-Zener图像处理；Floquet拓扑判定不能仅凭静态体Chern数（须逐准能隙以绕数/动态不变量分析），周期驱动Kitaev链π能隙的可提取拓扑信息受时间滑移对称与信息极限约束；Floquet态投影分解到静态本征态+光子副本适用于对Floquet结构做能带/光子阶归因，但不替代准能量本征值问题；Floquet乘子谱稳定性分析仅适用于线性化算子可定义的周期解背景，对一般量子多体Floquet工程不直接适用；频域Fourier-Sambe对角化只给周期稳态谐波响应，无法覆盖瞬态建立与失相（瞬态区受准能带亚周期建立、失相及样品加热/损伤光强上限约束）；Floquet时空晶体提案尚未有实验实现；Floquet纠错码（CSS蜂窝码）属于周期测量调度的稳定子编码框架，与相干光驱动哈密顿量的Floquet能带工程在物理对象与方法上不通用，其结论不能直接移植到准能级/拓扑带工程分析。
 
 ## 代表作
 
@@ -42,7 +42,6 @@ Floquet工程以周期光场（或周期声子、双频驱动）将含时哈密�
 
 ## 证据日志
 
-- 2026-11-15｜r137｜仅简报｜[paper:2026-2611.02785-quantized-pumping-of-boundary-hilbert-space-in-chiral-floque] Rudner 绕数不变量（Floquet 拓扑不变量）：量化非相互作用 AFAI 中被泵浦的边界模式数目，作为单粒子手征 Floquet 拓扑的判据。
 - 2026-11-15｜r137｜仅简报｜[paper:2026-2611.02785-quantized-pumping-of-boundary-hilbert-space-in-chiral-floque] 反常 Floquet-Anderson 绝缘体（AFAI）模型：提供体局域化加手征边缘态的典型平台，演示边界希尔伯特空间的量子化输运。
 - 2026-11-15｜r138｜仅简报｜[paper:2026-2603.06486-linearly-polarized-light-induced-anomalous-hall-effect-and-t] Floquet 高频展开（Floquet-Magnus / van Vleck 有效哈密顿量）：给出光修饰跃迁各向异性与等效对称性破缺项，解释线偏振光为何足以诱导反常霍尔。
 - 2026-11-15｜r138｜仅简报｜[paper:2025-2505.06078-unified-theory-of-the-photovoltaic-hall-effect-by-field-and] Floquet/周期驱动带混合：将光场视为对布洛赫带几何的周期调制，给出光致Berry曲率及其螺旋度依赖的产生机制。
@@ -72,6 +71,7 @@ Floquet工程以周期光场（或周期声子、双频驱动）将含时哈密�
 - 2026-12-16｜r1｜仅简报｜[paper:2026-2612.20971-floquet-states-resolved-band-orbital-and-layer-cha] Floquet态分解/投影分析：将含时态投影到静态本征态与光子副本上，分辨能带与光子阶贡献。
 - 2026-12-16｜r1｜仅简报｜[paper:2026-2612.19688-enhanced-spin-polarized-photocurrent-and-topologic] 高频Floquet理论（Floquet有效哈密顿量/1/Ω展开）：给出驱动参数决定的拓扑相图及能隙开合判据
 - 2026-12-17｜r1｜仅简报｜[paper:2026-2612.22071-floquet-engineering-of-chern-topology-in-altermagn] Floquet高频率展开（1/ω²有效哈密顿量）：给出非共振驱动下Chern数调控的解析有效哈密顿量与对称性修正项。
+- 2026-12-21｜r1｜仅简报｜[paper:2026-2612.29040-css-floquet-codes-in-a-spin-photon-hybrid-architec] CSS Floquet code（蜂窝码）：提供周期测量调度的动态稳定子编码方案，是本文的核心纠错框架
 
 <!-- /methods-settle:v1 -->
 
