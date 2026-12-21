@@ -363,7 +363,7 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 | job | schedule | 入口 |
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
-| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 5——v8.0.170 起，此前 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调；v9.0.22 错峰 09:05→07:05；v9.0.27 起按日匀速 `discovery_daily_quota`（缺省 2）、配额用尽也照常提案留队 `discovery_propose_when_full`、队列空时用补位配额 `discovery_backlog_quota` 放行） |
+| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 10——v9.0.32 用户裁决 2026-12-21 起，v8.0.170–v9.0.31 为 5，更早 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调；v9.0.22 错峰 09:05→07:05；v9.0.27 起按日匀速 `discovery_daily_quota`（缺省 2）、配额用尽也照常提案留队 `discovery_propose_when_full`、队列空时用补位配额 `discovery_backlog_quota` 放行） |
 | lc-topic-daily-night | 30 2 * * * | `topic_pipeline.py --daily`（凌晨深研 worker，v9.0.24 任务分散：凌晨限流最少的空闲窗口，与 09:30/15:30 三跑分散；回滚 `cron pause lc-topic-daily-night`） |
 | lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；每次运行取 daily_quota 个队列项、在途优先——「每天 N 课题」= 运行次数 × daily_quota，v9.0.24 起三跑合计能力约 3 课题/天，队列排空后受 discovery_weekly_quota 约束；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过；v9.0.27 起在 3600s 脚本墙内自带时间预算 `daily_wall_s`：放不下的步骤不起、主动收尾写「深研中断待续」，配额项做完后墙时还够就继续取下一个 `daily_fill_budget`） |
 | lc-topic-daily-pm | 30 15 * * * | `topic_pipeline.py --daily`（下午第二跑，v9.0.21：与 09:30 同入口复用锁与公平队首，队列空秒退） |

@@ -202,6 +202,7 @@ def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
     消化完后半周就没活干。每天最多注册 daily_quota 个（缺省 DEFAULT_DAILY_QUOTA），其余进
     顺延队列先来后到放行；周总量不变。daily_quota=0 表示不限（回到旧行为）。
     v9.0.29：周 / 日边界改按本地时间（见 _local）。
+    v9.0.32：补位注册（带 discovery_backlog 标记）不计入——它由 backlog_left 另计，不占周配额。
     """
     now = now or datetime.now(timezone.utc)
     cfg = daily._config()
@@ -213,6 +214,10 @@ def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
     used = used_today = 0
     for rec in (data.get("topics") or {}).values():
         if not isinstance(rec, dict) or rec.get("source") != SOURCE:
+            continue
+        # 补位注册的在周配额之外另计（backlog_left 按同一标记数），周配额与按日上限都不占（v9.0.32：
+        # 此前一并计入，worker 空转时补位放行的反而把当周常规配额吃掉）
+        if rec.get("discovery_backlog"):
             continue
         created = _created(rec)
         if created is None:
@@ -801,6 +806,8 @@ def _self_check() -> None:
         data = {"topics": {"t1": {"source": SOURCE, "created_at": "2026-11-23T00:00:00Z"},
                            "t2": {"source": SOURCE, "created_at": "2026-11-01T00:00:00Z"}}}
         assert quota_left(data, now, weekly_quota=3) == 2, "周配额只数本周"
+        data["topics"]["t3"] = {"source": SOURCE, "created_at": "2026-11-23T00:00:00Z", "discovery_backlog": True}
+        assert quota_left(data, now, weekly_quota=3) == 2, "补位注册不占周配额"
         _save(root / "discovery-2026-11-27.json", {"rejected": [{"title": "被拒候选甲", "reason": "非问句"}]})
         _save(root / "discovery-2026-10-01.json", {"rejected": [{"title": "窗口外旧候选", "reason": "x"}]})
         fed = rule_rejected(now, audit_dir=root)

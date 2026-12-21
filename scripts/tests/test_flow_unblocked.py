@@ -481,8 +481,28 @@ class TestDiscoveryFlow(FlowBase):
         for tid in tids:
             self.assertTrue(data["topics"][tid].get("discovery_backlog"), "补位候选要打标记（周补位配额按它计数）")
         self.assertEqual(discovery.backlog_left(data, self.NOW, 3), 0, "本周补位配额用完")
+        with mock.patch.object(daily, "_config", return_value=cfg):
+            self.assertEqual(discovery.quota_left(data, self.NOW, weekly_quota=3, daily_quota=0), 3,
+                             "补位注册的 3 个不占周配额（v9.0.32）")
         q = json.loads((self.root / "_audit" / "discovery-deferred.json").read_text(encoding="utf-8"))
         self.assertEqual(len(q), 1, "放行 3 个，剩 1 个留队")
+
+    def test_backlog_registration_does_not_use_weekly_quota(self):
+        """补位注册不占周配额（v9.0.32）。此前 quota_left 把带补位标记的候选也计入：worker 空转时
+        补位放行的那几个反而把当周常规配额吃掉（2026-12-21 实测 5 → 4）。"""
+        data = {"topics": {
+            "general-regular-20261127": {"source": discovery.SOURCE, "created_at": "2026-11-27T01:05:00Z"},
+            "general-backlog-20261127": {"source": discovery.SOURCE, "created_at": "2026-11-27T01:05:00Z",
+                                         "discovery_backlog": True},
+        }}
+        cfg = {"discovery_weekly_quota": 3, "discovery_daily_quota": 2}
+        with mock.patch.object(daily, "_config", return_value=cfg):
+            self.assertEqual(discovery.quota_left(data, self.NOW, weekly_quota=3, daily_quota=0), 2,
+                             "周配额只数常规注册：3 − 1")
+            self.assertEqual(discovery.quota_left(data, self.NOW), 1,
+                             "按日上限同理只数常规注册：min(3 − 1, 2 − 1)")
+            self.assertEqual(discovery.backlog_left(data, self.NOW, backlog_quota=3), 2,
+                             "补位配额按标记另计：3 − 1")
 
     def test_backlog_off_or_queue_busy_registers_nothing(self):
         inp = self._papers()
