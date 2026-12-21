@@ -227,6 +227,19 @@ def _latest_discovery() -> Dict[str, Any]:
     return load_json(files[-1], default={}) or {}
 
 
+def _deferred_queue_titles() -> List[str]:
+    """顺延留队队列的标题（v9.0.27）：读 `_audit/discovery-deferred.json`，过期项按证据窗口剔除。
+
+    总览此前只报「上一次运行新攒了几条」（审计记录里的 deferred），不报队列实况——2026-12-20
+    实测审计记 4、队列 9，一页看清的口径不能只报增量。
+    """
+    try:
+        from . import discovery
+        return [str(x.get("title") or "") for x in discovery._load_deferred() if x.get("title")]
+    except Exception:  # noqa: BLE001 —— 总览是只读报表，读不到就少报一行，不崩
+        return []
+
+
 def _discovery_totals(since_day: str) -> Dict[str, int]:
     """近 N 天问题发现的累计：提议 / 注册 / 拒收 / 顺延（读每日审计记录）。"""
     tot = {"proposed": 0, "registered": 0, "rejected": 0, "deferred": 0, "days": 0}
@@ -325,6 +338,9 @@ def collect() -> Dict[str, Any]:
                      "gaps": (state.get_topic(data, t) or {}).get("check_gaps") or (state.get_topic(data, t) or {}).get("deep_dive_gaps") or []}
                     for t in state.list_by_stage(data, "kickoff")],
         "deferred": [d.get("title") for d in (disc.get("deferred") or []) if d.get("title")],
+        # v9.0.27：顺延**队列**实况（留队文件），不是「上一次运行新攒了几条」——12-20 实测两者
+        # 相差 5 条（审计记 4、队列 9），一页看清的口径不能只报增量。
+        "deferred_queue": _deferred_queue_titles(),
         "discovery": {k: disc.get(k) for k in ("at", "window", "proposed", "quota_left")} if disc else {},
         "config": {"discovery_weekly_quota": int(cfg.get("discovery_weekly_quota", 3) or 3),
                    "daily_quota": int(cfg.get("daily_quota") or 1),
@@ -357,6 +373,9 @@ def render(d: Dict[str, Any]) -> str:
 
     ok.sort(key=lambda r: (_rank(r), r["topic_id"]))
     n_q, n_k, n_d = len(d["questions"]), len(d["kickoff"]), len(d["deferred"])
+    # v9.0.27：顺延报队列实况（留队文件），不是上一次运行的增量
+    dq = d.get("deferred_queue") or []
+    n_dq = len(dq)
     cfg = d["config"]
     total_fix = sum(sum(_STEP_COST_MIN.get(f["code"], 0) for f in r["failed"]) for r in bad)
     grades = [r for r in ready if (r.get("arbitral") or {}).get("verdict")]
@@ -380,7 +399,7 @@ def render(d: Dict[str, Any]) -> str:
         "",
         f"**达标可用 {len(ok)} 个**　｜　已产出、不达标 {len(bad)} 个"
         + (f"（做达标合计约 {total_fix} 分钟模型时间）" if total_fix else "")
-        + f"　｜　候选待深研 {n_q} 个　｜　深研中 / 待补 {n_k} 个　｜　问题发现顺延 {n_d} 个" + arb_line,
+        + f"　｜　候选待深研 {n_q} 个　｜　深研中 / 待补 {n_k} 个　｜　问题发现顺延队列 {n_dq} 条" + arb_line,
         "",
         "## 一、达标可用",
         "",
@@ -412,9 +431,10 @@ def render(d: Dict[str, Any]) -> str:
                  + ("；".join(f"{q['title']}（`{q['topic_id']}`）" for q in d["questions"]) or "无"))
     lines.append(f"- **深研中 / 待补缺口 {n_k} 个**："
                  + ("；".join(f"{k['title']}（`{k['topic_id']}`）" for k in d["kickoff"]) or "无"))
-    lines.append(f"- **问题发现顺延 {n_d} 个**（合格但配额已满，已留队 `_audit/discovery-deferred.json`："
-                 f"下次配额可用时先来后到放行；v9.0.27 起 worker 队列空时还会用补位配额放行）："
-                 + ("；".join(d["deferred"]) or "无"))
+    lines.append(f"- **问题发现顺延队列 {n_dq} 条**（合格但配额已满，已留队 `_audit/discovery-deferred.json`："
+                 f"下次配额可用时先来后到放行；worker 队列空时还会用补位配额放行）："
+                 + ("；".join(dq) or "无")
+                 + (f"（上一次运行新攒 {n_d} 条）" if n_d else ""))
     disc = d.get("discovery") or {}
     if disc:
         lines.append(f"- **最近一次问题发现**：{disc.get('at', '')} ｜ 窗口 {disc.get('window', '?')} 篇 → 提议 "
