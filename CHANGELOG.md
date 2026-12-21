@@ -1,5 +1,40 @@
 # 变更记录
 
+## v9.0.30 - 2026-12-21 仓库与会话库瘦身 + 三处交付体例违规处置
+- **背景**（用户 2026-12-21「3/4 你看怎么处理，5 你先顺手做掉」）：
+  ① hermes 会话库只涨不回收（writer 5.8GB / researcher 3.9GB / critic 1.2GB，合计 12.2GB）；
+  ② main 未推送范围 1158 个提交、含 4.2GB PDF blob，GitHub 端推送被拒（老工单「main 历史推送解阻断方案裁决」）；
+  ③ 12-14 规范合规清查确认的三处体例违规（eute4 的 13 处 `###`、ssh-weyl 的 7 行表格、补充材料 96 处悬空链接）。
+- **会话库瘦身（hermes 自带工具，零 LLM）**：先 `sessions export` 导出 45 天前的会话到
+  `~/.hermes/backups/session-archive-20261221/*.jsonl`（9071 个会话，2.7GB → gzip 后 754MB），再
+  `sessions prune --older-than 45d`（逐 profile：writer 1668 / researcher 4514 / critic 1370 / linsai 1287 /
+  reviewer 229 / analyst 3 个），最后 `sessions optimize`（合并 FTS5 段 + VACUUM）。
+  **合计回收 7.7GB**（12.2GB → 4.4GB）；导出的 JSONL 是可恢复的完整副本，prune 不丢内容。
+- **推送解阻断（走方案①的变体：只重写未推范围）**：
+  ① 先刷新异地恢复点（`scripts/snapshot_bridge.py` → `origin/snapshot-latest` = 当天树，
+     此前停在 11-23、已陈旧一个月）；
+  ② `git filter-branch --index-filter` **只重写未推范围**（`main ^origin/main`，1159 个提交），
+     剔除 `knowledge/raw/pdfs/`（845 个 PDF，3.2GB）与垃圾 blob `knowledge/tmpii4emtwa.tmp`（165MB，
+     文件早已不存在）；**树 SHA 前后完全相同**（`a139bd24c…`）——只改历史、不改内容；
+  ③ 重写后未推范围 1.26GB、最大文件 5.1MB、**无 >100MB 文件**（GitHub 硬拒线）；
+  ④ `git push origin main` **快进推送成功**（`523f6841a..66f947145`），远端与本地完全一致；
+  ⑤ 清 `refs/original` 与备份分支、`reflog expire` + `git gc --prune=now`。
+  **PDF 不会丢**：本地 `knowledge/raw/pdfs/` 仍有 1477 个（7.3GB），每日备份包也含 raw/pdfs。
+- **三处体例违规处置（顺延队列里的两条 `[[页名]]` 一并清掉）**：
+  - eute4 主报告 13 处 `###` → 行文式加粗引题（`**标题。**` + 原文段）；
+  - ssh-weyl 文末「笔记级来源说明」表格 → 自然语言段落；
+  - tdse-tddft 8 个真实悬空 → 映射到本库实存页（3 high / 4 medium / 1 debatable→`pump-probe`）；
+    valley-control 9 个悬空全是「标题逐字相同、文件名不同」→ 改用文件名主干。
+  - **连带发现**：去掉二级标题会让 G4 的「受限节」变宽（`_restricted_sections` 按 `#{1,4}` 切节），
+    eute4 因此一度触发 G4 阻塞线（`≥ 90%` 在受限节出现 3 次）——把第二处改为引用前文后全过。
+    两条规范在这个包上互相牵制，改一处必须一起看。
+- **验证**：四个包 `--check` 十三项全过 + `--arbitrate` 全部 pass；总览 41/0；monitor「全部正常」；
+  `git fsck` 无输出；远端 `main` 与本地 SHA 一致。
+- **留给用户的一个红线操作**：`refs/stash` 里有一条 **2026-09-28 的旧 stash**（1193 个文件的在制品），
+  它单独钉住 5.45GB 历史对象。已把它的 patch 导出到 `~/.hermes/backups/stash-20260928/stash.patch`
+  （2.7MB）与 `stash-files.txt`。**drop 属项目红线（AGENTS.md「任何 git stash… 永久禁止」），等你点头再动**；
+  drop 后 `.git` 可再省约 3GB（main 已推历史里的 80 个 PDF 约 0.47GB 属已推内容，不会消失）。
+
 ## v9.0.29 - 2026-12-21 输入端两处小修：0 产出带原因重试 + 配额按本地周/日计
 - **背景（2026-12-20/21 健康检查）**：
   1. 2026-12-21 07:05 的问题发现：模型提议 5 个，**全部被硬规则拒收**（evidence 引用了清单外的 source_id），
