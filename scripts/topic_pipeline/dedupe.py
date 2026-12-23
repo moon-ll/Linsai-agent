@@ -226,10 +226,23 @@ def planned(topic_id: str) -> List[Dict[str, str]]:
     return plan_dedupe(citations._bib_entries(bib.read_text(encoding="utf-8")), cited_keys(Path(where)))
 
 
+def _failing_codes(topic_id: str) -> set:
+    """十三项里没过的判据编号（只读复判；算不出来返回空集——那时只守 A4）。"""
+    from . import acceptance
+    try:
+        v = acceptance.check_topic(topic_id, dry_run=True).get("verdict") or {}
+        return {str(r.get("code")) for r in v.get("results", []) if not r.get("passed")}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
 def dedupe_topic(tdir: Path, dry_run: bool = False, topic_id: Optional[str] = None) -> Dict[str, Any]:
-    """对一个启动包做去重。Returns {plan, merged, files, rolled_back?}；A4 若由过变不过则整份回滚。
+    """对一个启动包做去重。Returns {plan, merged, files, rolled_back?}；有判据由过变不过则整份回滚。
 
     A4 的正文口径含报告，所以合并后要先重组装报告（给了 topic_id 就在这里做）再复检。
+    v9.0.37：复检从「只看 A4」扩到**全部机械判据**。合并时保留更长的键名（信息更多），正文里的引用标记
+    随之变长——2026-12-24 实况：solid-state-hhg-20261130 的方案主报告因此从上限内涨到 8030 字（G3 上限
+    8000），修复提交写着「达标」，全库复判却不过。此前只守 A4，篇幅变了没人看。
     """
     from . import acceptance
     tdir = Path(tdir)
@@ -242,6 +255,8 @@ def dedupe_topic(tdir: Path, dry_run: bool = False, topic_id: Optional[str] = No
         return out
     before_files = {p: p.read_text(encoding="utf-8") for p in citations.body_files(tdir)}
     before_bib = bib.read_text(encoding="utf-8")
+    full = bool(topic_id)
+    codes_before = _failing_codes(topic_id) if full else set()
     a4_before = acceptance.check_a4(tdir, None)["passed"]
     res = apply_dedupe(tdir, plan)
 
@@ -251,12 +266,16 @@ def dedupe_topic(tdir: Path, dry_run: bool = False, topic_id: Optional[str] = No
             assemble.assemble_report(topic_id)
 
     reassemble()
-    if a4_before and not acceptance.check_a4(tdir, None)["passed"]:
+    a4_broke = a4_before and not acceptance.check_a4(tdir, None)["passed"]
+    broke = sorted((_failing_codes(topic_id) if full else set()) - codes_before)
+    if a4_broke or broke:
         for p, src in before_files.items():
             _write_atomic(p, src)
         _write_atomic(bib, before_bib)
         reassemble()
-        out.update(merged=[], files=[], rolled_back="合并后 A4 由过变不过，已整份回滚（留底仍在 _attempts/）")
+        what = "A4" if a4_broke else "、".join(broke)
+        out.update(merged=[], files=[],
+                   rolled_back=f"合并后 {what} 由过变不过，已整份回滚（留底仍在 _attempts/）")
         return out
     out.update(merged=res["merged"], files=res["files"])
     return out

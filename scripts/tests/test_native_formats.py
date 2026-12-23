@@ -4490,5 +4490,72 @@ class TestG4DeliveryRepair(_FixtureBase):
         self.assertTrue(acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]["passed"])
 
 
+class TestDedupeGuard(_FixtureBase):
+    """v9.0.37：文献去重改写引用键之后，复检要看全部机械判据，不只 A4。
+
+    2026-12-24 实况：solid-state-hhg-20261130 修复后标「达标」，全库复判却是 G3 不过——去重保留更长的键名
+    （…-2026 → …-2026-dataset），方案主报告里的引用标记随之变长，从上限内涨到 8030 字；那一步只复检 A4。
+    """
+
+    def _pkg_with_duplicates(self, slug="dedupe-guard"):
+        from topic_pipeline import dedupe
+        tid = self._register(title="去重复检课题", slug=slug,
+                             problem="去重复检课题：同号异名的两条文献能否并入一条")["topic_id"]
+        _legacy_dive(tid, runner=self._mock_runner(tid))
+        tdir = Path(tstate.topic_dir(tid))
+        bib = tdir / "04_references" / "references.bib"
+        bib.write_text(bib.read_text(encoding="utf-8")
+                       + "@article{ai-topo-2026,\n  title={Demo D},\n  year={2026},\n  doi = {10.1000/demo-d},\n"
+                         "  source = {KB页}\n}\n"
+                       + "@article{ai-topo-2026-dataset,\n  title={Demo D},\n  year={2026},\n  doi = {10.1000/demo-d},\n"
+                         "  source = {KB页}\n}\n", encoding="utf-8")
+        sc = tdir / "03_scheme" / "scheme.md"
+        sc.write_text(sc.read_text(encoding="utf-8")
+                      + "\n\n## 附注\n\n训练集见 [ref:ai-topo-2026]，数据集见 [ref:ai-topo-2026-dataset]。\n",
+                      encoding="utf-8")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]["passed"])
+        self.assertEqual([m["keep"] for m in dedupe.dedupe_topic(tdir, dry_run=True, topic_id=tid)["plan"]],
+                         ["ai-topo-2026-dataset"], "确实有一对要合并，保留的是更长的键")
+        return tid, dedupe
+
+    def test_dedupe_keeps_the_merge_when_nothing_new_fails(self):
+        tid, dedupe = self._pkg_with_duplicates()
+        tdir = Path(tstate.topic_dir(tid))
+        res = dedupe.dedupe_topic(tdir, topic_id=tid)
+        self.assertEqual([(m["keep"], m["drop"]) for m in res["merged"]], [("ai-topo-2026-dataset", "ai-topo-2026")])
+        self.assertNotIn("rolled_back", res)
+        text = (tdir / "03_scheme" / "scheme.md").read_text(encoding="utf-8")
+        self.assertIn("训练集见 [ref:ai-topo-2026-dataset]，数据集见 [ref:ai-topo-2026-dataset]。", text)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]["passed"], "合并后仍全过")
+
+    def test_dedupe_rolls_back_when_another_check_breaks(self):
+        tid, dedupe = self._pkg_with_duplicates(slug="dedupe-guard-b")
+        tdir = Path(tstate.topic_dir(tid))
+        bib = tdir / "04_references" / "references.bib"
+        scheme = tdir / "03_scheme" / "scheme.md"
+        before_scheme, before_bib = scheme.read_text(encoding="utf-8"), bib.read_text(encoding="utf-8")
+
+        def g3_breaks_after_merge(topic_id, dry_run=False, **kw):
+            # 被并入的那条还在文献库里 = 合并前，G3 过；不在了 = 合并后，G3 不过（模拟篇幅被变长的引用键撑过上限）
+            gone = "@article{ai-topo-2026,\n" not in bib.read_text(encoding="utf-8")
+            return {"success": True, "verdict": {"passed": not gone, "results": [{"code": "G3", "passed": not gone}]}}
+        with mock.patch.object(acceptance, "check_topic", side_effect=g3_breaks_after_merge):
+            res = dedupe.dedupe_topic(tdir, topic_id=tid)
+        self.assertIn("G3 由过变不过", res.get("rolled_back", ""), res)
+        self.assertEqual(res["merged"], [])
+        self.assertEqual(scheme.read_text(encoding="utf-8"), before_scheme, "正文逐字放回")
+        self.assertEqual(bib.read_text(encoding="utf-8"), before_bib, "文献库逐字放回")
+        self.assertTrue(list((tdir / "_attempts").glob("*/04_references/references.bib")), "留底仍在")
+
+    def test_without_topic_id_only_a4_is_guarded(self):
+        tid, dedupe = self._pkg_with_duplicates(slug="dedupe-guard-c")
+        with mock.patch.object(acceptance, "check_topic") as ct:      # 没给课题 ID：不做全量复判，只守 A4
+            res = dedupe.dedupe_topic(Path(tstate.topic_dir(tid)))
+        ct.assert_not_called()
+        # 没给课题 ID 就不重组装报告：报告里还引着被并入的键，A4 由过变不过——走原有的 A4 回滚
+        self.assertIn("A4 由过变不过", res.get("rolled_back", ""), res)
+
+
 if __name__ == "__main__":
     unittest.main()
