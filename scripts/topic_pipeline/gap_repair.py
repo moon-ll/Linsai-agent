@@ -826,7 +826,11 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
     p = plan(tdir, rec, ignore_limits=force, verdict=verdict)
     out: Dict[str, Any] = {"acted": False, "plan": p, "research": [], "zero_llm": None,
                            "legacy_violation": False}
-    if not p["research"] and not p["zero_llm"] and not p.get("missing_entries"):
+    # v9.0.33：交付侧缺口（G4 点名 research-report.md）单独存在时也算「有可修的」——这道早退
+    # 此前没把它算进去，G4 是唯一缺口的包永远走不到下面的交付侧重研（2026-12-23 实测
+    # orbital-angular-momentum：每日 worker 记下缺口即收尾，人工 --repair 走同一处也修不了）
+    if not p["research"] and not p["zero_llm"] and not p.get("missing_entries") \
+            and not p.get("delivery_gaps"):
         out["skipped"] = "没有可自动修复的缺口" + (
             f"（{'/'.join(p['exhausted'])} 已补 {GAP_REPAIR_LIMIT} 次仍不过，留给人工）"
             if p["exhausted"] else "")
@@ -906,7 +910,8 @@ def auto_repair(topic_id: str, dry_run: bool = False, runner=None,
     # v9.0.19：G4 点名 research-report.md 的缺口 → 走交付侧重研（方案侧修不到主报告）
     if p.get("delivery_gaps"):
         try:
-            dres = delivery_repair(topic_id, dry_run=False, gaps=list(p["delivery_gaps"]))
+            # v9.0.33：runner 照方案侧那样传下去——此前漏传，这一支只能调真实 hermes，测试注入不进来
+            dres = delivery_repair(topic_id, dry_run=False, gaps=list(p["delivery_gaps"]), runner=runner)
         except Exception as e:  # noqa: BLE001 —— 增益步骤：任何异常只记录
             dres = {"ok": False, "error": f"{type(e).__name__}: {e}"}
         out["delivery"] = {k: dres.get(k) for k in ("ok", "error", "archived", "restored")}

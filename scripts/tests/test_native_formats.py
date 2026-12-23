@@ -4373,5 +4373,62 @@ class TestG4ThresholdRepetition(unittest.TestCase):
         self.assertEqual(r["evidence"]["hint_count"], 0)
 
 
+class TestG4DeliveryRepair(_FixtureBase):
+    """v9.0.33：G4 点名 research-report.md 且是唯一缺口时，自动修复要走交付侧重研。
+
+    背景（2026-12-23 实测 orbital-angular-momentum-20261222）：主报告「研究内容与目标」「特色与创新」
+    里把同一阈值抄了 3 次，验收只挂 G4。gap_repair.plan 算出了 delivery_gaps，但 auto_repair 的
+    「没有可自动修复的缺口」早退只看 research / zero_llm / missing_entries——交付侧那一支永远走不到。
+    每日 worker 记下缺口即收尾，人工 --repair 走同一函数也修不了，再查两次就挂 needs_human。
+    """
+
+    def _g4_package(self, slug: str):
+        """十三项只挂 G4 的包：新交付主报告的受限节里同一阈值出现 3 次。返回 (topic_id, 自检结果)。"""
+        tid = self._register(title=f"交付侧重研课题 {slug}",
+                             problem=f"{slug} 课题：涡旋光纵向场修正能否被谷圆二色直接分辨",
+                             slug=slug)["topic_id"]
+        res = _legacy_dive(tid, runner=self._mock_runner(tid))
+        self.assertFalse(res["gaps"], res)
+        tdir = Path(tstate.topic_dir(tid))
+        (tdir / "research-report.md").write_text(
+            "# 课题主报告\n\n"
+            "## （一）立项依据与研究意义\n\n圆二色噪声本底要求修正幅度 ≤ 0.05 才可见。\n\n"
+            "## （二）研究内容与目标\n\n修正幅度 ≤ 0.05 时进入可分辨区。\n\n"
+            "## （三）研究方案与可行性\n\n按 K1 的判据执行。\n\n"
+            "## （四）特色与创新点\n\n首次给出 ≤ 0.05 量级的修正。\n\n"
+            "## （五）预期研究结果\n\n预期信号幅度约 0.1。\n", encoding="utf-8")
+        (tdir / "research-report-supplement.md").write_text(
+            "# 补充材料\n\n## 理论基座\n\n纵向场分量的定义式与数值实现。\n", encoding="utf-8")
+        assemble.assemble_report(tid)
+        v = acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]
+        self.assertEqual([r["code"] for r in v["results"] if not r.get("passed")], ["G4"], v)
+        return tid, v
+
+    def test_g4_only_gap_reaches_the_delivery_side_repair(self):
+        tid, v = self._g4_package("g4-only")
+        # 干跑：不再报「没有可自动修复的缺口」
+        res = gap_repair.auto_repair(tid, dry_run=True, verdict=v)
+        self.assertNotIn("skipped", res, res)
+        self.assertTrue(res.get("dry_run"), res)
+        # 实修：旧稿归档 → 带意见重做主报告与补充材料；方案侧不动
+        prompts = []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            prompts.append(prompt)
+            return base(profile, prompt, timeout)
+        tdir = Path(tstate.topic_dir(tid))
+        res = gap_repair.auto_repair(tid, runner=runner, verdict=v)
+        self.assertTrue(res["acted"], res)
+        self.assertTrue(res["delivery"]["ok"], res)
+        self.assertEqual(res["research"], [], "方案侧不动")
+        self.assertIn("阈值 <=0.05", prompts[0], "缺口原文进提示词")
+        self.assertIn("_attempts/", prompts[0], "交代上一稿在哪")
+        self.assertTrue(list((tdir / "_attempts").glob("*/research-report.md")), "旧稿归档，不删除")
+        self.assertTrue(list((tdir / "_attempts").glob("*/research-report-supplement.md")), "补充材料同样归档")
+        assemble.assemble_report(tid)
+        self.assertTrue(acceptance.check_topic(tid, dry_run=True, gate=False)["verdict"]["passed"])
+
+
 if __name__ == "__main__":
     unittest.main()

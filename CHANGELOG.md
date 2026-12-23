@@ -1,5 +1,30 @@
 # 变更记录
 
+## v9.0.33 - 2026-12-23 自动修复链漏掉「G4 是唯一缺口」的包（交付侧重研走不到）
+- **背景（2026-12-23 实测 `general-orbital-angular-momentum-20261222`）**：主报告「研究内容与目标」「特色与创新」里把
+  同一阈值 `<=0.05` 抄了 3 次，验收十三项只挂 G4。`gap_repair.plan` 算出了 `delivery_gaps`，但 `auto_repair` 的
+  「没有可自动修复的缺口」早退只看 `research / zero_llm / missing_entries`——G4 不在 `CODE_STEP` 里，交付侧那一支
+  （v9.0.19 加的）永远走不到。15:30 那跑记下缺口 3 秒后就开下一个包；`fix_until_pass` 与人工 `--repair` 走同一函数，
+  同样修不了；按计数推算，再查两跑（02:30、09:30）即挂 `needs_human`。
+- **修改（`gap_repair.py` 两处 + `cli.py` 一处）**：① 早退条件加上「`delivery_gaps` 也为空」——交付侧缺口单独存在时照常
+  往下走到交付侧重研；② 调 `delivery_repair` 时把注入的 `runner` 传下去（此前漏传：这一支只能调真实 hermes，
+  测试注入不进来，也是它一直没有用例覆盖的原因；生产里 runner 本就是 None，行为不变）；③ `--repair --dry-run` 的
+  预览行与修复日志补上「交付侧重研」一项（此前这一支在预览里不露面，实跑却会花约 28 分钟）。
+- **成本含义**：这种包从此会多跑一轮交付侧重研（主报告 + 补充材料两步，近 7 天实测 12 次 87 分 + 16 次 337 分，
+  约 28 分钟模型时间）——即 v9.0.19 当初设计的行为。**回滚**：把早退条件末尾的 `and not p.get("delivery_gaps")` 去掉。
+- **验证**：新增 `test_native_formats.TestG4DeliveryRepair`（十三项只挂 G4 的包：干跑不再报 skipped → 实修归档旧稿、
+  带意见重做两份交付 → 复检全过）。修复前该用例失败（HEAD 的 `scripts/` 经 `git archive` 导出到临时目录复现：
+  `skipped: 没有可自动修复的缺口`）。定向：`TestG4DeliveryRepair` + `TestG4ThresholdRepetition` 5/5；
+  `test_native_formats` 179/179。全量 `self_test --module` **4059/4059 通过，935.5 秒**
+  （v9.0.32 基线 4058 项 + 本版新增 1 用例）；`test_version_monotonic` 通过。
+  生产包 `--repair --dry-run` 复核：预览显示「交付侧重研: 是（G4）」，状态与产物文件均未被改动。
+- **未修（已知，待裁决）**：G4 点名 `scheme.md` 的缺口同样没有修复路径（`plan` 的注释写「点名 scheme.md → 方案侧重研」，
+  只实现了交付侧一半）——目前全库没有这种包。另：交付侧重研的两步不受墙内预算约束，`fix_until_pass` 只在起跑前查
+  「剩余 ≥ 15 分钟」——墙时不多时起修仍有被墙杀的风险（仲裁轮同此，v9.0.27 未覆盖）。
+- **顺带更正当日口径**：治理日报写「三跑各完成一包：electronic-ferroelectricity、orbital-angular-momentum、
+  high-harmonic-generation」，与磁盘实况不符——12-23 实际晋级的是 `interatomic-soc`（02:41）与
+  `electronic-ferroelectricity`（09:43）；orbital 挂 G4、hhg 的 supplement 待 02:30 续研。
+
 ## v9.0.32 - 2026-12-21 周配额 5 → 10（用户裁决）+ 补位注册不再占周配额
 - **背景（用户 2026-12-21「调到 8-10」）**：周配额是 v8.0.166 建问题发现时作为成本闸门引入的（v8.0.170 起 5 / 周，
   与当时每天 1 跑的 worker 匹配），数值在记录里没有标成用户裁决。v9.0.24 起 worker 一天三跑，一包实测约 61 分钟

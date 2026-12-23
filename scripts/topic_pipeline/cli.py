@@ -88,7 +88,9 @@ def _print_fix_log(tid: str, log: Dict[str, Any], v: Dict[str, Any], dry_run: bo
         if dry_run:
             print(f"○ (预览) {tid} 机械缺口将定向重研: {','.join(p.get('research') or []) or '无'}"
                   f"｜ 零 LLM 修复链: {'是' if p.get('zero_llm') else '否'}"
-                  f"｜ 补缺失条目: {'如有悬空引用' if p.get('missing_entries') else '否'}")
+                  f"｜ 补缺失条目: {'如有悬空引用' if p.get('missing_entries') else '否'}"
+                  # v9.0.33：交付侧缺口（G4 点名主报告）单独存在时，预览也要露面
+                  f"｜ 交付侧重研: {'是（G4）' if p.get('delivery_gaps') else '否'}")
             for r in v.get("results", []):
                 if not r.get("passed"):
                     print(f"    ✗ {r['code']} {r['name']}  {r.get('evidence')}")
@@ -97,6 +99,11 @@ def _print_fix_log(tid: str, log: Dict[str, Any], v: Dict[str, Any], dry_run: bo
         for r in rep.get("research") or []:
             print(f"  {'✓' if r['ok'] else '✗'} 定向重研 {r['step']}（{r['codes']}）"
                   + ("，原稿已归档到 _attempts/" if r["ok"] else "，未产出，原稿已移回: " + r["error"][:80]))
+        dl = rep.get("delivery")
+        if dl:
+            print(f"  {'✓' if dl.get('ok') else '✗'} G4 → 交付侧带意见重研主报告与补充材料"
+                  + ("，原稿已归档到 _attempts/" if dl.get("ok")
+                     else "，未产出，原稿已移回: " + str(dl.get("error") or "")[:80]))
         if rep.get("zero_llm"):
             print("  ✓ 零 LLM 修复链（引用归一 / 死链清理 / 内联链接 / 重组装）")
         fill = rep.get("missing_entries")
