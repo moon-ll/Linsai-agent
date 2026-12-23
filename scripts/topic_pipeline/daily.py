@@ -147,7 +147,10 @@ def _ready_rework_why(tid: str, rec: Dict[str, Any]) -> str:
     v9.0.4：只认「明确的返工信号」——机械缺口、仲裁退回、weak/fail、pass 但文本改过、
     未判待重试。不把「从未仲裁」当信号（那交给 --arbitrate all / --repair all 人工入口）。
     needs_human（含连续未判挂起）与正在深研的一律跳过。
+    v9.0.36：达标的包若还留着判官的改进建议 → 精修（polish.why；排在真正的返工之后）。
     """
+    from . import polish
+    polish.heal_interrupted(tid)          # v9.0.36：上次精修中途被杀 → 先把原稿放回，再判断要不要返工
     if rec.get("needs_human"):
         return ""
     if deep_research.deep_dive_in_progress(tid):
@@ -171,6 +174,8 @@ def _ready_rework_why(tid: str, rec: Dict[str, Any]) -> str:
             return "返工：仲裁未判待重试"
         if v == "pass" and not fresh:
             return "返工：仲裁结论过期（文本改过）"
+        if v == "pass":
+            return polish.why(tid, record=record)
     return ""
 
 
@@ -185,15 +190,19 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
     失败课题独占每日槽位、饿死其余在途与新候选。
     v9.0.25：kickoff 带残留 running 标记（pid 已死）＝被外杀的中断包，进队列续跑
     ——worker 被 gateway 60 分钟硬顶杀死时不写缺口信号，缺这条则成队列不可见的僵尸。
+    v9.0.36：ready 返工列里「精修」排在真正的返工之后——先保达标，再求更好（item 带 polish 标记）。
     """
     data = state.load_state()
     out: List[Dict[str, Any]] = []
 
-    def _take(tid: str, rec: Dict[str, Any], why: str, rework: bool = False) -> None:
+    def _take(tid: str, rec: Dict[str, Any], why: str, rework: bool = False,
+              polish: bool = False) -> None:
         item: Dict[str, Any] = {"topic_id": tid, "title": rec.get("title", ""),
                                 "created_at": rec.get("created_at", ""), "why": why}
         if rework:
             item["rework"] = True
+        if polish:
+            item["polish"] = True
         out.append(item)
 
     kickoff: List[Any] = []
@@ -246,8 +255,8 @@ def queue_head(limit: int, ready_limit: int = 0) -> List[Dict[str, Any]]:
             why = _ready_rework_why(tid, rec)
             if why:
                 rework.append((tid, rec, why))
-        for tid, rec, why in sorted(rework, key=lambda x: (_fair_key(x[1]), x[0]))[:ready_limit]:
-            _take(tid, rec, why, rework=True)
+        for tid, rec, why in sorted(rework, key=lambda x: (x[2].startswith("精修"), _fair_key(x[1]), x[0]))[:ready_limit]:
+            _take(tid, rec, why, rework=True, polish=why.startswith("精修"))
     return out
 
 def _make_budget(cfg: Dict[str, Any]) -> Optional[WallBudget]:
@@ -481,6 +490,8 @@ def _stalled(results: List[Dict[str, Any]]) -> bool:
     """上一项是不是「一步都没跑成就收尾」（墙时连第一步都放不下）——是就别再轮换队列。"""
     if not results:
         return False
+    if results[-1].get("budget_starved"):        # v9.0.36：精修因墙时放不下而延后，同样不算触碰
+        return True
     dive = results[-1].get("deep_dive") or {}
     info = dive.get("interrupted") or {}
     return bool(info) and not int(info.get("ran") or 0)
@@ -506,6 +517,10 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
 
     topic_locked：调用方此刻持有这个课题的每课题锁（非干跑时恒为真）——锁内的步骤要复用它，不能再拿一次。
     """
+    if item.get("polish"):                       # v9.0.36：精修项（达标的包按判官建议改进）
+        _polish_one(item, tid, dry_run, runner, llm_fn, gate, results, run_failed, extra_paths,
+                    budget, topic_locked=topic_locked)
+        return
     rec = state.get_topic(state.load_state(), tid) or {}
     # v9.0.4：ready 返工包走完整深研路径（用户裁决「允许重新深研」），不走 carried 捷径
     carried = not item.get("rework") and bool(rec.get("arbitral_gaps")) and \
@@ -576,6 +591,40 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
                     if isinstance(chk, dict) else chk})
 
 
+def _polish_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, gate,
+                results: List[Dict[str, Any]], run_failed: List[Dict[str, str]], extra_paths: List[str],
+                budget: Optional[WallBudget] = None, topic_locked: bool = False) -> None:
+    """精修一项（v9.0.36）：在每日 worker 的每课题锁里跑 polish.run，结果记进 results。
+
+    墙时放不下 → 延后且不算触碰（下一跑仍排最前）；agent 没产出才算运行失败（回滚不算——
+    那是判官说改坏了，原稿已经放回）。稿子定型后顺手做物理审读，省得再排一次队。
+    """
+    from . import polish
+    try:
+        res = polish.run(tid, runner=runner, llm_fn=llm_fn, gate=gate, budget=budget,
+                         dry_run=dry_run, locked=topic_locked)
+    except Exception as e:  # noqa: BLE001 —— 增益步骤：任何异常只记录
+        res = {"topic_id": tid, "ok": False, "status": "failed", "error": f"{type(e).__name__}: {e}"}
+    report = str(res.get("report") or "")
+    if report and not dry_run:
+        # 复审的报告（回滚时已作废）随本次快照一起入库
+        p = _C.TOPICS_ROOT / "_audit" / report
+        if p.exists() and str(p) not in extra_paths:
+            extra_paths.append(str(p))
+    entry: Dict[str, Any] = {"topic_id": tid, "title": item["title"], "why": item.get("why", ""),
+                             "polish": res}
+    if res.get("deferred"):
+        entry["skipped"] = res["deferred"]
+        entry["budget_starved"] = True
+    elif res.get("status") == "failed":
+        run_failed.append({"topic_id": tid, "error": f"精修：{str(res.get('error') or '')[:120]}"})
+    elif res.get("nothing"):
+        entry["skipped"] = "未精修：" + str(res.get("error") or "")
+    if not dry_run and not entry.get("skipped"):
+        entry["physics_review"] = _review_after_pass(tid, budget, runner=runner, locked=topic_locked)
+    results.append(entry)
+
+
 def _run_daily_tail(batch: List[Dict[str, Any]], results: List[Dict[str, Any]],
                     run_failed: List[Dict[str, str]], extra_paths: List[str],
                     quota: int, dry_run: bool, tids: Optional[List[str]] = None) -> Dict[str, Any]:
@@ -634,6 +683,10 @@ def _review_after_pass(tid: str, budget: Optional[WallBudget], runner=None, lock
     try:
         if not _config().get("physics_review_enabled", True):
             return ""
+        from . import polish
+        if polish.why(tid):
+            # v9.0.36：这个包还要精修一轮，稿子会再变——审读放到精修之后，省一次重审
+            return "物理审读留给精修之后"
         if budget is not None and not budget.fits(physics_review.REVIEW_ESTIMATE_S):
             return "物理审读留给后面的跑（墙时不够）"
         res = physics_review.review_topic(tid, runner=runner, locked=locked)
@@ -693,6 +746,9 @@ def _one_line(r: Dict[str, Any]) -> str:
     """单课题汇总行（cron 日志用）。"""
     if r.get("skipped"):
         return "○ " + str(r["skipped"])
+    if r.get("polish"):                          # v9.0.36：精修项（稿子定型后可能带着一行审读结论）
+        from . import polish
+        return polish.one_line(r["polish"]) + ("；" + str(r["physics_review"]) if r.get("physics_review") else "")
     info = (r.get("deep_dive") or {}).get("interrupted") or {}
     if info:
         # v9.0.27：墙内预算主动收尾——不是缺口、不是失败，下一跑按 pending 续研

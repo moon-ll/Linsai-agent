@@ -539,6 +539,9 @@ def delivery_repair(topic_id: str, dry_run: bool = False, runner=None,
         return {"ok": True, "dry_run": True, "opinions": list(gaps)}
 
     healed = heal_orphan_archive(tdir)
+    # v9.0.36 修缺陷：「改没改」的对照哈希必须在归档**之前**取——此前取在归档之后，两份交付都不在原位时
+    # 哈希恒为空，unchanged 这条分支从来不可能触发（writer 原样写回时仍会白白送审一轮）。
+    before = delivery_review.delivery_digest(tdir)
     stamp = state._now().replace("-", "").replace(":", "")
     moved: List[Dict[str, str]] = []
     for step in ("report", "supplement"):
@@ -556,7 +559,6 @@ def delivery_repair(topic_id: str, dry_run: bool = False, runner=None,
         f"`{(tdir / '_attempts' / stamp / 'research-report-supplement.md')}`——先读它们，在它们基础上改："
         "只动被判官点名的地方，其余原样保留（整篇重写会把没被点名的问题重新写回来）。"
     )
-    before = delivery_review.delivery_digest(tdir)
     try:
         res = deep_research.deep_dive(topic_id, steps=["report", "supplement"],
                                       dry_run=False, runner=runner,

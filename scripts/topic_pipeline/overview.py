@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional
 from common import load_json, now_utc
 
 from . import (acceptance, arbiter, constants as _C, daily, deep_research, gap_repair, physics_review,
-               ranking, refcheck, snapshot, state)
+               polish, ranking, refcheck, snapshot, state)
 
 OVERVIEW_NAME = "启动包总览.md"
 
@@ -33,7 +33,8 @@ OVERVIEW_NAME = "启动包总览.md"
 EFFICIENCY_DAYS = 7
 #: 计量账本里 agent 调用的用途标记：`深研 <步骤>` / `修复 <步骤>` / `完善 <步骤>`（deep_research 打的；完善 = --refine，
 #: v8.0.188）；没有标记的是别的流程
-_TAG_RE = re.compile(r"^(深研|修复|完善)\s+(\w+)$")
+# v9.0.36：精修（一次 writer 会话）与物理审读（critic）各算一类，别混进「未标记用途」
+_TAG_RE = re.compile(r"^(深研|修复|完善|精修|物理审读)(?:\s+(\w+))?$")
 #: 深研步骤 → 标签（用途标记里记的是步骤名，不是 profile 名）
 _STEP_LABEL = {"background": "背景调研", "problem": "问题定位", "scheme": "方案分解"}
 #: 深研 / 修复各步骤对应的 hermes profile（计量账本里的 name）
@@ -92,7 +93,7 @@ def efficiency(days: int = EFFICIENCY_DAYS, ledger_files: Optional[List[Path]] =
                 m = _TAG_RE.match(str(r.get("note") or ""))
                 if m:
                     tg = out["tagged"].setdefault(m.group(1), {})
-                    st = tg.setdefault(m.group(2), {"n": 0, "min": 0.0})
+                    st = tg.setdefault(m.group(2) or "", {"n": 0, "min": 0.0})
                     st["n"] += 1
                     st["min"] += minutes
                 else:
@@ -323,6 +324,10 @@ def collect() -> Dict[str, Any]:
             # v9.0.35 质量标尺：物理审读（只记录不拦截）与同批相对排行
             "review": physics_review.summary_line(rec),
             "rank": ranking.rank_cell(rec),
+            # v9.0.36 精修：判官留了建议、还没精修过的达标包标「待精修」（只按状态与建议条数估，不逐包复判）
+            "polish": polish.cell(rec, todo=bool(a.get("suggestions")) and not rec.get("polish")
+                                  and not rec.get("needs_human")),
+            "polish_status": str((rec.get("polish") or {}).get("status") or ""),
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
     disc = _latest_discovery()
@@ -363,13 +368,18 @@ def collect() -> Dict[str, Any]:
 
 
 def _yardstick_line(rows: List[Dict[str, Any]]) -> str:
-    """质量标尺一行（v9.0.35）：物理审读的覆盖与同批相对排行的进度。"""
+    """质量标尺一行（v9.0.35）：物理审读的覆盖、同批相对排行的进度、精修的去向（v9.0.36）。"""
     reviewed = [r for r in rows if not str(r.get("review") or "").startswith("—")]
     flagged = [r for r in reviewed if str(r.get("review")).startswith("⚠")]
     ranked = [r for r in rows if str(r.get("rank") or "—") != "—"]
+    kinds = [r.get("polish_status") for r in rows if r.get("polish_status")]
+    todo = sum(1 for r in rows if str(r.get("polish") or "").startswith("○"))
     return (f"**质量标尺**　｜　物理审读：已审 {len(reviewed)} / {len(rows)}，需核对 {len(flagged)} 个"
-            f"　｜　相对排行：已排 {len(ranked)} / {len(rows)}（`_audit/课题排行.md`）——判官六维量的是"
-            "「信息完整、可开工」，这两项量的是物理是否可靠、同批之间的高下；都是模型意见，不参与晋级")
+            f"　｜　相对排行：已排 {len(ranked)} / {len(rows)}（`_audit/课题排行.md`）"
+            f"　｜　精修：保留 {kinds.count('kept')} / 回滚 {kinds.count('rolled_back')} / "
+            f"未改动 {kinds.count('unchanged') + kinds.count('failed')}，待精修 {todo} 个"
+            "——判官六维量的是「信息完整、可开工」，这两项量的是物理是否可靠、同批之间的高下；"
+            "都是模型意见，不参与晋级")
 
 
 def _quota_views(data: Dict[str, Any]) -> tuple:
@@ -437,14 +447,15 @@ def render(d: Dict[str, Any]) -> str:
         "",
     ]
     if ok:
-        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 仲裁 | 审读 | 排行 | 报告 |",
-                 "|---|------|-----------|---------:|---------:|------|------|------|------|------|------|"]
+        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 仲裁 | 审读 | 排行 | 精修 | 报告 |",
+                 "|---|------|-----------|---------:|---------:|------|------|------|------|------|------|------|"]
         for i, r in enumerate(ok, 1):
             rel = f"research_topics/{r['stage']}/{r['topic_id']}/topic-report.md"
             scheme = "v8 原生" if r["scheme_native"] else "v7 迁移稿"
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {_cell(r['problem'], 110)} | "
                          f"{r['papers']} | {r['chars']} | {scheme} | {r['refcheck'] or '未核实'} | "
-                         f"{_arb_cell(r)} | {r.get('review') or '—'} | {r.get('rank') or '—'} | [报告]({rel}) |")
+                         f"{_arb_cell(r)} | {r.get('review') or '—'} | {r.get('rank') or '—'} | "
+                         f"{r.get('polish') or '—'} | [报告]({rel}) |")
     else:
         lines.append("（暂无）")
     lines += ["", "## 二、已产出、不达标", ""]
@@ -506,13 +517,14 @@ def render(d: Dict[str, Any]) -> str:
             if not tg:
                 return ""
             parts = [f"{_STEP_LABEL[k]} {tg[k]['n']} 次 {tg[k]['min']:.0f} 分" for k in _STEP_LABEL if tg.get(k)]
-            extra = [f"{k} {v['n']} 次 {v['min']:.0f} 分" for k, v in tg.items() if k not in _STEP_LABEL]
+            extra = [f"{k or '整个包'} {v['n']} 次 {v['min']:.0f} 分" for k, v in tg.items() if k not in _STEP_LABEL]
             total = sum(v["min"] for v in tg.values())
             return f"{label}：{total:.0f} 分钟（{' ｜ '.join(parts + extra)}）"
 
         tagged = eff.get("tagged") or {}
         unt = eff.get("untagged") or {"n": 0, "min": 0.0}
-        groups = [g for g in (_group(tagged, "深研"), _group(tagged, "修复"), _group(tagged, "完善")) if g]
+        groups = [g for g in (_group(tagged, "深研"), _group(tagged, "修复"), _group(tagged, "完善"),
+                            _group(tagged, "精修"), _group(tagged, "物理审读")) if g]
         fail = int(eff.get("agent_fail", 0) or 0)
         lines.append(f"- **模型时间**（agent）：合计 {eff.get('agent_minutes', 0):.0f} 分钟"
                      + (f"——{'；'.join(groups)}" if groups else "")

@@ -13,6 +13,7 @@
     python3 scripts/topic_pipeline.py --refcheck <topic_id>|all   # 参考文献核实（只查不改）
     python3 scripts/topic_pipeline.py --physics-review <topic_id>|all [--dry-run]  # 物理审读（只记录不拦截）
     python3 scripts/topic_pipeline.py --rank [--dry-run]          # 课题相对排行（质量标尺，不参与晋级）
+    python3 scripts/topic_pipeline.py --polish <topic_id>|all [--dry-run]  # 精修：按判官建议改进达标的包（限一轮，改坏了回滚）
     python3 scripts/topic_pipeline.py --discover [--dry-run]     # 每日问题发现（cron 入口）
     python3 scripts/topic_pipeline.py --relate [all|<topic_id>]  # 课题间关联
     python3 scripts/topic_pipeline.py --activate <topic_id>       # 人工启动（ready→active）
@@ -512,6 +513,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--rank", action="store_true",
                     help="课题相对排行（质量标尺）：把还没排过队的达标包分批做相对比较，"
                          "结果进总览「排行」列与 _audit/课题排行.md")
+    # v9.0.36：精修——达标的包按判官留下的建议改进两份交付（每个包限一轮，改坏了回滚）
+    ap.add_argument("--polish", default="", metavar="TOPIC_ID|all",
+                    help="精修：writer 按判官留给通过包的建议在原稿上改主报告与补充材料，改完再送审；"
+                         "仍 pass 才保留，否则原稿放回。all = 所有还留着建议、没精修过的达标包")
     args = ap.parse_args(argv)
 
     # ------------------------------------------------ 自检
@@ -649,6 +654,41 @@ def main(argv: Optional[List[str]] = None) -> int:
             if reviewed:
                 snapshot.commit_topics(reviewed, f"topics: 物理审读 {len(reviewed)} 个",
                                         extra_paths=[str(overview.refresh_path())])
+        return 1 if failed else 0
+
+    # ------------------------------------------------ 精修（v9.0.36：限一轮，改坏了回滚）
+    if args.polish:
+        from . import polish
+        ids = [args.polish] if args.polish != "all" else polish.candidates()
+        if not ids:
+            print("○ 没有可以精修的达标包（判官没留建议，或都已精修过）")
+            return 0
+        failed, streak, done, audit_paths = 0, 0, [], []
+        for tid in ids:
+            res = polish.run(tid, dry_run=args.dry_run)
+            print(f"{tid}: {polish.one_line(res)}")
+            if res.get("dry_run"):
+                continue
+            if res.get("status") == "failed":
+                failed += 1
+                streak += 1
+                if args.polish == "all" and streak >= 2:
+                    print("✗ 连续 2 个精修未产出，停止（其余留给每日 worker）")
+                    break
+                continue
+            streak = 0
+            if res.get("status") in ("kept", "rolled_back", "unchanged", "transient"):
+                done.append(tid)
+            report = str(res.get("report") or "")
+            if report:
+                p = TOPICS_ROOT / "_audit" / report
+                if p.exists() and str(p) not in audit_paths:
+                    audit_paths.append(str(p))
+        if done:
+            from . import overview, snapshot
+            snapshot.commit_topics(done, f"topics: 精修 {len(done)} 个",
+                                   extra_paths=[str(overview.refresh_path())] + audit_paths)
+            print(f"  已提交 {len(done)} 个课题的快照；总览已刷新")
         return 1 if failed else 0
 
     # ------------------------------------------------ 课题相对排行（v9.0.35，质量标尺）

@@ -17,7 +17,7 @@
 │   → topic_match → 周末输入链 compose ──→ research_topics/questions/     │
 │                                          （问题收件箱，A2 新颖性硬门）   │
 │                                                                        │
-│  【B 深研链】lc-topic-daily（工作日 09:30，配额 1 课题/天）               │
+│  【B 深研链】lc-topic-daily（每天 6 跑 × 两路并行，v9.0.35）             │
 │   B1 背景调研(researcher) → B2 问题定位(analyst) → B3 方案分解(writer)   │
 │   → B4 启动包集成（零 LLM 机械组装 + KB 方法素材包挂载）                  │
 │                                                                        │

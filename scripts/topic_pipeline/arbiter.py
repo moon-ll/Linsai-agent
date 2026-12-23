@@ -881,6 +881,8 @@ def latest_verdicts() -> Dict[str, Dict[str, Any]]:
             if isinstance(r, dict) and r.get("topic_id") and r.get("verdict") in ("pass", "weak", "fail"):
                 out[r["topic_id"]] = {"verdict": r["verdict"], "gaps": len(r.get("gaps") or []),
                                       "report": p.name, "digest": r.get("digest"),
+                                      # v9.0.36：判官留给通过包的建议条数（总览据此标「待精修」）
+                                      "suggestions": len(r.get("suggestions") or []),
                                       "at": data.get("at") or "", "reason": r.get("reason") or ""}
     return out
 

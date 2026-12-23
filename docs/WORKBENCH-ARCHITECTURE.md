@@ -53,7 +53,8 @@
   questions/ 问题收件箱（课题候选：知识卡 + 来源簇 + 方向校准）
 
 【B 深研链】（v8 新核心，替代 v7 多轮优化环）
-  每天对队首问题执行单遍深度研究（配额默认 1 课题/天；队列空则不跑）：
+  每日 worker 对队首问题执行单遍深度研究（v9.0.35 起每天 6 跑 × 两路并行；daily_quota 是每跑保底、
+  墙时够就继续取下一个；队列空则不跑）：
     B1 背景调研（researcher profile）：领域地图 + 核心文献组 + KB 关联页 → 01_background/
     B2 问题定位（analyst profile）：单一具体问题陈述 + 新颖性对照 + 可检验判据 → 02_problem/
     B3 方案分解（writer profile）：可执行步骤分解 + 首月路线 → 03_scheme/
@@ -363,10 +364,10 @@ lc-weekend-weekend-output、lc-weekend-weekend-reflection、lc-weekend-summary�
 | job | schedule | 入口 |
 |-----|----------|------|
 | lc-topic-input | 50 8 * * * | `weekend_orchestrator.py --input`（每日输入链：文献消化 → 聚类 → 课题匹配 → 组合新想法 → 注册问题候选；v8.0.165 用户裁决「输入端应该每天运行」，取代只在周六日触发的 lc-weekend-input×10） |
-| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 10——v9.0.32 用户裁决 2026-12-21 起，v8.0.170–v9.0.31 为 5，更早 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` 可调；v9.0.22 错峰 09:05→07:05；v9.0.27 起按日匀速 `discovery_daily_quota`（缺省 2）、配额用尽也照常提案留队 `discovery_propose_when_full`、队列空时用补位配额 `discovery_backlog_quota` 放行） |
-| lc-topic-daily-night | 30 2 * * * | `topic_pipeline.py --daily`（凌晨深研 worker，v9.0.24 任务分散：凌晨限流最少的空闲窗口，与 09:30/15:30 三跑分散；回滚 `cron pause lc-topic-daily-night`） |
-| lc-topic-daily | 30 9 * * * | `topic_pipeline.py --daily`（v8.0.172 起每天运行，队列空则直接退出）（取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；每次运行取 daily_quota 个队列项、在途优先——「每天 N 课题」= 运行次数 × daily_quota，v9.0.24 起三跑合计能力约 3 课题/天，队列排空后受 discovery_weekly_quota 约束；跨进程互斥锁 `topic-daily`，与工作台「运行深研」同时触发时后者跳过；v9.0.27 起在 3600s 脚本墙内自带时间预算 `daily_wall_s`：放不下的步骤不起、主动收尾写「深研中断待续」，配额项做完后墙时还够就继续取下一个 `daily_fill_budget`） |
-| lc-topic-daily-pm | 30 15 * * * | `topic_pipeline.py --daily`（下午第二跑，v9.0.21：与 09:30 同入口复用锁与公平队首，队列空秒退） |
+| lc-topic-discover | 5 7 * * * | `topic_pipeline.py --discover`（每日问题发现，v8.0.166：LLM 从近 14 天新消化的文献里找出未被现有课题覆盖的方向并提出候选问题；零 LLM 硬规则把关后注册；周配额 24、每天至多 4——v9.0.34 用户裁决 2026-12-23 起，v9.0.32–33 为 10，v8.0.170–v9.0.31 为 5，更早 3；`workbench.json` 的 `discovery_enabled` / `discovery_weekly_quota` / `discovery_daily_quota`） |
+| lc-topic-discover-pm | 40 20 * * * | `topic_pipeline.py --discover`（晚间一跑，v9.0.35：审计与早跑同日合并；队列在下午 / 晚上被消化空时，顺延的候选当天就能补位） |
+| lc-topic-daily-* | 六个时刻 | `topic_pipeline.py --daily`（深研 worker，v9.0.35 起每天 6 跑：`-night` 02:30 / `-dawn` 06:00 / `lc-topic-daily` 09:30 / `-noon` 13:00 / `-pm` 15:30 / `-evening` 21:00，各配一条错后 5 分钟的 `-b`（`<名字>-b`）抢第二个并发槽位——`workbench.json` 的 `daily_workers` = 2 时两路并行、缺省 1 = 串行；槽位锁 `topic-daily` / `topic-daily-2`，两路靠每课题写入锁不撞车）。取队首 question 深研→集成→自检→（不过）自动修复→复检→晋级→提交生产数据快照；在途优先，每次运行至少取 daily_quota 个队列项、墙时够就继续取——v9.0.24 三跑时能力约 3 课题/天，v9.0.35 理论约 9 包 / 天，实际受 discovery 配额约束；队列空则直接退出（顺手补审存量）。回滚：`cron pause lc-topic-daily-<slot>[-b]`，或 `daily_workers` 改回 1 |
+| lc-topic-rank | 20 8 * * 1,4 | `topic_pipeline.py --rank`（课题相对排行，v9.0.35 质量标尺：同批达标包比科学价值 / 新颖性 / 可行性 / 文献基础；不参与晋级） |
 | lc-workbench-monitor | 0 */6 * * * | `workbench_monitor.py`（cron 对账 + topics 健康 + KB 告警复用 health_sensor） |
 
 **墙内预算与中断自愈（v9.0.27）**：cron 脚本墙 3600s 固定不可调，单包完整链实测 56–75 分钟
@@ -380,8 +381,9 @@ worker 从进程启动起记墙内账（`topic_pipeline/wall_budget.py`，`daily
 hermes 调用加墙钟硬顶（标称超时 × 2）并连进程组一起收——单调时钟在机器休眠期间不走，一次卡死的调用曾占锁 15 小时。
 
 输入链节奏（v8.0.165，`weekend_pipeline/cadence.py`）：开关 `workbench.json` 的 `input_daily`（缺省 false = 周末模式，
-语义不变）。每日模式下阶段按天重置、每天一轮；深读把周配额 50 篇摊到每天 8 篇（周总量不变，2026-11-15 的 token
-治理裁决）；new 课题按自然周持久计数（上限 3/周）。07:05 / 08:50 早于 09:30 的每日 worker，当天注册的候选当天可被消费。
+语义不变）。每日模式下阶段按天重置、每天一轮；深读每周 112 篇、每天 16 篇（v9.0.34 由 50 / 8 提高；50 篇 / 周原是 2026-11-15 的 token
+治理裁决）；new 课题按自然周持久计数（上限 3/周）。07:05 / 08:50 早于 09:30 的每日 worker，当天注册的候选当天可被消费；20:40 的晚间一跑（v9.0.35）
+让下午 / 晚上被消化空的队列当天就有补位。
 
 **每日问题发现（v8.0.166，`topic_pipeline/discovery.py`）**：输入链里「新文献归簇 → 孤儿成新簇 → 课题匹配 new」
 这条字面相似度路径目前产出为 0。2026-11-26 实测：当天深读的 7 篇在题新文献与 119 个已有簇的最高相似度只有
@@ -402,7 +404,7 @@ hermes 调用加墙钟硬顶（标称超时 × 2）并连进程组一起收—�
    `research_topics/_audit/discovery-<日期>.json`（含被拒候选与原因、配额满后顺延的候选）。
 5. **回流**：被拒候选连同原因进入之后 14 天的提示词，避免模型每天原样重提同一批。
 
-周配额是有意识的成本闸门（按自然周持久计数）——每个注册的候选都会触发一次整轮深研（约 30 分钟）。
+周配额是有意识的成本闸门（按自然周持久计数）——每个注册的候选都会触发一次整轮深研（2026-12 实测约 72 分钟）。
 **v8.0.170 起为 5**（用户 2026-11-28「持续产出优化」）：与每天 1 个的深研 worker 一周的处理能力相匹配，每周约 2.5 小时
 模型时间；再往上调须同时提高 `daily_quota`。深研 worker v8.0.172 起每天运行（含周末）——问题发现每天都跑，
 周末注册的候选当天即可深研。

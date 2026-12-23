@@ -2343,7 +2343,7 @@ class TestOverview(_FixtureBase):
         table = text.split("## 一、达标可用", 1)[1].split("## 二、", 1)[0]
         bad = text.split("## 二、已产出、不达标", 1)[1].split("## 三、", 1)[0]
         self.assertIn(f"`{ids[0]}`", table)
-        self.assertIn("| 方案 | 文献核实 | 仲裁 | 审读 | 排行 | 报告 |", text)
+        self.assertIn("| 方案 | 文献核实 | 仲裁 | 审读 | 排行 | 精修 | 报告 |", text)
         self.assertIn("✓ pass", table)
         self.assertIn(f"`{ids[1]}`", bad, "仲裁 weak 的列在不达标表里")
         self.assertIn("出口仲裁 weak（1 条缺口）", bad)
