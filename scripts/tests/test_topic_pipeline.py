@@ -87,13 +87,14 @@ class TopicPipelineBase(unittest.TestCase):
             ref = tdir / "04_references"
             if profile == "researcher":
                 bg.mkdir(parents=True, exist_ok=True)
+                # v9.0.34：文献下限 8 → 15（近 24 个月 5），夹具的笔记数随之 8 → 16
                 (bg / "literature-map.md").write_text(
                     "## 领域地图\n固体 HHG 走向 [[固体HHG]] 与 [[贝里曲率]] 应用。\n"
                     + "".join(f"### 文献 N{i} (20{25 + i % 2})\n要点 [[知识页{i}]] 数值 1.2 eV。\n"
                               f"[ref:{'refA2026' if i % 2 == 0 else 'refB2026'}]\n\n"
-                              for i in range(8)) * content_scale,
+                              for i in range(16)) * content_scale,
                     encoding="utf-8")
-                for i in range(8):
+                for i in range(16):
                     (bg / f"note-{i}.md").write_text(
                         f"笔记 {i}：arXiv:26{i:02d}.12345（2026 年）关键结论。[[知识页{i}]]\n" * 3,
                         encoding="utf-8")
@@ -615,7 +616,7 @@ class TestHonestAcceptance(TopicPipelineBase):
             (bg / name).write_text("过程文档，不是文献笔记。" * 20, encoding="utf-8")
         a1 = acceptance.check_a1(tdir)
         self.assertFalse(a1["passed"], "8 个过程文档不得让 A1 通过")
-        self.assertIn("文献 0 < 8", a1["gaps"][0])
+        self.assertIn("文献 0 < 15", a1["gaps"][0])      # v9.0.34：文献下限 8 → 15
         self.assertEqual((a1["evidence"]["paper_notes"], a1["evidence"]["cited_refs"]), (0, 0))
 
     def test_cited_references_count_when_notes_are_aggregated(self):
@@ -1078,7 +1079,7 @@ class TestDiscovery(TopicPipelineBase):
         self.assertIn("此前未通过硬规则的候选", user)
         self.assertIn("被拒的综述式候选", user)
         self.assertIn("可判定的问句", user, "回流须带拒收原因，模型才知道改什么")
-        self.assertIn("一次最多提 5 个", system)
+        self.assertIn("一次最多提 8 个", system)          # v9.0.34：MAX_PROPOSE 5 → 8
 
         # 窗口外的旧审计不回流
         old = self.root / "_audit" / "discovery-2026-10-01.json"
@@ -1086,6 +1087,32 @@ class TestDiscovery(TopicPipelineBase):
                                   ensure_ascii=False), encoding="utf-8")
         titles = [r["title"] for r in discovery.rule_rejected(self.NOW)]
         self.assertEqual(titles, ["被拒的综述式候选"])
+
+    def test_two_runs_on_the_same_day_merge_into_one_audit(self):
+        """v9.0.34：问题发现一天跑两次，审计文件按日期命名——第二次不得覆盖第一次。
+
+        拒收原因回流（rule_rejected）与总览都只认 `discovery-<日期>.json` 这一个文件名：覆盖的话，
+        早跑的拒收记录就回流不进晚跑的提示词，模型会把被拒的方向原样重提。
+        """
+        from datetime import timedelta
+        from topic_pipeline import discovery
+        inp = self._papers()
+        bad = self._cand(title="早跑被拒的候选", question="莫尔超晶格强场高次谐波研究的综述")
+        discovery.run(runner=self._runner([], {"candidates": [bad]}), now=self.NOW, input_dir=inp)
+        later = self.NOW + timedelta(hours=2)
+        second = discovery.run(runner=self._runner([], {"candidates": [self._cand()]}), now=later, input_dir=inp)
+        self.assertEqual(len(second["registered"]), 1, second)
+        files = sorted(p.name for p in (self.root / "_audit").glob("discovery-*.json"))
+        self.assertEqual(files, ["discovery-2026-11-27.json"], "同一天的两次运行写同一个审计文件")
+        audit = json.loads((self.root / "_audit" / "discovery-2026-11-27.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(audit["runs"]), 2, "runs 留每一次的明细")
+        # 首轮零产出会触发带拒收原因的重试（mock 每次返回同一份输出），同一个被拒候选在首轮就记了两次——
+        # 这里只断言「早跑的拒收记录还在」，不去数次数
+        self.assertIn("早跑被拒的候选", [r["title"] for r in audit["rejected"]], "早跑的拒收记录不能被晚跑覆盖")
+        self.assertEqual([r["title"] for r in audit["registered"]], [self._cand()["title"]], "注册记录是晚跑的那一个")
+        self.assertEqual(audit["proposed"], 2, "提议数按当天累计")
+        titles = [r["title"] for r in discovery.rule_rejected(later, audit_dir=self.root / "_audit")]
+        self.assertEqual(titles, ["早跑被拒的候选"], "晚跑之后的回流仍读得到早跑的拒收原因")
 
     def test_candidates_beyond_quota_are_deferred_not_dropped(self):
         """配额满了之后仍合格的候选记为「顺延」并进审计，不静默丢弃。"""

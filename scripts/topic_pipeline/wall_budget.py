@@ -31,10 +31,12 @@ from typing import Callable, Dict, Optional
 #: 方案 15.6 分、主报告 8.3 分、补充材料 18.5 分），取整到分钟。只用于「还够不够起这一步」的
 #: 判断，不是超时（超时仍按 constants.STEP_TIMEOUTS）。账本里那两次离群值（background 813 分、
 #: supplement 258 分，2026-12-14 provider 劣化窗）不计入——那是卡死，不是耗时。
+#: v9.0.34：背景 1000 → 1200、方案 900 → 1200——近 7 天实测方案步均值 19.6 分（12 次 235 分），
+#: 背景步的文献下限由 8 提到 15、检索量上升；估算偏低会让一步起了又做不完、白白被墙掐断。
 STEP_ESTIMATE_S: Dict[str, int] = {
-    "background": 1000,
+    "background": 1200,
     "problem": 600,
-    "scheme": 900,
+    "scheme": 1200,
     "report": 500,
     "supplement": 1100,
 }

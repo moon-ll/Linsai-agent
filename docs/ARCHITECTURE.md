@@ -82,7 +82,7 @@ CLI 经薄 shim `scripts/topic_pipeline.py` 调用（import 解析到同名包�
 
 | 步骤 | profile | 产物 |
 |------|---------|------|
-| B1 | researcher | `01_background/literature-map.md`（≥8 篇文献组 + KB 关联）+ bib |
+| B1 | researcher | `01_background/literature-map.md`（≥15 篇文献组 + KB 关联；v9.0.34 起）+ bib |
 | B2 | analyst | `02_problem/problem.md`（一句话陈述/新颖性对照/判据三标记 [V]/[P]/[D]） |
 | B3 | writer | `03_scheme/scheme.md`（S1..Sn 步骤含判据 + 首月路线）+ `04_references/references.bib`（source 溯源行） |
 | B4 | —（零 LLM） | `topic-report.md`（五节模板）+ `03_scheme/kb-methods-pack.md` |

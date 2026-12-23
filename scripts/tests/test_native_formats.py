@@ -133,13 +133,14 @@ class _FixtureBase(unittest.TestCase):
             ref = tdir / "04_references"
             if profile == "researcher":
                 bg.mkdir(parents=True, exist_ok=True)
+                # v9.0.34：文献下限 8 → 15（近 24 个月 5），夹具的笔记数随之 8 → 16
                 (bg / "literature-map.md").write_text(
                     "## 领域地图\n固体 HHG 走向 [[固体HHG]] 与 [[贝里曲率]] 应用。\n"
                     + "".join(f"### 文献 N{i} (20{25 + i % 2})\n要点 [[知识页{i}]] 数值 1.2 eV。\n"
                               f"[ref:{'refA2026' if i % 2 == 0 else 'refB2026'}]\n\n"
-                              for i in range(8)) * content_scale,
+                              for i in range(16)) * content_scale,
                     encoding="utf-8")
-                for i in range(8):
+                for i in range(16):
                     (bg / f"note-{i}.md").write_text(
                         f"笔记 {i}：arXiv:26{i:02d}.12345（2026 年）关键结论。[[知识页{i}]]\n" * 3,
                         encoding="utf-8")

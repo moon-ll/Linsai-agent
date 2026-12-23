@@ -82,7 +82,8 @@ class TestWebRoutesTopics(unittest.TestCase):
         tdir = Path(tstate.topic_dir(tid))
         bg = tdir / "01_background"
         bg.mkdir(parents=True, exist_ok=True)
-        for i in range(8):
+        # v9.0.34：文献下限 8 → 15，夹具的笔记数随之 8 → 16
+        for i in range(16):
             (bg / f"note-{i}.md").write_text(f"笔记 {i}（2026-01）[[知识页{i}]] 关键数值 1.2 eV 带出处说明。" * 6, encoding="utf-8")
         (bg / "literature-map.md").write_text(
             "# 领域地图\n\n[[贝里曲率]] 偶极驱动的非线性霍尔效应已有三族理论解释 [ref:a2026]。\n", encoding="utf-8")

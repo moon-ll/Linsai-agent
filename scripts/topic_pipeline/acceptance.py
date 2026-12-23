@@ -155,7 +155,7 @@ def _report_section(report_text: str, title: str) -> str:
 
 
 def check_a1(tdir: Path, report_text: Optional[str] = None) -> Dict[str, Any]:
-    """A1 背景调研充分：文献 ≥8 篇（近 24 个月 ≥3）+ KB 页 wikilink ≥3 + 报告背景节非占位。
+    """A1 背景调研充分：文献 ≥15 篇（近 24 个月 ≥5；v9.0.34 由 8 / 3 提高）+ KB 页 wikilink ≥3 + 报告背景节非占位。
 
     v8.0.164 起文献量 = max(正文实际引用的参考文献, 每篇论文一个的笔记文件)，
     两种证据形态任一满足即可；近 24 个月的篇数同口径取大。

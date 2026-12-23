@@ -69,12 +69,13 @@ DEFAULT_WEEKLY_QUOTA = 3         # 每周新候选上限（沿用发现端原周
 DEFAULT_DAILY_QUOTA = 2          # 每天最多注册几个（v9.0.27 按日匀速；0 = 不限，回到一次注册完）
 DEFAULT_BACKLOG_QUOTA = 3        # 队列空时的补位配额（v9.0.27，每周，周配额之外；0 = 关）
 MAX_PAPERS = 220                 # 送入 LLM 的文献条数上限（按新到旧截断，防上下文失控）
-MAX_PROPOSE = 5                  # 一次最多提几个候选（多于配额，给硬规则拒收留余量）
+MAX_PROPOSE = 8                  # 一次最多提几个候选（多于配额，给硬规则拒收留余量；v9.0.34 由 5 提到 8：
+                                 # 日配额 2 → 4、一天跑两次，提 5 个不够挑）
 MIN_ON_TOPIC = 2                 # 命中课题组范式的支撑文献下限（另须过半）
 FEEDBACK_DAYS = 14               # 被硬规则拒收的候选回流进提示词的天数
 MIN_DIFFERENCE_CHARS = 30        # 「与最接近课题的差异」最少字数
 _CORE_EXCERPT = 200              # 每篇送入 LLM 的核心结论截断长度
-DEFERRED_MAX = 20                # 顺延留队上限（v9.0.22：超出丢最老的）
+DEFERRED_MAX = 40                # 顺延留队上限（v9.0.22：超出丢最老的；v9.0.34 由 20 提到 40——每天放行 4 条）
 
 WEEKEND_INPUT_DIR = PROJECT_ROOT / "memory" / "weekend-input"
 
@@ -745,13 +746,30 @@ def _finish_and_commit(now: datetime, *, registered: List[Dict[str, Any]],
     audit_dir = _audit_dir()
     audit_dir.mkdir(parents=True, exist_ok=True)
     audit_path = audit_dir / f"discovery-{now.strftime('%Y-%m-%d')}.json"
-    payload = {
+    run_rec = {
         "at": now_utc(), "window": window, "proposed": proposed,
         "registered": registered, "rejected": dropped, "deferred": deferred,
         "deferred_registered": deferred_registered, "deferred_dropped": deferred_dropped,
         "quota_left": quota_left}
     if error:
-        payload["error"] = error
+        run_rec["error"] = error
+    # v9.0.34：问题发现一天跑两次（07:05 / 20:40）。审计文件按日期命名，而拒收原因回流
+    # （rule_rejected）与总览都只认这个文件名——第二次不能覆盖第一次：列表类字段累加、
+    # 单值字段取最新一次，runs 留每一次的明细。此前只有一天一跑，不存在这个问题。
+    payload = {**run_rec, "runs": [run_rec]}
+    prev = load_json(audit_path, default={}) if audit_path.exists() else {}
+    if isinstance(prev, dict) and prev:
+        runs = [r for r in (prev.get("runs") or []) if isinstance(r, dict)]
+        if not runs:
+            # 旧格式（没有 runs 字段）：把已有的那份整体当作当天第一次
+            runs = [{k: prev[k] for k in run_rec if k in prev}]
+        runs.append(run_rec)
+        merged = dict(run_rec)
+        for k in ("registered", "rejected", "deferred", "deferred_registered", "deferred_dropped"):
+            merged[k] = list(prev.get(k) or []) + list(run_rec[k])
+        merged["proposed"] = int(prev.get("proposed") or 0) + int(proposed)
+        merged["runs"] = runs
+        payload = merged
     save_json(audit_path, payload)
     ids = [r["topic_id"] for r in registered if r.get("topic_id")]
     day = now.strftime("%Y-%m-%d")

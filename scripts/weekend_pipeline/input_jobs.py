@@ -37,7 +37,10 @@ except Exception:
 # 原无总量上限，实测周末 3 天深读 ~130 篇烧 1.39M tokens（占窗口 67%）。
 # 每周封顶 50 篇：超出部分来源保持"未处理"自然滚动（processed_sources
 # 保留 28 天，下周继续消化），空产物落盘不变式（v6.9.7）保证阶段可完成。
-DEEP_DIGEST_WEEKLY_QUOTA = 50
+# v9.0.34（用户裁决 2026-12-23「建议全部直接上」）：50 → 112（每天 8 → 16 篇）。问题发现每天
+# 注册 2 → 4 个、一天跑两次，候选的支撑证据只能来自深读过的文献——不放大这里，提额后的
+# 发现端会在同一个两周窗口里反复打转。实测约 1.07 万 tokens / 篇，每天多 8 篇约 8.5 万 tokens。
+DEEP_DIGEST_WEEKLY_QUOTA = 112
 
 
 def _digest_batch_limit(n_papers: int, quota_left: int) -> int:

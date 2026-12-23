@@ -60,7 +60,8 @@ PROCESSED_SOURCES_MAX_AGE_DAYS = 28
 INPUT_DEEP_DIGEST_JOB_ID = "input_deep_digest_papers"
 # 单轮深读批量上限（篇）：全文输入 + 结构化 JSON 输出，成本高于旧浅摘要
 # （30 篇 × 60s），故 30→10；吞吐由多轮接力补回（每轮冷却 90 分钟）
-DIGEST_BATCH_LIMIT = 10
+# v9.0.34：10 → 20——每日模式下输入链一天只触发一次，单轮上限 10 会把日配额 16 篇卡在 10。
+DIGEST_BATCH_LIMIT = 20
 # 轮次接力冷却期（秒）：整轮六步走完后距 input 阶段最后完成时间的最小间隔
 INPUT_ROUND_COOLDOWN_SECONDS = 90 * 60
 # cluster_distill 每轮簇上限（v6.9.98 语义变更：原"周限 8 簇"改为"每轮 ≤3 簇"，

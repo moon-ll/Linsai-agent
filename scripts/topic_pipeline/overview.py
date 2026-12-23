@@ -170,7 +170,9 @@ def _gap_brief(result: Dict[str, Any]) -> str:
             parts.append("研究对象未锁定（缺判定路径或对象范围节）")
         return "；".join(parts) or "问题定位不达标"
     if code == "A1":
-        return f"实引文献不足（论文 {ev.get('cited_refs', 0)} 篇 / 笔记 {ev.get('paper_notes', 0)} 篇，须 ≥8 且近两年 ≥3）"
+        from .constants import A1_MIN_RECENT, A1_MIN_SOURCES
+        return (f"实引文献不足（论文 {ev.get('cited_refs', 0)} 篇 / 笔记 {ev.get('paper_notes', 0)} 篇，"
+                f"须 ≥{A1_MIN_SOURCES} 且近两年 ≥{A1_MIN_RECENT}）")
     if code == "A3":
         return "方案步骤不足或缺判据 / 方法要素 / 量化判据 / 首月路线"
     if code == "A6":
@@ -328,6 +330,7 @@ def collect() -> Dict[str, Any]:
         if isinstance(rec, dict) and rec.get("source") == "daily-discovery"
         and str(rec.get("created_at") or "") >= eff["since"])
     eff["discovery"] = _discovery_totals(eff["since"][:10])
+    weekly_left, daily_left = _quota_views(data)
     return {
         "eff": eff,
         "generated_at": now_utc(),
@@ -341,13 +344,27 @@ def collect() -> Dict[str, Any]:
         # v9.0.27：顺延**队列**实况（留队文件），不是「上一次运行新攒了几条」——12-20 实测两者
         # 相差 5 条（审计记 4、队列 9），一页看清的口径不能只报增量。
         "deferred_queue": _deferred_queue_titles(),
-        "discovery": {k: disc.get(k) for k in ("at", "window", "proposed", "quota_left")} if disc else {},
+        # v9.0.34：配额余量按实况分报——审计记录里的 quota_left 是「周余量与按日余量取小」，此前
+        # 直接标成「本周配额余」，今天注册满就显示 0（2026-12-23 实况：周配额其实还剩 6）。
+        "discovery": ({**{k: disc.get(k) for k in ("at", "window", "proposed", "quota_left")},
+                       "weekly_left": weekly_left, "daily_left": daily_left,
+                       "runs": len(disc.get("runs") or []) or 1} if disc else {}),
         "config": {"discovery_weekly_quota": int(cfg.get("discovery_weekly_quota", 3) or 3),
+                   "discovery_daily_quota": int(cfg.get("discovery_daily_quota", 2) or 0),
                    "daily_quota": int(cfg.get("daily_quota") or 1),
                    "auto_repair": bool(cfg.get("auto_repair_enabled", True)),
                    "arbitral_gate": bool(cfg.get("arbitral_gate", True)),
                    "arbitral_limit": gap_repair.arbitral_repair_limit()},
     }
+
+
+def _quota_views(data: Dict[str, Any]) -> tuple:
+    """(本周配额余量, 今日配额余量)——总览是只读报表，算不出来就都报 0。"""
+    try:
+        from . import discovery
+        return (discovery.quota_left(data, daily_quota=0), discovery.quota_left(data))
+    except Exception:  # noqa: BLE001
+        return (0, 0)
 
 
 def _arb_cell(r: Dict[str, Any]) -> str:
@@ -437,12 +454,15 @@ def render(d: Dict[str, Any]) -> str:
                  + (f"（上一次运行新攒 {n_d} 条）" if n_d else ""))
     disc = d.get("discovery") or {}
     if disc:
-        lines.append(f"- **最近一次问题发现**：{disc.get('at', '')} ｜ 窗口 {disc.get('window', '?')} 篇 → 提议 "
-                     f"{disc.get('proposed', '?')} 个 ｜ 本周配额余 {disc.get('quota_left', '?')}")
+        runs = int(disc.get("runs") or 1)
+        lines.append(f"- **最近一次问题发现**：{disc.get('at', '')}（当日第 {runs} 次）｜ 窗口 {disc.get('window', '?')} 篇 → 提议 "
+                     f"{disc.get('proposed', '?')} 个 ｜ 本周配额余 {disc.get('weekly_left', '?')}、今日余 {disc.get('daily_left', '?')}")
     lines += ["", "## 四、产出节奏（当前配置）", "",
-              f"- 新候选：每周最多 {cfg['discovery_weekly_quota']} 个（`discovery_weekly_quota`）；每个候选触发一次整轮深研，约 30 分钟",
-              f"- 深研：每天 {cfg['daily_quota']} 个（`daily_quota`；队列空则不跑）；单包约 30 分钟模型时间"
-              "（背景调研约 10 + 问题定位约 11 + 方案分解约 8；2026-11-27 生产实测）",
+              f"- 新候选：每周最多 {cfg['discovery_weekly_quota']} 个、每天最多 {cfg.get('discovery_daily_quota', 0)} 个"
+              "（`discovery_weekly_quota` / `discovery_daily_quota`）；每个候选触发一次整轮深研",
+              f"- 深研：每跑至少 {cfg['daily_quota']} 个，墙时还够就继续取下一个（`daily_quota` 是保底，`daily_fill_budget`）；"
+              "单包约 72 分钟模型时间（背景调研约 11 + 问题定位约 7 + 方案分解约 20 + 主报告约 7 + 补充材料约 28；"
+              "2026-12 近 7 天实测）",
               f"- 验收不过时自动修复：{'开' if cfg['auto_repair'] else '关'}（`auto_repair_enabled`）",
               f"- 出口前 agent 仲裁门：{'开' if cfg.get('arbitral_gate', True) else '关'}（`arbitral_gate`）；"
               f"不过的随意见退回、进入优化队列；自动流程每个包每次至多 1 轮（带意见重研 → 再送审），"
@@ -533,7 +553,11 @@ def _self_check() -> None:
         assert _problem_line(Path(tmp), {}) == "能否用螺旋度做确定性写入？", "一句话问题取报告首行并去掉装饰"
         p.unlink()
         assert _problem_line(Path(tmp), {"problem": "卡片里的问题", "title": "t"}) == "卡片里的问题"
-    a2 = {"code": "A2", "name": "问题定位清晰", "evidence": {"problem_md": True, "statement": True, "is_question": False, "novelty_section": False}}
+    # v9.0.34：夹具补齐 v8.0.191 起的两项证据（意义节 / 研究对象锁定）——此前缺着，
+    # 自检在这一条上一直是失败的，只是没人单独跑过它
+    a2 = {"code": "A2", "name": "问题定位清晰", "evidence": {"problem_md": True, "statement": True, "is_question": False,
+                                                           "novelty_section": False, "meaning_section": True,
+                                                           "object_locked": True}}
     assert _gap_brief(a2) == "陈述不是可判定的问句；缺实质的新颖性对照", _gap_brief(a2)
     assert _fix_action([a2]) == "重做问题定位（约 13 分钟）"
     both = [a2, {"code": "A4"}]
