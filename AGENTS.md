@@ -495,9 +495,10 @@ python3 -m py_compile scripts/*.py
 2. **模块自检**：多数脚本支持 `--self-check`。
 3. **E2E**：`python3 scripts/test_e2e_learning_full.py`（非日常回归项）。
 
-**当前基线（v9.0.36，2026-12-24）**：
-- `--module`：**4103/4103 全量通过，627.4 秒**（在独立工作副本上跑，不占生产工作区；v9.0.36 新增
-  `test_polish.py` 23 用例，v9.0.35 新增 `test_quality_yardstick.py` 13 用例与并发槽位 / 审读挂点用例；
+**当前基线（v9.0.37，2026-12-24）**：
+- `--module`：**4106/4106 全量通过，529.8 秒**（在独立工作副本上跑，不占生产工作区；v9.0.37 新增
+  `TestDedupeGuard` 3 用例，v9.0.36 新增 `test_polish.py` 23 用例，v9.0.35 新增 `test_quality_yardstick.py` 13 用例与
+  并发槽位 / 审读挂点用例；
   v9.0.27 为 4053/653.9 秒；v9.0.22 为 4030/560.4 秒；v9.0.21 为 4025/584.7 秒；v9.0.18 修回归保险丝与
   生长日志膨胀后套件不再挂死；逐版数字见 CHANGELOG）。
 - `--scenario`：16/16；`--persona`：38/38；`--web-ci`：见 CHANGELOG；E2E 学习链 3/3（v8.0.33）。
