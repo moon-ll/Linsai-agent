@@ -101,21 +101,31 @@ class InputDailyCadenceTests(TestSuite):
             self.assert_eq(self.cadence.digest_daily_limit(1), 1, "极小周配额至少 1")
 
     def _test_digest_spreads_weekly_quota(self):
-        """深读篇数：周配额 50 是 token 上限，每日运行不得放大——每天至多 8 篇。"""
+        """深读篇数：周配额是 token 上限，每日运行不得放大——每天至多 ceil(周配额 / 7) 篇。
+
+        v9.0.34（用户裁决「提产提质建议全部直接上」）：周配额 50 → 112（每天 8 → 16）、单轮上限 10 → 20。
+        断言改为引用常量；另外钉住当前取值——再调额时要有意识地改这两行，而不是让数字悄悄漂。
+        """
         from weekend_pipeline import input_jobs
-        self.assert_eq(input_jobs._digest_batch_limit(30, 50), 10, "周末模式：单轮 10 篇")
+        from weekend_pipeline.constants import DIGEST_BATCH_LIMIT
+        weekly = input_jobs.DEEP_DIGEST_WEEKLY_QUOTA
+        self.assert_eq(weekly, 112, "周配额（v9.0.34：50 → 112）")
+        self.assert_eq(DIGEST_BATCH_LIMIT, 20, "单轮上限（v9.0.34：10 → 20）")
+        self.assert_eq(input_jobs._digest_batch_limit(30, weekly), DIGEST_BATCH_LIMIT, "周末模式：受单轮上限约束")
         self.assert_eq(input_jobs._digest_batch_limit(30, 4), 4, "周末模式：尾轮补到配额余额")
         self.assert_eq(input_jobs._digest_batch_limit(30, 0), 0, "周配额尽 → 0")
         with self._daily(True):
-            self.assert_eq(input_jobs._digest_batch_limit(30, 50), 8, "每日模式：每天至多 8 篇")
+            daily = self.cadence.digest_daily_limit(weekly)
+            self.assert_eq(daily, 16, "每日模式：112/7 = 16")
+            self.assert_eq(input_jobs._digest_batch_limit(30, weekly), daily, "每日模式：每天至多 daily 篇")
             self.assert_eq(input_jobs._digest_batch_limit(30, 3), 3, "每日模式：周尾补到余额")
-            # 7 天累计恰好不超过周上限：6×8 + 2
-            left, total = 50, 0
+            # 7 天累计恰好不超过周上限
+            left, total = weekly, 0
             for _ in range(7):
                 n = input_jobs._digest_batch_limit(30, left)
                 left -= n
                 total += n
-            self.assert_eq(total, 50, "一周累计 = 周上限")
+            self.assert_eq(total, weekly, "一周累计 = 周上限")
             self.assert_eq(left, 0, "周配额恰好用完")
 
     def _test_new_quota_persistent_in_daily_mode(self):
@@ -214,10 +224,11 @@ class InputDailyCadenceTests(TestSuite):
             wrapper_stat2 = (scripts_dir / "lc_topic_input.sh").stat()
             self.assert_eq((wrapper_stat2.st_ino, wrapper_stat2.st_mtime_ns), wrapper_key,
                            "内容未变的 wrapper 不得被重写")
-            self.assert_eq(sorted(p.name for p in scripts_dir.iterdir()), [
-                "lc_topic_daily.sh", "lc_topic_daily_night.sh", "lc_topic_daily_pm.sh",
-                "lc_topic_discover.sh", "lc_topic_input.sh", "lc_workbench_monitor.sh"],
-                "不得残留临时文件；六个 v8 job 的 wrapper 齐备（v9.0.24 增凌晨第三跑）")
+            # v9.0.35：清单从六个 job 长到十七个（六跑 × 两路 + 问题发现一天两次 + 相对排行），
+            # 期望改为从清单推导——wrapper 齐备指「清单里每个 job 一个」，不再写死文件名
+            self.assert_eq(sorted(p.name for p in scripts_dir.iterdir()),
+                           sorted(wrapper for _name, _schedule, wrapper, _comment in cron.V8_CRON_JOBS),
+                           "不得残留临时文件；清单里每个 job 的 wrapper 齐备且不多不少")
 
         self.assert_true(res["success"], json.dumps(res, ensure_ascii=False))
         self.assert_eq(sorted(r["name"] for r in res["removed_legacy"]), ["lc-weekend-input", "lc-weekend-input-r2"],

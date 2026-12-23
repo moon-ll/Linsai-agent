@@ -198,19 +198,22 @@ class WeekendInputRoundsTests(TestSuite):
             self._restore_digest_env(saved)
 
     def _test_deep_digest_round2_batch_cap_and_no_legacy(self):
-        """r2 只写轮次文件；13 篇源单轮批量 10、剩余 3。"""
+        """r2 只写轮次文件；单轮批量上限之外的来源留作接力依据。
+
+        v9.0.34：单轮上限 10 → 20，来源数按常量造（上限 + 3），不再写死 13 篇 / 剩 3。
+        """
         from weekend_pipeline import input_jobs
-        from weekend_pipeline.constants import WEEKEND_INPUT_DIR
+        from weekend_pipeline.constants import DIGEST_BATCH_LIMIT, WEEKEND_INPUT_DIR
 
         self._clean_today_summaries()
-        papers = _fake_papers(13)
+        papers = _fake_papers(DIGEST_BATCH_LIMIT + 3)
         saved = self._patch_digest_env(papers)
         try:
             state = {"processed_sources": {}, "input_round": {"round": 2}}
             result = input_jobs.run_input_deep_digest(state=state, job={})
 
             self.assert_true(result.get("success"), "r2 deep_digest 成功", str(result))
-            self.assert_eq(result.get("digested"), 10, "单轮批量上限 10 篇")
+            self.assert_eq(result.get("digested"), DIGEST_BATCH_LIMIT, "单轮批量上限")
             self.assert_eq(result.get("remaining_sources"), 3, "剩余 3 篇（接力依据）")
             self.assert_eq(result.get("round"), 2, "round=2")
 

@@ -11,6 +11,8 @@
     python3 scripts/topic_pipeline.py --repair <topic_id>|all [--dry-run]  # 修到出口放行：机械缺口 → 定向重研；仲裁退回 → 带意见重研
     python3 scripts/topic_pipeline.py --overview [--dry-run]     # 启动包总览：达标 / 不达标 / 在途
     python3 scripts/topic_pipeline.py --refcheck <topic_id>|all   # 参考文献核实（只查不改）
+    python3 scripts/topic_pipeline.py --physics-review <topic_id>|all [--dry-run]  # 物理审读（只记录不拦截）
+    python3 scripts/topic_pipeline.py --rank [--dry-run]          # 课题相对排行（质量标尺，不参与晋级）
     python3 scripts/topic_pipeline.py --discover [--dry-run]     # 每日问题发现（cron 入口）
     python3 scripts/topic_pipeline.py --relate [all|<topic_id>]  # 课题间关联
     python3 scripts/topic_pipeline.py --activate <topic_id>       # 人工启动（ready→active）
@@ -503,6 +505,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="配合 --repair：本次每个包至多几轮优化（带意见重研 → 再送审）；缺省清空该包的队列（上限 arbitral_repair_limit）")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-check", action="store_true")
+    # v9.0.35：质量标尺——物理审读（只记录不拦截）与相对排行
+    ap.add_argument("--physics-review", default="", metavar="TOPIC_ID|all",
+                    help="物理审读（只记录不拦截）：独立的 critic 读方案与两份交付，"
+                         "意见写进课题目录 05_review/physics-review.md")
+    ap.add_argument("--rank", action="store_true",
+                    help="课题相对排行（质量标尺）：把还没排过队的达标包分批做相对比较，"
+                         "结果进总览「排行」列与 _audit/课题排行.md")
     args = ap.parse_args(argv)
 
     # ------------------------------------------------ 自检
@@ -615,6 +624,52 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not args.dry_run and res.get("report_file"):
             print(f"  报告：research_topics/_audit/{res['report_file']}")
         return 0
+
+    # ------------------------------------------------ 物理审读（v9.0.35，只记录不拦截）
+    if args.physics_review:
+        from . import physics_review
+        ids = ([args.physics_review] if args.physics_review != "all"
+               else sorted(state.list_by_stage(state.load_state(), "ready")))
+        failed = 0
+        for tid in ids:
+            res = physics_review.review_topic(tid, dry_run=args.dry_run)
+            if res.get("ok"):
+                print(f"✓ {tid}: {physics_review.summary_line({'physics_review': res})}"
+                      f"（{res.get('elapsed_s', 0) / 60:.1f} 分）")
+            elif res.get("dry_run"):
+                print(f"○ (预览) {tid}" + ("（已审过，稿子已改，将重审）" if res.get("stale") else ""))
+            elif res.get("skipped"):
+                print(f"· {tid}: {res['skipped']}")
+            else:
+                failed += 1
+                print(f"✗ {tid}: {res.get('error', '审读未产出')}")
+        if not args.dry_run and any(state.get_topic(state.load_state(), t) for t in ids):
+            from . import overview, snapshot
+            reviewed = [t for t in ids if (state.get_topic(state.load_state(), t) or {}).get("physics_review")]
+            if reviewed:
+                snapshot.commit_topics(reviewed, f"topics: 物理审读 {len(reviewed)} 个",
+                                        extra_paths=[str(overview.refresh_path())])
+        return 1 if failed else 0
+
+    # ------------------------------------------------ 课题相对排行（v9.0.35，质量标尺）
+    if args.rank:
+        from . import ranking
+        res = ranking.run(dry_run=args.dry_run)
+        if res.get("skipped"):
+            print(f"○ {res['skipped']}")
+            return 0
+        for c in res.get("cohorts", []):
+            if c.get("dry_run"):
+                print(f"○ (预览) 一批 {len(c['cohort'])} 个：{', '.join(c['cohort'])}")
+            elif c.get("error"):
+                print(f"✗ 一批 {len(c['cohort'])} 个排行失败：{c['error']}")
+            else:
+                top = next((r for r in c["results"] if r.get("rank") == 1), None)
+                print(f"✓ 一批 {len(c['cohort'])} 个已排行；第 1 名：{top['topic_id'] if top else '—'}"
+                      + (f"（{top['reason'][:50]}）" if top and top.get('reason') else ""))
+        if res.get("ranked"):
+            print(f"  汇总表：research_topics/_audit/课题排行.md")
+        return 0 if res.get("success") else 1
 
     if args.delivery_repair:
         from topic_pipeline import delivery_review

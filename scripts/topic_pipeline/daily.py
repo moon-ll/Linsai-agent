@@ -39,7 +39,7 @@ from typing import Any, Dict, List, Optional
 
 from common import file_lock, load_json
 
-from . import acceptance, assemble, deep_research, exit_review, snapshot, state
+from . import acceptance, assemble, deep_research, exit_review, physics_review, snapshot, state
 from . import constants as _C
 from .constants import DEFAULT_DAILY_QUOTA, PROJECT_ROOT
 from .wall_budget import DEFAULT_SAFETY_S, DEFAULT_WALL_S, MIN_VIABLE_S, WallBudget
@@ -49,6 +49,8 @@ _CONFIG_PATH = PROJECT_ROOT / "memory" / "config" / "workbench.json"
 _RUN_LOCK = "topic-daily"
 #: 限流型失败当日续跑的额外课题上限（v9.0.21）：防级联限流把一整天烧在重试上
 _FALLBACK_MAX_EXTRA = 2
+#: 撞到别路正在处理的课题后，最多再找几次下一个（v9.0.35）：队列里只剩别路在做的事就收工
+_BUSY_REFILL_MAX = 3
 #: 进程起点（v9.0.27）：墙内预算从进程启动算起，不是从 run_daily 调用算起——
 #: cron 脚本的墙从脚本启动就开始走了，python 起进程加 import 也要花几秒。
 _PROCESS_T0 = time.monotonic()
@@ -285,16 +287,38 @@ def run_daily(dry_run: bool = False, runner=None, llm_fn=None, gate: Optional[bo
     """
     if dry_run:
         return _run_daily(dry_run=True, runner=runner, llm_fn=llm_fn, gate=gate, budget=budget)
-    try:
-        guard = file_lock(_RUN_LOCK, blocking=False)
-        guard.__enter__()
-    except TimeoutError:
+    # v9.0.35：并发槽位。daily_workers（workbench.json，缺省 1 = 串行，行为与此前一致）= N 时有 N 个
+    # 槽位锁，每个 cron 时刻另排一个错后 5 分钟的 b 跑来抢第二个槽。两路各自跑单线程的 _run_daily，
+    # 靠每课题写入锁（v9.0.4）保证不会同时处理同一个课题：后到的一路碰到正被处理的课题就跳过、取下一个。
+    # 选「多进程 + 槽位」而不是进程内开线程：状态锁 / 每课题锁 / 计量账本 / 快照提交的重试本来都是按
+    # 跨进程设计的，每个 cron job 也各自有运行状态可对账。
+    slots = _worker_slots(_config())
+    guard = None
+    for name in slots:
+        try:
+            candidate = file_lock(name, blocking=False)
+            candidate.__enter__()
+            guard = candidate
+            break
+        except TimeoutError:
+            continue
+    if guard is None:
         return {"success": True,
-                "skipped": "深研 worker 已在运行（另一进程持有 topic-daily 锁，本次跳过）"}
+                "skipped": f"深研 worker 已在运行（{len(slots)} 个并发槽位都被占用，本次跳过）"}
     try:
         return _run_daily(dry_run=False, runner=runner, llm_fn=llm_fn, gate=gate, budget=budget)
     finally:
         guard.__exit__(None, None, None)
+
+
+def _worker_slots(cfg: Dict[str, Any]) -> List[str]:
+    """worker 并发槽位的锁名（v9.0.35）：第一个沿用 topic-daily（工作台手动触发、旧调用方都认它），
+    其余为 topic-daily-2 …。daily_workers 缺省 1；写坏了按 1 处理（并发是增益，配置出错退回串行）。"""
+    try:
+        n = max(1, int(cfg.get("daily_workers", 1) or 1))
+    except (TypeError, ValueError):
+        n = 1
+    return [_RUN_LOCK if i == 0 else f"{_RUN_LOCK}-{i + 1}" for i in range(n)]
 
 
 def _repair_view(log: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -340,7 +364,15 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
         if filled_ids:
             batch = queue_head(quota, ready_limit=rework_quota)
     if not batch:
-        return {"success": True, "skipped": "问题队列为空（等待每日问题发现注册候选）"}
+        out: Dict[str, Any] = {"success": True, "skipped": "问题队列为空（等待每日问题发现注册候选）"}
+        # v9.0.35：队列空正是最闲的时候——拿空闲补审存量（只记录不拦截），不让这一跑白空转
+        if not dry_run:
+            reviews = _review_fill(cfg, budget if budget is not None else _make_budget(cfg), runner=runner)
+            line = _review_line(reviews)
+            if line:
+                out["reviews"] = reviews["results"]
+                out["summary"] = f"{out['skipped']}；{line}"
+        return out
     if budget is None and not dry_run:
         budget = _make_budget(cfg)
     # v9.0.27：配额项做完后墙时还够就继续取下一个（daily_fill_budget，缺省开）——
@@ -356,6 +388,8 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
     run_failed: List[Dict[str, str]] = []
     extra_paths: List[str] = []
     attempted: set = set()
+    busy: set = set()          # v9.0.35：本路碰到时正被另一路处理的课题（取下一个时跳过它们）
+    busy_fills = 0
     processed_tids: List[str] = []
     n_slots_used = 0  # 已占 limit 名额的课题数（返工走单列配额，不计数）
     fallback_used: List[str] = []
@@ -380,8 +414,17 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
                 tguard = state.topic_lock(tid, blocking=False)
                 tguard.__enter__()
             except TimeoutError:
+                busy.add(tid)
                 results.append({"topic_id": tid, "title": item["title"],
-                                "skipped": f"课题 {tid} 正被另一进程修复（per-topic 锁忙），本次跳过"})
+                                "skipped": f"课题 {tid} 正被另一进程处理（per-topic 锁忙），本次跳过"})
+                # v9.0.35：两路并行时「锁忙」只说明另一路在做它，不说明没活干——接着找下一个本路
+                # 没碰过、也没撞过锁的课题。至多 _BUSY_REFILL_MAX 次：队列里只剩别路在做的事就收工，别空转。
+                if (budget is not None and budget.fits(MIN_VIABLE_S)
+                        and len(attempted) < max_items and busy_fills < _BUSY_REFILL_MAX):
+                    nxt = _next_unattempted(len(batch) + 1, attempted, rework_quota, skip=busy)
+                    if nxt is not None:
+                        busy_fills += 1
+                        batch.append(nxt)
                 continue
         try:
             prev_touch = None
@@ -394,7 +437,8 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
             if not item.get("rework"):
                 n_slots_used += 1
             _process_one(item, tid, dry_run, runner, llm_fn, gate, auto_repair_on,
-                         results, run_failed, extra_paths, budget)
+                         results, run_failed, extra_paths, budget,
+                         topic_locked=tguard is not None)
         finally:
             if tguard is not None:
                 tguard.__exit__(None, None, None)
@@ -406,17 +450,23 @@ def _run_daily(dry_run: bool = False, runner=None, cfg: Optional[Dict[str, Any]]
         # 失败、09:47 同日重试即成功——配额分钟级恢复，弃整天是纯浪费。
         if (not dry_run and len(fallback_used) < _FALLBACK_MAX_EXTRA
                 and results and _quota_type_failure(results[-1])):
-            nxt = _next_unattempted(n_slots_used + 1, attempted, rework_quota)
+            nxt = _next_unattempted(n_slots_used + 1, attempted, rework_quota, skip=busy)
             if nxt is not None:
                 fallback_used.append(nxt["topic_id"])
                 batch.append(nxt)
         elif (fill and budget is not None and len(attempted) < max_items
                 and budget.fits(MIN_VIABLE_S) and not _stalled(results)):
-            nxt = _next_unattempted(len(batch) + 1, attempted, rework_quota)
+            nxt = _next_unattempted(len(batch) + 1, attempted, rework_quota, skip=busy)
             if nxt is not None:
                 filled.append(nxt["topic_id"])
                 batch.append(nxt)
+    # v9.0.35：队列做完墙时还有富余 → 补审还没审过的达标包（只记录不拦截；墙时见底时不做）
+    reviews = _review_fill(cfg, budget, runner=runner) if not dry_run else {"results": []}
     out = _run_daily_tail(batch, results, run_failed, extra_paths, quota, dry_run, tids=processed_tids)
+    line = _review_line(reviews)
+    if line:
+        out["reviews"] = reviews["results"]
+        out["summary"] = (out["summary"] + "；" if out.get("summary") else "") + line
     out["rework_quota"] = rework_quota
     if budget is not None:
         out["wall_budget"] = budget.describe()
@@ -436,11 +486,14 @@ def _stalled(results: List[Dict[str, Any]]) -> bool:
     return bool(info) and not int(info.get("ran") or 0)
 
 
-def _next_unattempted(slots: int, attempted: set, rework_quota: int) -> Optional[Dict[str, Any]]:
+def _next_unattempted(slots: int, attempted: set, rework_quota: int,
+                      skip: Optional[set] = None) -> Optional[Dict[str, Any]]:
     """当日续跑取下一个未处理课题（v9.0.21）：重查队列——刚失败的课题已被触碰、
-    排到同阶段队尾，未处理过的先回来；全部处理过则返回 None。"""
+    排到同阶段队尾，未处理过的先回来；全部处理过则返回 None。
+    skip（v9.0.35）：本路撞过锁的课题（另一路正在处理）不再取。"""
+    skip = skip or set()
     for item in queue_head(slots, ready_limit=rework_quota):
-        if item["topic_id"] not in attempted:
+        if item["topic_id"] not in attempted and item["topic_id"] not in skip:
             return item
     return None
 
@@ -448,8 +501,11 @@ def _next_unattempted(slots: int, attempted: set, rework_quota: int) -> Optional
 def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, gate,
                  auto_repair_on: bool, results: List[Dict[str, Any]],
                  run_failed: List[Dict[str, str]], extra_paths: List[str],
-                 budget: Optional[WallBudget] = None) -> None:
-    """处理队列中的一个课题（深研 → 组装 → 自检 → 修复 → 仲裁）。从 _run_daily 拆出以便 per-topic 锁包裹。"""
+                 budget: Optional[WallBudget] = None, topic_locked: bool = False) -> None:
+    """处理队列中的一个课题（深研 → 组装 → 自检 → 修复 → 仲裁）。从 _run_daily 拆出以便 per-topic 锁包裹。
+
+    topic_locked：调用方此刻持有这个课题的每课题锁（非干跑时恒为真）——锁内的步骤要复用它，不能再拿一次。
+    """
     rec = state.get_topic(state.load_state(), tid) or {}
     # v9.0.4：ready 返工包走完整深研路径（用户裁决「允许重新深研」），不走 carried 捷径
     carried = not item.get("rework") and bool(rec.get("arbitral_gaps")) and \
@@ -493,10 +549,13 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
         for x in r.get("research") or []:
             if not x.get("ok") and x.get("error"):
                 run_failed.append({"topic_id": tid, "error": f"重研 {x.get('step')}：{x['error']}"})
+    review_note = ""
     if verdict.get("exit_passed") and not dry_run and not dive.get("gaps"):
         # v8.0.171：达标的包顺带核实参考文献（arXiv / Crossref，零 LLM，只查不改；失败不影响主流程）
         from . import refcheck
         refcheck.run_after_pass(tid)
+        # v9.0.35：达标后顺带做物理审读（只记录不拦截）——墙时够才起，不够的留给队列空时的补审
+        review_note = _review_after_pass(tid, budget, runner=runner, locked=topic_locked)
     arb_report = str((verdict.get("arbitration") or {}).get("report") or "")
     if arb_report and not dry_run:
         # 出口仲裁的报告随本次快照一起入库（带记忆复审以 _audit/arbiter-*.json 为准）
@@ -505,6 +564,7 @@ def _process_one(item: Dict[str, Any], tid: str, dry_run: bool, runner, llm_fn, 
             extra_paths.append(str(p))
     results.append({"topic_id": tid, "title": item["title"], "why": item.get("why", ""),
                     "deep_dive": {**{k: v for k, v in dive.items() if k != "steps_run"}, "error": err},
+                    "physics_review": review_note,
                     "repair": _repair_view(log),
                     "fix": {k: v for k, v in (chk.get("fix") or {}).items() if k != "mechanical"},
                     "check": {**{k: v for k, v in (chk if isinstance(chk, dict) else {"skipped": chk}).items()
@@ -564,6 +624,71 @@ def _auto_repair(tid: str, chk: Any, dry_run: bool, runner, enabled: bool) -> Di
     return {k: v for k, v in rep.items() if k != "plan"}
 
 
+def _review_after_pass(tid: str, budget: Optional[WallBudget], runner=None, locked: bool = False) -> str:
+    """达标后顺带做一次物理审读（只记录不拦截）。返回一行摘要；没做或没产出也如实写。
+
+    审读是增益步骤：开关、墙时、任何异常都不会影响晋级与提交。
+    locked：本函数在 _run_daily 的每课题锁里被调——审读必须复用这把锁（flock 不可重入），
+    自己再拿一次会永远「锁忙」，那条路径上的审读就一次都不会发生。
+    """
+    try:
+        if not _config().get("physics_review_enabled", True):
+            return ""
+        if budget is not None and not budget.fits(physics_review.REVIEW_ESTIMATE_S):
+            return "物理审读留给后面的跑（墙时不够）"
+        res = physics_review.review_topic(tid, runner=runner, locked=locked)
+        if res.get("ok"):
+            return "物理审读：" + physics_review.summary_line({"physics_review": res})
+        return "物理审读未产出" if res.get("error") else ""
+    except Exception as e:  # noqa: BLE001
+        return f"物理审读出错（{type(e).__name__}）"
+
+
+def _review_fill(cfg: Dict[str, Any], budget: Optional[WallBudget], runner=None) -> Dict[str, Any]:
+    """队列做完（或本来就空）而墙时还有富余：补审还没审过的达标包。
+
+    产线提额后一天有 6 跑 × 2 路，输入跟不上时这里有空闲；拿空闲补质量标尺，不额外占产能。
+    开关 `physics_review_fill`（缺省开）、每次至多 `physics_review_fill_max` 个（缺省 3）。
+    审读完自己提交（写完即提交纪律）：这些课题不在本次队列的快照路径里。
+    """
+    empty: Dict[str, Any] = {"results": []}
+    if not (bool(cfg.get("physics_review_fill", True)) and bool(cfg.get("physics_review_enabled", True))
+            and (budget is None or budget.fits(physics_review.REVIEW_ESTIMATE_S))):
+        return empty
+    try:
+        limit = int(cfg.get("physics_review_fill_max", 3) or 3)
+        out = physics_review.review_ready(limit=limit, runner=runner, budget=budget)
+    except Exception as e:  # noqa: BLE001 —— 增益步骤：任何异常只记录
+        return {"results": [], "error": f"{type(e).__name__}: {e}"}
+    done = [r["topic_id"] for r in out["results"] if r.get("ok")]
+    if done:
+        try:
+            from . import overview
+            snapshot.commit_topics(done, f"topics: 物理审读（队列空闲补审）{len(done)} 个",
+                                   extra_paths=[str(overview.refresh_path())])
+        except Exception:  # noqa: BLE001 —— 提交失败不影响审读件
+            pass
+    return out
+
+
+def _review_line(reviews: Dict[str, Any]) -> str:
+    """补审结果的汇总行（cron 日志用）：个数在前，逐包结论在后。"""
+    rs = reviews.get("results") or []
+    if not rs:
+        return ""
+    ok = [r for r in rs if r.get("ok")]
+    bad = [r for r in rs if r.get("error")]
+    line = f"物理审读 {len(ok)} 个"
+    if bad:
+        line += f"、未产出 {len(bad)} 个"
+    if reviews.get("stopped_by_budget"):
+        line += "（墙时用尽，其余留给下一跑）"
+    if ok:
+        line += "：" + "；".join(
+            f"{r['topic_id']} {physics_review.summary_line({'physics_review': r})}" for r in ok)
+    return line
+
+
 def _one_line(r: Dict[str, Any]) -> str:
     """单课题汇总行（cron 日志用）。"""
     if r.get("skipped"):
@@ -594,6 +719,8 @@ def _one_line(r: Dict[str, Any]) -> str:
             tag += f"（仲裁退回 → 带意见重研 {n_arb} 次 → 仲裁 pass）"
         elif arb.get("verdict") == "pass":
             tag += "（出口仲裁 pass）"
+        if r.get("physics_review"):
+            tag += "；" + str(r["physics_review"])
         return tag
     dive = r.get("deep_dive") or {}
     if dive.get("gaps"):

@@ -77,6 +77,12 @@ class FlowBase(unittest.TestCase):
             patcher = mock.patch.object(mod, "_config" if mod is daily else "_cfg", return_value={})
             patcher.start()
             self.addCleanup(patcher.stop)
+        # v9.0.35：物理审读的两个挂点在本文件整体停掉——本文件的 runner 都不认 critic，而审读开关的
+        # 缺省值是开；在挂点层面停，用例整体改写 _config 也不会把它带回来（审读见 test_quality_yardstick）
+        for name, ret in (("_review_after_pass", ""), ("_review_fill", {"results": []})):
+            patcher = mock.patch.object(daily, name, return_value=ret)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         env = mock.patch.dict(os.environ, {"LINSAI_NO_LLM": "1", "LINSAI_NO_HERMES": "1",
                                            # 回归进程用独立锁目录：不与真实 cron worker / 工作台争锁
                                            "LINSAI_LOCK_DIR": str(Path(self._tmp.name) / "locks")})
@@ -365,6 +371,31 @@ class TestDailyWallBudget(FlowBase):
                          "下一跑 b 排最前（它一步都没跑成，不是它的错）")
 
 
+class TestParallelLanes(FlowBase):
+    """v9.0.35 两路并行：撞到另一路正在处理的课题就跳过、接着做下一个（每课题锁跨进程互斥）。"""
+
+    def test_lane_skips_a_topic_held_by_another_lane_and_takes_the_next(self):
+        held = self._register(title="被 a 路占着的课题", slug="lane-held",
+                              problem="甲课题：谐波谱能否读出瞬态关联强度")
+        nxt = self._register(title="留给 b 路的课题", slug="lane-next",
+                             problem="乙课题：圆二色信号能否读出自旋织构")
+        seen = []
+
+        def runner(profile, prompt, timeout=900):
+            seen.append(profile)
+            return {"success": True, "output": "ok", "error": "", "elapsed_s": 0.1}
+
+        with tstate.topic_lock(held, blocking=False):          # a 路正持有队首课题的锁
+            with mock.patch.object(daily, "_config", return_value={"daily_fill_budget": False,
+                                                                    "auto_repair_enabled": False}):
+                res = daily.run_daily(runner=runner, gate=False)
+        by_id = {r["topic_id"]: r for r in res["results"]}
+        self.assertIn("正被另一进程处理", by_id[held].get("skipped", ""), res["summary"])
+        self.assertIn("deep_dive", by_id[nxt], "b 路接着做了下一个课题: %s" % res["summary"])
+        self.assertTrue(seen, "确实起了 agent 步骤")
+        self.assertEqual(len(res["results"]), 2, "跳过一次、补位一次，不空转也不打转")
+
+
 class TestHermesDeadlines(FlowBase):
     """双时钟超时：标称超时与墙钟硬顶都收得掉进程（sleep 当替身，不碰真实 hermes）。"""
 
@@ -640,6 +671,79 @@ class TestDiscoveryFlow(FlowBase):
             self.assertEqual(discovery.backlog_fill(max_items=1), [], "worker 有活干时不补位")
         q = json.loads((self.root / "_audit" / "discovery-deferred.json").read_text(encoding="utf-8"))
         self.assertEqual(len(q), 1, "顺延队列原样不动")
+
+
+class TestWorkerCadence(unittest.TestCase):
+    """v9.0.35 每日深研 3 跑 → 6 跑、问题发现一天两次，每个时刻两路并行——
+    cron 清单自身的一致性与并发槽位（零 LLM、不碰 hermes、不碰生产数据域）。"""
+
+    @staticmethod
+    def _minutes(schedule):
+        minute, hour, *_rest = schedule.split()
+        return int(hour) * 60 + int(minute)
+
+    def test_six_worker_runs_are_an_hour_apart_and_all_expected_by_the_monitor(self):
+        from topic_pipeline import cron
+        import workbench_monitor
+        jobs = {name: schedule for name, schedule, *_ in cron.V8_CRON_JOBS}
+        self.assertEqual(len(cron.DAILY_WORKER_SLOTS), 6)
+        starts = []
+        for name, schedule, *_ in cron.DAILY_WORKER_SLOTS:
+            self.assertEqual(jobs.get(name), schedule, "a 路时刻须原样进安装清单")
+            self.assertEqual(schedule.split()[2:], ["*", "*", "*"], "每日 job 的表达式须是「分 时 * * *」")
+            starts.append(self._minutes(schedule))
+        starts.sort()
+        # cron 脚本墙 3600s：两跑起点至少隔 60 分钟（含跨午夜），否则后一跑会撞上前一跑的墙
+        gaps = [b - a for a, b in zip(starts, starts[1:])] + [starts[0] + 1440 - starts[-1]]
+        self.assertTrue(all(g >= 60 for g in gaps), (starts, gaps))
+        self.assertEqual(jobs["lc-topic-discover-pm"], "40 20 * * *")
+        # 监控的期望表必须覆盖安装清单里的每一个 job：漏了，新 job 没装时没人报；多了，装好之前天天误报
+        self.assertTrue({name for name, *_ in cron.V8_CRON_JOBS} <= set(workbench_monitor.V8_CRON_EXPECTED),
+                        set(name for name, *_ in cron.V8_CRON_JOBS) - set(workbench_monitor.V8_CRON_EXPECTED))
+        for name in cron.DAILY_WORKER_JOBS + ("lc-topic-discover", "lc-topic-discover-pm"):
+            self.assertIn("topic_pipeline.py", cron.JOB_COMMANDS[name])
+
+    def test_b_lane_starts_five_minutes_after_its_a_lane(self):
+        """b 路错后 5 分钟：a 路先把队首课题的每课题锁拿到手，b 路排到时看见锁忙就取下一个。"""
+        from topic_pipeline import cron
+        jobs = {name: schedule for name, schedule, *_ in cron.V8_CRON_JOBS}
+        wrappers = {wrapper for _name, _schedule, wrapper, _comment in cron.V8_CRON_JOBS}
+        self.assertEqual(len(cron.DAILY_WORKER_JOBS), 12, "六个时刻 × 两路")
+        for name, schedule, wrapper, _comment in cron.DAILY_WORKER_SLOTS:
+            self.assertEqual(self._minutes(jobs[f"{name}-b"]) - self._minutes(jobs[name]), 5, name)
+            self.assertIn(wrapper.replace(".sh", "_b.sh"), wrappers, "b 路有自己的 wrapper 与日志")
+        self.assertEqual(cron._shift("30 2 * * *", 5), "35 2 * * *")
+        self.assertEqual(cron._shift("0 6 * * *", 5), "5 6 * * *")
+
+    def test_second_lane_takes_the_second_slot_and_a_third_is_skipped(self):
+        """并发槽位：第二路拿 topic-daily-2 照常运行；槽位用满时跳过（不算失败）；
+        daily_workers 缺省 / 写坏 = 1，行为与旧版一致（一把 topic-daily 锁）。"""
+        import shutil
+        from common import file_lock
+        from topic_pipeline import daily
+        lock_dir = tempfile.mkdtemp(prefix="lc-test-locks-")
+        self.addCleanup(shutil.rmtree, lock_dir, True)
+        self.assertEqual(daily._worker_slots({}), ["topic-daily"])
+        self.assertEqual(daily._worker_slots({"daily_workers": "abc"}), ["topic-daily"])
+        self.assertEqual(daily._worker_slots({"daily_workers": 0}), ["topic-daily"])
+        self.assertEqual(daily._worker_slots({"daily_workers": 2}), ["topic-daily", "topic-daily-2"])
+        with mock.patch.dict(os.environ, {"LINSAI_LOCK_DIR": lock_dir}), \
+                mock.patch.object(daily, "_run_daily", return_value={"success": True, "ran": True}) as run:
+            two = {"daily_workers": 2}
+            with file_lock("topic-daily", blocking=False):          # a 路在跑
+                with mock.patch.object(daily, "_config", return_value=two):
+                    self.assertTrue(daily.run_daily().get("ran"), "第二路拿到第二个槽，照常运行")
+                    self.assertEqual(run.call_count, 1)
+                    with mock.patch.object(daily, "_config", return_value={}):
+                        skipped = daily.run_daily()
+                    self.assertIn("跳过", skipped.get("skipped", ""), skipped)
+                    self.assertTrue(skipped.get("success"), "跳过不是失败")
+                    self.assertEqual(run.call_count, 1, "并发上限 1：a 路在跑，后来者跳过")
+            with file_lock("topic-daily", blocking=False), file_lock("topic-daily-2", blocking=False):
+                with mock.patch.object(daily, "_config", return_value=two):
+                    skipped = daily.run_daily()
+                self.assertIn("2 个并发槽位", skipped.get("skipped", ""), skipped)
+                self.assertEqual(run.call_count, 1, "两个槽都占着：第三路跳过")
 
 
 if __name__ == "__main__":

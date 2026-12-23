@@ -33,13 +33,21 @@ MONITOR_STATE = PROJECT_ROOT / "memory" / "workbench-monitor.json"
 
 # v8 cron 对账基准（与 topic_pipeline/cron.py、设计文档 §6 一致）
 V8_CRON_EXPECTED = [
-    "lc-topic-daily-night",  # v9.0.24：凌晨第三跑（02:30，任务分散用凌晨空闲窗口）
+    "lc-topic-daily-night",  # v9.0.24：凌晨跑（02:30，任务分散用凌晨空闲窗口）
+    "lc-topic-daily-dawn",   # v9.0.35：清晨跑（06:00）
     "lc-topic-daily",
-    "lc-topic-daily-pm",  # v9.0.21：下午第二跑（与 09:30 同入口，队列空秒退）
+    "lc-topic-daily-noon",   # v9.0.35：午间跑（13:00）
+    "lc-topic-daily-pm",  # v9.0.21：下午跑（与 09:30 同入口，队列空秒退）
+    "lc-topic-daily-evening",  # v9.0.35：晚间跑（21:00）
+    # v9.0.35：每个时刻错后 5 分钟的 b 路，抢第二个并发槽位（workbench.json 的 daily_workers）
+    "lc-topic-daily-night-b", "lc-topic-daily-dawn-b", "lc-topic-daily-b",
+    "lc-topic-daily-noon-b", "lc-topic-daily-pm-b", "lc-topic-daily-evening-b",
     "lc-workbench-monitor",
     "lc-kb-sync", "lc-kb-distill", "lc-kb-distill-pm",
     "lc-topic-input",   # v8.0.165：每日输入链（取代 lc-weekend-input×10）
     "lc-topic-discover",  # v8.0.166：每日问题发现（语义发现）
+    "lc-topic-discover-pm",  # v9.0.35：问题发现晚间一跑（一天两次）
+    "lc-topic-rank",  # v9.0.35：课题相对排行（质量标尺，周一 / 周四）
     "lc-daily-backup", "lc-zcode-worker",
 ]
 KICKOFF_STALL_DAYS = 3

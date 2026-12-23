@@ -61,6 +61,9 @@ from topic_pipeline import (  # noqa: E402
 # 修复链，不是新交付；新交付自身由 test_topic_pipeline / test_delivery_review 覆盖。
 _LEGACY_DIVE_STEPS = ["background", "problem", "scheme"]
 
+# v9.0.35：物理审读两个挂点的原函数——夹具在 setUp 里把它们换成空操作，TestDailyPhysicsReview 再换回来
+_ORIG_REVIEW_HOOKS = {"_review_after_pass": daily._review_after_pass, "_review_fill": daily._review_fill}
+
 
 def _legacy_dive(tid, **kwargs):
     kwargs.setdefault("steps", _LEGACY_DIVE_STEPS)
@@ -103,6 +106,18 @@ class _FixtureBase(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
         self.addCleanup(shutil.rmtree, lock_dir, True)
+        # v9.0.35：物理审读的两个挂点在本文件整体停掉——本文件的用例验的是深研—验收—修复—仲裁这条链
+        # （有的按 runner 的调用序列逐项断言），不该因为生产开关、或某个用例整体改写了 _config 而多出
+        # critic 调用。审读本身见 test_quality_yardstick 与本文件的 TestDailyPhysicsReview（换回原函数）。
+        for name, ret in (("_review_after_pass", ""), ("_review_fill", {"results": []})):
+            hook = mock.patch.object(daily, name, return_value=ret)
+            hook.start()
+            self.addCleanup(hook.stop)
+        # 并发槽位读生产配置（workbench.json）：钉成单路，结论不随生产开关变化（两路并行见 test_flow_unblocked）
+        _prod_config = daily._config
+        cfg_patch = mock.patch.object(daily, "_config", side_effect=lambda: {**_prod_config(), "daily_workers": 1})
+        cfg_patch.start()
+        self.addCleanup(cfg_patch.stop)
         # 安全网：文献核实不打网络、不写生产的标识符缓存。v8.0.179 起「修正」会对没有标识符的条目
         # 按标题检索——此前只有「不一致」才发请求，不少用例没打桩检索函数。这里一律按「查询失败」处理。
         from topic_pipeline import refcheck as _refcheck
@@ -2176,6 +2191,50 @@ class TestDeepDiveConcurrency(_FixtureBase):
         self.assertTrue(out.get("success"), out)
 
 
+class TestDailyPhysicsReview(_FixtureBase):
+    """v9.0.35：达标后顺带做物理审读（只记录不拦截）。worker 在每课题锁里调它，而 flock 不可重入——
+    审读必须复用调用方的锁。2026-12-23 实测：首版让审读自己再拿一次锁，这条路径永远「锁忙」，
+    生产上一次都不会审（队列空时的补审在锁外，不受影响，所以只看干跑发现不了）。"""
+
+    def setUp(self):
+        super().setUp()
+        for name, fn in _ORIG_REVIEW_HOOKS.items():          # 换回真挂点
+            hook = mock.patch.object(daily, name, fn)
+            hook.start()
+            self.addCleanup(hook.stop)
+
+    def test_after_pass_review_reuses_the_topic_lock_held_by_the_worker(self):
+        tid = self._register(slug="daily-review")["topic_id"]
+        seen = []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            seen.append(profile)
+            if profile == "critic":
+                target = Path(tstate.topic_dir(tid)) / "05_review" / "physics-review.md"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("审读结论：需核对 1 处（严重 0、一般 1）\n\n## 逐条发现\n" + "位置与依据。" * 40,
+                                  encoding="utf-8")
+                return {"success": True, "output": "", "error": "", "elapsed_s": 0.1}
+            return base(profile, prompt, timeout)
+
+        def judge(system, user):
+            return {"verdict": "pass", "scores": {k: 5 for k in arbiter._DIMS}, "gaps": [], "suggestions": [],
+                    "reason": "可开工"}
+
+        cfg = {**daily._config(), "physics_review_enabled": True, "physics_review_fill": False,
+               "daily_fill_budget": False}
+        with mock.patch.object(daily, "_config", return_value=cfg):
+            out = daily.run_daily(runner=runner, llm_fn=judge, gate=True)
+        r = out["results"][0]
+        self.assertTrue(r["check"]["exit_passed"], r)
+        self.assertEqual(seen[-1], "critic", "达标之后接着审读")
+        self.assertIn("需核对 1 处", r["physics_review"], r)
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual((rec["physics_review"]["status"], rec["physics_review"]["total"]), ("ok", 1), rec)
+        self.assertEqual(rec["stage"], "ready", "审读有意见也不影响晋级")
+
+
 class TestForcedRepair(_FixtureBase):
     """人工触发的修复（--repair）：不受挂起标记与补齐次数限制；目录冲突仍然拦。"""
 
@@ -2284,7 +2343,7 @@ class TestOverview(_FixtureBase):
         table = text.split("## 一、达标可用", 1)[1].split("## 二、", 1)[0]
         bad = text.split("## 二、已产出、不达标", 1)[1].split("## 三、", 1)[0]
         self.assertIn(f"`{ids[0]}`", table)
-        self.assertIn("| 方案 | 文献核实 | 仲裁 | 报告 |", text)
+        self.assertIn("| 方案 | 文献核实 | 仲裁 | 审读 | 排行 | 报告 |", text)
         self.assertIn("✓ pass", table)
         self.assertIn(f"`{ids[1]}`", bad, "仲裁 weak 的列在不达标表里")
         self.assertIn("出口仲裁 weak（1 条缺口）", bad)

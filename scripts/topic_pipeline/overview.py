@@ -24,7 +24,8 @@ from typing import Any, Dict, List, Optional
 
 from common import load_json, now_utc
 
-from . import acceptance, arbiter, constants as _C, daily, deep_research, gap_repair, refcheck, snapshot, state
+from . import (acceptance, arbiter, constants as _C, daily, deep_research, gap_repair, physics_review,
+               ranking, refcheck, snapshot, state)
 
 OVERVIEW_NAME = "启动包总览.md"
 
@@ -319,6 +320,9 @@ def collect() -> Dict[str, Any]:
             # 参考文献核实（v8.0.171，--refcheck / 达标后自动）：一致 / 不一致 / 未核实
             "refcheck": refcheck.summary_line(refcheck.read_report(tdir).get("summary") or {}),
             "arbitral": dict(a, fresh=fresh),
+            # v9.0.35 质量标尺：物理审读（只记录不拦截）与同批相对排行
+            "review": physics_review.summary_line(rec),
+            "rank": ranking.rank_cell(rec),
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
     disc = _latest_discovery()
@@ -356,6 +360,16 @@ def collect() -> Dict[str, Any]:
                    "arbitral_gate": bool(cfg.get("arbitral_gate", True)),
                    "arbitral_limit": gap_repair.arbitral_repair_limit()},
     }
+
+
+def _yardstick_line(rows: List[Dict[str, Any]]) -> str:
+    """质量标尺一行（v9.0.35）：物理审读的覆盖与同批相对排行的进度。"""
+    reviewed = [r for r in rows if not str(r.get("review") or "").startswith("—")]
+    flagged = [r for r in reviewed if str(r.get("review")).startswith("⚠")]
+    ranked = [r for r in rows if str(r.get("rank") or "—") != "—"]
+    return (f"**质量标尺**　｜　物理审读：已审 {len(reviewed)} / {len(rows)}，需核对 {len(flagged)} 个"
+            f"　｜　相对排行：已排 {len(ranked)} / {len(rows)}（`_audit/课题排行.md`）——判官六维量的是"
+            "「信息完整、可开工」，这两项量的是物理是否可靠、同批之间的高下；都是模型意见，不参与晋级")
 
 
 def _quota_views(data: Dict[str, Any]) -> tuple:
@@ -417,19 +431,20 @@ def render(d: Dict[str, Any]) -> str:
         f"**达标可用 {len(ok)} 个**　｜　已产出、不达标 {len(bad)} 个"
         + (f"（做达标合计约 {total_fix} 分钟模型时间）" if total_fix else "")
         + f"　｜　候选待深研 {n_q} 个　｜　深研中 / 待补 {n_k} 个　｜　问题发现顺延队列 {n_dq} 条" + arb_line,
+        *([_yardstick_line(ok)] if ok else []),
         "",
         "## 一、达标可用",
         "",
     ]
     if ok:
-        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 仲裁 | 报告 |",
-                 "|---|------|-----------|---------:|---------:|------|------|------|------|"]
+        lines += ["| # | 课题 | 一句话问题 | 实引论文 | 报告字数 | 方案 | 文献核实 | 仲裁 | 审读 | 排行 | 报告 |",
+                 "|---|------|-----------|---------:|---------:|------|------|------|------|------|------|"]
         for i, r in enumerate(ok, 1):
             rel = f"research_topics/{r['stage']}/{r['topic_id']}/topic-report.md"
             scheme = "v8 原生" if r["scheme_native"] else "v7 迁移稿"
             lines.append(f"| {i} | {_cell(r['title'], 44)}<br>`{r['topic_id']}` | {_cell(r['problem'], 110)} | "
                          f"{r['papers']} | {r['chars']} | {scheme} | {r['refcheck'] or '未核实'} | "
-                         f"{_arb_cell(r)} | [报告]({rel}) |")
+                         f"{_arb_cell(r)} | {r.get('review') or '—'} | {r.get('rank') or '—'} | [报告]({rel}) |")
     else:
         lines.append("（暂无）")
     lines += ["", "## 二、已产出、不达标", ""]

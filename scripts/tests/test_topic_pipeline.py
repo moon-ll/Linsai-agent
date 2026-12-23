@@ -64,6 +64,17 @@ class TopicPipelineBase(unittest.TestCase):
         locks = mock.patch.dict(os.environ, {"LINSAI_LOCK_DIR": str(Path(self._tmp.name) / "locks")})
         locks.start()
         self.addCleanup(locks.stop)
+        # v9.0.35：物理审读的两个挂点在本文件整体停掉（审读见 test_quality_yardstick）——本文件的用例
+        # 验的是注册 / 深研 / 调度 / 发现这条链，runner 不认 critic，结论不该因生产开关或多出的调用而变。
+        for name, ret in (("_review_after_pass", ""), ("_review_fill", {"results": []})):
+            hook = mock.patch.object(daily, name, return_value=ret)
+            hook.start()
+            self.addCleanup(hook.stop)
+        # 并发槽位读生产配置（workbench.json）：钉成单路（两路并行见 test_flow_unblocked）
+        _prod_config = daily._config
+        cfg_patch = mock.patch.object(daily, "_config", side_effect=lambda: {**_prod_config(), "daily_workers": 1})
+        cfg_patch.start()
+        self.addCleanup(cfg_patch.stop)
         self.addCleanup(self._teardown)
 
     def _teardown(self):
