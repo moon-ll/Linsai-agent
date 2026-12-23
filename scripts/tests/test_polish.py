@@ -686,6 +686,23 @@ class TestOverviewPolish(_Base):
         self.assertIn("✓ 保留（2 条建议）", text)
         self.assertIn("精修：保留 1 / 回滚 0 / 未改动 0，待精修 0 个", text)
 
+    def test_overview_does_not_mark_stock_packages_without_deliveries_as_todo(self):
+        """v9.0.41：没有两份交付的旧式存量包按设计不进精修（polish.status 同一判据）——总览此前照样标「待精修」，
+        首夜写着「待精修 46 个」，其中 18 个永远不会被精修。"""
+        tid = self._ready_pkg(slug="ov-c", problem="课题壬：瞬态关联强度能否由圆二色读出")
+        # 照实物的样子做：拿掉两份交付再送审一次（新交付不设独立晋级门，没有它们照样达标），判官仍留 2 条建议
+        tdir = Path(tstate.topic_dir(tid))
+        for rel in (_REPORT_REL, _SUPP_REL):
+            (tdir / rel).unlink()
+        # 对已在 ready 的包再跑 check_topic 只是人工复检预览、不写仲裁记录——照精修复核那样写一份新记录
+        from topic_pipeline import exit_review
+        arb = exit_review.arbitrate_into(tid, acceptance.check_topic(tid, count_failures=False), True,
+                                         _judge(_SUGGESTIONS))
+        self.assertEqual(arb["verdict"]["arbitration"]["verdict"], "pass", arb.get("verdict", {}).get("arbitration"))
+        d = overview.collect()
+        self.assertEqual((d["ready"][0]["passed"], d["ready"][0]["polish"]), (True, "—（存量包）"))
+        self.assertIn("待精修 0 个", overview.render(d))
+
     def test_agent_time_is_attributed_to_polish_and_review(self):
         from datetime import datetime, timedelta, timezone
         since = (datetime.now(timezone.utc) - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")

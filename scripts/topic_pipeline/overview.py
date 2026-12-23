@@ -325,8 +325,11 @@ def collect() -> Dict[str, Any]:
             "review": physics_review.summary_line(rec),
             "rank": ranking.rank_cell(rec),
             # v9.0.36 精修：判官留了建议、还没精修过的达标包标「待精修」（只按状态与建议条数估，不逐包复判）
-            "polish": polish.cell(rec, todo=bool(a.get("suggestions")) and not rec.get("polish")
-                                  and not rec.get("needs_human")),
+            # v9.0.41：没有两份交付的旧式存量包按设计不进精修（与 polish.status 同一判据）——此前也标成「待精修」，
+            # 首夜总览写着「待精修 46 个」，其中 18 个永远不会被精修
+            "polish": (polish.cell(rec, todo=bool(a.get("suggestions")) and not rec.get("polish")
+                                   and not rec.get("needs_human"))
+                       if rec.get("polish") or arbiter.has_delivery(tdir) else "—（存量包）"),
             "polish_status": str((rec.get("polish") or {}).get("status") or ""),
         })
     ready.sort(key=lambda r: (not r["passed"], r["topic_id"]))
