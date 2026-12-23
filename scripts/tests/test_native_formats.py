@@ -4557,5 +4557,72 @@ class TestDedupeGuard(_FixtureBase):
         self.assertIn("A4 由过变不过", res.get("rolled_back", ""), res)
 
 
+class TestRepairResumesInterrupted(_FixtureBase):
+    """v9.0.38：人工修复（--repair）先续完被墙时掐断、标记「待续」的步骤。
+
+    2026-12-24 实况：general-high-harmonic-generation-20261222 的补充材料步被墙时掐断，当晚 --repair all
+    只修机械缺口就把它放行到 ready——十三项不查两份交付，包缺着补充材料（监控报「新交付不齐」）。
+    """
+
+    def _interrupted_pkg(self, slug="resume-a"):
+        """四步产物齐全、补充材料被墙时掐断（标记待续）的包。"""
+        tid = self._register(title="续研测试课题", slug=slug,
+                             problem="续研测试课题：补充材料被墙时掐断后能否续完再放行")["topic_id"]
+        runner = self._mock_runner(tid)
+
+        def through_report(profile, prompt, timeout=900):
+            return "B5 补充材料撰写" in prompt and {"success": True, "output": "", "error": "", "elapsed_s": 0.1} \
+                or runner(profile, prompt, timeout)
+        _legacy_dive(tid, runner=through_report)
+        deep_research.deep_dive(tid, steps=["report"], runner=through_report)
+        tdir = Path(tstate.topic_dir(tid))
+        self.assertTrue((tdir / "research-report.md").exists())
+        self.assertFalse((tdir / "research-report-supplement.md").exists())
+        assemble.assemble_report(tid)
+        with tstate.state_lock():
+            data = tstate.load_state()
+            tstate.upsert_topic(data, tid, {"deep_dive_interrupted": {
+                "at": "2026-12-23T08:21:37Z", "reason": "墙内预算用尽", "pid": os.getpid(),
+                "pending": ["supplement"], "ran": 4}})
+            tstate.save_state(data)
+        return tid
+
+    def test_repair_resumes_the_pending_step_before_judging(self):
+        tid = self._interrupted_pkg()
+        seen = []
+        base = self._mock_runner(tid)
+
+        def runner(profile, prompt, timeout=900):
+            seen.append(prompt)
+            return base(profile, prompt, timeout)
+        import io
+        from topic_pipeline import cli
+        with mock.patch.object(deep_research, "run_hermes", runner), \
+                mock.patch.object(snapshot, "commit_topics", return_value={"ok": True, "files": []}), \
+                contextlib.redirect_stdout(io.StringIO()) as buf:
+            rc = cli._repair_one(tid, dry_run=False)
+        self.assertEqual(rc, 0, buf.getvalue())
+        self.assertEqual(len(seen), 1, "只续做缺的那一步")
+        self.assertIn("B5 补充材料撰写", seen[0])
+        tdir = Path(tstate.topic_dir(tid))
+        self.assertTrue((tdir / "research-report-supplement.md").exists(), "补充材料补上了")
+        rec = tstate.get_topic(tstate.load_state(), tid)
+        self.assertEqual((rec["stage"], rec.get("deep_dive_interrupted")), ("ready", None), "中断标记清掉")
+        self.assertIn("续研被墙时掐断的步骤: supplement", buf.getvalue())
+
+    def test_dry_run_only_previews(self):
+        tid = self._interrupted_pkg(slug="resume-b")
+        import io
+        from topic_pipeline import cli
+        with mock.patch.object(deep_research, "run_hermes", side_effect=AssertionError("干跑不得派活")), \
+                contextlib.redirect_stdout(io.StringIO()) as buf:
+            rc = cli._repair_one(tid, dry_run=True)
+        self.assertEqual(rc, 0)
+        self.assertIn("将续研被墙时掐断的步骤: supplement", buf.getvalue())
+        # 不先续这一步的话，干跑只会说「无需修复」——十三项不查交付件，这正是漏洞所在
+        self.assertIn("无需修复", buf.getvalue())
+        self.assertFalse((Path(tstate.topic_dir(tid)) / "research-report-supplement.md").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

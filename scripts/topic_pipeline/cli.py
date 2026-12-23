@@ -164,6 +164,7 @@ def _repair_one_body(tid: str, dry_run: bool, arbitral: bool = False,
                      optimize_rounds: Optional[int] = None) -> int:
     """_repair_one 的实体（持锁由调用方负责）。"""
     from . import exit_review, gap_repair, overview, snapshot
+    _resume_interrupted(tid, dry_run)          # v9.0.38：墙时掐断、标记「待续」的步骤先做完
     chk = acceptance.check_topic(tid, dry_run=dry_run, count_failures=False)
     if not chk.get("success"):
         print("✗", chk.get("error"))
@@ -210,6 +211,35 @@ def _repair_one_body(tid: str, dry_run: bool, arbitral: bool = False,
     elif sc.get("error"):
         print(f"  ✗ 生产数据未提交（须人工补提交）: {sc['error']}")
     return 0 if passed else 1
+
+
+def _resume_interrupted(tid: str, dry_run: bool) -> None:
+    """v9.0.38：包里还留着「墙内预算掐断、待续」的步骤 → 先按补齐模式续完（只做缺的那一步）。
+
+    机械十三项不查两份交付。2026-12-24 实况：general-high-harmonic-generation-20261222 的补充材料步被墙时
+    掐断（标记「中断待续」），当晚 `--repair all` 只修了机械缺口就把它放行到 ready——缺补充材料，监控报
+    「新交付不齐」。每日 worker 走的是 deep_dive 的补齐模式所以没事，人工修复入口漏了这一步。
+    """
+    from . import deep_research
+    rec = state.get_topic(state.load_state(), tid) or {}
+    info = rec.get("deep_dive_interrupted")
+    pending = ([s for s in (info.get("pending") or []) if s in deep_research.STEP_PROFILE_MAP]
+               if isinstance(info, dict) else [])
+    if not pending:
+        return
+    if dry_run:
+        print(f"○ (预览) {tid} 将续研被墙时掐断的步骤: {','.join(pending)}")
+        return
+    print(f"◐ {tid} 续研被墙时掐断的步骤: {','.join(pending)}")
+    res = deep_research.deep_dive(tid, usage_tag="修复")
+    for e in res.get("steps_run") or []:
+        if isinstance(e, dict) and e.get("profile"):
+            err = str(e.get("error") or "")[:100]
+            print(f"    {'✗' if err else '✓'} {e.get('step')}（{round(float(e.get('elapsed_s') or 0))} 秒）"
+                  + (f"：{err}" if err else ""))
+    left = list(res.get("gaps") or []) or list((res.get("interrupted") or {}).get("pending") or [])
+    if left:
+        print(f"    ◐ 仍未完成: {','.join(left)}（标记保留，留给下一跑）")
 
 
 def _repair_targets() -> List[Tuple[str, List[str]]]:
