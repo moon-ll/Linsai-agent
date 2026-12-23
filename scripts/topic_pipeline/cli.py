@@ -576,7 +576,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         res = run_daily(dry_run=args.dry_run)
         print("✓" if res.get("success") else "✗", res.get("summary") or res.get("skipped") or res.get("error", ""))
         for r in res.get("results", []):
-            print(f"  ◐ {r['topic_id']} 深研gaps={r['deep_dive'].get('gaps', [])}")
+            # v9.0.39：精修项与跳过项没有深研记录——此前直接下标，做过精修的一路收尾必崩（数据已提交，但以非 0 退出收场）
+            dd = r.get("deep_dive")
+            if dd:
+                print(f"  ◐ {r['topic_id']} 深研gaps={dd.get('gaps', [])}")
         # v8.0.163：生产数据快照提交结果——失败则非 0 退出，让 cron 失败流看见
         sc = res.get("snapshot_commit") or {}
         if sc.get("commit"):

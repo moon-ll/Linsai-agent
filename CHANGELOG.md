@@ -1,5 +1,17 @@
 # 变更记录
 
+## v9.0.39 - 2026-12-24 每日 worker 做完精修后收尾必崩（结果条目没有深研记录）
+- **现象**：新节奏首跑（12-24 02:30 / 02:35）两路都在最后一步以 `KeyError: 'deep_dive'` 崩溃退出——`--daily` 的逐条打印
+  对每条结果直接取 `r['deep_dive']`，而 v9.0.36 的精修项（做成、延后、锁忙跳过都一样）没有这个键。数据不受影响
+  （快照提交在打印之前：`233f3fd40`、`a8e1bbf2f` 都在），但 cron 失败流里每一做过精修的路都算失败，
+  「agent 运行出错」那几行也不会再打印。
+- **修改**：`cli.py` 改为有深研记录才打印这一行；`test_polish.py` 新增
+  `test_daily_cli_survives_entries_without_a_dive_record`（经 `cli.main(["--daily"])` 走到收尾打印，覆盖做成与延后两种
+  精修项；对着修前的 `cli.py` 跑复现同一个 KeyError）。
+- **教训**：v9.0.36 的用例只走到 `daily.run_daily`，没走到 `cli.main` 的收尾——worker 新增一种结果条目时，
+  入口的逐条打印也要走到。
+- **验证**：新用例 1/1；全量 `self_test --module` 在独立工作副本上跑，结果记于本条末尾。
+
 ## v9.0.38 - 2026-12-24 人工修复先续完被墙时掐断的步骤（否则包会缺着交付件被放行）
 - **背景（2026-12-24 凌晨，存量修复带出来）**：`general-high-harmonic-generation-20261222` 在 12-23 08:21 被墙内预算
   掐断——补充材料步标记「中断待续」（`deep_dive_interrupted.pending = [supplement]`）。当晚 `--repair all` 只修了

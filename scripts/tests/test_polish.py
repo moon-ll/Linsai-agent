@@ -609,6 +609,40 @@ class TestDailyHooks(_Base):
         self.assertNotIn("run_failed", out2, "回滚不是运行失败")
         self.assertIn("⚠ 精修回滚", out2["summary"])
 
+    def test_daily_cli_survives_entries_without_a_dive_record(self):
+        """2026-12-24 实况：两路 worker 都在收尾打印处崩（KeyError: 'deep_dive'）——精修项的结果里没有
+        深研记录（做成、延后都一样），而 `--daily` 的逐条打印直接下标。数据已在崩溃前提交，但每一路都以
+        非 0 退出收场。此前用例只走到 run_daily，没走到 cli.main 的收尾。"""
+        cfg = {"daily_fill_budget": False, "daily_workers": 1, "physics_review_enabled": False}
+        real = daily.run_daily
+
+        def via_cli(runner, *extra):
+            with contextlib.ExitStack() as st:
+                st.enter_context(mock.patch.object(daily, "_config", return_value=cfg))
+                snap = st.enter_context(mock.patch.object(daily, "snapshot"))
+                snap.commit_topics.return_value = {"ok": True, "skipped": "测试"}
+                st.enter_context(mock.patch.object(
+                    daily, "run_daily",
+                    side_effect=lambda dry_run=False: real(dry_run=dry_run, runner=runner, llm_fn=_judge(), gate=True)))
+                for p in extra:
+                    st.enter_context(p)
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = cli.main(["--daily"])
+            return rc, out.getvalue()
+
+        kept = self._ready_pkg(slug="hook-cli", problem="课题庚：瞬态关联强度能否由谐波谱读出")
+        seen = []
+        rc, text = via_cli(self._polish_runner(kept, seen))
+        self.assertEqual((rc, [n for _p, _m, n in seen]), (0, ["精修"]), text)
+        self.assertIn("✓ 精修保留", text)
+        deferred = self._ready_pkg(slug="hook-cli2", problem="课题辛：瞬态自旋织构能否由谐波圆二色读出")
+        # 墙时够起一步（≥ 300 秒）、不够起一次精修（< 1800 秒）→ 延后项同样没有深研记录
+        rc, text = via_cli(self._polish_runner(deferred, []),
+                           mock.patch.object(daily, "_make_budget", return_value=_Budget(600)))
+        self.assertEqual(rc, 0, text)
+        self.assertIn("留给下一跑", text)
+
     def test_after_pass_review_waits_for_polish(self):
         tid = self._ready_pkg(slug="hook-review", problem="课题戊：能否用圆二色读出瞬态自旋织构")
         runner = self._polish_runner(tid, [])
