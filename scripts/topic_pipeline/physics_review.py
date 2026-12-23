@@ -37,9 +37,11 @@ from .card import append_card_event
 
 #: 审读意见在课题目录里的位置（相对课题目录）
 REVIEW_REL = "05_review/physics-review.md"
-#: 一次审读的标称超时与墙内估算（秒）。估算只用于「还够不够起这一步」
-REVIEW_TIMEOUT_S = 1500
-REVIEW_ESTIMATE_S = 720
+#: 一次审读的标称超时与墙内估算（秒）。估算只用于「还够不够起这一步」；超时另按剩余墙时压（WallBudget.clamp）。
+#: v9.0.40 首夜实况（12-24）：4 次尝试 3 次不出件——出件的那次用了 1293 秒（当时估 720），两次跑满 1500 秒
+#: 被掐断时审读件还没写。超时给到提示词里的时间预算，估算按出件那次留余量。
+REVIEW_TIMEOUT_S = 2400
+REVIEW_ESTIMATE_S = 1500
 #: 审读件至少要有这么多字节才算产出（空壳文件不算）
 REVIEW_MIN_BYTES = 200
 #: 审读用的 profile：critic 跑的是 GLM，写方案的 writer 跑的是 MiniMax——审读者与写作者不是同一个模型
@@ -52,21 +54,45 @@ _MAJOR_RE = re.compile(r"一般\s*(\d+)")
 
 
 def build_prompt(topic_id: str, tdir: Path) -> str:
-    """审读派活提示词。产物契约：只写一个文件，首行是机器可读的结论行。"""
-    files = [
+    """审读派活提示词。产物契约：只写一个文件，首行是机器可读的结论行。
+
+    v9.0.40 改成有序步骤：首夜 4 次尝试 3 次不出件——超时的那次核验（联网检索、数值复算）做了 25 分钟、
+    文件留到最后才写；另一次一口气读完 82 KB 的补充材料归档稿，上下文撑满，模型第二次调用只吐出几个字
+    就以 length 收场。「先落盘」原先只是【纪律】里的一条，没人照做；现在它是有先后顺序的第 2 步，
+    首行先写「进行中」——被掐断时留下的稿子不会被读成「未发现实质问题」。
+    """
+    core = [
         ("问题定位", tdir / "02_problem" / "problem.md"),
         ("方案主报告", tdir / "03_scheme" / "scheme.md"),
+    ]
+    extra = [
+        ("方案补充材料", tdir / arbiter.SUPPLEMENT_REL),
         ("主报告", tdir / arbiter.MAIN_REPORT_REL),
         ("补充材料", tdir / arbiter.MAIN_SUPPLEMENT_REL),
     ]
-    listed = "\n".join(f"- {label}：{path}" for label, path in files if path.exists())
+    listed = "\n".join(f"- {label}：{path}" for label, path in core if path.exists())
+    more = "\n".join(f"- {label}：{path}" for label, path in extra if path.exists())
     return (
         f"你是课题启动包的独立物理审读人。课题目录：{tdir}\n"
         f"课题：{topic_id}\n\n"
         "启动包已通过机械验收与出口仲裁——那两道门查的是信息是否完整、方案是否可操作。"
         "你要查的是它们不查的：**方案里的物理本身对不对**。\n\n"
-        f"【先读】\n{listed}\n"
-        "（课题目录里其余文件按需查阅：文献地图、笔记、references.bib、知识库方法页。）\n\n"
+        "【按顺序做】\n"
+        f"1. 读两份核心稿：\n{listed}\n"
+        f"2. 读完立刻新建审读件并落盘（路径见【产物】）：首行先写「审读结论：进行中（已核 0/6 项）」，"
+        "下面把各节标题列好。**这一步排在任何查证之前。**\n"
+        "3. 逐项核查（见下）。**每核完一项就改写一次审读件**：更新首行的进度，把这一项的发现写进去——"
+        "不要攒到最后一起写。\n"
+        "4. 六项做完后，把首行改成【产物】里两种最终结论之一，补齐「审读没覆盖到的」。\n\n"
+        f"【时间预算：共 {REVIEW_TIMEOUT_S // 60} 分钟】读与写不少于 {REVIEW_TIMEOUT_S // 60 - 15} 分钟；"
+        "查证（联网检索 + 数值复算）合计不超过 8 分钟——检索至多 3 次、复算至多 4 处。到点就停，"
+        "没查完的如实写进「审读没覆盖到的」：一份写明范围的审读，比一份没写出来的有用。\n\n"
+        "【读文件的范围】只读与你要核的数字有关的段落。\n"
+        + (f"{more}\n" if more else "")
+        + "- 大文件分段读，一次不超过 300 行。\n"
+        "- 补充材料开头若有「原方案主报告归档」「迁移稿」一类归档段，一律跳过；`*-source.md`、文献笔记、"
+        "references.bib 不通读，只在核对某个数字的出处时查。\n"
+        "- 一次读进太多内容会把上下文撑满——模型随后只会截断输出，什么也写不出来。\n\n"
         "【逐项核查】\n"
         "1. 量纲与单位：关键公式两边是否自洽；文中数值的单位是否与公式一致。\n"
         "2. 量级：对预期信号、时间尺度、能量尺度、材料参数各抽几项做量级估计（背封计算或文献基准），"
@@ -85,10 +111,11 @@ def build_prompt(topic_id: str, tdir: Path) -> str:
         "- 严重 = 会改变课题可行性或主要结论的问题（量级差两个数量级以上、判据根本测不到、"
         "循环验证、与已有工作实质重复）；一般 = 需要修正但不影响能否开工的局部问题。\n"
         "- 没有发现问题就如实写没有——不要为了显得认真而凑条目。\n"
-        "- 临时脚本写到系统临时目录、文件名带课题 ID 前缀；时间预算 20 分钟，前 10 分钟先把结论行与"
-        "逐条发现的骨架落盘，再补细节。\n\n"
-        f"【产物】只写一个文件：{tdir / REVIEW_REL}（目录不存在就新建）。格式：\n"
-        "第 1 行必须是下面两种之一（原样，供管线读取）：\n"
+        "- 临时脚本写到系统临时目录、文件名带课题 ID 前缀。\n\n"
+        f"【产物】只写一个文件：{tdir / REVIEW_REL}（目录不存在就新建）。第 1 行有三种写法：\n"
+        "进行中（第 2–3 步，核完几项就更新）：\n"
+        "    审读结论：进行中（已核 k/6 项）\n"
+        "最终结论（第 4 步，二选一，原样，供管线读取）：\n"
         "    审读结论：未发现实质问题\n"
         "    审读结论：需核对 N 处（严重 a、一般 b）\n"
         "然后依次是：\n"
@@ -125,7 +152,9 @@ def review_status(topic_id: str, tdir: Optional[Path] = None) -> Dict[str, Any]:
     """该包的审读状态：{done, fresh, review}。fresh = 审读之后稿子没改过。"""
     rec = state.get_topic(state.load_state(), topic_id) or {}
     rv = rec.get("physics_review") or {}
-    out: Dict[str, Any] = {"done": bool(rv.get("at") and rv.get("status") == "ok"), "fresh": False, "review": rv}
+    # v9.0.40：未完成稿也算审过（不自动重审——重来一遍又是二三十分钟；要重审用 --physics-review <id>）
+    out: Dict[str, Any] = {"done": bool(rv.get("at") and rv.get("status") in ("ok", "partial")),
+                           "fresh": False, "review": rv}
     if not out["done"]:
         return out
     if tdir is None:
@@ -157,7 +186,7 @@ def review_ready(now: Optional[datetime] = None, limit: int = 3,
         if budget is not None and not budget.fits(REVIEW_ESTIMATE_S):
             out["stopped_by_budget"] = True
             break
-        out["results"].append(review_topic(tid, runner=runner))
+        out["results"].append(review_topic(tid, runner=runner, budget=budget))
     return out
 
 
@@ -170,7 +199,7 @@ def _ready_at(data: Dict[str, Any], tid: str) -> str:
 
 
 def review_topic(topic_id: str, runner=None, dry_run: bool = False,
-                 force: bool = False, locked: bool = False) -> Dict[str, Any]:
+                 force: bool = False, locked: bool = False, budget=None) -> Dict[str, Any]:
     """对一个包做物理审读（只记录不拦截）。任何失败都不影响调用方的主流程。
 
     Args:
@@ -179,8 +208,10 @@ def review_topic(topic_id: str, runner=None, dry_run: bool = False,
         locked: 调用方已经持有这个课题的每课题锁（每日 worker 在锁里做「达标后顺带审读」）。
             flock 不认「同一个进程」——同一进程换一个文件描述符再拿同一把锁照样锁忙，
             所以这里必须跳过加锁，否则那条路径永远报「正被另一进程处理」、一次都不审
+        budget: 调用方的墙内账本（可选）——审读超时压到剩余墙时内，不越过这一跑的收尾提交
     Returns:
-        {topic_id, ok?, skipped?, error?, verdict_line, total, critical, major, elapsed_s}
+        {topic_id, ok?, skipped?, error?, status, verdict_line, total, critical, major, elapsed_s}
+        status = ok（首行是最终结论）/ partial（有稿子但没写完）/ failed（没出件）
     """
     rec_dir = state.topic_dir(topic_id)
     if rec_dir is None:
@@ -197,7 +228,7 @@ def review_topic(topic_id: str, runner=None, dry_run: bool = False,
         return {"topic_id": topic_id, "dry_run": True, "stale": st["done"] and not st["fresh"]}
     # 每课题锁（与 v9.0.4 同口径）：两路 worker / --repair 正在处理这个包时不审，免得读到改了一半的稿
     if locked:
-        return _review_locked(topic_id, tdir, digest, prompt, runner)
+        return _review_locked(topic_id, tdir, digest, prompt, runner, budget)
     guard = None
     try:
         guard = state.topic_lock(topic_id, blocking=False)
@@ -205,12 +236,19 @@ def review_topic(topic_id: str, runner=None, dry_run: bool = False,
     except TimeoutError:
         return {"topic_id": topic_id, "skipped": "课题正被另一进程处理，本次不审"}
     try:
-        return _review_locked(topic_id, tdir, digest, prompt, runner)
+        return _review_locked(topic_id, tdir, digest, prompt, runner, budget)
     finally:
         guard.__exit__(None, None, None)
 
 
-def _review_locked(topic_id: str, tdir: Path, digest: str, prompt: str, runner) -> Dict[str, Any]:
+def _capped_timeout(budget) -> int:
+    """审读超时压到剩余墙时内（与深研各步同口径）；账本没有 clamp（测试替身）就按标称值。"""
+    clamp = getattr(budget, "clamp", None)
+    return int(clamp(REVIEW_TIMEOUT_S)) if callable(clamp) else REVIEW_TIMEOUT_S
+
+
+def _review_locked(topic_id: str, tdir: Path, digest: str, prompt: str, runner,
+                   budget=None) -> Dict[str, Any]:
     from . import deep_research
     from .hermes_runner import run_hermes
     fn = runner or run_hermes
@@ -221,7 +259,7 @@ def _review_locked(topic_id: str, tdir: Path, digest: str, prompt: str, runner) 
         stale = target.with_name(f"physics-review.prev-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.md")
         target.replace(stale)
     try:
-        res = deep_research._call_runner(fn, REVIEW_PROFILE, prompt, REVIEW_TIMEOUT_S, "物理审读")
+        res = deep_research._call_runner(fn, REVIEW_PROFILE, prompt, _capped_timeout(budget), "物理审读")
     except Exception as e:  # noqa: BLE001 —— 审读是增益步骤
         res = {"success": False, "output": "", "error": f"{type(e).__name__}: {e}"}
     elapsed = float(res.get("elapsed_s") or 0)
@@ -235,10 +273,16 @@ def _review_locked(topic_id: str, tdir: Path, digest: str, prompt: str, runner) 
                                  "error": out["error"][:200]})
         return out
     info = parse_review(target.read_text(encoding="utf-8", errors="replace"))
+    # v9.0.40：以文件自身为准——首行是最终结论才算写完。被掐断的稿子首行还是「进行中」：
+    # 如实标成未完成稿（总览写明、不自动重审），不冒充完整审读，更不能被读成「未发现实质问题」
+    complete = info["total"] is not None
+    rec: Dict[str, Any] = {"at": state._now(), "status": "ok" if complete else "partial",
+                           "digest": digest, "elapsed_s": elapsed}
+    if not complete:
+        rec["note"] = (str(res.get("error") or "") or "会话已结束，但首行没改成最终结论")[:160]
     # status / fresh 与状态里的记录同形：调用方把返回值直接喂给 summary_line 就能得到总览那一格
-    out.update(ok=True, status="ok", fresh=True, **info)
-    _record(topic_id, tdir, dict({"at": state._now(), "status": "ok", "digest": digest,
-                                  "elapsed_s": elapsed}, **info))
+    out.update(ok=True, status=rec["status"], fresh=True, **info)
+    _record(topic_id, tdir, dict(rec, **info))
     return out
 
 
@@ -253,7 +297,7 @@ def _record(topic_id: str, tdir: Path, review: Dict[str, Any]) -> None:
     except Exception:  # noqa: BLE001
         pass
     try:
-        if review.get("status") == "ok":
+        if review.get("status") in ("ok", "partial"):
             line = summary_line({"physics_review": review})
             append_card_event(tdir / "topic-card.md", f"{state._now()} 物理审读（只记录不拦截）：{line}")
         else:
@@ -268,9 +312,12 @@ def summary_line(rec: Dict[str, Any]) -> str:
     rv = rec.get("physics_review") or {}
     if not rv:
         return "— 未审读"
-    if rv.get("status") != "ok":
+    if rv.get("status") not in ("ok", "partial"):
         return "✗ 审读未产出"
-    if rv.get("total") == 0 or (rv.get("verdict_line") or "").startswith("未发现"):
+    if rv.get("status") == "partial":
+        base = ("◐ 审读未完成" if "进行中" in (rv.get("verdict_line") or "")
+                else "◐ 已审读（结论行未解析）")
+    elif rv.get("total") == 0 or (rv.get("verdict_line") or "").startswith("未发现"):
         base = "✓ 未发现实质问题"
     elif rv.get("total") is not None:
         base = f"⚠ 需核对 {rv['total']} 处" + (f"（严重 {rv['critical']}）" if rv.get("critical") else "")
@@ -286,10 +333,15 @@ def _self_check() -> None:
     p0 = parse_review("# 审读\n审读结论: 未发现实质问题\n")
     assert (p0["total"], p0["critical"]) == (0, 0), p0
     assert parse_review("没有结论行")["total"] is None
+    assert parse_review("审读结论：进行中（已核 3/6 项）")["total"] is None, "进行中不是结论"
     assert summary_line({}) == "— 未审读"
     assert summary_line({"physics_review": {"status": "ok", "total": 0}}).startswith("✓ 未发现实质问题")
     assert "需核对 2 处（严重 1）" in summary_line({"physics_review": {"status": "ok", "total": 2, "critical": 1}})
     assert summary_line({"physics_review": {"status": "failed"}}) == "✗ 审读未产出"
+    half = {"status": "partial", "verdict_line": "进行中（已核 3/6 项）"}
+    assert summary_line({"physics_review": half}) == "◐ 审读未完成", "没写完的稿子如实标注"
+    assert REVIEW_ESTIMATE_S <= REVIEW_TIMEOUT_S
+    assert _capped_timeout(None) == REVIEW_TIMEOUT_S
     print("✓ topic_pipeline.physics_review 自检通过")
 
 

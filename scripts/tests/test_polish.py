@@ -653,7 +653,7 @@ class TestDailyHooks(_Base):
         done = {"topic_id": plain, "ok": True, "status": "ok", "fresh": True, "total": 0}
         with mock.patch.object(physics_review, "review_topic", return_value=done) as rt:
             self.assertIn("未发现实质问题", daily._review_after_pass(plain, None, runner=runner, locked=True))
-            rt.assert_called_once_with(plain, runner=runner, locked=True)
+            rt.assert_called_once_with(plain, runner=runner, locked=True, budget=None)
 
     def test_cli_polish_dry_run_and_nothing_to_do(self):
         tid = self._ready_pkg(slug="hook-cli")

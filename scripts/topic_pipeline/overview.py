@@ -369,12 +369,16 @@ def collect() -> Dict[str, Any]:
 
 def _yardstick_line(rows: List[Dict[str, Any]]) -> str:
     """质量标尺一行（v9.0.35）：物理审读的覆盖、同批相对排行的进度、精修的去向（v9.0.36）。"""
-    reviewed = [r for r in rows if not str(r.get("review") or "").startswith("—")]
-    flagged = [r for r in reviewed if str(r.get("review")).startswith("⚠")]
+    # v9.0.40：只有 ✓ / ⚠ / ◐ 开头的格子算审过——「✗ 审读未产出」此前也被算进「已审」
+    cells = [str(r.get("review") or "") for r in rows]
+    reviewed = [c for c in cells if c[:1] in ("✓", "⚠", "◐")]
+    flagged = [c for c in reviewed if c.startswith("⚠")]
+    unfinished = [c for c in reviewed if c.startswith("◐")]
     ranked = [r for r in rows if str(r.get("rank") or "—") != "—"]
     kinds = [r.get("polish_status") for r in rows if r.get("polish_status")]
     todo = sum(1 for r in rows if str(r.get("polish") or "").startswith("○"))
-    return (f"**质量标尺**　｜　物理审读：已审 {len(reviewed)} / {len(rows)}，需核对 {len(flagged)} 个"
+    return (f"**质量标尺**　｜　物理审读：已审 {len(reviewed)} / {len(rows)}（其中未写完 {len(unfinished)}），"
+            f"需核对 {len(flagged)} 个"
             f"　｜　相对排行：已排 {len(ranked)} / {len(rows)}（`_audit/课题排行.md`）"
             f"　｜　精修：保留 {kinds.count('kept')} / 回滚 {kinds.count('rolled_back')} / "
             f"未改动 {kinds.count('unchanged') + kinds.count('failed')}，待精修 {todo} 个"

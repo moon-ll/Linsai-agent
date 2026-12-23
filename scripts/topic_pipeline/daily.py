@@ -689,7 +689,7 @@ def _review_after_pass(tid: str, budget: Optional[WallBudget], runner=None, lock
             return "物理审读留给精修之后"
         if budget is not None and not budget.fits(physics_review.REVIEW_ESTIMATE_S):
             return "物理审读留给后面的跑（墙时不够）"
-        res = physics_review.review_topic(tid, runner=runner, locked=locked)
+        res = physics_review.review_topic(tid, runner=runner, locked=locked, budget=budget)
         if res.get("ok"):
             return "物理审读：" + physics_review.summary_line({"physics_review": res})
         return "物理审读未产出" if res.get("error") else ""
@@ -714,10 +714,12 @@ def _review_fill(cfg: Dict[str, Any], budget: Optional[WallBudget], runner=None)
     except Exception as e:  # noqa: BLE001 —— 增益步骤：任何异常只记录
         return {"results": [], "error": f"{type(e).__name__}: {e}"}
     done = [r["topic_id"] for r in out["results"] if r.get("ok")]
-    if done:
+    # v9.0.40：没出件的尝试也会在课题卡上记一笔——动过的课题一并提交（首夜两次都没出件，课题卡记录悬到了人工补提交）
+    touched = [r["topic_id"] for r in out["results"] if r.get("ok") or r.get("error")]
+    if touched:
         try:
             from . import overview
-            snapshot.commit_topics(done, f"topics: 物理审读（队列空闲补审）{len(done)} 个",
+            snapshot.commit_topics(touched, f"topics: 物理审读（队列空闲补审）{len(done)}/{len(touched)} 个出件",
                                    extra_paths=[str(overview.refresh_path())])
         except Exception:  # noqa: BLE001 —— 提交失败不影响审读件
             pass
@@ -732,13 +734,15 @@ def _review_line(reviews: Dict[str, Any]) -> str:
     ok = [r for r in rs if r.get("ok")]
     bad = [r for r in rs if r.get("error")]
     line = f"物理审读 {len(ok)} 个"
-    if bad:
-        line += f"、未产出 {len(bad)} 个"
     if reviews.get("stopped_by_budget"):
         line += "（墙时用尽，其余留给下一跑）"
     if ok:
         line += "：" + "；".join(
             f"{r['topic_id']} {physics_review.summary_line({'physics_review': r})}" for r in ok)
+    if bad:
+        # v9.0.40：原因写进日志行——首夜只打印了「未产出 2 个」，为什么得翻 critic 的会话库才知道
+        line += f"；未产出 {len(bad)} 个：" + "；".join(
+            f"{r['topic_id']} {str(r.get('error') or '')[:70]}" for r in bad)
     return line
 
 

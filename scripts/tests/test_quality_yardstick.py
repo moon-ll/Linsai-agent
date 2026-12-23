@@ -197,6 +197,11 @@ class TestPhysicsReview(_Base):
         self.assertIn("不改任何稿件", prompt, "只写审读意见")
         self.assertIn(str(Path(tstate.topic_dir("pk-a")) / physics_review.REVIEW_REL), prompt, "产物路径写明")
         self.assertEqual(note, "物理审读", "用途标记进计量账本")
+        # v9.0.40：先落盘是有先后顺序的一步（首夜它只是【纪律】里的一条，没人照做）；时间预算与超时同源
+        self.assertLess(prompt.index("这一步排在任何查证之前"), prompt.index("【逐项核查】"), "先落盘排在核查之前")
+        self.assertIn("审读结论：进行中（已核 k/6 项）", prompt, "进行中的首行写法给出原样")
+        self.assertIn(f"【时间预算：共 {physics_review.REVIEW_TIMEOUT_S // 60} 分钟】", prompt)
+        self.assertIn("一次不超过 300 行", prompt, "大文件分段读（首夜一次读完 82 KB 归档稿把上下文撑满）")
         rv = self._rec("pk-a")["physics_review"]
         self.assertEqual((rv["status"], rv["total"]), ("ok", 2))
         self.assertIn("需核对 2 处（严重 1）", physics_review.summary_line(self._rec("pk-a")))
@@ -243,6 +248,66 @@ class TestPhysicsReview(_Base):
             self.assertTrue(physics_review.review_topic("pk-a", runner=runner, locked=True)["ok"])
         self.assertEqual(self._rec("pk-a")["physics_review"]["status"], "ok")
 
+    def test_interrupted_draft_is_recorded_as_incomplete(self):
+        """v9.0.40 首夜：4 次审读 3 次不出件，两次是被超时掐断、文件留到最后才写。现在审读件先落盘、
+        首行写「进行中」——被掐断留下的稿子要如实标成未完成稿：不冒充完整审读，更不能被读成「未发现实质问题」；
+        也不自动重审（重来又是二三十分钟），要重审得显式 force。"""
+        self._pkg("pk-a", "2026-12-20T00:00:00Z")
+        body = "审读结论：进行中（已核 2/6 项）\n\n## 逐条发现\n\n" + "已核两处的发现。" * 30 + "\n"
+        _seen, runner = self._review_runner("pk-a", body)
+        cut = lambda profile, prompt, timeout=900, note="": runner(profile, prompt, timeout, note) | {  # noqa: E731
+            "success": False, "error": "hermes agent 超时（900s）"}
+        res = physics_review.review_topic("pk-a", runner=cut)
+        self.assertEqual((res["ok"], res["status"]), (True, "partial"), res)
+        self.assertIsNone(res["total"], "进行中不是结论")
+        st = physics_review.review_status("pk-a")
+        self.assertTrue(st["done"] and st["fresh"], "未完成稿也算审过（不自动重审）")
+        self.assertNotIn("pk-a", physics_review.review_ready()["candidates"])
+        rec = self._rec("pk-a")["physics_review"]
+        self.assertEqual((rec["status"], rec["note"]), ("partial", "hermes agent 超时（900s）"))
+        self.assertEqual(physics_review.summary_line(self._rec("pk-a")), "◐ 审读未完成")
+        card = (Path(tstate.topic_dir("pk-a")) / "topic-card.md").read_text(encoding="utf-8")
+        self.assertIn("物理审读（只记录不拦截）：◐ 审读未完成", card)
+        self.assertNotIn("未产出", card, "有稿子就不叫未产出")
+        seen2, whole = self._review_runner("pk-a", "审读结论：需核对 1 处（严重 0、一般 1）\n\n" + "依据。" * 60 + "\n")
+        skipped = physics_review.review_topic("pk-a", runner=whole)     # 不 force：已审且稿子没改 → 不重审
+        self.assertIn("已审读过", skipped.get("skipped", ""), skipped)
+        self.assertEqual(seen2, [], "没派活")
+        done = physics_review.review_topic("pk-a", runner=whole, force=True)
+        self.assertEqual((done["status"], done["total"]), ("ok", 1), "显式 force 才重审")
+
+    def test_review_timeout_is_capped_by_the_remaining_wall(self):
+        """审读超时此前是定值 1500 秒：a 路在墙时只剩 30 分钟时起了补审，审读自己可以跑到 25 分钟——再晚几分钟
+        就越过这一跑的墙，收尾的快照提交一起没了（v9.0.27 ② 对深研各步做了「压到剩余墙时内」，审读漏了）。"""
+        self._pkg("pk-a", "2026-12-20T00:00:00Z")
+
+        class _B:
+            def __init__(self, left):
+                self.left, self.clamped = left, None
+
+            def fits(self, need):
+                return True
+
+            def clamp(self, timeout_s):
+                self.clamped = min(timeout_s, self.left)
+                return self.clamped
+
+        got = []
+        whole = self._review_runner("pk-a", "审读结论：未发现实质问题\n" + "说明。" * 80 + "\n")[1]
+
+        def spy(profile, prompt, timeout=900, note=""):
+            got.append(timeout)
+            return whole(profile, prompt, timeout, note)
+
+        b = _B(1000)
+        self.assertTrue(physics_review.review_topic("pk-a", runner=spy, budget=b)["ok"])
+        self.assertEqual(got, [1000], "超时压到剩余墙时")
+        b2 = _B(9000)
+        physics_review.review_topic("pk-a", runner=spy, budget=b2, force=True)
+        self.assertEqual(got[1], physics_review.REVIEW_TIMEOUT_S, "墙时够就用标称超时")
+        physics_review.review_topic("pk-a", runner=spy, force=True)
+        self.assertEqual(got[2], physics_review.REVIEW_TIMEOUT_S, "没有账本按标称值")
+
 
 class TestDailyHooks(_Base):
     class _Budget:
@@ -263,12 +328,14 @@ class TestDailyHooks(_Base):
                 mock.patch.object(physics_review, "review_topic", return_value=done) as rt:
             self.assertIn("留给后面的跑", daily._review_after_pass("pk-a", self._Budget(physics_review.REVIEW_ESTIMATE_S - 1)))
             rt.assert_not_called()
-            line = daily._review_after_pass("pk-a", self._Budget(physics_review.REVIEW_ESTIMATE_S))
-            rt.assert_called_once_with("pk-a", runner=None, locked=False)
+            b = self._Budget(physics_review.REVIEW_ESTIMATE_S)
+            line = daily._review_after_pass("pk-a", b)
+            rt.assert_called_once_with("pk-a", runner=None, locked=False, budget=b)   # 账本传下去：超时压到剩余墙时内
             self.assertIn("需核对 2 处", line)
             fn = lambda *a, **k: None  # noqa: E731
             daily._review_after_pass("pk-a", None, runner=fn, locked=True)
-            self.assertEqual(rt.call_args.kwargs, {"runner": fn, "locked": True}, "runner 与「已持锁」原样传下去")
+            self.assertEqual(rt.call_args.kwargs, {"runner": fn, "locked": True, "budget": None},
+                             "runner 与「已持锁」原样传下去")
         with mock.patch.object(daily, "_config", return_value={}), \
                 mock.patch.object(physics_review, "review_topic", return_value={"topic_id": "pk-a", "error": "审读未产出"}):
             self.assertEqual(daily._review_after_pass("pk-a", None), "物理审读未产出")
@@ -303,18 +370,44 @@ class TestDailyHooks(_Base):
             daily._review_fill({}, None, runner=fn)
             rr.assert_called_once_with(limit=3, runner=fn, budget=None)      # 注入的 runner 贯通到补审
 
+    def test_failed_fill_reviews_are_committed_and_explained(self):
+        """v9.0.40 首夜：b 路两次补审都没出件，课题卡上的「审读未产出」记录悬到人工补提交；日志行只有
+        「未产出 2 个」，原因得翻 critic 的会话库才知道。"""
+        self._pkg("pk-a", "2026-12-20T00:00:00Z")
+        self._pkg("pk-b", "2026-12-21T00:00:00Z")
+        out = {"results": [{"topic_id": "pk-a", "error": "审读未产出：hermes agent 超时（2400s）"},
+                           {"topic_id": "pk-b", "skipped": "课题正被另一进程处理，本次不审"}],
+               "stopped_by_budget": False}
+        with mock.patch.object(physics_review, "review_ready", return_value=out), \
+                mock.patch.object(daily, "snapshot") as snap:
+            res = daily._review_fill({}, None)
+        self.assertEqual([c.args[0] for c in snap.commit_topics.call_args_list], [["pk-a"]],
+                         "动过的课题（哪怕没出件）一并提交；锁忙跳过的没动过，不提交")
+        self.assertIn("0/1 个出件", snap.commit_topics.call_args.args[1])
+        line = daily._review_line(res)
+        self.assertIn("物理审读 0 个", line)
+        self.assertIn("未产出 1 个：pk-a 审读未产出：hermes agent 超时（2400s）", line, "原因写进日志行")
+        half = {"results": [{"topic_id": "pk-c", "ok": True, "status": "partial", "fresh": True,
+                             "verdict_line": "进行中（已核 3/6 项）"}]}
+        self.assertIn("pk-c ◐ 审读未完成", daily._review_line(half), "未完成稿单独标出")
+
 
 class TestOverviewYardstick(_Base):
     def test_overview_shows_review_and_rank_columns(self):
         d = overview.collect()
-        d["ready"].append({"topic_id": "general-fake-20261223", "title": "假包", "stage": "ready", "passed": True,
-                           "failed": [], "problem": "p", "papers": 16, "chars": 10, "scheme_native": True,
-                           "refcheck": "一致 3/3", "arbitral": {"verdict": "pass", "fresh": True, "gaps": 0},
-                           "review": "⚠ 需核对 2 处（严重 1）", "rank": "2/3", "source": "daily-discovery",
-                           "created_at": "2026-12-23T00:00:00Z", "first_pass": True, "repaired": False, "related": []})
+        fake = {"topic_id": "general-fake-20261223", "title": "假包", "stage": "ready", "passed": True,
+                "failed": [], "problem": "p", "papers": 16, "chars": 10, "scheme_native": True,
+                "refcheck": "一致 3/3", "arbitral": {"verdict": "pass", "fresh": True, "gaps": 0},
+                "review": "⚠ 需核对 2 处（严重 1）", "rank": "2/3", "source": "daily-discovery",
+                "created_at": "2026-12-23T00:00:00Z", "first_pass": True, "repaired": False, "related": []}
+        d["ready"].append(fake)
+        d["ready"].append(dict(fake, topic_id="general-fake-20261224", title="没出件的",
+                               review="✗ 审读未产出", rank="—"))
+        d["ready"].append(dict(fake, topic_id="general-fake-20261225", title="没写完的",
+                               review="◐ 审读未完成", rank="—"))
         text = overview.render(d)
         for needle in ("| 审读 | 排行 |", "| 2/3 |", "需核对 2 处", "**质量标尺**",
-                       "物理审读：已审 1 / 1，需核对 1 个", "相对排行：已排 1 / 1"):
+                       "物理审读：已审 2 / 3（其中未写完 1），需核对 1 个", "相对排行：已排 1 / 3"):
             self.assertIn(needle, text)
 
 
