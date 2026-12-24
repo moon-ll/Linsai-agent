@@ -780,10 +780,11 @@ GitHub 上的 `moon-ll/Linsai-agent` 是**公开**仓库。本地 git 照旧跟�
 只动过非公开路径的提交整条跳过。
 
 - **白名单**（`PUBLIC_DIRS` / `PUBLIC_FILES`）：`scripts/` `web/` `docs/` `skills/` `.hermes/` `persona/` `references/`、
-  根目录的 `README.md` `AGENTS.md` `CHANGELOG.md` `VERSION` `.gitignore`、文献知识库 `knowledge/wiki/`（课题项目页
-  `knowledge/wiki/projects/` 除外）与 `knowledge/raw/papers/`。**其余路径一律不进 GitHub**——课题启动包、项目书，
+  根目录的 `README.md` `AGENTS.md` `CHANGELOG.md` `VERSION` `.gitignore`、文献笔记 `knowledge/wiki/`（课题项目页
+  `knowledge/wiki/projects/` 除外）。**其余路径一律不进 GitHub**——课题启动包、项目书，
   以及它们的副本与派生物（迁移审计留下的整批课题拷贝 `tmp/v8-migration-pass1-audit/`、归档课题回流
-  `knowledge/raw/projects/`、每个课题一页的项目页）、`memory/` 的状态备份、`logs/`、`outputs/` 的报告页。
+  `knowledge/raw/projects/`、每个课题一页的项目页）、`memory/` 的状态备份、`logs/`、`outputs/` 的报告页；
+  arXiv 全文的转写 `knowledge/raw/papers/` 也不进（第三方的全文，不是本项目写的东西）。
   为什么不是点名排除：v9.0.44 先排除了三处，给建出来的公开线做体检才发现副本散落在另外七处，另有一把明文密钥。
   要多公开一类，往白名单加一行，再 `--rebuild --force-push`（白名单改过之后增量同步会拒绝，直到重建）。
 - **推送只有一个出口**：`python3 scripts/github_mirror.py --sync [--dry-run]`。推送前独立核对三件事：公开线整条历史

@@ -8,7 +8,8 @@
 - **做法**（`scripts/github_mirror.py`，零 LLM）：在同一个库里维护第二条提交线 `refs/public/main`——逐个提交重放，
   树里只留白名单内的路径，说明 / 作者 / 时间原样保留，只动过非公开路径的提交跳过；推送只从这条线出发。
   - **白名单**：`scripts/ web/ docs/ skills/ .hermes/ persona/ references/`、根目录的 README / AGENTS / CHANGELOG /
-    VERSION / .gitignore、`knowledge/wiki/`（课题项目页 `projects/` 除外）、`knowledge/raw/papers/`。其余路径一律不进。
+    VERSION / .gitignore、`knowledge/wiki/`（课题项目页 `projects/` 除外）。其余路径一律不进——包括 arXiv 全文的
+    转写 `knowledge/raw/papers/`（第三方的全文，不是本项目写的东西；第一次重建时曾放行，发布后即改为不进并重建）。
   - **为什么不是点名排除**：先做的是排除三处，给建出来的公开线做体检才发现课题的副本与派生物还在另外七处——
     `tmp/v8-migration-pass1-audit/`（迁移审计留下的整批课题拷贝，437 个特征文件）、`knowledge/raw/projects/`
     （归档课题回流知识库的原始层，729 个）、`knowledge/wiki/projects/`（134 个项目页）、`proposals/`（更早一代的

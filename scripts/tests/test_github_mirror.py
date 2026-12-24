@@ -114,6 +114,7 @@ class TestPublicLine(_Base):
             "logs/healthchecks/x.txt": "日志",
             "knowledge/categories.json": "{}",
             "knowledge/raw/projects/t/p.pdf": "x",
+            "knowledge/raw/papers/2026-1234.5678.md": "arXiv 全文的转写（第三方）",
             "notes/papers/x.md": "x",
             "root-report-20260815.md": "x",
         }
@@ -121,7 +122,7 @@ class TestPublicLine(_Base):
             "scripts/a.py": "x", "web/index.html": "x", "docs/d.md": "x", "skills/s/SKILL.md": "x",
             ".hermes/skills/x/SKILL.md": "x", "persona/p.md": "x", "references/nsfc-templates/a.md": "x",
             "knowledge/wiki/papers/p.md": "x", "knowledge/wiki/methods/m.md": "x",
-            "knowledge/wiki/method-topics/x.md": "x", "knowledge/raw/papers/a.md": "x",
+            "knowledge/wiki/method-topics/x.md": "x",
             "VERSION": "9.0.44", ".gitignore": "x",
         }
         for rel, text in {**private, **public}.items():

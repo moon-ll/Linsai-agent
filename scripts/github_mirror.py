@@ -51,8 +51,9 @@ PROJECT_ROOT = Path(__file__).parent.parent
 PUBLIC_DIRS: Tuple[str, ...] = (
     "scripts", "web", "docs", "skills", ".hermes", "persona", "references",
     "knowledge/wiki",               # 文献笔记 / 方法卡 / 概念页；课题项目页见 PUBLIC_DIR_EXCLUDE
-    "knowledge/raw/papers",         # arXiv 全文的转写——第三方的、本来就公开的
 )
+# 不进公开镜像、但容易被当成「文献知识库」放行的：knowledge/raw/papers/ 是 arXiv 全文的转写——第三方的全文，
+# 不是本项目写的东西，转载的授权各篇不同，放在公开仓库里没有必要（文献笔记在 knowledge/wiki/ 里）
 #: 白名单目录里再抠掉的：每个课题一页的摘要与决策记录，是课题启动包的派生物
 PUBLIC_DIR_EXCLUDE: Tuple[str, ...] = ("knowledge/wiki/projects",)
 #: 根目录下公开的说明文件
