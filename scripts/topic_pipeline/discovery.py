@@ -197,7 +197,10 @@ def _local(dt: datetime) -> datetime:
 
 def quota_left(data: Dict[str, Any], now: Optional[datetime] = None,
                weekly_quota: Optional[int] = None, daily_quota: Optional[int] = None) -> int:
-    """本周新候选配额余量（按**本地**自然周持久计数，口径同发现端原周配额）。
+    """现在还能注册几个新候选（按**本地**自然周持久计数，口径同发现端原周配额）。
+
+    返回值是周余量与今日余量取小——是「此刻还能注册几个」，不是周配额的余量。12-24 07:05 注册满
+    当天 4 个后它报 0，日志行（v9.0.42 已改措辞）读起来像本周配额用完，实际本周只用了 8/24。
 
     v9.0.27：加按日匀速——周配额若在同一天注册完（2026-12-15 一次注册 5 个），worker 两三天
     消化完后半周就没活干。每天最多注册 daily_quota 个（缺省 DEFAULT_DAILY_QUOTA），其余进

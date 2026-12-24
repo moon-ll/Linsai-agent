@@ -500,6 +500,43 @@ class TestPolishRun(_Base):
                              "kept", "调用方已持锁时复用它（flock 不可重入）")
         self.assertEqual([n for _p, _m, n in seen], ["精修"])
 
+    def test_polish_writer_timeout_is_capped_by_the_wall_budget(self):
+        """v9.0.42：起步估算 35 → 15 分钟（实测一次 3–6 分钟）之后，writer 的超时必须按剩余墙时压——
+        否则剩 16 分钟起的精修可以自己跑 30 分钟，越过这一跑的收尾提交。"""
+        got = []
+
+        class _B:
+            def __init__(self, left):
+                self.left = left
+
+            def fits(self, need):
+                return True
+
+            def clamp(self, timeout_s):
+                return min(timeout_s, self.left)
+
+            def describe(self):
+                return "假账本"
+
+        tid = self._ready_pkg(slug="cap-run", problem="课题癸：瞬态自旋织构能否由高次谐波圆二色读出")
+        inner = self._polish_runner(tid, [])
+
+        def spy(profile, prompt, timeout=900, note=""):
+            got.append(timeout)
+            return inner(profile, prompt, timeout, note)
+
+        res = polish.run(tid, runner=spy, gate=True, llm_fn=_judge(), budget=_B(780))
+        self.assertEqual((res["status"], got), ("kept", [780]), "超时压到剩余墙时")
+        tid2 = self._ready_pkg(slug="cap-run2", problem="课题子：谐波谱能否读出莫尔超晶格的瞬态关联强度")
+        inner2 = self._polish_runner(tid2, [])
+
+        def spy2(profile, prompt, timeout=900, note=""):
+            got.append(timeout)
+            return inner2(profile, prompt, timeout, note)
+
+        res2 = polish.run(tid2, runner=spy2, gate=True, llm_fn=_judge(), budget=_Budget(3000))
+        self.assertEqual((res2["status"], got[1]), ("kept", polish.POLISH_TIMEOUT_S), "账本没有 clamp 就按标称值")
+
 
 class TestInterruptedPolish(_Base):
     def _leave_interrupted(self, tid, pid):

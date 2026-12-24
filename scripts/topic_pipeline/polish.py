@@ -41,8 +41,11 @@ from .writing_standard import main_report_standard, scheme_standard, supplement_
 
 #: 每个包至多几轮精修（配置 polish_limit 可调，下限 1）
 POLISH_LIMIT = 1
-#: 一次精修的墙内估算（秒）：writer 约 30 分钟（要通读近十万字的四份文稿再动手）+ 复审。只用于「还够不够起」
-POLISH_ESTIMATE_S = 2100
+#: 一次精修的墙内估算（秒）。只用于「还够不够起这一步」；writer 的超时另按剩余墙时压。
+#: v9.0.42：2100 → 900。首日实测 4 次精修 3.1–5.7 分钟（均值 4.4）；估 35 分钟等于要求 lane 还剩半小时以上
+#: 才肯接活——新候选一多，忙碌的 lane 剩十几二十分钟时把精修一推再推（12-24 七次「墙内预算放不下精修」），
+#: 这段时间就空转了。
+POLISH_ESTIMATE_S = 900
 #: writer 的标称超时（秒）；hermes 调用另有墙钟硬顶
 POLISH_TIMEOUT_S = 1800
 #: writer 写「处理说明」的位置（给人看，不进交付）
@@ -232,7 +235,7 @@ def run(topic_id: str, runner=None, llm_fn=None, gate: Optional[bool] = None, bu
     if budget is not None and not budget.fits(POLISH_ESTIMATE_S):
         return {"topic_id": topic_id, "ok": False, "deferred": "墙内预算放不下精修，留给下一跑"}
     if locked:
-        return _run_locked(topic_id, suggestions, st["record"], runner, llm_fn, gate)
+        return _run_locked(topic_id, suggestions, st["record"], runner, llm_fn, gate, budget)
     guard = None
     try:
         guard = state.topic_lock(topic_id, blocking=False)
@@ -240,13 +243,13 @@ def run(topic_id: str, runner=None, llm_fn=None, gate: Optional[bool] = None, bu
     except TimeoutError:
         return {"topic_id": topic_id, "ok": False, "skipped": "课题正被另一进程处理，本次不精修"}
     try:
-        return _run_locked(topic_id, suggestions, st["record"], runner, llm_fn, gate)
+        return _run_locked(topic_id, suggestions, st["record"], runner, llm_fn, gate, budget)
     finally:
         guard.__exit__(None, None, None)
 
 
 def _run_locked(topic_id: str, suggestions: List[str], record: Dict[str, Any], runner, llm_fn,
-                gate: Optional[bool]) -> Dict[str, Any]:
+                gate: Optional[bool], budget=None) -> Dict[str, Any]:
     from . import deep_research
     from .hermes_runner import is_transient_error, run_hermes
     tdir = Path(state.topic_dir(topic_id))
@@ -259,10 +262,14 @@ def _run_locked(topic_id: str, suggestions: List[str], record: Dict[str, Any], r
                    "report": record.get("report"), "digest": record.get("digest")},
     }
     _set_running(topic_id, stamp)
+    # v9.0.42：起步估算放低了，writer 的超时就要按剩余墙时压（此前是定值 1800 秒）——否则临近墙时起的精修
+    # 会越过这一跑的收尾提交。账本没有 clamp（测试替身）就按标称值。
+    clamp = getattr(budget, "clamp", None)
+    timeout = int(clamp(POLISH_TIMEOUT_S)) if callable(clamp) else POLISH_TIMEOUT_S
     try:
         res = deep_research._call_runner(runner or run_hermes, "writer",
                                          build_prompt(topic_id, tdir, suggestions, targets),
-                                         POLISH_TIMEOUT_S, "精修")
+                                         timeout, "精修")
     except Exception as e:  # noqa: BLE001 —— 精修是增益步骤：任何异常都要走到「原稿放回」
         res = {"success": False, "error": f"{type(e).__name__}: {e}"}
     finally:

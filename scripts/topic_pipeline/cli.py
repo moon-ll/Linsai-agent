@@ -863,7 +863,8 @@ def main(argv: Optional[List[str]] = None) -> int:
               + (f"，顺延 {len(res['deferred'])} 个" if res.get("deferred") else "")
               + (f"，放行顺延 {n_drained} 个" if n_drained else "")
               + (f"，顺延队列余 {res.get('deferred_pending', 0)} 条" if res.get("deferred_pending") else "")
-              + f"；本周新候选配额余 {res['quota_left']}")
+              # v9.0.42：quota_left 是周余量与今日余量取小——此前写成「本周配额余」，日配额用完时看着像整周用完了
+              + f"；新候选配额余 {res['quota_left']}（周、日上限取小）")
         for r in res["registered"]:
             print(f"  {'○ (预览，未注册)' if r.get('dry_run') else '✓ ' + r.get('topic_id', '')}  {r['title']}")
             print(f"      问句: {r['question']}")
