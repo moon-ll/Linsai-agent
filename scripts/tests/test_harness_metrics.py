@@ -10,6 +10,7 @@
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -20,11 +21,13 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SCRIPTS))
 
+import harness_metrics as hm  # noqa: E402
 from harness_metrics import (  # noqa: E402
     BACKUP_CRITICAL_HOURS,
     DISTILL_BACKLOG_LIMIT,
     append_history,
     collect_backup,
+    collect_git,
     collect_monitor_state,
     collect_step_usage,
     collect_topics,
@@ -249,12 +252,58 @@ class TestAppendHistory(unittest.TestCase):
         self.assertLess(n, HISTORY_MAX_LINES + 1)  # 有界性
 
 
+class TestCollectGit(unittest.TestCase):
+    """v9.0.44：有镜像进度时 ahead 从「上次镜像到的提交」数起，不再拿本地 main 与 origin/main 互数。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory(prefix="lc-hm-git-")
+        self.addCleanup(self._tmp.cleanup)
+        self.repo = Path(self._tmp.name)
+        self._git("init", "-q", "-b", "main")
+        self._git("config", "user.name", "测试")
+        self._git("config", "user.email", "t@example.invalid")
+
+    def _git(self, *args):
+        r = subprocess.run(["git", "-C", str(self.repo), *args], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise AssertionError(f"git {' '.join(args)} 失败: {r.stderr[-200:]}")
+        return r.stdout.strip()
+
+    def _commit(self, n):
+        (self.repo / "README.md").write_text(f"{n}\n", encoding="utf-8")
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", f"提交 {n}")
+        return self._git("rev-parse", "HEAD")
+
+    def test_without_mirror_state_it_falls_back_to_the_old_ruling(self):
+        first = self._commit(1)
+        self.assertEqual(hm.collect_git(self.repo), {"ahead": None, "behind": None}, "没有 origin/main：数不出来")
+
+    def test_with_mirror_state_ahead_counts_from_the_mirrored_source(self):
+        import github_mirror
+        first = self._commit(1)
+        self._commit(2)
+        head = self._commit(3)
+        github_mirror.save_state(self.repo, {"source": first, "public": "p" * 40})
+        g = hm.collect_git(self.repo)
+        self.assertEqual((g["ahead"], g["behind"], g.get("mirror")), (2, 0, True))
+        github_mirror.save_state(self.repo, {"source": head, "public": "p" * 40})
+        self.assertEqual(hm.collect_git(self.repo)["ahead"], 0, "镜像过了就没有滞后")
+
+
 class TestDeriveAlerts(unittest.TestCase):
     """告警推导：push 提示 / 蒸馏积压 / 成功率地板 / 干净快照零告警。"""
 
     def test_push_alert(self):
         alerts = derive_alerts({"git": {"ahead": 878, "behind": 0}})
         self.assertTrue(any("push" in a for a in alerts))
+
+    def test_mirror_mode_points_at_the_mirror_not_a_direct_push(self):
+        """v9.0.44：GitHub 是公开镜像、直推被闸拦住——告警不能再叫人 git push origin main。"""
+        alerts = derive_alerts({"git": {"ahead": 7, "behind": 0, "mirror": True}})
+        self.assertTrue(any("github_mirror.py --sync" in a for a in alerts))
+        self.assertFalse(any("git push origin" in a for a in alerts))
+        self.assertEqual(derive_alerts({"git": {"ahead": 0, "behind": 0, "mirror": True}}), [])
 
     def test_distill_backlog(self):
         alerts = derive_alerts({"git": {}, "kb": {"distill_remaining": DISTILL_BACKLOG_LIMIT + 1}})

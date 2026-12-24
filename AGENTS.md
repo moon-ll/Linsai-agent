@@ -2,7 +2,7 @@
 
 > 本文件供 AI 编码代理阅读。假设读者对本项目一无所知。
 > 项目语言：中文（所有文档、注释、脚本输出均为中文）
-> 最后更新：2026-12-24（v9.0.43 物理审读续审：没写完的稿在下一个空闲窗口接着做；v9.0.42 精修起步估算对齐实测；v9.0.41 总览不再把按设计不精修的存量包标成「待精修」；v9.0.40 物理审读首夜 4 次 3 次不出件的整改：先落盘 + 超时对齐实测 + 没写完的稿如实标注；v9.0.39 每日 worker 做完精修后收尾必崩的修复；v9.0.36 精修轮（用户裁决 2026-12-23「提产提质建议全部直接上、可以投更多 token」）：达标的包按判官留下的建议在原稿上改两份交付，复审仍 pass 才保留、否则原稿放回；v9.0.35 每日深研 3 跑 → 6 跑 × 两路并行、问题发现一天两次、物理审读（只记录不拦截）与相对排行；v9.0.34 A1 文献下限 8 → 15、方案步超时 25 → 35 分钟、输入配额翻倍；v9.0.27 链路不阻塞（用户要求「不要有阻塞，自动化输入产出」）：墙内预算让 worker 在 3600s 墙前自己收尾、步级在途标记让续跑重做被打断的那一步、暂时性失败不消耗补齐次数也不挂 needs_human、输入端按日匀速且配额用尽仍提案留队、队列空时补位；v9.0.24 任务分散（用户指示「任务分散、充分利用凌晨空闲」）——每日深研 worker 三跑 02:30/09:30/15:30：每次运行各取 daily_quota 项，「每天 N 课题」= 运行次数 × daily_quota、**无按日累计闸门**，本次能力 2→3 课题/天（积压期约 3–4 天消化完，之后受 discovery_weekly_quota=5/周 约束自然回落；`hermes --profile linsai cron pause lc-topic-daily-night` 即回滚）；KB 治理挪进凌晨：lc-kb-sync 12:40→00:40、lc-kb-distill 12:50→01:10（distill-pm 18:50 保留）；v9.0.23 运维修复——linsai profile 的 hermes `state.db`（865MB）SQLite 页损坏致 gateway 全部 agent 会话报错（12-08 15:23 起，20:00 简报烧满 90 轮废响应），停库 `.recover` 重建换回（仅损 2 行废消息，行数逐表核对），服务窗口 4 分钟，损坏库留底 `~/.hermes/backups/state-db-repair-20261209/`，其余 6 个 profile quick_check 全 ok；v9.0.22 输入端配套——discover 顺延候选留队 `discovery-deferred.json`（配额满后合格候选先来后到优先放行，不再丢弃）、discover 错峰 09:05→07:05（避开 09:30 深研 worker 限流窗口）、compose 组合链查因（0 open 簇 = 114 linked + 6 closed，字面成簇结构性死亡系 11-26 已知状态非回归，处置=接受，复活需裁决）；v9.0.21 解新课题输入冻结——kickoff 枚举按字母序致 attosecond 限流连败独占唯一深研槽 7 天、chiral-hhg 被饿 6 天、5 个新候选 8 天无人开题；`queue_head` 三阶段改「最久未触碰优先」（worker 开始处理时写 `last_worker_at`，失败也算触碰即当天回队尾）；限流型失败当日回队尾续跑下一个课题（≤2 个，配额分钟级恢复实测 09:31 失败 09:47 成功）；新增 cron `lc-topic-daily-pm` 15:30 第二跑（与 v8.0.189「午后留空」裁决的冲突已明示，pause 即回滚）；v9.0.20 裁决口径执行六包放行；v9.0.17 修交付侧修复的崩溃——附言里的序号忘了解包，崩溃发生在归档旧稿之后，两份交付被移进 `_attempts/` 找不回（教训：交付侧修复要先建附言再归档）；v9.0.16 存量处置实况与新交付回填的账——存量 23 包达标 21 → 回填 4 包后降到 17，首稿过审率 0/4；v9.0.8–v9.0.15 两份新交付的写作口径收紧（禁内部编号 / 禁二级切块 / 一个定义只写一次 / 构造自检 / 引用要核得上）与带意见重研的四条工程纪律（上一稿在哪 / 附各节预算 / 不许照抄 / 连修不闭合就交人）；v9.0.7 治理闭环：ready 返工单列配额进队列、监控补仲裁新鲜度/新交付/队列三项、连续未判挂 needs_human、per-topic 写入锁；v9.0.2 工具层收尾：启动包总览统一「交付」列、`--check-all` 改为纯机械只读；v9.0.1 验收合并：机械十二项 = 初筛、唯一出口 agent = 评判，两道判官并成一道；v9.0.0 新交付——面向学生与用户的最终交付 = `research-report.md`（申请书体主报告）+ `research-report-supplement.md`（完备方法学补充材料），机器入口降为流程件；v8.0.208 出口仲裁门（判官只管仲裁、退回入优化队列）+ 方案 = 主报告 ≤8000 字 + 补充材料（G3）+ 撰写/完善/仲裁规范同源，总报告 `docs/PACKAGE-STANDARD.md`；v8.0.165 输入链改为每日运行）
+> 最后更新：2026-12-25（v9.0.44 GitHub 改为公开镜像（白名单）：课题启动包不进 GitHub、直推设闸；v9.0.43 物理审读续审：没写完的稿在下一个空闲窗口接着做；v9.0.42 精修起步估算对齐实测；v9.0.41 总览不再把按设计不精修的存量包标成「待精修」；v9.0.40 物理审读首夜 4 次 3 次不出件的整改：先落盘 + 超时对齐实测 + 没写完的稿如实标注；v9.0.39 每日 worker 做完精修后收尾必崩的修复；v9.0.36 精修轮（用户裁决 2026-12-23「提产提质建议全部直接上、可以投更多 token」）：达标的包按判官留下的建议在原稿上改两份交付，复审仍 pass 才保留、否则原稿放回；v9.0.35 每日深研 3 跑 → 6 跑 × 两路并行、问题发现一天两次、物理审读（只记录不拦截）与相对排行；v9.0.34 A1 文献下限 8 → 15、方案步超时 25 → 35 分钟、输入配额翻倍；v9.0.27 链路不阻塞（用户要求「不要有阻塞，自动化输入产出」）：墙内预算让 worker 在 3600s 墙前自己收尾、步级在途标记让续跑重做被打断的那一步、暂时性失败不消耗补齐次数也不挂 needs_human、输入端按日匀速且配额用尽仍提案留队、队列空时补位；v9.0.24 任务分散（用户指示「任务分散、充分利用凌晨空闲」）——每日深研 worker 三跑 02:30/09:30/15:30：每次运行各取 daily_quota 项，「每天 N 课题」= 运行次数 × daily_quota、**无按日累计闸门**，本次能力 2→3 课题/天（积压期约 3–4 天消化完，之后受 discovery_weekly_quota=5/周 约束自然回落；`hermes --profile linsai cron pause lc-topic-daily-night` 即回滚）；KB 治理挪进凌晨：lc-kb-sync 12:40→00:40、lc-kb-distill 12:50→01:10（distill-pm 18:50 保留）；v9.0.23 运维修复——linsai profile 的 hermes `state.db`（865MB）SQLite 页损坏致 gateway 全部 agent 会话报错（12-08 15:23 起，20:00 简报烧满 90 轮废响应），停库 `.recover` 重建换回（仅损 2 行废消息，行数逐表核对），服务窗口 4 分钟，损坏库留底 `~/.hermes/backups/state-db-repair-20261209/`，其余 6 个 profile quick_check 全 ok；v9.0.22 输入端配套——discover 顺延候选留队 `discovery-deferred.json`（配额满后合格候选先来后到优先放行，不再丢弃）、discover 错峰 09:05→07:05（避开 09:30 深研 worker 限流窗口）、compose 组合链查因（0 open 簇 = 114 linked + 6 closed，字面成簇结构性死亡系 11-26 已知状态非回归，处置=接受，复活需裁决）；v9.0.21 解新课题输入冻结——kickoff 枚举按字母序致 attosecond 限流连败独占唯一深研槽 7 天、chiral-hhg 被饿 6 天、5 个新候选 8 天无人开题；`queue_head` 三阶段改「最久未触碰优先」（worker 开始处理时写 `last_worker_at`，失败也算触碰即当天回队尾）；限流型失败当日回队尾续跑下一个课题（≤2 个，配额分钟级恢复实测 09:31 失败 09:47 成功）；新增 cron `lc-topic-daily-pm` 15:30 第二跑（与 v8.0.189「午后留空」裁决的冲突已明示，pause 即回滚）；v9.0.20 裁决口径执行六包放行；v9.0.17 修交付侧修复的崩溃——附言里的序号忘了解包，崩溃发生在归档旧稿之后，两份交付被移进 `_attempts/` 找不回（教训：交付侧修复要先建附言再归档）；v9.0.16 存量处置实况与新交付回填的账——存量 23 包达标 21 → 回填 4 包后降到 17，首稿过审率 0/4；v9.0.8–v9.0.15 两份新交付的写作口径收紧（禁内部编号 / 禁二级切块 / 一个定义只写一次 / 构造自检 / 引用要核得上）与带意见重研的四条工程纪律（上一稿在哪 / 附各节预算 / 不许照抄 / 连修不闭合就交人）；v9.0.7 治理闭环：ready 返工单列配额进队列、监控补仲裁新鲜度/新交付/队列三项、连续未判挂 needs_human、per-topic 写入锁；v9.0.2 工具层收尾：启动包总览统一「交付」列、`--check-all` 改为纯机械只读；v9.0.1 验收合并：机械十二项 = 初筛、唯一出口 agent = 评判，两道判官并成一道；v9.0.0 新交付——面向学生与用户的最终交付 = `research-report.md`（申请书体主报告）+ `research-report-supplement.md`（完备方法学补充材料），机器入口降为流程件；v8.0.208 出口仲裁门（判官只管仲裁、退回入优化队列）+ 方案 = 主报告 ≤8000 字 + 补充材料（G3）+ 撰写/完善/仲裁规范同源，总报告 `docs/PACKAGE-STANDARD.md`；v8.0.165 输入链改为每日运行）
 > 提示：完整目录结构见 `docs/PROJECT-STRUCTURE.md`，v8 设计纲领见 `docs/WORKBENCH-ARCHITECTURE.md`，架构细节见 `docs/ARCHITECTURE.md`。
 > **课题启动包的总报告**（目标需求 → 出口流程 → 撰写规范 → 完善规范 → 仲裁标准 → 度量运维 → 存量处置）：
 > `docs/PACKAGE-STANDARD.md`。
@@ -473,6 +473,8 @@ python3 scripts/topic_pipeline.py --reject <topic_id> --reason "..."
 python3 scripts/topic_pipeline.py --migrate-v7 [--dry-run]  # v7 存量迁移（已完成，幂等）
 python3 scripts/topic_pipeline.py --setup-cron              # 安装 v8 cron（幂等）
 python3 scripts/workbench_monitor.py                        # 轻量健康检查
+python3 scripts/github_mirror.py --sync [--dry-run]         # GitHub 公开镜像：推送只含白名单路径的公开线（见「GitHub 远端 = 公开镜像」）
+python3 scripts/github_mirror.py --status [--online]        # 镜像滞后多少个提交 / 闸装没装 / GitHub 上的 main
 ```
 
 ### 启动 Web 工作台
@@ -770,6 +772,36 @@ v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-tea
 - `knowledge/raw/pdfs/` 不入 git（v7.0.2 裁决）。
 - 每次功能迭代一个 commit：`vX.Y.Z - 简短描述`。
 
+### GitHub 远端 = 公开镜像（v9.0.44，用户裁决 2026-12-25「课题启动包不进 github 仓库」）
+
+GitHub 上的 `moon-ll/Linsai-agent` 是**公开**仓库。本地 git 照旧跟踪 `research_topics/` 等（每日 worker 写完即提交，
+这是生产数据的恢复点）；推到 GitHub 的**不是本地 `main`**，而是 `scripts/github_mirror.py` 在同一个库里维护的
+**第二条提交线**（`refs/public/main`）：逐个提交重放，树里只留白名单内的路径，说明 / 作者 / 时间原样保留，
+只动过非公开路径的提交整条跳过。
+
+- **白名单**（`PUBLIC_DIRS` / `PUBLIC_FILES`）：`scripts/` `web/` `docs/` `skills/` `.hermes/` `persona/` `references/`、
+  根目录的 `README.md` `AGENTS.md` `CHANGELOG.md` `VERSION` `.gitignore`、文献知识库 `knowledge/wiki/`（课题项目页
+  `knowledge/wiki/projects/` 除外）与 `knowledge/raw/papers/`。**其余路径一律不进 GitHub**——课题启动包、项目书，
+  以及它们的副本与派生物（迁移审计留下的整批课题拷贝 `tmp/v8-migration-pass1-audit/`、归档课题回流
+  `knowledge/raw/projects/`、每个课题一页的项目页）、`memory/` 的状态备份、`logs/`、`outputs/` 的报告页。
+  为什么不是点名排除：v9.0.44 先排除了三处，给建出来的公开线做体检才发现副本散落在另外七处，另有一把明文密钥。
+  要多公开一类，往白名单加一行，再 `--rebuild --force-push`（白名单改过之后增量同步会拒绝，直到重建）。
+- **推送只有一个出口**：`python3 scripts/github_mirror.py --sync [--dry-run]`。推送前独立核对三件事：公开线整条历史
+  碰过的每个路径都在白名单内、没有启动包特征文件名、没有超过 50 MB 的文件——不过就不推、远端不动。
+- **防直推闸**：镜像推送成功后自动把 `remote.origin.pushurl` 指到一个推不出去的地址，`git push origin …` 直接失败
+  并提示走镜像；本地 `main` 不设上游，`origin/main` 记的是 GitHub 上的实际状态。`snapshot_bridge.py`（全树快照）
+  见闸即停。**任何会话、任何代理都不要拆这道闸**——拆了直推一次，课题启动包与还没换掉的密钥就再次公开。
+- **没有自动推送**：公开仓库每推一次都是一次公开发布，推不推由人定。`harness_metrics` 的「GitHub 镜像滞后 N commits」
+  只提醒该跑了。推送前对新增内容做一遍凭据扫描。
+- **凭据纪律**（v9.0.44 的起因之一）：legacy 归档里有一份对话记录把当时 `.env` 的 `GLM_API_KEY` 原文写了进去，
+  在公开仓库里放了四个多月才发现（位置与处置见不上 GitHub 的 `research_topics/_audit/github-mirror-2026-12-25.md`）。
+  **agent 不得把 `.env` 的值、密钥原文、令牌写进任何文件**——要提到配置就写变量名。
+- **历史残留**：强推只是让旧提交不再被任何分支引用。GitHub 侧的旧对象不会立刻消失，知道旧提交号的人仍可通过
+  `/commit/<sha>` 直链打开；要彻底清除须删库重建或请 GitHub Support 清理。
+- `--rebuild --force-push` 用重建的公开线强推覆盖 GitHub 的 main（历史被重写 / 白名单改了时用）；`--delete-snapshots`
+  删远端 `snapshot-*` 分支（带全树的孤儿快照，含课题启动包）。回滚直推：`git config --unset remote.origin.pushurl`
+  （等于放弃本节，做之前先想清楚）。
+
 ### 数据安全原则与 Git 操作红线（沿用 v7，全部有效；v8.0.163 补全）
 
 | 原则 | 说明 |
@@ -791,6 +823,7 @@ v7 优化环 14 个 cron 已于 2026-11-16 停用（审计：`memory/v8-cron-tea
 | `git restore`、`git restore --source` | 同上 |
 | 在本工作区切换分支 / 分离 HEAD | 工作区内容整体换掉（生产工作区只停在 main） |
 | `rm -rf` 批量删除 | 直接删除产出 |
+| 拆防直推闸（改 / 删 `remote.origin.pushurl`）、绕过 `github_mirror.py` 直推、用别的 URL 推本地分支 | 课题启动包与未换掉的密钥再次进入公开仓库（v9.0.44） |
 
 2026-11-23 实例（v8.0.162 取证）：一个开发会话在同一窗口做了 4 次 `git stash -u`，并有一次
 git 回退把 `_topics.json` 还原到 HEAD——未提交的 ati 状态记录丢失、旧课题卡复活，次日每日

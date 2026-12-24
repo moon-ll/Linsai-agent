@@ -1,5 +1,53 @@
 # 变更记录
 
+## v9.0.44 - 2026-12-25 GitHub 改为公开镜像（白名单）：课题启动包不进 GitHub；本地 .git 清理 4.2 GB → 569 MB
+- **起因（用户裁决「清理。同时，课题启动包不进 github 仓库」）**：GitHub 上的 `moon-ll/Linsai-agent` 是**公开**仓库，
+  main 的历史里有 research_topics/（课题启动包）与 research_proposals/（v7 旧项目书），另有 6 个带全树的
+  `snapshot-*` 孤儿分支（各带 580–2000 个课题文件）。本地 git 必须继续跟踪它们（每日 worker 写完即提交），但同一个
+  分支没法只推一部分路径。
+- **做法**（`scripts/github_mirror.py`，零 LLM）：在同一个库里维护第二条提交线 `refs/public/main`——逐个提交重放，
+  树里只留白名单内的路径，说明 / 作者 / 时间原样保留，只动过非公开路径的提交跳过；推送只从这条线出发。
+  - **白名单**：`scripts/ web/ docs/ skills/ .hermes/ persona/ references/`、根目录的 README / AGENTS / CHANGELOG /
+    VERSION / .gitignore、`knowledge/wiki/`（课题项目页 `projects/` 除外）、`knowledge/raw/papers/`。其余路径一律不进。
+  - **为什么不是点名排除**：先做的是排除三处，给建出来的公开线做体检才发现课题的副本与派生物还在另外七处——
+    `tmp/v8-migration-pass1-audit/`（迁移审计留下的整批课题拷贝，437 个特征文件）、`knowledge/raw/projects/`
+    （归档课题回流知识库的原始层，729 个）、`knowledge/wiki/projects/`（134 个项目页）、`proposals/`（更早一代的
+    项目书，只在历史里）、`memory/` 的管线状态备份、`outputs/` 的周报页、`knowledge/trash/`。点名拦不全，
+    反过来：没点名说可以公开的都不进。
+  - **推送前独立核对四件事**，不过就不推、远端不动：① 整条历史碰过的每个路径都在白名单内；② 没有启动包特征文件名
+    （拷进白名单目录里也不行）；③ 单个文件 ≤50 MB；④ 工作区 `.env` 里现行凭据的值不在任何历史版本里出现过
+    （只报变量名与文件，不报值）。
+  - **防直推闸**：镜像推送成功后自动把 `remote.origin.pushurl` 指到推不出去的地址，`git push origin …` 直接失败；
+    `main` 不设上游，`origin/main` 记 GitHub 上的实际状态；`snapshot_bridge.py`（全树快照）见闸即停。
+  - 增量 `--sync` 快进且幂等；白名单改过之后增量同步拒绝、要求 `--rebuild --force-push`；远端与公开线不同源时
+    不加 `--force-push` 就拒绝；进度基点不在 main 历史上（历史被重写）时明说让重建。
+- **生产实况**：main 1682 个提交 → 公开线 986 个（696 个只动过非公开路径的被跳过）、8535 个文件、58.2 MB
+  （原树 116.9 MB / 10744 个文件），最大文件 0.9 MB；整条历史 44107 个文件版本做凭据特征扫描 0 命中。
+  强推替换 GitHub main（`5a2905ba1` → `e0ad6f6c03`），删远端 `snapshot-20261120/21/22/23`、`snapshot-20261221`、
+  `snapshot-latest`（逐个核过：都是本地 main 历史里已有树的孤儿副本，无独有内容）。重建 7 分 19 秒。
+  **没有自动推送**：公开仓库每推一次都是一次公开发布，由人决定；`harness_metrics` 的「GitHub 镜像滞后 N commits」
+  只做提醒。
+- **顺带发现一把明文密钥（需用户处理）**：对入库的 18289 个文本文件做全量凭据特征扫描，唯一命中是 legacy 归档里一份
+  2026-08-04 的对话记录，把当时 `.env` 的 `GLM_API_KEY` 原文写了进去（agent 所为，2026-08-05 入库），**与现行 `.env`
+  的值相同**——这把钥匙在公开仓库里放了四个多月。位置与处置见不上 GitHub 的
+  `research_topics/_audit/github-mirror-2026-12-25.md`。已提请用户更换；换过之后旧值成为死值，核对第 ④ 条随之放行。
+- **残留（如实）**：强推只是让旧提交不再被任何分支引用。GitHub 侧的旧对象不会立刻消失——操作后用 API 按旧提交号
+  仍能打开（HTTP 200）；要彻底清除须删库重建或请 GitHub Support 清理。仓库仍是公开的（fork 0）。
+- **本地 .git 清理**：4.2 GB → 569 MB。额外的 3.66 GB（246 个提交 + 约 1800 个 PDF 的旧历史线）**不是无引用对象**，
+  而是被两条失效的 worktree 记录锚住（`/private/tmp/hc67/wt55`、`wt56`）；逐条核对与现有 main 冗余（236/236、
+  241/241 个提交按标题 / 作者 / 时间对上，0 个独有路径）后 `git worktree prune` + `git gc --prune=now`（6.2 秒），
+  HEAD 不变、fsck 连通性干净。磁盘上的 PDF 原件（1490 个 / 7.3 GB，gitignore）不受影响。
+- **配套**：`harness_metrics.collect_git` 有镜像进度时 ahead = 上次镜像之后 main 新增的提交数、behind = 0（本地 main 与
+  origin/main 从此是两条线，互数 ahead/behind 会把整条公开线算成 behind），告警改成「GitHub 镜像滞后 N commits…
+  github_mirror.py --sync」，不再叫人 `git push origin main`；`snapshot_bridge.refresh` 见闸只报不动。
+- **自测抓到并修掉的错**（都在进生产前）：① 带通配符的路径规则 `git ls-tree` 不认、`git log` 认——建线没删、核对拦住；
+  ② `--install-guard` 在 `--dry-run` 下也照装——生产库的第一次干跑把闸提前装上了（无害，但干跑必须什么都不碰）；
+  ③ 提交说明结尾的换行被截掉；④ 点名排除漏副本（见上）。闸因此从「可选参数」改成镜像成功后自动装。
+- **验证**：`test_github_mirror.py` 23 条（白名单 / 副本不进 / 特征文件名 / 大文件 / 现行凭据 / 干跑零改动 / 直推被拦 /
+  快照分支删除 / 基点失效与白名单变更要求重建）；`test_harness_metrics` +3、`test_snapshot_bridge` +2。
+  从 GitHub 重新克隆到空目录独立核对：只有 main 一个分支，整条历史 0 个白名单外路径。
+  全量 `self_test --module` 在独立工作副本上跑：见下一条提交的补记。
+
 ## v9.0.43 - 2026-12-24 物理审读续审：没写完的稿在下一个空闲窗口接着做
 - **首日实况**：v9.0.40 之后一天 4 段审读，写完 1 段（`general-eute4-20261127`，需核对 13 处、严重 3；33 分钟 14 次
   模型调用），3 段跑满时间窗没写完——其中两段只落了空骨架（「已核 0/6」）：骨架落盘之后埋头查了 30 分钟，一条结论

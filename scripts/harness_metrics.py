@@ -14,7 +14,8 @@
 ③ step_usage 24h：调用数/成功率/token/耗时/kind 分布（月分片 JSONL，跨月窗口）；
 ④ 备份：最新 *-auto.zip 年龄与体积；
 ⑤ KB 积压：蒸馏 remaining + 方法卡回补遗留（收官后应为 0）；
-⑥ git 同步：ahead/behind（远程恢复点时效）。
+⑥ git 同步：ahead/behind（远程恢复点时效；v9.0.44 起 GitHub 是公开镜像，
+   有镜像进度时 ahead = 上次镜像之后 main 新增的提交数，直推已被闸拦住）。
 
 用法示例：
     python3 scripts/harness_metrics.py                  # 采集+落盘+摘要
@@ -299,9 +300,39 @@ def collect_disk(root: Path) -> Dict[str, Any]:
         return {"error": str(e)}
 
 
+def _mirror_state(root: Path) -> Dict[str, Any]:
+    """GitHub 镜像进度（github_mirror 落在 .git/ 里的进度文件）；取不到 → 空字典，调用方退回旧口径。"""
+    try:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import github_mirror  # noqa: PLC0415
+        return github_mirror.load_state(root) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def collect_git(root: Path) -> Dict[str, Any]:
-    """git 远程同步状态（ahead/behind），fail-open。"""
+    """git 远程同步状态（ahead/behind），fail-open。
+
+    v9.0.44：GitHub 上是公开镜像——推送只从排除掉课题启动包的第二条提交线出发，直推被闸拦住。
+    本地 main 与 origin/main 从此是两条不同的线，互数 ahead/behind 没有意义（会把整条公开线
+    都算成 behind）。有镜像进度时改记：ahead = 上次镜像之后 main 新增的提交数，behind = 0。
+    """
     out: Dict[str, Any] = {}
+    st = _mirror_state(root)
+    if st.get("source"):
+        try:
+            r = subprocess.run(
+                ["git", "rev-list", "--count", f"{st['source']}..main"],
+                capture_output=True, text=True, timeout=10, cwd=str(root),
+            )
+            out["ahead"] = int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else None
+        except Exception:  # noqa: BLE001
+            out["ahead"] = None
+        out["behind"] = 0
+        out["mirror"] = True
+        return out
     for key, rev in (("ahead", "origin/main..main"), ("behind", "main..origin/main")):
         try:
             r = subprocess.run(
@@ -319,7 +350,11 @@ def derive_alerts(snap: Dict[str, Any]) -> List[str]:
     alerts: List[str] = []
     g = snap.get("git", {})
     if isinstance(g.get("ahead"), int) and g["ahead"] > 0:
-        alerts.append(f"⚠ 远程滞后 {g['ahead']} commits，建议 git push origin main")
+        if g.get("mirror"):
+            alerts.append(f"⚠ GitHub 镜像滞后 {g['ahead']} commits（直推已被闸拦住），"
+                          f"建议推送公开线：python3 scripts/github_mirror.py --sync")
+        else:
+            alerts.append(f"⚠ 远程滞后 {g['ahead']} commits，建议 git push origin main")
     t = snap.get("topics", {})
     if t.get("needs_human"):
         alerts.append(f"⚠ needs_human 挂起 {len(t['needs_human'])} 项: {', '.join(t['needs_human'][:5])}")
@@ -460,7 +495,8 @@ def _summary(snap: Dict[str, Any]) -> str:
     lines.append(f"⑤ KB: 蒸馏积压={kb.get('distill_remaining')} 方法卡遗留={kb.get('methods_backfill_pending')}")
     g = snap.get("git", {})
     dk = snap.get("disk", {})
-    lines.append(f"⑥ git: ahead={g.get('ahead')} behind={g.get('behind')} · 磁盘余量 {dk.get('free_gb')}GB")
+    lines.append(f"⑥ git: {'（GitHub 镜像）' if g.get('mirror') else ''}ahead={g.get('ahead')} behind={g.get('behind')}"
+                 f" · 磁盘余量 {dk.get('free_gb')}GB")
     dk = snap.get("disk", {})
     free = dk.get("free_gb")
     if isinstance(free, (int, float)) and free < 10:

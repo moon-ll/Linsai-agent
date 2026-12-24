@@ -65,7 +65,8 @@ LinSai-CoPilot/
 │   ├── topic_pipeline.py      # CLI shim（import 解析到同名包）
 │   ├── workbench_monitor.py   # 轻量健康检查（cron 对账/topics/KB；v8.0.46 起告警恒 exit 0）
 │   ├── harness_metrics.py     # ★ v8.0.41 运转指标采集（六路+monitor_state，半点轮数据入口，快照+有界趋势历史）
-│   ├── snapshot_bridge.py     # ★ v8.0.44 snapshot 桥接恢复点保鲜（main 历史阻断期间，orphan 快照推送）
+│   ├── snapshot_bridge.py     # ★ v8.0.44 snapshot 桥接恢复点保鲜（main 历史阻断期间，orphan 快照推送）；v9.0.44 起公开镜像闸装上后只报不动
+│   ├── github_mirror.py       # ★ v9.0.44 GitHub 公开镜像：第二条提交线只留白名单路径（课题启动包不进 GitHub），推送前独立核对、自动装防直推闸
 │   ├── copilot_engine.py      # 1v1 会话引擎（工作台协作助手）
 │   ├── web_server.py          # Web 聚合器（Mixin 路由，含 /api/topics/*）
 │   ├── deep_read_pipeline.py · literature_service.py · literature_screener.py

@@ -13,8 +13,13 @@ commit-tree 生成新 orphan 快照并推送（纯 plumbing，不触碰工作树
 - refs/heads/snapshot-latest  悬浮恢复点（--force 覆盖，单写者工具）
 - refs/heads/snapshot-YYYYMMDD 每日锚点（仅当天首个差异时创建，不覆盖）
 
+停用条件（v9.0.44，用户裁决「课题启动包不进 github 仓库」）：GitHub 上的仓库是公开的，
+而这里推的是**全树**快照——带着 research_topics/。github_mirror 装上防直推闸之后本脚本只报不动
+（mirror_guard_installed）；异地恢复点由公开镜像 + 每日备份 zip 承担。要临时恢复全树快照，
+先把 remote.origin.pushurl 改回真地址（不推荐：等于把课题启动包公开）。
+
 用法示例：
-    python3 scripts/snapshot_bridge.py             # 对比+按需推送
+    python3 scripts/snapshot_bridge.py             # 对比+按需推送（闸已装则只报不动）
     python3 scripts/snapshot_bridge.py --dry-run   # 只对比不推送
     python3 scripts/snapshot_bridge.py --self-check
 """
@@ -114,8 +119,19 @@ def push_ref(commit_sha: str, ref: str, lease: Optional[str] = None, timeout: in
     return True
 
 
+def mirror_guard_installed() -> bool:
+    """GitHub 公开镜像闸是否已装（github_mirror.install_guard 把 remote.origin.pushurl 指到推不出去的地址）。"""
+    r = _run_git(["config", "--get", "remote.origin.pushurl"], timeout=10)
+    return r.returncode == 0 and bool(r.stdout.strip())
+
+
 def refresh(dry_run: bool = False) -> Dict[str, Any]:
     """主流程：对比 → 按需提交并刷新 floating + 每日锚点。"""
+    if mirror_guard_installed():
+        # v9.0.44：全树快照带着课题启动包，公开仓库不能收——只报不动，也不生成快照提交
+        return {"guarded": True, "actions": [
+            "✋ 已启用 GitHub 公开镜像闸（v9.0.44），全树快照不再推送——"
+            "公开线请用 python3 scripts/github_mirror.py --sync"]}
     tree = head_tree()
     base = head_sha()
     result: Dict[str, Any] = {"head_tree": tree, "base": base, "actions": []}
