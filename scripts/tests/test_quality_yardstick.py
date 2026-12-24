@@ -199,7 +199,7 @@ class TestPhysicsReview(_Base):
         self.assertEqual(note, "物理审读", "用途标记进计量账本")
         # v9.0.40：先落盘是有先后顺序的一步（首夜它只是【纪律】里的一条，没人照做）；时间预算与超时同源
         self.assertLess(prompt.index("这一步排在任何查证之前"), prompt.index("【逐项核查】"), "先落盘排在核查之前")
-        self.assertIn("审读结论：进行中（已核 k/6 项）", prompt, "进行中的首行写法给出原样")
+        self.assertIn("审读结论：进行中（已记 N 条，已核 k/6 项）", prompt, "进行中的首行写法给出原样")
         self.assertIn(f"【时间预算：共 {physics_review.REVIEW_TIMEOUT_S // 60} 分钟】", prompt)
         self.assertIn("一次不超过 300 行", prompt, "大文件分段读（首夜一次读完 82 KB 归档稿把上下文撑满）")
         rv = self._rec("pk-a")["physics_review"]
@@ -211,7 +211,7 @@ class TestPhysicsReview(_Base):
                       "已审且稿子未改 → 不重审")
         (Path(tstate.topic_dir("pk-a")) / "research-report.md").write_text("改过的主报告", encoding="utf-8")
         self.assertFalse(physics_review.review_status("pk-a")["fresh"], "稿子改了 → 审读过期")
-        self.assertEqual(physics_review.review_ready()["candidates"], ["pk-a"], "过期的进补审名单")
+        self.assertEqual(physics_review.review_ready(dry_run=True)["candidates"], ["pk-a"], "过期的进补审名单")
 
     def test_failed_review_restores_the_previous_opinion(self):
         self._pkg("pk-a", "2026-12-20T00:00:00Z")
@@ -248,33 +248,100 @@ class TestPhysicsReview(_Base):
             self.assertTrue(physics_review.review_topic("pk-a", runner=runner, locked=True)["ok"])
         self.assertEqual(self._rec("pk-a")["physics_review"]["status"], "ok")
 
-    def test_interrupted_draft_is_recorded_as_incomplete(self):
-        """v9.0.40 首夜：4 次审读 3 次不出件，两次是被超时掐断、文件留到最后才写。现在审读件先落盘、
-        首行写「进行中」——被掐断留下的稿子要如实标成未完成稿：不冒充完整审读，更不能被读成「未发现实质问题」；
-        也不自动重审（重来又是二三十分钟），要重审得显式 force。"""
+    def test_interrupted_draft_is_recorded_as_incomplete_and_resumed(self):
+        """v9.0.40：被掐断留下的稿子如实标成未完成稿——不冒充完整审读，更不能被读成「未发现实质问题」。
+        v9.0.43：没写完的不算审过，下一个空闲窗口接着做（不新建、不推翻）；写完才算 ok。"""
         self._pkg("pk-a", "2026-12-20T00:00:00Z")
         body = "审读结论：进行中（已核 2/6 项）\n\n## 逐条发现\n\n" + "已核两处的发现。" * 30 + "\n"
         _seen, runner = self._review_runner("pk-a", body)
         cut = lambda profile, prompt, timeout=900, note="": runner(profile, prompt, timeout, note) | {  # noqa: E731
             "success": False, "error": "hermes agent 超时（900s）"}
         res = physics_review.review_topic("pk-a", runner=cut)
-        self.assertEqual((res["ok"], res["status"]), (True, "partial"), res)
+        self.assertEqual((res["ok"], res["status"], res["windows"], res["no_progress"]), (True, "partial", 1, 0), res)
         self.assertIsNone(res["total"], "进行中不是结论")
         st = physics_review.review_status("pk-a")
-        self.assertTrue(st["done"] and st["fresh"], "未完成稿也算审过（不自动重审）")
-        self.assertNotIn("pk-a", physics_review.review_ready()["candidates"])
+        self.assertEqual((st["done"], st["fresh"]), (False, True), "没写完的不算审过；稿子没改，可以接着做")
+        self.assertIn("pk-a", physics_review.review_ready(dry_run=True)["candidates"])
         rec = self._rec("pk-a")["physics_review"]
-        self.assertEqual((rec["status"], rec["note"]), ("partial", "hermes agent 超时（900s）"))
-        self.assertEqual(physics_review.summary_line(self._rec("pk-a")), "◐ 审读未完成")
+        self.assertEqual((rec["status"], rec["note"], rec["items_done"]), ("partial", "hermes agent 超时（900s）", 2))
+        self.assertEqual(physics_review.summary_line(self._rec("pk-a")), "◐ 审读未完成（已核 2/6）")
         card = (Path(tstate.topic_dir("pk-a")) / "topic-card.md").read_text(encoding="utf-8")
         self.assertIn("物理审读（只记录不拦截）：◐ 审读未完成", card)
         self.assertNotIn("未产出", card, "有稿子就不叫未产出")
+        # 第二段：续审——提示词指向已有的稿、要求从没核的那项接着做；稿子留在原处（不挪走）
         seen2, whole = self._review_runner("pk-a", "审读结论：需核对 1 处（严重 0、一般 1）\n\n" + "依据。" * 60 + "\n")
-        skipped = physics_review.review_topic("pk-a", runner=whole)     # 不 force：已审且稿子没改 → 不重审
-        self.assertIn("已审读过", skipped.get("skipped", ""), skipped)
-        self.assertEqual(seen2, [], "没派活")
-        done = physics_review.review_topic("pk-a", runner=whole, force=True)
-        self.assertEqual((done["status"], done["total"]), ("ok", 1), "显式 force 才重审")
+        done = physics_review.review_topic("pk-a", runner=whole)
+        self.assertEqual((done["status"], done["total"], done["windows"]), ("ok", 1, 2), done)
+        self.assertIn("读上一次没写完的审读件", seen2[0][1])
+        self.assertIn("已核 2/6 项，从没核的第一项接着做", seen2[0][1])
+        self.assertIn("不要新建、不要推翻重写", seen2[0][1])
+        draft_dir = Path(tstate.topic_dir("pk-a")) / "05_review"
+        self.assertEqual([f.name for f in draft_dir.iterdir() if f.name.startswith("physics-review.prev-")], [],
+                         "续审不挪走已有的稿")
+        self.assertTrue(physics_review.review_status("pk-a")["done"])
+        self.assertEqual(self._rec("pk-a")["physics_review"]["items_done"], 6)
+
+    def test_unfinished_drafts_are_resumed_in_ready_order(self):
+        """v9.0.43：没写完的稿按晋级先后续——排最前的包在连续几个空闲窗口里被续到写完才轮到下一个
+        （不按「没审过的先铺开」：单段写完率只有四分之一，铺开一遍要几十个窗口）。"""
+        self._pkg("pk-a", "2026-12-20T00:00:00Z")
+        self._pkg("pk-b", "2026-12-21T00:00:00Z")
+        half = "审读结论：进行中（已核 1/6 项）\n\n## 逐条发现\n\n" + "一条发现。" * 30 + "\n"
+        physics_review.review_topic("pk-a", runner=self._review_runner("pk-a", half)[1])
+        self.assertEqual(self._rec("pk-a")["physics_review"]["status"], "partial")
+        self.assertEqual(physics_review.review_ready(dry_run=True)["candidates"], ["pk-a", "pk-b"], "没写完的还在原来的位置")
+        with mock.patch.object(physics_review, "review_topic", return_value={"topic_id": "pk-a", "ok": True}) as rt:
+            physics_review.review_ready(limit=1)
+        self.assertEqual([c.args[0] for c in rt.call_args_list], ["pk-a"], "下一个空闲窗口先把它续完")
+
+    def test_resume_stops_after_two_windows_without_progress(self):
+        """v9.0.43：连续两段没有进展就停——不再自动重审（免得每个空闲窗口都被同一个包吃掉），标「已停」；
+        显式点名（force）才重做，且从头审。"""
+        self._pkg("pk-a", "2026-12-20T00:00:00Z")
+        skeleton = "审读结论：进行中（已记 0 条，已核 0/6 项）\n\n## 逐条发现\n\n## 量级与量纲抽查\n\n" + "占位。" * 40 + "\n"
+        seen, runner = self._review_runner("pk-a", skeleton)
+        cut = lambda profile, prompt, timeout=900, note="": runner(profile, prompt, timeout, note) | {  # noqa: E731
+            "success": False, "error": "hermes agent 超时（2400s）"}
+        first = physics_review.review_topic("pk-a", runner=cut)
+        self.assertEqual((first["status"], first["no_progress"]), ("partial", 1))
+        self.assertIn("pk-a", physics_review.review_ready(dry_run=True)["candidates"], "一段没进展还在名单里")
+        second = physics_review.review_topic("pk-a", runner=cut)
+        self.assertEqual((second["status"], second["windows"], second["no_progress"]), ("partial", 2, 2))
+        self.assertTrue(physics_review.review_status("pk-a")["done"], "连续两段没进展 → 算审完（未完成）")
+        self.assertNotIn("pk-a", physics_review.review_ready(dry_run=True)["candidates"])
+        self.assertIn("续审已停", physics_review.review_topic("pk-a", runner=runner).get("skipped", ""))
+        self.assertEqual(len(seen), 2, "自动路径不再派活")
+        self.assertTrue(physics_review.summary_line(self._rec("pk-a")).endswith("·已停"))
+        with tstate.state_lock():                       # 段数用完也一样停
+            data = tstate.load_state()
+            tstate.upsert_topic(data, "pk-a", {"physics_review": dict(self._rec("pk-a")["physics_review"], no_progress=0,
+                                                                       windows=physics_review.MAX_WINDOWS)})
+            tstate.save_state(data)
+        self.assertNotIn("pk-a", physics_review.review_ready(dry_run=True)["candidates"])
+        redo = physics_review.review_topic("pk-a", runner=self._review_runner(   # 显式点名：从头重做
+            "pk-a", "审读结论：未发现实质问题\n" + "说明。" * 80 + "\n")[1], force=True)
+        self.assertEqual((redo["status"], redo["windows"]), ("ok", 1))
+        draft_dir = Path(tstate.topic_dir("pk-a")) / "05_review"
+        self.assertEqual(len([f for f in draft_dir.iterdir() if f.name.startswith("physics-review.prev-")]), 1,
+                         "从头重做时旧稿挪走留底")
+
+    def test_edited_package_is_reviewed_from_scratch_not_resumed(self):
+        """稿子在两段之间改过（比如精修过）→ 旧稿作废，从头审，不接着写。"""
+        self._pkg("pk-a", "2026-12-20T00:00:00Z")
+        half = "审读结论：进行中（已核 2/6 项）\n\n## 逐条发现\n\n" + "一条发现。" * 30 + "\n"
+        physics_review.review_topic("pk-a", runner=self._review_runner("pk-a", half)[1])
+        (Path(tstate.topic_dir("pk-a")) / "research-report.md").write_text("改过的主报告", encoding="utf-8")
+        self.assertFalse(physics_review.review_status("pk-a")["fresh"])
+        seen, fresh = self._review_runner("pk-a", "审读结论：未发现实质问题\n" + "说明。" * 80 + "\n")
+        dry = physics_review.review_topic("pk-a", runner=fresh, dry_run=True)
+        self.assertEqual((dry.get("dry_run"), dry.get("stale"), dry.get("resume")), (True, False, False),
+                         "稿子改过 → 不续，从头审")
+        self.assertEqual(seen, [], "干跑不派活")
+        self.assertTrue(physics_review.review_topic("pk-a", runner=fresh)["ok"])
+        self.assertNotIn("读上一次没写完的审读件", seen[0][1])
+        draft_dir = Path(tstate.topic_dir("pk-a")) / "05_review"
+        self.assertEqual(len([f for f in draft_dir.iterdir() if f.name.startswith("physics-review.prev-")]), 1,
+                         "从头审时旧稿挪走留底")
 
     def test_review_timeout_is_capped_by_the_remaining_wall(self):
         """审读超时此前是定值 1500 秒：a 路在墙时只剩 30 分钟时起了补审，审读自己可以跑到 25 分钟——再晚几分钟

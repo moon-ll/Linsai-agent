@@ -670,7 +670,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                else sorted(state.list_by_stage(state.load_state(), "ready")))
         failed = 0
         for tid in ids:
-            res = physics_review.review_topic(tid, dry_run=args.dry_run)
+            # v9.0.43：显式点名一个包 = 强制（含重做一份已经停掉的未完成稿）；all 走自动口径（没审过的、没写完的）
+            res = physics_review.review_topic(tid, dry_run=args.dry_run, force=args.physics_review != "all")
             if res.get("ok"):
                 print(f"✓ {tid}: {physics_review.summary_line({'physics_review': res})}"
                       f"（{res.get('elapsed_s', 0) / 60:.1f} 分）")

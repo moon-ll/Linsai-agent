@@ -46,15 +46,27 @@ REVIEW_ESTIMATE_S = 1500
 REVIEW_MIN_BYTES = 200
 #: 审读用的 profile：critic 跑的是 GLM，写方案的 writer 跑的是 MiniMax——审读者与写作者不是同一个模型
 REVIEW_PROFILE = "critic"
+#: 续审（v9.0.43）：一段窗口常常写不完——首日 4 段只写完 1 段（critic 每次模型调用要想 2–5 分钟，40 分钟只够
+#: 调 8–15 次，写完一份至少 14 次）。没写完的稿留在原处，下一个空闲窗口从没核的那一项接着做。
+#: 每个包至多 MAX_WINDOWS 段；连续 NO_PROGRESS_STOP 段没有进展就停，标成「审读未完成」不再自动重审。
+MAX_WINDOWS = 4
+NO_PROGRESS_STOP = 2
 
 _SUMMARY_RE = re.compile(r"审读结论\s*[：:]\s*(.+)")
 _TOTAL_RE = re.compile(r"需核对\s*(\d+)\s*处")
 _CRITICAL_RE = re.compile(r"严重\s*(\d+)")
 _MAJOR_RE = re.compile(r"一般\s*(\d+)")
+#: 进行中的首行记进度：已记几条结论、已核几项（v9.0.43 续审据此判断从哪一项接着做、这一段有没有进展）
+_ITEMS_RE = re.compile(r"已核\s*(\d+)\s*/\s*\d+")
+_FINDINGS_RE = re.compile(r"已记\s*(\d+)\s*条")
 
 
-def build_prompt(topic_id: str, tdir: Path) -> str:
+def build_prompt(topic_id: str, tdir: Path, resume: Optional[Dict[str, Any]] = None) -> str:
     """审读派活提示词。产物契约：只写一个文件，首行是机器可读的结论行。
+
+    v9.0.43 续审：resume 给定时是接着上一段没写完的稿做（不新建、不推翻，从没核的第一项开始）。
+    进行中的首行同时记「已记几条、已核几项」——每确定一条结论就写进文件：首日两段各跑满 40 分钟，
+    骨架落了盘、后面查了 30 分钟却一条没写回去，全丢了。
 
     v9.0.40 改成有序步骤：首夜 4 次尝试 3 次不出件——超时的那次核验（联网检索、数值复算）做了 25 分钟、
     文件留到最后才写；另一次一口气读完 85 KB（479 行）的方案补充材料（第 8 行起就是整份归档稿），上下文撑满，模型第二次调用只吐出几个字
@@ -72,21 +84,31 @@ def build_prompt(topic_id: str, tdir: Path) -> str:
     ]
     listed = "\n".join(f"- {label}：{path}" for label, path in core if path.exists())
     more = "\n".join(f"- {label}：{path}" for label, path in extra if path.exists())
+    write_as_you_go = ("**每确定一条结论——不论是问题还是「核对无误」——就立刻写进审读件、把首行的计数加一**；"
+                       "不要等一项全查完才动笔，更不要攒着最后一起写。")
+    if resume:
+        steps = (
+            f"1. 读上一次没写完的审读件：{tdir / REVIEW_REL}（首行记着已写几条、已核几项），再读两份核心稿：\n{listed}\n"
+            f"2. 稿子已经有了——**不要新建、不要推翻重写**。已核 {int(resume.get('items_done') or 0)}/6 项，"
+            "从没核的第一项接着做。\n"
+            f"3. 逐项核查（见下）。{write_as_you_go}\n"
+            "4. 六项做完后，把首行改成【产物】里两种最终结论之一，补齐「审读没覆盖到的」。\n\n")
+    else:
+        steps = (
+            f"1. 读两份核心稿：\n{listed}\n"
+            f"2. 读完立刻新建审读件并落盘（路径见【产物】）：首行先写「{_in_progress(0, 0)}」，"
+            "下面把各节标题列好。**这一步排在任何查证之前。**\n"
+            f"3. 逐项核查（见下）。{write_as_you_go}一项查完再把「已核」加一。\n"
+            "4. 六项做完后，把首行改成【产物】里两种最终结论之一，补齐「审读没覆盖到的」。\n\n")
     return (
         f"你是课题启动包的独立物理审读人。课题目录：{tdir}\n"
         f"课题：{topic_id}\n\n"
         "启动包已通过机械验收与出口仲裁——那两道门查的是信息是否完整、方案是否可操作。"
         "你要查的是它们不查的：**方案里的物理本身对不对**。\n\n"
-        "【按顺序做】\n"
-        f"1. 读两份核心稿：\n{listed}\n"
-        f"2. 读完立刻新建审读件并落盘（路径见【产物】）：首行先写「审读结论：进行中（已核 0/6 项）」，"
-        "下面把各节标题列好。**这一步排在任何查证之前。**\n"
-        "3. 逐项核查（见下）。**每核完一项就改写一次审读件**：更新首行的进度，把这一项的发现写进去——"
-        "不要攒到最后一起写。\n"
-        "4. 六项做完后，把首行改成【产物】里两种最终结论之一，补齐「审读没覆盖到的」。\n\n"
+        "【按顺序做】\n" + steps +
         f"【时间预算：共 {REVIEW_TIMEOUT_S // 60} 分钟】读与写不少于 {REVIEW_TIMEOUT_S // 60 - 15} 分钟；"
         "查证（联网检索 + 数值复算）合计不超过 8 分钟——检索至多 3 次、复算至多 4 处。到点就停，"
-        "没查完的如实写进「审读没覆盖到的」：一份写明范围的审读，比一份没写出来的有用。\n\n"
+        "没查完的如实写进「审读没覆盖到的」。**这一段只有这些时间，到点会被掐断：写进审读件的才算数。**\n\n"
         "【读文件的范围】只读与你要核的数字有关的段落。\n"
         + (f"{more}\n" if more else "")
         + "- 大文件分段读，一次不超过 300 行。\n"
@@ -112,9 +134,9 @@ def build_prompt(topic_id: str, tdir: Path) -> str:
         "循环验证、与已有工作实质重复）；一般 = 需要修正但不影响能否开工的局部问题。\n"
         "- 没有发现问题就如实写没有——不要为了显得认真而凑条目。\n"
         "- 临时脚本写到系统临时目录、文件名带课题 ID 前缀。\n\n"
-        f"【产物】只写一个文件：{tdir / REVIEW_REL}（目录不存在就新建）。第 1 行有三种写法：\n"
-        "进行中（第 2–3 步，核完几项就更新）：\n"
-        "    审读结论：进行中（已核 k/6 项）\n"
+        f"【产物】只写一个文件：{tdir / REVIEW_REL}（目录不存在就新建；续审时就是已有的那份）。第 1 行有三种写法：\n"
+        "进行中（第 2–3 步，每写一条结论就更新计数）：\n"
+        f"    {_in_progress('N', 'k')}\n"
         "最终结论（第 4 步，二选一，原样，供管线读取）：\n"
         "    审读结论：未发现实质问题\n"
         "    审读结论：需核对 N 处（严重 a、一般 b）\n"
@@ -128,11 +150,17 @@ def build_prompt(topic_id: str, tdir: Path) -> str:
 
 def parse_review(text: str) -> Dict[str, Any]:
     """从审读件里读出结论行与计数（读不到按未知处理，不抛异常）。"""
-    out: Dict[str, Any] = {"verdict_line": "", "total": None, "critical": None, "major": None}
+    out: Dict[str, Any] = {"verdict_line": "", "total": None, "critical": None, "major": None,
+                           "items_done": None, "findings": None}
     m = _SUMMARY_RE.search(text or "")
     if not m:
         return out
     line = m.group(1).strip()
+    i, n = _ITEMS_RE.search(line), _FINDINGS_RE.search(line)
+    if i:
+        out["items_done"] = int(i.group(1))
+    if n:
+        out["findings"] = int(n.group(1))
     out["verdict_line"] = line[:80]
     t = _TOTAL_RE.search(line)
     c = _CRITICAL_RE.search(line)
@@ -152,10 +180,12 @@ def review_status(topic_id: str, tdir: Optional[Path] = None) -> Dict[str, Any]:
     """该包的审读状态：{done, fresh, review}。fresh = 审读之后稿子没改过。"""
     rec = state.get_topic(state.load_state(), topic_id) or {}
     rv = rec.get("physics_review") or {}
-    # v9.0.40：未完成稿也算审过（不自动重审——重来一遍又是二三十分钟；要重审用 --physics-review <id>）
-    out: Dict[str, Any] = {"done": bool(rv.get("at") and rv.get("status") in ("ok", "partial")),
-                           "fresh": False, "review": rv}
-    if not out["done"]:
+    # v9.0.40：未完成稿如实标成 partial、不冒充完整审读。
+    # v9.0.43：没写完的不再「算审过」——下一个空闲窗口接着做（review_ready），续到不能再续才算完
+    done = bool(rv.get("at") and (rv.get("status") == "ok"
+                                  or (rv.get("status") == "partial" and _resume_exhausted(rv))))
+    out: Dict[str, Any] = {"done": done, "fresh": False, "review": rv}
+    if not rv.get("at"):
         return out
     if tdir is None:
         tdir = Path(state.topic_dir(topic_id) or "")
@@ -168,21 +198,27 @@ def review_status(topic_id: str, tdir: Optional[Path] = None) -> Dict[str, Any]:
 
 def review_ready(now: Optional[datetime] = None, limit: int = 3,
                  runner=None, dry_run: bool = False, budget=None) -> Dict[str, Any]:
-    """补审存量：ready 里还没审过（或审过后稿子改过）的包，先晋级先审。
+    """补审存量：ready 里还没审过（或审过后稿子改过、或没写完）的包，先晋级先审。
+
+    v9.0.43：没写完的稿按同一顺序续——排最前的包在连续几个空闲窗口里被续到写完（或停）才轮到下一个。
+    不按「没审过的先铺开」排：单段写完率只有四分之一，铺开一遍要 45 个窗口，完整审读九天后才开始出现；
+    按先后顺序续，最早晋级的包两三段就写完。
 
     Returns {candidates: [topic_id], results: [{topic_id, ok?, skipped?, error?}], stopped_by_budget}
     """
     data = state.load_state()
-    cands: List[str] = []
+    cands: List[tuple] = []
     for tid in state.list_by_stage(data, "ready"):
         st = review_status(tid)
-        if not st["done"] or not st["fresh"]:
-            cands.append(tid)
-    cands.sort(key=lambda t: _ready_at(data, t))
-    out: Dict[str, Any] = {"candidates": cands, "results": [], "stopped_by_budget": False}
+        if st["done"] and st["fresh"]:
+            continue
+        cands.append((_ready_at(data, tid), tid))
+    cands.sort()
+    ids = [c[1] for c in cands]
+    out: Dict[str, Any] = {"candidates": ids, "results": [], "stopped_by_budget": False}
     if dry_run:
         return out
-    for tid in cands[:max(0, int(limit))]:
+    for tid in ids[:max(0, int(limit))]:
         if budget is not None and not budget.fits(REVIEW_ESTIMATE_S):
             out["stopped_by_budget"] = True
             break
@@ -204,7 +240,7 @@ def review_topic(topic_id: str, runner=None, dry_run: bool = False,
 
     Args:
         runner: 可注入的执行函数 (profile, prompt, timeout) -> dict（测试用 mock）；缺省 run_hermes
-        force: 已审且稿子未改也重审
+        force: 已审且稿子未改也重审（也用于重做一份已经停掉的未完成稿）
         locked: 调用方已经持有这个课题的每课题锁（每日 worker 在锁里做「达标后顺带审读」）。
             flock 不认「同一个进程」——同一进程换一个文件描述符再拿同一把锁照样锁忙，
             所以这里必须跳过加锁，否则那条路径永远报「正被另一进程处理」、一次都不审
@@ -221,14 +257,21 @@ def review_topic(topic_id: str, runner=None, dry_run: bool = False,
         return {"topic_id": topic_id, "skipped": "包里还没有可审的方案"}
     st = review_status(topic_id, tdir)
     if st["done"] and st["fresh"] and not force:
+        if st["review"].get("status") == "partial":
+            return {"topic_id": topic_id, "skipped": _stopped_line(st["review"])}
         return {"topic_id": topic_id, "skipped": "已审读过，且此后稿子未改"}
     digest = arbiter._scheme_digest(tdir)
-    prompt = build_prompt(topic_id, tdir)
+    # v9.0.43 续审：稿子没改过、上一段没写完 → 接着做；稿子改过了（或 force）则从头审
+    resume = None
+    if not force and st["review"].get("status") == "partial" and st["review"].get("digest") == digest:
+        resume = dict(st["review"])
+    prompt = build_prompt(topic_id, tdir, resume)
     if dry_run:
-        return {"topic_id": topic_id, "dry_run": True, "stale": st["done"] and not st["fresh"]}
+        return {"topic_id": topic_id, "dry_run": True, "stale": st["done"] and not st["fresh"],
+                "resume": bool(resume)}
     # 每课题锁（与 v9.0.4 同口径）：两路 worker / --repair 正在处理这个包时不审，免得读到改了一半的稿
     if locked:
-        return _review_locked(topic_id, tdir, digest, prompt, runner, budget)
+        return _review_locked(topic_id, tdir, digest, prompt, runner, budget, resume)
     guard = None
     try:
         guard = state.topic_lock(topic_id, blocking=False)
@@ -236,9 +279,25 @@ def review_topic(topic_id: str, runner=None, dry_run: bool = False,
     except TimeoutError:
         return {"topic_id": topic_id, "skipped": "课题正被另一进程处理，本次不审"}
     try:
-        return _review_locked(topic_id, tdir, digest, prompt, runner, budget)
+        return _review_locked(topic_id, tdir, digest, prompt, runner, budget, resume)
     finally:
         guard.__exit__(None, None, None)
+
+
+def _in_progress(findings, items) -> str:
+    """进行中的首行（原样给提示词用）。"""
+    return f"审读结论：进行中（已记 {findings} 条，已核 {items}/6 项）"
+
+
+def _resume_exhausted(rv: Dict[str, Any]) -> bool:
+    """未完成稿还能不能续：段数用完，或连续几段没有进展。"""
+    return (int(rv.get("windows") or 0) >= MAX_WINDOWS
+            or int(rv.get("no_progress") or 0) >= NO_PROGRESS_STOP)
+
+
+def _stopped_line(rv: Dict[str, Any]) -> str:
+    return (f"审读未完成，续审已停（至多 {MAX_WINDOWS} 段、连续 {NO_PROGRESS_STOP} 段没有进展即停；"
+            f"已核 {rv.get('items_done')}/6），不再自动重审——要重做用 --physics-review <课题 ID>")
 
 
 def _capped_timeout(budget) -> int:
@@ -248,14 +307,17 @@ def _capped_timeout(budget) -> int:
 
 
 def _review_locked(topic_id: str, tdir: Path, digest: str, prompt: str, runner,
-                   budget=None) -> Dict[str, Any]:
+                   budget=None, resume: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     from . import deep_research
     from .hermes_runner import run_hermes
     fn = runner or run_hermes
     target = tdir / REVIEW_REL
-    # 上一份审读件先挪走：新的一份没写出来时，不能把旧意见当成这次的
+    # 上一份审读件先挪走：新的一份没写出来时，不能把旧意见当成这次的。
+    # 续审（v9.0.43）相反：稿子留在原处，审读者在它上面接着写
     stale: Optional[Path] = None
-    if target.exists():
+    if resume:
+        pass
+    elif target.exists():
         stale = target.with_name(f"physics-review.prev-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.md")
         target.replace(stale)
     try:
@@ -276,13 +338,25 @@ def _review_locked(topic_id: str, tdir: Path, digest: str, prompt: str, runner,
     # v9.0.40：以文件自身为准——首行是最终结论才算写完。被掐断的稿子首行还是「进行中」：
     # 如实标成未完成稿（总览写明、不自动重审），不冒充完整审读，更不能被读成「未发现实质问题」
     complete = info["total"] is not None
+    prev = resume or {}
+    windows = int(prev.get("windows") or 0) + 1
     rec: Dict[str, Any] = {"at": state._now(), "status": "ok" if complete else "partial",
-                           "digest": digest, "elapsed_s": elapsed}
-    if not complete:
+                           "digest": digest, "elapsed_s": elapsed, "windows": windows}
+    if complete:
+        rec["items_done"] = 6
+    else:
+        # v9.0.43：这一段有没有进展——已核的项数或已记的条数比上一段多才算有；连续两段没有就不再续
+        progressed = ((info["items_done"] or 0) > int(prev.get("items_done") or 0)
+                      or (info["findings"] or 0) > int(prev.get("findings") or 0))
+        rec["no_progress"] = 0 if progressed else int(prev.get("no_progress") or 0) + 1
         rec["note"] = (str(res.get("error") or "") or "会话已结束，但首行没改成最终结论")[:160]
     # status / fresh 与状态里的记录同形：调用方把返回值直接喂给 summary_line 就能得到总览那一格
-    out.update(ok=True, status=rec["status"], fresh=True, **info)
-    _record(topic_id, tdir, dict(rec, **info))
+    # 记录以 rec 为准：写完的记 items_done = 6，不被结论行里读不到的空值盖掉。
+    # status / fresh 与状态里的记录同形：调用方把返回值直接喂给 summary_line 就能得到总览那一格
+    saved: Dict[str, Any] = dict(info, **rec)
+    saved.setdefault("no_progress", 0)
+    out.update(ok=True, fresh=True, **saved)
+    _record(topic_id, tdir, saved)
     return out
 
 
@@ -315,8 +389,14 @@ def summary_line(rec: Dict[str, Any]) -> str:
     if rv.get("status") not in ("ok", "partial"):
         return "✗ 审读未产出"
     if rv.get("status") == "partial":
-        base = ("◐ 审读未完成" if "进行中" in (rv.get("verdict_line") or "")
-                else "◐ 已审读（结论行未解析）")
+        if "进行中" in (rv.get("verdict_line") or ""):
+            base = "◐ 审读未完成"
+            if rv.get("items_done") is not None:
+                base += f"（已核 {rv['items_done']}/6）"
+            if _resume_exhausted(rv):
+                base += "·已停"
+        else:
+            base = "◐ 已审读（结论行未解析）"
     elif rv.get("total") == 0 or (rv.get("verdict_line") or "").startswith("未发现"):
         base = "✓ 未发现实质问题"
     elif rv.get("total") is not None:
@@ -340,6 +420,13 @@ def _self_check() -> None:
     assert summary_line({"physics_review": {"status": "failed"}}) == "✗ 审读未产出"
     half = {"status": "partial", "verdict_line": "进行中（已核 3/6 项）"}
     assert summary_line({"physics_review": half}) == "◐ 审读未完成", "没写完的稿子如实标注"
+    prog = parse_review(_in_progress(4, 2) + "\n## 逐条发现\n")
+    assert (prog["total"], prog["items_done"], prog["findings"]) == (None, 2, 4), prog
+    assert parse_review("审读结论：进行中（已核 3/6 项）")["items_done"] == 3, "旧写法的进度也认"
+    cell = {"status": "partial", "verdict_line": "进行中（已记 4 条，已核 2/6 项）", "items_done": 2, "findings": 4}
+    assert summary_line({"physics_review": cell}) == "◐ 审读未完成（已核 2/6）"
+    assert summary_line({"physics_review": dict(cell, windows=MAX_WINDOWS)}).endswith("·已停")
+    assert not _resume_exhausted({"windows": MAX_WINDOWS - 1}) and _resume_exhausted({"no_progress": NO_PROGRESS_STOP})
     assert REVIEW_ESTIMATE_S <= REVIEW_TIMEOUT_S
     assert _capped_timeout(None) == REVIEW_TIMEOUT_S
     print("✓ topic_pipeline.physics_review 自检通过")
