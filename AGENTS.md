@@ -798,7 +798,7 @@ GitHub 上的 `moon-ll/Linsai-agent` 是**公开**仓库。本地 git 照旧跟�
 - **没有自动推送**：公开仓库每推一次都是一次公开发布，推不推由人定。`harness_metrics` 的「GitHub 镜像滞后 N commits」
   只提醒该跑了。推送前对新增内容做一遍凭据扫描。
 - **凭据纪律**（v9.0.44 的起因之一）：legacy 归档里有一份对话记录把当时 `.env` 的 `GLM_API_KEY` 原文写了进去，
-  在公开仓库里放了四个多月才发现（位置与处置见不上 GitHub 的 `research_topics/_audit/github-mirror-2026-12-25.md`）。
+  至少自 2026-11-20 起就在公开仓库里、v9.0.44 才发现（位置与处置见不上 GitHub 的 `research_topics/_audit/github-mirror-2026-12-25.md`）。
   **agent 不得把 `.env` 的值、密钥原文、令牌写进任何文件**——要提到配置就写变量名。
 - **历史残留**：强推只是让旧提交不再被任何分支引用。GitHub 侧的旧对象不会立刻消失，知道旧提交号的人仍可通过
   `/commit/<sha>` 直链打开；要彻底清除须删库重建或请 GitHub Support 清理。

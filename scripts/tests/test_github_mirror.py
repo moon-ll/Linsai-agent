@@ -163,7 +163,7 @@ class TestPublicLine(_Base):
         self.assertNotEqual(_git(self.root / "github.git", "rev-parse", "--verify", "-q", "main", check=False).returncode, 0)
 
     def test_a_live_credential_in_any_historical_version_blocks_the_push(self):
-        """v9.0.44 的起因：一把明文密钥被 agent 写进归档、在公开仓库里放了四个多月。现行凭据（工作区 .env 里
+        """v9.0.44 的起因：一把明文密钥被 agent 写进归档、在公开仓库里至少放了一个月。现行凭据（工作区 .env 里
         的值）只要出现在公开线的任何历史版本里就不推——报变量名与文件，不报值。"""
         self._seed()
         (self.repo / ".env").write_text("GLM_API_KEY = \"abcdefghijklmnop1234\"\nMODEL=x\n", encoding="utf-8")

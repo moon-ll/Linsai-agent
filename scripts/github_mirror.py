@@ -287,7 +287,7 @@ def live_secrets(repo: Path) -> Dict[str, bytes]:
 
 
 def _scan_secrets(repo: Path, objs: List[List[bytes]], size_by_sha: Dict[str, Any], secrets: Dict[str, bytes]) -> None:
-    """现行凭据的值不得出现在公开线的任何历史版本里。v9.0.44 的起因：一把明文密钥在公开仓库里放了四个多月，
+    """现行凭据的值不得出现在公开线的任何历史版本里。v9.0.44 的起因：一把明文密钥在公开仓库里至少放了一个月，
     因为 agent 把当时的环境值写进了对话归档。逐个文件版本查（流式，不落盘），命中即 LeakError——只报变量名与文件，
     不报值。"""
     if not secrets:
